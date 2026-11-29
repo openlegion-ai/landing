@@ -305,7 +305,6 @@ function checkImages(content) {
 // these are valid even though they're absent from the content map.
 const STATIC_NAV_ROUTES = new Set([
   "/", "/pricing", "/faq", "/security", "/terms", "/privacy",
-  "/money-back-guarantee",
 ]);
 
 function checkInternalLinks(content, knownSlugs) {

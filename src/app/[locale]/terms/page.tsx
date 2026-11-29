@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Footer } from "@/components/footer";
-import { Link } from "@/i18n/navigation";
 import { navPageAlternates, OG_LOCALE_MAP, SITE_URL } from "@/lib/seo";
 import { ogLocaleFor } from "@/lib/content-page-helpers";
 
@@ -31,6 +30,8 @@ export async function generateMetadata({
 
 const ACCEPTABLE_USE_ITEMS = ["0", "1", "2", "3", "4", "5", "6", "7"] as const;
 const GENERAL_PROVISIONS_ITEMS = ["0", "1", "2", "3", "4", "5"] as const;
+/** Section 6.3 (a)–(f): the prepaid balance. */
+const PREPAID_ITEMS = ["0", "1", "2", "3", "4", "5"] as const;
 
 export default async function TermsPage({
   params,
@@ -84,13 +85,12 @@ export default async function TermsPage({
 
           <section>
             <h2 className="t-h3 mb-3 text-foreground">{t("section6.title")}</h2>
-            <p>{t("section6.p1")}</p>
-            <p className="mt-2">{t("section6.p2")}</p>
-            <p className="mt-2">
-              <Link href="/money-back-guarantee" className="underline">
-                {t("section6.title")}
-              </Link>
-            </p>
+            <p>{t("section6.general")}</p>
+            <p className="mt-2">{t("section6.plans")}</p>
+            <p className="mt-2">{t("section6.prepaid.intro")}</p>
+            {PREPAID_ITEMS.map((idx) => (
+              <p key={idx} className="mt-2">{t(`section6.prepaid.items.${idx}`)}</p>
+            ))}
           </section>
 
           <section>

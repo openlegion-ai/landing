@@ -4,7 +4,7 @@ export const SITE_URL = "https://www.openlegion.ai";
 
 /**
  * Build the canonical URL + hreflang `languages` map for a nav-driven page
- * (home, pricing, faq, terms, privacy, money-back, learn).
+ * (home, pricing, faq, terms, privacy, learn).
  *
  * Every supported locale gets an entry, since the next-intl message files
  * provide a translation for each locale. Canonical points to the current

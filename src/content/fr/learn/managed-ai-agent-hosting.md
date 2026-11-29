@@ -95,7 +95,7 @@ Vous héritez de tout cela en vous inscrivant, pas en lisant un guide de durciss
 
 ## Tarification et ce que vous payez
 
-Le forfait gratuit est à $0 avec 1,000 crédits uniques et sans carte ; Pro est à $29/mois avec 10,000 crédits ; Team à $99/mois avec 35,000 ; Enterprise démarre à $1,500. Le travail est mesuré en crédits à $0,001 l'unité, et le coût exact de chaque tâche est visible. Les crédits inclus se renouvellent chaque mois ; les packs de crédits achetés n'expirent jamais. La facturation passe par Stripe, et une page de garantie de remboursement en fixe les conditions. Comparez les limites des plans sur la [page tarifs](/pricing).
+Le forfait gratuit est à $0 avec 1,000 crédits uniques et sans carte ; Pro est à $29/mois avec 10,000 crédits ; Team à $99/mois avec 35,000 ; Enterprise démarre à $1,500. Le travail est mesuré en crédits à $0,001 l'unité, et le coût exact de chaque tâche est visible. Les crédits inclus se renouvellent chaque mois ; les packs de crédits achetés n'expirent jamais. La facturation passe par Stripe. Comparez les limites des plans sur la [page tarifs](/pricing).
 
 ## Le point de vue d'OpenLegion
 

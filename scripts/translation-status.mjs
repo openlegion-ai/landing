@@ -12,7 +12,7 @@
  *   node scripts/translation-status.mjs           # regenerate the doc
  *   node scripts/translation-status.mjs --check    # exit 1 if any gaps (CI)
  *
- * Note: nav/marketing pages (home, pricing, faq, terms, privacy, money-back,
+ * Note: nav/marketing pages (home, pricing, faq, terms, privacy,
  * learn hub) are translated via `messages/<locale>.json`, not per-file. Each
  * `messages/<locale>.json` is a complete translation, so those pages are not
  * tracked here — this report covers the `src/content/` Markdown pages only.
@@ -107,7 +107,7 @@ under \`src/content/\`. A page is "fully translated" when a file exists at
 \`src/content/<locale>/<same-path>\` for all ${TRANSLATION_LOCALES.length}
 translation locales.
 
-Nav/marketing pages (home, pricing, FAQ, terms, privacy, money-back, learn hub)
+Nav/marketing pages (home, pricing, FAQ, terms, privacy, learn hub)
 are translated via \`messages/<locale>.json\` and are complete across all
 locales; they are not tracked here.
 

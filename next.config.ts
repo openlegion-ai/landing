@@ -60,6 +60,9 @@ const URL_MIGRATIONS: Array<{ from: string; to: string }> = [
   { from: "/comparison-all-competitors", to: "/comparison" },
   // Slug rename: deepseek-v4 → deepseek-v4-agents.
   { from: "/deepseek-v4", to: "/deepseek-v4-agents" },
+  // The money-back guarantee was withdrawn (2026-11-30); its page is gone and
+  // the Terms (section 6) say how fees and refunds work.
+  { from: "/money-back-guarantee", to: "/terms" },
 ];
 
 function buildMigrationRedirects() {

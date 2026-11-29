@@ -355,8 +355,6 @@
     "learnTitle": "Apprendre — Framework d'agents IA, Coordination et Sécurité",
     "learnTwitterDescription": "Guides pratiques pour exécuter des agents IA en production : architecture du runtime, modèles de coordination, choix de framework et modèle de menaces des agents.",
     "learnTwitterTitle": "Apprendre — Framework d'agents IA, Coordination et Sécurité",
-    "moneyBackDescription": "Remboursement intégral du premier mois si OpenLegion ne vous convient pas. Sans condition.",
-    "moneyBackTitle": "Garantie satisfait ou remboursé sous 7 jours",
     "ogDescription": "Des coéquipiers IA pour le travail récurrent de l'entreprise. Une approbation pour tout ce qui sort de votre espace de travail, un budget par agent, un reçu pour chaque action. Bêta privée.",
     "ogImageAlt": "OpenLegion — Framework et plateforme d'agents IA",
     "ogTitle": "OpenLegion — Framework et plateforme d'agents IA",
@@ -379,39 +377,6 @@
     "securityOgDescription": "Appels d'outils contrôlés par les politiques, coffre-fort d'identifiants, bac à sable sans trafic sortant, approbations pour les actions irréversibles — et les promesses que nous refusons de faire.",
     "securityTwitterTitle": "Sécurité — OpenLegion",
     "securityTwitterDescription": "Appels d'outils contrôlés par les politiques, coffre-fort d'identifiants, bac à sable sans trafic sortant, approbations pour les actions irréversibles — et les promesses que nous refusons de faire."
-  },
-  "moneyBackPage": {
-    "afterRefund": {
-      "heading": "Ce qu'il advient de ton compte après un remboursement",
-      "items": {
-        "0": "Votre abonnement est annulé et l'espace de travail revient au forfait Free. Vos agents, vos fils et votre mémoire restent en place.",
-        "1": "Les crédits inclus accordés avec cet abonnement sont repris, en cohérence avec le remboursement. Les packs de crédits que vous avez achetés séparément ne sont pas touchés.",
-        "2": "Vous ne pouvez pas demander un second remboursement satisfait ou remboursé sur un abonnement futur. Les abonnements suivants sont facturés normalement."
-      }
-    },
-    "covered": {
-      "heading": "Ce qui est couvert",
-      "items": {
-        "0": "Votre premier paiement d'abonnement — le montant effectivement prélevé ($29 pour Pro mensuel, $99 pour Team mensuel).",
-        "1": "Un remboursement intégral de ce montant — sans condition, sans prorata partiel."
-      }
-    },
-    "email": "support@openlegion.ai",
-    "howTo": {
-      "body": "Écrivez à {email} en indiquant l'adresse e-mail de votre compte et le nom de l'espace de travail. Les remboursements sont traités sous 5 jours ouvrés via Stripe, et les fonds reviennent sur votre moyen de paiement d'origine.",
-      "heading": "Comment demander un remboursement"
-    },
-    "intro": "Cette garantie s'appliquera à l'ouverture des forfaits payants ; pour l'instant, l'inscription se fait sur liste d'attente. Nous assumons OpenLegion. Si votre premier mois ne vous convient pas, pour quelque raison que ce soit, écrivez à {email} dans les 7 jours suivant votre premier paiement d'abonnement et nous vous rembourserons l'intégralité de ce que vous avez payé.",
-    "notCovered": {
-      "heading": "Ce qui n'est pas couvert",
-      "items": {
-        "0": "Les packs de crédits achetés séparément (les crédits déjà dépensés ne sont pas remboursables ; les crédits achetés non utilisés restent sur votre compte).",
-        "1": "Les facturations de renouvellement après les 7 premiers jours.",
-        "2": "Les abonnements utilisés de manière abusive (violation de la politique d'utilisation acceptable)."
-      }
-    },
-    "tagline": "Remboursement intégral du premier mois, sans condition.",
-    "title": "Garantie satisfait ou remboursé sous 7 jours"
   },
   "nav": {
     "ariaLabel": "Navigation principale",
@@ -976,7 +941,7 @@
     "text": "OpenLegion est une plateforme hébergée pour équipes d'agents IA : vous décrivez le travail en une phrase, un assistant la constitue avec des agents qui s'exécutent par tâche, et tout ce qui sort de votre espace de travail s'arrête sur une carte d'approbation et laisse un reçu que vous pouvez lire."
   },
   "terms": {
-    "effectiveDate": "Date d'entrée en vigueur : 17 septembre 2026 · Dernière mise à jour : 17 septembre 2026",
+    "effectiveDate": "Date d'entrée en vigueur : 1er décembre 2026 · Dernière mise à jour : 1er décembre 2026",
     "section1": {
       "p1": "En accédant au site web OpenLegion (openlegion.ai), à la plateforme hébergée d'agents IA, aux API, à la documentation ou à tout service associé (collectivement, le « Service »), ou en les utilisant, vous (« Client », « vous ») acceptez d'être lié par les présentes Conditions d'Utilisation (« Conditions »). Si vous n'acceptez pas, n'utilisez pas le Service.",
       "p2": "Si vous utilisez le Service au nom d'une organisation, vous déclarez avoir l'autorité de lier cette organisation, et « vous » désigne cette organisation.",
@@ -1059,8 +1024,19 @@
       "title": "5. Utilisation acceptable"
     },
     "section6": {
-      "p1": "Certaines fonctionnalités du Service sont payantes. Les frais d'abonnement sont indiqués sur notre page de tarifs et facturés à l'avance de façon récurrente via notre prestataire de paiement, Stripe. L'utilisation du Service est décomptée en crédits ; chaque forfait inclut une dotation de crédits qui se renouvelle avec la période de facturation et n'est pas reportée, tandis que les packs de crédits achetés séparément n'expirent pas. Les frais ne sont pas remboursables, sauf lorsque la loi applicable l'exige ou au titre de la garantie satisfait ou remboursé publiée sur notre site. Nous nous réservons le droit de modifier nos tarifs à tout moment moyennant un préavis de 30 jours ; la poursuite de l'utilisation après un changement de prix vaut acceptation des nouveaux tarifs.",
-      "p2": "Lorsque vous fournissez vos propres identifiants ou comptes tiers destinés à être utilisés par des agents, vous êtes seul responsable des coûts et des conditions qui s'y rattachent. OpenLegion n'est pas responsable des frais de tiers que vous engagez.",
+      "general": "6.1 Généralités. Certaines fonctionnalités du Service sont payantes. Les prix sont indiqués dans votre compte (et sur notre page de tarifs lorsqu'ils y sont publiés), en dollars américains, hors taxes, lesquelles s'ajoutent lorsque la loi l'exige. Les paiements sont traités par Stripe. Nous pouvons modifier les prix moyennant un préavis de 30 jours ; la poursuite de l'utilisation après l'entrée en vigueur d'un changement vaut acceptation des nouveaux prix. Lorsque vous fournissez vos propres identifiants ou comptes tiers destinés à être utilisés par des agents, vous êtes responsable de leurs coûts et de leurs conditions, et OpenLegion n'est pas responsable des frais de tiers que vous engagez.",
+      "plans": "6.2 Forfaits (l'OpenLegion App). Les frais de forfait sont facturés à l'avance de façon récurrente jusqu'à votre résiliation. Chaque forfait inclut une dotation de crédits qui se renouvelle à chaque période de facturation et n'est pas reportée. Les frais de forfait ne sont pas remboursables, sauf lorsque la loi l'exige.",
+      "prepaid": {
+        "intro": "6.3 Solde prépayé (l'OpenLegion Platform). Les organisations qui développent sur la Platform paient leur utilisation à partir d'un solde prépayé de crédits.",
+        "items": {
+          "0": "(a) Recharges. Vous alimentez votre solde par carte. Les crédits achetés n'expirent pas tant que votre compte est ouvert. Ils n'ont aucune valeur monétaire, ne sont pas transférables et ne sont pas remboursés, sauf lorsque la loi l'exige.",
+          "1": "(b) Utilisation et frais. L'utilisation des agents (modèles, recherche, temps de navigateur et similaires) est déduite de votre solde aux prix affichés dans votre compte. Les frais de plateforme (des frais mensuels par espace de travail client actif, et des frais par exécution au-delà des exécutions incluses avec celui-ci), tels qu'affichés dans votre compte avant qu'ils ne s'appliquent, sont déduits de votre solde à la fin de chaque mois.",
+          "2": "(c) Recharge automatique (auto-reload). Lorsque vous rechargez par carte, vous pouvez choisir « Top up and turn on auto-reload ». Dans ce cas, nous enregistrons la carte avec laquelle vous payez, et vous nous autorisez à la débiter du montant indiqué avec ce choix chaque fois que votre solde passe sous le seuil qui y est indiqué. Nous ne débitons jamais plus que ce montant par recharge. Vous pouvez désactiver la recharge automatique ou retirer la carte à tout moment dans votre compte.",
+          "3": "(d) Paiements refusés et solde vide. Nous n'accordons pas de crédit. Si un débit est refusé, rien n'est ajouté à votre solde. Lorsque votre solde est vide, les nouvelles exécutions d'agents sont refusées jusqu'à ce que vous ajoutiez des crédits, ce qui peut interrompre le service que vous proposez à vos propres utilisateurs.",
+          "4": "(e) Remboursements et contestations. Si une recharge est remboursée ou contestée, les crédits correspondants sont retirés de votre solde. Si le solde ne permet pas de les couvrir, nous pouvons suspendre les recharges suivantes et l'utilisation en mode live jusqu'au règlement de la différence.",
+          "5": "(f) Vos propres clients. OpenLegion ne facture que vous. Ce que vous facturez à vos utilisateurs, et vos conditions avec eux, relèvent de votre responsabilité."
+        }
+      },
       "title": "6. Frais, facturation et remboursements"
     },
     "section7": {
