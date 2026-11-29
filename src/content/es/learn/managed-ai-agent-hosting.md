@@ -95,7 +95,7 @@ Hereda esto al registrarse, no leyendo una guía de endurecimiento e implementá
 
 ## Precios y Por Qué Paga
 
-Gratis son 0$ con 1.000 créditos de una vez y sin tarjeta; Pro son 29$/mes con 10.000 créditos; Team son 99$/mes con 35.000; Enterprise empieza en 1.500$. El trabajo se mide en créditos a $0.001 cada uno, y el coste exacto de cada tarea es visible. Los créditos incluidos se renuevan mensualmente; los packs de créditos que compre nunca caducan. La facturación corre sobre Stripe, y una página de garantía de devolución expone los términos. Compare los límites de los planes en la [página de precios](/pricing).
+Gratis son 0$ con 1.000 créditos de una vez y sin tarjeta; Pro son 29$/mes con 10.000 créditos; Team son 99$/mes con 35.000; Enterprise empieza en 1.500$. El trabajo se mide en créditos a $0.001 cada uno, y el coste exacto de cada tarea es visible. Los créditos incluidos se renuevan mensualmente; los packs de créditos que compre nunca caducan. La facturación corre sobre Stripe. Compare los límites de los planes en la [página de precios](/pricing).
 
 ## La Perspectiva de OpenLegion
 

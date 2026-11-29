@@ -355,8 +355,6 @@
     "learnTitle": "Learn — AI Agent Framework, Coordination & Security",
     "learnTwitterDescription": "Practical guides to running production AI agents: runtime architecture, coordination patterns, framework selection, and the agent threat model.",
     "learnTwitterTitle": "Learn — AI Agent Framework, Coordination & Security",
-    "moneyBackDescription": "Full refund on your first month if OpenLegion isn't a fit. No questions asked.",
-    "moneyBackTitle": "7-Day Money-Back Guarantee",
     "ogDescription": "AI teammates that do recurring business work. Approvals for anything that leaves your workspace, a budget per agent, and a receipt for every action. Private beta.",
     "ogImageAlt": "OpenLegion — AI Agent Framework & Platform",
     "ogTitle": "OpenLegion — AI Agent Framework & Platform",
@@ -379,39 +377,6 @@
     "securityOgDescription": "Policy-checked tool calls, a credential vault, deny-all sandbox egress, approvals for irreversible actions — and the claims we refuse to make.",
     "securityTwitterTitle": "Security — OpenLegion",
     "securityTwitterDescription": "Policy-checked tool calls, a credential vault, deny-all sandbox egress, approvals for irreversible actions — and the claims we refuse to make."
-  },
-  "moneyBackPage": {
-    "afterRefund": {
-      "heading": "What happens to your account after a refund",
-      "items": {
-        "0": "Your subscription is cancelled and the workspace returns to the Free plan. Your agents, threads, and memory stay where they are.",
-        "1": "Included credits granted with that subscription are reclaimed, consistent with the refund. Credit packs you purchased separately are untouched.",
-        "2": "You are not eligible to claim a second money-back refund on a future subscription. Future subscriptions are billed normally."
-      }
-    },
-    "covered": {
-      "heading": "What's covered",
-      "items": {
-        "0": "Your first subscription payment — the amount actually charged ($29 for Pro monthly, $99 for Team monthly).",
-        "1": "A full refund of that amount — no questions asked, no partial pro-ration."
-      }
-    },
-    "email": "support@openlegion.ai",
-    "howTo": {
-      "body": "Email {email} with your account email and the workspace name. Refunds are processed within 5 business days through Stripe, and the funds return to your original payment method.",
-      "heading": "How to request a refund"
-    },
-    "intro": "This guarantee applies once paid plans open; sign-up is by waitlist for now. We stand behind OpenLegion. If your first month isn't a fit for any reason, email {email} within 7 days of your first subscription payment and we'll refund the full amount you paid.",
-    "notCovered": {
-      "heading": "What's not covered",
-      "items": {
-        "0": "Credit packs bought separately (credits already spent are non-refundable; unused purchased credits stay on your account).",
-        "1": "Renewal billing after the first 7 days.",
-        "2": "Subscriptions used abusively (violating the acceptable use policy)."
-      }
-    },
-    "tagline": "Full refund on your first month, no questions asked.",
-    "title": "7-Day Money-Back Guarantee"
   },
   "nav": {
     "ariaLabel": "Main navigation",
@@ -976,7 +941,7 @@
     "text": "OpenLegion is a hosted platform for AI agent teams: you describe the work in one sentence, an assistant staffs it with agents that run per task, and anything that reaches outside your workspace stops for an approval card and leaves a receipt you can read."
   },
   "terms": {
-    "effectiveDate": "Effective date: September 17, 2026 · Last updated: September 17, 2026",
+    "effectiveDate": "Effective date: December 1, 2026 · Last updated: December 1, 2026",
     "section1": {
       "p1": "By accessing or using the OpenLegion website (openlegion.ai), the hosted AI agent platform, APIs, documentation, or any related services (collectively, the \"Service\"), you (\"Customer,\" \"you\") agree to be bound by these Terms of Service (\"Terms\"). If you do not agree, do not use the Service.",
       "p2": "If you are using the Service on behalf of an organization, you represent that you have authority to bind that organization, and \"you\" refers to that organization.",
@@ -1059,8 +1024,19 @@
       "title": "5. Acceptable Use"
     },
     "section6": {
-      "p1": "Certain features of the Service require payment. Subscription fees are stated on our pricing page and billed in advance on a recurring basis through our payment processor, Stripe. Usage of the Service is metered in credits; each plan includes a credit allowance that refreshes with the billing period and does not carry over, while credit packs purchased separately do not expire. Fees are non-refundable except where required by applicable law or under the money-back guarantee published on our website. We reserve the right to change pricing at any time with 30 days' notice; continued use after a price change constitutes acceptance of the new pricing.",
-      "p2": "Where you supply your own third-party credentials or accounts for use by agents, you are solely responsible for the costs and terms attached to them. OpenLegion is not liable for third-party charges you incur.",
+      "general": "6.1 General. Certain features of the Service require payment. Prices are stated in your account (and on our pricing page where published), in US dollars, and exclude taxes, which are added where the law requires. Payments are processed by Stripe. We may change prices with 30 days' notice; continued use after a change takes effect is acceptance of the new prices. Where you supply your own third-party credentials or accounts for agents to use, you are responsible for their costs and terms, and OpenLegion is not liable for third-party charges you incur.",
+      "plans": "6.2 Plans (the OpenLegion App). Plan fees are billed in advance on a recurring basis until you cancel. Each plan includes a credit allowance that refreshes with each billing period and does not carry over. Plan fees are non-refundable except where the law requires.",
+      "prepaid": {
+        "intro": "6.3 Prepaid balance (the OpenLegion Platform). Organizations that build on the Platform pay for usage from a prepaid balance of credits.",
+        "items": {
+          "0": "(a) Top-ups. You add to your balance by card. Purchased credits do not expire while your account is open. They have no cash value, cannot be transferred, and are not refunded except where the law requires.",
+          "1": "(b) Usage and fees. Agent usage (models, search, browser time and similar) is deducted from your balance at the prices shown in your account. A monthly platform fee per active customer workspace, as shown in your account before it applies, is deducted from your balance at the end of each month.",
+          "2": "(c) Auto-reload. When you top up by card, you can choose \"Top up and turn on auto-reload\". If you do, we save the card you pay with, and you authorize us to charge it the amount shown with that choice whenever your balance falls below the threshold shown with it. We never charge more than that amount per reload. You can turn auto-reload off or remove the card at any time in your account.",
+          "3": "(d) Declined payments and an empty balance. We do not extend credit. If a charge is declined, nothing is added to your balance. When your balance is empty, new agent runs are refused until you add credits, which may interrupt the service you offer your own users.",
+          "4": "(e) Refunds and disputes. If a top-up is refunded or disputed, the corresponding credits are removed from your balance. If the balance cannot cover them, we may pause further top-ups and live usage until the difference is settled.",
+          "5": "(f) Your own customers. OpenLegion charges only you. What you charge your users, and your terms with them, are your responsibility."
+        }
+      },
       "title": "6. Fees, Billing & Refunds"
     },
     "section7": {

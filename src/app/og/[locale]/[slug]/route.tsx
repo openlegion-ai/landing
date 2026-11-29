@@ -31,7 +31,6 @@ const STATIC_TITLE_KEYS: Record<string, string> = {
   faq: "faqTitle",
   terms: "termsTitle",
   privacy: "privacyTitle",
-  "money-back-guarantee": "moneyBackTitle",
   security: "securityTitle",
 };
 

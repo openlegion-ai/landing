@@ -95,7 +95,7 @@ Você herda tudo isso ao se cadastrar, não ao ler um guia de endurecimento e im
 
 ## Preços e Pelo Que Você Paga
 
-O Free é $0 com 1,000 créditos únicos e sem cartão; o Pro custa $29/mês com 10.000 créditos; o Team custa $99/mês com 35.000; o Enterprise começa em $1.500. O trabalho é medido em créditos de US$ 0,001 cada, e o custo exato de cada tarefa fica visível. Os créditos incluídos renovam todo mês; os pacotes de créditos comprados nunca expiram. A cobrança roda no Stripe, e uma página de garantia de reembolso define os termos. Compare os limites dos planos na [página de preços](/pricing).
+O Free é $0 com 1,000 créditos únicos e sem cartão; o Pro custa $29/mês com 10.000 créditos; o Team custa $99/mês com 35.000; o Enterprise começa em $1.500. O trabalho é medido em créditos de US$ 0,001 cada, e o custo exato de cada tarefa fica visível. Os créditos incluídos renovam todo mês; os pacotes de créditos comprados nunca expiram. A cobrança roda no Stripe. Compare os limites dos planos na [página de preços](/pricing).
 
 ## A Visão do OpenLegion
 

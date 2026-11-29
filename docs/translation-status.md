@@ -10,7 +10,7 @@ under `src/content/`. A page is "fully translated" when a file exists at
 `src/content/<locale>/<same-path>` for all 12
 translation locales.
 
-Nav/marketing pages (home, pricing, FAQ, terms, privacy, money-back, learn hub)
+Nav/marketing pages (home, pricing, FAQ, terms, privacy, learn hub)
 are translated via `messages/<locale>.json` and are complete across all
 locales; they are not tracked here.
 

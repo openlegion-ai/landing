@@ -86,7 +86,6 @@ const NAV_PAGES: { path: string; changeFrequency: SitemapEntry["changeFrequency"
   { path: "/faq", changeFrequency: "monthly", priority: 0.8 },
   { path: "/learn", changeFrequency: "weekly", priority: 0.85 },
   { path: "/security", changeFrequency: "monthly", priority: 0.7 },
-  { path: "/money-back-guarantee", changeFrequency: "yearly", priority: 0.4 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
 ];

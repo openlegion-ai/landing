@@ -17931,7 +17931,7 @@ You inherit these by signing up, not by reading a hardening guide and implementi
 
 ## Pricing and What You Pay For
 
-Free is $0 with 1,000 one-time credits and no card; Pro is $29/month with 10,000 credits; Team is $99/month with 35,000; Enterprise starts at $1,500. Work is metered in credits at $0.001 each, and the exact cost of each task is visible. Included credits refresh monthly; credit packs you buy never expire. Billing runs on Stripe, and a money-back guarantee page sets out the terms. Compare plan limits on the [pricing page](/pricing).
+Free is $0 with 1,000 one-time credits and no card; Pro is $29/month with 10,000 credits; Team is $99/month with 35,000; Enterprise starts at $1,500. Work is metered in credits at $0.001 each, and the exact cost of each task is visible. Included credits refresh monthly; credit packs you buy never expire. Billing runs on Stripe. Compare plan limits on the [pricing page](/pricing).
 
 ## OpenLegion's Take
 
