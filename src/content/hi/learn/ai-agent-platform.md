@@ -26,7 +26,7 @@ related:
 
 अधिकांश teams एक framework के साथ शुरू करती हैं। वे LangGraph nodes या CrewAI crews को एक साथ string करती हैं, एक demo को काम करवाती हैं, और फिर एक wall से टकराती हैं: containers कौन manage करता है? API keys कहाँ जाती हैं? एक rogue एजेंट को रात भर में $500 tokens में burn करने से क्या रोकता है?
 
-एक **AI एजेंट प्लेटफ़ॉर्म** आपके पहले एजेंट को लिखने से पहले उन प्रश्नों का उत्तर देता है। OpenLegion एक managed AI एजेंट प्लेटफ़ॉर्म है जो sandboxed task runs, vault में रखे credentials, प्रति-एजेंट credit budgets, और goal-and-task coordination (goals → tasks → एजेंट्स) ship करता है — सभी default रूप से enabled। यह एक hosted web app है: Google से sign in करें और शुरू करें। Install करने को कुछ नहीं है।
+एक **AI एजेंट प्लेटफ़ॉर्म** आपके पहले एजेंट को लिखने से पहले उन प्रश्नों का उत्तर देता है। OpenLegion एक managed AI एजेंट प्लेटफ़ॉर्म है जो sandboxed task runs, vault में रखे credentials, प्रति-एजेंट credit budgets, और goal-and-task coordination (goals → tasks → एजेंट्स) ship करता है — सभी default रूप से enabled। यह एक hosted web app है: आमंत्रित Google खाते से sign in करें और शुरू करें। Install करने को कुछ नहीं है।
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -38,7 +38,7 @@ related:
 - **Platform, framework नहीं** — OpenLegion runs, credentials, budgets, और approvals manage करता है। आप एजेंट logic manage करते हैं।
 - **Vault में रखे credentials** — Credentials model के बाहर inject होते हैं, जिसके पास सिर्फ़ एक handle रहता है। एजेंट्स कच्ची keys कभी नहीं देखते।
 - **प्रति task एक sandboxed run** — प्रत्येक task on demand चलता है और फिर रुक जाता है, इसलिए compromise करने के लिए कोई long-lived एजेंट process नहीं है, और एजेंट जो code लिखता है वह default पर बिना network access के चलता है।
-- **प्रति-एजेंट बजट enforcement** — हर एजेंट का अपना credit बजट होता है, $0.001 प्रति credit पर metered, automatic hard cutoff के साथ। कोई surprise bills नहीं।
+- **प्रति-एजेंट बजट enforcement** — हर एजेंट का अपना credit बजट होता है, क्रेडिट में metered, automatic hard cutoff के साथ। कोई surprise bills नहीं।
 - **Model presets** — प्रति एजेंट या प्रति workspace Smartest, Smart या Normal चुनें। आप कभी कोई provider wire up नहीं करते और न कोई key rotate करते हैं।
 - **Auditable goal-and-task coordination** — काम goals → tasks → एजेंट्स के रूप में organise होता है, एक assistant के साथ जो ज़रूरी teammates बनाता है। कोई "CEO एजेंट" अपारदर्शी decisions नहीं करता।
 - **अंतर्निहित tool set** — Web search और fetch, files, long-term memory, schedules, sandboxed code execution, और shareable deliverables। हर एजेंट के लिए available।
@@ -50,7 +50,7 @@ AI एजेंट frameworks और AI एजेंट platforms के बी�
 
 **Self-hosted frameworks** (LangGraph, CrewAI, AutoGen) आपको maximum control देते हैं। आप infrastructure के मालिक हैं। आप containers configure करते हैं। आप credential pipeline build करते हैं। यह तब काम करता है जब आपकी team के पास dedicated DevOps capacity और existing infrastructure है जिसके साथ एजेंट्स को deeply integrate करना है।
 
-**Managed AI एजेंट platforms** operational layer handle करते हैं ताकि आपकी team एजेंट logic पर focus करे। OpenLegion यहाँ बैठता है — लेकिन एक critical अंतर के साथ: इसके नीचे का engine PolyForm Perimeter License 1.0.1 के तहत source-available प्रकाशित है। आप उनके नीचे किसी black box के बिना platform-grade operations (run isolation, vaulting, budget controls) प्राप्त करते हैं।
+**Managed AI एजेंट platforms** operational layer handle करते हैं ताकि आपकी team एजेंट logic पर focus करे। V1 इंजन आर्काइव में है और इसका सोर्स कोड PolyForm Perimeter License 1.0.1 के तहत उपलब्ध है। मौजूदा App और Platform को OpenLegion होस्ट करता है।
 
 प्रश्न यह नहीं है कि कौन सा "better" है। यह है कि आपकी team को एजेंट security infrastructure पर engineering hours खर्च करने चाहिए या एजेंट्स पर ही।
 
@@ -72,7 +72,7 @@ AI एजेंट frameworks और AI एजेंट platforms के बी�
 
 अधिकांश managed AI platforms model choice को आपकी समस्या बना देते हैं: एक provider चुनें, एक key wire up करें, उसे rotate करें, बदलने पर फिर से tune करें। यह दो समस्याएँ बनाता है: cost opacity और provider lock-in।
 
-OpenLegion एक भिन्न approach लेता है। Models preset से चुने जाते हैं — Smartest, Smart या Normal — प्रति एजेंट या प्रति workspace, इसलिए wire up करने के लिए कोई provider नहीं और rotate करने के लिए कोई key नहीं। काम $0.001 प्रति credit पर metered है, और हर task की exact cost app में दिखती है।
+OpenLegion एक भिन्न approach लेता है। Models preset से चुने जाते हैं — Smartest, Smart या Normal — प्रति एजेंट या प्रति workspace, इसलिए wire up करने के लिए कोई provider नहीं और rotate करने के लिए कोई key नहीं। काम क्रेडिट में metered है, और हर task की exact cost app में दिखती है।
 
 यह तीन कारणों से मायने रखता है:
 
@@ -90,7 +90,7 @@ OpenLegion एक भिन्न approach लेता है। Models preset 
 
 ### तेज़ ship करने वाली Startup teams
 
-आपकी team 2–10 engineers की है। आपको इस sprint में production में एजेंट्स चाहिए, अगले quarter नहीं। कोई install नहीं है: OpenLegion एक hosted web app है, और आप Google से sign in करते हैं। Free $0 है, 1,000 one-time credits और बिना card, इसलिए sign up के मिनटों बाद आपका पहला एजेंट काम कर रहा होता है।
+OpenLegion इच्छुक पार्टनर को Platform की दरें सीधे बताता है। [Platform की क्विकस्टार्ट गाइड पढ़ें](https://platform.openlegion.ai/docs/quickstart).
 
 ### Enterprise सुरक्षा teams
 
@@ -105,7 +105,7 @@ OpenLegion एक भिन्न approach लेता है। Models preset 
 | **Cost controls** | Manual tracking, कोई hard limits नहीं | Automatic cutoff के साथ प्रति-एजेंट दैनिक/मासिक budgets |
 | **Orchestration** | अपनी खुद की routing logic code करें या LLM-आधारित routing का उपयोग करें | goal-and-task coordination (goals → tasks → एजेंट्स) — auditable |
 | **Observability** | LangSmith, Datadog, या custom logging integrate करें | Live streaming, cost charts, request traces के साथ अंतर्निहित dashboard |
-| **Multi-channel deployment** | प्रति channel integrations build करें | हर plan पर web chat, Pro से Telegram और webhooks, Team तथा उससे ऊपर Slack और inbound email |
+| **Multi-channel deployment** | प्रति channel integrations build करें | App में वेब चैट |
 | **Browser automation** | Playwright/Puppeteer configure करें, Chrome instances manage करें | Launch पर नहीं — एजेंट्स इसके बजाय अंतर्निहित search और fetch से live web पढ़ते हैं |
 | **Tool extensibility** | Custom integrations build करें या LangChain tools का उपयोग करें | अंतर्निहित — web search और fetch, files, memory, schedules, sandboxed code execution, shareable deliverables |
 | **एजेंट memory** | Custom RAG या state management build करें | Auto context management के साथ प्रति एजेंट persistent vector memory |
@@ -135,7 +135,7 @@ OpenLegion हर workspace को चार trust boundaries plus एक owner-
 
 **Policy engine (trusted)।** एक ही layer हर action को होने से पहले एक intent के रूप में check करती है और उसे एक receipt के रूप में record करती है जिसे owner पढ़ सके: tool call, delegation, approval, cost। यह goals और tasks का साझा record, credential vault, permission matrix और हर एजेंट का credit बजट रखती है। यह brain है — और यह एकमात्र component है जो आपके credentials को touch करता है।
 
-**Owner-या-admin decisions।** काम केवल तीन walls पर approval के लिए रुकता है: आपकी ओर से किसी third party तक पहुँचना, data delete करना, और untrusted content पर act करना। निर्णय app में एक owner या admin लेता है, कभी कोई एजेंट नहीं।
+टूल की सेटिंग और टेम्पलेट की नीतियाँ तय करती हैं कि किन कार्रवाइयों के लिए मंज़ूरी चाहिए। वर्कस्पेस में अधिकृत उपयोगकर्ता रुकी हुई कार्रवाई की समीक्षा करता है।
 
 **Internal-only control plane।** सबसे-restricted tier: administrative operations जैसे एजेंट बनाना, tool permissions देना और plans बदलना, एक ही admin API के माध्यम से जो एक workspace तक scoped है।
 
@@ -144,17 +144,17 @@ OpenLegion हर workspace को चार trust boundaries plus एक owner-
 ## शुरुआत
 
 ```text
-1. app.openlegion.ai पर Google से sign in करें — install करने को कुछ नहीं है।
+1. OpenLegion App का इस्तेमाल करने के लिए निमंत्रण चाहिए।
 2. Assistant को बताएँ कि आप क्या करवाना चाहते हैं; यह ज़रूरी एजेंट्स बना देता है।
 3. किसी third party तक पहुँचने वाले पहले action को approve करें, फिर receipts पढ़ें।
 ```
 
-Free $0 है, 1,000 one-time credits और बिना card। Pro $29/month है, 10,000 के साथ।
+[OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। OpenLegion इच्छुक पार्टनर को [Platform](/pricing) की दरें सीधे बताता है।
 
 ## CTA
 
 **Secure एजेंट्स deploy करने के लिए तैयार हैं?**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai)
+[Platform की क्विकस्टार्ट गाइड पढ़ें](https://platform.openlegion.ai/docs/quickstart) | [V1 इंजन के दस्तावेज़ (आर्काइव)](https://docs.openlegion.ai)
 
 ---
 
@@ -176,11 +176,11 @@ Production के लिए सबसे अच्छा AI एजेंट प�
 
 ### क्या मैं अपनी खुद की API keys के साथ AI एजेंट्स host कर सकता हूँ?
 
-नहीं, और आपको ज़रूरत भी नहीं। Model access शामिल है: प्रति एजेंट या प्रति workspace एक preset चुनें — Smartest, Smart या Normal — और OpenLegion provider संभालता है। काम $0.001 प्रति credit पर metered है, इसलिए आप हर task की exact cost देखते हैं। Free $0 है, 1,000 one-time credits और बिना card।
+नहीं, और आपको ज़रूरत भी नहीं। Model access शामिल है: प्रति एजेंट या प्रति workspace एक preset चुनें — Smartest, Smart या Normal — और OpenLegion provider संभालता है। Platform उपयोग को क्रेडिट में मापता है और हर ग्राहक के वर्कस्पेस के लिए खर्च की सीमा तय करने देता है।
 
 ### Managed बनाम self-hosted AI एजेंट्स: अंतर क्या है?
 
-Managed AI एजेंट platforms आपके लिए provisioning, credential vaulting, cost controls, और observability handle करते हैं। Self-hosted का अर्थ है आप एक framework (LangGraph, CrewAI, AutoGen) को अपने स्वयं के infrastructure पर deploy करते हैं और इन operational layers को खुद build करते हैं। Managed production तक faster है और कम DevOps investment की आवश्यकता है। Self-hosted maximum infrastructure control देता है। OpenLegion managed है: आप Google से sign in करके शुरू करते हैं, और नीचे का engine PolyForm Perimeter License 1.0.1 के तहत source-available प्रकाशित है।
+Managed AI एजेंट platforms आपके लिए provisioning, credential vaulting, cost controls, और observability handle करते हैं। Self-hosted का अर्थ है आप एक framework (LangGraph, CrewAI, AutoGen) को अपने स्वयं के infrastructure पर deploy करते हैं और इन operational layers को खुद build करते हैं। Managed production तक faster है और कम DevOps investment की आवश्यकता है। Self-hosted maximum infrastructure control देता है। V1 इंजन आर्काइव में है और इसका सोर्स कोड PolyForm Perimeter License 1.0.1 के तहत उपलब्ध है। मौजूदा App और Platform को OpenLegion होस्ट करता है।
 
 ### OpenLegion अन्य AI एजेंट platforms से कैसे तुलना करता है?
 
@@ -188,11 +188,11 @@ OpenLegion security-first architecture पर differentiate करता है�
 
 ### OpenLegion कौन सी license उपयोग करता है?
 
-OpenLegion engine PolyForm Perimeter License 1.0.1 के तहत [GitHub](https://github.com/openlegion-ai/openlegion) पर source-available प्रकाशित है। Hosted प्लेटफ़ॉर्म proprietary है, और वहीं teams बिना खुद कोई infrastructure manage किए एजेंट्स चलाती हैं।
+आर्काइव किए गए V1 इंजन का सोर्स कोड [GitHub](https://github.com/openlegion-ai/openlegion) पर PolyForm Perimeter License 1.0.1 के तहत उपलब्ध है।
 
 ### मैं अपना पहला एजेंट कितनी जल्दी deploy कर सकता हूँ?
 
-मिनटों में, बिना कुछ install किए। Google से sign in करें, assistant को बताएँ कि आप क्या करवाना चाहते हैं, और यह ज़रूरी एजेंट्स बना देता है। Free $0 है, 1,000 one-time credits और बिना card, इसलिए sign in और आपके पहले task के बीच कुछ नहीं आता।
+[OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। चैट में असिस्टेंट से ड्राफ़्ट माँगें और उसकी दी हुई फ़ाइल की समीक्षा करें।
 
 ---
 

@@ -201,7 +201,7 @@ OpenLegion does not expose model providers directly: you pick a preset — Smart
 
 Grok 4's native tool use and real-time X data access make it a capable foundation for social signal agents, coding workflows, and research pipelines that require live information retrieval. The architecture decision that matters most is not model selection — it is credential isolation and audit logging at the pipeline layer.
 
-On OpenLegion every action is an intent checked by one policy engine before it happens, and credentials live in a vault, injected outside the model, which only ever holds a handle. Every tool call is recorded as a receipt. Acting on untrusted content — retrieved X posts included — is one of the three walls where work stops for an owner's approval.
+On OpenLegion every action is an intent checked by one policy engine before it happens, and credentials live in a vault, injected outside the model, which only ever holds a handle. Every tool call is recorded as a receipt. Tools and template policies determine which actions need approval.
 
 To start building on OpenLegion: sign in with Google, pick the model preset each agent should run on, and let the policy engine handle the isolation. See [AI agent orchestration and tool-use pipeline design](/learn/ai-agent-orchestration) for the full pipeline architecture guide, or review the [prompt injection and credential isolation in AI agent deployments](/learn/ai-agent-security) guide for the security model.
 

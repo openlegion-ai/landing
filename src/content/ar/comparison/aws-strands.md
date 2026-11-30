@@ -50,10 +50,10 @@ OpenLegion هو [منصة وكلاء ذكاء اصطناعي](/learn/ai-agent-pl
 | **التنسيق** | تنسيق قائم على الأهداف والمهام (أهداف ← مهام ← وكلاء) | مدفوع بالنموذج (يقرر LLM ترتيب الأدوات والتدفق) |
 | **تعدد الوكلاء** | مساعد يُنشئ الزملاء الذين يحتاجهم ويفوّض إليهم | الوكلاء كأدوات، تسليمات، أسراب، رسوم بيانية |
 | **دعم LLM** | إعدادات نماذج مسبقة: الأذكى وذكي وعادي | Bedrock، Anthropic، OpenAI، Gemini، Llama، Ollama، LiteLLM، llama.cpp |
-| **النشر** | تطبيق ويب مُستضاف؛ سجّل الدخول عبر Google | AgentCore Runtime (Lambda، Fargate، EC2) أو استضافة ذاتية |
+| **النشر** | تطبيق ويب مُستضاف؛ سجّل الدخول عبر حساب Google المدعو | AgentCore Runtime (Lambda، Fargate، EC2) أو استضافة ذاتية |
 | **الاعتماديات** | لا شيء؛ لا شيء لتثبيته | حزمة strands-agents + خدمات AWS اختيارية |
 | **نجوم GitHub** | المحرّك منشور بمصدر متاح | ~5,100 |
-| **الترخيص** | المحرّك PolyForm Perimeter 1.0.1؛ المنصة مملوكة | Apache 2.0 |
+| **الترخيص** | المحرّك V1 المؤرشف (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **الأفضل لـ** | فرق إنتاج تتطلب حوكمة تضع الأمان أولاً | فرق AWS تحتاج إلى وكلاء مدفوعين بالنموذج مع نشر بلا خادم |
 
 ## فروق البنية
@@ -86,7 +86,7 @@ OpenLegion هو [منصة وكلاء ذكاء اصطناعي](/learn/ai-agent-pl
 
 ## متى تختار OpenLegion
 
-**لا تحتاج إلى تثبيت أي شيء.** يعمل Strands خارج AWS لكنه يفقد AgentCore وIAM والبنية التحتية المُدارة. OpenLegion تطبيق ويب مُستضاف: سجّل الدخول عبر Google وابدأ.
+**لا تحتاج إلى تثبيت أي شيء.** يعمل Strands خارج AWS لكنه يفقد AgentCore وIAM والبنية التحتية المُدارة. OpenLegion تطبيق ويب مُستضاف: سجّل الدخول عبر حساب Google المدعو وابدأ.
 
 **تحتاج إلى سجل قابل للتدقيق لما جرى تنفيذه.** يعني نهج Strands المدفوع بالنموذج أن LLM يقرر تدفق التنفيذ في وقت التشغيل. يجعل هذا التدقيق الثابت صعباً. يسجّل OpenLegion كل استدعاء أداة وكل تفويض وكل موافقة كإيصال يمكن للمالك قراءته.
 
@@ -109,7 +109,7 @@ AWS Strands لديه تكامل AWS، ومرونة مدفوعة بالنموذج
 ## دعوة لاتخاذ إجراء
 
 **تحتاج إلى أمان بمستوى إنتاج لفريق وكلائك؟**
-[ابدأ الآن](https://app.openlegion.ai) | [اقرأ التوثيق](https://docs.openlegion.ai)
+[دليل البدء السريع لمنصة OpenLegion](https://platform.openlegion.ai/docs/quickstart) | [وثائق المحرّك V1 المؤرشفة](https://docs.openlegion.ai)
 
 ---
 
@@ -139,7 +139,7 @@ AWS Strands Agents SDK يدعم Amazon Q Developer وAWS Glue، مما يوفّ�
 
 ### كيف تقارَن تسعير Strands بـ OpenLegion؟
 
-Strands مجاني (Apache 2.0). تنطبق تكاليف خدمات AWS: تسعير Bedrock لكل رمز، وحساب AgentCore Runtime، وبنية Lambda/Fargate/EC2 التحتية. محرّك OpenLegion متوفر المصدر (PolyForm Perimeter License 1.0.1)؛ والمنصة المُستضافة مجانية للبدء بـ 1,000 رصيد، ثم $29 شهريًا لخطة Pro.
+Strands مجاني (Apache 2.0). تنطبق تكاليف خدمات AWS: تسعير Bedrock لكل رمز، وحساب AgentCore Runtime، وبنية Lambda/Fargate/EC2 التحتية. المحرّك V1 مؤرشف، وشفرته متاحة بموجب ترخيص PolyForm Perimeter License 1.0.1. تستضيف OpenLegion كلاً من App وPlatform الحاليين. يتطلب الوصول إلى [OpenLegion App](/app) دعوة. تشارك OpenLegion أسعار [Platform](/pricing) مباشرةً مع الشركاء المهتمين.
 
 ---
 

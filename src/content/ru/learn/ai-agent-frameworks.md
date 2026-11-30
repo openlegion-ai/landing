@@ -49,7 +49,7 @@ related:
 
 | | OpenLegion | OpenClaw | LangGraph | CrewAI | AutoGen | Semantic Kernel |
 |---|---|---|---|---|---|---|
-| **Тип** | Платформа (PolyForm Perimeter License 1.0.1) | Agent OS (open source) | Framework + Platform | Framework + Platform | Framework | Enterprise SDK |
+| **Тип** | Архивный движок V1 (PolyForm Perimeter 1.0.1) | Agent OS (open source) | Framework + Platform | Framework + Platform | Framework | Enterprise SDK |
 | **Хостинг** | Hosted веб-приложение — устанавливать нечего | Self-hosted или cloud | Self-hosted или LangSmith | Self-hosted или CrewAI AMP | Self-hosted | Self-hosted (интеграция с Azure) |
 | **Изоляция агентов** | Изолированный запуск для каждой задачи (всегда включён) | Docker-контейнер (опционально, требует Docker-сокет) | Не встроена | Docker только для CodeInterpreter | Docker для исполнения кода | Не встроена (embedded SDK) |
 | **Управление учётными данными** | Vault учётных данных — подстановка вне модели | Secret Registry с маскировкой | Переменные окружения | Переменные окружения | Переменные окружения | Интеграция Azure Key Vault |
@@ -58,7 +58,7 @@ related:
 | **Основной язык** | Никакого — агенты настраиваются в веб-приложении | Python | Python, JavaScript | Python | Python, .NET | .NET, Python, Java |
 | **Поддержка LLM** | Пресеты Smartest, Smart и Normal | 100+ через LiteLLM | Любой через LangChain | Любой через LiteLLM | Любой через конфиг | Azure OpenAI + другие |
 | **GitHub-звёзды** | ~40 | ~67,300 | ~25,200 | ~33,400 | ~54,400 | ~26,900 |
-| **Лицензия** | PolyForm Perimeter License 1.0.1 | MIT (core) | MIT | MIT (core) | MIT | MIT |
+| **Лицензия** | Архивный движок V1 (PolyForm Perimeter 1.0.1) | MIT (core) | MIT | MIT (core) | MIT | MIT |
 | **Лучше всего для** | Production с security-first требованиями | AI-driven разработки ПО | Сложных stateful workflow | Быстрого прототипирования, role-based команд | Исследований, экосистемы Microsoft | .NET-предприятий, Azure-шопов |
 
 ## Когда выбирать каждый фреймворк
@@ -116,7 +116,7 @@ Trade-off: Semantic Kernel — это SDK, а не отдельная платф
 | Принуждение бюджета | Вы строите | Встроено (на агента) | Не включено | Не включено |
 | Наблюдаемость | Вы интегрируете | Встроенный дашборд | Встроена (tracing, evaluation) | Встроена (enterprise) |
 | Мульти-канальное развёртывание | Вы строите | Встроено (4 канала + webhooks) | Не включено | Не включено |
-| Цены | Бесплатно (+ расходы на инфру) | Бесплатно $0 · Pro $29/мес · Team $99/мес | Бесплатно–$39/место/мес + использование | Бесплатно–$25/мес + enterprise |
+| Цены | Бесплатно (+ расходы на инфру) | Доступ к [OpenLegion App](/app) предоставляется по приглашению. OpenLegion сообщает тарифы [Platform](/pricing) потенциальным партнёрам напрямую. | Бесплатно–$39/место/мес + использование | Бесплатно–$25/мес + enterprise |
 
 Для команд, оценивающих топ AI-агентных фреймворков, честный ответ: если безопасность и governance — ваши главные приоритеты, OpenLegion построен именно для этого. Если зрелость экосистемы и размер сообщества важнее всего, у LangGraph и CrewAI значительные преимущества. Если вы в экосистеме Microsoft, Semantic Kernel (или новый Microsoft Agent Framework) — естественный выбор.
 
@@ -135,7 +135,7 @@ Trade-off: Semantic Kernel — это SDK, а не отдельная платф
 ## CTA
 
 **Нужна production-уровневая безопасность для вашей команды агентов?**
-[Начать](https://app.openlegion.ai) | [Документация](https://docs.openlegion.ai)
+[Руководство по быстрому старту с Platform](https://platform.openlegion.ai/docs/quickstart) | [Документация движка V1 (архив)](https://docs.openlegion.ai)
 
 ---
 
@@ -157,7 +157,7 @@ AI-агентные фреймворки отличаются по пяти кл
 
 ### Open source vs managed AI-агентные платформы: в чём разница?
 
-Open-source AI-агентные фреймворки (LangGraph core, CrewAI open source, AutoGen) предоставляют логику агентов — инфраструктуру строите вы. Managed [AI-агентные платформы](/learn/ai-agent-platform) добавляют операционные слои: provisioning контейнеров, vault учётных данных, отслеживание расходов, наблюдаемость. OpenLegion преодолевает этот разрыв: движок опубликован как source-available под PolyForm Perimeter License 1.0.1, а hosted-платформа запускает его за вас. LangSmith и CrewAI AMP — платные managed-слои поверх своих open-source фреймворков.
+Open-source AI-агентные фреймворки (LangGraph core, CrewAI open source, AutoGen) предоставляют логику агентов — инфраструктуру строите вы. Managed [AI-агентные платформы](/learn/ai-agent-platform) добавляют операционные слои: provisioning контейнеров, vault учётных данных, отслеживание расходов, наблюдаемость. Движок V1 перенесён в архив. Его исходный код доступен по лицензии PolyForm Perimeter License 1.0.1. Текущие App и Platform работают на инфраструктуре OpenLegion.
 
 ### Где находится OpenLegion vs OpenClaw/LangGraph/CrewAI/AutoGen?
 

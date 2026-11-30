@@ -41,7 +41,7 @@ Autocomplete suggests the next line. AI coding agents finish the ticket. They ar
 - A coding assistant augments a human in the editor. A coding agent runs the loop on its own toward a defined task.
 - The exciting capability and the dangerous one are the same: executing code and holding repo credentials. Isolation is not optional.
 - OpenLegion's assistant creates the team the work needs - a PM, an Engineer, and a Reviewer agent - each with its own budget.
-- The engine is source-available under PolyForm Perimeter License 1.0.1, and the hosted platform runs the agents, so there is nothing to install.
+- The archived V1 engine is available under the PolyForm Perimeter License 1.0.1. OpenLegion runs the current App and Platform as hosted services.
 
 ## What a Coding Agent Actually Does
 
@@ -101,7 +101,7 @@ The race to ship "autonomous software engineers" keeps burying the unglamorous t
 ## CTA
 
 **Deploy a secure AI coding agent team.**
-[Get Started](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai) | [See how it compares](/comparison)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai) | [See how it compares](/comparison)
 
 ---
 
@@ -127,8 +127,8 @@ Yes. In OpenLegion an assistant creates a PM agent, an Engineer agent, and a Rev
 
 ### Can I run AI coding agents on my own infrastructure?
 
-Not at launch. OpenLegion is a hosted web app: you sign in with Google and there is nothing to install. The separately published engine is source-available under PolyForm Perimeter License 1.0.1, but the platform that runs the agents is hosted and proprietary. Code an agent writes runs in a sandbox with no network access by default, and repository credentials stay in the vault.
+Not at launch. OpenLegion is a hosted web app: you sign in with an invited Google account and there is nothing to install. The archived V1 engine is available under the PolyForm Perimeter License 1.0.1. OpenLegion runs the current App and Platform as hosted services.
 
 ### What does it cost to run AI coding agents?
 
-OpenLegion meters work in credits at $0.001 each, and the exact cost of each task is visible. Models are chosen by preset - Smartest, Smart or Normal - so there are no provider keys to manage. Every agent carries its own budget, which stops a stuck agent from running up an unbounded bill. Free is $0 with 1,000 one-time credits and no card; Pro is $29/month with 10,000 credits; Team is $99/month with 35,000.
+Models are chosen by preset - Smartest, Smart or Normal - so there are no provider keys to manage. Every agent carries its own budget, which stops a stuck agent from running up an unbounded bill. The Platform meters usage in credits and supports spending caps per customer workspace. OpenLegion shares Platform pricing with prospective partners.

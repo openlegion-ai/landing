@@ -134,7 +134,7 @@ OpenLegion ships no browser automation at launch, and the code an agent writes r
 
 **Vault-held credentials.** Authentication credentials are never placed in the agent's context window or passed as environment variables into a run. They live in a vault and are injected outside the model, which only ever holds a handle. A successful prompt injection on retrieved content finds no credentials to steal in the agent's accessible memory.
 
-**Approvals before acting on untrusted content.** Work stops for an owner's approval at three walls only: reaching a third party on your behalf, deleting data, and acting on untrusted content. An agent that has read an untrusted page cannot act on what it says until an owner or admin decides in the app.
+Tools and template policies determine which actions need approval. An agent that has read an untrusted page cannot act on what it says until an owner or admin decides in the app.
 ## Browser Agent Architecture Patterns
 
 ### Headless vs. headed: when each matters
@@ -184,7 +184,7 @@ OpenLegion works this way for every authenticated tool an agent uses: credential
 | **Container sandboxing** | Sandboxed task run, no network by default | None — runs in host process | None | Cloud sandbox (Browserbase infra) |
 | **LLM provider support** | Smartest, Smart and Normal presets | OpenAI, Anthropic, Google, compatible | Any (manual integration) | OpenAI, Anthropic |
 | **GitHub stars** | — | 96,282 (May 2026) | N/A (Playwright: 69K+) | ~9,000 |
-| **License** | PolyForm Perimeter 1.0.1 (engine) | MIT | Apache 2.0 | MIT |
+| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | MIT | Apache 2.0 | MIT |
 
 ## When to Use Browser Agents (and When Not To)
 

@@ -58,7 +58,7 @@ OpenLegion — hosted security-first [AI-агентная платформа](/l
 | **Корпоративные функции** | Встроены: изоляция, vault, бюджеты, audit-логи | Filters (function invocation, prompt render, auto function), Copilot integration |
 | **Облачная интеграция** | Hosted, своё облако не нужно | Глубокая Azure-интеграция (Key Vault, Managed Identity, Entra ID) |
 | **GitHub-звёзды** | Не публикуется | ~27,300 |
-| **Лицензия** | Движок: PolyForm Perimeter License 1.0.1 | MIT |
+| **Лицензия** | Архивный движок V1 (PolyForm Perimeter 1.0.1) | MIT |
 | **Лучше всего для** | Production-команд, требующих security-first governance | Корпоративных Microsoft-команд, строящих Copilot extensions |
 
 ## Архитектурные различия
@@ -97,7 +97,7 @@ OpenLegion ставит единый движок политик перед ка
 
 **Вы хотите избежать риска миграции платформы.** SK входит в режим поддержки. Миграция на Microsoft Agent Framework вводит API-изменения. OpenLegion активно развивается без запланированной депрекации.
 
-**Вы не хотите управлять инфраструктурой.** OpenLegion — hosted веб-приложение: вход через Google, и можно начинать. SK оптимизирован для Azure и теряет значительную функциональность вне экосистемы Microsoft.
+**Вы не хотите управлять инфраструктурой.** OpenLegion — hosted веб-приложение: вход через приглашённый аккаунт Google, и можно начинать. SK оптимизирован для Azure и теряет значительную функциональность вне экосистемы Microsoft.
 
 Используйте свои LLM API-ключи. Никакой наценки на использование моделей.
 
@@ -112,7 +112,7 @@ OpenLegion ставит единый движок политик перед ка
 ## CTA
 
 **Нужна production-уровневая безопасность для вашей команды агентов?**
-[Начать](https://app.openlegion.ai) | [Документация](https://docs.openlegion.ai)
+[Руководство по быстрому старту с Platform](https://platform.openlegion.ai/docs/quickstart) | [Документация движка V1 (архив)](https://docs.openlegion.ai)
 
 ---
 

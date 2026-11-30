@@ -106,7 +106,7 @@ Cette distinction a des implications directes en matière de sécurité. Dans un
 
 Les résultats d'outils constituent le vecteur d'injection principal dans les workflows agentiques. OWASP LLM02 (Injection de prompt) est le risque principal pour les applications LLM dans le Top 10 2025. Pour les workflows agentiques, le risque est amplifié car les agents disposent d'un accès aux outils, une instruction injectée peut donc causer des actions réelles.
 
-OpenLegion traite le fait d'agir sur du contenu non fiable comme l'une des trois barrières où le travail s'arrête pour l'approbation du propriétaire, plus une exécution en bac à sable pour limiter le rayon d'impact de toute injection réussie.
+Les outils et les règles du modèle d’agent déterminent quelles actions nécessitent une approbation.
 
 ### Menace 2 : Amplification des appels d'outils
 

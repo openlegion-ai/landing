@@ -54,7 +54,7 @@ PicoClaw et OpenLegion occupent des extrémités opposées du spectre de déploi
 | **Capable hors ligne** | Non (LLM cloud requis) | Oui (modèle compagnon PicoLM 1B) |
 | **Canaux de messagerie** | Web, Telegram, Slack, e-mail, webhooks | 8+ (Telegram, Discord, QQ, DingTalk, LINE, etc.) |
 | **Étoiles GitHub** | s/o (plateforme hébergée) | ~20 000-21 000 |
-| **Licence** | PolyForm Perimeter License 1.0.1 | MIT |
+| **Licence** | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | MIT |
 | **CVE connues** | Hébergé, corrigé de façon centralisée | 0 CVE formelle ; plusieurs lacunes de sécurité documentées |
 | **Fabricant** | Indépendant | Entreprise de matériel embarqué |
 | **Code généré par IA** | Non | Affirmation de 95 % généré par IA |
@@ -149,7 +149,7 @@ OpenLegion adresse chaque élément du framework de sécurité manquant de PicoC
 
 **PicoClaw** se compile en un binaire unique de ~8 Mo qui s'exécute sur tout système RISC-V, ARM64 ou x86_64. Aucune dépendance runtime. Le mode passerelle gère les webhooks. L'opération hors ligne est possible avec PicoLM. L'empreinte de déploiement est la plus petite de tout framework d'agents.
 
-**OpenLegion** n'est pas un binaire que vous déployez. Il ne peut pas fonctionner sur des cartes RISC-V à 10 $. La plateforme hébergée est en ligne et n'exige rien de tout cela : connectez-vous avec Google, démarrez gratuitement avec 1,000 crédits et sans carte bancaire, ou passez à Pro pour $29/mois. Fonctionner à l'intérieur de la plateforme exclut le matériel périphérique mais permet l'isolation de sécurité qui manque à PicoClaw.
+**OpenLegion** n'est pas un binaire que vous déployez. Il ne peut pas fonctionner sur des cartes RISC-V à 10 $. L’accès à [OpenLegion App](/app) se fait sur invitation. OpenLegion communique les tarifs de la [Platform](/pricing) aux partenaires intéressés. Fonctionner à l'intérieur de la plateforme exclut le matériel périphérique mais permet l'isolation de sécurité qui manque à PicoClaw.
 
 ## Pour qui c'est
 
@@ -170,7 +170,7 @@ Pour le paysage complet, consultez notre [comparaison des frameworks d'agents IA
 ## CTA
 
 **Infrastructure de sécurité pour les équipes d'agents traitant de vrais identifiants.**
-[Commencer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
+[Guide de démarrage de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentation du moteur V1 (archivée)](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
 
 ---
 

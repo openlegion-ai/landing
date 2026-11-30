@@ -41,7 +41,7 @@ PydanticAI 대안 검색은 세 가지 프로덕션 문제에 집중됩니다. �
 
 | 차원 | OpenLegion | PydanticAI |
 |---|---|---|
-| **유형** | 호스팅 실행 플랫폼 (엔진 PolyForm Perimeter 1.0.1) | 에이전트 라이브러리 (MIT) |
+| **유형** | 보관된 V1 엔진 (PolyForm Perimeter 1.0.1) | 에이전트 라이브러리 (MIT) |
 | **자격증명 모델** | 볼트 보관 — 모델은 핸들만 보유 | RunContext를 통한 주입 — 키가 프로세스 메모리에 |
 | **에이전트 격리** | 모든 작업마다 샌드박스 실행, 기본 네트워크 차단 | 공유 Python 프로세스; 컨테이너 격리 없음 |
 | **예산 제어** | 하드 컷오프가 있는 에이전트별 크레딧 예산 | 없음 — 사후적 result.usage() 보고만 |
@@ -51,7 +51,7 @@ PydanticAI 대안 검색은 세 가지 프로덕션 문제에 집중됩니다. �
 | **그래프/워크플로우** | 목표·작업 기반 조정 | pydantic_graph (v2 재작성 진행 중, PR #5465) |
 | **알려진 CVE** | 공개된 것 없음 | 0 |
 | **GitHub 스타** | 엔진 소스 공개 | ~17,362 |
-| **라이선스** | 엔진 PolyForm Perimeter 1.0.1; 플랫폼은 독점 | MIT |
+| **라이선스** | 보관된 V1 엔진 (PolyForm Perimeter 1.0.1) | MIT |
 
 ## OpenLegion의 관점
 
@@ -77,7 +77,7 @@ PydanticAI는 자신이 하는 일을 진정으로 잘합니다. LLM 출력에 �
 
 **PydanticAI**는 실행 완료 후 토큰 및 요청 횟수를 반환하는 result.usage()를 제공합니다. 비용 임계값을 초과하는 에이전트를 자동으로 중지하는 메커니즘 없이 사후적 보고만 합니다.
 
-**OpenLegion**은 자동 하드 컷오프와 함께 모든 에이전트에 개당 $0.001인 크레딧으로 계량되는 자체 예산을 부여합니다.
+**OpenLegion**은 자동 하드 컷오프와 함께 모든 에이전트에 크레딧으로 계량되는 자체 예산을 부여합니다.
 
 ## PydanticAI가 잘하는 것
 
@@ -118,7 +118,7 @@ OpenLegion은 PydanticAI 개발자들이 처음부터 조립하는 실행 계층
 ## 행동 촉구
 
 **프로덕션 보안을 내장 — 나중에 와이어링하지 않음.**
-[시작하기](https://app.openlegion.ai) | [문서 읽기](https://docs.openlegion.ai) | [모든 비교 보기](/comparison)
+[Platform 빠른 시작 가이드](https://platform.openlegion.ai/docs/quickstart) | [V1 엔진 문서(보관됨)](https://docs.openlegion.ai) | [모든 비교 보기](/comparison)
 
 ---
 

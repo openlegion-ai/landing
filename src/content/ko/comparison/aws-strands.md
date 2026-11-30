@@ -50,10 +50,10 @@ OpenLegion은 클라우드 인프라 통합보다 작업별 샌드박스 실행,
 | **오케스트레이션** | 목표·작업 기반 조율 (목표 → 태스크 → 에이전트) | 모델 주도 (LLM이 도구 순서와 흐름 결정) |
 | **멀티 에이전트** | 필요한 팀원을 스스로 만들어 위임하는 어시스턴트 | 도구로서의 에이전트, 핸드오프, 스웜, 그래프 |
 | **LLM 지원** | Smartest, Smart, Normal 모델 프리셋 | Bedrock, Anthropic, OpenAI, Gemini, Llama, Ollama, LiteLLM, llama.cpp |
-| **배포** | 호스팅 웹 앱; Google로 로그인 | AgentCore Runtime (Lambda, Fargate, EC2) 또는 셀프 호스팅 |
+| **배포** | 호스팅 웹 앱; 초대받은 Google 계정으로 로그인 | AgentCore Runtime (Lambda, Fargate, EC2) 또는 셀프 호스팅 |
 | **종속성** | 없음; 설치할 것 없음 | strands-agents 패키지 + 선택적 AWS 서비스 |
 | **GitHub 스타** | 엔진은 소스 공개로 게시 | ~5,100 |
-| **라이선스** | 엔진 PolyForm Perimeter 1.0.1; 플랫폼은 독점 | Apache 2.0 |
+| **라이선스** | 보관된 V1 엔진 (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **적합 대상** | 보안 우선 거버넌스가 필요한 프로덕션 팀 | 서버리스 배포가 있는 모델 주도 에이전트가 필요한 AWS 팀 |
 
 ## 아키텍처 차이
@@ -86,7 +86,7 @@ OpenLegion은 모든 행동 앞에 단일 정책 엔진을 둡니다: 각 작업
 
 ## OpenLegion을 선택해야 할 때
 
-**설치할 것이 전혀 없어야 하는 경우.** Strands는 AWS 밖에서 작동하지만 AgentCore, IAM, 매니지드 인프라를 잃습니다. OpenLegion은 호스팅 웹 앱입니다: Google로 로그인하면 바로 시작됩니다.
+**설치할 것이 전혀 없어야 하는 경우.** Strands는 AWS 밖에서 작동하지만 AgentCore, IAM, 매니지드 인프라를 잃습니다. OpenLegion은 호스팅 웹 앱입니다: 초대받은 Google 계정으로 로그인하면 바로 시작됩니다.
 
 **무엇이 실행되었는지에 대한 감사 가능한 기록이 필요한 경우.** Strands의 모델 주도 접근 방식은 LLM이 런타임에 실행 흐름을 결정함을 의미합니다. 이는 정적 감사를 어렵게 만듭니다. OpenLegion은 모든 도구 호출, 위임, 승인을 소유자가 읽을 수 있는 영수증으로 기록합니다.
 
@@ -109,7 +109,7 @@ AWS에서 구축 중이며 서버리스 배포가 있는 모델 주도 에이전
 ## CTA
 
 **에이전트 팀을 위한 프로덕션급 보안이 필요하십니까?**
-[지금 시작하기](https://app.openlegion.ai) | [문서 보기](https://docs.openlegion.ai)
+[Platform 빠른 시작 가이드](https://platform.openlegion.ai/docs/quickstart) | [V1 엔진 문서(보관됨)](https://docs.openlegion.ai)
 
 ---
 
@@ -139,7 +139,7 @@ AWS Strands Agents SDK가 Amazon Q Developer와 AWS Glue를 구동하여 대규�
 
 ### Strands 가격은 OpenLegion과 어떻게 비교됩니까?
 
-Strands는 무료입니다(Apache 2.0). AWS 서비스 비용이 적용됩니다: Bedrock 토큰당 가격, AgentCore Runtime 컴퓨팅, Lambda/Fargate/EC2 인프라. OpenLegion의 엔진은 소스 공개(PolyForm Perimeter License 1.0.1)이며, 호스팅 플랫폼은 1,000 크레딧으로 무료로 시작한 뒤 Pro는 $29/월입니다.
+Strands는 무료입니다(Apache 2.0). AWS 서비스 비용이 적용됩니다: Bedrock 토큰당 가격, AgentCore Runtime 컴퓨팅, Lambda/Fargate/EC2 인프라. 보관된 V1 엔진의 소스 코드는 PolyForm Perimeter License 1.0.1로 공개되어 있습니다. 현재 App과 Platform은 OpenLegion이 호스팅합니다. [OpenLegion App](/app)은 초대를 받아야 이용할 수 있습니다. OpenLegion은 도입을 검토하는 파트너에게 [Platform](/pricing) 요금을 개별 안내합니다.
 
 ---
 

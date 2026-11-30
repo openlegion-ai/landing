@@ -52,7 +52,7 @@ OpenLegionは、クラウドエコシステムの幅広さよりもタスクご�
 | **展開** | ホスト型Webアプリ、インストール不要 | Vertex AI Agent Engine Runtimeまたはセルフホスト |
 | **依存関係** | なし、ブラウザでGoogleサインイン | Google Cloud SDK + ADKパッケージ |
 | **GitHubスター** | 該当なし | 約17,600 |
-| **ライセンス** | PolyForm Perimeter License 1.0.1 | Apache 2.0 |
+| **ライセンス** | アーカイブされた V1 エンジン (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **適した用途** | セキュリティ最優先のガバナンスを必要とする本番チーム | A2A相互運用性を必要とするGoogle Cloudチーム |
 
 ## アーキテクチャの違い
@@ -83,7 +83,7 @@ OpenLegionはすべてのアクションの前段に単一のポリシーエン�
 
 ## OpenLegionを選ぶ場合
 
-**インフラを一切持ちたくない場合。** ADKはGoogle Cloudに最適化されています。GCP外で動かすことはマネージドサンドボックス、Secret Manager、Agent Engineを失うことを意味します。OpenLegionはホスト型Webアプリです：Googleでサインインして始めるだけで、インストールするものはありません。
+**インフラを一切持ちたくない場合。** ADKはGoogle Cloudに最適化されています。GCP外で動かすことはマネージドサンドボックス、Secret Manager、Agent Engineを失うことを意味します。OpenLegionはホスト型Webアプリです：招待済みの Google アカウントでサインインして始めるだけで、インストールするものはありません。
 
 **クレデンシャルセキュリティがクラウド独立である必要がある場合。** ADKのクレデンシャル管理はGoogle Secret Managerに依存します。OpenLegionはクレデンシャルをボルトに保管し、モデルの外側で注入します。
 
@@ -91,9 +91,9 @@ OpenLegionはすべてのアクションの前段に単一のポリシーエン�
 
 **Unsafeフォールバックなしの強制隔離が必要な場合。** ADKの3階層サンドボックスモデルはUnsafeオプションを含みます。OpenLegionはすべてのタスク実行をサンドボックス化し、それをスキップする方法はありません。
 
-**インストールするものが何もないほうがよい場合。** OpenLegionはブラウザで動作します：Googleでサインインして始めるだけ。ADKはGoogle Cloud SDKとパッケージを必要とします。
+**インストールするものが何もないほうがよい場合。** OpenLegionはブラウザで動作します：招待済みの Google アカウントでサインインして始めるだけ。ADKはGoogle Cloud SDKとパッケージを必要とします。
 
-モデルはプリセットで選択します：Smartest、Smart、Normal。作業は1クレジット$0.001で計量されます。
+モデルはプリセットで選択します：Smartest、Smart、Normal。作業はクレジット単位で計量されます。
 
 ## 正直なトレードオフ
 
@@ -106,7 +106,7 @@ Google ADKはA2Aプロトコル、Google Cloud統合、クリーンなセキュ�
 ## CTA
 
 **エージェントチームに本番グレードのセキュリティが必要ですか？**
-[今すぐ始める](https://app.openlegion.ai) | [ドキュメントを読む](https://docs.openlegion.ai)
+[Platform のクイックスタート](https://platform.openlegion.ai/docs/quickstart) | [V1 エンジンのドキュメント（アーカイブ）](https://docs.openlegion.ai)
 
 ---
 
@@ -132,7 +132,7 @@ ADKは3階層を提供します：Vertex（Googleマネージド）、Docker、U
 
 ### ADKの価格はOpenLegionとどう比較できますか？
 
-ADKは無料（Apache 2.0）です。Vertex AI Agent Engine Runtimeのコストは$0.0864/vCPU時間に加えて1,000イベントあたり$0.25です。OpenLegionは1,000クレジット・カード不要で無料で始められ、その後Proは10,000クレジット付きで月額$29です。
+ADKは無料（Apache 2.0）です。Vertex AI Agent Engine Runtimeのコストは$0.0864/vCPU時間に加えて1,000イベントあたり$0.25です。[OpenLegion App](/app) は招待制です。OpenLegion [Platform](/pricing) の料金は、提携を検討している企業に個別に案内しています。
 
 ### A2AエージェントをOpenLegionで使えますか？
 

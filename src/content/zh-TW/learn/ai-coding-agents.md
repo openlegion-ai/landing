@@ -40,7 +40,7 @@ related:
 - 程式碼助理在編輯器中輔助人類;程式碼代理則自行執行迴圈,朝既定任務推進。
 - 令人興奮的能力與危險的能力是同一件事:執行程式碼與握有儲存庫憑證。隔離並非可選項。
 - OpenLegion 的助理會建立工作所需的團隊 — 一個 PM、一個 Engineer 與一個 Reviewer 代理 — 各自擁有自己的預算。
-- 引擎在 PolyForm Perimeter License 1.0.1 下原始碼可取得,而代管平台負責運行這些代理,因此沒有任何東西需要安裝。
+- 已封存的 V1 引擎原始碼採用 PolyForm Perimeter License 1.0.1 授權。目前的 App 和 Platform 均由 OpenLegion 託管。
 
 ## 程式碼代理實際上做什麼
 
@@ -100,7 +100,7 @@ OpenLegion 從結構上逐一封閉這些缺口。代理所寫的程式碼在預
 ## CTA
 
 **部署一支安全的 AI 程式碼代理團隊。**
-[立即開始](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai) | [看看它如何比較](/comparison)
+[閱讀 Platform 快速入門指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文件（已封存）](https://docs.openlegion.ai) | [看看它如何比較](/comparison)
 
 ---
 
@@ -126,8 +126,8 @@ AI 程式碼代理是一個從頭到尾執行軟體任務的自主系統。給�
 
 ### 我能在自己的基礎設施上運行 AI 程式碼代理嗎?
 
-推出時不行。OpenLegion 是代管網頁應用:以 Google 登入即可,沒有任何東西需要安裝。另外發布的引擎在 PolyForm Perimeter License 1.0.1 下原始碼可取得,但運行這些代理的平台是代管且專有的。代理所寫的程式碼在預設無網路存取的沙箱中執行,而儲存庫憑證留在金庫中。
+推出時不行。OpenLegion 是代管網頁應用:以 獲邀的 Google 帳戶 登入即可,沒有任何東西需要安裝。已封存的 V1 引擎原始碼採用 PolyForm Perimeter License 1.0.1 授權。目前的 App 和 Platform 均由 OpenLegion 託管。
 
 ### 運行 AI 程式碼代理需要多少成本?
 
-OpenLegion 以點數計量工作,每點 $0.001,而每項任務的精確成本都看得見。模型以預設組合挑選 — Smartest、Smart 或 Normal — 因此沒有供應商金鑰需要管理。每個代理都有自己的預算,可阻止卡住的代理累積無上限的帳單。Free 是 $0、含 1,000 點一次性點數且無需信用卡;Pro 是 $29/月、含 10,000 點;Team 是 $99/月、含 35,000 點。
+模型以預設組合挑選 — Smartest、Smart 或 Normal — 因此沒有供應商金鑰需要管理。每個代理都有自己的預算,可阻止卡住的代理累積無上限的帳單。Platform 以點數計量用量，可為每個客戶工作區設定支出上限。OpenLegion 會向有意合作的夥伴個別提供 Platform 報價。

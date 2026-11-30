@@ -46,7 +46,7 @@ OpenLegion is a security-first AI agent platform with sandboxed task runs, vault
 | **Multi-modal** | Text + tool calls | Text, image, audio, video inputs |
 | **Known CVEs** | n/a - hosted platform | CVE-2025-64168 (CVSS 7.1); 3 patches May 2026 |
 | **Security patch cadence** | N/A | 3 fixes in 13 days (May 6-19 2026) |
-| **License** | PolyForm Perimeter 1.0.1 (engine) | Apache License 2.0 |
+| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | Apache License 2.0 |
 | **GitHub stars** | n/a | ~40,678 |
 | **Formerly known as** | - | Phidata (rebranded to Agno in 2025) |
 
@@ -150,7 +150,7 @@ Agno's Team abstraction supports three coordination modes. Coordinate mode uses 
 
 **Agno** is self-hosted via pip install with PostgreSQL, SQLite, or Redis backends. The Agno Cloud offering hosts agents with the Playground UI included. The framework runs without Docker - agents share the host Python process. For container-based deployments, developers provision their own containers around the Agno process.
 
-**OpenLegion** requires none of that: sign in with Google, start free with 1,000 credits and no card, or go Pro at $29/month. The engine is published source-available under the PolyForm Perimeter License 1.0.1; the hosted platform is proprietary. Security properties - vault-held credentials, sandboxed runs, per-agent budgets - apply on every plan, not gated behind a paid tier.
+Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners. The archived V1 engine is available under the PolyForm Perimeter License 1.0.1. OpenLegion runs the current App and Platform as hosted services.
 
 ## Who It's For
 
@@ -171,7 +171,7 @@ For the full security threat model for AI agents, see the [AI agent security gui
 ## CTA
 
 **Security built in from day one.**
-[Get Started](https://app.openlegion.ai/onboarding) | [Read the Docs](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
 
 ---
 

@@ -41,7 +41,7 @@ El autocompletado sugiere la siguiente línea. Los agentes de programación con 
 - Un asistente de programación aumenta a un humano en el editor. Un agente de programación ejecuta el bucle por sí mismo hacia una tarea definida.
 - La capacidad emocionante y la peligrosa son la misma: ejecutar código y tener credenciales del repositorio. El aislamiento no es opcional.
 - El asistente de OpenLegion crea el equipo que el trabajo necesita — un agente PM, un Ingeniero y un Revisor — cada uno con su propio presupuesto.
-- El motor tiene código disponible bajo PolyForm Perimeter License 1.0.1, y la plataforma alojada ejecuta los agentes, así que no hay nada que instalar.
+- El motor V1 está archivado y su código está disponible bajo la licencia PolyForm Perimeter License 1.0.1. OpenLegion aloja la App y la Platform actuales.
 
 ## Lo Que un Agente de Programación Hace en Realidad
 
@@ -101,7 +101,7 @@ La carrera por enviar "ingenieros de software autónomos" sigue enterrando la ve
 ## CTA
 
 **Despliegue un equipo seguro de agentes de programación con IA.**
-[Empezar](https://app.openlegion.ai) | [Leer la documentación](https://docs.openlegion.ai) | [Vea cómo se compara](/comparison)
+[Guía de inicio rápido de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentación del motor V1 (archivada)](https://docs.openlegion.ai) | [Vea cómo se compara](/comparison)
 
 ---
 
@@ -127,8 +127,8 @@ Sí. En OpenLegion un asistente crea un agente PM, un agente Ingeniero y un agen
 
 ### ¿Puedo ejecutar agentes de programación con IA en mi propia infraestructura?
 
-En el lanzamiento, no. OpenLegion es una app web alojada: inicia sesión con Google y no hay nada que instalar. El motor publicado por separado tiene código disponible bajo PolyForm Perimeter License 1.0.1, pero la plataforma que ejecuta los agentes es alojada y propietaria. El código que un agente escribe corre en un sandbox sin acceso a red por defecto, y las credenciales del repositorio permanecen en la bóveda.
+En el lanzamiento, no. OpenLegion es una app web alojada: inicia sesión con una cuenta de Google invitada y no hay nada que instalar. El motor V1 está archivado y su código está disponible bajo la licencia PolyForm Perimeter License 1.0.1. OpenLegion aloja la App y la Platform actuales.
 
 ### ¿Cuánto cuesta ejecutar agentes de programación con IA?
 
-OpenLegion mide el trabajo en créditos a $0.001 cada uno, y el coste exacto de cada tarea es visible. Los modelos se eligen por preset — Smartest, Smart o Normal — así que no hay claves de proveedor que gestionar. Cada agente lleva su propio presupuesto, que impide que un agente atascado genere una factura ilimitada. Gratis son 0$ con 1.000 créditos de una vez y sin tarjeta; Pro son 29$/mes con 10.000 créditos; Team son 99$/mes con 35.000.
+Los modelos se eligen por preset — Smartest, Smart o Normal — así que no hay claves de proveedor que gestionar. Cada agente lleva su propio presupuesto, que impide que un agente atascado genere una factura ilimitada. La Platform mide el uso en créditos y permite fijar un límite de gasto por espacio de trabajo de cliente. OpenLegion comunica las tarifas de la Platform a los socios interesados.

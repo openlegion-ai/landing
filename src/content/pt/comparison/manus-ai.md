@@ -37,7 +37,7 @@ Esta é uma comparação direta **OpenLegion vs Manus AI** baseada em documenta�
 - **Preocupação de segurança**: Pesquisadores independentes da Aurascape descobriram o SilentBridge — uma classe de ataques zero-click de injeção indireta de prompt contra o Manus que podia acessar IPs de metadata de nuvem e redes internas.
 - **Modelo de credenciais**: Manus armazena credenciais de login como arquivos criptografados de session replay enviados ao seu backend. OpenLegion mantém as credenciais num cofre, injetadas fora do modelo — os agentes nunca veem chaves cruas.
 - **Previsibilidade de custo**: Usuários do Manus relatam consumo imprevisível de créditos. Um usuário gastou 8.555 créditos em uma tarefa reportada como "100% completa" que estava apenas 37% concluída. OpenLegion dá a cada agente seu próprio orçamento de créditos, com corte rígido.
-- **Deploy**: Manus rejeita explicitamente deploy local ou auto-hospedado. OpenLegion é uma aplicação web hospedada — basta entrar com o Google e começar.
+- **Deploy**: Manus rejeita explicitamente deploy local ou auto-hospedado. OpenLegion é uma aplicação web hospedada — basta entrar com uma conta Google convidada e começar.
 
 ## Comparação Lado a Lado
 
@@ -45,7 +45,7 @@ Esta é uma comparação direta **OpenLegion vs Manus AI** baseada em documenta�
 |---|---|---|
 | **Foco primário** | Orquestração multiagente segura | Execução autônoma de tarefa |
 | **Arquitetura** | Um único motor de políticas na frente de cada ação | Computador virtual por sessão (microVM Firecracker) |
-| **Modelo de código** | Engine com código-fonte disponível (PolyForm Perimeter License 1.0.1) | Código fechado (proprietário) |
+| **Modelo de código** | Motor V1 arquivado (PolyForm Perimeter 1.0.1) | Código fechado (proprietário) |
 | **Isolamento de agente** | Uma execução em sandbox por tarefa, sem acesso à rede por padrão | microVM Firecracker por sessão (~150ms para subir) |
 | **Gestão de credenciais** | Guardadas em cofre — injetadas fora do modelo, agentes nunca veem chaves | Arquivos criptografados de session replay enviados ao backend do Manus |
 | **Controles de orçamento / custo** | Orçamento de créditos por agente com corte rígido | Baseado em créditos, sem limite por tarefa, sem rollover |
@@ -53,7 +53,7 @@ Esta é uma comparação direta **OpenLegion vs Manus AI** baseada em documenta�
 | **Modelos subjacentes** | Presets Smartest, Smart e Normal | Claude 3.5/3.7 Sonnet + Alibaba Qwen (sem escolha de modelo) |
 | **Auto-hospedado** | Não — aplicação web hospedada, nada para instalar | Não — apenas em nuvem, explicitamente rejeitado |
 | **Multiagente** | Agentes como registros duráveis com permissões de ferramenta por agente | "Wide Research" implanta sub-agentes paralelos (sem controle do usuário) |
-| **Preço** | De $0 grátis (1,000 créditos) a $99/mês (35.000 créditos) | Gratuito (300 créditos/dia) a US$ 199/mês (19.900 créditos) |
+| **Preço** | O acesso ao [OpenLegion App](/app) é por convite. A OpenLegion informa os preços da [Platform](/pricing) diretamente aos parceiros interessados. | Gratuito (300 créditos/dia) a US$ 199/mês (19.900 créditos) |
 | **Comunidade** | Engine com código-fonte disponível no GitHub | 186.000+ membros no Discord |
 | **Melhor para** | Times em produção exigindo governança security-first | Execução autônoma de tarefa de uso geral |
 
@@ -89,7 +89,7 @@ OpenLegion coloca um único motor de políticas na frente de cada ação. Os age
 
 **Você precisa de previsibilidade de custo.** O consumo de créditos do Manus é imprevisível — usuários relatam tarefas drenando toda a cota de créditos com resultados incompletos. OpenLegion impõe um corte rígido no orçamento de créditos de cada agente e mostra o custo exato de cada tarefa. Você controla exatamente o que cada agente pode gastar.
 
-**Você precisa de aprovações que consiga impor.** Manus não dá ao usuário controle sobre o comportamento dos sub-agentes. No OpenLegion o trabalho para para a aprovação do dono em três barreiras: alcançar um terceiro em seu nome, apagar dados e agir sobre conteúdo não confiável.
+**Você precisa de aprovações que consiga impor.** Manus não dá ao usuário controle sobre o comportamento dos sub-agentes. As ferramentas e as políticas do modelo de agente determinam quais ações exigem aprovação. Um usuário autorizado revisa a ação pendente no espaço de trabalho.
 
 **Você precisa de transparência e auditabilidade.** Manus é uma caixa-preta de código fechado. O engine do OpenLegion é publicado com código-fonte disponível e auditável. Cada chamada de ferramenta, delegação e aprovação é registrada com a identidade do agente, um timestamp e o custo exato da tarefa.
 
@@ -106,7 +106,7 @@ Para o cenário completo, veja nossa [comparação de frameworks de agentes de I
 ## CTA
 
 **Precisa de segurança grau de produção para o seu time de agentes?**
-[Começar Agora](https://app.openlegion.ai) | [Ler a Documentação](https://docs.openlegion.ai)
+[Guia de início rápido da Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentação do motor V1 (arquivada)](https://docs.openlegion.ai)
 
 ---
 
@@ -128,11 +128,11 @@ Manus armazena credenciais de login como arquivos criptografados de session repl
 
 ### Quanto custa o Manus AI?
 
-Manus oferece tiers Free (300 créditos diários), Plus (US$ 39/mês, 3.900 créditos) e Pro (US$ 199/mês, 19.900 créditos) mais planos Team/Enterprise customizados. O custo médio por tarefa é de aproximadamente US$ 2, mas o consumo de créditos é imprevisível. OpenLegion é $0 grátis com 1,000 créditos únicos, $29/mês no Pro com 10.000, e dá um orçamento a cada agente.
+Manus oferece tiers Free (300 créditos diários), Plus (US$ 39/mês, 3.900 créditos) e Pro (US$ 199/mês, 19.900 créditos) mais planos Team/Enterprise customizados. O custo médio por tarefa é de aproximadamente US$ 2, mas o consumo de créditos é imprevisível. O acesso ao [OpenLegion App](/app) é por convite. A OpenLegion informa os preços da [Platform](/pricing) diretamente aos parceiros interessados.
 
 ### Posso auto-hospedar o Manus AI?
 
-Não. Manus AI é apenas em nuvem, sem opção auto-hospedada. OpenLegion também é uma aplicação web hospedada — basta entrar com o Google, sem nada para instalar e sem opção auto-hospedada no lançamento.
+Não. Manus AI é apenas em nuvem, sem opção auto-hospedada. OpenLegion também é uma aplicação web hospedada — basta entrar com uma conta Google convidada, sem nada para instalar e sem opção auto-hospedada no lançamento.
 
 ### Posso migrar do Manus AI para o OpenLegion?
 

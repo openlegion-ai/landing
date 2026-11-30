@@ -49,7 +49,7 @@ related:
 
 | | OpenLegion | OpenClaw | LangGraph | CrewAI | AutoGen | Semantic Kernel |
 |---|---|---|---|---|---|---|
-| **유형** | 플랫폼 (PolyForm Perimeter License 1.0.1) | 에이전트 OS (오픈소스) | 프레임워크 + 플랫폼 | 프레임워크 + 플랫폼 | 프레임워크 | 엔터프라이즈 SDK |
+| **유형** | 보관된 V1 엔진 (PolyForm Perimeter 1.0.1) | 에이전트 OS (오픈소스) | 프레임워크 + 플랫폼 | 프레임워크 + 플랫폼 | 프레임워크 | 엔터프라이즈 SDK |
 | **호스팅** | 호스팅 웹 앱 — 설치할 것 없음 | 셀프 호스팅 또는 클라우드 | 셀프 호스팅 또는 LangSmith | 셀프 호스팅 또는 CrewAI AMP | 셀프 호스팅 | 셀프 호스팅 (Azure 통합) |
 | **에이전트 격리** | 모든 작업마다 샌드박스 실행 (항상 적용) | Docker 컨테이너 (선택, Docker 소켓 필요) | 내장 없음 | CodeInterpreter용 Docker만 | 코드 실행용 Docker | 없음 (임베디드 SDK) |
 | **자격 증명 관리** | 자격 증명 볼트 — 모델 외부에서 주입 | 마스킹이 있는 Secret Registry | 환경 변수 | 환경 변수 | 환경 변수 | Azure Key Vault 통합 |
@@ -58,7 +58,7 @@ related:
 | **주요 언어** | 없음 — 웹 앱에서 에이전트를 구성 | Python | Python, JavaScript | Python | Python, .NET | .NET, Python, Java |
 | **LLM 지원** | Smartest, Smart, Normal 프리셋 | LiteLLM 통한 100+ | LangChain 통해 모든 모델 | LiteLLM 통해 모든 모델 | 구성 통해 모든 모델 | Azure OpenAI + 기타 |
 | **GitHub 스타** | 미공개 | ~67,300 | ~25,200 | ~33,400 | ~54,400 | ~26,900 |
-| **라이선스** | 엔진 PolyForm Perimeter License 1.0.1 | MIT (코어) | MIT | MIT (코어) | MIT | MIT |
+| **라이선스** | 보관된 V1 엔진 (PolyForm Perimeter 1.0.1) | MIT (코어) | MIT | MIT (코어) | MIT | MIT |
 | **적합 대상** | 보안 우선 요구사항이 있는 프로덕션 | AI 기반 소프트웨어 개발 | 복잡한 상태 기반 워크플로 | 빠른 프로토타이핑, 역할 기반 팀 | 연구, Microsoft 생태계 | .NET 엔터프라이즈, Azure 사용처 |
 
 ## 각 프레임워크를 선택해야 할 때
@@ -116,7 +116,7 @@ Microsoft 생태계에서 새 프로젝트를 시작한다면 AutoGen 위에 구
 | 예산 시행 | 직접 구축 | 내장 (에이전트별) | 미포함 | 미포함 |
 | 관측 가능성 | 직접 통합 | 내장 대시보드 | 내장 (트레이싱, 평가) | 내장 (엔터프라이즈) |
 | 멀티 채널 배포 | 직접 구축 | 내장 (4채널 + 웹훅) | 미포함 | 미포함 |
-| 가격 | 무료 (+ 인프라 비용) | 무료 $0 · Pro $29/월 · Team $99/월 | 무료–$39/시트/월 + 사용량 | 무료–$25/월 + 엔터프라이즈 |
+| 가격 | 무료 (+ 인프라 비용) | [OpenLegion App](/app)은 초대를 받아야 이용할 수 있습니다. OpenLegion은 도입을 검토하는 파트너에게 [Platform](/pricing) 요금을 개별 안내합니다. | 무료–$39/시트/월 + 사용량 | 무료–$25/월 + 엔터프라이즈 |
 
 최고의 AI 에이전트 프레임워크를 평가하는 팀에게 솔직한 답은 다음과 같습니다: 보안과 거버넌스가 최우선이라면 OpenLegion은 그 목적으로 만들어졌습니다. 생태계 성숙도와 커뮤니티 규모가 가장 중요하다면 LangGraph와 CrewAI가 상당한 이점을 가집니다. Microsoft 생태계에 있다면 Semantic Kernel(또는 새로운 Microsoft Agent Framework)이 자연스러운 선택입니다.
 
@@ -135,7 +135,7 @@ AI 에이전트 프레임워크 환경은 빠르게 진화하고 있습니다. �
 ## CTA
 
 **에이전트 팀을 위한 프로덕션급 보안이 필요하십니까?**
-[지금 시작하기](https://app.openlegion.ai) | [문서 보기](https://docs.openlegion.ai)
+[Platform 빠른 시작 가이드](https://platform.openlegion.ai/docs/quickstart) | [V1 엔진 문서(보관됨)](https://docs.openlegion.ai)
 
 ---
 
@@ -157,7 +157,7 @@ AI 에이전트 프레임워크는 다섯 가지 핵심 차원에서 다릅니�
 
 ### 오픈소스 vs 매니지드 AI 에이전트 플랫폼: 차이는 무엇입니까?
 
-오픈소스 AI 에이전트 프레임워크(LangGraph 코어, CrewAI 오픈소스, AutoGen)는 에이전트 로직을 제공합니다 — 인프라는 직접 구축합니다. 매니지드 [AI 에이전트 플랫폼](/learn/ai-agent-platform)은 운영 레이어를 추가합니다: 컨테이너 프로비저닝, 자격 증명 볼트, 비용 추적, 관측 가능성. OpenLegion은 이 격차를 메웁니다: 엔진은 PolyForm Perimeter License 1.0.1로 소스 공개되고, 호스팅 플랫폼이 이를 대신 실행합니다. LangSmith와 CrewAI AMP는 각각의 오픈소스 프레임워크 위에 있는 유료 매니지드 레이어입니다.
+오픈소스 AI 에이전트 프레임워크(LangGraph 코어, CrewAI 오픈소스, AutoGen)는 에이전트 로직을 제공합니다 — 인프라는 직접 구축합니다. 매니지드 [AI 에이전트 플랫폼](/learn/ai-agent-platform)은 운영 레이어를 추가합니다: 컨테이너 프로비저닝, 자격 증명 볼트, 비용 추적, 관측 가능성. 보관된 V1 엔진의 소스 코드는 PolyForm Perimeter License 1.0.1로 공개되어 있습니다. 현재 App과 Platform은 OpenLegion이 호스팅합니다.
 
 ### OpenLegion은 OpenClaw/LangGraph/CrewAI/AutoGen에 비해 어디에 속합니까?
 

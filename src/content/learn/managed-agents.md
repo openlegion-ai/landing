@@ -90,7 +90,7 @@ Status and controls as of November 2026, from each vendor's own documentation.
 | Managed Agents in the Gemini API | Public preview | Tokens and tools; sandbox free in preview | Project-wide credentials | Custom functions pause for your code | Experimental, per project | Interactions kept up to 55 days (paid tier) |
 | AWS Bedrock AgentCore | GA | Per-second CPU and memory, per-call services | MicroVM per session; the mapping is yours | Inline functions return to your code | Per invocation | CloudWatch, CloudTrail |
 | LangChain Managed Deep Agents | Public beta | Not published | Per-user threads via `identity.py` | Interrupts | None found | LangSmith traces |
-| OpenLegion | Private beta, hosted only | Prepaid credits; prices not published | A workspace per customer, row-level security | Three walls; your user decides | Monthly and daily, per customer | A receipt per action, signed webhooks |
+| OpenLegion | Private beta, hosted only | Prepaid credits; prices not published | A workspace per customer, row-level security | Tool and template policies, decided by an authorized user | Monthly and daily, per customer | A receipt per action, signed webhooks |
 
 ## The gap for SaaS builders is the per-customer layer
 
@@ -103,24 +103,30 @@ Read the table by column. Isolation attaches to a session, a microVM or a thread
 
 ### Where OpenLegion fits
 
-OpenLegion is a hosted agent harness built around the customer. Your backend creates a workspace per customer with `POST /workspaces` and your own `external_ref`, and workspace data is isolated by row-level security. Credits are reserved before each step against monthly and daily caps that mirror your plans; a reached cap refuses the run and fires `workspace.cap_reached`, which you can turn into your own upgrade screen. Work stops for approval at three walls (reaching a third party, deleting data, acting on untrusted content), your user decides in your UI, and the decision is recorded as theirs. Every action leaves a receipt, and OpenLegion never contacts your customers.
+OpenLegion is a hosted agent harness built around the customer. Your backend creates a workspace per customer with `POST /workspaces` and your own `external_ref`, and workspace data is isolated by row-level security. Credits are reserved before each step against monthly and daily caps that mirror your plans; a reached cap refuses the run and fires `workspace.cap_reached`, which you can turn into your own upgrade screen. Your tool declaration or template policy can hold an action for approval. An authorized user decides in your UI, and the decision is recorded as theirs. Every action leaves a receipt, and OpenLegion never contacts your customers.
 
-A preview of the TypeScript kit's API (names may change before release):
+This campaign example uses the published TypeScript SDK.
 
 ```ts
-import { defineAgent } from "@openlegion/platform";
-import * as tools from "./tools";
+import { defineTemplate } from "@openlegion/platform";
+import { draftCampaign, scheduleCampaign } from "./tools";
 
-export default defineAgent({
+export const template = defineTemplate({
   slug: "email-marketer",
-  instructions: "Plan and draft campaigns. Never send without approval.",
-  tools,
-  model: "smart",
-  limits: { periodCredits: 10_000 },
+  name: "Campaign assistant",
+  tools: { draft_campaign: draftCampaign, schedule_campaign: scheduleCampaign },
+  spec: {
+    name: "Campaign assistant",
+    role: "Prepares campaigns for this customer",
+    instructions: "Draft campaigns for the audience the customer chooses.",
+    model_tier: "fast",
+    tools: ["agent.finish"],
+    budget: { run_credits: 10 },
+  },
 });
 ```
 
-The status, plainly: the partner platform is in private beta, the kit is in development, it is hosted only, partner prices are not published (see [how billing works](/pricing)), and it holds no SOC 2, ISO 27001 or HIPAA certification. It can also sit alongside a vendor runtime, with an internal research job on one and your customer-facing agents in per-customer workspaces on the other.
+The status, plainly: the partner platform is in private beta, the SDK and CLI are published on npm, it is hosted only, partner prices are not published (see [how billing works](/pricing)), and it holds no SOC 2, ISO 27001 or HIPAA certification. It can also sit alongside a vendor runtime, with an internal research job on one and your customer-facing agents in per-customer workspaces on the other.
 
 ## How to choose a managed agent platform
 
@@ -144,7 +150,7 @@ Keep your customer layer independent of any one model vendor's session objects. 
 ## CTA
 
 **Give every customer their own isolated, capped agent workspace.**
-[Request early access](https://app.openlegion.ai/signin) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
+[Read the developer quickstart](https://platform.openlegion.ai/docs/quickstart) | [Request Platform access](https://app.openlegion.ai/signin) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
 
 ---
 

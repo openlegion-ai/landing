@@ -102,7 +102,7 @@ OpenLegion ไม่มี browser automation ตอนเปิดตัว แ
 | **รองรับ CAPTCHA** | ไม่เกี่ยวข้อง — ไม่มี browser automation | ไม่มีในตัว | ไม่มีในตัว | บริการแก้ CAPTCHA |
 | **Container Sandboxing** | การรันงานในแซนด์บ็อกซ์ ไม่มีเครือข่ายเป็นค่าเริ่มต้น | ไม่มี | ไม่มี | Cloud sandbox |
 | **GitHub Stars** | — | 96,282 (พฤษภาคม 2026) | N/A | ~9,000 |
-| **ใบอนุญาต** | PolyForm Perimeter 1.0.1 (เอนจิน) | MIT | Apache 2.0 | MIT |
+| **ใบอนุญาต** | เอนจิน V1 ที่เก็บเข้าคลังแล้ว (PolyForm Perimeter 1.0.1) | MIT | Apache 2.0 | MIT |
 
 ## เมื่อใดควรใช้ Browser Agents (และเมื่อใดไม่ควร)
 

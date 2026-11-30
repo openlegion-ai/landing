@@ -41,7 +41,7 @@ O autocomplete sugere a próxima linha. Os agentes de codificação de IA termin
 - Um assistente de codificação potencializa um humano no editor. Um agente de codificação roda o loop por conta própria rumo a uma tarefa definida.
 - A capacidade empolgante e a perigosa são a mesma: executar código e segurar credenciais do repositório. Isolamento não é opcional.
 - O assistente da OpenLegion cria o time que o trabalho precisa: um agente PM, um Engenheiro e um Revisor, cada um com seu próprio orçamento.
-- O engine é de código-fonte disponível sob a PolyForm Perimeter License 1.0.1, e a plataforma hospedada roda os agentes, então não há nada para instalar.
+- O motor V1 está arquivado e seu código está disponível sob a licença PolyForm Perimeter License 1.0.1. A OpenLegion hospeda o App e a Platform atuais.
 
 ## O Que um Agente de Codificação de Fato Faz
 
@@ -101,7 +101,7 @@ A corrida para entregar "engenheiros de software autônomos" insiste em enterrar
 ## CTA
 
 **Implante um time seguro de agentes de codificação de IA.**
-[Começar Agora](https://app.openlegion.ai) | [Ler a Documentação](https://docs.openlegion.ai) | [Veja como se compara](/comparison)
+[Guia de início rápido da Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentação do motor V1 (arquivada)](https://docs.openlegion.ai) | [Veja como se compara](/comparison)
 
 ---
 
@@ -127,8 +127,8 @@ Sim. Na OpenLegion um assistente cria um agente PM, um agente Engenheiro e um ag
 
 ### Posso rodar agentes de codificação de IA na minha própria infraestrutura?
 
-Não no lançamento. A OpenLegion é uma aplicação web hospedada: você entra com o Google e não há nada para instalar. O engine publicado à parte é de código-fonte disponível sob a PolyForm Perimeter License 1.0.1, mas a plataforma que roda os agentes é hospedada e proprietária. O código que um agente escreve roda em um sandbox sem acesso à rede por padrão, e as credenciais de repositório ficam no cofre.
+Não no lançamento. A OpenLegion é uma aplicação web hospedada: você entra com o Google e não há nada para instalar. O motor V1 está arquivado e seu código está disponível sob a licença PolyForm Perimeter License 1.0.1. A OpenLegion hospeda o App e a Platform atuais.
 
 ### Quanto custa rodar agentes de codificação de IA?
 
-A OpenLegion mede o trabalho em créditos de US$ 0,001 cada, e o custo exato de cada tarefa fica visível. Os modelos são escolhidos por preset — Smartest, Smart ou Normal — então não há chaves de provedor para gerenciar. Cada agente carrega seu próprio orçamento, o que impede que um agente travado acumule uma conta ilimitada. O Free é $0 com 1,000 créditos únicos e sem cartão; o Pro custa $29/mês com 10.000 créditos; o Team custa $99/mês com 35.000.
+Os modelos são escolhidos por preset — Smartest, Smart ou Normal — então não há chaves de provedor para gerenciar. Cada agente carrega seu próprio orçamento, o que impede que um agente travado acumule uma conta ilimitada. A Platform mede o uso em créditos e permite definir limites de gastos por espaço de trabalho de cada cliente. A OpenLegion informa os preços da Platform diretamente aos parceiros interessados.

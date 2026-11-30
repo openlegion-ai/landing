@@ -53,7 +53,7 @@ PicoClaw와 OpenLegion은 배포 스펙트럼의 반대 끝을 점유합니다. 
 | **오프라인 가능** | 불가 (클라우드 LLM 필요) | 가능 (PicoLM 동반 1B 모델) |
 | **메시징 채널** | 웹, Telegram, Slack, 이메일, 웹훅 | 8+ (Telegram, Discord, QQ, DingTalk, LINE 등) |
 | **GitHub 스타** | 해당 없음 (호스팅 플랫폼) | ~20,000-21,000 |
-| **라이선스** | PolyForm Perimeter License 1.0.1 | MIT |
+| **라이선스** | 보관된 V1 엔진 (PolyForm Perimeter 1.0.1) | MIT |
 | **알려진 CVE** | 호스팅형, 중앙에서 패치 | 공식 CVE 0; 다수의 문서화된 보안 격차 |
 | **제작자** | 독립 | 임베디드 하드웨어 회사 |
 | **AI 생성 코드** | 없음 | 95% AI 생성 주장 |
@@ -148,7 +148,7 @@ OpenLegion은 PicoClaw의 누락된 보안 프레임워크(#782)의 모든 항�
 
 **PicoClaw**는 모든 RISC-V, ARM64 또는 x86_64 시스템에서 실행되는 단일 ~8MB 바이너리로 컴파일됩니다. 런타임 종속성이 없습니다. 게이트웨이 모드는 웹훅을 처리합니다. PicoLM으로 오프라인 운영이 가능합니다. 배포 풋프린트는 어떤 에이전트 프레임워크보다 가장 작습니다.
 
-**OpenLegion**은 여러분이 배포하는 바이너리가 아닙니다. $10 RISC-V 보드에서 실행할 수 없습니다. 호스팅 플랫폼은 이미 운영 중이며 그중 어느 것도 필요하지 않습니다: Google로 로그인해 카드 없이 1,000 크레딧으로 무료로 시작하거나, $29/월의 Pro로 올라가면 됩니다. 플랫폼 안에서 실행된다는 점은 엣지 하드웨어를 배제하지만 PicoClaw가 부족한 보안 격리를 가능하게 합니다.
+**OpenLegion**은 여러분이 배포하는 바이너리가 아닙니다. $10 RISC-V 보드에서 실행할 수 없습니다. [OpenLegion App](/app)은 초대를 받아야 이용할 수 있습니다. OpenLegion은 도입을 검토하는 파트너에게 [Platform](/pricing) 요금을 개별 안내합니다. 플랫폼 안에서 실행된다는 점은 엣지 하드웨어를 배제하지만 PicoClaw가 부족한 보안 격리를 가능하게 합니다.
 
 ## 누구를 위한 것인가
 
@@ -169,7 +169,7 @@ PicoClaw는 다른 어떤 프레임워크도 할 수 없는 것을 합니다: �
 ## CTA
 
 **실제 자격 증명을 다루는 에이전트 팀을 위한 보안 인프라.**
-[지금 시작하기](https://app.openlegion.ai) | [문서 보기](https://docs.openlegion.ai) | [모든 비교 보기](/comparison)
+[Platform 빠른 시작 가이드](https://platform.openlegion.ai/docs/quickstart) | [V1 엔진 문서(보관됨)](https://docs.openlegion.ai) | [모든 비교 보기](/comparison)
 
 ---
 

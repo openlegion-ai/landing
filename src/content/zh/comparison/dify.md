@@ -51,9 +51,9 @@ OpenLegion 是一个托管的、安全优先的 [AI 智能体平台](/learn/ai-a
 | **插件生态** | webhook 与 Google 连接器 | 120+ 插件 |
 | **LLM 支持** | 最智能、智能与普通三档预设 | 通过模型插件支持 100+ |
 | **自托管复杂度** | 无自托管 —— 没有东西要安装 | 约 12 个 Docker 容器 |
-| **云选项** | 托管平台已上线：免费版，Pro $29/月 | Dify Cloud：免费到 $159/月 |
+| **云选项** | [OpenLegion App](/app) 采用邀请制。OpenLegion 会向有意合作的伙伴单独提供 [Platform](/pricing) 报价。 | Dify Cloud：免费到 $159/月 |
 | **GitHub 星标** | 未公布 | ~131,000 |
-| **许可证** | 引擎 PolyForm Perimeter 1.0.1；平台专有 | 修改版 Apache 2.0 |
+| **许可证** | 已归档的 V1 引擎 (PolyForm Perimeter 1.0.1) | 修改版 Apache 2.0 |
 | **最适合** | 需要安全优先治理的生产团队 | 含可视化工作流和 RAG 的低代码 AI 应用构建 |
 
 ## 架构差异
@@ -92,7 +92,7 @@ OpenLegion 把统一的策略引擎放在每个动作之前。每个任务按需
 
 **你需要可审计的编排。** 目标与任务协调会把每个动作记录成可供合规审计的回执。
 
-模型通过预设选择：最智能、智能或普通。工作按积分计量，每积分 $0.001。
+模型通过预设选择：最智能、智能或普通。工作按积分计量。
 
 ## 诚实的取舍
 
@@ -105,7 +105,7 @@ Dify 拥有社区（13.1 万星）、可视化构建器、内置 RAG 和插件�
 ## CTA
 
 **为你的智能体团队提供生产级安全？**
-[立即开始](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai)
+[阅读 Platform 快速入门指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文档（已归档）](https://docs.openlegion.ai)
 
 ---
 
@@ -123,7 +123,7 @@ Dify 曾出现关键的 CVSS 9.8 沙箱逃逸漏洞（CVE-2025-3466）、RBAC �
 
 ### 我可以自托管 Dify 吗？
 
-可以，但自托管 Dify 需要约 12 个 Docker 容器，包括 PostgreSQL、Redis、MinIO、Weaviate 和 Nginx。OpenLegion 这些都不需要：用 Google 登录即可，没有东西要安装。
+可以，但自托管 Dify 需要约 12 个 Docker 容器，包括 PostgreSQL、Redis、MinIO、Weaviate 和 Nginx。OpenLegion 这些都不需要：用 已获邀请的 Google 账号 登录即可，没有东西要安装。
 
 ### Dify 有单智能体成本控制吗？
 

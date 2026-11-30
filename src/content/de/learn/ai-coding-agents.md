@@ -41,7 +41,7 @@ Autovervollständigung schlägt die nächste Zeile vor. KI-Coding-Agenten erledi
 - Ein Coding-Assistent ergänzt einen Menschen im Editor. Ein Coding-Agent durchläuft die Schleife eigenständig auf eine definierte Aufgabe hin.
 - Die aufregende Fähigkeit und die gefährliche sind dieselbe: Code ausführen und Repo-Credentials halten. Isolation ist nicht optional.
 - OpenLegions Assistent erstellt das Team, das die Arbeit braucht — einen PM-, einen Engineer- und einen Reviewer-Agenten, jeden mit eigenem Budget.
-- Die Engine ist source-available unter PolyForm Perimeter License 1.0.1, und die gehostete Plattform betreibt die Agenten, es gibt also nichts zu installieren.
+- Die archivierte V1-Engine steht unter der PolyForm Perimeter License 1.0.1. OpenLegion betreibt die aktuelle App und die Platform als gehostete Dienste.
 
 ## Was ein Coding-Agent tatsächlich tut
 
@@ -101,7 +101,7 @@ Das Wettrennen, „autonome Software-Engineers" auszuliefern, vergräbt immer wi
 ## CTA
 
 **Stellen Sie ein sicheres KI-Coding-Agenten-Team bereit.**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai) | [Vergleich ansehen](/comparison)
+[Zur Kurzanleitung für die Platform](https://platform.openlegion.ai/docs/quickstart) | [Dokumentation der V1-Engine (archiviert)](https://docs.openlegion.ai) | [Vergleich ansehen](/comparison)
 
 ---
 
@@ -127,8 +127,8 @@ Ja. In OpenLegion erstellt ein Assistent einen PM-Agenten, einen Engineer-Agente
 
 ### Kann ich KI-Coding-Agenten auf eigener Infrastruktur betreiben?
 
-Zum Start nicht. OpenLegion ist eine gehostete Web-App: Sie melden sich mit Google an, und es gibt nichts zu installieren. Die separat veröffentlichte Engine ist source-available unter PolyForm Perimeter License 1.0.1, die Plattform, die die Agenten betreibt, ist jedoch gehostet und proprietär. Code, den ein Agent schreibt, läuft in einer Sandbox ohne standardmäßigen Netzwerkzugriff, und Repository-Credentials bleiben im Vault.
+Zum Start nicht. OpenLegion ist eine gehostete Web-App: Sie melden sich mit einem eingeladenen Google-Konto an, und es gibt nichts zu installieren. Die archivierte V1-Engine steht unter der PolyForm Perimeter License 1.0.1. OpenLegion betreibt die aktuelle App und die Platform als gehostete Dienste.
 
 ### Was kostet der Betrieb von KI-Coding-Agenten?
 
-OpenLegion rechnet Arbeit in Credits zu je $0,001 ab, und die exakten Kosten jeder Aufgabe sind sichtbar. Modelle werden per Preset gewählt — Smartest, Smart oder Normal —, es gibt also keine Provider-Keys zu verwalten. Jeder Agent trägt sein eigenes Budget, das verhindert, dass ein feststeckender Agent eine unbegrenzte Rechnung auflaufen lässt. Kostenlos sind 0 $ mit 1.000 einmaligen Credits ohne Kreditkarte; Pro kostet 29 $/Monat mit 10.000 Credits; Team 99 $/Monat mit 35.000.
+Modelle werden per Preset gewählt — Smartest, Smart oder Normal —, es gibt also keine Provider-Keys zu verwalten. Jeder Agent trägt sein eigenes Budget, das verhindert, dass ein feststeckender Agent eine unbegrenzte Rechnung auflaufen lässt. Die Platform misst die Nutzung in Credits und unterstützt Ausgabenlimits pro Kunden-Workspace. OpenLegion teilt die Preise für die Platform interessierten Partnern direkt mit.

@@ -52,7 +52,7 @@ ZeroClaw와 OpenLegion은 보안이 중요하다는 확신을 공유합니다. �
 | **멀티 에이전트** | 에이전트별 권한이 있는 팀 | 작업 기반 클린 슬레이트 컨텍스트 |
 | **구성** | 앱 안에서 구성 | TOML 핫 리로드 가능 |
 | **GitHub 스타** | 비공개 | ~21,600 |
-| **라이선스** | 엔진: PolyForm Perimeter License 1.0.1 | 듀얼 Apache 2.0 + MIT |
+| **라이선스** | 보관된 V1 엔진 (PolyForm Perimeter 1.0.1) | 듀얼 Apache 2.0 + MIT |
 | **알려진 CVE** | 공개된 것 없음 | 0 |
 
 ## ZeroClaw를 선택해야 할 때...
@@ -133,7 +133,7 @@ OpenLegion은 프로덕션 배포에 가장 중요한 세 가지 격차를 해�
 
 **ZeroClaw**는 어떤 에이전트 프레임워크보다 가장 쉽게 셀프 호스팅됩니다. 하나의 바이너리, 하나의 TOML 구성, 종속성 없음. 모든 Linux 시스템, macOS, Raspberry Pi 또는 $5 VPS에서 실행됩니다. Docker 배포가 가능하지만 선택적입니다. 게이트웨이 모드는 메시징 채널을 위한 웹훅을 제공합니다.
 
-**OpenLegion**은 셀프 호스팅 에디션이 없고 직접 설치할 것도 없습니다. 호스팅 플랫폼은 이미 운영 중이며 그중 어느 것도 필요하지 않습니다: Google로 로그인해 카드 없이 1,000 크레딧으로 무료로 시작하거나, $29/월의 Pro로 올라가면 됩니다. 설치할 런타임도 유지할 인프라도 없지만, ZeroClaw처럼 여러분의 하드웨어에서 돌아가지도 않습니다.
+**OpenLegion**은 셀프 호스팅 에디션이 없고 직접 설치할 것도 없습니다. [OpenLegion App](/app)은 초대를 받아야 이용할 수 있습니다. OpenLegion은 도입을 검토하는 파트너에게 [Platform](/pricing) 요금을 개별 안내합니다. 설치할 런타임도 유지할 인프라도 없지만, ZeroClaw처럼 여러분의 하드웨어에서 돌아가지도 않습니다.
 
 ## 누구를 위한 것인가
 
@@ -154,7 +154,7 @@ OpenLegion은 프로덕션 보안 인프라를 위해 ZeroClaw의 최소 풋프�
 ## CTA
 
 **에이전트 팀을 위한 프로덕션급 보안이 필요하십니까?**
-[지금 시작하기](https://app.openlegion.ai) | [문서 보기](https://docs.openlegion.ai) | [모든 비교 보기](/comparison)
+[Platform 빠른 시작 가이드](https://platform.openlegion.ai/docs/quickstart) | [V1 엔진 문서(보관됨)](https://docs.openlegion.ai) | [모든 비교 보기](/comparison)
 
 ---
 

@@ -23,15 +23,15 @@ import { OG_RENDERABLE_LOCALES } from "@/lib/content-page-helpers";
  */
 
 // Static-page slug keys that aren't backed by a markdown file map to a
-// translation key in the `metadata` namespace.
+// translation key.
 const STATIC_TITLE_KEYS: Record<string, string> = {
-  home: "homeTitle",
-  learn: "learnTitle",
-  pricing: "pricingTitle",
-  faq: "faqTitle",
-  terms: "termsTitle",
-  privacy: "privacyTitle",
-  security: "securityTitle",
+  home: "entry.title",
+  learn: "metadata.learnTitle",
+  pricing: "platformMeta.pricingTitle",
+  faq: "platformMeta.faqTitle",
+  terms: "metadata.termsTitle",
+  privacy: "metadata.privacyTitle",
+  security: "platformMeta.securityTitle",
 };
 
 function staticTitleKey(slug: string): string | null {
@@ -75,13 +75,12 @@ export async function GET(
   const { locale, slug: rawSlug } = await params;
   const slug = normalizeSlug(rawSlug);
 
-  const tMeta = await getTranslations({ locale, namespace: "metadata" });
-  const tSchema = await getTranslations({ locale, namespace: "schema" });
+  const t = await getTranslations({ locale });
 
   let title: string;
   const staticKey = staticTitleKey(slug);
   if (staticKey) {
-    title = tMeta(staticKey);
+    title = t(staticKey);
   } else {
     const contentSlug = ogKeyToContentSlug(slug, KNOWN_CONTENT_SLUGS);
     title = contentSlug
@@ -89,7 +88,7 @@ export async function GET(
       : "OpenLegion";
   }
 
-  const tagline = tSchema("orgDescription");
+  const tagline = t("platformSchema.orgDescription");
 
   return new ImageResponse(
     (

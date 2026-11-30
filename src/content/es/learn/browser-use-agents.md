@@ -102,7 +102,7 @@ Tres enfoques: navegadores de comportamiento (resistencia a huellas), servicios 
 | **Soporte CAPTCHA** | No aplica — sin automatización de navegador | Ninguno integrado | Ninguno integrado | Servicio de resolución |
 | **Sandboxing contenedor** | Ejecución de tarea en sandbox, sin red por defecto | Ninguno | Ninguno | Cloud sandbox |
 | **Estrellas GitHub** | — | 96.282 (mayo 2026) | N/A | ~9.000 |
-| **Licencia** | PolyForm Perimeter 1.0.1 (motor) | MIT | Apache 2.0 | MIT |
+| **Licencia** | Motor V1 archivado (PolyForm Perimeter 1.0.1) | MIT | Apache 2.0 | MIT |
 
 ## Cuándo usar agentes navegador (y cuándo no)
 

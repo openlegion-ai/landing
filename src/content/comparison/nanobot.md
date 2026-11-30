@@ -53,7 +53,7 @@ OpenLegion is a security-first [AI agent framework](/learn/ai-agent-platform) wi
 | **Multi-agent** | Teams of agents with per-agent permissions | Sub-agent spawning (no fleet orchestration) |
 | **Memory** | Persistent per-agent memory | Grep-based retrieval (deliberately avoids RAG) |
 | **GitHub stars** | n/a (hosted platform) | ~20,000-26,000 |
-| **License** | PolyForm Perimeter License 1.0.1 | MIT |
+| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | MIT |
 | **Known CVEs** | Hosted, patched centrally | **critical WhatsApp bridge vulnerability (CVSS 10.0)** + 3 additional critical patches |
 | **Origin** | Independent | Academic research lab |
 
@@ -155,7 +155,7 @@ OpenLegion's architecture prevents nanobot's vulnerability classes by design:
 
 **nanobot** is designed for local self-hosting. pip install, JSON config, and a running agent in minutes. No hosted service exists. The lightweight nature means any Linux system, macOS, or even a Raspberry Pi can host it.
 
-**OpenLegion** is not something you install. The hosted platform is live and requires none of that: sign in with Google, start free with 1,000 credits and no card, or go Pro at $29/month. Sandboxed runs add no setup of your own but provide the isolation layer that makes production deployment safe.
+**OpenLegion** is not something you install. Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners. Sandboxed runs add no setup of your own but provide the isolation layer that makes production deployment safe.
 
 ## Who It's For
 
@@ -174,7 +174,7 @@ For the full landscape, see our [AI agent frameworks comparison](/learn/ai-agent
 ## CTA
 
 **Deploy agents with security that's architectural, not aspirational.**
-[Get Started](https://app.openlegion.ai/onboarding) | [Read the Docs](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
 
 ---
 

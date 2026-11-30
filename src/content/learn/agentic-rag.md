@@ -180,7 +180,7 @@ Scrub before ingestion: run PII detection (spaCy NER, Amazon Comprehend, Presidi
 
 The typed handoff between retriever and synthesizer agents is not just an architectural pattern — it is a security boundary. The retriever's typed payload schema defines exactly what can be passed to the synthesizer: chunk text, source URL, relevance score, metadata fields. Arbitrary strings that look like instructions are `content`, not `instruction` fields, and the synthesizer prompt frames them accordingly.
 
-This schema enforcement limits the blast radius of corpus injection: even if a malicious chunk is retrieved, it enters the synthesizer's context as typed data in a structured field, not as free-form text that could be mistaken for a system instruction. In OpenLegion the handoff is a delegation the policy engine checks before it happens, and acting on untrusted content is one of the three walls where work stops for an owner's approval. See [AI agent security and threat model](/learn/ai-agent-security) for the full threat surface that corpus security addresses.
+This schema enforcement limits the blast radius of corpus injection: even if a malicious chunk is retrieved, it enters the synthesizer's context as typed data in a structured field, not as free-form text that could be mistaken for a system instruction. Tools and template policies determine which actions need approval. See [AI agent security and threat model](/learn/ai-agent-security) for the full threat surface that corpus security addresses.
 
 ## OpenLegion's Take: Every Retrieval Call Is a Logged Tool Call
 

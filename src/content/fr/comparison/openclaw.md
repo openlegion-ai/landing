@@ -56,7 +56,7 @@ OpenClaw et OpenLegion partagent une vision — des agents IA qui agissent de ma
 | **CVE connues** | Aucune divulguée | Vulnérabilité RCE critique (CVSS 8,8) + plusieurs autres |
 | **Compétences malveillantes** | N/A | 400+ compétences ClawHub malveillantes découvertes |
 | **Statut du créateur** | Actif | Créateur original parti (début 2026) |
-| **Licence** | Moteur : PolyForm Perimeter License 1.0.1 | MIT (cœur) |
+| **Licence** | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | MIT (cœur) |
 
 ## Choisissez OpenClaw si...
 
@@ -94,7 +94,7 @@ OpenClaw et OpenLegion partagent une vision — des agents IA qui agissent de ma
 
 **OpenClaw** exécute les agents dans des conteneurs Docker mais monte le socket Docker par défaut pour le déploiement local. Cela donne au conteneur de l'agent la capacité de créer et gérer d'autres conteneurs sur l'hôte — ce qui est fonctionnellement équivalent à un accès root. Une issue GitHub (#9154) a signalé que le SecurityAnalyzer n'était pas appelé sur les appels d'outils par défaut.
 
-**OpenLegion** place un moteur de politiques unique devant chaque action : chaque appel d'outil, délégation, approbation et coût est une intention vérifiée avant qu'elle n'ait lieu et consignée comme un reçu que le propriétaire peut lire. Chaque tâche s'exécute à la demande dans son propre bac à sable puis s'arrête, le code que l'agent écrit n'a aucun accès réseau par défaut, et le travail s'interrompt pour l'approbation du propriétaire à trois barrières : joindre un tiers en votre nom, supprimer des données et agir sur du contenu non fiable. Les agents sont *explicitement non fiables*.
+**OpenLegion** place un moteur de politiques unique devant chaque action : chaque appel d'outil, délégation, approbation et coût est une intention vérifiée avant qu'elle n'ait lieu et consignée comme un reçu que le propriétaire peut lire. Les outils et les règles du modèle d’agent déterminent quelles actions nécessitent une approbation. Les agents sont *explicitement non fiables*.
 
 ### Le registre CVE
 
@@ -148,7 +148,7 @@ Le moteur de politiques unique d'OpenLegion adresse directement les risques prin
 
 **OpenClaw** est conçu pour l'auto-hébergement avec un palier cloud optionnel. Le déploiement local nécessite Docker avec montage du socket Docker. Une documentation communautaire extensive et le financement de 18,8 M$ assurent une infrastructure à long terme.
 
-**OpenLegion** n'a aucune édition auto-hébergée et rien à installer sur votre machine. La plateforme hébergée est en ligne et n'exige rien de tout cela : connectez-vous avec Google, démarrez gratuitement avec 1,000 crédits et sans carte bancaire, ou passez à Pro pour $29/mois. Il n'y a aucun socket Docker à monter et aucun hôte vous appartenant à atteindre.
+**OpenLegion** n'a aucune édition auto-hébergée et rien à installer sur votre machine. L’accès à [OpenLegion App](/app) se fait sur invitation. OpenLegion communique les tarifs de la [Platform](/pricing) aux partenaires intéressés. Il n'y a aucun socket Docker à monter et aucun hôte vous appartenant à atteindre.
 
 ## Pour qui c'est
 
@@ -169,7 +169,7 @@ Pour le paysage complet, consultez notre [comparaison des frameworks d'agents IA
 ## CTA
 
 **Sécurité de niveau production pour votre équipe d'agents.**
-[Commencer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
+[Guide de démarrage de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentation du moteur V1 (archivée)](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
 
 ---
 
@@ -207,7 +207,7 @@ Le créateur original d'OpenClaw est parti du projet début 2026. OpenClaw est m
 
 ### Puis-je auto-héberger OpenLegion comme OpenClaw ?
 
-Non. OpenClaw s'auto-héberge sur Docker ; OpenLegion est une application web hébergée sans édition auto-hébergée. Connectez-vous avec Google et démarrez gratuitement avec 1,000 crédits et sans carte bancaire, ou passez à Pro pour $29/mois.
+Non. OpenClaw s'auto-héberge sur Docker ; OpenLegion est une application web hébergée sans édition auto-hébergée. L’accès à OpenLegion App se fait sur invitation. OpenLegion communique les tarifs de la Platform aux partenaires intéressés.
 
 ---
 

@@ -157,11 +157,11 @@ LiteLLM aggregiert alle Credentials und schafft ein hochwertiges Angriffsziel, d
 
 ### Was sind die Unterschiede bei der Bereitstellung?
 
-LiteLLM läuft als Root im Standard-Docker-Image ohne Sandboxing oder Privilegientrennung. OpenLegion ist eine gehostete Web-App ohne jede Installation: mit Google anmelden, und jede Aufgabe läuft bei Bedarf in einer Sandbox ohne standardmäßigen Netzwerkzugriff.
+LiteLLM läuft als Root im Standard-Docker-Image ohne Sandboxing oder Privilegientrennung. OpenLegion ist eine gehostete Web-App ohne jede Installation: mit einem eingeladenen Google-Konto anmelden, und jede Aufgabe läuft bei Bedarf in einer Sandbox ohne standardmäßigen Netzwerkzugriff.
 
 ### Kann ich von LiteLLM zu OpenLegion migrieren?
 
 Ja. Es gibt keine Provider-Konfigurationen zu übernehmen, da Modelle per Preset gewählt werden — Smartest, Smart oder Normal. Credentials migrieren von zentralisierter Datenbankspeicherung in den Vault, was die Sicherheit verbessert.
 
 **Probieren Sie OpenLegion noch heute aus.**
-[Jetzt starten](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai) | [KI-Agent-Sicherheitsarchitektur vergleichen](/learn/ai-agent-security)
+[Zur Kurzanleitung für die Platform](https://platform.openlegion.ai/docs/quickstart) | [Dokumentation der V1-Engine (archiviert)](https://docs.openlegion.ai) | [KI-Agent-Sicherheitsarchitektur vergleichen](/learn/ai-agent-security)

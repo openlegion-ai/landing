@@ -51,7 +51,7 @@ NanoClaw y OpenLegion son los dos frameworks en este espacio que *ambos* tratan 
 | **Multi-agente** | Equipos con permisos por agente | Agent Swarms (equipos de Claude Code) |
 | **Modelo de personalización** | Configurado en la app | "Skills sobre Features" — la IA reescribe el código fuente |
 | **Estrellas GitHub** | No publicadas | ~7.200 |
-| **Licencia** | Motor: PolyForm Perimeter License 1.0.1 | MIT |
+| **Licencia** | Motor V1 archivado (PolyForm Perimeter 1.0.1) | MIT |
 | **CVEs conocidos** | Ninguno divulgado | 0 |
 
 ## Elija NanoClaw si...
@@ -130,7 +130,7 @@ OpenLegion construye infraestructura de producción encima de la misma base de a
 
 **NanoClaw** requiere Node.js y Apple Container (macOS) o Docker (Linux). La configuración es interactiva — usted configura a través de conversación con Claude Code en lugar de editar archivos de config. El autoalojamiento es la única opción; no hay servicio alojado.
 
-**OpenLegion** no tiene edición autoalojada ni nada que usted deba instalar. La plataforma alojada ya está en marcha y no requiere nada de eso: inicia sesión con Google, empieza gratis con 1,000 créditos y sin tarjeta, o pasa a Pro por $29/mes. No hay runtime ni servidor propio que operar.
+**OpenLegion** no tiene edición autoalojada ni nada que usted deba instalar. El acceso a [OpenLegion App](/app) es por invitación. OpenLegion comunica las tarifas de la [Platform](/pricing) a los socios interesados. No hay runtime ni servidor propio que operar.
 
 ## Para Quién Es
 
@@ -151,7 +151,7 @@ Para el panorama completo, consulte nuestra [comparativa de frameworks de agente
 ## CTA
 
 **¿Necesita el stack completo de producción encima de ejecuciones aisladas?**
-[Empezar](https://app.openlegion.ai) | [Leer la documentación](https://docs.openlegion.ai) | [Ver todas las comparativas](/comparison)
+[Guía de inicio rápido de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentación del motor V1 (archivada)](https://docs.openlegion.ai) | [Ver todas las comparativas](/comparison)
 
 ---
 

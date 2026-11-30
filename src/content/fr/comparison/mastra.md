@@ -70,8 +70,8 @@ Mastra est un framework TypeScript bien conçu avec de vraies forces pour les é
 
 | **Dimension** | **Mastra** | **OpenLegion** |
 |---|---|---|
-| **Support linguistique** | TypeScript uniquement | Aucun — les agents se configurent dans l’application web |
-| **Licence** | Apache 2.0 (cœur) + `ee/` propriétaire | PolyForm Perimeter License 1.0.1 (moteur) |
+| **Support linguistique** | TypeScript uniquement | TypeScript SDK, HTTP API |
+| **Licence** | Apache 2.0 (cœur) + `ee/` propriétaire | Moteur V1 archivé (PolyForm Perimeter 1.0.1) |
 | **Étoiles GitHub** | 24 329 (mai 2026) | Pré-lancement |
 | **Modèle de credentials** | Variables d’environnement — agents détiennent les clés | Coffre-fort — agents ne détiennent jamais les clés |
 | **Isolation des agents** | Niveau processus, pas de frontière container | Une exécution en bac à sable pour chaque tâche |
@@ -87,7 +87,7 @@ Mastra est un framework TypeScript bien conçu avec de vraies forces pour les é
 
 Mastra est TypeScript-first par conception et actuellement TypeScript uniquement. Pour les équipes avec des bases de code polyglottes ou une infrastructure Python ML/data existante, adopter Mastra signifie soit réécrire la logique d’agents en TypeScript, soit accepter que la coordination d’agents ne peut pas traverser les langages.
 
-Ce n’est pas une lacune temporaire — c’est un choix architectural. Pour les équipes Python-first, Mastra n’est pas une option viable quelle que soit la posture de sécurité. LangGraph, CrewAI et AutoGen supportent tous Python nativement ; OpenLegion ne demande aucun SDK.
+Ce n’est pas une lacune temporaire — c’est un choix architectural. Pour les équipes Python-first, Mastra n’est pas une option viable quelle que soit la posture de sécurité. LangGraph, CrewAI et AutoGen supportent tous Python nativement. OpenLegion Platform fournit le SDK TypeScript `@openlegion/platform` et une API HTTP pour les autres backends. Les fonctions de vos outils s’exécutent dans votre propre service.
 
 Pour les équipes JS/TS où toute la stack est déjà TypeScript, l’expérience développeur de Mastra est réellement excellente. L’inférence de types native pour les schémas d’outils et les patterns `async/await` familiers rendent le développement d’agents naturel pour le langage. Le compromis est correct : accepter les credentials en variables d’environnement et le RBAC verrouillé derrière `ee/` — à condition que CVE-2025-61685 soit mitigé par la mise à niveau vers 0.17.0.
 
@@ -108,13 +108,13 @@ Cela rend l’exfiltration de credentials dans le modèle d’attaque CVE-2025-6
 
 ### Ce qu’OpenLegion fournit
 
-Coordination multi-agents via objectifs, tâches et agents, avec réveils sur événement et délégation. Credentials en coffre-fort injectés hors du modèle, où aucune exécution d’agent ne détient de clés API. Une exécution en bac à sable pour chaque tâche, sans accès réseau par défaut pour le code écrit par l’agent. Budgets en crédits par agent, mesurés à $0,001 le crédit. Modèles choisis par préréglage — Smartest, Smart ou Normal. Enregistrements d’agents réutilisables pour des topologies d’équipe répétables.
+Coordination multi-agents via objectifs, tâches et agents, avec réveils sur événement et délégation. Credentials en coffre-fort injectés hors du modèle, où aucune exécution d’agent ne détient de clés API. Une exécution en bac à sable pour chaque tâche, sans accès réseau par défaut pour le code écrit par l’agent. Budgets en crédits par agent, mesurés en crédits. Modèles choisis par préréglage — Smartest, Smart ou Normal. Enregistrements d’agents réutilisables pour des topologies d’équipe répétables.
 
 Pour les équipes évaluant [ce qu’une plateforme d’agents IA apporte au-delà d’un framework](/learn/ai-agent-platform), la comparaison de plateformes couvre l’ensemble des compromis.
 
 ### Compromis honnêtes
 
-Aucun SDK à importer — OpenLegion est une application web hébergée, pas une bibliothèque que l’on intègre à son propre service. Les équipes qui veulent que la logique d’agent vive dans leur base de code ne la trouveront pas ici. Communauté plus petite que les 24 329 étoiles de Mastra. Pas de visualisation de workflow intégrée.
+OpenLegion Platform fournit le SDK TypeScript `@openlegion/platform` et une API HTTP pour les autres backends. Les fonctions de vos outils s’exécutent dans votre propre service. Communauté plus petite que les 24 329 étoiles de Mastra.
 
 ### Qui devrait considérer OpenLegion plutôt que Mastra
 
@@ -150,7 +150,7 @@ Deux PRs de sécurité restent ouvertes dans la pile d’auth enterprise de Mast
 
 ### Les développeurs TypeScript peuvent-ils utiliser OpenLegion ?
 
-OpenLegion n’est un SDK dans aucun langage. C’est une application web hébergée : connectez-vous avec Google et configurez les agents dans le navigateur — il n’y a aucun paquet TypeScript à importer. Pour les équipes TypeScript-first qui veulent des agents dans leur propre base de code, Mastra (patché vers 0.17.0+), LangGraph ou AutoGen sont des choix plus naturels. OpenLegion convient quand les exigences d’isolation de sécurité l’emportent sur les préférences linguistiques.
+OpenLegion Platform fournit le SDK TypeScript `@openlegion/platform` et une API HTTP pour les autres backends. Les fonctions de vos outils s’exécutent dans votre propre service.
 
 ### Mastra est-il suffisamment stable pour la production ?
 
@@ -158,4 +158,4 @@ Mastra a 24 329 étoiles GitHub et un développement actif depuis août 2024, 
 
 ## Commencer
 
-OpenLegion est gratuit à essayer. [Démarrer sur app.openlegion.ai](https://app.openlegion.ai) ou [lire la documentation de la plateforme](https://docs.openlegion.ai). Déjà en train d’évaluer des frameworks TypeScript ? Voir [OpenLegion vs LangGraph — architecture de sécurité et historique CVE comparés](/comparison/langgraph) pour une comparaison d’alternative native Python.
+[OpenLegion App](/app) | [Guide de démarrage de la Platform](https://platform.openlegion.ai/docs/quickstart) | [OpenLegion vs LangGraph — architecture de sécurité et historique CVE comparés](/comparison/langgraph)

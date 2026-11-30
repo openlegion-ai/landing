@@ -35,14 +35,14 @@ n8n is a visual workflow automation platform with 192,443 GitHub stars, a fair-c
 |---|---|---|
 | **Primary purpose** | Multi-agent platform with security-first architecture | Visual workflow automation for API integration |
 | **GitHub stars** | ~59 | 192,443 |
-| **License** | Engine source-available under PolyForm Perimeter 1.0.1; platform proprietary | Fair-code Sustainable Use License (non-OSI) |
+| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | Fair-code Sustainable Use License (non-OSI) |
 | **Commercial hosting** | Hosted by OpenLegion; the engine licence excludes competing use | Prohibited for third parties under fair-code terms |
 | **Credential model** | Credential vault — the model only ever holds a handle | Database-stored credentials, accessible to any workflow with DB access |
 | **Agent isolation** | Sandboxed run per task, no network access by default | Not enforced — workflows share process environment |
 | **Multi-agent coordination** | Native: goals → tasks → agents with delegation | Single-workflow model — multi-agent requires workarounds |
 | **Budget controls** | Per-agent credit budget, enforced before each action | None built-in |
 | **Open issues** | N/A | 196 security advisories (127 affecting v1.x) as of June 2026 |
-| **Deployment** | Hosted web app — free to start, Pro $29/month | Self-hosted or n8n Cloud (from €20/month on annual billing) |
+| **Deployment** | Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners. | Self-hosted or n8n Cloud (from €20/month on annual billing) |
 
 ## OpenLegion's Take
 
@@ -50,7 +50,7 @@ n8n has raised substantial Series C funding and is backed by major institutional
 
 Three things matter when you move past that use case:
 
-**Licensing.** n8n's fair-code Sustainable Use License is not OSI-approved open source. Section 3 explicitly prohibits "Licensor Competing Use" — providing n8n as a hosted automation service to third parties. If your product *is* an automation platform, or you run agents-as-a-service for clients, the fair-code restriction lands directly on your business model. OpenLegion's engine is published source-available under the PolyForm Perimeter License 1.0.1; the hosted platform is proprietary. There is no licence to clear before you build on it — you sign in with Google and start.
+**Licensing.** n8n's fair-code Sustainable Use License is not OSI-approved open source. Section 3 explicitly prohibits "Licensor Competing Use" — providing n8n as a hosted automation service to third parties. If your product *is* an automation platform, or you run agents-as-a-service for clients, the fair-code restriction lands directly on your business model. OpenLegion's engine is published source-available under the PolyForm Perimeter License 1.0.1; the hosted platform is proprietary. There is no licence to clear before you build on it — you sign in with an invited Google account and start.
 
 **Credential security.** n8n stores workflow credentials in its internal database. Any n8n workflow that has database access — including every workflow on a self-hosted instance — can potentially read other workflows' stored credentials through misconfiguration or privilege escalation. n8n has 196 security advisories on its GitHub repository as of June 2026, with 127 affecting the v1.x branch including CVE-2025-68613 (Arbitrary Code Execution in the Code node, CISA KEV, fixed in 1.89.2) and CVE-2025-27406 (RCE via math expression nodes, Critical, fixed in 1.82.2). OpenLegion's vault injects credentials outside the model on every authenticated API call; an agent's run never holds an API key, a database URL, or a cloud credential in any form. Each task runs on demand and then stops, so a compromised run gains nothing useful.
 
@@ -97,7 +97,7 @@ For most internal-use teams, this restriction never triggers. For teams building
 
 ...the fair-code restriction requires legal review and potentially a commercial license from n8n GmbH.
 
-OpenLegion answers this differently: the platform is a hosted web app, so there is no deployment licence to read before you ship. The separately published engine is source-available under the PolyForm Perimeter License 1.0.1; the hosted platform itself is proprietary. You sign in with Google and start, and the licence question never reaches your product.
+OpenLegion answers this differently: the platform is a hosted web app, so there is no deployment licence to read before you ship. The separately published engine is source-available under the PolyForm Perimeter License 1.0.1; the hosted platform itself is proprietary. You sign in with an invited Google account and start, and the licence question never reaches your product.
 
 ## Credential Security: Vault vs Database Storage
 
@@ -135,7 +135,7 @@ See [AI agent frameworks landscape](/learn/ai-agent-frameworks) for a broader co
 
 **n8n**: self-hosted (Docker, npm, or Kubernetes) or n8n Cloud starting at €20/month (Starter) and €50/month (Pro) on annual billing, with 5-workflow or 15-workflow limits respectively. Enterprise pricing requires negotiation. n8n Cloud is managed by n8n GmbH under the fair-code terms.
 
-**OpenLegion**: a hosted web app — sign in with Google, start free with 1,000 credits and no card, or go Pro at $29/month. Agent budget controls are enforced at the platform level — overspending agents are cut off automatically.
+Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners.
 
 For teams evaluating hosting models and security posture, n8n Cloud gives the vendor access to your credential store; OpenLegion's vault keeps credentials outside the model, which only ever holds a handle.
 
@@ -168,10 +168,10 @@ Yes. n8n workflows map onto OpenLegion agent patterns: trigger nodes become sche
 
 ### How does n8n pricing compare to OpenLegion?
 
-n8n Cloud starts at €20/month (Starter, 5-workflow limit) and €50/month (Pro, 15-workflow limit) on annual billing. Enterprise pricing requires a sales conversation. Self-hosted n8n is free under the fair-code terms for internal use. OpenLegion is free to start — $0, 1,000 one-time credits, no card — and Pro is $29/month with 10,000 credits, with per-agent budget controls enforced at the platform level; agents that exceed their own credit budget are cut off automatically, which n8n has no equivalent for.
+n8n Cloud starts at €20/month (Starter, 5-workflow limit) and €50/month (Pro, 15-workflow limit) on annual billing. Enterprise pricing requires a sales conversation. Self-hosted n8n is free under the fair-code terms for internal use. Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners.
 
 ## Get Started with OpenLegion
 
 Workflow automation tools are the right choice for linear API integration pipelines. When your system needs concurrent agents, credential isolation, and coordination protocols built into the platform — not bolted on — OpenLegion is where production multi-agent systems ship.
 
-[Start building on OpenLegion](https://app.openlegion.ai) — or [read the docs](https://docs.openlegion.ai) to see how vault-held credentials and goal-and-task coordination work in practice.
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) — or [V1 engine documentation (archived)](https://docs.openlegion.ai) to see how vault-held credentials and goal-and-task coordination work in practice.

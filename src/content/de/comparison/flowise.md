@@ -42,7 +42,7 @@ Flowise ist ein Drag-and-Drop-Visual-Builder für LLM-Anwendungen mit 55.547 Git
 | **CVE-Historie** | Gehostete Plattform, zentral gepatcht | 15 HIGH/CRITICAL-Sicherheitshinweise im Mai 2026 (CVSS 7,0-9,4) |
 | **Multi-Agent-Unterstützung** | Natives Team-Modell, Ziele, Aufgaben, Delegation | Begrenzt; hauptsächlich einfaches visuelles Flow-Design |
 | **Credential-Handling** | Credential-Vault — Agents halten niemals Klartextschlüssel | Benutzerzugängliche Workspace-Credential-Speicherung |
-| **Lizenzmodell** | Engine source-available (PolyForm Perimeter 1.0.1) | Nicht-OSI-Handelslizenz mit Einschränkungen |
+| **Lizenzmodell** | Archivierte V1-Engine (PolyForm Perimeter 1.0.1) | Nicht-OSI-Handelslizenz mit Einschränkungen |
 | **Workspace-Isolation** | Lauf-Ebene — strukturell, nicht Anwendungsschicht | Anwendungsschicht — wiederholt durch IDOR-Bugs verletzt |
 | **API-Grenz-Sicherheit** | Von der Policy-Engine erzwungen; nicht von Agents umgehbar | Umgehbar — CVE-2026-46444 ließ Vektorspeicher-Endpunkte ohne Berechtigungsprüfung |
 | **Entwicklungskomplexität** | Agent-Anweisungen in normaler Sprache | Visueller Builder, minimaler Code |
@@ -106,7 +106,7 @@ Siehe [KI-Agent-Frameworks-Landschaft](/learn/ai-agent-frameworks) für einen br
 ## Loslegen
 
 **Strukturelle Sicherheit, native Multi-Agent-Koordination, klare Lizenzierung.**
-[Jetzt starten](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai) | [Alle Vergleiche ansehen](/comparison)
+[Zur Kurzanleitung für die Platform](https://platform.openlegion.ai/docs/quickstart) | [Dokumentation der V1-Engine (archiviert)](https://docs.openlegion.ai) | [Alle Vergleiche ansehen](/comparison)
 
 ---
 

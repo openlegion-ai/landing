@@ -53,7 +53,7 @@ ZeroClaw और OpenLegion एक conviction share करते हैं कि
 | **Multi-agent** | प्रति-एजेंट permissions के साथ Teams | Clean-slate context Task-based |
 | **Configuration** | App में configured | TOML hot-reloadable |
 | **GitHub stars** | Published नहीं | ~21,600 |
-| **License** | Engine: PolyForm Perimeter License 1.0.1 | Dual Apache 2.0 + MIT |
+| **License** | आर्काइव किया गया V1 इंजन (PolyForm Perimeter 1.0.1) | Dual Apache 2.0 + MIT |
 | **Known CVEs** | कोई disclosed नहीं | 0 |
 
 ## ZeroClaw चुनें यदि...
@@ -134,7 +134,7 @@ OpenLegion उन तीन gaps को address करता है जो produ
 
 **ZeroClaw** किसी भी एजेंट framework का self-host करना सबसे आसान है। एक binary, एक TOML config, कोई dependencies नहीं। किसी भी Linux system, macOS, Raspberry Pi, या $5 VPS पर चलता है। Docker deployment available लेकिन optional। Gateway mode messaging channels के लिए webhooks serve करता है।
 
-**OpenLegion** का कोई self-hosted edition नहीं है और आपके install करने को कुछ नहीं है। Hosted प्लेटफ़ॉर्म live है और इसके लिए इनमें से कुछ भी ज़रूरी नहीं: Google से sign in करें, 1,000 credits के साथ बिना card free शुरू करें, या $29/month पर Pro लें। Install करने के लिए कोई runtime नहीं और maintain करने के लिए कोई infrastructure नहीं, लेकिन आपके अपने hardware पर वैसे कुछ नहीं चलता जैसे ZeroClaw चलता है।
+**OpenLegion** का कोई self-hosted edition नहीं है और आपके install करने को कुछ नहीं है। [OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। OpenLegion इच्छुक पार्टनर को [Platform](/pricing) की दरें सीधे बताता है। Install करने के लिए कोई runtime नहीं और maintain करने के लिए कोई infrastructure नहीं, लेकिन आपके अपने hardware पर वैसे कुछ नहीं चलता जैसे ZeroClaw चलता है।
 
 ## यह किसके लिए है
 
@@ -155,7 +155,7 @@ OpenLegion ZeroClaw के minimal footprint को production security infrastr
 ## CTA
 
 **अपनी एजेंट team के लिए production-grade security चाहिए?**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
+[Platform की क्विकस्टार्ट गाइड पढ़ें](https://platform.openlegion.ai/docs/quickstart) | [V1 इंजन के दस्तावेज़ (आर्काइव)](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
 
 ---
 

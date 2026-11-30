@@ -56,7 +56,7 @@ OpenLegion 是一个安全优先的 [AI 智能体平台](/learn/ai-agent-platfor
 | **企业功能** | 内置：沙箱化运行、密钥库、积分预算、回执 | Filters（函数调用、提示词渲染、自动函数）、Copilot 集成 |
 | **云集成** | 托管服务，无需你自己跑云 | 深度 Azure 集成（Key Vault、Managed Identity、Entra ID） |
 | **GitHub 星标** | 未公布 | ~27,300 |
-| **许可证** | 引擎：PolyForm Perimeter License 1.0.1 | MIT |
+| **许可证** | 已归档的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT |
 | **最适合** | 需要安全优先治理的生产团队 | 构建 Copilot 扩展的微软企业团队 |
 
 ## 架构差异
@@ -95,7 +95,7 @@ OpenLegion 把统一的策略引擎放在每个动作之前，智能体被明确
 
 **你想要避免平台迁移风险。** SK 正进入维护模式。迁移到 Microsoft Agent Framework 会引入 API 变化。OpenLegion 积极开发，无既定弃用。
 
-**你不想运维基础设施。** OpenLegion 是一个托管 Web 应用：用 Google 登录即可开始。SK 针对 Azure 优化，在微软生态之外失去大量功能。
+**你不想运维基础设施。** OpenLegion 是一个托管 Web 应用：用 已获邀请的 Google 账号 登录即可开始。SK 针对 Azure 优化，在微软生态之外失去大量功能。
 
 模型通过预设选择。最智能、智能或普通，可按智能体或按工作区设置。
 
@@ -110,7 +110,7 @@ Semantic Kernel 拥有最深的微软集成、多语言支持，并驱动部署�
 ## CTA
 
 **为你的智能体团队提供生产级安全？**
-[立即开始](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai)
+[阅读 Platform 快速入门指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文档（已归档）](https://docs.openlegion.ai)
 
 ---
 

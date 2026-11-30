@@ -53,7 +53,7 @@ OpenLegion es un [framework de agentes de IA](/learn/ai-agent-platform) security
 | **Multi-agente** | Equipos de agentes con permisos por agente | Spawn de sub-agentes (sin orquestación de flota) |
 | **Memoria** | Memoria persistente por agente | Recuperación basada en grep (deliberadamente evita RAG) |
 | **Estrellas GitHub** | n/d (plataforma alojada) | ~20.000-26.000 |
-| **Licencia** | PolyForm Perimeter License 1.0.1 | MIT |
+| **Licencia** | Motor V1 archivado (PolyForm Perimeter 1.0.1) | MIT |
 | **CVEs conocidos** | Alojado, parcheado centralmente | **vulnerabilidad crítica del bridge de WhatsApp (CVSS 10.0)** + 3 parches críticos adicionales |
 | **Origen** | Independiente | Laboratorio académico de investigación |
 
@@ -155,7 +155,7 @@ La arquitectura de OpenLegion previene las clases de vulnerabilidad de nanobot p
 
 **nanobot** está diseñado para autoalojamiento local. pip install, config JSON y un agente corriendo en minutos. No existe servicio alojado. La naturaleza ligera significa que cualquier sistema Linux, macOS o incluso una Raspberry Pi puede alojarlo.
 
-**OpenLegion** no es algo que se instale. La plataforma alojada ya está en marcha y no requiere nada de eso: inicia sesión con Google, empieza gratis con 1,000 créditos y sin tarjeta, o pasa a Pro por $29/mes. Las ejecuciones en sandbox no añaden ninguna configuración propia pero proporcionan la capa de aislamiento que hace seguro el despliegue de producción.
+**OpenLegion** no es algo que se instale. El acceso a [OpenLegion App](/app) es por invitación. OpenLegion comunica las tarifas de la [Platform](/pricing) a los socios interesados. Las ejecuciones en sandbox no añaden ninguna configuración propia pero proporcionan la capa de aislamiento que hace seguro el despliegue de producción.
 
 ## Para Quién Es
 
@@ -174,7 +174,7 @@ Para el panorama completo, consulte nuestra [comparativa de frameworks de agente
 ## CTA
 
 **Despliegue agentes con seguridad que es arquitectónica, no aspiracional.**
-[Empezar](https://app.openlegion.ai) | [Leer la documentación](https://docs.openlegion.ai) | [Ver todas las comparativas](/comparison)
+[Guía de inicio rápido de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentación del motor V1 (archivada)](https://docs.openlegion.ai) | [Ver todas las comparativas](/comparison)
 
 ---
 

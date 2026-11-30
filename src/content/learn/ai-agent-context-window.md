@@ -132,7 +132,7 @@ Most frameworks leave context management to the application layer — developers
 
 Context engineering must be an infrastructure concern, not an application convention. Three concrete controls matter:
 
-**Per-agent token budgets at the infrastructure level.** Every OpenLegion agent carries its own budget, and every unit of work is a recorded wake metered in credits at $0.001 each — enforced as a hard cutoff, not a soft warning. When a budget is exhausted, the agent's LLM calls are blocked until the next cycle. This prevents runaway context from becoming runaway spend: at GPT-4o pricing ($2.50/M input tokens), filling 128k tokens per call across 20 calls per task costs $6.40 per task in input tokens alone.
+**Per-agent token budgets at the infrastructure level.** Every OpenLegion agent carries its own budget, and every unit of work is a recorded wake metered in credits — enforced as a hard cutoff, not a soft warning. When a budget is exhausted, the agent's LLM calls are blocked until the next cycle. This prevents runaway context from becoming runaway spend: at GPT-4o pricing ($2.50/M input tokens), filling 128k tokens per call across 20 calls per task costs $6.40 per task in input tokens alone.
 
 **Proactive memory flush.** Before context compaction, OpenLegion writes important facts from the context window to long-term agent memory. The next wake retrieves those facts via BM25 or vector search. Information loss on compaction is explicit and reversible — the fact was written to persistent storage before the window shrunk — rather than silent and permanent.
 
@@ -174,11 +174,11 @@ Research by Liu et al. (Stanford, 2023) found that LLMs have significantly lower
 
 ### How does context window size affect AI agent cost?
 
-Most LLM providers charge per input token. At GPT-4o pricing ($2.50/M input tokens), filling 128k tokens costs $0.32 per single LLM call. In a multi-agent workflow running 20 LLM calls per task, that is $6.40 per task in input tokens alone — before output tokens or tool call costs. Per-agent token budgets enforced at the infrastructure level are cost controls as much as reliability controls. OpenLegion meters every wake in credits at $0.001 each and tracks real-time spend per agent, with hard cutoffs that prevent runaway context from producing runaway invoices.
+Most LLM providers charge per input token. At GPT-4o pricing ($2.50/M input tokens), filling 128k tokens costs $0.32 per single LLM call. In a multi-agent workflow running 20 LLM calls per task, that is $6.40 per task in input tokens alone — before output tokens or tool call costs. Per-agent token budgets enforced at the infrastructure level are cost controls as much as reliability controls. OpenLegion meters every wake in credits and tracks real-time spend per agent, with hard cutoffs that prevent runaway context from producing runaway invoices.
 
 ### What context window management does OpenLegion provide?
 
-OpenLegion provides three built-in controls. First, a per-agent budget enforced as a hard cutoff by the platform, with every unit of work metered as a recorded wake in credits at $0.001 each — not configurable soft warnings. Second, the proactive flush pattern writes important context facts to long-term agent memory before compaction, making information loss explicit and reversible rather than silent. Third, structured context zone isolation keeps system instructions, working memory, and tool results in distinct positions, reducing context poisoning attack surface and preserving instruction attention weight as context grows.
+OpenLegion provides three built-in controls. First, a per-agent budget enforced as a hard cutoff by the platform, with every unit of work metered as a recorded wake in credits — not configurable soft warnings. Second, the proactive flush pattern writes important context facts to long-term agent memory before compaction, making information loss explicit and reversible rather than silent. Third, structured context zone isolation keeps system instructions, working memory, and tool results in distinct positions, reducing context poisoning attack surface and preserving instruction attention weight as context grows.
 
 ## Build Agents That Manage Context at the Infrastructure Level
 

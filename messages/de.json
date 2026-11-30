@@ -341,42 +341,42 @@
     "message": "Einführungspreise: Der Free-Plan enthält 1,000 Credits, ohne Kreditkarte"
   },
   "metadata": {
-    "faqDescription": "Antworten auf häufige Fragen zu OpenLegion — der gehosteten Plattform für KI-Agenten-Teams: Sicherheit, Credits und Preise, Modelle, Kanäle, Freigaben und Grenzen.",
-    "faqOgDescription": "Antworten auf häufige Fragen zu OpenLegion — Sicherheit, Credits, Modelle, Kanäle, Freigaben und Grenzen.",
-    "faqOgTitle": "Häufig gestellte Fragen — OpenLegion",
+    "faqDescription": "Wie du Zugang zur App erhältst, die Plattform in dein SaaS integrierst, Freigaberegeln festlegst und die Ausgaben pro Kunde verwaltest.",
+    "faqOgDescription": "Wie du Zugang zur App erhältst, die Plattform in dein SaaS integrierst, Freigaberegeln festlegst und die Ausgaben pro Kunde verwaltest.",
+    "faqOgTitle": "Häufig gestellte Fragen",
     "faqTitle": "Häufig gestellte Fragen",
-    "faqTwitterDescription": "Antworten auf häufige Fragen zu OpenLegion — Sicherheit, Credits, Modelle, Kanäle, Freigaben und Grenzen.",
-    "faqTwitterTitle": "Häufig gestellte Fragen — OpenLegion",
-    "homeDescription": "OpenLegion besetzt KI-Agenten für wiederkehrende Geschäftsarbeit — Recherche, Entwürfe, Follow-ups, Berichte. Freigaben, Budgets pro Agent und ein Beleg für jede Aktion. Private Beta.",
-    "homeTitle": "KI-Agenten-Plattform & Framework - OpenLegion | Alles automatisieren, Kontrolle behalten",
+    "faqTwitterDescription": "Wie du Zugang zur App erhältst, die Plattform in dein SaaS integrierst, Freigaberegeln festlegst und die Ausgaben pro Kunde verwaltest.",
+    "faqTwitterTitle": "Häufig gestellte Fragen",
+    "homeDescription": "Übergib wiederkehrende Aufgaben an KI-Agenten in der OpenLegion App oder betreibe sichere KI-Agenten in deinem SaaS mit eigenen Tools und einem Workspace für jeden Kunden.",
+    "homeTitle": "OpenLegion | Sichere KI-Agenten für dein Team oder dein Produkt",
     "learnDescription": "Praktische Leitfäden für den Produktivbetrieb von KI-Agenten: Runtime-Architektur, Koordinationsmuster, Framework-Auswahl und das Bedrohungsmodell für Agenten.",
     "learnOgDescription": "Praktische Leitfäden für den Produktivbetrieb von KI-Agenten: Runtime-Architektur, Koordinationsmuster, Framework-Auswahl und das Bedrohungsmodell für Agenten.",
     "learnOgTitle": "Lernen — KI-Agenten-Framework, Koordination & Sicherheit",
     "learnTitle": "Lernen — KI-Agenten-Framework, Koordination & Sicherheit",
     "learnTwitterDescription": "Praktische Leitfäden für den Produktivbetrieb von KI-Agenten: Runtime-Architektur, Koordinationsmuster, Framework-Auswahl und das Bedrohungsmodell für Agenten.",
     "learnTwitterTitle": "Lernen — KI-Agenten-Framework, Koordination & Sicherheit",
-    "ogDescription": "KI-Teammitglieder für wiederkehrende Geschäftsarbeit. Freigaben für alles, was deinen Workspace verlässt, ein Budget pro Agent und ein Beleg für jede Aktion. Private Beta.",
-    "ogImageAlt": "OpenLegion — KI-Agenten-Framework & Plattform",
-    "ogTitle": "OpenLegion — KI-Agenten-Framework & Plattform",
-    "pricingDescription": "Einführungspreise: Free mit 1,000 Credits, Pro $29/Monat mit 10,000 Credits, Team $99/Monat mit 35,000, Enterprise ab $1,500. Zur Warteliste anmelden.",
-    "pricingOgDescription": "Einführungspreise: Free, Pro $29/Monat, Team $99/Monat. Zur Warteliste anmelden.",
-    "pricingOgTitle": "KI-Agenten-Plattform: Preise ab $29/Monat | OpenLegion",
-    "pricingTitle": "KI-Agenten-Plattform: Preise ab $29/Monat",
-    "pricingTwitterDescription": "Einführungspreise: Free, Pro $29/Monat, Team $99/Monat. Zur Warteliste anmelden.",
-    "pricingTwitterTitle": "KI-Agenten-Plattform: Preise ab $29/Monat | OpenLegion",
+    "ogDescription": "Übergib wiederkehrende Aufgaben an KI-Agenten in der OpenLegion App oder betreibe sichere KI-Agenten in deinem SaaS mit eigenen Tools und einem Workspace für jeden Kunden.",
+    "ogImageAlt": "OpenLegion | Sichere KI-Agenten für dein Team oder dein Produkt",
+    "ogTitle": "OpenLegion | Sichere KI-Agenten für dein Team oder dein Produkt",
+    "pricingDescription": "Partner der Plattform kaufen Credits im Voraus und legen Ausgabenlimits für jeden Kunden-Workspace fest. Die Konditionen für dein Projekt erhältst du auf Anfrage.",
+    "pricingOgDescription": "Partner der Plattform kaufen Credits im Voraus und legen Ausgabenlimits für jeden Kunden-Workspace fest. Die Konditionen für dein Projekt erhältst du auf Anfrage.",
+    "pricingOgTitle": "Preise: So funktioniert die Abrechnung für SaaS-Partner",
+    "pricingTitle": "Preise: So funktioniert die Abrechnung für SaaS-Partner",
+    "pricingTwitterDescription": "Partner der Plattform kaufen Credits im Voraus und legen Ausgabenlimits für jeden Kunden-Workspace fest. Die Konditionen für dein Projekt erhältst du auf Anfrage.",
+    "pricingTwitterTitle": "Preise: So funktioniert die Abrechnung für SaaS-Partner",
     "privacyDescription": "Datenschutzrichtlinie von OpenLegion — wie wir Daten erheben, nutzen und schützen, auf der gehosteten KI-Agenten-Plattform und auf der Website openlegion.ai.",
     "privacyTitle": "Datenschutzrichtlinie",
     "termsDescription": "Nutzungsbedingungen von OpenLegion — die gehostete KI-Agenten-Plattform, die Abrechnung in Credits über Stripe und die Website openlegion.ai.",
     "termsTitle": "Nutzungsbedingungen",
     "titleTemplate": "{title} | OpenLegion",
-    "twitterDescription": "KI-Teammitglieder für wiederkehrende Geschäftsarbeit — mit Freigaben, Budgets und Belegen. Private Beta — zur Warteliste anmelden.",
-    "twitterTitle": "OpenLegion — KI-Agenten-Framework & Plattform",
-    "securityTitle": "Sicherheit",
-    "securityDescription": "Wie OpenLegion deinen Workspace schützt: von der Policy-Engine geprüfte Tool-Aufrufe, ein Credential-Tresor, eine Sandbox ohne ausgehenden Netzverkehr, Freigaben für unumkehrbare Aktionen — und was wir nicht behaupten.",
-    "securityOgTitle": "Sicherheit — OpenLegion",
-    "securityOgDescription": "Von der Policy-Engine geprüfte Tool-Aufrufe, ein Credential-Tresor, eine Sandbox ohne ausgehenden Netzverkehr, Freigaben für unumkehrbare Aktionen — und die Behauptungen, die wir nicht aufstellen.",
-    "securityTwitterTitle": "Sicherheit — OpenLegion",
-    "securityTwitterDescription": "Von der Policy-Engine geprüfte Tool-Aufrufe, ein Credential-Tresor, eine Sandbox ohne ausgehenden Netzverkehr, Freigaben für unumkehrbare Aktionen — und die Behauptungen, die wir nicht aufstellen."
+    "twitterDescription": "Übergib wiederkehrende Aufgaben an KI-Agenten in der OpenLegion App oder betreibe sichere KI-Agenten in deinem SaaS mit eigenen Tools und einem Workspace für jeden Kunden.",
+    "twitterTitle": "OpenLegion | Sichere KI-Agenten für dein Team oder dein Produkt",
+    "securityTitle": "Sicherheit: Was wir durchsetzen und was nicht",
+    "securityDescription": "Erfahre, wie OpenLegion Platform Kunden-Workspaces trennt, Zugangsdaten in einem Tresor schützt und Freigaberegeln auf Tool-Aufrufe in deinem SaaS anwendet.",
+    "securityOgTitle": "Sicherheit: Was wir durchsetzen und was nicht",
+    "securityOgDescription": "Erfahre, wie OpenLegion Platform Kunden-Workspaces trennt, Zugangsdaten in einem Tresor schützt und Freigaberegeln auf Tool-Aufrufe in deinem SaaS anwendet.",
+    "securityTwitterTitle": "Sicherheit: Was wir durchsetzen und was nicht",
+    "securityTwitterDescription": "Erfahre, wie OpenLegion Platform Kunden-Workspaces trennt, Zugangsdaten in einem Tresor schützt und Freigaberegeln auf Tool-Aufrufe in deinem SaaS anwendet."
   },
   "nav": {
     "ariaLabel": "Hauptnavigation",
@@ -780,18 +780,19 @@
   "schema": {
     "applicationSubCategory": "KI-Agenten-Plattform",
     "areaServed": "Weltweit",
-    "orgDescription": "Gehostete Plattform für KI-Agenten-Teams — von der Policy-Engine geprüfte Tool-Aufrufe, Freigabekarten, Budgets pro Agent und ein Beleg für jede Aktion.",
-    "serviceDescription": "Gehostete KI-Agenten-Teams: Ein Assistent besetzt Agenten, die pro Aufgabe laufen, mit Freigaben für den Kontakt zu Dritten und für Löschungen, mit Budgets pro Agent und mit Arbeit, die in Credits zu je $0.001 abgerechnet wird.",
+    "orgDescription": "In der OpenLegion App gibst du KI-Agenten im Chat Aufgaben und prüfst die gelieferten Dateien. Mit OpenLegion Platform integrierst du Agenten in dein SaaS-Produkt und richtest für jeden Kunden einen eigenen Workspace ein.",
+    "serviceDescription": "Gehostete KI-Agenten-Infrastruktur für SaaS-Unternehmen: Agenten laufen pro Endkunde über die eigenen Tools des Partners, mit Policy-Prüfungen, Freigaben, Belegen und Credit-Limits pro Kunde.",
     "serviceName": "Gehostete Plattform von OpenLegion",
     "serviceType": "KI-Agenten-Plattform",
-    "softwareDescription": "Gehostete Plattform für KI-Agenten-Teams. Agenten sind dauerhafte Datensätze, die pro Aufgabe laufen; jeder Tool-Aufruf wird von der Policy-Engine geprüft und als Beleg festgehalten, Geheimnisse bleiben in einem Tresor, den das Modell nie sieht, und Code läuft in einer isolierten Sandbox.",
+    "softwareDescription": "OpenLegion Platform betreibt Agenten in kundenspezifischen Workspaces. Du bindest eigene Tools an, legst Freigaberegeln und Ausgabenlimits fest und prüfst Belege für abgeschlossene Aktionen.",
     "softwareFeatureList": [
-      "Agenten, die pro Aufgabe laufen — keine Server zu verwalten",
-      "Jeder Tool-Aufruf von der Policy-Engine geprüft, mit Beleg",
-      "Freigaben für Kontakt zu Dritten, Löschungen und nicht vertrauenswürdige Inhalte",
-      "Credential-Tresor — das Modell sieht ein Handle, nie einen Schlüssel",
-      "Code-Ausführung in der Sandbox",
-      "Web-Chat in jedem Plan, weitere Kanäle in den bezahlten Plänen"
+      "Ein isolierter Workspace pro Endkunde",
+      "Richtlinienprüfung vor der Ausführung und Belege für abgeschlossene Aktionen",
+      "Freigaberegeln für Tools",
+      "Credit-Limits pro Kunde mit vorausbezahltem Org-Pool",
+      "Credential-Tresor: Das Modell hält ein Handle, nie einen Schlüssel",
+      "Getrennter Test- und Live-Modus",
+      "Signierte Webhooks und signierte Tool-Aufrufe"
     ],
     "sourceCodeName": "OpenLegion-v1-Engine (Quellcode)"
   },
@@ -1140,8 +1141,8 @@
     "headingHighlight": "was nicht",
     "lede": "OpenLegion betreibt Agenten, die deine Daten lesen und in deinem Namen handeln. Unten steht, was das Produkt heute tatsächlich durchsetzt, klar genug formuliert, dass du uns daran messen kannst — und am Ende das, was wir nicht behaupten.",
     "guaranteesHeading": "Acht Dinge, die heute stimmen",
-    "approvalsHeading": "Wo die Arbeit auf dich wartet",
-    "approvals": "Drei Grenzen, und nur drei, damit eine Karte noch etwas bedeutet, wenn sie auftaucht: in deinem Namen Dritte erreichen, Daten löschen und auf Inhalten handeln, die von außerhalb deines Workspace kamen. Alles andere läuft und hinterlässt einen Beleg, den du danach lesen kannst. Entschieden wird in der App, von einem Eigentümer oder Admin des Workspace — nie von einem Agenten und nie von uns; deine Kanäle können dir melden, dass eine Karte wartet.",
+    "approvalsHeading": "Freigaberegeln für Tools",
+    "approvals": "Die Richtlinie der Vorlage kann eine Aktion zulassen, verweigern oder zur Freigabe anhalten. Steht requiresApproval auf true, wartet jeder Aufruf dieses Tools, bis eine berechtigte Person die vorgesehenen Eingaben freigibt.",
     "notClaimedHeading": "Was wir nicht behaupten",
     "notClaimed": "Wir besitzen keine Zertifizierung nach SOC 2, ISO 27001 oder HIPAA, und wir beschreiben das Produkt nicht als 'GDPR-konform' oder 'EU AI Act-konform' — Compliance ist eine Eigenschaft davon, wie ein System genutzt wird, kein Abzeichen, das ein Anbieter sich selbst verleiht. Kein System, das das offene Web liest, ist immun gegen Prompt Injection; wir veröffentlichen keine Erfolgsquoten von Angriffen, denn eine Zahl ohne veröffentlichte Methode ist Marketing. Websuche und Seitenabrufe laufen auf unseren Servern, nicht in der Code-Sandbox — 'vollständig sandboxed' wäre also falsch. Wir haben keinen externen Penetrationstest beauftragt. Sobald sich daran etwas ändert, ändert sich diese Seite mit.",
     "dataHeading": "Deine Daten",
@@ -1150,34 +1151,34 @@
     "contact": "Etwas gefunden, das wir wissen sollten? Schreib an {email}, wir antworten.",
     "email": "support@openlegion.ai",
     "updated": "Zuletzt geprüft: September 2026",
-    "ctaNote": "Melde dich zur Warteliste an, um dir die Freigabekarten selbst anzusehen.",
-    "ctaLabel": "Zur Warteliste anmelden →"
+    "ctaNote": "Du suchst Agenten für dein eigenes Team? Die OpenLegion App ist auf Einladung verfügbar.",
+    "ctaLabel": "App für Teams ansehen"
   },
   "site": {
     "band": {
       "message": "Private Beta: Wir nehmen eine kleine Zahl von SaaS-Partnern auf.",
-      "cta": "Frühen Zugang anfragen",
+      "cta": "Plattformzugang anfragen",
       "short": "Private Beta"
     },
     "nav": {
-      "requestAccess": "Zugang anfragen",
-      "bookCall": "Gespräch buchen",
+      "requestAccess": "Plattformzugang anfragen",
+      "bookCall": "Gespräch zur Integration buchen",
       "links": {
         "platform": "Plattform",
         "quickstart": "Quickstart",
         "security": "Sicherheit",
-        "pricing": "Preise",
+        "pricing": "Preise für Partner",
         "learn": "Lernen"
       }
     },
     "footer": {
-      "brandDescription": "KI-Agenten für SaaS und KI-Apps. Harness, Tools und Kontrollen hinter einer API, mit einem Workspace pro Kunde und eingebauten Freigaben, Belegen und Limits.",
+      "brandDescription": "In der OpenLegion App gibst du KI-Agenten im Chat Aufgaben und prüfst die gelieferten Dateien. Mit OpenLegion Platform integrierst du Agenten in dein SaaS-Produkt und richtest für jeden Kunden einen eigenen Workspace ein.",
       "product": "Produkt",
       "productLinks": {
         "platform": "Plattform",
         "quickstart": "Quickstart",
         "controls": "Kontrollen",
-        "pricing": "Preise",
+        "pricing": "Preise für Partner",
         "security": "Sicherheit",
         "faq": "FAQ"
       },
@@ -1602,7 +1603,7 @@
     "items": [
       {
         "q": "Was ist OpenLegion?",
-        "a": "Eine Plattform für SaaS-Unternehmen, um KI-Agenten in ihr eigenes Produkt einzubauen. Du definierst den Agenten und seine Tools als Code; OpenLegion betreibt einen Workspace pro Kunde, mit Policy-Prüfungen, Freigaben, Belegen und Limits pro Kunde."
+        "a": "In der OpenLegion App gibst du KI-Agenten im Chat Aufgaben und prüfst die gelieferten Dateien. Mit OpenLegion Platform integrierst du Agenten in dein SaaS-Produkt und richtest für jeden Kunden einen eigenen Workspace ein."
       },
       {
         "q": "Wie baue ich am einfachsten KI-Agenten in meine App ein?",
@@ -1610,15 +1611,15 @@
       },
       {
         "q": "Wie lange dauert eine Integration?",
-        "a": "Das Ziel des Kits sind zehn Minuten bis zu einem Agenten, der in deiner App eine deiner eigenen Funktionen aufruft, im Testmodus. Etwa eine Stunde bringt dich zu deinen echten Tools und Webhooks, und in unter einem Tag bist du live."
+        "a": "Mit Zugang zu einem gehosteten Projekt führt dich der Schnellstart bis zum signierten Aufruf einer eigenen Funktion im Testmodus. Für den Livebetrieb schließt ein Eigentümer oder Administrator die Projektprüfungen ab und beantragt eine gesonderte Freigabe."
       },
       {
         "q": "Melden sich meine Kunden bei OpenLegion an?",
-        "a": "Nein. Dein Backend legt mit einem API-Aufruf einen Workspace für jeden Kunden an. Deine Nutzer sehen nie einen OpenLegion-Login, eine E-Mail oder ein Logo."
+        "a": "Jeder Kunde meldet sich in deinem Produkt an. Dein Backend erstellt oder findet den Workspace anhand deiner Kunden-ID."
       },
       {
         "q": "Wird OpenLegion jemals meine Kunden kontaktieren?",
-        "a": "Nein. Das ist eine feste Regel der Plattform: keine E-Mails, Nachrichten oder Benachrichtigungen an deine Kunden. Alles, was sie wissen sollten, erreicht dich als Webhook, und du entscheidest, was du ihnen sagst."
+        "a": "Deine Kunden melden sich in deinem Produkt an. Dein Backend benennt den Kunden bei jeder Anfrage, empfängt signierte Ereignisse und bestimmt, was deine Nutzer sehen. Angebundene Tools können in ihrem Auftrag Nachrichten senden."
       },
       {
         "q": "Wie erreichen die Tools des Agenten mein Produkt?",
@@ -1630,19 +1631,19 @@
       },
       {
         "q": "Wo stoppt die Arbeit für eine Freigabe?",
-        "a": "Nur an drei Grenzen: Dritte erreichen, Daten löschen und auf nicht vertrauenswürdige Inhalte reagieren. Dein Kunde gibt in deiner UI frei, und die Entscheidung wird als seine festgehalten."
+        "a": "Die Richtlinie der Vorlage kann eine Aktion zulassen, verweigern oder zur Freigabe anhalten. Steht requiresApproval auf true, wartet jeder Aufruf dieses Tools, bis eine berechtigte Person die vorgesehenen Eingaben freigibt."
       },
       {
         "q": "Wie wird die Nutzung abgerechnet?",
         "a": "In Credits. Deine Organisation zahlt einen Pool im Voraus, und der Workspace jedes Kunden bezieht daraus unter den von dir gesetzten Limits. Partnerpreise werden Partnern mit frühem Zugang mitgeteilt."
       },
       {
-        "q": "Ist OpenLegion für ein kleines Team erschwinglich?",
-        "a": "Du zahlst nur für das, was läuft. Ein ruhender Workspace verbraucht keine Credits, der Testmodus bewegt kein Geld, und Limits pro Kunde stoppen ausufernde Kosten, bevor sie entstehen. Partnerpreise werden Partnern mit frühem Zugang mitgeteilt."
+        "q": "Was kostet die Plattform für ein kleines SaaS-Team?",
+        "a": "Die Nutzung wird vom vorausbezahlten Guthaben deiner Organisation abgezogen. Für aktive Workspaces und Läufe über dem enthaltenen Kontingent können zusätzliche Plattformgebühren anfallen. Die geltenden Preise stehen in deinem Konto."
       },
       {
         "q": "Gibt es einen Testmodus?",
-        "a": "Ja. Test und Live sind getrennte Welten innerhalb einer Organisation, mit getrennten Schlüsseln. Der Testmodus führt echte Modelle auf einem monatlichen Testkontingent aus, sowie ein geskriptetes Modell für deterministische CI."
+        "a": "Gehostete Testprojekte verwenden separate Schlüssel und ein monatliches Kontingent für echte Modelle. Die Testnutzung belastet dein Liveguthaben nicht."
       },
       {
         "q": "Welche Modelle nutzen die Agenten?",
@@ -1654,34 +1655,34 @@
       },
       {
         "q": "Ist OpenLegion jetzt verfügbar?",
-        "a": "Es ist in der privaten Beta. Wir nehmen eine kleine Zahl von Partnern auf; frag frühen Zugang an, und wir melden uns."
+        "a": "Die OpenLegion App ist auf Einladung verfügbar. Der Schnellstart und das TypeScript-SDK der Plattform sind öffentlich. Gehostete Projekte erfordern eine Zugangsfreigabe, der Livebetrieb eine gesonderte Prüfung."
       }
     ],
     "production": {
       "q": "Wie hält OpenLegion KI-Agenten im Produktivbetrieb sicher?",
-      "a": "Sicherheit wird von der Plattform außerhalb des Modells durchgesetzt. Agenten, Gedächtnis und Belege jedes Kunden sind in dessen eigenem Workspace isoliert. Jeder Tool-Aufruf wird vor der Ausführung gegen die Policy geprüft, Schlüssel bleiben in einem Tresor, den das Modell nie sieht, und nicht vertrauenswürdige Inhalte können ohne Freigabe kein Senden, Löschen oder Ändern auslösen. Jeder Schritt hinterlässt einen Beleg. Die Sicherheitsseite listet auf, was wir durchsetzen und was wir nicht behaupten."
+      "a": "OpenLegion Platform trennt die Agenten und Daten jedes Kunden in einem eigenen Workspace. Vor der Ausführung wird die Richtlinie geprüft. Berechtigte Personen entscheiden über ausstehende Freigaben und abgeschlossene Aktionen erhalten einen Beleg."
     }
   },
   "platformMeta": {
     "homeTitle": "Sichere KI-Agenten im Produktivbetrieb für SaaS | OpenLegion",
-    "homeDescription": "Sichere KI-Agenten im Produktivbetrieb in deinem SaaS oder deiner KI-App: deine Funktionen als Tools, ein isolierter Workspace pro Kunde, Freigaben, Limits, Belege.",
-    "homeOgTitle": "OpenLegion: sichere KI-Agenten, direkt in deinem Produkt",
-    "homeOgDescription": "Die Agentenplattform für SaaS und KI-Apps: deine Funktionen als Tools, ein isolierter Workspace pro Kunde, eingebaute Freigaben, Limits und Belege.",
+    "homeDescription": "Übergib wiederkehrende Aufgaben an KI-Agenten in der OpenLegion App oder betreibe sichere KI-Agenten in deinem SaaS mit eigenen Tools und einem Workspace für jeden Kunden.",
+    "homeOgTitle": "OpenLegion | Sichere KI-Agenten für dein Team oder dein Produkt",
+    "homeOgDescription": "Übergib wiederkehrende Aufgaben an KI-Agenten in der OpenLegion App oder betreibe sichere KI-Agenten in deinem SaaS mit eigenen Tools und einem Workspace für jeden Kunden.",
     "pricingTitle": "Preise: So funktioniert die Abrechnung für SaaS-Partner",
-    "pricingDescription": "So funktioniert die OpenLegion-Abrechnung für SaaS-Partner: ein vorausbezahlter Credit-Pool, ein Limit pro Kunde passend zu deinen Plänen, Aufstockungen als Credit-Gutschriften, ein kostenloses Testkontingent.",
+    "pricingDescription": "Partner der Plattform kaufen Credits im Voraus und legen Ausgabenlimits für jeden Kunden-Workspace fest. Die Konditionen für dein Projekt erhältst du auf Anfrage.",
     "securityTitle": "Sicherheit: Was wir durchsetzen und was nicht",
-    "securityDescription": "Was die OpenLegion-Plattform für SaaS-Partner und ihre Kunden durchsetzt: Isolation pro Kunde, Policy-geprüfte Aktionen, Freigaben, Tresor, signierte Aufrufe, und was wir nicht behaupten.",
+    "securityDescription": "Erfahre, wie OpenLegion Platform Kunden-Workspaces trennt, Zugangsdaten in einem Tresor schützt und Freigaberegeln auf Tool-Aufrufe in deinem SaaS anwendet.",
     "faqTitle": "Häufig gestellte Fragen",
-    "faqDescription": "Antworten für Entwickler: wie OpenLegion für jeden Kunden einen KI-Agenten in dein SaaS bringt, wie Integration, Freigaben, Abrechnung und Testmodus funktionieren und was jetzt verfügbar ist."
+    "faqDescription": "Wie du Zugang zur App erhältst, die Plattform in dein SaaS integrierst, Freigaberegeln festlegst und die Ausgaben pro Kunde verwaltest."
   },
   "platformSchema": {
     "applicationSubCategory": "KI-Agentenplattform für SaaS",
-    "orgDescription": "OpenLegion ist die KI-Agentenplattform für SaaS-Unternehmen und Entwickler von KI-Apps: ein gehostetes Agent-Harness mit einem Workspace pro Endkunde, Policy-geprüften Aktionen, Freigaben, Belegen und Limits pro Kunde.",
-    "softwareDescription": "Ein gehostetes Agent-Harness, um sichere KI-Agenten im Produktivbetrieb in SaaS-Produkten und KI-Apps auszuführen. Entwickler definieren Agenten und Tools als Code; OpenLegion betreibt einen isolierten Workspace pro Endkunde, prüft jeden Tool-Aufruf gegen die Policy, führt Belege, stoppt an drei Grenzen für eine Freigabe, misst die Nutzung gegen Limits pro Kunde und hält Modellstufen auf aktuellen Modellen.",
+    "orgDescription": "In der OpenLegion App gibst du KI-Agenten im Chat Aufgaben und prüfst die gelieferten Dateien. Mit OpenLegion Platform integrierst du Agenten in dein SaaS-Produkt und richtest für jeden Kunden einen eigenen Workspace ein.",
+    "softwareDescription": "OpenLegion Platform betreibt Agenten in kundenspezifischen Workspaces. Du bindest eigene Tools an, legst Freigaberegeln und Ausgabenlimits fest und prüfst Belege für abgeschlossene Aktionen.",
     "softwareFeatureList": [
       "Ein isolierter Workspace pro Endkunde",
-      "Jeder Tool-Aufruf Policy-geprüft, mit Beleg",
-      "Freigaben an drei Grenzen: Zugriff auf Dritte, Löschen, nicht vertrauenswürdige Inhalte",
+      "Richtlinienprüfung vor der Ausführung und Belege für abgeschlossene Aktionen",
+      "Freigaberegeln für Tools",
       "Credit-Limits pro Kunde mit vorausbezahltem Org-Pool",
       "Credential-Tresor: Das Modell hält ein Handle, nie einen Schlüssel",
       "Getrennter Test- und Live-Modus",
@@ -1695,7 +1696,7 @@
   },
   "billingPage": {
     "title": "Preise und wie die Abrechnung funktioniert",
-    "lede": "Wir legen die Partnerpreise gerade mit unseren ersten Partnern fest und teilen sie dir mit, wenn du Zugang bekommst. Was bereits feststeht, ist, wie das Geld fließt, und das steht unten.",
+    "lede": "Partner der Plattform kaufen Credits im Voraus und legen Ausgabenlimits für jeden Kunden-Workspace fest. Die Konditionen für dein Projekt erhältst du auf Anfrage.",
     "items": [
       {
         "title": "Ein vorausbezahlter Pool für deine Organisation",
@@ -1708,8 +1709,8 @@
         "proof": "PUT /workspaces/'{id}'/limits"
       },
       {
-        "title": "Ein erreichtes Limit ist eine Ablehnung, keine Rechnung",
-        "body": "Der Lauf wird abgelehnt, bevor er startet, und ein Webhook wird ausgelöst, damit du deinen eigenen Upgrade-Screen zeigen kannst. Nutzungswarnungen kommen bei 50, 80 und 100 Prozent.",
+        "title": "Wenn ein Workspace sein Limit erreicht",
+        "body": "Ein Lauf reserviert vor dem Start sein Budget. Belegen andere Läufe die benötigten Credits, kann er warten. Übersteigt das Budget auch nach deren Freigabe das feste Limit, lehnt die Plattform den Lauf ab.",
         "proof": "workspace.cap_reached · usage.threshold"
       },
       {
@@ -1724,8 +1725,8 @@
       },
       {
         "title": "Der Testmodus bewegt kein Geld",
-        "body": "Test-Workspaces führen echte Modelle auf einem monatlichen Testkontingent aus, sowie ein geskriptetes Modell ohne Kosten für deterministische CI.",
-        "proof": "model: ol-test-scripted"
+        "body": "Gehostete Testprojekte verwenden separate Schlüssel und ein monatliches Kontingent für echte Modelle. Die Testnutzung belastet dein Liveguthaben nicht.",
+        "proof": "olp_test_…"
       },
       {
         "title": "Archivieren gibt den Float zurück",
@@ -1754,27 +1755,27 @@
     ],
     "ctaTitle": "Sprich mit uns über Preise",
     "ctaBody": "Sag uns, wie du deine eigenen Pläne bepreist, und wir zeigen dir, wie Limits und Gutschriften darauf abgebildet werden.",
-    "ctaPrimary": "Gespräch buchen",
-    "ctaSecondary": "Frühen Zugang anfragen",
-    "direct": "Du suchst die OpenLegion-App für dein eigenes Team? Sie steht hinter einer Warteliste, solange wir uns auf Partner konzentrieren.",
-    "directLink": "Zur Warteliste anmelden",
+    "ctaPrimary": "Gespräch zur Integration buchen",
+    "ctaSecondary": "Plattformzugang anfragen",
+    "direct": "Du suchst Agenten für dein eigenes Team? Die OpenLegion App ist auf Einladung verfügbar.",
+    "directLink": "App für Teams ansehen",
     "faqTitle": "Fragen zur Abrechnung",
     "faq": [
       {
         "q": "Veröffentlicht ihr Partnerpreise?",
-        "a": "Noch nicht. Wir legen sie mit unseren ersten Partnern fest, und jeder Partner mit frühem Zugang erhält sie vor dem Livegang."
+        "a": "Frag uns nach den Partnerpreisen. Die Konditionen für dein Projekt erhältst du vor dem Livebetrieb."
       },
       {
         "q": "Was verbraucht Credits?",
-        "a": "Modellaufrufe und Tool-Läufe, in ganzen Credits gemessen gegen den Workspace, der sie ausgeführt hat. Der Beleg jeder Aktion zeigt ihre Kosten."
+        "a": "Modellaufrufe und verbrauchsabhängig abgerechnete Tools kosten Credits. Die Nutzungsdaten zeigen gerundete Credits und die genauen Kosten in Millionsteln eines US-Dollars."
       },
       {
         "q": "Kann ein Kunde sein Limit überschreiten?",
-        "a": "Nur wenn du das Limit weich machst, mit einem Überschreitungsprozentsatz, den du wählst. Ein hartes Limit lehnt den Lauf ab, bevor er startet."
+        "a": "Ein hartes Limit bestimmt, welche Läufe starten dürfen. Ein weiches Limit lässt den von dir festgelegten prozentualen Aufschlag zu. Nachträgliche Korrekturen der Modellkosten können die erfasste Summe ändern."
       },
       {
         "q": "Was passiert, wenn unser Pool aufgebraucht ist?",
-        "a": "Du wirst gewarnt, solange er knapp ist. Ist er leer, werden neue Läufe abgelehnt, statt auf Kredit zu laufen."
+        "a": "Ein Workspace verbraucht zunächst sein zugewiesenes Guthaben. Braucht er mehr Credits, als im gemeinsamen Guthaben verfügbar sind, kann die Plattform einen neuen Lauf ablehnen."
       }
     ]
   },
@@ -1785,11 +1786,11 @@
     "now": [
       {
         "title": "Jede Aktion passiert zuerst die Policy",
-        "body": "Jeder Tool-Aufruf ist eine Absicht, die eine Policy-Engine vor der Ausführung prüft, und jede Aktion hinterlässt einen Beleg."
+        "body": "Vor der Ausführung speichert die Plattform die Eingaben einer Aktion und prüft sie anhand der Richtlinie der Vorlage. Für abgeschlossene Aktionen gibt es einen Beleg."
       },
       {
-        "title": "Freigabe an drei Grenzen",
-        "body": "Im Namen von jemandem Dritte erreichen, Daten löschen und auf nicht vertrauenswürdige Inhalte reagieren. Entscheidungen trifft ein Mensch, nie ein Agent und nie wir."
+        "title": "Freigaberegeln für Tools",
+        "body": "Die Richtlinie der Vorlage kann eine Aktion zulassen, verweigern oder zur Freigabe anhalten. Steht requiresApproval auf true, wartet jeder Aufruf dieses Tools, bis eine berechtigte Person die vorgesehenen Eingaben freigibt."
       },
       {
         "title": "Ein Tresor, den das Modell nie sieht",
@@ -1797,15 +1798,15 @@
       },
       {
         "title": "Nicht vertrauenswürdige Inhalte sind gekennzeichnet",
-        "body": "Inhalte aus dem Web, aus Dateien und von anderen Personen sind von Anfang bis Ende als nicht vertrauenswürdig gekennzeichnet und können von sich aus kein Senden, Löschen oder Ändern auslösen."
+        "body": "Sobald ein Lauf nicht vertrauenswürdige Inhalte gelesen hat, kennzeichnet die Plattform weitere Toolaufrufe mit ctx.tainted. Dein Tool kann damit seine Aktionen einschränken."
       },
       {
         "title": "Isolation durch Row-Level-Security",
         "body": "Die Daten jedes Workspace sind in der Datenbank selbst isoliert, und mandantenübergreifende Tests laufen dagegen."
       },
       {
-        "title": "Ausgaben stoppen, bevor sie entstehen",
-        "body": "Credits werden reserviert, bevor ein Schritt läuft. Ist ein Limit oder Guthaben erreicht, wird die Arbeit abgelehnt, nicht ausgeführt und später abgerechnet."
+        "title": "Wenn ein Workspace sein Limit erreicht",
+        "body": "Ein Lauf reserviert vor dem Start sein Budget. Belegen andere Läufe die benötigten Credits, kann er warten. Übersteigt das Budget auch nach deren Freigabe das feste Limit, lehnt die Plattform den Lauf ab."
       },
       {
         "title": "Ein Notausschalter an der Schrittgrenze",
@@ -1836,24 +1837,82 @@
       }
     ],
     "customersTitle": "Deine Kunden gehören dir",
-    "customers": "OpenLegion kontaktiert die Kunden eines Partners nie. Keine E-Mails, Nachrichten, Benachrichtigungen oder OpenLegion-Branding erreichen sie; alles verlässt uns über deine Webhooks und deine API. Du kannst den Workspace eines Kunden per API exportieren, archivieren oder löschen.",
+    "customers": "Deine Kunden melden sich in deinem Produkt an. Dein Backend benennt den Kunden bei jeder Anfrage, empfängt signierte Ereignisse und bestimmt, was deine Nutzer sehen. Angebundene Tools können in ihrem Auftrag Nachrichten senden.",
     "notClaimedTitle": "Was wir nicht behaupten",
     "notClaimed": "Wir halten keine Zertifizierung nach SOC 2, ISO 27001 oder HIPAA, und wir bezeichnen die Plattform nicht als „DSGVO-konform“ oder „EU-KI-Verordnung-konform“: Compliance ist eine Eigenschaft der Nutzung eines Systems, kein Abzeichen, das ein Anbieter sich selbst verleiht. Kein System, das das offene Web liest, ist gegen Prompt Injection immun, und wir veröffentlichen keine Angriffserfolgsquoten in Prozent, denn eine Zahl ohne veröffentlichte Methode ist Marketing. Websuche und Seitenabrufe laufen auf unseren Servern, nicht in der Code-Sandbox, daher wäre „vollständig sandboxed“ falsch. Wir haben keinen Penetrationstest durch Dritte in Auftrag gegeben. Wenn sich etwas davon ändert, ändert sich diese Seite mit.",
     "contactTitle": "Ein Problem melden",
     "contact": "Etwas gefunden, das wir wissen sollten? Schreib an {email}, und wir antworten.",
     "email": "support@openlegion.ai",
-    "updated": "Zuletzt geprüft: November 2026",
-    "cta": "Frühen Zugang anfragen",
-    "flowTitle": "Eine Aktion, von Anfang bis Ende",
+    "updated": "Zuletzt geprüft am 1. Dezember 2026",
+    "cta": "Plattformzugang anfragen",
+    "flowTitle": "Beispiel einer E-Mail-Freigabe",
     "ctaTitle": "Bring deinen Security-Reviewer mit",
     "ctaBody": "Wir führen ihn Zeile für Zeile durch das Harness, den API-Vertrag und diese Seite.",
-    "ctaCall": "Gespräch buchen"
+    "ctaCall": "Gespräch zur Integration buchen"
   },
   "faqPage": {
     "title": "Häufig gestellte Fragen",
-    "lede": "Wie OpenLegion für jeden Kunden einen KI-Agenten in dein Produkt bringt: Integration, Kontrolle, Abrechnung und was jetzt verfügbar ist.",
+    "lede": "Wie du Zugang zur App erhältst, die Plattform in dein SaaS integrierst, Freigaberegeln festlegst und die Ausgaben pro Kunde verwaltest.",
     "cta": "Noch eine Frage?",
-    "ctaLink": "Gespräch buchen",
-    "ctaAccess": "Frühen Zugang anfragen"
+    "ctaLink": "Gespräch zur Integration buchen",
+    "ctaAccess": "Plattformzugang anfragen",
+    "goLiveLink": "Mit der Plattform in den Livebetrieb gehen"
+  },
+  "entry": {
+    "title": "Sichere KI-Agenten für dein Team oder dein Produkt.",
+    "lede": "Gib einem Assistenten eine wiederkehrende Aufgabe. Die Zusammenfassung bekommst du im Chat. Oder integriere einen Agenten in dein SaaS-Produkt, mit deinen eigenen Tools und einem Workspace für jeden Kunden.",
+    "quickstart": "Quickstart für Entwickler lesen",
+    "seeApp": "Team-App ansehen",
+    "navApp": "Team-App",
+    "navPlatform": "Plattform",
+    "partnerPricing": "Preise für Partner",
+    "platformAccess": "Plattformzugang anfragen",
+    "book": "Gespräch zur Integration buchen",
+    "exampleLabel": "OpenLegion App",
+    "assistant": "Assistent",
+    "prompt": "Recherchiere Notiz-Apps für ein kleines Team und fasse die Optionen zusammen.",
+    "delivered": "Datei geliefert",
+    "briefTitle": "Notiz-Apps für ein kleines Team",
+    "briefBody": "Vergleiche gemeinsame Bearbeitung, Offlinezugriff und Team-Berechtigungen, bevor du Apps in die engere Wahl nimmst.",
+    "exampleCaption": "Beispiel aus der Recherche-Demo der App.",
+    "platformHeading": "Integriere einen Agenten in dein Produkt.",
+    "platformBody": "Gib jedem Kunden einen eigenen Workspace. Dein Agent ruft deine Funktionen auf, prüft deine Freigaberegeln und hinterlässt für jede Aktion einen Beleg.",
+    "toolCaption": "Mit diesem Tool fragt die App um Erlaubnis, bevor sie dir eine E-Mail schickt.",
+    "apiLink": "Zur API-Referenz",
+    "controlsHeading": "Du entscheidest, was ein Agent tun darf.",
+    "controlsBody": "Halte Zugangsdaten vom Modell fern, lege für bestimmte Tools eine Freigabepflicht fest und setze für jeden Kunden ein Ausgabenlimit.",
+    "securityLink": "Sicherheitsfunktionen ansehen",
+    "questions": "Fragen zu OpenLegion",
+    "appQuestion": "Kann ich OpenLegion nutzen, ohne eine App zu entwickeln?",
+    "appAnswer": "Ja. In der OpenLegion App können eingeladene Nutzer im Chat Aufträge erteilen, wiederkehrende Aufgaben planen und die Dateien ihrer Agenten prüfen.",
+    "platformQuestion": "Kann ich Agenten in mein eigenes SaaS-Produkt integrieren?",
+    "platformAnswer": "Ja. OpenLegion Platform bietet eine gehostete Laufzeitumgebung, ein TypeScript-SDK und eine HTTP-API. Der Quickstart ist öffentlich. Für gehostete Projekte brauchst du Zugang.",
+    "approvalQuestion": "Wer gibt eine Aktion frei?",
+    "approvalAnswer": "Wartet eine Aktion auf Freigabe, entscheidet eine Person mit der nötigen Berechtigung. Wer Tools für die Plattform entwickelt, kann festlegen, welche eine Freigabe brauchen.",
+    "accessQuestion": "Wie bekomme ich Zugang?",
+    "accessAnswer": "Die OpenLegion App ist auf Einladung zugänglich. Entwickler können den Quickstart lesen und ein gehostetes Projekt auf der Plattform anfragen.",
+    "related": "Leitfäden für Entwickler"
+  },
+  "teamApp": {
+    "metaTitle": "OpenLegion App | KI-Agenten für wiederkehrende Aufgaben",
+    "metaDescription": "Gib einem KI-Assistenten im Chat Rechercheaufträge und wiederkehrende Aufgaben. Prüfe die gelieferten Dateien, verwalte Zeitpläne und erfahre, wie du per Einladung Zugang bekommst.",
+    "name": "OpenLegion App",
+    "title": "Gib deinem KI-Team eine Aufgabe.",
+    "lede": "Bitte einen Assistenten, einer Frage nachzugehen, dir eine Datei zu liefern oder etwas regelmäßig zu prüfen. Die Ergebnisse siehst du im selben Chat.",
+    "walk": "Recherchebeispiel ansehen",
+    "invite": "Zugang auf Einladung.",
+    "signin": "In der App anmelden",
+    "researchTitle": "Von der Frage zur Zusammenfassung als Datei.",
+    "researchBody": "In diesem Beispiel vergleicht der Assistent Notiz-Apps für ein kleines Team und stellt die Ergebnisse als Datei im Chat bereit.",
+    "researchAlt": "Der Assistent liefert notes.md mit einer Vorschau seiner Recherche zu Notiz-Apps für ein kleines Team.",
+    "scheduleTitle": "Plane wiederkehrende Aufgaben.",
+    "scheduleBody": "Sag deinem Agenten, was er wie oft prüfen soll. Im Zeitplan siehst du den nächsten Termin, kannst die Anweisungen ändern oder die Aufgabe pausieren.",
+    "scheduleAlt": "Im Zeitplan-Editor der App sind eine wöchentliche Preisprüfung, ihr nächster Termin und eine Schaltfläche zum Pausieren zu sehen.",
+    "approvalTitle": "Prüfe die Aktion vor der Ausführung.",
+    "approvalBody": "Möchte dein Assistent dir eine E-Mail schicken, zeigt er dir die geplante Aktion im Chat. Öffne die Details und gib die Aktion frei oder lehne sie ab.",
+    "approvalAlt": "Eine Freigabekarte zeigt die vorgeschlagene E-Mail mit Optionen zum Freigeben oder Ablehnen.",
+    "accessTitle": "Hast du schon eine Einladung?",
+    "accessBody": "Melde dich mit der E-Mail-Adresse aus deiner Einladung an, um deinen Workspace zu öffnen.",
+    "build": "Agenten ins eigene Produkt integrieren"
   }
 }

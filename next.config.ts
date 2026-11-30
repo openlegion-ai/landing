@@ -114,6 +114,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/.well-known/ai-plugin.json",
+        destination: "/llms.txt",
+        permanent: true,
+      },
+      {
         source: "/comparisons",
         destination: "/comparison",
         permanent: true,

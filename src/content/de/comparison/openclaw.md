@@ -56,7 +56,7 @@ OpenClaw und OpenLegion teilen eine Vision — autonom handelnde KI-Agenten —,
 | **Bekannte CVEs** | Keine offengelegt | Kritische RCE-Schwachstelle (CVSS 8,8) + mehrere weitere |
 | **Bösartige Skills** | Nicht zutreffend | 400+ bösartige ClawHub-Skills entdeckt |
 | **Status des Schöpfers** | Aktiv | Ursprünglicher Schöpfer verließ das Projekt (Anfang 2026) |
-| **Lizenz** | Engine: PolyForm Perimeter License 1.0.1 | MIT (Core) |
+| **Lizenz** | Archivierte V1-Engine (PolyForm Perimeter 1.0.1) | MIT (Core) |
 
 ## Wählen Sie OpenClaw, wenn …
 
@@ -94,7 +94,7 @@ OpenClaw und OpenLegion teilen eine Vision — autonom handelnde KI-Agenten —,
 
 **OpenClaw** betreibt Agenten in Docker-Containern, mountet aber standardmäßig den Docker-Socket fürs lokale Deployment. Das gibt dem Agenten-Container die Fähigkeit, andere Container auf dem Host zu erstellen und zu verwalten — was funktional Root-Zugriff entspricht. Ein GitHub-Issue (#9154) berichtete, dass der SecurityAnalyzer standardmäßig nicht bei Tool-Calls aufgerufen wurde.
 
-**OpenLegion** stellt eine einzige Policy-Engine vor jede Aktion: Jeder Tool-Aufruf, jede Delegation, jede Freigabe und jede Kostenposition ist eine Absicht, die geprüft wird, bevor sie geschieht, und als Beleg festgehalten wird, den der Eigentümer lesen kann. Jede Aufgabe läuft bei Bedarf in ihrer eigenen Sandbox und endet dann, Code, den der Agent schreibt, hat standardmäßig keinen Netzwerkzugriff, und die Arbeit hält an drei Stellen für eine Freigabe des Eigentümers an — beim Erreichen Dritter in Ihrem Namen, beim Löschen von Daten und beim Handeln auf ungeprüften Inhalten. Agenten sind *explizit untrusted*.
+**OpenLegion** stellt eine einzige Policy-Engine vor jede Aktion: Jeder Tool-Aufruf, jede Delegation, jede Freigabe und jede Kostenposition ist eine Absicht, die geprüft wird, bevor sie geschieht, und als Beleg festgehalten wird, den der Eigentümer lesen kann. Tools und Vorlagenrichtlinien legen fest, welche Aktionen eine Freigabe erfordern. Agenten sind *explizit untrusted*.
 
 ### Die CVE-Bilanz
 
@@ -148,7 +148,7 @@ OpenLegions einzelne Policy-Engine adressiert OpenClaws Kernrisiken direkt: Auf 
 
 **OpenClaw** ist für Self-Hosting mit optionaler Cloud-Stufe entworfen. Lokales Deployment erfordert Docker mit Docker-Socket-Mounting. Umfangreiche Community-Dokumentation und das 18,8 Mio. $-Funding sichern langfristige Infrastruktur.
 
-**OpenLegion** hat keine Self-Hosted-Edition und nichts, was Sie auf Ihrem Rechner installieren müssten. Die gehostete Plattform ist live und verlangt nichts davon: mit Google anmelden, kostenlos mit 1,000 Credits und ohne Kreditkarte starten oder für $29/Monat zu Pro wechseln. Es gibt keinen Docker-Socket zu mounten und keinen Host von Ihnen zu erreichen.
+**OpenLegion** hat keine Self-Hosted-Edition und nichts, was Sie auf Ihrem Rechner installieren müssten. [OpenLegion App](/app) ist auf Einladung zugänglich. OpenLegion teilt die Preise für die [Platform](/pricing) interessierten Partnern direkt mit. Es gibt keinen Docker-Socket zu mounten und keinen Host von Ihnen zu erreichen.
 
 ## Für wen
 
@@ -169,7 +169,7 @@ Für die gesamte Landschaft siehe unseren [KI-Agenten-Frameworks-Vergleich](/lea
 ## CTA
 
 **Produktionsgrade Sicherheit für Ihr Agenten-Team.**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai) | [Alle Vergleiche ansehen](/comparison)
+[Zur Kurzanleitung für die Platform](https://platform.openlegion.ai/docs/quickstart) | [Dokumentation der V1-Engine (archiviert)](https://docs.openlegion.ai) | [Alle Vergleiche ansehen](/comparison)
 
 ---
 
@@ -207,7 +207,7 @@ OpenClaws ursprünglicher Schöpfer verließ das Projekt Anfang 2026. OpenClaw w
 
 ### Kann ich OpenLegion wie OpenClaw selbst hosten?
 
-Nein. OpenClaw hostet sich selbst auf Docker; OpenLegion ist eine gehostete Web-App ohne Self-Hosted-Edition. Mit Google anmelden und kostenlos mit 1.000 Credits ohne Kreditkarte starten oder für 29 $/Monat zu Pro wechseln.
+Nein. OpenClaw hostet sich selbst auf Docker; OpenLegion ist eine gehostete Web-App ohne Self-Hosted-Edition. OpenLegion App ist auf Einladung zugänglich. OpenLegion teilt die Preise für die Platform interessierten Partnern direkt mit.
 
 ---
 

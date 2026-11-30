@@ -51,9 +51,9 @@ OpenLegion est un [framework d'agents IA](/learn/ai-agent-platform) axé sécuri
 | **Base de données** | Aucune à exploiter — gérée par la plateforme | PostgreSQL + pgvector (externe) |
 | **Intégration** | Intégrée | Python SDK + REST API (drop-in dans tout framework) |
 | **Fournisseurs LLM** | Préréglages Smartest, Smart et Normal | OpenAI, Anthropic, Gemini (pour opérations mémoire) |
-| **Tarification** | Gratuit $0, Pro $29/mois, Team $99/mois | Gratuit (30 appels), Pro (600 appels), Enterprise |
+| **Tarification** | L’accès à [OpenLegion App](/app) se fait sur invitation. OpenLegion communique les tarifs de la [Platform](/pricing) aux partenaires intéressés. | Gratuit (30 appels), Pro (600 appels), Enterprise |
 | **Étoiles GitHub** | Pré-lancement | ~7 200-10 500 |
-| **Licence** | PolyForm Perimeter 1.0.1 (moteur) | AGPL-3.0 (serveur) |
+| **Licence** | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | AGPL-3.0 (serveur) |
 | **Benchmark** | N/A | 92,09 % de précision sur benchmark Locomo |
 
 ## Choisissez MemU si...
@@ -155,7 +155,7 @@ Pour le paysage complet, consultez notre [comparaison des frameworks d'agents IA
 ## CTA
 
 **Infrastructure d'agents complète avec sécurité et mémoire intégrées.**
-[Commencer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
+[Guide de démarrage de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentation du moteur V1 (archivée)](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
 
 ---
 

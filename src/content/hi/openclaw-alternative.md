@@ -27,7 +27,7 @@ related:
 
 यदि आप एक **OpenClaw विकल्प** की तलाश में हैं, तो आप संभवतः कुछ friction points में से एक पर पहुँचे हैं: Docker socket आवश्यकता आपकी सुरक्षा posture के लिए बहुत अधिक host access प्रदान करती है, आपको credential isolation चाहिए जो in-process secret masking से आगे जाती है, आप runaway spending को रोकने के लिए प्रति-एजेंट cost controls चाहते हैं, या आपको एक single coding एजेंट के बजाय multi-agent fleet orchestration चाहिए।
 
-OpenLegion एक hosted [AI एजेंट फ्रेमवर्क](/learn/ai-agent-platform) है जो production-grade सुरक्षा और governance की आवश्यकता वाली teams के लिए बनाया गया है। Google से sign in करें — install करने को कुछ नहीं है। Models preset से चुने जाते हैं: Smartest, Smart या Normal।
+OpenLegion एक hosted [AI एजेंट फ्रेमवर्क](/learn/ai-agent-platform) है जो production-grade सुरक्षा और governance की आवश्यकता वाली teams के लिए बनाया गया है। आमंत्रित Google खाते से sign in करें — install करने को कुछ नहीं है। Models preset से चुने जाते हैं: Smartest, Smart या Normal।
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -40,7 +40,7 @@ OpenLegion एक hosted [AI एजेंट फ्रेमवर्क](/learn
 - **Vault में रखे credentials** — Credentials एक vault में रहते हैं और model के पास सिर्फ़ एक handle रहता है। एजेंट्स कच्ची keys कभी नहीं देखते; credential model के बाहर inject होता है।
 - **प्रति-एजेंट बजट controls** — हर एजेंट का अपना credit बजट होता है, hard cutoff के साथ। कोई surprise bills नहीं।
 - **Goal-and-task coordination** — Goals → tasks → एजेंट्स, एक assistant के साथ जो ज़रूरी teammates बनाता है और उन्हें delegate करता है।
-- **Multi-channel** — हर plan पर web chat, Pro से Telegram और webhooks, Team और उससे ऊपर Slack तथा inbound email। एजेंट्स वहीं काम करते हैं जहाँ आप पहले से हैं।
+- **App में वेब चैट** — निमंत्रण मिलने पर आप असिस्टेंट को काम सौंप सकते हैं और चैट में फ़ाइलें देख सकते हैं।
 - **चलाने को कुछ नहीं** — एक hosted web app। कोई Redis नहीं, कोई Kubernetes नहीं, आपके अपने कोई servers नहीं।
 
 ## त्वरित तुलना
@@ -68,22 +68,22 @@ Architecture अंतरों के गहन breakdown के लिए, ह
 
 **एजेंट loops पर बजट burn करने वाली Teams** को hard limits चाहिए। अंतर्निहित cost controls के बिना, एक recursive loop या misconfigured एजेंट manual intervention से पहले सैकड़ों dollars consume कर सकता है। OpenLegion का प्रति-एजेंट बजट controls स्वचालित cutoff के साथ [orchestration layer](/learn/ai-agent-orchestration) पर limits enforce करता है।
 
-**Customer-facing channels पर deploy करने वाली Teams** को एक ही surface से अधिक चाहिए। OpenLegion एजेंट्स को हर plan पर web chat में, Pro से Telegram और webhooks में, और Team तथा उससे ऊपर Slack एवं inbound email में रखता है।
+निमंत्रण मिलने पर आप असिस्टेंट को काम सौंप सकते हैं और चैट में फ़ाइलें देख सकते हैं।
 
 ## शुरुआत
 
 ```text
-1. App खोलें और Google से sign in करें।
-2. Assistant को बताएँ कि आप क्या करवाना चाहते हैं।
-3. 1,000 credits के साथ बिना card free शुरू करें।
+1. App खोलें और आमंत्रित Google खाते से sign in करें।
+2. असिस्टेंट को बताएँ कि आपको क्या चाहिए।
+3. चैट में दी गई फ़ाइल की समीक्षा करें।
 ```
 
-तीन steps, और पहला एजेंट लगभग एक मिनट में काम कर रहा होता है। कोई runtime नहीं, कोई containers नहीं, आपका अपना कोई infrastructure नहीं।
+निमंत्रण मिलने पर आप असिस्टेंट को काम सौंप सकते हैं और चैट में फ़ाइलें देख सकते हैं।
 
 ## CTA
 
 **एक secure OpenClaw विकल्प के लिए तैयार हैं?**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai)
+[देखें कि App कैसे काम करता है](/app) | [V1 इंजन के दस्तावेज़ (आर्काइव)](https://docs.openlegion.ai)
 
 ---
 
@@ -105,11 +105,11 @@ OpenClaw का उपयोग करें यदि आपको एक speci
 
 ### क्या OpenLegion को मेरी LLM API keys चाहिए?
 
-नहीं। Models प्लेटफ़ॉर्म के साथ आते हैं और preset से चुने जाते हैं — Smartest, Smart या Normal — प्रति एजेंट या प्रति workspace, इसलिए लाने के लिए कोई provider keys नहीं हैं। काम $0.001 प्रति credit पर metered है और हर task की exact cost दिखती है। आप जो credentials connect करते हैं वे एक vault में रहते हैं और model के बाहर inject होते हैं, जिसके पास सिर्फ़ एक handle रहता है। एजेंट्स कच्ची keys कभी नहीं देखते।
+नहीं। Models प्लेटफ़ॉर्म के साथ आते हैं और preset से चुने जाते हैं — Smartest, Smart या Normal — प्रति एजेंट या प्रति workspace, इसलिए लाने के लिए कोई provider keys नहीं हैं। काम क्रेडिट में metered है और हर task की exact cost दिखती है। आप जो credentials connect करते हैं वे एक vault में रहते हैं और model के बाहर inject होते हैं, जिसके पास सिर्फ़ एक handle रहता है। एजेंट्स कच्ची keys कभी नहीं देखते।
 
 ### क्या मैं hosted OpenLegion का उपयोग करने के बजाय self-host कर सकता हूँ?
 
-Launch पर नहीं। OpenLegion एक hosted web app है: Google से sign in करें और शुरू करें — install करने को कुछ नहीं है। अलग से प्रकाशित engine PolyForm Perimeter License 1.0.1 के तहत source-available है, लेकिन hosted प्लेटफ़ॉर्म proprietary है और इसका कोई self-hosted edition नहीं है। कोई Redis नहीं, कोई Kubernetes नहीं, चलाने के लिए आपका अपना कोई infrastructure नहीं। Free $0 है, 1,000 one-time credits के साथ और बिना card।
+V1 इंजन आर्काइव में है और इसका सोर्स कोड PolyForm Perimeter License 1.0.1 के तहत उपलब्ध है। मौजूदा App और Platform को OpenLegion होस्ट करता है। OpenLegion App का इस्तेमाल करने के लिए निमंत्रण चाहिए।
 
 ### OpenClaw से OpenLegion में migrate करना कितना कठिन है?
 

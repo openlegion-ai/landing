@@ -126,4 +126,4 @@ LiteLLM default Docker image में sandboxing के बिना root क�
 हाँ। ले जाने के लिए कोई provider configuration है ही नहीं, क्योंकि models preset से चुने जाते हैं — Smartest, Smart या Normal — प्रति एजेंट या प्रति workspace।
 
 **आज ही OpenLegion आज़माएँ।**
-[शुरू करें](https://app.openlegion.ai) | [दस्तावेज़ पढ़ें](https://docs.openlegion.ai) | [AI agent security architecture की तुलना करें](/learn/ai-agent-security)
+[Platform की क्विकस्टार्ट गाइड पढ़ें](https://platform.openlegion.ai/docs/quickstart) | [V1 इंजन के दस्तावेज़ (आर्काइव)](https://docs.openlegion.ai) | [AI agent security architecture की तुलना करें](/learn/ai-agent-security)

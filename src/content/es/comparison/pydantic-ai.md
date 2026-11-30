@@ -41,7 +41,7 @@ Las búsquedas de alternativas a PydanticAI se agrupan alrededor de tres problem
 
 | Dimensión | OpenLegion | PydanticAI |
 |---|---|---|
-| **Tipo** | Plataforma de ejecución alojada (motor PolyForm Perimeter 1.0.1) | Biblioteca de agentes (MIT) |
+| **Tipo** | Motor V1 archivado (PolyForm Perimeter 1.0.1) | Biblioteca de agentes (MIT) |
 | **Modelo de credenciales** | Guardadas en bóveda — el modelo solo retiene un identificador | Inyección vía RunContext — claves en memoria del proceso |
 | **Aislamiento de agentes** | Una ejecución en sandbox para cada tarea, sin red por defecto | Proceso Python compartido; sin aislamiento de contenedor |
 | **Controles de presupuesto** | Presupuesto de créditos por agente con corte estricto | Ninguno — solo reporting post-hoc result.usage() |
@@ -51,7 +51,7 @@ Las búsquedas de alternativas a PydanticAI se agrupan alrededor de tres problem
 | **Grafo/workflow** | Coordinación por objetivos y tareas | pydantic_graph (reescritura v2 en curso, PR #5465) |
 | **CVEs conocidos** | Ninguno publicado | 0 |
 | **Estrellas GitHub** | Motor con código disponible | ~17.362 |
-| **Licencia** | Motor PolyForm Perimeter 1.0.1; plataforma propietaria | MIT |
+| **Licencia** | Motor V1 archivado (PolyForm Perimeter 1.0.1) | MIT |
 
 ## La perspectiva de OpenLegion
 
@@ -77,7 +77,7 @@ La brecha de producción es arquitectónica, no un bug. Las claves API pasadas c
 
 **PydanticAI** proporciona result.usage() que devuelve conteos de tokens y solicitudes después de completar un run. Reporting post-hoc sin mecanismo para detener automáticamente un agente que excede un umbral de costo.
 
-**OpenLegion** da a cada agente su propio presupuesto de créditos, medido a $0.001 el crédito, con corte automático estricto a nivel de plataforma.
+**OpenLegion** da a cada agente su propio presupuesto de créditos, medido en créditos, con corte automático estricto a nivel de plataforma.
 
 ## Lo que PydanticAI hace bien
 
@@ -122,7 +122,7 @@ Para el panorama completo de tradeoffs de frameworks de agentes, ver [comparativ
 ## Llamada a la acción
 
 **Seguridad de producción integrada, no cableada después.**
-[Comenzar](https://app.openlegion.ai) | [Leer documentación](https://docs.openlegion.ai) | [Ver todas las comparaciones](/comparison)
+[Guía de inicio rápido de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentación del motor V1 (archivada)](https://docs.openlegion.ai) | [Ver todas las comparaciones](/comparison)
 
 ---
 

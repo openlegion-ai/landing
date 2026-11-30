@@ -41,7 +41,7 @@ As buscas por alternativas ao PydanticAI se concentram em três problemas de pro
 
 | Dimensão | OpenLegion | PydanticAI |
 |---|---|---|
-| **Tipo** | Plataforma de execução hospedada (engine PolyForm Perimeter 1.0.1) | Biblioteca de agentes (MIT) |
+| **Tipo** | Motor V1 arquivado (PolyForm Perimeter 1.0.1) | Biblioteca de agentes (MIT) |
 | **Modelo de credenciais** | Guardadas em cofre — o modelo só guarda um handle | Injeção via RunContext — chaves na memória do processo |
 | **Isolamento de agentes** | Uma execução em sandbox para cada tarefa, sem rede por padrão | Processo Python compartilhado; sem isolamento de contêiner |
 | **Controles de orçamento** | Orçamento de créditos por agente com corte rígido | Nenhum — apenas reporting post-hoc result.usage() |
@@ -51,7 +51,7 @@ As buscas por alternativas ao PydanticAI se concentram em três problemas de pro
 | **Grafo/workflow** | Coordenação por metas e tarefas | pydantic_graph (reescrita v2 em andamento, PR #5465) |
 | **CVEs conhecidos** | Nenhum publicado | 0 |
 | **Estrelas GitHub** | Engine com código-fonte disponível | ~17.362 |
-| **Licença** | Engine PolyForm Perimeter 1.0.1; plataforma proprietária | MIT |
+| **Licença** | Motor V1 arquivado (PolyForm Perimeter 1.0.1) | MIT |
 
 ## A perspectiva da OpenLegion
 
@@ -77,7 +77,7 @@ A lacuna de produção é arquitetônica, não um bug. Chaves API passadas como 
 
 **PydanticAI** fornece result.usage() que retorna contagens de tokens e solicitações após a conclusão de um run. Reporting post-hoc sem mecanismo para parar automaticamente um agente que excede um limite de custo.
 
-**OpenLegion** dá a cada agente seu próprio orçamento de créditos, medido em créditos de US$ 0,001 cada, com corte rígido automático. Isso é aplicação, não relatório.
+**OpenLegion** dá a cada agente seu próprio orçamento de créditos, medido em créditos, com corte rígido automático. Isso é aplicação, não relatório.
 
 ## O que PydanticAI faz bem
 
@@ -122,7 +122,7 @@ Para o panorama completo dos tradeoffs de frameworks de agentes, veja [comparati
 ## Chamada para ação
 
 **Segurança de produção integrada, não cabeada depois.**
-[Começar](https://app.openlegion.ai) | [Ler documentação](https://docs.openlegion.ai) | [Ver todas as comparações](/comparison)
+[Guia de início rápido da Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentação do motor V1 (arquivada)](https://docs.openlegion.ai) | [Ver todas as comparações](/comparison)
 
 ---
 

@@ -51,10 +51,10 @@ OpenLegion — hosted security-first [AI-агентная платформа](/l
 | **Оркестрация** | Координация целями и задачами (цели → задачи → агенты) | Model-driven (LLM решает порядок инструментов и поток) |
 | **Мульти-агент** | Ассистент, который создаёт нужных коллег-агентов и делегирует им | Agents-as-tools, handoffs, swarms, графы |
 | **Поддержка LLM** | Пресеты моделей Smartest, Smart и Normal | Bedrock, Anthropic, OpenAI, Gemini, Llama, Ollama, LiteLLM, llama.cpp |
-| **Развёртывание** | Hosted веб-приложение; вход через Google | AgentCore Runtime (Lambda, Fargate, EC2) или self-hosted |
+| **Развёртывание** | Hosted веб-приложение; вход через приглашённый аккаунт Google | AgentCore Runtime (Lambda, Fargate, EC2) или self-hosted |
 | **Зависимости** | Никаких; устанавливать нечего | Пакет strands-agents + опциональные AWS-сервисы |
 | **GitHub-звёзды** | Движок опубликован как source-available | ~5,100 |
-| **Лицензия** | Движок — PolyForm Perimeter 1.0.1; платформа проприетарна | Apache 2.0 |
+| **Лицензия** | Архивный движок V1 (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **Лучше всего для** | Production-команд, требующих security-first governance | AWS-команд, нуждающихся в model-driven агентах с serverless-развёртыванием |
 
 ## Архитектурные различия
@@ -87,7 +87,7 @@ OpenLegion ставит единый движок политик перед ка
 
 ## Когда выбирать OpenLegion
 
-**Вам нечего устанавливать.** Strands работает вне AWS, но теряет AgentCore, IAM и managed-инфраструктуру. OpenLegion — hosted веб-приложение: вход через Google, и можно начинать.
+**Вам нечего устанавливать.** Strands работает вне AWS, но теряет AgentCore, IAM и managed-инфраструктуру. OpenLegion — hosted веб-приложение: вход через приглашённый аккаунт Google, и можно начинать.
 
 **Вам нужна аудитируемая запись того, что выполнялось.** Model-driven подход Strands означает, что LLM решает поток исполнения в runtime. Это делает статический аудит сложным. OpenLegion записывает каждый вызов инструмента, делегирование и подтверждение как квитанцию, которую владелец может прочитать.
 
@@ -110,7 +110,7 @@ OpenLegion ставит единый движок политик перед ка
 ## CTA
 
 **Нужна production-уровневая безопасность для вашей команды агентов?**
-[Начать](https://app.openlegion.ai) | [Документация](https://docs.openlegion.ai)
+[Руководство по быстрому старту с Platform](https://platform.openlegion.ai/docs/quickstart) | [Документация движка V1 (архив)](https://docs.openlegion.ai)
 
 ---
 
@@ -140,7 +140,7 @@ AWS Strands Agents SDK питает Amazon Q Developer и AWS Glue, обеспе
 
 ### Как цены Strands сравниваются с OpenLegion?
 
-Strands бесплатен (Apache 2.0). Применяются расходы AWS-сервисов: per-token цены Bedrock, compute AgentCore Runtime, инфраструктура Lambda/Fargate/EC2. Движок OpenLegion source-available (PolyForm Perimeter License 1.0.1); hosted-платформа бесплатна для старта с 1,000 кредитов, далее $29/месяц за Pro.
+Strands бесплатен (Apache 2.0). Применяются расходы AWS-сервисов: per-token цены Bedrock, compute AgentCore Runtime, инфраструктура Lambda/Fargate/EC2. Движок V1 перенесён в архив. Его исходный код доступен по лицензии PolyForm Perimeter License 1.0.1. Текущие App и Platform работают на инфраструктуре OpenLegion. Доступ к [OpenLegion App](/app) предоставляется по приглашению. OpenLegion сообщает тарифы [Platform](/pricing) потенциальным партнёрам напрямую.
 
 ---
 

@@ -51,7 +51,7 @@ OpenLegion 是一个安全优先的 [AI 智能体框架](/learn/ai-agent-platfor
 | **多智能体** | 带单智能体权限的智能体团队 | 子智能体生成（无舰队编排） |
 | **记忆** | 按智能体的持久化记忆 | 基于 grep 的检索（刻意避开 RAG） |
 | **GitHub 星标** | 不适用（托管平台） | ~20,000-26,000 |
-| **许可证** | PolyForm Perimeter License 1.0.1 | MIT |
+| **许可证** | 已归档的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT |
 | **已知 CVE** | 托管服务，集中打补丁 | **关键 WhatsApp 桥接漏洞（CVSS 10.0）** + 3 个额外关键补丁 |
 | **起源** | 独立 | 学术研究实验室 |
 
@@ -153,7 +153,7 @@ OpenLegion 的架构通过设计阻止 nanobot 的漏洞类别：
 
 **nanobot** 为本地自托管而设计。pip install、JSON 配置，数分钟内智能体运行起来。不存在托管服务。其轻量本质意味着任何 Linux 系统、macOS，乃至树莓派都能托管它。
 
-**OpenLegion** 不是一个你安装的东西。托管平台已经上线，这些都不需要：用 Google 登录即可，免费起步含 1,000 积分且无需绑卡，也可以每月 $29 升级 Pro。沙箱化运行不需要你做任何搭建，却提供了让生产部署安全的隔离层。
+**OpenLegion** 不是一个你安装的东西。[OpenLegion App](/app) 采用邀请制。OpenLegion 会向有意合作的伙伴单独提供 [Platform](/pricing) 报价。沙箱化运行不需要你做任何搭建，却提供了让生产部署安全的隔离层。
 
 ## 适用人群
 
@@ -172,7 +172,7 @@ nanobot 证明你可以用 4,000 行代码重建一个 AI 智能体运行时。�
 ## CTA
 
 **部署架构级安全、而非愿景级安全的智能体。**
-[立即开始](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai) | [查看所有对比](/comparison)
+[阅读 Platform 快速入门指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文档（已归档）](https://docs.openlegion.ai) | [查看所有对比](/comparison)
 
 ---
 

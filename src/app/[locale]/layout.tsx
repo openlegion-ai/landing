@@ -108,8 +108,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-/** The namespaces client components read: navbar, language switcher, consent, launch band, hero demo. */
-const CLIENT_MESSAGE_PATHS = ["common", "consent", "nav", "site", "home.demo"];
+/** Send only the messages needed by interactive navigation and consent controls. */
+const CLIENT_MESSAGE_PATHS = ["common", "consent", "nav", "site", "entry.navApp", "entry.navPlatform", "entry.partnerPricing"];
 
 type Messages = Record<string, unknown>;
 function pickMessages(all: Messages, paths: string[]): Messages {
@@ -200,7 +200,7 @@ export default async function LocaleLayout({
       {
         "@type": "SoftwareApplication",
         "@id": SOFTWARE_ID,
-        name: "OpenLegion",
+        name: "OpenLegion Platform",
         applicationCategory: "DeveloperApplication",
         applicationSubCategory: tSchema("applicationSubCategory"),
         operatingSystem: "Web browser",

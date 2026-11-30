@@ -33,7 +33,7 @@ related:
 
 # OpenLegion के साथ DeepSeek-आधारित एजेंट्स सुरक्षित रूप से चलाएँ
 
-**DeepSeek-आधारित एजेंट्स** DeepSeek के models को स्वायत्त tool use के साथ जोड़ते हैं — और OpenLegion वह AI एजेंट फ्रेमवर्क है जो उन्हें secure करता है। Vault में रखे credentials, हर task के लिए एक sandboxed run, और प्रति-एजेंट बजट controls default रूप से ship होते हैं। Models preset से चुने जाते हैं — Smartest, Smart या Normal — और काम $0.001 प्रति credit पर metered है।
+**DeepSeek-आधारित एजेंट्स** DeepSeek के models को स्वायत्त tool use के साथ जोड़ते हैं — और OpenLegion वह AI एजेंट फ्रेमवर्क है जो उन्हें secure करता है। Vault में रखे credentials, हर task के लिए एक sandboxed run, और प्रति-एजेंट बजट controls default रूप से ship होते हैं। Models preset से चुने जाते हैं — Smartest, Smart या Normal — और काम क्रेडिट में metered है।
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -86,7 +86,7 @@ DeepSeek `deepseek-chat` और `deepseek-coder` जैसे models publish क
 
 ## OpenLegion पर DeepSeek-आधारित एजेंट्स कैसे चलाएँ
 
-एजेंट्स सेट अप करने में hosted app में लगभग 30 seconds लगते हैं — कोई config files नहीं, कोई YAML editing नहीं, install करने को कुछ नहीं। Google से sign in करें और पहला एजेंट तैयार है।
+एजेंट्स सेट अप करने में hosted app में लगभग 30 seconds लगते हैं — कोई config files नहीं, कोई YAML editing नहीं, install करने को कुछ नहीं। आमंत्रित Google खाते से sign in करें और पहला एजेंट तैयार है।
 
 ### Step 1: अपना LLM provider select करें
 
@@ -94,7 +94,7 @@ DeepSeek `deepseek-chat` और `deepseek-coder` जैसे models publish क
 
 ### Step 2: अपनी API key provide करें
 
-Paste करने के लिए कोई model API key नहीं है, और शुरू करने के लिए कोई card नहीं चाहिए। जो credentials आप जोड़ते हैं, उन tools के लिए जिनका एजेंट उपयोग करता है, vault में रखे जाते हैं और model के बाहर inject होते हैं, इसलिए एजेंट के पास सिर्फ़ एक handle रहता है और वह कच्ची key कभी नहीं देखता।
+OpenLegion App का इस्तेमाल करने के लिए निमंत्रण चाहिए। जो credentials आप जोड़ते हैं, उन tools के लिए जिनका एजेंट उपयोग करता है, vault में रखे जाते हैं और model के बाहर inject होते हैं, इसलिए एजेंट के पास सिर्फ़ एक handle रहता है और वह कच्ची key कभी नहीं देखता।
 
 ### Step 3: Model select करें
 
@@ -175,8 +175,8 @@ OpenLegion hosted है, इसलिए inference प्लेटफ़ॉर�
 
 ## CTA
 
-**Google से sign in करें — आपकी security layer तैयार है।**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
+**आमंत्रित Google खाते से sign in करें — आपकी security layer तैयार है।**
+[देखें कि App कैसे काम करता है](/app) | [V1 इंजन के दस्तावेज़ (आर्काइव)](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
 
 ---
 
@@ -190,7 +190,7 @@ DeepSeek-आधारित एजेंट्स स्वायत्त AI �
 
 ### क्या OpenLegion DeepSeek को support करता है?
 
-OpenLegion आपके लिए model चलाता है, इसलिए आप कभी provider select नहीं करते। आप इसके बजाय एक preset चुनते हैं — Smartest, Smart या Normal — प्रति एजेंट या प्रति workspace, और प्लेटफ़ॉर्म उसके पीछे का model चलाता है। Paste करने के लिए कोई API key नहीं, configure करने के लिए कोई aggregator account नहीं और खड़ा करने के लिए कोई inference server नहीं; काम $0.001 प्रति credit पर metered है, हर task की exact cost दिखती है।
+OpenLegion आपके लिए model चलाता है, इसलिए आप कभी provider select नहीं करते। आप इसके बजाय एक preset चुनते हैं — Smartest, Smart या Normal — प्रति एजेंट या प्रति workspace, और प्लेटफ़ॉर्म उसके पीछे का model चलाता है। Paste करने के लिए कोई API key नहीं, configure करने के लिए कोई aggregator account नहीं और खड़ा करने के लिए कोई inference server नहीं; काम क्रेडिट में metered है, हर task की exact cost दिखती है।
 
 ### मैं DeepSeek-आधारित एजेंट्स को सुरक्षित रूप से कैसे चलाऊँ?
 

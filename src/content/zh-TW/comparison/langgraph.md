@@ -46,7 +46,7 @@ LangGraph 與 OpenLegion 代表對同一問題的兩種不同答案:代理工作
 | **預算控制** | 每代理點數預算,具硬性截止 | 無原生;LangSmith 僅提供成本追蹤 |
 | **編排** | 目標與任務協調 — 目標 → 任務 → 代理(無 CEO 代理) | 具循環、條件邊與 Command 路由的有向圖 |
 | **持久執行** | 任務狀態持久保存;每次喚醒皆可重播 | 基於 checkpoint(PostgreSQL/SQLite),可在重啟後存活,具時間旅行 |
-| **人在迴圈** | 三道關卡上的核可閘,在應用程式中裁決 | `interrupt` 基礎元件,可配置中斷點 |
+| **人在迴圈** | 工具設定和範本政策決定哪些動作需要核准。 | `interrupt` 基礎元件,可配置中斷點 |
 | **多代理** | 代理團隊,具每代理權限 | Supervisor、Swarm、圖中之圖(子圖組合) |
 | **LLM 支援** | Smartest、Smart 與 Normal 預設 | 透過 LangChain 整合支援 100+ |
 | **可觀測性** | 內建儀表板 | LangSmith(追蹤、評估、監控) |
@@ -54,8 +54,8 @@ LangGraph 與 OpenLegion 代表對同一問題的兩種不同答案:代理工作
 | **GitHub 星數** | 不適用(代管平台) | ~25,200 |
 | **PyPI 下載** | 不適用(無需安裝) | 每月 ~617 萬 |
 | **已知 CVE** | 代管平台,集中修補 | LangChain 生態圈 4 個重大(CVSS 最高 9.3) |
-| **授權** | 引擎 PolyForm Perimeter 1.0.1;平台專有 | MIT |
-| **定價** | 免費含 1,000 點數;Pro $29/月 | 免費(MIT);LangSmith Plus 用於驗證 / RBAC $39/席次/月 |
+| **授權** | 已封存的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT |
+| **定價** | [OpenLegion App](/app) 採邀請制。OpenLegion 會向有意合作的夥伴個別提供 [Platform](/pricing) 報價。 | 免費(MIT);LangSmith Plus 用於驗證 / RBAC $39/席次/月 |
 
 ## 何時選擇 LangGraph
 
@@ -79,7 +79,7 @@ LangGraph 與 OpenLegion 代表對同一問題的兩種不同答案:代理工作
 
 **你需要可稽核的目標與任務協調。** 目標、任務與每代理權限可在任何代理執行前審查、版本控制與合規稽核。協調由每個代理自己的點數預算,以及每個動作前的政策引擎所界限。具動態路由的圖式工作流程難以靜態稽核,且循環引入無界限偵測下的無限迴圈可能性。
 
-**你不想安裝任何東西。** OpenLegion 是代管網頁應用:以 Google 登入即可開始。LangGraph 需要 LangChain 生態圈,且通常需要 LangSmith(Plus 每席次每月 $39)以支援驗證、RBAC 等生產功能。
+**你不想安裝任何東西。** OpenLegion 是代管網頁應用:以 獲邀的 Google 帳戶 登入即可開始。LangGraph 需要 LangChain 生態圈,且通常需要 LangSmith(Plus 每席次每月 $39)以支援驗證、RBAC 等生產功能。
 
 ## 安全模型比較
 
@@ -148,7 +148,7 @@ OpenLegion 包含 LangGraph 要求你從外部取得的安全基礎元件:憑證
 
 **LangGraph** 是你自我託管的 Python 函式庫。LangSmith 提供可選的雲端平台用於可觀測性、驗證與 RBAC。LangSmith Enterprise 可在企業定價下自我託管。MIT 授權給予完整的部署彈性。
 
-**OpenLegion** 不是你自行託管的函式庫。代管平台已上線,完全不需要這些:以 Google 登入,免費開始、享 1,000 點數且無需信用卡,或以 $29/月升級 Pro。沒有任何東西需要你自己安裝、修補或營運。
+**OpenLegion** 不是你自行託管的函式庫。[OpenLegion App](/app) 採邀請制。OpenLegion 會向有意合作的夥伴個別提供 [Platform](/pricing) 報價。沒有任何東西需要你自己安裝、修補或營運。
 
 ## 適合誰
 
@@ -169,7 +169,7 @@ OpenLegion 具備內建的安全架構、憑證保護與成本治理。其目標
 ## CTA
 
 **安全是內建的,不是外掛的。**
-[立即開始](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai) | [查看所有比較](/comparison)
+[閱讀 Platform 快速入門指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文件（已封存）](https://docs.openlegion.ai) | [查看所有比較](/comparison)
 
 ---
 

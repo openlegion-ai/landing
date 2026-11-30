@@ -50,7 +50,7 @@ Todas as afirmações sobre concorrentes abaixo se baseiam em documentação pú
 
 | | OpenLegion | OpenClaw | LangGraph | CrewAI | AutoGen | Semantic Kernel |
 |---|---|---|---|---|---|---|
-| **Tipo** | Plataforma (PolyForm Perimeter License 1.0.1) | OS de agentes (open source) | Framework + Plataforma | Framework + Plataforma | Framework | SDK corporativo |
+| **Tipo** | Motor V1 arquivado (PolyForm Perimeter 1.0.1) | OS de agentes (open source) | Framework + Plataforma | Framework + Plataforma | Framework | SDK corporativo |
 | **Hospedagem** | Aplicação web hospedada — nada para instalar | Auto-hospedado ou nuvem | Auto-hospedado ou LangSmith | Auto-hospedado ou CrewAI AMP | Auto-hospedado | Auto-hospedado (integrado ao Azure) |
 | **Isolamento de agente** | Execução em sandbox para cada tarefa (sempre ativa) | Contêiner Docker (opcional, exige Docker socket) | Nenhum embutido | Docker só para o CodeInterpreter | Docker para execução de código | Nenhum (SDK embutido) |
 | **Gestão de credenciais** | Cofre de credenciais — injetadas fora do modelo | Secret Registry com mascaramento | Variáveis de ambiente | Variáveis de ambiente | Variáveis de ambiente | Integração com Azure Key Vault |
@@ -59,7 +59,7 @@ Todas as afirmações sobre concorrentes abaixo se baseiam em documentação pú
 | **Linguagem principal** | Nenhuma — você configura agentes na aplicação web | Python | Python, JavaScript | Python | Python, .NET | .NET, Python, Java |
 | **Suporte a LLM** | Presets Smartest, Smart e Normal | 100+ via LiteLLM | Qualquer via LangChain | Qualquer via LiteLLM | Qualquer via config | Azure OpenAI + outros |
 | **Estrelas no GitHub** | ~40 | ~67.300 | ~25.200 | ~33.400 | ~54.400 | ~26.900 |
-| **Licença** | PolyForm Perimeter License 1.0.1 | MIT (núcleo) | MIT | MIT (núcleo) | MIT | MIT |
+| **Licença** | Motor V1 arquivado (PolyForm Perimeter 1.0.1) | MIT (núcleo) | MIT | MIT (núcleo) | MIT | MIT |
 | **Melhor para** | Produção com requisitos security-first | Desenvolvimento de software orientado por IA | Workflows stateful complexos | Prototipagem rápida, times baseados em papéis | Pesquisa, ecossistema Microsoft | .NET corporativo, lojas Azure |
 
 ## Quando Escolher Cada Framework
@@ -117,7 +117,7 @@ A distinção entre framework e plataforma é cada vez mais importante à medida
 | Imposição de orçamento | Você constrói | Embutido (por agente) | Não incluído | Não incluído |
 | Observabilidade | Você integra | Dashboard embutido | Embutido (tracing, avaliação) | Embutido (enterprise) |
 | Deploy multicanal | Você constrói | Embutido (4 canais + webhooks) | Não incluído | Não incluído |
-| Preço | Gratuito (+ custos de infra) | Grátis $0 · Pro $29/mês · Team $99/mês | Gratuito–US$ 39/assento/mês + uso | Gratuito–US$ 25/mês + enterprise |
+| Preço | Gratuito (+ custos de infra) | O acesso ao [OpenLegion App](/app) é por convite. A OpenLegion informa os preços da [Platform](/pricing) diretamente aos parceiros interessados. | Gratuito–US$ 39/assento/mês + uso | Gratuito–US$ 25/mês + enterprise |
 
 Para times avaliando os melhores frameworks de agentes de IA, a resposta honesta é: se segurança e governança são suas prioridades principais, OpenLegion foi feito sob medida para isso. Se maturidade de ecossistema e tamanho de comunidade importam mais, LangGraph e CrewAI têm vantagens significativas. Se você está no ecossistema Microsoft, Semantic Kernel (ou o novo Microsoft Agent Framework) é a escolha natural.
 
@@ -136,7 +136,7 @@ O cenário de frameworks de agentes de IA evolui rápido. Vários entrantes mais
 ## CTA
 
 **Precisa de segurança grau de produção para o seu time de agentes?**
-[Começar Agora](https://app.openlegion.ai) | [Ler a Documentação](https://docs.openlegion.ai)
+[Guia de início rápido da Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentação do motor V1 (arquivada)](https://docs.openlegion.ai)
 
 ---
 
@@ -158,7 +158,7 @@ O melhor framework de agentes de IA para produção depende das suas restriçõe
 
 ### Plataformas de agentes de IA open source vs gerenciadas: qual a diferença?
 
-Frameworks de agentes de IA open source (núcleo do LangGraph, open source do CrewAI, AutoGen) fornecem a lógica do agente — você constrói a infraestrutura. [Plataformas de agentes de IA](/learn/ai-agent-platform) gerenciadas adicionam camadas operacionais: isolamento de execução, cofre de credenciais, rastreio de custo, observabilidade. OpenLegion conecta essa lacuna: o engine é publicado com código-fonte disponível (PolyForm Perimeter License 1.0.1) e a plataforma hospedada o roda por você. LangSmith e CrewAI AMP são camadas gerenciadas pagas sobre seus respectivos frameworks open source.
+Frameworks de agentes de IA open source (núcleo do LangGraph, open source do CrewAI, AutoGen) fornecem a lógica do agente — você constrói a infraestrutura. [Plataformas de agentes de IA](/learn/ai-agent-platform) gerenciadas adicionam camadas operacionais: isolamento de execução, cofre de credenciais, rastreio de custo, observabilidade. O motor V1 está arquivado e seu código está disponível sob a licença PolyForm Perimeter License 1.0.1. A OpenLegion hospeda o App e a Platform atuais.
 
 ### Onde o OpenLegion se encaixa vs OpenClaw/LangGraph/CrewAI/AutoGen?
 

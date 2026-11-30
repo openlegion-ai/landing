@@ -50,10 +50,10 @@ OpenLegion เป็น [AI agent framework](/learn/ai-agent-platform) ที่
 | **รองรับ LLM** | พรีเซ็ต Smartest, Smart และ Normal | Azure OpenAI, Anthropic, Ollama, Bedrock |
 | **การผสานคลาวด์** | โฮสต์ให้ ไม่มีคลาวด์ให้รันเอง | Azure เชิงลึก (Foundry, Entra ID, Key Vault) |
 | **Multi-agent** | ทีมพร้อมสิทธิ์รายเอเจนต์ | conversation, group chat, nested agent, RoundRobin |
-| **Dependency** | ไม่มี — เข้าสู่ระบบด้วย Google | ระบบนิเวศ AutoGen + บริการ Azure ที่เลือกได้ |
+| **Dependency** | ไม่มี — เข้าสู่ระบบด้วย บัญชี Google ที่ได้รับเชิญ | ระบบนิเวศ AutoGen + บริการ Azure ที่เลือกได้ |
 | **ดาว GitHub** | ไม่ได้เผยแพร่ | ~54,700 (AutoGen) / ~5,700 (Agent Framework) |
 | **ช่องโหว่ที่ทราบ** | ไม่มีที่เปิดเผย | อัตราการโจมตีสำเร็จ 97% (งานวิจัย COLM 2025) |
-| **ใบอนุญาต** | เอนจิน: PolyForm Perimeter License 1.0.1 | MIT (ทั้งคู่) |
+| **ใบอนุญาต** | เอนจิน V1 ที่เก็บเข้าคลังแล้ว (PolyForm Perimeter 1.0.1) | MIT (ทั้งคู่) |
 
 ## เลือก AutoGen / Microsoft Agent Framework ถ้า...
 
@@ -77,7 +77,7 @@ OpenLegion เป็น [AI agent framework](/learn/ai-agent-platform) ที่
 
 **คุณต้องการการบังคับงบประมาณรายเอเจนต์** AutoGen ไม่มีกลไกควบคุมการใช้จ่ายของเอเจนต์ conversation multi-agent สามารถวนซ้ำไม่จำกัด สะสมค่า API OpenLegion บังคับขีดจำกัดรายเอเจนต์เข้มงวดพร้อมตัดอัตโนมัติ
 
-**คุณไม่อยากดูแลโครงสร้างพื้นฐาน** OpenLegion เป็นเว็บแอปที่โฮสต์ให้: เข้าสู่ระบบด้วย Google แล้วเริ่มได้เลย — ไม่มีอะไรต้องติดตั้ง ไม่ผูกกับผู้ให้บริการคลาวด์ ไม่มี dependency Azure
+**คุณไม่อยากดูแลโครงสร้างพื้นฐาน** OpenLegion เป็นเว็บแอปที่โฮสต์ให้: เข้าสู่ระบบด้วย บัญชี Google ที่ได้รับเชิญ แล้วเริ่มได้เลย — ไม่มีอะไรต้องติดตั้ง ไม่ผูกกับผู้ให้บริการคลาวด์ ไม่มี dependency Azure
 
 ## การเปรียบเทียบโมเดลความปลอดภัย
 
@@ -143,7 +143,7 @@ OpenLegion จัดการช่องว่างหลักของ AutoG
 
 **AutoGen / Agent Framework** สามารถ self-host เป็นไลบรารี Python Agent Framework เพิ่มเอเจนต์ที่โฮสต์ผ่าน Azure AI Foundry สำหรับทีมบน Azure ฟีเจอร์องค์กร (Key Vault, Entra ID, เอเจนต์ที่โฮสต์) ต้องการโครงสร้างพื้นฐาน Azure
 
-**OpenLegion** ไม่มีเวอร์ชัน self-host และไม่มีอะไรต้องติดตั้งบนโครงสร้างพื้นฐานของคุณ แพลตฟอร์มที่โฮสต์เปิดใช้งานแล้วและไม่ต้องการสิ่งเหล่านั้นเลย: เข้าสู่ระบบด้วย Google เริ่มต้นฟรีด้วย 1,000 เครดิตโดยไม่ต้องใช้บัตร หรืออัปเกรดเป็น Pro ที่ $29/เดือน ไม่ต้องมีบัญชี Azure ไม่มีบิลคลาวด์ของคุณเอง
+**OpenLegion** ไม่มีเวอร์ชัน self-host และไม่มีอะไรต้องติดตั้งบนโครงสร้างพื้นฐานของคุณ [OpenLegion App](/app) เปิดให้ใช้งานตามคำเชิญ OpenLegion แจ้งราคาของ [Platform](/pricing) ให้พาร์ตเนอร์ที่สนใจโดยตรง
 
 ## เหมาะกับใคร
 
@@ -164,7 +164,7 @@ OpenLegion มีการพัฒนาแอ็กทีฟโดยไม่
 ## CTA
 
 **ความปลอดภัยในโปรดักชันโดยไม่มีความไม่แน่นอนของการย้ายระบบ**
-[เริ่มต้นใช้งาน](https://app.openlegion.ai) | [อ่านเอกสาร](https://docs.openlegion.ai) | [ดูการเปรียบเทียบทั้งหมด](/comparison)
+[อ่านคู่มือเริ่มต้นใช้งาน Platform](https://platform.openlegion.ai/docs/quickstart) | [เอกสารของเอนจิน V1 ที่เก็บเข้าคลังแล้ว](https://docs.openlegion.ai) | [ดูการเปรียบเทียบทั้งหมด](/comparison)
 
 ---
 

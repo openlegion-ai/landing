@@ -52,9 +52,9 @@ OpenLegion — security-first [AI-агентная платформа](/learn/ai
 | **Интероперабельность** | Вебхуки, Slack, Telegram, коннекторы Google | A2A-протокол (Linux Foundation, 150+ партнёров) + MCP |
 | **Поддержка LLM** | Пресеты Smartest, Smart и Normal | Gemini нативно + LiteLLM для 100+ моделей |
 | **Развёртывание** | Hosted веб-приложение, устанавливать нечего | Vertex AI Agent Engine Runtime или self-hosted |
-| **Зависимости** | Никаких, вход через Google в браузере | Google Cloud SDK + пакеты ADK |
+| **Зависимости** | Никаких, вход через приглашённый аккаунт Google в браузере | Google Cloud SDK + пакеты ADK |
 | **GitHub-звёзды** | н/д | ~17,600 |
-| **Лицензия** | PolyForm Perimeter License 1.0.1 | Apache 2.0 |
+| **Лицензия** | Архивный движок V1 (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **Лучше всего для** | Production-команд, требующих security-first governance | Команд Google Cloud, нуждающихся в A2A-интероперабельности |
 
 ## Архитектурные различия
@@ -85,7 +85,7 @@ OpenLegion ставит единый движок политик перед ка
 
 ## Когда выбирать OpenLegion
 
-**Вы вообще не хотите инфраструктуры.** ADK оптимизирован для Google Cloud. Запуск вне GCP означает потерю managed sandboxing, Secret Manager и Agent Engine. OpenLegion — hosted веб-приложение: вход через Google, и можно начинать, устанавливать нечего.
+**Вы вообще не хотите инфраструктуры.** ADK оптимизирован для Google Cloud. Запуск вне GCP означает потерю managed sandboxing, Secret Manager и Agent Engine. OpenLegion — hosted веб-приложение: вход через приглашённый аккаунт Google, и можно начинать, устанавливать нечего.
 
 **Безопасность учётных данных должна быть cloud-independent.** Управление учётными данными в ADK зависит от Google Secret Manager. OpenLegion держит учётные данные в vault и подставляет их вне модели.
 
@@ -93,9 +93,9 @@ OpenLegion ставит единый движок политик перед ка
 
 **Вам нужна обязательная изоляция без unsafe-fallback.** Three-tier sandbox модель ADK включает опцию Unsafe. OpenLegion помещает в песочницу каждый запуск задачи, без возможности её пропустить.
 
-**Вам нечего устанавливать.** OpenLegion работает в браузере: вход через Google, и можно начинать. ADK требует Google Cloud SDK и пакеты.
+**Вам нечего устанавливать.** OpenLegion работает в браузере: вход через приглашённый аккаунт Google, и можно начинать. ADK требует Google Cloud SDK и пакеты.
 
-Модели выбираются пресетом: Smartest, Smart или Normal. Работа измеряется в кредитах по $0.001 за кредит.
+Модели выбираются пресетом: Smartest, Smart или Normal. Работа измеряется в кредитах.
 
 ## Честный trade-off
 
@@ -108,7 +108,7 @@ OpenLegion ставит единый движок политик перед ка
 ## CTA
 
 **Нужна production-уровневая безопасность для вашей команды агентов?**
-[Начать](https://app.openlegion.ai) | [Документация](https://docs.openlegion.ai)
+[Руководство по быстрому старту с Platform](https://platform.openlegion.ai/docs/quickstart) | [Документация движка V1 (архив)](https://docs.openlegion.ai)
 
 ---
 
@@ -134,7 +134,7 @@ ADK предлагает три уровня: Vertex (Google-managed), Docker и
 
 ### Как цены ADK сравниваются с OpenLegion?
 
-ADK бесплатен (Apache 2.0). Vertex AI Agent Engine Runtime стоит $0.0864/vCPU-час плюс $0.25 за 1,000 событий. OpenLegion бесплатен для старта с 1,000 кредитов и без карты, далее $29/месяц на Pro с 10,000 кредитов.
+ADK бесплатен (Apache 2.0). Vertex AI Agent Engine Runtime стоит $0.0864/vCPU-час плюс $0.25 за 1,000 событий. Доступ к [OpenLegion App](/app) предоставляется по приглашению. OpenLegion сообщает тарифы [Platform](/pricing) потенциальным партнёрам напрямую.
 
 ### Могу ли я использовать A2A-агентов с OpenLegion?
 

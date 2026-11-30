@@ -50,7 +50,7 @@ NanoClaw 與 OpenLegion 是本領域中 *兩個都* 以執行隔離作為主要�
 | **多代理** | 團隊,具每代理權限 | Agent Swarms(Claude Code 團隊) |
 | **客製化模型** | 在應用程式中設定 | 「Skills over Features」— AI 重寫原始碼 |
 | **GitHub 星數** | 未公布 | ~7,200 |
-| **授權** | 引擎:PolyForm Perimeter License 1.0.1 | MIT |
+| **授權** | 已封存的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT |
 | **已知 CVE** | 未揭露任何弱點 | 0 |
 
 ## 何時選擇 NanoClaw
@@ -129,7 +129,7 @@ OpenLegion 在相同的隔離基礎上建構生產基礎設施:金庫保管的�
 
 **NanoClaw** 需要 Node.js 與 Apple Container(macOS)或 Docker(Linux)。設置是互動式的 — 你透過 Claude Code 對話設定,而非編輯設定檔。自我託管是唯一選項;無託管服務。
 
-**OpenLegion** 沒有自我託管版本,也沒有任何東西要你安裝。代管平台已上線,完全不需要這些:以 Google 登入,免費開始、享 1,000 點數且無需信用卡,或以 $29/月升級 Pro。沒有屬於你自己的執行環境或伺服器需要營運。
+**OpenLegion** 沒有自我託管版本,也沒有任何東西要你安裝。[OpenLegion App](/app) 採邀請制。OpenLegion 會向有意合作的夥伴個別提供 [Platform](/pricing) 報價。沒有屬於你自己的執行環境或伺服器需要營運。
 
 ## 適合誰
 
@@ -150,7 +150,7 @@ OpenLegion 提問:在執行隔離之外,生產工作還需要什麼?答案是憑
 ## CTA
 
 **需要隔離執行之上的完整生產堆疊?**
-[立即開始](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai) | [查看所有比較](/comparison)
+[閱讀 Platform 快速入門指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文件（已封存）](https://docs.openlegion.ai) | [查看所有比較](/comparison)
 
 ---
 

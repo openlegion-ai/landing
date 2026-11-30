@@ -106,7 +106,7 @@ Diese Unterscheidung hat direkte Sicherheitsauswirkungen. In einer festen Pipeli
 
 Tool-Ergebnisse sind der primäre Injektionsvektor in agentischen Workflows. OWASP LLM02 (Prompt Injection) ist das größte Risiko für LLM-Anwendungen in der Top 10 von 2025. Für agentische Workflows wird das Risiko verstärkt, weil Agenten Tool-Zugang haben - eine injizierte Anweisung kann reale Aktionen verursachen.
 
-OpenLegion behandelt das Handeln auf ungeprüften Inhalten als eine von drei Stellen, an denen die Arbeit für eine Freigabe des Eigentümers stoppt, plus einen Sandbox-Lauf, um den Schadensradius einer erfolgreichen Injection zu begrenzen.
+Tools und Vorlagenrichtlinien legen fest, welche Aktionen eine Freigabe erfordern.
 
 ### Bedrohung 2: Tool-Aufruf-Verstärkung
 

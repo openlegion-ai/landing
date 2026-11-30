@@ -50,10 +50,10 @@ Evaluar AutoGen en 2026 significa evaluar una plataforma en transición. Los equ
 | **Soporte de LLM** | Presets Smartest, Smart y Normal | Azure OpenAI, Anthropic, Ollama, Bedrock |
 | **Integración cloud** | Alojado, sin nube que operar | Profunda con Azure (Foundry, Entra ID, Key Vault) |
 | **Multi-agente** | Equipos con permisos por agente | Conversaciones, group chat, agentes anidados, RoundRobin |
-| **Dependencias** | Ninguna — inicia sesión con Google | Ecosistema AutoGen + servicios Azure opcionales |
+| **Dependencias** | Ninguna — inicia sesión con una cuenta de Google invitada | Ecosistema AutoGen + servicios Azure opcionales |
 | **Estrellas GitHub** | No publicadas | ~54.700 (AutoGen) / ~5.700 (Agent Framework) |
 | **Vulnerabilidades conocidas** | Ninguna divulgada | 97% de tasa de éxito de ataque (investigación COLM 2025) |
-| **Licencia** | Motor: PolyForm Perimeter License 1.0.1 | MIT (ambos) |
+| **Licencia** | Motor V1 archivado (PolyForm Perimeter 1.0.1) | MIT (ambos) |
 
 ## Elija AutoGen / Microsoft Agent Framework si...
 
@@ -77,7 +77,7 @@ Evaluar AutoGen en 2026 significa evaluar una plataforma en transición. Los equ
 
 **Necesita aplicación de presupuesto por agente.** AutoGen no tiene mecanismo para limitar el gasto del agente. Las conversaciones multi-agente pueden iterar indefinidamente, acumulando costes API. OpenLegion aplica límites estrictos por agente con corte automático.
 
-**No quiere operar infraestructura.** OpenLegion es una app web alojada: inicia sesión con Google y empieza — no hay nada que instalar. Sin lock-in de proveedor cloud, sin dependencia de Azure.
+**No quiere operar infraestructura.** OpenLegion es una app web alojada: inicia sesión con una cuenta de Google invitada y empieza — no hay nada que instalar. Sin lock-in de proveedor cloud, sin dependencia de Azure.
 
 ## Comparación del Modelo de Seguridad
 
@@ -143,7 +143,7 @@ OpenLegion aborda las brechas centrales de AutoGen sin dependencia Azure: las cr
 
 **AutoGen / Agent Framework** puede autoalojarse como biblioteca Python. El Agent Framework añade agentes alojados vía Azure AI Foundry para equipos en Azure. Las funciones empresariales (Key Vault, Entra ID, agentes alojados) requieren infraestructura Azure.
 
-**OpenLegion** no tiene edición autoalojada ni nada que instalar en su infraestructura. La plataforma alojada ya está en marcha y no requiere nada de eso: inicia sesión con Google, empieza gratis con 1,000 créditos y sin tarjeta, o pasa a Pro por $29/mes. Sin cuenta de Azure, sin factura cloud propia.
+**OpenLegion** no tiene edición autoalojada ni nada que instalar en su infraestructura. El acceso a [OpenLegion App](/app) es por invitación. OpenLegion comunica las tarifas de la [Platform](/pricing) a los socios interesados. Sin cuenta de Azure, sin factura cloud propia.
 
 ## Para Quién Es
 
@@ -164,7 +164,7 @@ Para el panorama completo, consulte nuestra [comparativa de frameworks de agente
 ## CTA
 
 **Seguridad de producción sin incertidumbre de migración.**
-[Empezar](https://app.openlegion.ai) | [Leer la documentación](https://docs.openlegion.ai) | [Ver todas las comparativas](/comparison)
+[Guía de inicio rápido de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentación del motor V1 (archivada)](https://docs.openlegion.ai) | [Ver todas las comparativas](/comparison)
 
 ---
 

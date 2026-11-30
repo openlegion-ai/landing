@@ -33,7 +33,7 @@ related:
 
 # DeepSeek-basierte Agenten sicher betreiben mit OpenLegion
 
-**DeepSeek-basierte Agenten** kombinieren DeepSeeks Modelle mit autonomem Tool-Einsatz — und OpenLegion ist das KI-Agenten-Framework, das sie absichert. Credentials im Vault, ein Sandbox-Lauf für jede Aufgabe und Budget-Kontrollen pro Agent gehören zum Standardumfang. Modelle werden per Preset gewählt — Smartest, Smart oder Normal — und Arbeit wird in Credits zu je $0,001 abgerechnet.
+**DeepSeek-basierte Agenten** kombinieren DeepSeeks Modelle mit autonomem Tool-Einsatz — und OpenLegion ist das KI-Agenten-Framework, das sie absichert. Credentials im Vault, ein Sandbox-Lauf für jede Aufgabe und Budget-Kontrollen pro Agent gehören zum Standardumfang. Modelle werden per Preset gewählt — Smartest, Smart oder Normal — und Arbeit wird in Credits abgerechnet.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -86,7 +86,7 @@ DeepSeek veröffentlicht Modelle wie `deepseek-chat` und `deepseek-coder` sowie 
 
 ## So betreiben Sie DeepSeek-basierte Agenten auf OpenLegion
 
-Das Einrichten von Agenten dauert in der gehosteten App etwa 30 Sekunden — keine Konfigurationsdateien, kein YAML-Bearbeiten, nichts zu installieren. Melden Sie sich mit Google an, und der erste Agent ist bereit.
+Das Einrichten von Agenten dauert in der gehosteten App etwa 30 Sekunden — keine Konfigurationsdateien, kein YAML-Bearbeiten, nichts zu installieren. Melden Sie sich mit einem eingeladenen Google-Konto an, und der erste Agent ist bereit.
 
 ### Schritt 1: LLM-Provider auswählen
 
@@ -94,7 +94,7 @@ Es gibt keinen Provider zu wählen: OpenLegion betreibt das Modell für Sie. Sta
 
 ### Schritt 2: API-Key bereitstellen
 
-Es gibt keinen Modell-API-Key einzufügen und keine Kreditkarte zum Start. Die Credentials, die Sie für die Tools eines Agenten hinzufügen, liegen im Vault und werden außerhalb des Modells injiziert, sodass ein Agent immer nur ein Handle hält und den rohen Key nie sieht.
+OpenLegion App ist auf Einladung zugänglich. Die Credentials, die Sie für die Tools eines Agenten hinzufügen, liegen im Vault und werden außerhalb des Modells injiziert, sodass ein Agent immer nur ein Handle hält und den rohen Key nie sieht.
 
 ### Schritt 3: Modell auswählen
 
@@ -175,8 +175,8 @@ OpenLegion ist gehostet, die Inferenz läuft also auf der Plattform, mit denselb
 
 ## CTA
 
-**Mit Google anmelden — Ihre Sicherheitsschicht ist bereit.**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai) | [Alle Vergleiche ansehen](/comparison)
+**Mit einem eingeladenen Google-Konto anmelden — Ihre Sicherheitsschicht ist bereit.**
+[Rundgang durch die App](/app) | [Dokumentation der V1-Engine (archiviert)](https://docs.openlegion.ai) | [Alle Vergleiche ansehen](/comparison)
 
 ---
 
@@ -190,7 +190,7 @@ DeepSeek-basierte Agenten sind autonome KI-Agenten, die von einem DeepSeek-Model
 
 ### Unterstützt OpenLegion DeepSeek?
 
-OpenLegion betreibt das Modell für Sie, Sie wählen also nie einen Provider. Stattdessen wählen Sie ein Preset — Smartest, Smart oder Normal — pro Agent oder pro Workspace, und die Plattform betreibt das Modell dahinter. Es gibt keinen API-Key einzufügen, kein Aggregator-Konto zu konfigurieren und keinen Inference-Server aufzusetzen; Arbeit wird in Credits zu je $0,001 abgerechnet, mit den exakten Kosten jeder Aufgabe sichtbar.
+OpenLegion betreibt das Modell für Sie, Sie wählen also nie einen Provider. Stattdessen wählen Sie ein Preset — Smartest, Smart oder Normal — pro Agent oder pro Workspace, und die Plattform betreibt das Modell dahinter. Es gibt keinen API-Key einzufügen, kein Aggregator-Konto zu konfigurieren und keinen Inference-Server aufzusetzen; Arbeit wird in Credits abgerechnet, mit den exakten Kosten jeder Aufgabe sichtbar.
 
 ### Wie betreibe ich DeepSeek-basierte Agenten sicher?
 

@@ -53,9 +53,9 @@ C'est une comparaison directe **OpenLegion vs Dify** basée sur la documentation
 | **Écosystème de plugins** | Aucune place de marché tierce ; outils intégrés | 120+ plugins |
 | **Support LLM** | Préréglages Smartest, Smart et Normal | 100+ via plugins de modèles |
 | **Complexité auto-hébergement** | Rien à installer — application web hébergée | ~12 conteneurs Docker |
-| **Option cloud** | Plateforme hébergée en ligne : gratuite, puis $29/mois | Dify Cloud : gratuit à 159 $/mois |
+| **Option cloud** | L’accès à [OpenLegion App](/app) se fait sur invitation. OpenLegion communique les tarifs de la [Platform](/pricing) aux partenaires intéressés. | Dify Cloud : gratuit à 159 $/mois |
 | **Étoiles GitHub** | s/o (plateforme hébergée) | ~131 000 |
-| **Licence** | Moteur PolyForm Perimeter 1.0.1 ; plateforme propriétaire | Apache 2.0 modifié |
+| **Licence** | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | Apache 2.0 modifié |
 | **Idéal pour** | Équipes de production nécessitant une gouvernance axée sécurité | Construction d'applications IA low-code avec workflows visuels et RAG |
 
 ## Différences d'architecture
@@ -107,7 +107,7 @@ Pour le paysage complet, consultez notre [comparaison des frameworks d'agents IA
 ## CTA
 
 **Besoin d'une sécurité de niveau production pour votre équipe d'agents ?**
-[Commencer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai)
+[Guide de démarrage de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentation du moteur V1 (archivée)](https://docs.openlegion.ai)
 
 ---
 

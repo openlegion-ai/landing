@@ -1,0 +1,275 @@
+.page {
+  overflow-wrap: anywhere;
+}
+
+.page img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.page :global(.btn) {
+  max-inline-size: 100%;
+  padding-block: 0.65rem;
+  white-space: normal;
+  text-align: center;
+}
+
+.page a svg {
+  flex-shrink: 0;
+}
+
+.hero {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.25rem);
+  padding-block: clamp(2.25rem, 6vw, 6rem) clamp(3rem, 6vw, 6rem);
+}
+
+.introduction, .fileCopy, .control {
+  min-inline-size: 0;
+}
+
+.title {
+  max-inline-size: 13ch;
+  margin-block-start: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: clamp(2.875rem, 1.9rem + 3.6vw, 4.875rem);
+  line-height: 1.02;
+}
+
+.lede {
+  max-inline-size: 35rem;
+  margin-block-start: 1.4rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.35rem;
+  margin-block-start: 1.75rem;
+}
+
+.invitation {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 44px;
+  font-size: 0.875rem;
+  color: var(--fg-2);
+}
+
+.invitation:hover {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.chatStage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.65rem, 3vw, 2.75rem);
+}
+
+.chatStage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -4%;
+  background-image:
+    linear-gradient(var(--line-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-2) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse at center, black 48%, transparent 74%);
+}
+
+.chat {
+  display: block;
+  inline-size: min(100%, 28.25rem);
+  padding: 5px;
+  border: 1px solid var(--line-3);
+  border-radius: 20px;
+  background: var(--surface-2);
+  box-shadow: var(--shadow-3);
+}
+
+.chat img {
+  border-radius: 14px;
+}
+
+.research {
+  border-block: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.researchSpread {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(3rem, 6vw, 5.75rem);
+}
+
+.fileCopy {
+  max-inline-size: 30rem;
+}
+
+.filename {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-block-end: 1.25rem;
+  font: 0.8125rem var(--font-mono);
+  color: var(--blue-ink);
+}
+
+.filename svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.fileCopy p, .control p, .access p {
+  margin-block-start: 1rem;
+}
+
+.fileStage {
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
+  inline-size: min(calc(100% - 1.5rem), 23.5rem);
+}
+
+/* A backing sheet behind the actual open file keeps its full contents in view. */
+.fileStage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 15px;
+  background: var(--surface-3);
+  transform: rotate(-2.5deg);
+}
+
+.file {
+  border: 1px solid var(--line-2);
+  border-radius: 15px;
+  box-shadow: var(--shadow-3);
+}
+
+.controls {
+  display: grid;
+  gap: 3rem;
+  padding-block: clamp(3.5rem, 7vw, 6.75rem);
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.controlIcon {
+  width: 1.55rem;
+  height: 1.55rem;
+  margin-block-end: 1.1rem;
+  color: var(--blue-ink);
+  stroke-width: 1.5;
+}
+
+.control h2 {
+  max-inline-size: 20ch;
+  font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+}
+
+.control p {
+  flex: 1;
+  max-inline-size: 31rem;
+  margin-block-end: 1.5rem;
+}
+
+.controlStage {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  padding: clamp(1rem, 2.4vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--bg-2);
+}
+
+.controlStage .controlShot {
+  inline-size: min(100%, 23.5rem);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-2);
+}
+
+.access {
+  display: grid;
+  align-items: center;
+  gap: 1.5rem 3.5rem;
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+}
+
+.accessLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--line-2);
+}
+
+.access p { margin-block-end: 1.5rem; }
+
+.accessLinks :global(.link-arrow) {
+  min-block-size: 44px;
+}
+
+.page:dir(rtl) .accessLinks :global(.link-arrow) svg {
+  transform: scaleX(-1);
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+  }
+
+  .researchSpread {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    grid-template-areas: "file copy";
+  }
+
+  .fileStage { grid-area: file; }
+  .fileCopy { grid-area: copy; }
+
+  .controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .controlStage {
+    block-size: clamp(15rem, 32vw, 21rem);
+    padding: 1.25rem;
+  }
+
+  .controlShot {
+    max-block-size: 100%;
+    object-fit: contain;
+  }
+}
+
+@media (min-width: 62rem) {
+  .access { grid-template-columns: minmax(0, 1fr) auto; }
+  .accessLinks {
+    flex-direction: column;
+    align-items: flex-start;
+    max-inline-size: 24rem;
+    padding-block: 0.5rem;
+    padding-inline-start: clamp(2rem, 4vw, 4rem);
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--line-2);
+  }
+}

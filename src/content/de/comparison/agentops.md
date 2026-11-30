@@ -37,7 +37,7 @@ AgentOps löst das Observability-Problem gut: Es instrumentiert LLM-Calls, zeich
 
 Das Problem liegt darin, was AgentOps nicht tut. Es führt Agenten nicht aus, isoliert sie nicht und setzt keine Sicherheitsgrenzen durch. Agenten laufen weiterhin mit API-Keys im Prozess-Speicher, teilen sich denselben Python-Interpreter und akkumulieren Kosten ohne hartes Limit. AgentOps beobachtet, was passiert; es verhindert nicht, dass schlechte Dinge passieren.
 
-Teams, die nach AgentOps-Alternativen suchen, stoßen typischerweise auf eine von drei Grenzen: Sie benötigen tatsächliche Credential-Isolierung statt nur Logging; sie benötigen hartes Budget-Enforcement statt Post-hoc-Berichte; oder sie müssen garantieren, dass ein kompromittierter Agent nicht auf den Speicher anderer Agenten zugreifen kann.
+Tools und Vorlagenrichtlinien legen fest, welche Aktionen eine Freigabe erfordern.
 
 ## TL;DR
 
@@ -49,7 +49,7 @@ Teams, die nach AgentOps-Alternativen suchen, stoßen typischerweise auf eine vo
 | **Budget-Enforcement** | Hartes Credit-Budget pro Agent | Kein Enforcement, nur Berichte |
 | **Observability** | Eingebaut über Belege für jede Aktion | Primärer Anwendungsfall, gehostetes Dashboard |
 | **Session-Replay** | Audit-Log über Ziele, Aufgaben und Belege | Vollständiges Session-Replay mit LLM-Calls |
-| **Lizenz** | Engine: PolyForm Perimeter 1.0.1 | MIT |
+| **Lizenz** | Archivierte V1-Engine (PolyForm Perimeter 1.0.1) | MIT |
 | **GitHub-Stars** | Nicht veröffentlicht | ~3.000 |
 
 ## OpenLegions Einschätzung
@@ -83,7 +83,7 @@ Erkunden Sie die [KI-Agent-Observability-Vergleich](/learn/ai-agent-observabilit
 ## CTA
 
 **Sicherheit und Observability als erstes — nicht als Nachgedanke hinzugefügt.**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai) | [Alle Vergleiche](/comparison)
+[Zur Kurzanleitung für die Platform](https://platform.openlegion.ai/docs/quickstart) | [Dokumentation der V1-Engine (archiviert)](https://docs.openlegion.ai) | [Alle Vergleiche](/comparison)
 
 ---
 

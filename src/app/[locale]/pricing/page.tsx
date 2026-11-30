@@ -78,10 +78,10 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
           lede={t("lede")}
           actions={
             <>
-              <CtaLink href={DEMO_URL} location="pricing_call" className="btn">
+              <CtaLink href={DEMO_URL} product="platform" destination="call" location="pricing_call" className="btn">
                 {t("ctaPrimary")} <IconArrow />
               </CtaLink>
-              <CtaLink href={WAITLIST_URL} location="pricing_access" className="btn btn-secondary">
+              <CtaLink href={WAITLIST_URL} product="platform" destination="access" location="pricing_access" className="btn btn-secondary">
                 {t("ctaSecondary")}
               </CtaLink>
             </>
@@ -121,10 +121,10 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         </section>
 
         <CtaBand id="pricing-cta" title={t("ctaTitle")} body={t("ctaBody")}>
-          <CtaLink href={DEMO_URL} location="pricing_cta_call" className="btn">
+          <CtaLink href={DEMO_URL} product="platform" destination="call" location="pricing_cta_call" className="btn">
             {t("ctaPrimary")} <IconArrow />
           </CtaLink>
-          <CtaLink href={WAITLIST_URL} location="pricing_cta_access" className="btn btn-secondary">
+          <CtaLink href={WAITLIST_URL} product="platform" destination="access" location="pricing_cta_access" className="btn btn-secondary">
             {t("ctaSecondary")}
           </CtaLink>
         </CtaBand>
@@ -135,9 +135,9 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
               <h2 id="pricing-faq" className="t-h2">{t("faqTitle")}</h2>
               <p className="t-body mt-6 max-w-[24rem]">
                 {t("direct")}{" "}
-                <a href={WAITLIST_URL} className="link">
+                <CtaLink href={`/${locale}/app`} location="pricing_app" product="app" destination="walkthrough" className="link">
                   {t("directLink")}
-                </a>
+                </CtaLink>
               </p>
             </div>
             <FaqList items={faq} name="pricing-faq" />

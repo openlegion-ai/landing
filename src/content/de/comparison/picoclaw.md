@@ -54,7 +54,7 @@ PicoClaw und OpenLegion besetzen entgegengesetzte Enden des Deployment-Spektrums
 | **Offline-fähig** | Nein (Cloud-LLM erforderlich) | Ja (PicoLM-Companion-1B-Modell) |
 | **Messaging-Kanäle** | Web, Telegram, Slack, E-Mail, Webhooks | 8+ (Telegram, Discord, QQ, DingTalk, LINE usw.) |
 | **GitHub-Stars** | entfällt (gehostete Plattform) | ~20.000–21.000 |
-| **Lizenz** | PolyForm Perimeter License 1.0.1 | MIT |
+| **Lizenz** | Archivierte V1-Engine (PolyForm Perimeter 1.0.1) | MIT |
 | **Bekannte CVEs** | Gehostet, zentral gepatcht | 0 formale CVEs; mehrere dokumentierte Sicherheitslücken |
 | **Hersteller** | Unabhängig | Embedded-Hardware-Unternehmen |
 | **KI-generierter Code** | Nein | 95 %-KI-generiert-Anspruch |
@@ -149,7 +149,7 @@ OpenLegion adressiert jeden Punkt auf PicoClaws fehlendem Sicherheits-Framework 
 
 **PicoClaw** kompiliert zu einem einzelnen ~8-MB-Binary, das auf jedem RISC-V-, ARM64- oder x86_64-System läuft. Keine Runtime-Abhängigkeiten. Der Gateway-Modus übernimmt Webhooks. Offline-Betrieb ist mit PicoLM möglich. Der Deployment-Footprint ist der kleinste aller Agenten-Frameworks.
 
-**OpenLegion** ist kein Binary, das Sie ausrollen. Es kann nicht auf 10-$-RISC-V-Boards laufen. Die gehostete Plattform ist live und verlangt nichts davon: mit Google anmelden, kostenlos mit 1,000 Credits und ohne Kreditkarte starten oder für $29/Monat zu Pro wechseln. Der Betrieb innerhalb der Plattform schließt Edge-Hardware aus, ermöglicht aber die Sicherheits-Isolation, die PicoClaw fehlt.
+**OpenLegion** ist kein Binary, das Sie ausrollen. Es kann nicht auf 10-$-RISC-V-Boards laufen. [OpenLegion App](/app) ist auf Einladung zugänglich. OpenLegion teilt die Preise für die [Platform](/pricing) interessierten Partnern direkt mit. Der Betrieb innerhalb der Plattform schließt Edge-Hardware aus, ermöglicht aber die Sicherheits-Isolation, die PicoClaw fehlt.
 
 ## Für wen
 
@@ -170,7 +170,7 @@ Für die gesamte Landschaft siehe unseren [KI-Agenten-Frameworks-Vergleich](/lea
 ## CTA
 
 **Sicherheitsinfrastruktur für Agenten-Teams, die echte Credentials handhaben.**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai) | [Alle Vergleiche ansehen](/comparison)
+[Zur Kurzanleitung für die Platform](https://platform.openlegion.ai/docs/quickstart) | [Dokumentation der V1-Engine (archiviert)](https://docs.openlegion.ai) | [Alle Vergleiche ansehen](/comparison)
 
 ---
 

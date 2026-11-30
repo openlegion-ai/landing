@@ -54,7 +54,7 @@ PicoClaw and OpenLegion occupy opposite ends of the deployment spectrum. PicoCla
 | **Offline capable** | No (cloud LLM required) | Yes (PicoLM companion 1B model) |
 | **Messaging channels** | Web, Telegram, Slack, email, webhooks | 8+ (Telegram, Discord, QQ, DingTalk, LINE, etc.) |
 | **GitHub stars** | n/a (hosted platform) | ~20,000-21,000 |
-| **License** | PolyForm Perimeter License 1.0.1 | MIT |
+| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | MIT |
 | **Known CVEs** | Hosted, patched centrally | 0 formal CVEs; multiple documented security gaps |
 | **Maker** | Independent | Embedded hardware company |
 | **AI-generated code** | No | 95% AI-generated claim |
@@ -149,7 +149,7 @@ OpenLegion addresses every item on PicoClaw's missing security framework (#782):
 
 **PicoClaw** compiles to a single ~8MB binary that runs on any RISC-V, ARM64, or x86_64 system. No runtime dependencies. The gateway mode handles webhooks. Offline operation is possible with PicoLM. The deployment footprint is the smallest of any agent framework.
 
-**OpenLegion** is not a binary you deploy. It cannot run on $10 RISC-V boards. The hosted platform is live and requires none of that: sign in with Google, start free with 1,000 credits and no card, or go Pro at $29/month. Running inside the platform rules out edge hardware but enables the security isolation that PicoClaw lacks.
+**OpenLegion** is not a binary you deploy. It cannot run on $10 RISC-V boards. Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners. Running inside the platform rules out edge hardware but enables the security isolation that PicoClaw lacks.
 
 ## Who It's For
 
@@ -170,7 +170,7 @@ For the full landscape, see our [AI agent frameworks comparison](/learn/ai-agent
 ## CTA
 
 **Security infrastructure for agent teams that handle real credentials.**
-[Get Started](https://app.openlegion.ai/onboarding) | [Read the Docs](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
 
 ---
 

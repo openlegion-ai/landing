@@ -43,7 +43,7 @@ OpenLegion ist ein sicherheitsorientiertes [KI-Agenten-Framework](/learn/ai-agen
 | [**Semantic Kernel**](/comparison/semantic-kernel) | 27.300 | MIT | Nicht integriert | DefaultAzureCredential | Kostenlos (Open Source) | Kritische RCE (CVSS 9,9) | Reduzierte Update-Frequenz |
 | [**OpenAI Agents SDK**](/comparison/openai-agents-sdk) | 19.200 | MIT | Keine (gleicher Prozess) | Env-Var-API-Key | Kostenloses SDK; API nutzungsbasiert | 0 | Aktiv |
 | [**Dify**](/comparison/dify) | 131.000 | Modifiziertes Apache 2.0 | Plugin-Sandbox | Workspace-geteilte Keys | Cloud 59–159 $/Monat | CVE-2025-3466 (CVSS 9,8) | Aktiv |
-| **OpenLegion** | neu | PolyForm Perimeter License 1.0.1 (Engine) | Sandbox-Lauf pro Aufgabe (Standard und einziger Modus) | Im Vault (das Modell hält nur ein Handle) | Pro-Agent-Credit-Budget, harte Abschaltung | entfällt — gehostete Plattform | Aktiv |
+| **OpenLegion** | neu | Archivierte V1-Engine (PolyForm Perimeter 1.0.1) | Sandbox-Lauf pro Aufgabe (Standard und einziger Modus) | Im Vault (das Modell hält nur ein Handle) | Pro-Agent-Credit-Budget, harte Abschaltung | entfällt — gehostete Plattform | Aktiv |
 
 ## Die Sicherheitslücke
 
@@ -105,11 +105,11 @@ OpenLegion gehört zur Developer-First-Kategorie mit einem einzigartigen Fokus a
 
 **Gesandboxte Aufgabenausführung**: Jede Aufgabe läuft bei Bedarf und endet dann, es gibt also keinen langlebigen Agentenprozess zu kompromittieren, und Code, den der Agent schreibt, läuft in einer Sandbox ohne standardmäßigen Netzwerkzugriff. Dies ist der Standard und einzige Modus.
 
-**Agentenspezifische Budgetdurchsetzung**: Jeder Agent trägt sein eigenes Credit-Budget, abgerechnet in Credits zu je $0,001, mit automatischer Hartabschaltung. Adressiert die dokumentierten Probleme mit Endlosschleifen, unkontrollierten Iterationen und unvorhersehbarem Credit-Verbrauch, die andere Frameworks zutage gefördert haben.
+**Agentenspezifische Budgetdurchsetzung**: Jeder Agent trägt sein eigenes Credit-Budget, abgerechnet in Credits, mit automatischer Hartabschaltung. Adressiert die dokumentierten Probleme mit Endlosschleifen, unkontrollierten Iterationen und unvorhersehbarem Credit-Verbrauch, die andere Frameworks zutage gefördert haben.
 
 **Ziel-und-Aufgaben-Koordination (kein CEO-Agent)**: Arbeit wird als Ziele → Aufgaben → Agenten organisiert, mit einem Assistenten, der die nötigen Teammitglieder erstellt und an sie delegiert, plus Event-Wakes für alles, was auf etwas reagieren muss. Budgets pro Agent und festgehaltene, nachvollziehbare Läufe begrenzen außer Kontrolle geratene Schleifen. Jeder Tool-Aufruf, jede Delegation und jede Freigabe wird mit Identität, Zeitstempel und exakten Kosten festgehalten.
 
-**Modell-Presets + Credits**: Modelle werden per Preset gewählt — Smartest, Smart oder Normal — pro Agent oder pro Workspace, es gibt also keine Provider-Verdrahtung zu pflegen. Arbeit wird in Credits zu je $0,001 abgerechnet; enthaltene Credits erneuern sich monatlich, gekaufte Pakete verfallen nie.
+Die Platform misst die Nutzung in Credits und unterstützt Ausgabenlimits pro Kunden-Workspace.
 
 Technische Details finden Sie auf der Seite zur [KI-Agenten-Orchestrierung](/learn/ai-agent-orchestration).
 
@@ -138,7 +138,7 @@ OpenLegion und LangGraph erfüllen unterschiedliche Anforderungen. LangGraph bie
 
 ### Was ist das sicherste KI-Agenten-Framework?
 
-OpenLegion macht Sicherheit zu einem primären Designziel mit Defense-in-Depth: einen Sandbox-Lauf für jede Aufgabe, Credentials im Vault, eine einzige Policy-Engine vor jeder Aktion, begrenzte Ausführung, Freigabe des Eigentümers an drei Stellen und einen Beleg für alles. Die meisten anderen Frameworks haben entweder keine integrierten Sicherheits-Defaults oder bieten sie nur in kostenpflichtigen Stufen. Siehe unsere Analyse zur [KI-Agenten-Sicherheit](/learn/ai-agent-security).
+Tools und Vorlagenrichtlinien legen fest, welche Aktionen eine Freigabe erfordern. Die meisten anderen Frameworks haben entweder keine integrierten Sicherheits-Defaults oder bieten sie nur in kostenpflichtigen Stufen. Siehe unsere Analyse zur [KI-Agenten-Sicherheit](/learn/ai-agent-security).
 
 ### Werden AutoGen und Semantic Kernel noch gepflegt?
 

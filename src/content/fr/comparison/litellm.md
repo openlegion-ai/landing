@@ -91,7 +91,7 @@ OpenLegion vs LiteLLM représente le compromis fondamental de sécurité entre d
 
 **Exécution éphémère** : chaque tâche s'exécute à la demande puis s'arrête, sans processus d'agent permanent d'où escalader.
 
-**Contraintes budgétaires** : un budget en crédits par agent, mesuré à $0,001 le crédit, empêche les dépenses incontrôlées.
+**Contraintes budgétaires** : un budget en crédits par agent, mesuré en crédits, empêche les dépenses incontrôlées.
 
 **Isolation en bac à sable** : le code que l'agent écrit tourne sans accès réseau par défaut.
 
@@ -156,4 +156,4 @@ LiteLLM s'exécute en root dans l'image Docker par défaut sans sandboxing. Open
 Oui. Il n'y a aucune configuration de fournisseur à reprendre, puisque les modèles sont choisis par préréglage — Smartest, Smart ou Normal.
 
 **Essayez OpenLegion dès aujourd'hui.**
-[Commencer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai) | [Comparer l'architecture de sécurité des agents IA](/learn/ai-agent-security)
+[Guide de démarrage de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentation du moteur V1 (archivée)](https://docs.openlegion.ai) | [Comparer l'architecture de sécurité des agents IA](/learn/ai-agent-security)

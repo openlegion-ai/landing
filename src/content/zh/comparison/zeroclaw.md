@@ -51,7 +51,7 @@ ZeroClaw 与 OpenLegion 共享"安全很重要"的信念。它们在 *如何* �
 | **多智能体** | 带单智能体权限的团队 | 基于任务的洁净上下文 |
 | **配置** | 在应用中配置 | TOML 可热加载 |
 | **GitHub 星标** | 未公布 | ~21,600 |
-| **许可证** | 引擎：PolyForm Perimeter License 1.0.1 | 双 Apache 2.0 + MIT |
+| **许可证** | 已归档的 V1 引擎 (PolyForm Perimeter 1.0.1) | 双 Apache 2.0 + MIT |
 | **已知 CVE** | 无已披露 | 0 |
 
 ## 如果你符合以下情况，请选择 ZeroClaw……
@@ -132,7 +132,7 @@ OpenLegion 应对生产部署中最重要的三个缺口：凭证分离（模型
 
 **ZeroClaw** 是所有智能体框架中最容易自托管的。一个二进制、一个 TOML 配置、无依赖。可在任何 Linux 系统、macOS、树莓派或 $5 VPS 上运行。Docker 部署可选。网关模式为消息渠道提供 webhook。
 
-**OpenLegion** 没有自托管版本，也没有任何东西需要你安装。托管平台已经上线，这些都不需要：用 Google 登录即可，免费起步含 1,000 积分且无需绑卡，也可以每月 $29 升级 Pro。没有运行时要装、也没有基础设施要维护，但它也不像 ZeroClaw 那样跑在你自己的硬件上。
+**OpenLegion** 没有自托管版本，也没有任何东西需要你安装。[OpenLegion App](/app) 采用邀请制。OpenLegion 会向有意合作的伙伴单独提供 [Platform](/pricing) 报价。没有运行时要装、也没有基础设施要维护，但它也不像 ZeroClaw 那样跑在你自己的硬件上。
 
 ## 适用人群
 
@@ -153,7 +153,7 @@ OpenLegion 用 ZeroClaw 的最小占用换取生产安全基础设施。如果�
 ## CTA
 
 **为你的智能体团队提供生产级安全？**
-[立即开始](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai) | [查看所有对比](/comparison)
+[阅读 Platform 快速入门指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文档（已归档）](https://docs.openlegion.ai) | [查看所有对比](/comparison)
 
 ---
 

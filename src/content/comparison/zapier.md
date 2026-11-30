@@ -102,7 +102,7 @@ The Professional plan is priced for simple event routing. At LLM-agent scale, pe
 
 ### OpenLegion's Pricing Model
 
-OpenLegion meters work in credits at $0.001 each: every unit of work is a recorded wake with its exact cost visible. An agent that makes 40 tool calls to complete a research task is one recorded wake, not 40 items counted against a task quota. This aligns incentives: you are not penalized for building agents that reason carefully across many tool calls to produce a quality output.
+OpenLegion meters work in credits: every unit of work is a recorded wake with its exact cost visible. An agent that makes 40 tool calls to complete a research task is one recorded wake, not 40 items counted against a task quota. This aligns incentives: you are not penalized for building agents that reason carefully across many tool calls to produce a quality output.
 
 ## Security: Centralized OAuth Storage vs Vault Isolation
 
@@ -151,8 +151,8 @@ OpenLegion's credential vault (handles resolved outside the model), per-workspac
 | **Architecture** | Trigger-action connector bus | Multi-agent coordination: goals → tasks → agents |
 | **AI capability** | Zap AI generates step sequences; no agentic loops | Native multi-agent orchestration with reasoning, memory, planning |
 | **Credential storage** | OAuth tokens stored in Zapier's centralized cloud | Per-agent credential vault — credentials never exposed to the model |
-| **Pricing model** | Per-task (each Zap action = 1 task); 2,000 tasks/month on Professional ($29.99/mo) | Per-task wakes metered in credits at $0.001 each |
-| **Self-hosting** | SaaS only — no self-host option | Hosted web app — sign in with Google, nothing to install |
+| **Pricing model** | Per-task (each Zap action = 1 task); 2,000 tasks/month on Professional ($29.99/mo) | Per-task wakes metered in credits |
+| **Self-hosting** | SaaS only — no self-host option | Hosted web app — sign in with an invited Google account, nothing to install |
 | **Code extensibility** | Code steps (JS/Python) sandboxed, no package imports on free tier | Agent-written code runs in a sandbox with no network access by default |
 | **Multi-agent orchestration** | Not supported — single Zap chain only | First-class — an assistant creates teammates, delegates, and coordinates on goals |
 | **Agent memory** | No persistent state between Zap runs | Short-term, long-term, semantic, and episodic memory per agent |
@@ -163,7 +163,7 @@ OpenLegion's credential vault (handles resolved outside the model), per-workspac
 
 Zapier is the right tool when:
 
-**You need no-code integration, fast.** Connecting two or three SaaS apps with a trigger-action rule takes minutes in Zapier with no engineering support required. OpenLegion needs no install either — you sign in with Google — but it reasons about a goal rather than mapping one app's fields onto another's.
+**You need no-code integration, fast.** Connecting two or three SaaS apps with a trigger-action rule takes minutes in Zapier with no engineering support required. OpenLegion needs no install either — you sign in with an invited Google account — but it reasons about a goal rather than mapping one app's fields onto another's.
 
 **Your connector is already in Zapier's library.** 7,000+ pre-built integrations mean the app you need is almost certainly already supported, with OAuth handled and field mapping tested. Building an equivalent integration from scratch in OpenLegion requires reading the target API's documentation.
 
@@ -183,7 +183,7 @@ OpenLegion is the right tool when:
 
 **You're building multi-agent pipelines.** Supervisor-worker orchestration, parallel agent execution, delegated handoffs on a shared goal — none of these map to Zapier's single-Zap-chain model. OpenLegion's goals → tasks → agents model supports them natively.
 
-**Task complexity scales unpredictably.** When the number of tool calls an agent needs is determined at runtime by what it discovers, per-task pricing is the wrong model. OpenLegion meters each wake in credits at $0.001 each, so a thorough agent costs what it uses.
+**Task complexity scales unpredictably.** When the number of tool calls an agent needs is determined at runtime by what it discovers, per-task pricing is the wrong model. OpenLegion meters each wake in credits, so a thorough agent costs what it uses.
 
 **You need agent memory across sessions.** Zapier Zaps start stateless every time. OpenLegion agents maintain short-term context, long-term fact memory, semantic memory (vector-indexed), and episodic memory (task history) across runs.
 

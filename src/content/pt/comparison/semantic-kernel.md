@@ -58,7 +58,7 @@ Esta é uma comparação direta **OpenLegion vs Semantic Kernel** baseada em doc
 | **Funcionalidades enterprise** | Embutidas: isolamento, cofre, orçamentos, logs de auditoria | Filters (function invocation, prompt render, auto function), integração com Copilot |
 | **Integração com nuvem** | Hospedado, nenhuma nuvem para operar | Integração profunda com Azure (Key Vault, Managed Identity, Entra ID) |
 | **Estrelas no GitHub** | Não divulgadas | ~27.300 |
-| **Licença** | Engine: PolyForm Perimeter License 1.0.1 | MIT |
+| **Licença** | Motor V1 arquivado (PolyForm Perimeter 1.0.1) | MIT |
 | **Melhor para** | Times em produção exigindo governança security-first | Times Microsoft enterprise construindo extensões para Copilot |
 
 ## Diferenças de Arquitetura
@@ -97,9 +97,9 @@ OpenLegion coloca um único motor de políticas na frente de cada ação, tratan
 
 **Você quer evitar risco de migração de plataforma.** SK está entrando em modo de manutenção. A migração para o Microsoft Agent Framework introduz mudanças de API. OpenLegion é ativamente desenvolvido sem depreciação planejada.
 
-**Você não quer operar infraestrutura.** OpenLegion é uma aplicação web hospedada: basta entrar com o Google e começar. SK é otimizado para Azure e perde funcionalidade significativa fora do ecossistema Microsoft.
+**Você não quer operar infraestrutura.** OpenLegion é uma aplicação web hospedada: basta entrar com uma conta Google convidada e começar. SK é otimizado para Azure e perde funcionalidade significativa fora do ecossistema Microsoft.
 
-Os modelos são escolhidos por preset: Smartest, Smart ou Normal. O trabalho é medido em créditos de US$ 0,001 cada.
+Os modelos são escolhidos por preset: Smartest, Smart ou Normal. O trabalho é medido em créditos.
 
 ## O Trade-off Honesto
 
@@ -112,7 +112,7 @@ Para o cenário completo, veja nossa [comparação de frameworks de agentes de I
 ## CTA
 
 **Precisa de segurança grau de produção para o seu time de agentes?**
-[Começar Agora](https://app.openlegion.ai) | [Ler a Documentação](https://docs.openlegion.ai)
+[Guia de início rápido da Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentação do motor V1 (arquivada)](https://docs.openlegion.ai)
 
 ---
 

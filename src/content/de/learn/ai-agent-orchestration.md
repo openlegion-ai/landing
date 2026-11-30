@@ -93,7 +93,7 @@ OpenLegion erzwingt Credential-Isolation auf Orchestrierungsebene. Jede Aufgabe 
 
 In einem Multi-Agenten-Workflow verteilen sich Token-Kosten ungleich. Ein Research-Agent kann das 10-fache eines Formatting-Agenten verbrauchen. Ohne Pro-Agent-Budgets können Sie nur ein globales Limit setzen — was bedeutet, dass ein "geschwätziger" Agent andere aushungern kann.
 
-OpenLegion verfolgt Ausgaben pro Agent in Echtzeit, abgerechnet in Credits zu je $0,001. Wenn ein Agent sein Budget erschöpft, hält die Plattform diesen spezifischen Agenten an und routet die Pipeline um oder pausiert sie — ohne die gesamte Pipeline zu killen. Das ist Orchestrierungslogik, nicht nur Monitoring.
+OpenLegion verfolgt Ausgaben pro Agent in Echtzeit, abgerechnet in Credits. Wenn ein Agent sein Budget erschöpft, hält die Plattform diesen spezifischen Agenten an und routet die Pipeline um oder pausiert sie — ohne die gesamte Pipeline zu killen. Das ist Orchestrierungslogik, nicht nur Monitoring.
 
 ### Berechtigungsdurchsetzung über die Flotte
 

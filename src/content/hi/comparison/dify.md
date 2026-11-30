@@ -52,9 +52,9 @@ OpenLegion एक hosted, security-first [AI एजेंट प्लेटफ�
 | **Plugin ecosystem** | अंतर्निहित tools और connectors | 120+ plugins |
 | **LLM support** | Smartest, Smart और Normal presets | Model plugins के माध्यम से 100+ |
 | **Self-hosted complexity** | कोई self-host नहीं — hosted web app | ~12 Docker containers |
-| **Cloud option** | Hosted प्लेटफ़ॉर्म live: free, फिर $29/mo | Dify Cloud: free से $159/mo |
+| **Cloud option** | [OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। OpenLegion इच्छुक पार्टनर को [Platform](/pricing) की दरें सीधे बताता है। | Dify Cloud: free से $159/mo |
 | **GitHub stars** | Published नहीं | ~131,000 |
-| **License** | Engine PolyForm Perimeter 1.0.1; प्लेटफ़ॉर्म proprietary | Modified Apache 2.0 |
+| **License** | आर्काइव किया गया V1 इंजन (PolyForm Perimeter 1.0.1) | Modified Apache 2.0 |
 | **Best for** | Security-first governance की आवश्यकता वाली Production teams | Visual workflows और RAG के साथ Low-code AI app building |
 
 ## Architecture Differences
@@ -106,7 +106,7 @@ Dify के पास community (131K stars), visual builder, अंतर्न
 ## CTA
 
 **अपनी एजेंट team के लिए production-grade security चाहिए?**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai)
+[Platform की क्विकस्टार्ट गाइड पढ़ें](https://platform.openlegion.ai/docs/quickstart) | [V1 इंजन के दस्तावेज़ (आर्काइव)](https://docs.openlegion.ai)
 
 ---
 
@@ -124,7 +124,7 @@ Dify में एक critical CVSS 9.8 sandbox escape vulnerability (CVE-2025-3
 
 ### क्या मैं Dify को self-host कर सकता हूँ?
 
-हाँ, लेकिन self-hosted Dify को ~12 Docker containers चाहिए जिसमें PostgreSQL, Redis, MinIO, Weaviate, और Nginx शामिल हैं। OpenLegion को इनमें से कुछ नहीं चाहिए: Google से sign in करें और शुरू करें।
+हाँ, लेकिन self-hosted Dify को ~12 Docker containers चाहिए जिसमें PostgreSQL, Redis, MinIO, Weaviate, और Nginx शामिल हैं। OpenLegion को इनमें से कुछ नहीं चाहिए: आमंत्रित Google खाते से sign in करें और शुरू करें।
 
 ### क्या Dify के पास प्रति-एजेंट cost controls हैं?
 

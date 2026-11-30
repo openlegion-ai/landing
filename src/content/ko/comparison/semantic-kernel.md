@@ -57,7 +57,7 @@ OpenLegion은 엔터프라이즈 SDK 폭보다 작업별 샌드박스 실행, �
 | **엔터프라이즈 기능** | 내장: 격리, 볼트, 예산, 감사 로그 | 필터(함수 호출, 프롬프트 렌더링, 자동 함수), Copilot 통합 |
 | **클라우드 통합** | 호스팅, 직접 운영할 클라우드 없음 | 깊은 Azure 통합 (Key Vault, Managed Identity, Entra ID) |
 | **GitHub 스타** | 비공개 | ~27,300 |
-| **라이선스** | 엔진: PolyForm Perimeter License 1.0.1 | MIT |
+| **라이선스** | 보관된 V1 엔진 (PolyForm Perimeter 1.0.1) | MIT |
 | **적합 대상** | 보안 우선 거버넌스가 필요한 프로덕션 팀 | Copilot 확장을 구축하는 Microsoft 엔터프라이즈 팀 |
 
 ## 아키텍처 차이
@@ -96,9 +96,9 @@ OpenLegion은 에이전트가 명시적으로 신뢰되지 않으며 모든 행�
 
 **플랫폼 마이그레이션 위험을 피하고 싶은 경우.** SK는 유지보수 모드에 진입하고 있습니다. Microsoft Agent Framework로의 마이그레이션은 API 변경을 도입합니다. OpenLegion은 예정된 폐기 없이 활발히 개발됩니다.
 
-**인프라를 직접 운영하고 싶지 않은 경우.** OpenLegion은 호스팅 웹 앱입니다: Google로 로그인하면 바로 시작됩니다. SK는 Azure에 최적화되어 있으며 Microsoft 생태계 밖에서 상당한 기능을 잃습니다.
+**인프라를 직접 운영하고 싶지 않은 경우.** OpenLegion은 호스팅 웹 앱입니다: 초대받은 Google 계정으로 로그인하면 바로 시작됩니다. SK는 Azure에 최적화되어 있으며 Microsoft 생태계 밖에서 상당한 기능을 잃습니다.
 
-모델은 Smartest, Smart, Normal 프리셋으로 선택합니다. 작업은 개당 $0.001인 크레딧으로 계량됩니다.
+모델은 Smartest, Smart, Normal 프리셋으로 선택합니다. 작업은 크레딧으로 계량됩니다.
 
 ## 솔직한 트레이드오프
 
@@ -111,7 +111,7 @@ Microsoft의 AI 스택에서 구축 중이라면 Semantic Kernel(또는 후속�
 ## CTA
 
 **에이전트 팀을 위한 프로덕션급 보안이 필요하십니까?**
-[지금 시작하기](https://app.openlegion.ai) | [문서 보기](https://docs.openlegion.ai)
+[Platform 빠른 시작 가이드](https://platform.openlegion.ai/docs/quickstart) | [V1 엔진 문서(보관됨)](https://docs.openlegion.ai)
 
 ---
 

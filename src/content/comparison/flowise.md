@@ -42,7 +42,7 @@ Flowise is a drag-and-drop visual builder for LLM applications with 55,547 GitHu
 | **CVE history** | Hosted platform, patched centrally | 15 HIGH/CRITICAL advisories in May 2026 (CVSS 7.0-9.4) |
 | **Multi-agent support** | Native team model, goals, tasks, delegation | Limited; primarily single-flow visual design |
 | **Credential handling** | Credential vault — agents never hold plaintext keys | User-accessible workspace credential storage |
-| **License model** | Engine source-available (PolyForm Perimeter 1.0.1) | Non-OSI commercial license with restrictions |
+| **License model** | Archived V1 engine (PolyForm Perimeter 1.0.1) | Non-OSI commercial license with restrictions |
 | **Workspace isolation** | Run-level — structural, not application-layer | Application-layer — repeatedly broken by IDOR bugs |
 | **API boundary security** | Enforced by the policy engine; not bypassable by agents | Bypassable — CVE-2026-46444 left vector store endpoints without permission checks |
 | **Development complexity** | Plain-language agent instructions | Visual builder, minimal code |
@@ -108,7 +108,7 @@ See [AI agent frameworks landscape](/learn/ai-agent-frameworks) for a broader co
 ## Get Started
 
 **Structural security, native multi-agent coordination, clear licensing.**
-[Start Building](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
 
 ---
 

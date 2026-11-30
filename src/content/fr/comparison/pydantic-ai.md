@@ -43,7 +43,7 @@ Ces lacunes ne sont pas corrigeables avec une seule bibliothèque. Elles nécess
 
 | Dimension | OpenLegion | PydanticAI |
 |---|---|---|
-| **Type** | Plateforme d'exécution hébergée (moteur PolyForm Perimeter 1.0.1) | Bibliothèque d'agents (MIT) |
+| **Type** | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | Bibliothèque d'agents (MIT) |
 | **Modèle de credentials** | Coffre-fort — le modèle ne détient jamais qu'une référence | Injection de dépendances via RunContext — clés en mémoire de processus |
 | **Isolation des agents** | Une exécution en bac à sable pour chaque tâche, aucun réseau par défaut | Processus Python partagé; pas d'isolation de conteneur |
 | **Contrôles budget** | Budget en crédits par agent avec coupure stricte | Aucun — reporting post-hoc result.usage() uniquement |
@@ -54,7 +54,7 @@ Ces lacunes ne sont pas corrigeables avec une seule bibliothèque. Elles nécess
 | **Risque migration v2** | N/A | Changement API cassant du graph builder en cours (mai 2026) |
 | **CVEs connus** | Aucun publié | 0 (aucun CVE lié à la sécurité signalé) |
 | **Étoiles GitHub** | Moteur en source-available | ~17 362 |
-| **Licence** | Moteur PolyForm Perimeter 1.0.1 ; plateforme propriétaire | MIT |
+| **Licence** | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | MIT |
 
 ## La perspective d'OpenLegion
 
@@ -82,7 +82,7 @@ OpenLegion fournit la couche d'exécution que les développeurs PydanticAI assem
 
 **PydanticAI** fournit result.usage() qui retourne les comptages de tokens et de requêtes après la fin d'un run. Reporting post-hoc. Aucun mécanisme pour arrêter automatiquement un agent qui dépasse un seuil de coût.
 
-**OpenLegion** donne à chaque agent son propre budget en crédits, mesuré à $0,001 le crédit, avec coupure automatique stricte.
+**OpenLegion** donne à chaque agent son propre budget en crédits, mesuré en crédits, avec coupure automatique stricte.
 
 ## Ce que PydanticAI fait bien
 
@@ -127,7 +127,7 @@ Explorez la [comparaison complète des frameworks d'agents IA](/learn/ai-agent-f
 ## Appel à l'action
 
 **Sécurité de production intégrée — pas câblée après.**
-[Démarrer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
+[Guide de démarrage de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentation du moteur V1 (archivée)](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
 
 ---
 

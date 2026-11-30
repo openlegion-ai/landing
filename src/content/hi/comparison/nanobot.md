@@ -52,7 +52,7 @@ OpenLegion एक security-first [AI एजेंट framework](/learn/ai-agent-
 | **Multi-agent** | प्रति-एजेंट permissions के साथ एजेंट्स की teams | Sub-agent spawning (कोई fleet orchestration नहीं) |
 | **Memory** | प्रति-एजेंट persistent memory | Grep-based retrieval (deliberately RAG को avoid करता है) |
 | **GitHub stars** | n/a (hosted प्लेटफ़ॉर्म) | ~20,000-26,000 |
-| **License** | PolyForm Perimeter License 1.0.1 | MIT |
+| **License** | आर्काइव किया गया V1 इंजन (PolyForm Perimeter 1.0.1) | MIT |
 | **Known CVEs** | Hosted, centrally patched | **critical WhatsApp bridge vulnerability (CVSS 10.0)** + 3 additional critical patches |
 | **Origin** | Independent | Academic research lab |
 
@@ -154,7 +154,7 @@ OpenLegion का architecture nanobot की vulnerability classes को desig
 
 **nanobot** local self-hosting के लिए designed है। pip install, JSON config, और मिनटों में एक running एजेंट। कोई hosted service मौजूद नहीं है। Lightweight nature का अर्थ है कि कोई भी Linux system, macOS, या यहाँ तक कि एक Raspberry Pi इसे host कर सकता है।
 
-**OpenLegion** ऐसा कुछ नहीं है जिसे आप install करें। Hosted प्लेटफ़ॉर्म live है और इसके लिए इनमें से कुछ भी ज़रूरी नहीं: Google से sign in करें, 1,000 credits के साथ बिना card free शुरू करें, या $29/month पर Pro लें। Sandboxed runs आपकी ओर से कोई setup नहीं जोड़ते लेकिन वह isolation layer प्रदान करते हैं जो production deployment को safe बनाता है।
+**OpenLegion** ऐसा कुछ नहीं है जिसे आप install करें। [OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। OpenLegion इच्छुक पार्टनर को [Platform](/pricing) की दरें सीधे बताता है। Sandboxed runs आपकी ओर से कोई setup नहीं जोड़ते लेकिन वह isolation layer प्रदान करते हैं जो production deployment को safe बनाता है।
 
 ## यह किसके लिए है
 
@@ -173,7 +173,7 @@ nanobot prove करता है कि आप 4,000 lines में एक AI 
 ## CTA
 
 **Security के साथ एजेंट्स deploy करें जो architectural है, aspirational नहीं।**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
+[Platform की क्विकस्टार्ट गाइड पढ़ें](https://platform.openlegion.ai/docs/quickstart) | [V1 इंजन के दस्तावेज़ (आर्काइव)](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
 
 ---
 

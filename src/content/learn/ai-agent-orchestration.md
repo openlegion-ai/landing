@@ -93,7 +93,7 @@ OpenLegion enforces credential isolation at the orchestration level. Each task r
 
 In a multi-agent workflow, token costs distribute unevenly. A Research Agent might consume 10x the tokens of a Formatting Agent. Without per-agent budgets, you can only set a global limit — which means a chatty agent can starve others.
 
-OpenLegion tracks spend per agent in real time, metered in credits at $0.001 each. When an agent exhausts its budget, the platform halts that specific agent and reroutes or pauses the workflow — without killing the entire pipeline. This is orchestration logic, not just monitoring.
+OpenLegion tracks spend per agent in real time, metered in credits. When an agent exhausts its budget, the platform halts that specific agent and reroutes or pauses the workflow — without killing the entire pipeline. This is orchestration logic, not just monitoring.
 
 ### Permission enforcement across the fleet
 

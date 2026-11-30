@@ -56,7 +56,7 @@ Les deux projets priorisent la sécurité, et les deux isolent le code qu'un age
 | **Outils de migration** | Manuel | Intégré depuis OpenClaw, LangChain, AutoGPT |
 | **Application desktop** | Non | Application native Tauri 2.0 |
 | **Étoiles GitHub** | Moteur en source-available | ~9 300 |
-| **Licence** | Moteur PolyForm Perimeter 1.0.1 ; plateforme propriétaire | Apache 2.0 |
+| **Licence** | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **Bilan de production** | Plateforme hébergée en ligne | Pré-version (quelques jours) |
 | **CVE connues** | Aucune publiée | 0 |
 
@@ -78,7 +78,7 @@ Les deux projets priorisent la sécurité, et les deux isolent le code qu'un age
 
 **Vous avez besoin d'isolation des identifiants, pas seulement de chiffrement.** Les deux frameworks chiffrent les secrets au repos. La différence architecturale : le coffre-fort AES-256-GCM d'OpenFang stocke les clés chiffrées que le runtime d'agent déchiffre en mémoire (avec zéroisation après usage). OpenLegion injecte les identifiants hors du modèle, qui ne détient jamais qu'une référence — une clé déchiffrée n'entre jamais dans le contexte de l'agent ni dans son exécution. Si un agent est compromis, il n'y a pas de clés à extraire.
 
-**Vous avez besoin de contrôles de coûts par agent avec coupures strictes.** Chaque agent OpenLegion porte son propre budget, mesuré en crédits à $0,001 l'unité, avec coupure stricte automatique. La documentation d'OpenFang ne décrit pas l'application des budgets par agent — dans un système conçu pour l'opération autonome 24/7, c'est une lacune significative.
+**Vous avez besoin de contrôles de coûts par agent avec coupures strictes.** Chaque agent OpenLegion porte son propre budget, mesuré en crédits, avec coupure stricte automatique. La documentation d'OpenFang ne décrit pas l'application des budgets par agent — dans un système conçu pour l'opération autonome 24/7, c'est une lacune significative.
 
 **Vous voulez un routage auditable.** OpenLegion organise le travail en objectifs → tâches → agents et enregistre chaque appel d'outil, délégation et approbation comme un reçu que le propriétaire peut lire, si bien que les boucles incontrôlées sont bornées par le budget. Le moteur de workflow d'OpenFang prend en charge les boucles et le branchement conditionnel contrôlés par raisonnement LLM, ce qui fournit de la flexibilité mais introduit un routage piloté par LLM.
 
@@ -136,7 +136,7 @@ Là où OpenFang aborde la sécurité par l'étendue (16 couches couvrant le bac
 
 **OpenFang** se compile en un binaire unique de ~32 Mo qui s'exécute sur tout système Linux/macOS. Aucune dépendance runtime au-delà du binaire lui-même. L'application desktop Tauri fournit une GUI native. Le déploiement auto-hébergé est simple mais nécessite une compilation Rust ou des binaires pré-construits.
 
-**OpenLegion** n'a aucune installation auto-hébergée. La plateforme hébergée est en ligne et n'exige rien de tout cela : connectez-vous avec Google, démarrez gratuitement avec 1,000 crédits et sans carte bancaire, ou passez à Pro pour $29/mois. Il n'y a aucun runtime à compiler, aucun binaire à livrer et aucune infrastructure à surveiller, au prix de ne pas exploiter la plateforme vous-même.
+**OpenLegion** n'a aucune installation auto-hébergée. L’accès à [OpenLegion App](/app) se fait sur invitation. OpenLegion communique les tarifs de la [Platform](/pricing) aux partenaires intéressés. Il n'y a aucun runtime à compiler, aucun binaire à livrer et aucune infrastructure à surveiller, au prix de ne pas exploiter la plateforme vous-même.
 
 ## Pour qui c'est
 
@@ -157,7 +157,7 @@ Pour le paysage complet, consultez notre [comparaison des frameworks d'agents IA
 ## CTA
 
 **Prêt à voir l'architecture de sécurité en action ?**
-[Commencer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
+[Guide de démarrage de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentation du moteur V1 (archivée)](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
 
 ---
 

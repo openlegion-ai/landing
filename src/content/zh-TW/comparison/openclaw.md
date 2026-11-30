@@ -46,7 +46,7 @@ OpenClaw 與 OpenLegion 共享願景 — 自主行動的 AI 代理 — 但它們
 | **代理隔離** | 每項任務一次沙箱執行,預設無網路 | 掛載 Docker socket 的 Docker 容器 |
 | **Docker socket** | 無 — 你的主機上什麼都不執行 | 預設掛載(`-v /var/run/docker.sock`) |
 | **憑證安全** | 金庫保管 — 代理永不見金鑰 | 具 `SecretStr` 遮罩的 Secret Registry;代理可存取 |
-| **預算控制** | 每代理點數預算(每點 $0.001),具硬性截止 | 無內建 |
+| **預算控制** | 每代理點數預算,具硬性截止 | 無內建 |
 | **編排** | 目標與任務協調(目標 → 任務 → 代理) | 基於 SDK 的事件源狀態管理 |
 | **LLM 支援** | Smartest、Smart 與 Normal 預設 | 透過 LiteLLM 支援 100+ |
 | **訊息通路** | 網頁聊天、Telegram、Slack、Email | 20+ |
@@ -55,7 +55,7 @@ OpenClaw 與 OpenLegion 共享願景 — 自主行動的 AI 代理 — 但它們
 | **已知 CVE** | 未揭露任何弱點 | 重大 RCE 弱點(CVSS 8.8)+ 多個其他 |
 | **惡意技能** | N/A | 發現 400+ 個惡意 ClawHub 技能 |
 | **創作者狀態** | 活躍 | 原作者離開(2026 年初) |
-| **授權** | 引擎:PolyForm Perimeter License 1.0.1 | MIT(核心) |
+| **授權** | 已封存的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT(核心) |
 
 ## 何時選擇 OpenClaw
 
@@ -93,7 +93,7 @@ OpenClaw 與 OpenLegion 共享願景 — 自主行動的 AI 代理 — 但它們
 
 **OpenClaw** 在 Docker 容器中執行代理,但本地部署預設掛載 Docker socket。這給予代理容器在主機上建立與管理其他容器的能力 — 功能上等同 root 存取。一個 GitHub issue(#9154)回報 SecurityAnalyzer 預設未在工具呼叫上被呼叫。
 
-**OpenLegion** 在每個動作前都放上單一政策引擎:每次工具呼叫、委派、核可與成本都是意圖,在發生前被檢查,並記錄為擁有者可讀的收據。每項任務按需在自己的沙箱中執行後即停止,代理所寫的程式碼預設沒有網路存取,而工作會在三道關卡停下來等待擁有者核可 — 代表你接觸第三方、刪除資料,以及對不受信任的內容採取行動。代理 *明確被視為不可信*。
+**OpenLegion** 在每個動作前都放上單一政策引擎:每次工具呼叫、委派、核可與成本都是意圖,在發生前被檢查,並記錄為擁有者可讀的收據。工具設定和範本政策決定哪些動作需要核准。代理 *明確被視為不可信*。
 
 ### CVE 紀錄
 
@@ -109,7 +109,7 @@ OpenClaw 與 OpenLegion 共享願景 — 自主行動的 AI 代理 — 但它們
 
 **OpenClaw** 無內建支出上限。
 
-**OpenLegion** 為每個代理提供自己的點數預算,以點數計量、每點 $0.001,並具自動硬性截止。
+**OpenLegion** 為每個代理提供自己的點數預算,以點數計量,並具自動硬性截止。
 
 ## OpenClaw 的生態圈:它做得最好的部分
 
@@ -147,7 +147,7 @@ OpenLegion 的單一政策引擎直接處理 OpenClaw 的核心風險:你的主�
 
 **OpenClaw** 為自我託管而設計,具可選的雲端階層。本地部署需要具 Docker socket 掛載的 Docker。廣泛的社群文件與 1,880 萬美元資金確保長期基礎設施。
 
-**OpenLegion** 沒有自我託管版本,也沒有任何東西要裝在你的機器上。代管平台已上線,完全不需要這些:以 Google 登入,免費開始、享 1,000 點數且無需信用卡,或以 $29/月升級 Pro。沒有 Docker socket 可掛載,也沒有屬於你的主機可被觸及。
+**OpenLegion** 沒有自我託管版本,也沒有任何東西要裝在你的機器上。[OpenLegion App](/app) 採邀請制。OpenLegion 會向有意合作的夥伴個別提供 [Platform](/pricing) 報價。沒有 Docker socket 可掛載,也沒有屬於你的主機可被觸及。
 
 ## 適合誰
 
@@ -168,7 +168,7 @@ OpenLegion 是小團隊打造的年輕產品。它具備而 OpenClaw 沒有的:�
 ## CTA
 
 **為你的代理團隊提供生產級安全。**
-[立即開始](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai) | [查看所有比較](/comparison)
+[閱讀 Platform 快速入門指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文件（已封存）](https://docs.openlegion.ai) | [查看所有比較](/comparison)
 
 ---
 
@@ -206,7 +206,7 @@ OpenClaw 的原作者於 2026 年初離開專案。OpenClaw 現由社群維護�
 
 ### 我能像 OpenClaw 那樣自我託管 OpenLegion 嗎?
 
-不行。OpenClaw 在 Docker 上自我託管;OpenLegion 是代管網頁應用,沒有自我託管版本。以 Google 登入,免費開始、享 1,000 點數且無需信用卡,或以 $29/月升級 Pro。
+不行。OpenClaw 在 Docker 上自我託管;OpenLegion 是代管網頁應用,沒有自我託管版本。OpenLegion App 採邀請制。OpenLegion 會向有意合作的夥伴個別提供 Platform 報價。
 
 ---
 

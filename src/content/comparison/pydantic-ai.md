@@ -43,7 +43,7 @@ These are not gaps patchable with a single library. They require an execution pl
 
 | Dimension | OpenLegion | PydanticAI |
 |---|---|---|
-| **Type** | Hosted execution platform (engine PolyForm Perimeter 1.0.1) | Agent library (MIT) |
+| **Type** | Archived V1 engine (PolyForm Perimeter 1.0.1) | Agent library (MIT) |
 | **Credential model** | Vault-held - the model only ever holds a handle | Dependency injection via RunContext - keys in process memory |
 | **Agent isolation** | A sandboxed run for every task, no network by default | Shared Python process; no container isolation |
 | **Budget controls** | Per-agent credit budget with hard cutoff | None - post-hoc result.usage() reporting only |
@@ -54,7 +54,7 @@ These are not gaps patchable with a single library. They require an execution pl
 | **v2 migration risk** | N/A | Breaking API change to graph builder underway (May 2026) |
 | **Known CVEs** | None published | 0 (no security-relevant CVEs reported) |
 | **GitHub stars** | Engine source-available | ~17,362 |
-| **License** | Engine PolyForm Perimeter 1.0.1; platform proprietary | MIT |
+| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | MIT |
 
 ## OpenLegion's Take
 
@@ -82,7 +82,7 @@ OpenLegion builds the execution layer PydanticAI builders assemble from scratch:
 
 **PydanticAI** provides result.usage() which returns token counts and request counts after a run completes. This is post-hoc reporting. There is no mechanism to automatically stop an agent mid-run when it exceeds a cost threshold. An agent in a loop calling expensive tools will accumulate costs until manually terminated or until an API provider rate limit fires.
 
-**OpenLegion** gives every agent its own credit budget, metered in credits at $0.001 each, with an automatic hard cutoff. When an agent reaches its limit, the policy engine halts it. The rest of the work continues or pauses gracefully. This is enforcement, not reporting.
+**OpenLegion** gives every agent its own credit budget, metered in credits, with an automatic hard cutoff. When an agent reaches its limit, the policy engine halts it. The rest of the work continues or pauses gracefully. This is enforcement, not reporting.
 
 ### Multi-agent coordination
 
@@ -130,9 +130,9 @@ PydanticAI supports Logfire (the Pydantic organization observability product) pl
 
 ### What OpenLegion covers
 
-OpenLegion provides the execution layer PydanticAI builders assemble from scratch. Vault-held credentials (injected outside the model, never in its context) replace RunContext credential injection. A sandboxed run for every task (on demand, no network by default) replaces shared-process execution. Per-agent credit budgets with hard cutoffs (metered at $0.001 a credit) replace post-hoc result.usage() reporting. Goal-and-task coordination (goals → tasks → agents) replaces agent-as-tool delegation for multi-agent workflows.
+OpenLegion provides the execution layer PydanticAI builders assemble from scratch. Vault-held credentials (injected outside the model, never in its context) replace RunContext credential injection. A sandboxed run for every task (on demand, no network by default) replaces shared-process execution. Per-agent credit budgets with hard cutoffs (metered in credits) replace post-hoc result.usage() reporting. Goal-and-task coordination (goals → tasks → agents) replaces agent-as-tool delegation for multi-agent workflows.
 
-OpenLegion chooses models by preset - Smartest, Smart or Normal - per agent or per workspace. The hosted platform needs no install: sign in with Google and start. Security features are on every plan, including the free one, not gated behind an enterprise tier.
+Access to [OpenLegion App](/app) is by invitation. The Platform meters usage in credits and supports spending caps per customer workspace.
 
 ### Honest trade-off: what you give up
 
@@ -151,7 +151,7 @@ For the full landscape of agent framework tradeoffs, see the [AI agent framework
 ## CTA
 
 **Production security built in - not wired in after.**
-[Get Started](https://app.openlegion.ai/onboarding) | [Read the Docs](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
 
 ---
 

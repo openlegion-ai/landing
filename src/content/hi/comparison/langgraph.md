@@ -47,7 +47,7 @@ LangGraph और OpenLegion समान प्रश्न के दो भि
 | **Budget controls** | प्रति-एजेंट credit बजट, hard cutoff | कोई native नहीं; LangSmith केवल cost tracking प्रदान करता है |
 | **Orchestration** | Goal-and-task coordination — goals → tasks → एजेंट्स (कोई CEO एजेंट नहीं) | Cycles, conditional edges, Command-based routing के साथ directed graphs |
 | **Durable execution** | Task state persisted; हर wake replayable | Checkpoint-based (PostgreSQL/SQLite), restarts से survive करता है, time travel |
-| **Human-in-the-loop** | तीन walls पर approval gates, app में तय | `interrupt` primitive, configurable breakpoints |
+| **Human-in-the-loop** | टूल की सेटिंग और टेम्पलेट की नीतियाँ तय करती हैं कि किन कार्रवाइयों के लिए मंज़ूरी चाहिए। | `interrupt` primitive, configurable breakpoints |
 | **Multi-agent** | प्रति-एजेंट permissions के साथ एजेंट्स की teams | Supervisor, Swarm, graph-of-graphs (subgraph composition) |
 | **LLM support** | Smartest, Smart और Normal presets | LangChain integrations के माध्यम से 100+ |
 | **Observability** | अंतर्निहित dashboard | LangSmith (tracing, evaluation, monitoring) |
@@ -55,8 +55,8 @@ LangGraph और OpenLegion समान प्रश्न के दो भि
 | **GitHub stars** | n/a (hosted प्लेटफ़ॉर्म) | ~25,200 |
 | **PyPI downloads** | n/a (install करने को कुछ नहीं) | ~6.17 million/month |
 | **Known CVEs** | Hosted प्लेटफ़ॉर्म, centrally patched | LangChain ecosystem में 4 critical (CVSS 9.3 तक) |
-| **License** | PolyForm Perimeter License 1.0.1 | MIT |
-| **Pricing** | 1,000 credits के साथ free; Pro $29/mo | Free (MIT); auth/RBAC के लिए LangSmith Plus $39/seat/mo |
+| **License** | आर्काइव किया गया V1 इंजन (PolyForm Perimeter 1.0.1) | MIT |
+| **Pricing** | [OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। OpenLegion इच्छुक पार्टनर को [Platform](/pricing) की दरें सीधे बताता है। | Free (MIT); auth/RBAC के लिए LangSmith Plus $39/seat/mo |
 
 ## LangGraph चुनें यदि...
 
@@ -80,7 +80,7 @@ LangGraph और OpenLegion समान प्रश्न के दो भि
 
 **आपको auditable goal-and-task coordination चाहिए।** Goals, tasks और प्रति-एजेंट permissions को reviewed, versioned, और किसी भी एजेंट के execute होने से पहले compliance-audited किया जा सकता है। Coordination हर एजेंट के अपने credit बजट द्वारा और हर action के आगे मौजूद policy engine द्वारा bounded है। Dynamic routing के साथ graph-based workflows statically audit करना harder है, और cycles bounded detection के बिना infinite loops की संभावना introduce करते हैं।
 
-**आप चाहते हैं कि install करने को कुछ न हो।** OpenLegion एक hosted web app है: Google से sign in करें और शुरू करें। LangGraph को LangChain ecosystem चाहिए और typically auth और RBAC जैसे production features के लिए LangSmith ($39/seat/month on Plus)।
+**आप चाहते हैं कि install करने को कुछ न हो।** OpenLegion एक hosted web app है: आमंत्रित Google खाते से sign in करें और शुरू करें। LangGraph को LangChain ecosystem चाहिए और typically auth और RBAC जैसे production features के लिए LangSmith ($39/seat/month on Plus)।
 
 ## Security Model Comparison
 
@@ -149,7 +149,7 @@ OpenLegion security primitives include करता है जिन्हें
 
 **LangGraph** एक Python library है जिसे आप खुद host करते हैं। LangSmith observability, auth, और RBAC के लिए एक optional cloud platform प्रदान करता है। LangSmith Enterprise को enterprise pricing पर self-host करना available है। MIT license पूर्ण deployment flexibility देती है।
 
-**OpenLegion** कोई library नहीं है जिसे आप host करें। Hosted प्लेटफ़ॉर्म live है और इसके लिए इनमें से कुछ भी ज़रूरी नहीं: Google से sign in करें, 1,000 credits के साथ बिना card free शुरू करें, या $29/month पर Pro लें। खुद install, patch या operate करने को कुछ नहीं है।
+**OpenLegion** कोई library नहीं है जिसे आप host करें। [OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। OpenLegion इच्छुक पार्टनर को [Platform](/pricing) की दरें सीधे बताता है। खुद install, patch या operate करने को कुछ नहीं है।
 
 ## यह किसके लिए है
 
@@ -170,7 +170,7 @@ OpenLegion के पास अंतर्निहित security architecture
 ## CTA
 
 **Security अंतर्निहित, bolted on नहीं।**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
+[Platform की क्विकस्टार्ट गाइड पढ़ें](https://platform.openlegion.ai/docs/quickstart) | [V1 इंजन के दस्तावेज़ (आर्काइव)](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
 
 ---
 

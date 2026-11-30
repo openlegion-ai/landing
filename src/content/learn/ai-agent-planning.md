@@ -192,7 +192,7 @@ The 22.8-point improvement from GPT-4o to o3 on SWE-bench is the clearest data p
 
 The security dimension of planning is underweighted in most agent system designs. Plans generated before execution create interception points that don't exist in pure ReAct loops. OWASP LLM06 (Excessive Agency) in the 2025 Top 10 is not a prompt-injection problem; it is a governance problem: agents that execute irreversible actions without a pre-execution checkpoint have no structural defense against executing a bad plan. Plan-and-Execute with plan inspection closes that gap; ReAct with instruction-level approval gates partially closes it; pure ReAct with no inspection gates does not.
 
-OpenLegion provides two structural planning controls: the shared record of goals and tasks as a plan artifact store (a plan written as tasks is readable by the owner and by reviewing agents before any teammate starts), and approvals at the three walls as a real-time plan interception point. Neither requires framework changes.
+OpenLegion provides two structural planning controls: the shared record of goals and tasks as a plan artifact store (a plan written as tasks is readable by the owner and by reviewing agents before any teammate starts), and policy-controlled approvals as a real-time plan interception point. Neither requires framework changes.
 
 For the architectural context that determines which planning pattern fits your agent topology, see the [AI agent architecture guide](/learn/ai-agent-architecture). For the multi-agent coordination patterns that govern how planners hand off to executors at scale, see [multi-agent systems](/learn/multi-agent-systems).
 

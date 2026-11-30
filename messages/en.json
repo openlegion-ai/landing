@@ -341,42 +341,42 @@
     "message": "Launch pricing: the Free plan includes 1,000 credits, no card"
   },
   "metadata": {
-    "faqDescription": "Answers to common questions about OpenLegion — the hosted platform for AI agent teams. Covers security, credits and pricing, models, channels, approvals, and what it can't do yet.",
-    "faqOgDescription": "Answers to common questions about OpenLegion — security, credits, models, channels, approvals, and limits.",
-    "faqOgTitle": "Frequently Asked Questions — OpenLegion",
+    "faqDescription": "How to access the App, integrate the Platform into your SaaS, choose which actions need approval and manage customer spending.",
+    "faqOgDescription": "How to access the App, integrate the Platform into your SaaS, choose which actions need approval and manage customer spending.",
+    "faqOgTitle": "Frequently Asked Questions",
     "faqTitle": "Frequently Asked Questions",
-    "faqTwitterDescription": "Answers to common questions about OpenLegion — security, credits, models, channels, approvals, and limits.",
-    "faqTwitterTitle": "Frequently Asked Questions — OpenLegion",
-    "homeDescription": "OpenLegion staffs AI agents that do recurring business work — research, drafts, follow-ups, reports. Approvals, per-agent budgets, and a receipt for every action. Private beta.",
-    "homeTitle": "AI Agent Platform & Framework - OpenLegion | Automate Anything, Stay in Control",
+    "faqTwitterDescription": "How to access the App, integrate the Platform into your SaaS, choose which actions need approval and manage customer spending.",
+    "faqTwitterTitle": "Frequently Asked Questions",
+    "homeDescription": "Assign recurring work to AI agents in OpenLegion App, or run secure AI agents in your SaaS with your own tools and a workspace for each customer.",
+    "homeTitle": "OpenLegion | Secure AI agents for your team or your product",
     "learnDescription": "Practical guides to running production AI agents: runtime architecture, coordination patterns, framework selection, and the agent threat model.",
     "learnOgDescription": "Practical guides to running production AI agents: runtime architecture, coordination patterns, framework selection, and the agent threat model.",
     "learnOgTitle": "Learn — AI Agent Framework, Coordination & Security",
     "learnTitle": "Learn — AI Agent Framework, Coordination & Security",
     "learnTwitterDescription": "Practical guides to running production AI agents: runtime architecture, coordination patterns, framework selection, and the agent threat model.",
     "learnTwitterTitle": "Learn — AI Agent Framework, Coordination & Security",
-    "ogDescription": "AI teammates that do recurring business work. Approvals for anything that leaves your workspace, a budget per agent, and a receipt for every action. Private beta.",
-    "ogImageAlt": "OpenLegion — AI Agent Framework & Platform",
-    "ogTitle": "OpenLegion — AI Agent Framework & Platform",
-    "pricingDescription": "Launch pricing: Free with 1,000 credits, Pro $29/month with 10,000 credits, Team $99/month with 35,000, Enterprise from $1,500. Join the waitlist.",
-    "pricingOgDescription": "Launch pricing: Free, Pro $29/month, Team $99/month. Join the waitlist.",
-    "pricingOgTitle": "AI Agent Platform Pricing — Plans From $29/Month | OpenLegion",
-    "pricingTitle": "AI Agent Platform Pricing — Plans From $29/Month",
-    "pricingTwitterDescription": "Launch pricing: Free, Pro $29/month, Team $99/month. Join the waitlist.",
-    "pricingTwitterTitle": "AI Agent Platform Pricing — Plans From $29/Month | OpenLegion",
+    "ogDescription": "Assign recurring work to AI agents in OpenLegion App, or run secure AI agents in your SaaS with your own tools and a workspace for each customer.",
+    "ogImageAlt": "OpenLegion | Secure AI agents for your team or your product",
+    "ogTitle": "OpenLegion | Secure AI agents for your team or your product",
+    "pricingDescription": "Platform partners prepay for credits and set spending limits for each customer's workspace. Contact us for the rates that apply to your project.",
+    "pricingOgDescription": "Platform partners prepay for credits and set spending limits for each customer's workspace. Contact us for the rates that apply to your project.",
+    "pricingOgTitle": "Pricing: How Billing Works for SaaS Partners",
+    "pricingTitle": "Pricing: How Billing Works for SaaS Partners",
+    "pricingTwitterDescription": "Platform partners prepay for credits and set spending limits for each customer's workspace. Contact us for the rates that apply to your project.",
+    "pricingTwitterTitle": "Pricing: How Billing Works for SaaS Partners",
     "privacyDescription": "Privacy Policy for OpenLegion — how we collect, use, and protect your data across the hosted AI agent platform and the openlegion.ai website.",
     "privacyTitle": "Privacy Policy",
     "termsDescription": "Terms of Service for OpenLegion — the hosted AI agent platform, billing in credits through Stripe, and the openlegion.ai website.",
     "termsTitle": "Terms of Service",
     "titleTemplate": "{title} | OpenLegion",
-    "twitterDescription": "AI teammates that do recurring business work, with approvals, budgets, and receipts. Private beta — join the waitlist.",
-    "twitterTitle": "OpenLegion — AI Agent Framework & Platform",
-    "securityTitle": "Security",
-    "securityDescription": "How OpenLegion protects your workspace: policy-checked tool calls, a credential vault, a sandbox with deny-all egress, approvals for irreversible actions — and what we don't claim.",
-    "securityOgTitle": "Security — OpenLegion",
-    "securityOgDescription": "Policy-checked tool calls, a credential vault, deny-all sandbox egress, approvals for irreversible actions — and the claims we refuse to make.",
-    "securityTwitterTitle": "Security — OpenLegion",
-    "securityTwitterDescription": "Policy-checked tool calls, a credential vault, deny-all sandbox egress, approvals for irreversible actions — and the claims we refuse to make."
+    "twitterDescription": "Assign recurring work to AI agents in OpenLegion App, or run secure AI agents in your SaaS with your own tools and a workspace for each customer.",
+    "twitterTitle": "OpenLegion | Secure AI agents for your team or your product",
+    "securityTitle": "Security: What We Enforce and What We Don't Claim",
+    "securityDescription": "See how OpenLegion Platform isolates each customer’s workspace, protects credentials in a vault and applies approval rules to tool calls in your SaaS.",
+    "securityOgTitle": "Security: What We Enforce and What We Don't Claim",
+    "securityOgDescription": "See how OpenLegion Platform isolates each customer’s workspace, protects credentials in a vault and applies approval rules to tool calls in your SaaS.",
+    "securityTwitterTitle": "Security: What We Enforce and What We Don't Claim",
+    "securityTwitterDescription": "See how OpenLegion Platform isolates each customer’s workspace, protects credentials in a vault and applies approval rules to tool calls in your SaaS."
   },
   "nav": {
     "ariaLabel": "Main navigation",
@@ -780,18 +780,19 @@
   "schema": {
     "applicationSubCategory": "AI Agent Platform",
     "areaServed": "Worldwide",
-    "orgDescription": "Hosted platform for AI agent teams — policy-checked tool calls, approval cards, per-agent budgets, and a receipt for every action.",
-    "serviceDescription": "Hosted AI agent teams: an assistant staffs agents that run per task, with approvals for third-party reach and deletion, per-agent budgets, and work metered in credits at $0.001 each.",
+    "orgDescription": "OpenLegion App lets you assign work to AI agents in chat and review the files they deliver. OpenLegion Platform lets you build agents into your SaaS with a workspace for each customer.",
+    "serviceDescription": "Hosted AI agent infrastructure for SaaS companies: agents run per end customer through the partner's own tools, with policy checks, approvals, receipts and per-customer credit caps.",
     "serviceName": "OpenLegion Hosted Platform",
     "serviceType": "AI Agent Platform",
-    "softwareDescription": "Hosted platform for AI agent teams. Agents are durable records that run per task; every tool call is policy-checked and receipted, secrets stay in a vault the model never sees, and code runs in an isolated sandbox.",
+    "softwareDescription": "OpenLegion Platform runs agents in customer-specific workspaces. Developers connect their own tools, set approval rules and spending limits, and inspect receipts for completed actions.",
     "softwareFeatureList": [
-      "Agents that run per task — no servers to manage",
-      "Every tool call policy-checked, with a receipt",
-      "Approvals for third-party reach, deletion, and untrusted content",
-      "Credential vault — the model sees a handle, never a key",
-      "Sandboxed code execution",
-      "Web chat on every plan, with more channels on paid plans"
+      "One isolated workspace per end customer",
+      "Policy checks before execution and receipts for completed actions",
+      "Approval rules for tools",
+      "Per-customer credit caps with a prepaid org pool",
+      "Credential vault: the model holds a handle, never a key",
+      "Separate test and live modes",
+      "Signed webhooks and signed tool calls"
     ],
     "sourceCodeName": "OpenLegion v1 engine (source)"
   },
@@ -1140,8 +1141,8 @@
     "headingHighlight": "what we can't",
     "lede": "OpenLegion runs agents that read your data and act on your behalf. Below is what the product actually enforces today, written plainly enough that you can hold us to it — and, at the end, the things we are not claiming.",
     "guaranteesHeading": "Eight things that are true today",
-    "approvalsHeading": "Where work stops for you",
-    "approvals": "Three walls, and only three, so that a card still means something when one appears: reaching a third party on your behalf, deleting data, and acting on content that arrived from outside your workspace. Everything else runs and leaves a receipt you can read afterwards. Decisions are made in the app, by a workspace owner or admin — never by an agent, and never by us; your channels can tell you a card is waiting.",
+    "approvalsHeading": "Approval rules for tools",
+    "approvals": "The template policy can allow, deny or hold an action. Setting requiresApproval to true holds every call to that tool until an authorized person approves the proposed input.",
     "notClaimedHeading": "What we don't claim",
     "notClaimed": "We hold no SOC 2, ISO 27001 or HIPAA certification, and we don't describe the product as \"GDPR compliant\" or \"EU AI Act compliant\" — compliance is a property of how you use a system, not a badge a vendor awards itself. No system that reads the open web is immune to prompt injection; we publish no attack-success percentages, because a number without a published method is marketing. Web search and page fetches run on our servers, not inside the code sandbox, so \"fully sandboxed\" would be wrong. We have not commissioned a third-party penetration test. When any of that changes, this page changes with it.",
     "dataHeading": "Your data",
@@ -1150,34 +1151,34 @@
     "contact": "Found something we should know about? Email {email} and we will answer.",
     "email": "support@openlegion.ai",
     "updated": "Last reviewed: September 2026",
-    "ctaNote": "Join the waitlist to see the approval cards for yourself.",
-    "ctaLabel": "Join the waitlist →"
+    "ctaNote": "Looking for agents for your own team? OpenLegion App is available by invitation.",
+    "ctaLabel": "See the team app"
   },
   "site": {
     "band": {
       "message": "Private beta: we're onboarding a small number of SaaS partners.",
-      "cta": "Request early access",
+      "cta": "Request Platform access",
       "short": "Private beta"
     },
     "nav": {
-      "requestAccess": "Request access",
-      "bookCall": "Book a call",
+      "requestAccess": "Request Platform access",
+      "bookCall": "Book an integration call",
       "links": {
         "platform": "Platform",
         "quickstart": "Quickstart",
         "security": "Security",
-        "pricing": "Pricing",
+        "pricing": "Partner pricing",
         "learn": "Learn"
       }
     },
     "footer": {
-      "brandDescription": "AI agents for SaaS and AI apps. The harness, tools and controls behind one API, with a workspace per customer and approvals, receipts and caps built in.",
+      "brandDescription": "OpenLegion App lets you assign work to AI agents in chat and review the files they deliver. OpenLegion Platform lets you build agents into your SaaS with a workspace for each customer.",
       "product": "Product",
       "productLinks": {
         "platform": "Platform",
         "quickstart": "Quickstart",
         "controls": "Controls",
-        "pricing": "Pricing",
+        "pricing": "Partner pricing",
         "security": "Security",
         "faq": "FAQ"
       },
@@ -1602,7 +1603,7 @@
     "items": [
       {
         "q": "What is OpenLegion?",
-        "a": "A platform for SaaS companies to put AI agents inside their own product. You define the agent and its tools as code; OpenLegion runs one workspace per customer, with policy checks, approvals, receipts and per-customer caps."
+        "a": "OpenLegion App lets you assign work to AI agents in chat and review the files they deliver. OpenLegion Platform lets you build agents into your SaaS with a workspace for each customer."
       },
       {
         "q": "What's the easiest way to add AI agents to my app?",
@@ -1610,15 +1611,15 @@
       },
       {
         "q": "How long does an integration take?",
-        "a": "The kit's target is ten minutes to an agent calling one of your own functions in your app, in test mode. About an hour gets you your real tools and webhooks, and under a day gets you live."
+        "a": "With hosted project access, the quickstart walks you through a signed call to your own function in test mode. To go live, an owner or admin completes the project checks and requests a separate review."
       },
       {
         "q": "Do my customers sign up with OpenLegion?",
-        "a": "No. Your backend creates a workspace for each customer with one API call. Your users never see an OpenLegion login, email or logo."
+        "a": "Each customer signs in through your own product. Your backend creates or finds their workspace using your customer ID."
       },
       {
         "q": "Will OpenLegion ever contact my customers?",
-        "a": "No. It's a hard rule in the platform: no emails, messages or notifications to your customers. Anything they should know reaches you as a webhook, and you decide what to tell them."
+        "a": "Your customers sign in to your product. Your backend identifies the customer on each request, receives signed events and controls what your users see. Tools you connect can send messages on their behalf."
       },
       {
         "q": "How do the agent's tools reach my product?",
@@ -1630,19 +1631,19 @@
       },
       {
         "q": "Where does work stop for approval?",
-        "a": "At three walls only: reaching a third party, deleting data, and acting on untrusted content. Your customer approves in your UI and the decision is recorded as theirs."
+        "a": "The template policy can allow, deny or hold an action. Setting requiresApproval to true holds every call to that tool until an authorized person approves the proposed input."
       },
       {
         "q": "How is usage billed?",
         "a": "In credits. Your org prepays one pool, and each customer's workspace draws from it under the caps you set. Partner pricing is shared with early-access partners."
       },
       {
-        "q": "Is OpenLegion affordable for a small team?",
-        "a": "You pay only for what runs. An idle workspace uses no credits, test mode moves no money, and per-customer caps stop runaway spend before it happens. Partner pricing is shared with early-access partners."
+        "q": "How is Platform usage priced for a small SaaS team?",
+        "a": "Usage draws from your organization's prepaid credits. Platform fees can also apply for active workspaces and runs beyond the included allowance. Your account shows the applicable rates."
       },
       {
         "q": "Is there a test mode?",
-        "a": "Yes. Test and live are separate worlds inside one org, with separate keys. Test mode runs real models on a monthly test allowance, and a scripted model for deterministic CI."
+        "a": "Hosted test projects use separate keys and a monthly allowance to run real models. Test usage does not charge your live balance."
       },
       {
         "q": "Which models do agents use?",
@@ -1654,34 +1655,34 @@
       },
       {
         "q": "Is OpenLegion available now?",
-        "a": "It's in private beta. We're onboarding a small number of partners; request early access and we'll be in touch."
+        "a": "OpenLegion App is available by invitation. The Platform quickstart and TypeScript SDK are public. Hosted projects require access, and live use requires a separate review."
       }
     ],
     "production": {
       "q": "How does OpenLegion keep AI agents secure in production?",
-      "a": "Security is enforced by the platform, outside the model. Each customer's agents, memory and receipts are isolated in their own workspace. Every tool call is checked against policy before it runs, keys stay in a vault the model never sees, and untrusted content can't trigger a send, a delete or a change without approval. Every step leaves a receipt. The security page lists what we enforce and what we don't claim."
+      "a": "OpenLegion Platform isolates each customer's agents and data in a workspace. Policy checks run before actions execute, authorized people decide held actions and completed actions have receipts."
     }
   },
   "platformMeta": {
     "homeTitle": "Secure AI Agents in Production for SaaS | OpenLegion",
-    "homeDescription": "Run secure AI agents in production inside your SaaS or AI app: your functions as tools, an isolated workspace per customer, approvals, caps and receipts.",
-    "homeOgTitle": "OpenLegion: secure AI agents, inside your product",
-    "homeOgDescription": "The agent platform for SaaS and AI apps: your functions as tools, an isolated workspace per customer, and approvals, caps and receipts built in.",
+    "homeDescription": "Assign recurring work to AI agents in OpenLegion App, or run secure AI agents in your SaaS with your own tools and a workspace for each customer.",
+    "homeOgTitle": "OpenLegion | Secure AI agents for your team or your product",
+    "homeOgDescription": "Assign recurring work to AI agents in OpenLegion App, or run secure AI agents in your SaaS with your own tools and a workspace for each customer.",
     "pricingTitle": "Pricing: How Billing Works for SaaS Partners",
-    "pricingDescription": "How OpenLegion billing works for SaaS partners: one prepaid credit pool, a cap per customer that matches your plans, top-ups as credit grants, and a free test allowance.",
+    "pricingDescription": "Platform partners prepay for credits and set spending limits for each customer's workspace. Contact us for the rates that apply to your project.",
     "securityTitle": "Security: What We Enforce and What We Don't Claim",
-    "securityDescription": "What the OpenLegion platform enforces for SaaS partners and their customers: isolation per customer, policy-checked actions, approvals, a vault, signed calls, and what we don't claim.",
+    "securityDescription": "See how OpenLegion Platform isolates each customer’s workspace, protects credentials in a vault and applies approval rules to tool calls in your SaaS.",
     "faqTitle": "Frequently Asked Questions",
-    "faqDescription": "Answers for builders: how OpenLegion puts an AI agent inside your SaaS for every customer, how integration, approvals, billing and test mode work, and what's available now."
+    "faqDescription": "How to access the App, integrate the Platform into your SaaS, choose which actions need approval and manage customer spending."
   },
   "platformSchema": {
     "applicationSubCategory": "AI agent platform for SaaS",
-    "orgDescription": "OpenLegion is the AI agent platform for SaaS companies and AI app builders: a hosted agent harness with one workspace per end customer, policy-checked actions, approvals, receipts and per-customer caps.",
-    "softwareDescription": "A hosted agent harness for running secure AI agents in production inside SaaS products and AI apps. Developers define agents and tools as code; OpenLegion runs one isolated workspace per end customer, checks every tool call against policy, keeps receipts, stops for approval at three walls, meters usage against per-customer caps, and keeps model tiers on current models.",
+    "orgDescription": "OpenLegion App lets you assign work to AI agents in chat and review the files they deliver. OpenLegion Platform lets you build agents into your SaaS with a workspace for each customer.",
+    "softwareDescription": "OpenLegion Platform runs agents in customer-specific workspaces. Developers connect their own tools, set approval rules and spending limits, and inspect receipts for completed actions.",
     "softwareFeatureList": [
       "One isolated workspace per end customer",
-      "Every tool call policy-checked, with a receipt",
-      "Approvals at three walls: third-party reach, deletion, untrusted content",
+      "Policy checks before execution and receipts for completed actions",
+      "Approval rules for tools",
       "Per-customer credit caps with a prepaid org pool",
       "Credential vault: the model holds a handle, never a key",
       "Separate test and live modes",
@@ -1695,7 +1696,7 @@
   },
   "billingPage": {
     "title": "Pricing, and how billing works",
-    "lede": "We're setting partner prices with our first partners, and we'll share them with you when you get access. What's already settled is how money moves, and that's all below.",
+    "lede": "Platform partners prepay for credits and set spending limits for each customer's workspace. Contact us for the rates that apply to your project.",
     "items": [
       {
         "title": "One prepaid pool for your org",
@@ -1708,8 +1709,8 @@
         "proof": "PUT /workspaces/'{id}'/limits"
       },
       {
-        "title": "A reached cap is a refusal, not a bill",
-        "body": "The run is refused before it starts, and a webhook fires so you can show your own upgrade screen. Usage alerts arrive at 50, 80 and 100 percent.",
+        "title": "When a workspace reaches its limit",
+        "body": "A run reserves its budget before it starts. If other runs are holding the credits it needs, it can wait. If the budget exceeds the hard limit even after those credits are released, the Platform refuses the run.",
         "proof": "workspace.cap_reached · usage.threshold"
       },
       {
@@ -1724,8 +1725,8 @@
       },
       {
         "title": "Test mode moves no money",
-        "body": "Test workspaces run real models on a monthly test allowance, and a scripted model at no cost for deterministic CI.",
-        "proof": "model: ol-test-scripted"
+        "body": "Hosted test projects use separate keys and a monthly allowance to run real models. Test usage does not charge your live balance.",
+        "proof": "olp_test_…"
       },
       {
         "title": "Archiving returns the float",
@@ -1754,27 +1755,27 @@
     ],
     "ctaTitle": "Talk to us about pricing",
     "ctaBody": "Tell us how you price your own plans and we'll show you how caps and grants map onto them.",
-    "ctaPrimary": "Book a call",
-    "ctaSecondary": "Request early access",
-    "direct": "Looking for the OpenLegion app for your own team? It's behind a waitlist while we focus on partners.",
-    "directLink": "Join the waitlist",
+    "ctaPrimary": "Book an integration call",
+    "ctaSecondary": "Request Platform access",
+    "direct": "Looking for agents for your own team? OpenLegion App is available by invitation.",
+    "directLink": "See the team app",
     "faqTitle": "Billing questions",
     "faq": [
       {
         "q": "Do you publish partner prices?",
-        "a": "Not yet. We're setting them with our first partners, and every early-access partner gets them before going live."
+        "a": "Contact us for partner pricing. We share the rates that apply to your project before you go live."
       },
       {
         "q": "What uses credits?",
-        "a": "Model calls and tool runs, metered in whole credits against the workspace that ran them. Every action's receipt shows its cost."
+        "a": "Model calls and metered tools consume credits. Usage records show rounded credits and the exact cost in microdollars."
       },
       {
         "q": "Can a customer go over their cap?",
-        "a": "Only if you make the cap soft, with an overage percentage you choose. A hard cap refuses the run before it starts."
+        "a": "A hard cap limits which runs can start. A soft cap permits the extra percentage you set. A later adjustment to model costs can change the recorded total."
       },
       {
         "q": "What happens if our pool runs out?",
-        "a": "You're warned while it's low. Once it's empty, new runs are refused rather than run on credit."
+        "a": "A workspace spends the credits it already holds. If it needs a refill and your pool cannot cover it, a new run can be refused."
       }
     ]
   },
@@ -1785,11 +1786,11 @@
     "now": [
       {
         "title": "Every action passes policy first",
-        "body": "Each tool call is an intent checked by one policy engine before it runs, and every action leaves a receipt."
+        "body": "Before an action runs, the Platform records its input and checks it against the template policy. Completed actions include a receipt."
       },
       {
-        "title": "Approval at three walls",
-        "body": "Reaching a third party on someone's behalf, deleting data, and acting on untrusted content. Decisions are made by a person, never by an agent and never by us."
+        "title": "Approval rules for tools",
+        "body": "The template policy can allow, deny or hold an action. Setting requiresApproval to true holds every call to that tool until an authorized person approves the proposed input."
       },
       {
         "title": "A vault the model never sees",
@@ -1797,15 +1798,15 @@
       },
       {
         "title": "Untrusted content is labelled",
-        "body": "Content from the web, files and other people is labelled untrusted end to end, and cannot trigger a send, a delete or a change on its own."
+        "body": "After a run reads untrusted content, the Platform flags subsequent tool calls with ctx.tainted. Your tool can use that signal to restrict what it does."
       },
       {
         "title": "Isolation by row-level security",
         "body": "Each workspace's data is isolated in the database itself, and cross-tenant tests run against it."
       },
       {
-        "title": "Spend stops before it happens",
-        "body": "Credits are reserved before a step runs. When a cap or balance is reached, the work is refused, not run and billed later."
+        "title": "When a workspace reaches its limit",
+        "body": "A run reserves its budget before it starts. If other runs are holding the credits it needs, it can wait. If the budget exceeds the hard limit even after those credits are released, the Platform refuses the run."
       },
       {
         "title": "A kill switch at the step boundary",
@@ -1836,24 +1837,82 @@
       }
     ],
     "customersTitle": "Your customers are yours",
-    "customers": "OpenLegion never contacts a partner's customers. No emails, messages, notifications or OpenLegion branding reach them; everything leaves through your webhooks and API. You can export, archive or erase a customer's workspace by API.",
+    "customers": "Your customers sign in to your product. Your backend identifies the customer on each request, receives signed events and controls what your users see. Tools you connect can send messages on their behalf.",
     "notClaimedTitle": "What we don't claim",
     "notClaimed": "We hold no SOC 2, ISO 27001 or HIPAA certification, and we don't describe the platform as \"GDPR compliant\" or \"EU AI Act compliant\": compliance is a property of how a system is used, not a badge a vendor awards itself. No system that reads the open web is immune to prompt injection, and we publish no attack-success percentages, because a number without a published method is marketing. Web search and page fetches run on our servers, not inside the code sandbox, so \"fully sandboxed\" would be wrong. We have not commissioned a third-party penetration test. When any of that changes, this page changes with it.",
     "contactTitle": "Reporting a problem",
     "contact": "Found something we should know about? Email {email} and we'll answer.",
     "email": "support@openlegion.ai",
-    "updated": "Last reviewed: November 2026",
-    "cta": "Request early access",
-    "flowTitle": "One action, start to finish",
+    "updated": "Last reviewed December 1, 2026",
+    "cta": "Request Platform access",
+    "flowTitle": "Example of an email approval",
     "ctaTitle": "Bring your security reviewer",
     "ctaBody": "We'll walk them through the harness, the API contract and this page, line by line.",
-    "ctaCall": "Book a call"
+    "ctaCall": "Book an integration call"
   },
   "faqPage": {
     "title": "Frequently asked questions",
-    "lede": "How OpenLegion puts an AI agent inside your product for every customer: integration, control, billing and what's available now.",
+    "lede": "How to access the App, integrate the Platform into your SaaS, choose which actions need approval and manage customer spending.",
     "cta": "Still have a question?",
-    "ctaLink": "Book a call",
-    "ctaAccess": "Request early access"
+    "ctaLink": "Book an integration call",
+    "ctaAccess": "Request Platform access",
+    "goLiveLink": "Going live with the Platform"
+  },
+  "entry": {
+    "title": "Secure AI agents for your team or your product.",
+    "lede": "Give an assistant a recurring job and get a brief back in chat. Or build an agent into your SaaS with your own tools and a workspace for each customer.",
+    "quickstart": "Read the developer quickstart",
+    "seeApp": "See the team app",
+    "navApp": "Team app",
+    "navPlatform": "Platform",
+    "partnerPricing": "Partner pricing",
+    "platformAccess": "Request Platform access",
+    "book": "Book an integration call",
+    "exampleLabel": "OpenLegion App",
+    "assistant": "Assistant",
+    "prompt": "Research note-taking apps for a small team and write up the options.",
+    "delivered": "Delivered a file",
+    "briefTitle": "Note-taking apps for a small team",
+    "briefBody": "Compare shared editing, offline access and team permissions before choosing a shortlist.",
+    "exampleCaption": "Example from the App’s research walkthrough.",
+    "platformHeading": "Put an agent inside your product.",
+    "platformBody": "Give each customer a workspace. Your agent calls your functions, checks the approval rules you set and leaves a receipt when it acts.",
+    "toolCaption": "The App uses this tool to ask before emailing its user.",
+    "apiLink": "Explore the API reference",
+    "controlsHeading": "You decide what an agent can do.",
+    "controlsBody": "Keep credentials outside the model, require approval for selected tools and set a spending cap for each customer.",
+    "securityLink": "See the security controls",
+    "questions": "Questions about OpenLegion",
+    "appQuestion": "Can I use OpenLegion without building an app?",
+    "appAnswer": "Yes. OpenLegion App lets invited users assign work in chat, schedule recurring tasks and review files from their agents.",
+    "platformQuestion": "Can I add agents to my own SaaS?",
+    "platformAnswer": "Yes. OpenLegion Platform provides the hosted runtime, TypeScript SDK and HTTP API. The quickstart is public. Hosted projects require access.",
+    "approvalQuestion": "Who approves an action?",
+    "approvalAnswer": "A person with the required permissions decides when an action is held. Platform developers can mark their tools as requiring approval.",
+    "accessQuestion": "How do I get access?",
+    "accessAnswer": "OpenLegion App is available by invitation. Developers can read the quickstart and request a hosted Platform project.",
+    "related": "Guides for builders"
+  },
+  "teamApp": {
+    "metaTitle": "OpenLegion App | AI Agents for Recurring Work",
+    "metaDescription": "Give an AI assistant research and recurring tasks in chat. Review the files it delivers, manage schedules and see how invitation access works.",
+    "name": "OpenLegion App",
+    "title": "Give your AI team a job.",
+    "lede": "Ask an assistant to research a question, bring back a file or check again on a schedule. Review the work in the same conversation.",
+    "walk": "See a research task",
+    "invite": "Access is by invitation.",
+    "signin": "Sign in to the App",
+    "researchTitle": "From a question to a brief you can open.",
+    "researchBody": "In this walkthrough, the Assistant compares note-taking apps for a small team and delivers its findings as a file in chat.",
+    "researchAlt": "The Assistant delivers notes.md with a preview of its research into note-taking apps for a small team.",
+    "scheduleTitle": "Give recurring work a schedule.",
+    "scheduleBody": "Tell your agent what to check and how often. Open its schedule to see the next run, change the instructions or pause the work.",
+    "scheduleAlt": "The App’s schedule editor shows a weekly price check, its next run and a pause control.",
+    "approvalTitle": "Review the action before it runs.",
+    "approvalBody": "When your assistant asks to email you, it shows the proposed action in chat. Open the details, then approve or reject it.",
+    "approvalAlt": "An approval card shows the proposed email with options to approve or reject it.",
+    "accessTitle": "Already have an invitation?",
+    "accessBody": "Sign in with the email address on your invitation to open your workspace.",
+    "build": "Build agents into your product"
   }
 }

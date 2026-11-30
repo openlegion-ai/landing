@@ -49,11 +49,11 @@ CrewAI एजेंट teams build करना आसान बनाता ह
 | **Telemetry** | हर action owner के लिए एक receipt के रूप में record | Default पर on; `base_url` collect करता है, opt-out available |
 | **Multi-agent** | एक assistant जो teammates बनाता है और delegate करता है | Role-based एजेंट्स के साथ Crews, auto-generated managers |
 | **LLM support** | Smartest, Smart और Normal presets | LiteLLM के माध्यम से 100+ |
-| **Human-in-the-loop** | तीन walls पर approvals, app में तय होती हैं | `human_input=True` flag (terminal-based) |
+| **Human-in-the-loop** | टूल की सेटिंग और टेम्पलेट की नीतियाँ तय करती हैं कि किन कार्रवाइयों के लिए मंज़ूरी चाहिए। | `human_input=True` flag (terminal-based) |
 | **Enterprise features** | अंतर्निहित: isolation, vault, budgets, audit | AMP: SOC2, SSO, PII masking, RBAC, VPC (paid tiers) |
 | **GitHub stars** | Engine source-available published | ~44,600 |
 | **Known CVEs** | कोई published नहीं | "Uncrew" (CVSS 9.2); research में 65% data exfiltration rate |
-| **License** | Engine PolyForm Perimeter 1.0.1; प्लेटफ़ॉर्म proprietary | MIT |
+| **License** | आर्काइव किया गया V1 इंजन (PolyForm Perimeter 1.0.1) | MIT |
 
 ## CrewAI चुनें यदि...
 
@@ -107,7 +107,7 @@ CrewAI एजेंट teams build करना आसान बनाता ह
 
 **CrewAI** के पास कोई अंतर्निहित बजट enforcement नहीं है। "Loop of doom" — जहाँ एजेंट्स infinite deliberation loops में प्रवेश करते हैं — community forums और GitHub issues में documented है। कोई automatic cutoff नहीं है।
 
-**OpenLegion** हर एजेंट को उसका अपना credit बजट देता है, जो $0.001 प्रति credit पर metered है, automatic hard cutoff के साथ।
+**OpenLegion** हर एजेंट को उसका अपना credit बजट देता है, जो क्रेडिट में metered है, automatic hard cutoff के साथ।
 
 ## CrewAI का Ecosystem: यह सबसे अच्छा क्या करता है
 
@@ -145,7 +145,7 @@ OpenLegion वह security layer प्रदान करता है जि�
 
 **CrewAI** pip install के साथ एक Python library के रूप में self-hosted हो सकता है। AMP प्लेटफ़ॉर्म paid tiers पर hosted deployment, monitoring, और enterprise features प्रदान करता है। Self-hosted deployments में AMP पर available security और compliance features की कमी है।
 
-**OpenLegion** का कोई self-hosted install नहीं है। Hosted प्लेटफ़ॉर्म live है और इसके लिए इनमें से कुछ भी ज़रूरी नहीं: Google से sign in करें, 1,000 credits के साथ बिना card free शुरू करें, या $29/month पर Pro लें। Security features (vault में रखे credentials, sandboxed runs, budgets) हर plan पर हैं, free plan सहित — enterprise pricing के पीछे gated नहीं।
+**OpenLegion** का कोई self-hosted install नहीं है। [OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। OpenLegion इच्छुक पार्टनर को [Platform](/pricing) की दरें सीधे बताता है।
 
 ## यह किसके लिए है
 
@@ -166,7 +166,7 @@ OpenLegion के पास security architecture (vault में रखे cre
 ## CTA
 
 **Security अंतर्निहित, अलग से sold नहीं।**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
+[Platform की क्विकस्टार्ट गाइड पढ़ें](https://platform.openlegion.ai/docs/quickstart) | [V1 इंजन के दस्तावेज़ (आर्काइव)](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
 
 ---
 

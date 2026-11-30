@@ -34,7 +34,7 @@ Los presupuestos de IA empresarial siguieron un arco predecible: construir rápi
 
 ## Opinión de OpenLegion: los límites de presupuesto son un primitivo de seguridad, no solo FinOps
 
-OpenLegion trata los presupuestos por agente como un primitivo de seguridad aplicado en la capa de infraestructura. Cada agente lleva su propio presupuesto, medido en créditos a $0.001 cada uno. Cuando un agente lo agota, las llamadas al modelo para ese agente se rechazan, no el pipeline completo. Esto es un corte estricto, no una advertencia suave.
+OpenLegion trata los presupuestos por agente como un primitivo de seguridad aplicado en la capa de infraestructura. Cada agente lleva su propio presupuesto, medido en créditos. Cuando un agente lo agota, las llamadas al modelo para ese agente se rechazan, no el pipeline completo. Esto es un corte estricto, no una advertencia suave.
 
 Tres implicaciones concretas:
 

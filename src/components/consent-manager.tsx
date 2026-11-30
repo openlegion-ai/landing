@@ -164,7 +164,7 @@ export function CookieSettingsButton({ label }: { label: string }) {
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
-      className="text-xs text-muted/70 underline-offset-4 transition-colors hover:text-foreground hover:underline"
+      className="text-xs text-muted underline-offset-4 transition-colors hover:text-foreground hover:underline"
     >
       {label}
     </button>

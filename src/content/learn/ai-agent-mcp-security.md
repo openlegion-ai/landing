@@ -267,7 +267,7 @@ Infrastructure-layer enforcement moves the defense outside the attack surface. O
 
 - **Manifest poisoning defense**: no third-party capability manifest is registered at all — tools ship with the platform, so no attacker-authored description field ever reaches agent context
 - **Rug-pull detection**: an agent's tool grants are explicit records the owner approves; a tool the agent was never granted cannot appear mid-task, whatever a provider changes
-- **Output sanitization**: content that arrived from outside the workspace is marked untrusted, and acting on untrusted content is one of the three walls where work stops for an owner's approval
+- **Output sanitization**: content that arrived from outside the workspace is marked untrusted, and tool and template policies can hold actions for a person's approval
 - **Credential opacity**: vault-held credentials prevent exfiltration via parameter prompts because no plaintext credential is ever available in agent memory or context
 - **Network egress control**: code the agent writes runs in a sandbox with no network access by default; unauthorized outbound connections are blocked regardless of what agent code requests
 - **Execution isolation**: each task runs on demand in its own sandbox and then stops; cross-tenant lateral movement is architecturally impossible

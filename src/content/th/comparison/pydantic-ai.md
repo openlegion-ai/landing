@@ -41,7 +41,7 @@ PydanticAI แก้ปัญหาหนึ่งได้อย่างยอ
 
 | มิติ | OpenLegion | PydanticAI |
 |---|---|---|
-| **ประเภท** | Execution platform ที่โฮสต์ให้ (เอนจิน PolyForm Perimeter 1.0.1) | Agent library (MIT) |
+| **ประเภท** | เอนจิน V1 ที่เก็บเข้าคลังแล้ว (PolyForm Perimeter 1.0.1) | Agent library (MIT) |
 | **โมเดล credential** | เก็บใน vault — โมเดลถือเพียง handle | Dependency injection ผ่าน RunContext — key ใน process memory |
 | **Agent isolation** | การรันในแซนด์บ็อกซ์สำหรับทุกงาน ไม่มีเครือข่ายเป็นค่าเริ่มต้น | Shared Python process; ไม่มี container isolation |
 | **การควบคุมงบประมาณ** | งบประมาณเครดิตต่อ agent พร้อม hard cutoff | ไม่มี — รายงาน result.usage() หลังเหตุการณ์เท่านั้น |
@@ -49,7 +49,7 @@ PydanticAI แก้ปัญหาหนึ่งได้อย่างยอ
 | **Structured output** | Tool call schema validation | Pydantic v2 typed response models (จุดเด่นหลัก) |
 | **Offline evals** | ไม่ได้รวมไว้ | pydantic_evals (ทดลอง) |
 | **GitHub stars** | เอนจิน source-available | ~17,362 |
-| **ลิขสิทธิ์** | เอนจิน PolyForm Perimeter 1.0.1; แพลตฟอร์มเป็นกรรมสิทธิ์ | MIT |
+| **ลิขสิทธิ์** | เอนจิน V1 ที่เก็บเข้าคลังแล้ว (PolyForm Perimeter 1.0.1) | MIT |
 
 ## มุมมองของ OpenLegion
 
@@ -75,7 +75,7 @@ PydanticAI ยอดเยี่ยมมากในสิ่งที่ทำ
 
 **PydanticAI** ให้ result.usage() ที่คืนค่า token counts หลังจาก run เสร็จสิ้น นี่คือการรายงานหลังเหตุการณ์
 
-**OpenLegion** ให้ agent ทุกตัวมีงบประมาณเครดิตของตัวเอง คิดเป็นเครดิต เครดิตละ $0.001 พร้อม hard cutoff อัตโนมัติ นี่คือการบังคับใช้ ไม่ใช่การรายงาน
+**OpenLegion** ให้ agent ทุกตัวมีงบประมาณเครดิตของตัวเอง คิดเป็นเครดิต พร้อม hard cutoff อัตโนมัติ นี่คือการบังคับใช้ ไม่ใช่การรายงาน
 
 ## สิ่งที่ PydanticAI ทำได้ดี
 
@@ -114,7 +114,7 @@ OpenLegion ให้ execution layer ที่ PydanticAI builders ประก�
 ## CTA
 
 **ความปลอดภัยในการผลิตถูกสร้างมาพร้อม ไม่ใช่เพิ่มทีหลัง**
-[เริ่มต้น](https://app.openlegion.ai) | [อ่านเอกสาร](https://docs.openlegion.ai) | [ดูการเปรียบเทียบทั้งหมด](/comparison)
+[อ่านคู่มือเริ่มต้นใช้งาน Platform](https://platform.openlegion.ai/docs/quickstart) | [เอกสารของเอนจิน V1 ที่เก็บเข้าคลังแล้ว](https://docs.openlegion.ai) | [ดูการเปรียบเทียบทั้งหมด](/comparison)
 
 ---
 

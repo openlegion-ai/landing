@@ -58,8 +58,8 @@ Apache 2.0 license core framework को कवर करता है। `ee/` 
 
 | **आयाम** | **Mastra** | **OpenLegion** |
 |---|---|---|
-| **भाषा समर्थन** | केवल TypeScript | कोई नहीं — एजेंट web app में configure होते हैं |
-| **License** | Apache 2.0 (core) + proprietary `ee/` | PolyForm Perimeter License 1.0.1 (engine) |
+| **भाषा समर्थन** | केवल TypeScript | TypeScript SDK, HTTP API |
+| **License** | Apache 2.0 (core) + proprietary `ee/` | आर्काइव किया गया V1 इंजन (PolyForm Perimeter 1.0.1) |
 | **GitHub स्टार** | 24,329 (मई 2026) | Pre-release |
 | **क्रेडेंशियल मॉडल** | Environment variables — एजेंट keys रखते हैं | Vault में रखे — एजेंट कभी keys नहीं रखते |
 | **एजेंट isolation** | Process-level, कोई container boundary नहीं | हर task के लिए एक sandboxed run |
@@ -81,9 +81,9 @@ OpenLegion का credential vault model के बाहर, एजेंट �
 
 ## OpenLegion Mastra के विकल्प के रूप में
 
-Goals, tasks और एजेंट्स के ज़रिए multi-agent coordination, event wakes और delegation के साथ। Vault में रखे credentials model के बाहर inject होते हैं, इसलिए कोई एजेंट रन API keys नहीं रखता। हर task के लिए एक sandboxed run। Per-agent credit budgets, $0.001 प्रति credit पर metered। Preset से चुने गए models — Smartest, Smart या Normal।
+Goals, tasks और एजेंट्स के ज़रिए multi-agent coordination, event wakes और delegation के साथ। Vault में रखे credentials model के बाहर inject होते हैं, इसलिए कोई एजेंट रन API keys नहीं रखता। हर task के लिए एक sandboxed run। Per-agent credit budgets, क्रेडिट में metered। Preset से चुने गए models — Smartest, Smart या Normal।
 
-**ईमानदार trade-offs:** import करने के लिए कोई SDK नहीं — OpenLegion एक hosted web app है, आपकी अपनी service में build की जाने वाली library नहीं। Mastra के 24,329 स्टार से छोटा community। कोई built-in workflow visualization नहीं।
+OpenLegion Platform में TypeScript SDK `@openlegion/platform` और अन्य बैकएंड के लिए HTTP API उपलब्ध हैं। टूल के फ़ंक्शन आपकी अपनी सेवा में चलते हैं। Mastra के 24,329 स्टार से छोटा community। कोई built-in workflow visualization नहीं।
 
 <!-- SCHEMA: FAQPage -->
 
@@ -107,7 +107,7 @@ Enterprise auth stack में दो security PRs खुले हैं: CVE-
 
 ### क्या TypeScript developers OpenLegion उपयोग कर सकते हैं?
 
-OpenLegion किसी भी भाषा का SDK नहीं है। यह एक hosted web app है: Google से sign in करें और browser में एजेंट configure करें — import करने के लिए कोई TypeScript package नहीं है।
+OpenLegion Platform में TypeScript SDK `@openlegion/platform` और अन्य बैकएंड के लिए HTTP API उपलब्ध हैं। टूल के फ़ंक्शन आपकी अपनी सेवा में चलते हैं।
 
 ### क्या Mastra production के लिए पर्याप्त stable है?
 

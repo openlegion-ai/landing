@@ -49,7 +49,7 @@ NanoClaw 和 OpenLegion 是该领域两个 *都* 把运行隔离作为主要安�
 | **多智能体** | 带单智能体权限的团队 | Agent Swarms（Claude Code 团队） |
 | **定制模型** | 在应用中配置 | "Skills over Features" —— 由 AI 改写源码 |
 | **GitHub 星标** | 未公布 | ~7,200 |
-| **许可证** | 引擎：PolyForm Perimeter License 1.0.1 | MIT |
+| **许可证** | 已归档的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT |
 | **已知 CVE** | 无已披露 | 0 |
 
 ## 如果你符合以下情况，请选择 NanoClaw……
@@ -128,7 +128,7 @@ OpenLegion 在相同的隔离基础上构建生产基础设施：密钥库托管
 
 **NanoClaw** 需要 Node.js 和 Apple Container（macOS）或 Docker（Linux）。设置是交互式的——通过 Claude Code 对话配置，而不是编辑配置文件。自托管是唯一选项；没有托管服务。
 
-**OpenLegion** 没有自托管版本，也没有任何东西需要你安装。托管平台已经上线，这些都不需要：用 Google 登录即可，免费起步含 1,000 积分且无需绑卡，也可以每月 $29 升级 Pro。没有属于你自己的运行时或服务器要运维。
+**OpenLegion** 没有自托管版本，也没有任何东西需要你安装。[OpenLegion App](/app) 采用邀请制。OpenLegion 会向有意合作的伙伴单独提供 [Platform](/pricing) 报价。没有属于你自己的运行时或服务器要运维。
 
 ## 适用人群
 
@@ -149,7 +149,7 @@ OpenLegion 进一步追问：生产工作除了运行隔离还需要什么？答
 ## CTA
 
 **需要在隔离运行之上的完整生产栈？**
-[立即开始](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai) | [查看所有对比](/comparison)
+[阅读 Platform 快速入门指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文档（已归档）](https://docs.openlegion.ai) | [查看所有对比](/comparison)
 
 ---
 

@@ -58,7 +58,7 @@ C'est une comparaison directe **OpenLegion vs Semantic Kernel** basée sur la do
 | **Fonctionnalités entreprise** | Intégrées : isolation, coffre-fort, budgets, journaux d'audit | Filtres (invocation de fonction, rendu de prompt, fonction auto), intégration Copilot |
 | **Intégration cloud** | Hébergé, aucun cloud à exploiter | Intégration Azure profonde (Key Vault, Managed Identity, Entra ID) |
 | **Étoiles GitHub** | Non publiées | ~27 300 |
-| **Licence** | Moteur : PolyForm Perimeter License 1.0.1 | MIT |
+| **Licence** | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | MIT |
 | **Idéal pour** | Équipes de production nécessitant une gouvernance axée sécurité | Équipes Microsoft d'entreprise construisant des extensions Copilot |
 
 ## Différences d'architecture
@@ -97,7 +97,7 @@ OpenLegion place un moteur de politiques unique devant chaque action, où les ag
 
 **Vous voulez éviter le risque de migration de plateforme.** SK entre en mode maintenance. La migration vers le Microsoft Agent Framework introduit des changements d'API. OpenLegion est activement développé sans déprécation planifiée.
 
-**Vous ne voulez pas exploiter d'infrastructure.** OpenLegion est une application web hébergée : connectez-vous avec Google et démarrez. SK est optimisé pour Azure et perd une fonctionnalité significative hors de l'écosystème Microsoft.
+**Vous ne voulez pas exploiter d'infrastructure.** OpenLegion est une application web hébergée : connectez-vous avec un compte Google invité et démarrez. SK est optimisé pour Azure et perd une fonctionnalité significative hors de l'écosystème Microsoft.
 
 Les modèles sont choisis par préréglage — Smartest, Smart ou Normal — par agent ou par espace de travail.
 
@@ -112,7 +112,7 @@ Pour le paysage complet, consultez notre [comparaison des frameworks d'agents IA
 ## CTA
 
 **Besoin d'une sécurité de niveau production pour votre flotte d'agents ?**
-[Commencer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai)
+[Guide de démarrage de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentation du moteur V1 (archivée)](https://docs.openlegion.ai)
 
 ---
 

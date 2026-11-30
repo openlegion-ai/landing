@@ -29,14 +29,14 @@ Dify is a visual LLMOps platform with 145,388 GitHub stars built for drag-and-dr
 | **Dimension** | **OpenLegion** | **Dify** |
 |---|---|---|
 | **Primary purpose** | Hosted multi-agent workspace: goals, tasks, agents | Visual LLMOps workflow and RAG builder |
-| **Interface** | Web app: sign in with Google, then chat | Drag-and-drop web editor, no-code |
+| **Interface** | Web app: sign in with an invited Google account, then chat | Drag-and-drop web editor, no-code |
 | **Key vulnerability** | n/a - hosted platform | GHSA-8235-vv5j-mmvg SSRF (CVSS 8.3, May 2026) + CVE-2025-67732 (CVSS 8.4) |
 | **API key storage** | Vault-held, injected outside the model | Workspace-level storage, exposed via model-provider endpoint |
 | **Deployment footprint** | Nothing to install - hosted web app | PostgreSQL + Redis + MinIO + Weaviate + Nginx + 7 Dify services |
 | **RAG approach** | Per-agent memory search; no embedded vector store | Built-in Weaviate-backed RAG with chunking strategy UI |
 | **Multi-agent model** | Goals to tasks to agents; an assistant delegates | Agent nodes inside visual workflows; no native mesh |
 | **Infrastructure ops** | None - the platform is hosted and managed | 12-container cluster: separate backup, upgrade, and hardening per service |
-| **License** | PolyForm Perimeter 1.0.1 (engine); platform proprietary | Modified Apache 2.0 (SaaS restriction) |
+| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | Modified Apache 2.0 (SaaS restriction) |
 | **Target user** | Developers deploying production agent systems | Non-technical teams prototyping LLM applications |
 
 ## Visual LLMOps vs Goal-Driven Agent Teams
@@ -45,7 +45,7 @@ Dify is built around the idea that shipping an LLM application should not requir
 
 The visual editor's breadth comes with a substantial self-hosted infrastructure requirement. A production Dify deployment runs PostgreSQL for application data, Redis for the task queue and caching layer, MinIO for object and file storage, Weaviate for vector embeddings in the RAG pipeline, and Nginx as the reverse proxy, plus the Dify API server, worker process, Next.js frontend, code sandbox container, and an SSRF proxy that became a required component after the May 2026 SSRF finding. That is approximately 12 Docker containers, each requiring its own configuration, upgrade cadence, backup procedure, and hardening review.
 
-OpenLegion requires none of that: sign in with Google and start, there is nothing to install. Agents are durable records, not servers, so an idle agent costs nothing. Each task runs on demand and then stops. No databases or object stores to operate. For teams building [agentic workflows](/learn/agentic-workflows), the hosted model removes a full tier of operational complexity.
+OpenLegion requires none of that: sign in with an invited Google account and start, there is nothing to install. Agents are durable records, not servers, so an idle agent costs nothing. Each task runs on demand and then stops. No databases or object stores to operate. For teams building [agentic workflows](/learn/agentic-workflows), the hosted model removes a full tier of operational complexity.
 
 ## The May 2026 SSRF Finding: IAM Token Exfiltration
 
@@ -129,7 +129,7 @@ See [OpenLegion vs CrewAI role-based coordination](/comparison/crewai) for how g
 ## Get Started
 
 **Vault-held credentials, agents that delegate, nothing to install or operate.**
-[Start Building](https://app.openlegion.ai/onboarding) | [Read the Docs](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
 
 ---
 
@@ -151,7 +151,7 @@ OpenLegion keeps API keys in a vault with no HTTP-accessible endpoints. Agents d
 
 ### How complex is Dify to self-host compared to OpenLegion?
 
-A production Dify self-hosted deployment requires approximately 12 Docker containers: PostgreSQL, Redis, MinIO, Weaviate, Nginx, plus the Dify API server, worker, web frontend, code sandbox, and an SSRF proxy container. Each service has its own upgrade cadence and backup procedure. OpenLegion requires none of that: it is a hosted web app, so you sign in with Google and start free with 1,000 credits and no card.
+A production Dify self-hosted deployment requires approximately 12 Docker containers: PostgreSQL, Redis, MinIO, Weaviate, Nginx, plus the Dify API server, worker, web frontend, code sandbox, and an SSRF proxy container. Each service has its own upgrade cadence and backup procedure. Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners.
 
 ### What are Dify's licensing restrictions for SaaS products?
 

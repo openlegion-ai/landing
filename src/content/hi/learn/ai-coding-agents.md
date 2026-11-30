@@ -41,7 +41,7 @@ Autocomplete अगली line suggest करता है। AI coding agents t
 - एक coding assistant editor में एक human को augment करता है। एक coding agent एक defined task की ओर अपने आप loop चलाता है।
 - exciting capability और dangerous capability एक ही हैं: code execute करना और repo credentials रखना। Isolation optional नहीं है।
 - OpenLegion का assistant काम के लिए ज़रूरी team बनाता है — एक PM, एक Engineer, और एक Reviewer एजेंट — प्रत्येक अपने स्वयं के budget के साथ।
-- Engine PolyForm Perimeter License 1.0.1 के तहत source-available है, और hosted प्लेटफ़ॉर्म एजेंट्स चलाता है, इसलिए install करने को कुछ नहीं है।
+- V1 इंजन आर्काइव में है और इसका सोर्स कोड PolyForm Perimeter License 1.0.1 के तहत उपलब्ध है। मौजूदा App और Platform को OpenLegion होस्ट करता है।
 
 ## एक Coding Agent वास्तव में क्या करता है
 
@@ -101,7 +101,7 @@ OpenLegion इनमें से प्रत्येक को structurally �
 ## CTA
 
 **एक सुरक्षित AI coding agent team deploy करें।**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai) | [देखें यह कैसे तुलना करता है](/comparison)
+[Platform की क्विकस्टार्ट गाइड पढ़ें](https://platform.openlegion.ai/docs/quickstart) | [V1 इंजन के दस्तावेज़ (आर्काइव)](https://docs.openlegion.ai) | [देखें यह कैसे तुलना करता है](/comparison)
 
 ---
 
@@ -127,8 +127,8 @@ OpenLegion इनमें से प्रत्येक को structurally �
 
 ### क्या मैं अपने स्वयं के infrastructure पर AI coding agents चला सकता हूँ?
 
-Launch पर नहीं। OpenLegion एक hosted web app है: आप Google से sign in करते हैं और install करने को कुछ नहीं है। अलग से प्रकाशित engine PolyForm Perimeter License 1.0.1 के तहत source-available है, लेकिन जो प्लेटफ़ॉर्म एजेंट्स चलाता है वह hosted और proprietary है। एजेंट जो code लिखता है वह default पर बिना network access के एक sandbox में चलता है, और repository credentials vault में रहते हैं।
+Launch पर नहीं। OpenLegion एक hosted web app है: आप आमंत्रित Google खाते से sign in करते हैं और install करने को कुछ नहीं है। V1 इंजन आर्काइव में है और इसका सोर्स कोड PolyForm Perimeter License 1.0.1 के तहत उपलब्ध है। मौजूदा App और Platform को OpenLegion होस्ट करता है।
 
 ### AI coding agents चलाने में क्या लागत आती है?
 
-OpenLegion काम को $0.001 प्रति credit पर meter करता है, और हर task की exact cost दिखती है। Models preset से चुने जाते हैं — Smartest, Smart या Normal — इसलिए manage करने के लिए कोई provider keys नहीं हैं। हर एजेंट का अपना बजट होता है, जो एक stuck एजेंट को एक unbounded bill चलाने से रोकता है। Free $0 है, 1,000 one-time credits और बिना card; Pro $29/month है, 10,000 credits के साथ; Team $99/month है, 35,000 के साथ।
+Models preset से चुने जाते हैं — Smartest, Smart या Normal — इसलिए manage करने के लिए कोई provider keys नहीं हैं। हर एजेंट का अपना बजट होता है, जो एक stuck एजेंट को एक unbounded bill चलाने से रोकता है। Platform उपयोग को क्रेडिट में मापता है और हर ग्राहक के वर्कस्पेस के लिए खर्च की सीमा तय करने देता है। OpenLegion इच्छुक पार्टनर को Platform की दरें सीधे बताता है।

@@ -48,11 +48,11 @@ CrewAI 讓建構代理團隊變得容易。OpenLegion 讓部署它們變得安�
 | **遙測** | 每個動作都記錄為擁有者可讀的收據 | 預設開啟;蒐集 `base_url`,可選擇退出 |
 | **多代理** | 由助理建立所需隊友並委派 | 具角色式代理的 Crews,自動生成管理者 |
 | **LLM 支援** | Smartest、Smart 與 Normal 預設 | 透過 LiteLLM 支援 100+ |
-| **人在迴圈** | 三道關卡上的核可,在應用程式中裁決 | `human_input=True` 旗標(終端機式) |
+| **人在迴圈** | 工具設定和範本政策決定哪些動作需要核准。 | `human_input=True` 旗標(終端機式) |
 | **企業功能** | 內建:隔離、金庫、預算、稽核 | AMP:SOC2、SSO、PII 遮罩、RBAC、VPC(付費階層) |
 | **GitHub 星數** | 引擎以 source-available 發布 | ~44,600 |
 | **已知 CVE** | 無公開回報 | 「Uncrew」(CVSS 9.2);研究中 65% 資料外洩率 |
-| **授權** | 引擎 PolyForm Perimeter 1.0.1;平台專有 | MIT |
+| **授權** | 已封存的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT |
 
 ## 何時選擇 CrewAI
 
@@ -106,7 +106,7 @@ CrewAI 讓建構代理團隊變得容易。OpenLegion 讓部署它們變得安�
 
 **CrewAI** 無內建預算強制執行。「死亡迴圈」 — 代理陷入無限討論迴圈 — 在社群論壇與 GitHub issue 中有記錄。無自動截止。
 
-**OpenLegion** 為每個代理提供自己的點數預算,以點數計量、每點 $0.001,並具自動硬性截止。
+**OpenLegion** 為每個代理提供自己的點數預算,以點數計量,並具自動硬性截止。
 
 ## CrewAI 的生態圈:它做得最好的部分
 
@@ -144,7 +144,7 @@ OpenLegion 提供 CrewAI 留給企業階層的安全層:金庫取代環境變數
 
 **CrewAI** 可作為 Python 函式庫透過 pip install 自我託管。AMP 平台在付費階層提供託管部署、監控與企業功能。自我託管部署缺乏 AMP 上可用的安全與合規功能。
 
-**OpenLegion** 沒有自我託管安裝。代管平台已上線,完全不需要這些:以 Google 登入,免費開始、享 1,000 點數且無需信用卡,或以 $29/月升級 Pro。安全功能(金庫保管的憑證、沙箱執行、預算)在每個方案上皆可用,包含免費方案 — 不被企業定價阻擋。
+**OpenLegion** 沒有自我託管安裝。[OpenLegion App](/app) 採邀請制。OpenLegion 會向有意合作的夥伴個別提供 [Platform](/pricing) 報價。
 
 ## 適合誰
 
@@ -165,7 +165,7 @@ OpenLegion 具備安全架構(金庫保管的憑證、沙箱執行、每個動�
 ## CTA
 
 **安全是內建的,不是另外賣的。**
-[立即開始](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai) | [查看所有比較](/comparison)
+[閱讀 Platform 快速入門指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文件（已封存）](https://docs.openlegion.ai) | [查看所有比較](/comparison)
 
 ---
 

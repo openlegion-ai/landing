@@ -41,7 +41,7 @@ PydanticAI 出色地解决了一个问题：从 LLM 获取结构化、经过验�
 
 | 维度 | OpenLegion | PydanticAI |
 |---|---|---|
-| **类型** | 托管执行平台（引擎 PolyForm Perimeter 1.0.1） | Agent 库 (MIT) |
+| **类型** | 已归档的 V1 引擎 (PolyForm Perimeter 1.0.1) | Agent 库 (MIT) |
 | **凭证模型** | 密钥库托管 — 模型自始至终只持有一个句柄 | 通过 RunContext 注入 — 密钥在进程内存中 |
 | **Agent 隔离** | 每个任务一次沙箱化运行，默认无网络 | 共享 Python 进程；无容器隔离 |
 | **预算控制** | 每个 Agent 一份带硬截止的积分预算 | 无 — 仅事后 result.usage() 报告 |
@@ -51,7 +51,7 @@ PydanticAI 出色地解决了一个问题：从 LLM 获取结构化、经过验�
 | **图/工作流** | 目标与任务协调 | pydantic_graph（v2 重写进行中，PR #5465） |
 | **已知 CVE** | 无已公布 | 0 |
 | **GitHub Star** | 引擎源码可用 | ~17,362 |
-| **许可证** | 引擎 PolyForm Perimeter 1.0.1；平台专有 | MIT |
+| **许可证** | 已归档的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT |
 
 ## OpenLegion 的观点
 
@@ -77,7 +77,7 @@ PydanticAI 在其所做的事情上确实出色。应用于 LLM 输出的 Pydant
 
 **PydanticAI** 提供 result.usage()，在运行完成后返回 Token 和请求计数。事后报告，无自动停止超出成本阈值 Agent 的机制。
 
-**OpenLegion** 为每个 Agent 分配自己的积分预算，按每积分 $0.001 计量，并自动硬截止。
+**OpenLegion** 为每个 Agent 分配自己的积分预算，按积分计量，并自动硬截止。
 
 ## PydanticAI 擅长的方面
 
@@ -118,7 +118,7 @@ OpenLegion 提供 PydanticAI 开发者从零开始组装的执行层。密钥库
 ## 行动号召
 
 **内置生产安全，而非事后连接。**
-[开始使用](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai) | [查看所有比较](/comparison)
+[阅读 Platform 快速入门指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文档（已归档）](https://docs.openlegion.ai) | [查看所有比较](/comparison)
 
 ---
 

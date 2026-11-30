@@ -55,7 +55,7 @@ Both projects prioritize security, and both isolate the code an agent runs. But 
 | **Migration tools** | Manual | Built-in from OpenClaw, LangChain, AutoGPT |
 | **Desktop app** | No | Tauri 2.0 native app |
 | **GitHub stars** | Engine source-available | ~9,300 |
-| **License** | Engine PolyForm Perimeter 1.0.1; platform proprietary | Apache 2.0 |
+| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **Production track record** | Hosted platform live | Pre-release (days old) |
 | **Known CVEs** | None published | 0 |
 
@@ -77,7 +77,7 @@ Both projects prioritize security, and both isolate the code an agent runs. But 
 
 **You need credential isolation, not just encryption.** Both frameworks encrypt secrets at rest. The architectural difference: OpenFang's AES-256-GCM vault stores encrypted keys that the agent runtime decrypts into memory (with zeroization after use). OpenLegion injects credentials outside the model, which only ever holds a handle — a decrypted key never enters the agent's context or its run. If an agent is compromised, there are no keys to extract.
 
-**You need per-agent cost controls with hard cutoffs.** Every OpenLegion agent carries its own credit budget, metered in credits at $0.001 each, with an automatic hard cutoff. OpenFang's documentation does not describe per-agent budget enforcement — in a system designed for 24/7 autonomous operation, this is a meaningful gap.
+**You need per-agent cost controls with hard cutoffs.** Every OpenLegion agent carries its own credit budget, metered in credits, with an automatic hard cutoff. OpenFang's documentation does not describe per-agent budget enforcement — in a system designed for 24/7 autonomous operation, this is a meaningful gap.
 
 **You want auditable routing.** OpenLegion organises work goals → tasks → agents and records every tool call, delegation and approval as a receipt the owner can read, so runaway loops are bounded by budget. OpenFang's workflow engine supports loops and conditional branching controlled by LLM reasoning, which provides flexibility but introduces LLM-driven routing.
 
@@ -135,7 +135,7 @@ Where OpenFang addresses security through breadth (16 layers across WASM sandbox
 
 **OpenFang** compiles to a single ~32MB binary that runs on any Linux/macOS system. No runtime dependencies beyond the binary itself. The Tauri desktop app provides a native GUI. Self-hosted deployment is straightforward but requires Rust compilation or pre-built binaries.
 
-**OpenLegion** has no self-hosted install. The hosted platform is live and requires none of that: sign in with Google, start free with 1,000 credits and no card, or go Pro at $29/month. There is no runtime to compile, no binary to ship and no infrastructure to monitor, at the cost of running the platform yourself.
+**OpenLegion** has no self-hosted install. Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners. There is no runtime to compile, no binary to ship and no infrastructure to monitor, at the cost of running the platform yourself.
 
 ## Who It's For
 
@@ -156,7 +156,7 @@ For the full landscape, see our [AI agent frameworks comparison](/learn/ai-agent
 ## CTA
 
 **Ready to see the security architecture in action?**
-[Get Started](https://app.openlegion.ai/onboarding) | [Read the Docs](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
 
 ---
 

@@ -56,7 +56,7 @@ OpenClaw y OpenLegion comparten una visión — agentes de IA que actúan autón
 | **CVEs conocidos** | Ninguno divulgado | Vulnerabilidad RCE crítica (CVSS 8.8) + múltiples otras |
 | **Skills maliciosas** | N/D | 400+ skills maliciosas de ClawHub descubiertas |
 | **Estado del creador** | Activo | Creador original se fue (principios de 2026) |
-| **Licencia** | Motor: PolyForm Perimeter License 1.0.1 | MIT (core) |
+| **Licencia** | Motor V1 archivado (PolyForm Perimeter 1.0.1) | MIT (core) |
 
 ## Elija OpenClaw si...
 
@@ -94,7 +94,7 @@ OpenClaw y OpenLegion comparten una visión — agentes de IA que actúan autón
 
 **OpenClaw** ejecuta agentes en contenedores Docker pero monta el socket Docker por defecto para despliegue local. Esto da al contenedor del agente la capacidad de crear y gestionar otros contenedores en el anfitrión — lo que es funcionalmente equivalente a acceso root. Un issue de GitHub (#9154) reportó que el SecurityAnalyzer no estaba siendo llamado en las llamadas a herramientas por defecto.
 
-**OpenLegion** pone un único motor de políticas delante de cada acción: cada llamada a herramienta, delegación, aprobación y coste es una intención verificada antes de ocurrir y registrada como un recibo que el propietario puede leer. Cada tarea corre bajo demanda en su propio sandbox y luego se detiene, el código que el agente escribe no tiene acceso a red por defecto, y el trabajo se detiene para la aprobación del propietario en tres muros — alcanzar a un tercero en su nombre, borrar datos y actuar sobre contenido no confiable. Los agentes son *explícitamente no confiables*.
+**OpenLegion** pone un único motor de políticas delante de cada acción: cada llamada a herramienta, delegación, aprobación y coste es una intención verificada antes de ocurrir y registrada como un recibo que el propietario puede leer. Las herramientas y las políticas de la plantilla determinan qué acciones requieren aprobación. Los agentes son *explícitamente no confiables*.
 
 ### El registro de CVEs
 
@@ -148,7 +148,7 @@ El motor de políticas único de OpenLegion aborda directamente los riesgos cent
 
 **OpenClaw** está diseñado para autoalojamiento con un nivel cloud opcional. El despliegue local requiere Docker con montaje del socket Docker. La extensa documentación comunitaria y la financiación de 18,8M$ aseguran infraestructura a largo plazo.
 
-**OpenLegion** no tiene edición autoalojada ni nada que instalar en su máquina. La plataforma alojada ya está en marcha y no requiere nada de eso: inicia sesión con Google, empieza gratis con 1,000 créditos y sin tarjeta, o pasa a Pro por $29/mes. No hay socket Docker que montar ni anfitrión suyo que alcanzar.
+**OpenLegion** no tiene edición autoalojada ni nada que instalar en su máquina. El acceso a [OpenLegion App](/app) es por invitación. OpenLegion comunica las tarifas de la [Platform](/pricing) a los socios interesados. No hay socket Docker que montar ni anfitrión suyo que alcanzar.
 
 ## Para Quién Es
 
@@ -169,7 +169,7 @@ Para el panorama completo, consulte nuestra [comparativa de frameworks de agente
 ## CTA
 
 **Seguridad de grado producción para su equipo de agentes.**
-[Empezar](https://app.openlegion.ai) | [Leer la documentación](https://docs.openlegion.ai) | [Ver todas las comparativas](/comparison)
+[Guía de inicio rápido de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentación del motor V1 (archivada)](https://docs.openlegion.ai) | [Ver todas las comparativas](/comparison)
 
 ---
 
@@ -207,7 +207,7 @@ El creador original de OpenClaw se fue del proyecto a principios de 2026. OpenCl
 
 ### ¿Puedo autoalojar OpenLegion como OpenClaw?
 
-No. OpenClaw se autoaloja en Docker; OpenLegion es una app web alojada sin edición autoalojada. Inicia sesión con Google y empieza gratis con 1,000 créditos y sin tarjeta, o pasa a Pro por $29/mes.
+No. OpenClaw se autoaloja en Docker; OpenLegion es una app web alojada sin edición autoalojada. El acceso a OpenLegion App es por invitación. OpenLegion comunica las tarifas de la Platform a los socios interesados.
 
 ---
 

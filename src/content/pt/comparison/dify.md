@@ -55,7 +55,7 @@ Esta é uma comparação direta **OpenLegion vs Dify** baseada em documentação
 | **Complexidade auto-hospedada** | Nada para instalar — aplicação web hospedada | ~12 contêineres Docker |
 | **Opção em nuvem** | Plataforma hospedada, já no ar | Dify Cloud: grátis a US$ 159/mês |
 | **Estrelas no GitHub** | Engine publicado com código-fonte disponível | ~131.000 |
-| **Licença** | PolyForm Perimeter 1.0.1 (engine); plataforma proprietária | Apache 2.0 modificada |
+| **Licença** | Motor V1 arquivado (PolyForm Perimeter 1.0.1) | Apache 2.0 modificada |
 | **Melhor para** | Frotas em produção exigindo governança security-first | Construção low-code de apps de IA com workflows visuais e RAG |
 
 ## Diferenças de Arquitetura
@@ -90,7 +90,7 @@ OpenLegion coloca um único motor de políticas na frente de cada ação. Cada t
 
 **Você precisa de isolamento por agente e controles de orçamento.** Dify não tem limites por agente. OpenLegion dá a cada agente um orçamento de créditos com corte rígido.
 
-**Você precisa de complexidade mínima de infraestrutura.** OpenLegion: nada para instalar, basta entrar com o Google. Dify: ~12 contêineres.
+**Você precisa de complexidade mínima de infraestrutura.** OpenLegion: nada para instalar, basta entrar com uma conta Google convidada. Dify: ~12 contêineres.
 
 **Você precisa de orquestração auditável.** Cada ação é verificada por um motor de políticas e registrada como um recibo, pronto para conformidade.
 
@@ -107,7 +107,7 @@ Para o cenário completo, veja nossa [comparação de frameworks de agentes de I
 ## CTA
 
 **Precisa de segurança grau de produção para o seu time de agentes?**
-[Começar Agora](https://app.openlegion.ai) | [Ler a Documentação](https://docs.openlegion.ai)
+[Guia de início rápido da Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentação do motor V1 (arquivada)](https://docs.openlegion.ai)
 
 ---
 
@@ -125,7 +125,7 @@ Dify teve uma vulnerabilidade crítica CVSS 9,8 de escape de sandbox (CVE-2025-3
 
 ### Posso auto-hospedar o Dify?
 
-Sim, mas o Dify auto-hospedado exige ~12 contêineres Docker incluindo PostgreSQL, Redis, MinIO, Weaviate e Nginx. OpenLegion não exige nada disso: é uma aplicação web hospedada, basta entrar com o Google.
+Sim, mas o Dify auto-hospedado exige ~12 contêineres Docker incluindo PostgreSQL, Redis, MinIO, Weaviate e Nginx. OpenLegion não exige nada disso: é uma aplicação web hospedada, basta entrar com uma conta Google convidada.
 
 ### O Dify tem controles de custo por agente?
 

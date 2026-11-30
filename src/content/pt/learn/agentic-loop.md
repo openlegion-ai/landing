@@ -79,7 +79,7 @@ A terminação natural ocorre quando a etapa de pensar do LLM produz uma respost
 ### Terminação Baseada em Orçamento
 
 **Modelo de aplicação do OpenLegion:**
-- Um orçamento de créditos por agente, medido em créditos de US$ 0,001 cada, configurado por agente no app
+- Um orçamento de créditos por agente, medido em créditos, configurado por agente no app
 - O motor de políticas rastreia gastos acumulados por ID de agente em tempo real
 - Quando uma iteração de loop excederia o orçamento restante, a intenção é recusada antes de acontecer, e o modelo nunca a vê
 

@@ -56,7 +56,7 @@ Ambos proyectos priorizan la seguridad, y ambos aíslan el código que ejecuta u
 | **Herramientas de migración** | Manual | Integrada desde OpenClaw, LangChain, AutoGPT |
 | **App de escritorio** | No | App nativa Tauri 2.0 |
 | **Estrellas GitHub** | Motor source-available | ~9.300 |
-| **Licencia** | Motor PolyForm Perimeter 1.0.1; plataforma propietaria | Apache 2.0 |
+| **Licencia** | Motor V1 archivado (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **Historial de producción** | Plataforma alojada en marcha | Pre-release (días de antigüedad) |
 | **CVEs conocidos** | Ninguno publicado | 0 |
 
@@ -78,7 +78,7 @@ Ambos proyectos priorizan la seguridad, y ambos aíslan el código que ejecuta u
 
 **Necesita aislamiento de credenciales, no solo cifrado.** Ambos frameworks cifran los secretos en reposo. La diferencia arquitectónica: la bóveda AES-256-GCM de OpenFang almacena claves cifradas que el runtime del agente descifra en memoria (con zeroización tras el uso). OpenLegion inyecta las credenciales fuera del modelo, que solo llega a retener un identificador — una clave descifrada nunca entra en el contexto del agente ni en su ejecución. Si un agente se ve comprometido, no hay claves para extraer.
 
-**Necesita controles de coste por agente con cortes estrictos.** Cada agente de OpenLegion lleva su propio presupuesto de créditos, medido en créditos a $0.001 cada uno, con un corte automático estricto. La documentación de OpenFang no describe aplicación de presupuesto por agente — en un sistema diseñado para operación autónoma 24/7, esto es una brecha significativa.
+**Necesita controles de coste por agente con cortes estrictos.** Cada agente de OpenLegion lleva su propio presupuesto de créditos, medido en créditos, con un corte automático estricto. La documentación de OpenFang no describe aplicación de presupuesto por agente — en un sistema diseñado para operación autónoma 24/7, esto es una brecha significativa.
 
 **Quiere enrutamiento auditable.** OpenLegion organiza el trabajo objetivos → tareas → agentes y registra cada llamada a herramienta, delegación y aprobación como un recibo que el propietario puede leer, de modo que los bucles descontrolados están acotados por el presupuesto. El motor de flujo de OpenFang soporta bucles y ramificación condicional controlados por razonamiento LLM, lo que proporciona flexibilidad pero introduce enrutamiento LLM-driven.
 
@@ -136,7 +136,7 @@ Donde OpenFang aborda la seguridad a través de la amplitud (16 capas a través 
 
 **OpenFang** compila a un único binario de ~32MB que corre en cualquier sistema Linux/macOS. Sin dependencias de runtime más allá del binario mismo. La app de escritorio Tauri proporciona una GUI nativa. El despliegue autoalojado es directo pero requiere compilación Rust o binarios pre-construidos.
 
-**OpenLegion** no tiene instalación autoalojada. La plataforma alojada ya está en marcha y no requiere nada de eso: inicia sesión con Google, empieza gratis con 1,000 créditos y sin tarjeta, o pasa a Pro por $29/mes. No hay runtime que compilar, ni binario que distribuir, ni infraestructura que monitorizar, a cambio de no operar la plataforma usted mismo.
+**OpenLegion** no tiene instalación autoalojada. El acceso a [OpenLegion App](/app) es por invitación. OpenLegion comunica las tarifas de la [Platform](/pricing) a los socios interesados. No hay runtime que compilar, ni binario que distribuir, ni infraestructura que monitorizar, a cambio de no operar la plataforma usted mismo.
 
 ## Para Quién Es
 
@@ -157,7 +157,7 @@ Para el panorama completo, consulte nuestra [comparativa de frameworks de agente
 ## CTA
 
 **¿Listo para ver la arquitectura de seguridad en acción?**
-[Empezar](https://app.openlegion.ai) | [Leer la documentación](https://docs.openlegion.ai) | [Ver todas las comparativas](/comparison)
+[Guía de inicio rápido de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentación del motor V1 (archivada)](https://docs.openlegion.ai) | [Ver todas las comparativas](/comparison)
 
 ---
 

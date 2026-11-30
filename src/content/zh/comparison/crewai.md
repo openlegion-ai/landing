@@ -47,11 +47,11 @@ CrewAI 让构建智能体团队变得容易。OpenLegion 让部署它们变得�
 | **遥测** | 每个动作都记录成所有者可读的回执 | 默认开启；收集 `base_url`，可退出 |
 | **多智能体** | 一个助手负责创建队友并委派工作 | 含基于角色智能体的 Crews，自动生成经理 |
 | **LLM 支持** | 最智能、智能与普通三档预设 | 通过 LiteLLM 支持 100+ |
-| **人在回路中** | 三道墙前的审批，在应用中裁决 | `human_input=True` 标志（基于终端） |
+| **人在回路中** | 工具设置和模板策略决定哪些操作需要审批。 | `human_input=True` 标志（基于终端） |
 | **企业功能** | 内置：隔离、密钥库、预算、审计 | AMP：SOC2、SSO、PII 屏蔽、RBAC、VPC（付费层） |
 | **GitHub 星标** | 引擎以源码可用方式发布 | ~44,600 |
 | **已知 CVE** | 无已公布 | "Uncrew"（CVSS 9.2）；研究中 65% 数据外泄率 |
-| **许可证** | 引擎 PolyForm Perimeter 1.0.1；平台专有 | MIT |
+| **许可证** | 已归档的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT |
 
 ## 如果你符合以下情况，请选择 CrewAI……
 
@@ -105,7 +105,7 @@ CrewAI 让构建智能体团队变得容易。OpenLegion 让部署它们变得�
 
 **CrewAI** 没有内置预算执行。"死循环"——智能体进入无限商议循环——在社区论坛和 GitHub issue 中有记录。没有自动截止。
 
-**OpenLegion** 为每个智能体分配自己的积分预算，按每积分 $0.001 计量，并自动硬性截止。
+**OpenLegion** 为每个智能体分配自己的积分预算，按积分计量，并自动硬性截止。
 
 ## CrewAI 的生态：它做得最好的事
 
@@ -143,7 +143,7 @@ OpenLegion 提供 CrewAI 留给企业层的安全层：密钥库取代环境变�
 
 **CrewAI** 可作为 Python 库自托管，使用 pip 安装。AMP 平台在付费层级提供托管部署、监控和企业功能。自托管部署缺乏 AMP 上的安全和合规功能。
 
-**OpenLegion** 没有自托管安装。托管平台已经上线，这些都不需要：用 Google 登录即可，免费起步含 1,000 积分且无需绑卡，也可以每月 $29 升级 Pro。安全功能（密钥库托管的凭证、沙箱化运行、预算）在所有套餐——包括免费版——上都有，不被企业定价门所阻挡。
+**OpenLegion** 没有自托管安装。[OpenLegion App](/app) 采用邀请制。OpenLegion 会向有意合作的伙伴单独提供 [Platform](/pricing) 报价。
 
 ## 适用人群
 
@@ -164,7 +164,7 @@ OpenLegion 拥有安全架构（密钥库托管的凭证、沙箱化运行、为
 ## CTA
 
 **安全是内置的，而非另卖。**
-[立即开始](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai) | [查看所有对比](/comparison)
+[阅读 Platform 快速入门指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文档（已归档）](https://docs.openlegion.ai) | [查看所有对比](/comparison)
 
 ---
 

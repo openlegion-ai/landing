@@ -55,7 +55,7 @@ OpenLegion — hosted security-first [AI-агентная платформа](/l
 | **Сложность self-hosted** | Нет self-host — hosted веб-приложение | ~12 Docker-контейнеров |
 | **Cloud-опция** | Hosted-платформа уже работает | Dify Cloud: бесплатно до $159/мес |
 | **GitHub-звёзды** | Не публикуется | ~131,000 |
-| **Лицензия** | Движок: PolyForm Perimeter License 1.0.1 | Modified Apache 2.0 |
+| **Лицензия** | Архивный движок V1 (PolyForm Perimeter 1.0.1) | Modified Apache 2.0 |
 | **Лучше всего для** | Production-команд, требующих security-first governance | Low-code AI app построения с визуальными workflow и RAG |
 
 ## Архитектурные различия
@@ -90,7 +90,7 @@ OpenLegion ставит единый движок политик перед ка
 
 **Вам нужна изоляция на агента и бюджетный контроль.** Dify не имеет лимитов на агента. OpenLegion применяет жёсткие cutoff по бюджету в кредитах.
 
-**Вам нужна минимальная сложность инфраструктуры.** OpenLegion: вход через Google, устанавливать нечего. Dify: ~12 контейнеров.
+**Вам нужна минимальная сложность инфраструктуры.** OpenLegion: вход через приглашённый аккаунт Google, устанавливать нечего. Dify: ~12 контейнеров.
 
 **Вам нужна аудитируемая оркестрация.** Цели, задачи и квитанция на каждое действие читаемы и пригодны для комплаенс-ревью.
 
@@ -107,7 +107,7 @@ OpenLegion ставит единый движок политик перед ка
 ## CTA
 
 **Нужна production-уровневая безопасность для вашей команды агентов?**
-[Начать](https://app.openlegion.ai) | [Документация](https://docs.openlegion.ai)
+[Руководство по быстрому старту с Platform](https://platform.openlegion.ai/docs/quickstart) | [Документация движка V1 (архив)](https://docs.openlegion.ai)
 
 ---
 
@@ -125,7 +125,7 @@ Dify имел критическую CVSS 9.8 уязвимость sandbox escap
 
 ### Могу ли я self-host Dify?
 
-Да, но self-hosted Dify требует ~12 Docker-контейнеров, включая PostgreSQL, Redis, MinIO, Weaviate и Nginx. OpenLegion не требует ничего из этого: вход через Google, и можно начинать.
+Да, но self-hosted Dify требует ~12 Docker-контейнеров, включая PostgreSQL, Redis, MinIO, Weaviate и Nginx. OpenLegion не требует ничего из этого: вход через приглашённый аккаунт Google, и можно начинать.
 
 ### Имеет ли Dify контроль расходов на агента?
 

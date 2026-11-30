@@ -51,9 +51,9 @@ Dies ist ein direkter **OpenLegion vs. OpenAI Agents SDK**-Vergleich auf Basis �
 | **Multi-Agent** | Native Team-Delegation (ein Assistent erstellt Teammitglieder und delegiert) | Handoffs zwischen Agenten, Agent-as-Tool |
 | **LLM-Unterstützung** | Presets Smartest, Smart und Normal | 100+ über LiteLLM (gehostete Tools nur OpenAI) |
 | **Tracing** | Integriertes Dashboard mit Live-Streaming, Kostencharts | Integriertes Tracing-UI, Zero-Config, kostenlos |
-| **Abhängigkeiten** | Keine — mit Google anmelden | openai-Python-Paket |
+| **Abhängigkeiten** | Keine — mit einem eingeladenen Google-Konto anmelden | openai-Python-Paket |
 | **GitHub-Stars** | Nicht veröffentlicht | ~19.200 |
-| **Lizenz** | Engine: PolyForm Perimeter License 1.0.1 | MIT |
+| **Lizenz** | Archivierte V1-Engine (PolyForm Perimeter 1.0.1) | MIT |
 | **Geeignet für** | Produktions-Teams mit Security-First-Governance | Schnelle Entwicklung mit OpenAI-Modellen |
 
 ## Architektur-Unterschiede
@@ -92,7 +92,7 @@ OpenLegion stellt eine einzige Policy-Engine vor jede Aktion, und jede Aufgabe l
 
 **Sie brauchen Ziel-und-Aufgaben-Koordination (Ziele → Aufgaben → Agenten).** Das SDK nutzt LLM-getriebene Handoffs. OpenLegions Ziele und Aufgaben definieren den exakten Ausführungspfad, bevor ein Agent läuft.
 
-Arbeit wird in Credits zu je $0,001 abgerechnet, und die exakten Kosten einer Aufgabe sind sichtbar.
+Arbeit wird in Credits abgerechnet, und die exakten Kosten einer Aufgabe sind sichtbar.
 
 ## Der ehrliche Kompromiss
 
@@ -105,7 +105,7 @@ Für die gesamte Landschaft siehe unseren [KI-Agenten-Frameworks-Vergleich](/lea
 ## CTA
 
 **Produktionsgrade Sicherheit für Ihr Agenten-Team?**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai)
+[Zur Kurzanleitung für die Platform](https://platform.openlegion.ai/docs/quickstart) | [Dokumentation der V1-Engine (archiviert)](https://docs.openlegion.ai)
 
 ---
 
@@ -127,7 +127,7 @@ Nein. Alle Tools laufen im selben Python-Prozess wie der Agent. Ein kompromittie
 
 ### Wie vergleichen sich Kosten zwischen dem OpenAI SDK und OpenLegion?
 
-Das SDK ist kostenlos (MIT). API-Kosten folgen Standard-OpenAI-Pricing. Gehostete Tools verursachen Zusatzkosten: Web-Suche zu 25–30 $ pro 1.000 Abfragen, Datei-Suche zu 2,50 $ pro 1.000 Abfragen. Keine integrierten Ausgabenlimits. OpenLegion erzwingt Pro-Agent-Hartabschaltungen und rechnet Arbeit in Credits zu je $0,001 ab.
+Das SDK ist kostenlos (MIT). API-Kosten folgen Standard-OpenAI-Pricing. Gehostete Tools verursachen Zusatzkosten: Web-Suche zu 25–30 $ pro 1.000 Abfragen, Datei-Suche zu 2,50 $ pro 1.000 Abfragen. Keine integrierten Ausgabenlimits. OpenLegion erzwingt Pro-Agent-Hartabschaltungen und rechnet Arbeit in Credits ab.
 
 ### Kann ich OpenAI-Modelle mit OpenLegion nutzen?
 

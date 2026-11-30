@@ -43,7 +43,7 @@ Diese Lücken lassen sich nicht mit einer einzelnen Bibliothek schließen. Sie e
 
 | Dimension | OpenLegion | PydanticAI |
 |---|---|---|
-| **Typ** | Gehostete Ausführungsplattform (Engine PolyForm Perimeter 1.0.1) | Agent-Bibliothek (MIT) |
+| **Typ** | Archivierte V1-Engine (PolyForm Perimeter 1.0.1) | Agent-Bibliothek (MIT) |
 | **Credential-Modell** | Im Vault — das Modell hält immer nur ein Handle | Dependency-Injection via RunContext — Keys im Prozess-Speicher |
 | **Agent-Isolierung** | Ein Sandbox-Lauf für jede Aufgabe, standardmäßig ohne Netzwerk | Gemeinsamer Python-Prozess; keine Container-Isolierung |
 | **Budget-Kontrollen** | Agentenspezifisches Credit-Budget mit hartem Limit | Keine — nur nachträgliche result.usage()-Berichterstattung |
@@ -54,7 +54,7 @@ Diese Lücken lassen sich nicht mit einer einzelnen Bibliothek schließen. Sie e
 | **v2-Migrationsrisiko** | Nicht zutreffend | Brechende API-Änderung am Graph-Builder in Arbeit (Mai 2026) |
 | **Bekannte CVEs** | Keine veröffentlicht | 0 (keine sicherheitsrelevanten CVEs gemeldet) |
 | **GitHub-Stars** | Engine source-available | ~17.362 |
-| **Lizenz** | Engine PolyForm Perimeter 1.0.1; Plattform proprietär | MIT |
+| **Lizenz** | Archivierte V1-Engine (PolyForm Perimeter 1.0.1) | MIT |
 
 ## OpenLegions Einschätzung
 
@@ -82,7 +82,7 @@ OpenLegion baut die Ausführungsschicht, die PydanticAI-Entwickler von Grund auf
 
 **PydanticAI** bietet result.usage(), das Token-Zählungen und Anforderungszählungen nach Abschluss eines Runs zurückgibt. Das ist nachträgliche Berichterstattung. Es gibt keinen Mechanismus, einen Agenten automatisch zu stoppen, wenn er eine Kostenschwelle überschreitet.
 
-**OpenLegion** gibt jedem Agenten ein eigenes Credit-Budget, abgerechnet zu je $0,001, mit automatischem hartem Cutoff.
+**OpenLegion** gibt jedem Agenten ein eigenes Credit-Budget, abgerechnet, mit automatischem hartem Cutoff.
 
 ## Was PydanticAI gut macht
 
@@ -127,7 +127,7 @@ Erkunden Sie das [vollständige Agent-Framework-Vergleich](/learn/ai-agent-frame
 ## CTA
 
 **Produktionssicherheit eingebaut — nicht nachträglich verdrahtet.**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai) | [Alle Vergleiche](/comparison)
+[Zur Kurzanleitung für die Platform](https://platform.openlegion.ai/docs/quickstart) | [Dokumentation der V1-Engine (archiviert)](https://docs.openlegion.ai) | [Alle Vergleiche](/comparison)
 
 ---
 

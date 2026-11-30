@@ -51,9 +51,9 @@ OpenLegion is a security-first [AI agent framework](/learn/ai-agent-platform) wi
 | **Database** | None to run — managed by the platform | PostgreSQL + pgvector (external) |
 | **Integration** | Built-in | Python SDK + REST API (drop-in to any framework) |
 | **LLM providers** | Smartest, Smart and Normal presets | OpenAI, Anthropic, Gemini (for memory operations) |
-| **Pricing** | Free $0, Pro $29/mo, Team $99/mo | Free (30 calls), Pro (600 calls), Enterprise |
+| **Pricing** | Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners. | Free (30 calls), Pro (600 calls), Enterprise |
 | **GitHub stars** | Pre-release | ~7,200-10,500 |
-| **License** | PolyForm Perimeter 1.0.1 (engine) | AGPL-3.0 (server) |
+| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | AGPL-3.0 (server) |
 | **Benchmark** | N/A | 92.09% accuracy on Locomo benchmark |
 
 ## Choose MemU if...
@@ -155,7 +155,7 @@ For the full landscape, see our [AI agent frameworks comparison](/learn/ai-agent
 ## CTA
 
 **Complete agent infrastructure with integrated security and memory.**
-[Get Started](https://app.openlegion.ai/onboarding) | [Read the Docs](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
 
 ---
 

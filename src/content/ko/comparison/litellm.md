@@ -132,4 +132,4 @@ LiteLLM은 샌드박싱이나 권한 분리 없이 기본 Docker 이미지에서
 예. 모델을 에이전트별 또는 워크스페이스별 프리셋으로 선택하므로 옮길 공급자 구성이 없으며, 필요한 자격증명은 볼트로 이전됩니다.
 
 **지금 OpenLegion을 사용해 보세요.**
-[시작하기](https://app.openlegion.ai) | [문서 읽기](https://docs.openlegion.ai) | [AI 에이전트 보안 아키텍처 비교](/learn/ai-agent-security)
+[Platform 빠른 시작 가이드](https://platform.openlegion.ai/docs/quickstart) | [V1 엔진 문서(보관됨)](https://docs.openlegion.ai) | [AI 에이전트 보안 아키텍처 비교](/learn/ai-agent-security)

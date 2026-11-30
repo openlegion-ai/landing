@@ -50,10 +50,10 @@ OpenLegion 是一個代管的安全優先 [AI 代理平台](/learn/ai-agent-plat
 | **編排** | 目標與任務協調(目標 → 任務 → 代理) | 模型驅動(LLM 決定工具順序與流程) |
 | **多代理** | 由助理建立所需的隊友並委派給它們 | 代理即工具、交棒、swarm、graph |
 | **LLM 支援** | Smartest、Smart 與 Normal 模型預設 | Bedrock、Anthropic、OpenAI、Gemini、Llama、Ollama、LiteLLM、llama.cpp |
-| **部署** | 代管網頁應用;以 Google 登入 | AgentCore Runtime(Lambda、Fargate、EC2)或自我託管 |
+| **部署** | 代管網頁應用;以 獲邀的 Google 帳戶 登入 | AgentCore Runtime(Lambda、Fargate、EC2)或自我託管 |
 | **相依性** | 無;沒有任何東西需要安裝 | strands-agents 套件 + 可選 AWS 服務 |
 | **GitHub 星數** | 引擎以 source-available 發布 | ~5,100 |
-| **授權** | 引擎 PolyForm Perimeter 1.0.1;平台專有 | Apache 2.0 |
+| **授權** | 已封存的 V1 引擎 (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **最適合** | 需安全優先治理的生產團隊 | 需要具無伺服器部署之模型驅動代理的 AWS 團隊 |
 
 ## 架構差異
@@ -86,7 +86,7 @@ OpenLegion 在每個動作前都放上單一政策引擎:每項任務按需執�
 
 ## 何時選擇 OpenLegion
 
-**你不需要安裝任何東西。** Strands 在 AWS 之外可運作,但失去 AgentCore、IAM 與代管基礎設施。OpenLegion 是代管網頁應用:以 Google 登入即可開始。
+**你不需要安裝任何東西。** Strands 在 AWS 之外可運作,但失去 AgentCore、IAM 與代管基礎設施。OpenLegion 是代管網頁應用:以 獲邀的 Google 帳戶 登入即可開始。
 
 **你需要可稽核的執行紀錄。** Strands 的模型驅動方法意味著 LLM 在執行時決定執行流程。這讓靜態稽核困難。OpenLegion 將每次工具呼叫、委派與核可都記錄為擁有者可讀的收據。
 
@@ -109,7 +109,7 @@ AWS Strands 具備 AWS 整合、模型驅動彈性、真正的多供應商支援
 ## CTA
 
 **需要為你的代理團隊提供生產級安全?**
-[立即開始](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai)
+[閱讀 Platform 快速入門指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文件（已封存）](https://docs.openlegion.ai)
 
 ---
 
@@ -139,7 +139,7 @@ AWS Strands Agents SDK 支撐 Amazon Q Developer 與 AWS Glue,提供大規模的
 
 ### Strands 的定價與 OpenLegion 相比如何?
 
-Strands 免費(Apache 2.0)。需支付 AWS 服務費用:Bedrock 按 token 計價、AgentCore Runtime 運算、Lambda/Fargate/EC2 基礎設施。OpenLegion 的引擎原始碼可取得(PolyForm Perimeter License 1.0.1);代管平台可免費開始並享 1,000 點數,之後 Pro 為 $29/月。
+Strands 免費(Apache 2.0)。需支付 AWS 服務費用:Bedrock 按 token 計價、AgentCore Runtime 運算、Lambda/Fargate/EC2 基礎設施。已封存的 V1 引擎原始碼採用 PolyForm Perimeter License 1.0.1 授權。目前的 App 和 Platform 均由 OpenLegion 託管。[OpenLegion App](/app) 採邀請制。OpenLegion 會向有意合作的夥伴個別提供 [Platform](/pricing) 報價。
 
 ---
 

@@ -62,8 +62,8 @@ Mastra의 Apache 2.0 라이선스는 코어 프레임워크에만 적용됩니�
 
 | **항목** | **Mastra** | **OpenLegion** |
 |---|---|---|
-| **언어 지원** | TypeScript만 | 없음 — 에이전트는 웹 앱에서 구성 |
-| **라이선스** | Apache 2.0 (코어) + 전용 ee/ | PolyForm Perimeter License 1.0.1 (엔진) |
+| **언어 지원** | TypeScript만 | TypeScript SDK, HTTP API |
+| **라이선스** | Apache 2.0 (코어) + 전용 ee/ | 보관된 V1 엔진 (PolyForm Perimeter 1.0.1) |
 | **GitHub 스타** | 24,329 (2026년 5월) | 프리릴리스 |
 | **자격 증명 모델** | 환경 변수 — 에이전트가 키 보유 | 볼트 보관 — 에이전트는 키 미보유 |
 | **에이전트 격리** | 프로세스 수준 | 모든 작업마다 샌드박스 실행 |
@@ -89,7 +89,7 @@ OpenLegion의 자격 증명 볼트는 모델 바깥, 에이전트와 호출 대�
 
 목표, 태스크, 에이전트와 이벤트 웨이크·위임을 통한 멀티 에이전트 협조. 모델 외부에서 이루어지는 볼트 자격 증명 주입. 작업별 샌드박스 실행. 에이전트별 크레딧 예산. Smartest, Smart, Normal 모델 프리셋.
 
-**솔직한 트레이드오프**: 임포트할 SDK 없음 — 라이브러리가 아니라 호스팅 웹 앱입니다. Mastra의 24,329 스타보다 작은 커뮤니티.
+OpenLegion Platform은 TypeScript SDK를 제공합니다. 도구 함수는 자체 서비스에서 실행되고 에이전트는 OpenLegion이 호스팅합니다. Mastra의 24,329 스타보다 작은 커뮤니티입니다.
 
 [AI 에이전트 플랫폼이 프레임워크를 넘어 제공하는 것](/learn/ai-agent-platform)도 다루고 있습니다. [OpenLegion vs LangGraph](/comparison/langgraph), [OpenLegion vs CrewAI](/comparison/crewai), [OpenLegion vs AutoGen](/comparison/autogen)도 확인하세요. [AI 에이전트 프레임워크 비교 2026](/learn/ai-agent-frameworks)에서 전체 그림을 확인할 수 있습니다.
 <!-- SCHEMA: FAQPage -->
@@ -114,7 +114,7 @@ Mastra의 엔터프라이즈 Auth 스택에 두 개의 보안 PR이 미병합 �
 
 ### TypeScript 개발자도 OpenLegion을 사용할 수 있나요?
 
-OpenLegion은 어떤 언어의 SDK도 아닙니다. Google로 로그인해 브라우저에서 에이전트를 구성하는 호스팅 웹 앱이며, 임포트할 TypeScript 패키지가 없습니다. 자체 코드베이스 안에 에이전트를 두려는 팀에게는 Mastra, LangGraph, AutoGen이 더 자연스럽습니다. 보안 격리 요구사항이 언어 선호도보다 중요할 때 OpenLegion이 적합한 선택입니다.
+OpenLegion Platform은 TypeScript SDK인 `@openlegion/platform`과 다른 백엔드를 위한 HTTP API를 제공합니다. 도구 함수는 자체 서비스에서 실행됩니다.
 
 ### Mastra는 프로덕션 사용에 충분히 안정적인가요?
 
@@ -122,4 +122,4 @@ Mastra는 24,329개의 GitHub 스타와 2024년 8월부터의 활발한 개발�
 
 ## 시작하기
 
-OpenLegion은 무료로 시도할 수 있습니다. [app.openlegion.ai에서 시작하기](https://app.openlegion.ai) 또는 [플랫폼 문서 읽기](https://docs.openlegion.ai). TypeScript 프레임워크를 평가 중이신가요? [OpenLegion vs LangGraph — 보안 아키텍처와 CVE 이력 비교](/comparison/langgraph)를 확인하세요.
+[OpenLegion App](/app) | [Platform 빠른 시작 가이드](https://platform.openlegion.ai/docs/quickstart) | [OpenLegion vs LangGraph — 보안 아키텍처와 CVE 이력 비교](/comparison/langgraph)

@@ -51,7 +51,7 @@ NanoClaw และ OpenLegion เป็น framework สองตัวในพ
 | **Multi-agent** | ทีมพร้อมสิทธิ์รายเอเจนต์ | Agent Swarm (ทีม Claude Code) |
 | **โมเดลการปรับแต่ง** | ตั้งค่าในแอป | "Skills over Features" — AI rewrite ซอร์ส |
 | **ดาว GitHub** | ไม่ได้เผยแพร่ | ~7,200 |
-| **ใบอนุญาต** | เอนจิน: PolyForm Perimeter License 1.0.1 | MIT |
+| **ใบอนุญาต** | เอนจิน V1 ที่เก็บเข้าคลังแล้ว (PolyForm Perimeter 1.0.1) | MIT |
 | **CVE ที่ทราบ** | ไม่มีที่เปิดเผย | 0 |
 
 ## เลือก NanoClaw ถ้า...
@@ -130,7 +130,7 @@ OpenLegion สร้างโครงสร้างพื้นฐานโป
 
 **NanoClaw** ต้องการ Node.js และ Apple Container (macOS) หรือ Docker (Linux) การตั้งค่าเป็นเชิงโต้ตอบ — คุณตั้งค่าผ่าน conversation ของ Claude Code แทนการแก้ไขไฟล์ config Self-host เป็นตัวเลือกเดียว; ไม่มีบริการที่โฮสต์
 
-**OpenLegion** ไม่มีเวอร์ชัน self-host และไม่มีอะไรให้คุณติดตั้ง แพลตฟอร์มที่โฮสต์เปิดใช้งานแล้วและไม่ต้องการสิ่งเหล่านั้นเลย: เข้าสู่ระบบด้วย Google เริ่มต้นฟรีด้วย 1,000 เครดิตโดยไม่ต้องใช้บัตร หรืออัปเกรดเป็น Pro ที่ $29/เดือน ไม่มีรันไทม์หรือเซิร์ฟเวอร์ของคุณเองให้ดูแล
+**OpenLegion** ไม่มีเวอร์ชัน self-host และไม่มีอะไรให้คุณติดตั้ง [OpenLegion App](/app) เปิดให้ใช้งานตามคำเชิญ OpenLegion แจ้งราคาของ [Platform](/pricing) ให้พาร์ตเนอร์ที่สนใจโดยตรง
 
 ## เหมาะกับใคร
 
@@ -151,7 +151,7 @@ OpenLegion ถามว่า: การทำงานในโปรดัก�
 ## CTA
 
 **ต้องการสแต็กโปรดักชันเต็มบนการรันที่แยกไว้หรือไม่**
-[เริ่มต้นใช้งาน](https://app.openlegion.ai) | [อ่านเอกสาร](https://docs.openlegion.ai) | [ดูการเปรียบเทียบทั้งหมด](/comparison)
+[อ่านคู่มือเริ่มต้นใช้งาน Platform](https://platform.openlegion.ai/docs/quickstart) | [เอกสารของเอนจิน V1 ที่เก็บเข้าคลังแล้ว](https://docs.openlegion.ai) | [ดูการเปรียบเทียบทั้งหมด](/comparison)
 
 ---
 

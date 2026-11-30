@@ -106,7 +106,7 @@ Esta distinción tiene implicaciones directas en seguridad. En un pipeline fijo,
 
 Los resultados de herramientas son el principal vector de inyección en los flujos de trabajo agentivos. OWASP LLM02 (Inyección de prompt) es el principal riesgo para las aplicaciones LLM en el Top 10 de 2025. Para los flujos de trabajo agentivos, el riesgo se amplifica porque los agentes tienen acceso a herramientas, por lo que una instrucción inyectada puede causar acciones en el mundo real.
 
-OpenLegion trata actuar sobre contenido no confiable como uno de los tres muros donde el trabajo se detiene para la aprobación del propietario, más una ejecución en sandbox para acotar el radio de impacto de cualquier inyección exitosa.
+Las herramientas y las políticas de la plantilla determinan qué acciones requieren aprobación.
 
 ### Amenaza 2: Amplificación de llamadas a herramientas
 

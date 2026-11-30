@@ -26,7 +26,7 @@ related:
 
 Most teams start with a framework. They string together LangGraph nodes or CrewAI crews, get a demo working, and then hit a wall: who manages the containers? Where do the API keys go? What stops a rogue agent from burning $500 in tokens overnight?
 
-An **AI agent platform** answers those questions before you write your first agent. OpenLegion is a managed AI agent platform that ships sandboxed task runs, vault-held credentials, per-agent credit budgets, and goal-and-task coordination (goals → tasks → agents) — all enabled by default. It is a hosted web app: sign in with Google and start. There is nothing to install.
+An **AI agent platform** answers those questions before you write your first agent. OpenLegion is a managed AI agent platform that ships sandboxed task runs, vault-held credentials, per-agent credit budgets, and goal-and-task coordination (goals → tasks → agents) — all enabled by default. It is a hosted web app: sign in with an invited Google account and start. There is nothing to install.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -38,7 +38,7 @@ An **AI agent platform** answers those questions before you write your first age
 - **Platform, not framework** — OpenLegion manages runs, credentials, budgets, and approvals. You manage agent logic.
 - **Vault-held credentials** — Credentials are injected outside the model, which only ever holds a handle. Agents never see raw keys.
 - **A sandboxed run per task** — Each task runs on demand and then stops, so there is no long-lived agent process to compromise, and code the agent writes runs with no network access by default.
-- **Per-agent budget enforcement** — Every agent carries its own credit budget, metered at $0.001 a credit, with automatic hard cutoff. No surprise bills.
+- **Per-agent budget enforcement** — Every agent carries its own credit budget, metered in credits, with automatic hard cutoff. No surprise bills.
 - **Model presets** — Choose Smartest, Smart or Normal per agent or per workspace. You never wire up a provider or rotate a key.
 - **Auditable goal-and-task coordination** — Work is organised goals → tasks → agents, with an assistant that creates the teammates it needs. No "CEO agent" making opaque decisions.
 - **Built-in tool set** — Web search and fetch, files, long-term memory, schedules, sandboxed code execution, and shareable deliverables. Available to every agent.
@@ -50,7 +50,7 @@ The distinction between AI agent frameworks and AI agent platforms matters most 
 
 **Self-hosted frameworks** (LangGraph, CrewAI, AutoGen) give you maximum control. You own the infrastructure. You configure the containers. You build the credential pipeline. This works when your team has dedicated DevOps capacity and existing infrastructure that agents need to integrate with deeply.
 
-**Managed AI agent platforms** handle the operational layer so your team focuses on agent logic. OpenLegion sits here — but with a critical difference: the engine underneath it is published source-available under PolyForm Perimeter License 1.0.1. You get platform-grade operations (run isolation, vaulting, budget controls) without a black box beneath them.
+**Managed AI agent platforms** handle the operational layer so your team focuses on agent logic. The archived V1 engine is available under the PolyForm Perimeter License 1.0.1. OpenLegion runs the current App and Platform as hosted services.
 
 The question isn't which is "better." It's whether your team should spend engineering hours on agent security infrastructure or on the agents themselves.
 
@@ -72,7 +72,7 @@ The question isn't which is "better." It's whether your team should spend engine
 
 Most managed AI platforms make model choice your problem: pick a provider, wire up a key, rotate it, re-tune when it moves. This creates two problems: cost opacity and provider lock-in.
 
-OpenLegion takes a different approach. Models are chosen by preset — Smartest, Smart or Normal — per agent or per workspace, so there is no provider to wire up and no key to rotate. Work is metered in credits at $0.001 each, and the exact cost of every task is visible in the app.
+OpenLegion takes a different approach. Models are chosen by preset — Smartest, Smart or Normal — per agent or per workspace, so there is no provider to wire up and no key to rotate. Work is metered in credits, and the exact cost of every task is visible in the app.
 
 This matters for three reasons:
 
@@ -90,7 +90,7 @@ You're shipping an agent-powered product and need it secure from day one. OpenLe
 
 ### Startup teams shipping fast
 
-Your team is 2–10 engineers. You need agents in production this sprint, not next quarter. There is no install: OpenLegion is a hosted web app, and you sign in with Google. Free is $0 with 1,000 one-time credits and no card, so your first agent is working minutes after you sign up.
+OpenLegion shares Platform pricing with prospective partners. [Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart).
 
 ### Enterprise security teams
 
@@ -102,10 +102,10 @@ You need request tracing and workflow observability, credential isolation that s
 |---|---|---|
 | **Agent runtime** | You configure Docker, manage images, handle networking | Agents are durable records, not servers; each task runs on demand in a sandbox and then stops |
 | **Credential management** | Environment variables or custom vault integration | Vault-held credentials injected outside the model — agents never see raw keys |
-| **Cost controls** | Manual tracking, no hard limits | Per-agent credit budgets at $0.001 a credit, with automatic cutoff |
+| **Cost controls** | Manual tracking, no hard limits | Per-agent credit budgets, with automatic cutoff |
 | **Orchestration** | Code your own routing logic or use LLM-based routing | goal-and-task coordination (goals → tasks → agents) — auditable |
 | **Observability** | Integrate LangSmith, Datadog, or custom logging | Built-in dashboard with live streaming, cost charts, request traces |
-| **Multi-channel deployment** | Build integrations per channel | Web chat on every plan, Telegram and webhooks from Pro, Slack and inbound email on Team and above |
+| **Multi-channel deployment** | Build integrations per channel | Web chat in the App |
 | **Browser automation** | Configure Playwright/Puppeteer, manage Chrome instances | Not offered at launch — agents read the live web with built-in search and fetch instead |
 | **Tool extensibility** | Build custom integrations or use LangChain tools | Built in — web search and fetch, files, memory, schedules, sandboxed code execution, shareable deliverables |
 | **Agent memory** | Build custom RAG or state management | Persistent vector memory per agent with auto context management |
@@ -135,7 +135,7 @@ OpenLegion separates every workspace into four trust boundaries plus an owner-de
 
 **The policy engine (trusted).** One layer checks every action as an intent before it happens and records it as a receipt the owner can read: tool call, delegation, approval, cost. It holds the shared record of goals and tasks, the credential vault, the permission matrix and each agent's credit budget. This is the brain — and it's the only component that touches your credentials.
 
-**Owner-or-admin decisions.** Work stops for an approval at three walls only: reaching a third party on your behalf, deleting data, and acting on untrusted content. The decision is made in the app by an owner or an admin, never by an agent.
+Tools and template policies determine which actions need approval. An authorized user reviews the held action in the workspace.
 
 **Internal-only control plane.** The most-restricted tier: administrative operations such as creating agents, granting tool permissions and changing plans, reached through one admin API that is scoped to a single workspace.
 
@@ -144,17 +144,17 @@ This architecture means [AI agent orchestration](/learn/ai-agent-orchestration) 
 ## Getting Started
 
 ```text
-1. Sign in with Google at app.openlegion.ai — there is nothing to install.
+1. Access to OpenLegion App is by invitation.
 2. Tell the assistant what you want done; it creates the agents it needs.
 3. Approve the first action that reaches a third party, then read the receipts.
 ```
 
-Free is $0 with 1,000 one-time credits and no card. Pro is $29/month with 10,000.
+Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners.
 
 ## CTA
 
 **Ready to deploy secure agents?**
-[Get Started](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai)
 
 ---
 
@@ -176,11 +176,11 @@ An enterprise AI agent platform adds governance, compliance, and security contro
 
 ### Can I host AI agents with my own API keys?
 
-No, and you don't need to. Model access is included: choose a preset — Smartest, Smart or Normal — per agent or per workspace, and OpenLegion handles the provider. Work is metered in credits at $0.001 each, so you see the exact cost of every task. Free is $0 with 1,000 one-time credits and no card.
+No, and you don't need to. Model access is included: choose a preset — Smartest, Smart or Normal — per agent or per workspace, and OpenLegion handles the provider. The Platform meters usage in credits and supports spending caps per customer workspace.
 
 ### Managed vs self-hosted AI agents: what's the difference?
 
-Managed AI agent platforms handle provisioning, credential vaulting, cost controls, and observability for you. Self-hosted means you deploy a framework (LangGraph, CrewAI, AutoGen) on your own infrastructure and build these operational layers yourself. Managed is faster to production and requires less DevOps investment. Self-hosted gives maximum infrastructure control. OpenLegion is managed: you sign in with Google and start, and the engine underneath is published source-available under PolyForm Perimeter License 1.0.1.
+Managed AI agent platforms handle provisioning, credential vaulting, cost controls, and observability for you. Self-hosted means you deploy a framework (LangGraph, CrewAI, AutoGen) on your own infrastructure and build these operational layers yourself. Managed is faster to production and requires less DevOps investment. Self-hosted gives maximum infrastructure control. The archived V1 engine is available under the PolyForm Perimeter License 1.0.1. OpenLegion runs the current App and Platform as hosted services.
 
 ### How does OpenLegion compare to other AI agent platforms?
 
@@ -188,11 +188,11 @@ OpenLegion differentiates on security-first architecture. Based on public docume
 
 ### What license does OpenLegion use?
 
-The OpenLegion engine is published source-available under the PolyForm Perimeter License 1.0.1 on [GitHub](https://github.com/openlegion-ai/openlegion). The hosted platform is proprietary, and it is where teams run agents without managing any infrastructure themselves.
+The archived V1 engine is available on [GitHub](https://github.com/openlegion-ai/openlegion) under the PolyForm Perimeter License 1.0.1. OpenLegion runs the current App and Platform as hosted services.
 
 ### How quickly can I deploy my first agent?
 
-Minutes, with nothing to install. Sign in with Google, tell the assistant what you want done, and it creates the agents it needs. Free is $0 with 1,000 one-time credits and no card, so nothing stands between signing in and your first task.
+Access to [OpenLegion App](/app) is by invitation. Ask the Assistant for a draft in chat, then review the file it delivers.
 
 ---
 

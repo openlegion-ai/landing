@@ -94,7 +94,7 @@ OpenLegion applique l'isolation des identifiants au niveau de l'orchestration. C
 
 Dans un workflow multi-agent, les coûts en jetons se distribuent de manière inégale. Un agent Research peut consommer 10 fois plus de jetons qu'un agent Formatting. Sans budgets par agent, vous ne pouvez fixer qu'une limite globale — ce qui signifie qu'un agent bavard peut affamer les autres.
 
-OpenLegion suit la dépense par agent en temps réel, mesurée en crédits à $0,001 l'unité. Lorsqu'un agent épuise son budget, la plateforme arrête cet agent spécifique et reroute ou met en pause le workflow — sans tuer tout le pipeline. C'est de la logique d'orchestration, pas seulement de la surveillance.
+OpenLegion suit la dépense par agent en temps réel, mesurée en crédits. Lorsqu'un agent épuise son budget, la plateforme arrête cet agent spécifique et reroute ou met en pause le workflow — sans tuer tout le pipeline. C'est de la logique d'orchestration, pas seulement de la surveillance.
 
 ### Application des autorisations à travers la flotte
 

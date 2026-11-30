@@ -51,9 +51,9 @@ OpenLegion — security-first [AI-агентный фреймворк](/learn/ai
 | **БД** | Запускать нечего — управляется платформой | PostgreSQL + pgvector (внешний) |
 | **Интеграция** | Встроена | Python SDK + REST API (drop-in для любого фреймворка) |
 | **LLM-провайдеры** | Пресеты Smartest, Smart и Normal | OpenAI, Anthropic, Gemini (для операций памяти) |
-| **Цены** | Бесплатно $0, Pro $29/мес, Team $99/мес | Бесплатно (30 вызовов), Pro (600 вызовов), Enterprise |
+| **Цены** | Доступ к [OpenLegion App](/app) предоставляется по приглашению. OpenLegion сообщает тарифы [Platform](/pricing) потенциальным партнёрам напрямую. | Бесплатно (30 вызовов), Pro (600 вызовов), Enterprise |
 | **GitHub-звёзды** | Pre-release | ~7,200–10,500 |
-| **Лицензия** | PolyForm Perimeter 1.0.1 (движок) | AGPL-3.0 (server) |
+| **Лицензия** | Архивный движок V1 (PolyForm Perimeter 1.0.1) | AGPL-3.0 (server) |
 | **Benchmark** | N/A | 92.09% точности на Locomo benchmark |
 
 ## Выбирайте MemU, если...
@@ -155,7 +155,7 @@ OpenLegion интегрирует память в свою security-модель
 ## CTA
 
 **Полноценная агентная инфраструктура с интегрированной безопасностью и памятью.**
-[Начать](https://app.openlegion.ai) | [Документация](https://docs.openlegion.ai) | [Все сравнения](/comparison)
+[Руководство по быстрому старту с Platform](https://platform.openlegion.ai/docs/quickstart) | [Документация движка V1 (архив)](https://docs.openlegion.ai) | [Все сравнения](/comparison)
 
 ---
 

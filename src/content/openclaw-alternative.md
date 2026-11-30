@@ -27,7 +27,7 @@ related:
 
 If you're searching for an **OpenClaw alternative**, you've likely hit one of a few friction points: the Docker socket requirement grants too much host access for your security posture, you need credential isolation that goes beyond in-process secret masking, you want per-agent cost controls to prevent runaway spending, or you need multi-agent fleet orchestration rather than a single coding agent.
 
-OpenLegion is a hosted [AI agent framework](/learn/ai-agent-platform) built for teams that need production-grade security and governance. Sign in with Google — there is nothing to install. Models are chosen by preset: Smartest, Smart or Normal.
+OpenLegion is a hosted [AI agent framework](/learn/ai-agent-platform) built for teams that need production-grade security and governance. Sign in with an invited Google account — there is nothing to install. Models are chosen by preset: Smartest, Smart or Normal.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -40,7 +40,7 @@ OpenLegion is a hosted [AI agent framework](/learn/ai-agent-platform) built for 
 - **Vault-held credentials** — Credentials live in a vault and the model only ever holds a handle. Agents never see raw keys; the credential is injected outside the model.
 - **Per-agent budget controls** — Every agent carries its own credit budget with a hard cutoff. No surprise bills.
 - **Goal-and-task coordination** — Goals → tasks → agents, with an assistant that creates the teammates it needs and delegates to them.
-- **Multi-channel** — Web chat on every plan, Telegram and webhooks from Pro, Slack and inbound email on Team and above. Agents work where you already do.
+- **Web chat in the App** — An invited App user can assign work to the Assistant and review files in chat.
 - **Nothing to run** — A hosted web app. No Redis, no Kubernetes, no servers of your own.
 
 ## Quick Comparison
@@ -68,22 +68,22 @@ For a deeper breakdown of architecture differences, see our full [OpenLegion vs 
 
 **Teams burning budget on agent loops** need hard limits. Without built-in cost controls, a recursive loop or misconfigured agent can consume hundreds of dollars before manual intervention. OpenLegion's per-agent budget controls enforce limits at the [orchestration layer](/learn/ai-agent-orchestration) with automatic cutoff.
 
-**Teams deploying to customer-facing channels** need more than one surface. OpenLegion puts agents in web chat on every plan, Telegram and webhooks from Pro, and Slack and inbound email on Team and above.
+An invited App user can assign work to the Assistant and review files in chat.
 
 ## Getting Started
 
 ```text
-1. Open the app and sign in with Google.
-2. Tell the assistant what you want done.
-3. Start free with 1,000 credits, no card.
+1. Open the app and sign in with an invited Google account.
+2. Tell the Assistant what you need.
+3. Review the file it delivers in chat.
 ```
 
-Three steps, and the first agent is working in about a minute. No runtime, no containers, no infrastructure of your own.
+An invited App user can assign work to the Assistant and review files in chat.
 
 ## CTA
 
 **Ready for a secure OpenClaw alternative?**
-[Get Started](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai)
+[See the App walkthrough](/app) | [V1 engine documentation (archived)](https://docs.openlegion.ai)
 
 ---
 
@@ -105,11 +105,11 @@ Use OpenClaw if you need a specialized AI coding agent, want the largest open-so
 
 ### Does OpenLegion require my LLM API keys?
 
-No. Models come with the platform and are chosen by preset — Smartest, Smart or Normal — per agent or per workspace, so there are no provider keys to bring. Work is metered in credits at $0.001 each and the exact cost of each task is visible. Credentials you connect live in a vault and are injected outside the model, which only ever holds a handle. Agents never see raw keys.
+No. Models come with the platform and are chosen by preset — Smartest, Smart or Normal — per agent or per workspace, so there are no provider keys to bring. Work is metered in credits and the exact cost of each task is visible. Credentials you connect live in a vault and are injected outside the model, which only ever holds a handle. Agents never see raw keys.
 
 ### Can I self-host instead of using hosted OpenLegion?
 
-Not at launch. OpenLegion is a hosted web app: sign in with Google and start — there is nothing to install. The separately published engine is source-available under the PolyForm Perimeter License 1.0.1, but the hosted platform is proprietary and has no self-hosted edition. No Redis, no Kubernetes, no infrastructure of your own to run. Free is $0 with 1,000 one-time credits and no card.
+The archived V1 engine is available under the PolyForm Perimeter License 1.0.1. OpenLegion runs the current App and Platform as hosted services. Access to OpenLegion App is by invitation.
 
 ### How hard is it to migrate from OpenClaw to OpenLegion?
 

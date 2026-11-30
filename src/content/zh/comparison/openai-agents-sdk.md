@@ -50,9 +50,9 @@ OpenLegion 是一个托管的、安全优先的 [AI 智能体平台](/learn/ai-a
 | **多智能体** | 原生团队委派（助手创建队友并向其委派） | 智能体之间的 handoffs、agent-as-tool |
 | **LLM 支持** | 最智能、智能与普通三档预设 | 通过 LiteLLM 支持 100+（托管工具仅限 OpenAI） |
 | **追踪** | 内置仪表板，含实时流和成本图表 | 内置追踪 UI，零配置，免费 |
-| **依赖** | 无 —— 用 Google 登录即可 | openai Python 包 |
+| **依赖** | 无 —— 用 已获邀请的 Google 账号 登录即可 | openai Python 包 |
 | **GitHub 星标** | 未公布 | ~19,200 |
-| **许可证** | 引擎：PolyForm Perimeter License 1.0.1 | MIT |
+| **许可证** | 已归档的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT |
 | **最适合** | 需要安全优先治理的生产团队 | 使用 OpenAI 模型的快速开发 |
 
 ## 架构差异
@@ -91,7 +91,7 @@ OpenLegion 把统一的策略引擎放在每个动作之前，每个任务按需
 
 **你需要目标与任务协调（目标 → 任务 → 智能体）。** SDK 使用 LLM 驱动的 handoffs。OpenLegion 的目标与任务在任何智能体运行前就定义了精确的执行路径。
 
-工作按积分计量，每积分 $0.001，每个任务的确切成本都可见。
+工作按积分计量，每个任务的确切成本都可见。
 
 ## 诚实的取舍
 
@@ -104,7 +104,7 @@ OpenAI Agents SDK 拥有简洁性、开发者体验和 OpenAI 模型集成。Ope
 ## CTA
 
 **为你的智能体团队提供生产级安全？**
-[立即开始](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai)
+[阅读 Platform 快速入门指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文档（已归档）](https://docs.openlegion.ai)
 
 ---
 
@@ -126,7 +126,7 @@ OpenAI Agents SDK（约 19,200 星）是一个用于多智能体工作流的轻�
 
 ### OpenAI SDK 与 OpenLegion 的成本对比如何？
 
-SDK 免费（MIT）。API 成本遵循标准 OpenAI 定价。托管工具增加成本：web search 每 1,000 次查询 $25-30，file search 每 1,000 次查询 $2.50。无内置支出限额。OpenLegion 强制单智能体硬性预算截止，并按每积分 $0.001 计量工作。
+SDK 免费（MIT）。API 成本遵循标准 OpenAI 定价。托管工具增加成本：web search 每 1,000 次查询 $25-30，file search 每 1,000 次查询 $2.50。无内置支出限额。OpenLegion 强制单智能体硬性预算截止，并按积分计量工作。
 
 ### 我能在 OpenLegion 中使用 OpenAI 模型吗？
 

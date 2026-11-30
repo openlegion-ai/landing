@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { WAITLIST_URL } from "@/lib/constants";
 import { trackCtaClick } from "@/lib/analytics";
 import { IconArrow } from "@/components/site/icons";
@@ -10,6 +10,7 @@ export const LAUNCH_BANNER_HEIGHT_PX = 36;
 
 /** The private-beta band across the top of every page. */
 export function LaunchPricingBand() {
+  const locale = useLocale();
   const t = useTranslations("site.band");
   return (
     <div className="w-full border-b border-[var(--line)] bg-black">
@@ -21,7 +22,7 @@ export function LaunchPricingBand() {
         </span>
         <a
           href={WAITLIST_URL}
-          onClick={() => trackCtaClick({ location: "band" })}
+          onClick={() => trackCtaClick({ location: "band", product: "platform", destination: "access", locale })}
           className="group inline-flex shrink-0 items-center gap-1 font-semibold text-[var(--fg)] hover:text-[var(--blue-ink)]"
         >
           {t("cta")}

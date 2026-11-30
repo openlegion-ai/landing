@@ -50,10 +50,10 @@ OpenLegion เป็น [แพลตฟอร์ม AI agent](/learn/ai-agent-p
 | **การจัดวง** | การประสานงานแบบเป้าหมายและงาน (เป้าหมาย → งาน → เอเจนต์) | Model-driven (LLM ตัดสินใจลำดับเครื่องมือและ flow) |
 | **Multi-agent** | ผู้ช่วยที่สร้างเพื่อนร่วมทีมที่ต้องการและมอบหมายงานให้ | agent-as-tool, handoff, swarm, graph |
 | **รองรับ LLM** | พรีเซ็ตโมเดล Smartest, Smart และ Normal | Bedrock, Anthropic, OpenAI, Gemini, Llama, Ollama, LiteLLM, llama.cpp |
-| **การดีพลอย** | เว็บแอปที่โฮสต์ให้; เข้าสู่ระบบด้วย Google | AgentCore Runtime (Lambda, Fargate, EC2) หรือ self-host |
+| **การดีพลอย** | เว็บแอปที่โฮสต์ให้; เข้าสู่ระบบด้วย บัญชี Google ที่ได้รับเชิญ | AgentCore Runtime (Lambda, Fargate, EC2) หรือ self-host |
 | **Dependency** | ไม่มี; ไม่ต้องติดตั้งอะไร | แพ็กเกจ strands-agents + บริการ AWS ที่เลือกได้ |
 | **ดาว GitHub** | เอนจินเผยแพร่แบบ source-available | ~5,100 |
-| **ใบอนุญาต** | เอนจิน PolyForm Perimeter 1.0.1; แพลตฟอร์มเป็นกรรมสิทธิ์ | Apache 2.0 |
+| **ใบอนุญาต** | เอนจิน V1 ที่เก็บเข้าคลังแล้ว (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **เหมาะสำหรับ** | ทีมโปรดักชันที่ต้องการการกำกับดูแลที่เน้นความปลอดภัย | ทีม AWS ที่ต้องการเอเจนต์ model-driven พร้อมการดีพลอย serverless |
 
 ## ความแตกต่างทางสถาปัตยกรรม
@@ -86,7 +86,7 @@ OpenLegion วาง policy engine เดียวไว้หน้าทุก
 
 ## เมื่อใดควรเลือก OpenLegion
 
-**คุณไม่อยากติดตั้งอะไรเลย** Strands ทำงานนอก AWS ได้แต่เสีย AgentCore, IAM และโครงสร้างพื้นฐานแบบจัดการให้ OpenLegion เป็นเว็บแอปที่โฮสต์ให้: เข้าสู่ระบบด้วย Google แล้วเริ่มได้เลย
+**คุณไม่อยากติดตั้งอะไรเลย** Strands ทำงานนอก AWS ได้แต่เสีย AgentCore, IAM และโครงสร้างพื้นฐานแบบจัดการให้ OpenLegion เป็นเว็บแอปที่โฮสต์ให้: เข้าสู่ระบบด้วย บัญชี Google ที่ได้รับเชิญ แล้วเริ่มได้เลย
 
 **คุณต้องการบันทึกที่ตรวจสอบได้ว่าอะไรรันไปบ้าง** แนวทาง model-driven ของ Strands หมายความว่า LLM ตัดสินใจ flow การเรียกใช้งานที่รันไทม์ สิ่งนี้ทำให้การตรวจสอบแบบ static ยาก OpenLegion บันทึกทุกการเรียกเครื่องมือ การมอบหมาย และการอนุมัติเป็นใบเสร็จที่เจ้าของอ่านได้
 
@@ -109,7 +109,7 @@ AWS Strands มีการผสาน AWS ความยืดหยุ่น
 ## CTA
 
 **ต้องการความปลอดภัยระดับโปรดักชันสำหรับทีมเอเจนต์ของคุณหรือไม่**
-[เริ่มต้นใช้งาน](https://app.openlegion.ai) | [อ่านเอกสาร](https://docs.openlegion.ai)
+[อ่านคู่มือเริ่มต้นใช้งาน Platform](https://platform.openlegion.ai/docs/quickstart) | [เอกสารของเอนจิน V1 ที่เก็บเข้าคลังแล้ว](https://docs.openlegion.ai)
 
 ---
 
@@ -139,7 +139,7 @@ AWS Strands Agents SDK ขับเคลื่อน Amazon Q Developer แล�
 
 ### ราคา Strands เทียบกับ OpenLegion อย่างไร
 
-Strands ฟรี (Apache 2.0) ค่าบริการ AWS ใช้: ราคา Bedrock ต่อ token, compute AgentCore Runtime, โครงสร้างพื้นฐาน Lambda/Fargate/EC2 เอนจินของ OpenLegion เปิดเผยซอร์สโค้ด (PolyForm Perimeter License 1.0.1); แพลตฟอร์มที่โฮสต์ให้เริ่มต้นฟรีด้วย 1,000 เครดิต แล้ว $29/เดือนสำหรับ Pro
+Strands ฟรี (Apache 2.0) ค่าบริการ AWS ใช้: ราคา Bedrock ต่อ token, compute AgentCore Runtime, โครงสร้างพื้นฐาน Lambda/Fargate/EC2 ซอร์สโค้ดของเอนจิน V1 ที่เก็บเข้าคลังแล้วอยู่ภายใต้ PolyForm Perimeter License 1.0.1 ส่วน App และ Platform รุ่นปัจจุบันโฮสต์โดย OpenLegion [OpenLegion App](/app) เปิดให้ใช้งานตามคำเชิญ OpenLegion แจ้งราคาของ [Platform](/pricing) ให้พาร์ตเนอร์ที่สนใจโดยตรง
 
 ---
 

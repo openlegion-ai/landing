@@ -60,7 +60,7 @@ Os modelos são escolhidos por preset — Smartest, Smart ou Normal — por agen
 
 **Quão comum.** Injeção de prompt aparece em mais de 73% dos deploys de IA em produção avaliados durante auditorias de segurança. A OpenAI declarou em dezembro de 2025 que injeção de prompt "provavelmente nunca será totalmente resolvida". A OWASP a classifica como a vulnerabilidade #1 para aplicações LLM. Incidentes reais incluem um agente de navegador que foi enganado para roubar credenciais em 150 segundos via instruções escondidas em uma página web, e sistemas RAG corporativos onde conteúdo malicioso em documentos públicos fez agentes vazarem dados proprietários.
 
-**Como o OpenLegion mitiga.** OpenLegion aplica defesa em profundidade em várias camadas. A sanitização Unicode remove caracteres invisíveis (bidi overrides, tag characters, caracteres de largura zero) antes do conteúdo chegar ao contexto do LLM — esses caracteres são comumente usados para esconder instruções injetadas. Validação de entrada evita path traversal e impõe avaliação segura de condições. Agir sobre conteúdo não confiável é uma das três barreiras em que o trabalho para para a aprovação do dono, o que limita o raio de impacto: um agente injetado só pode agir dentro das suas próprias permissões escopadas. Não pode acessar dados de outros agentes, o cofre de credenciais ou o sistema host.
+**Como o OpenLegion mitiga.** OpenLegion aplica defesa em profundidade em várias camadas. A sanitização Unicode remove caracteres invisíveis (bidi overrides, tag characters, caracteres de largura zero) antes do conteúdo chegar ao contexto do LLM — esses caracteres são comumente usados para esconder instruções injetadas. Validação de entrada evita path traversal e impõe avaliação segura de condições. As ferramentas e as políticas do modelo de agente determinam quais ações exigem aprovação. Não pode acessar dados de outros agentes, o cofre de credenciais ou o sistema host.
 
 Nenhum sistema pode garantir imunidade completa a injeção de prompt. A abordagem do OpenLegion é minimizar a superfície de ataque e conter o dano.
 
@@ -70,7 +70,7 @@ Nenhum sistema pode garantir imunidade completa a injeção de prompt. A abordag
 
 **Quão comum.** Está listado como OWASP LLM10:2025 (Unbounded Consumption). A maioria dos sistemas de billing em nuvem não para cobranças automaticamente quando orçamentos são excedidos — alertas disparam, mas o medidor continua rodando. Relatos da comunidade de usuários do CrewAI e LangGraph descrevem loops queimadores de tokens que consumiram 10x os orçamentos esperados.
 
-**Como o OpenLegion mitiga.** Orçamentos por agente com corte rígido. Cada agente do time tem seu próprio orçamento, e cada unidade de trabalho é um despertar registrado e medido em créditos de US$ 0,001 cada. Quando o limite é atingido, a [camada de orquestração](/learn/ai-agent-orchestration) encerra aquele agente específico. O resto do workflow continua ou pausa graciosamente. Não há "aviso soft" que é ignorado — o corte é imposto no nível da plataforma.
+**Como o OpenLegion mitiga.** Orçamentos por agente com corte rígido. Cada agente do time tem seu próprio orçamento, e cada unidade de trabalho é um despertar registrado e medido em créditos. Quando o limite é atingido, a [camada de orquestração](/learn/ai-agent-orchestration) encerra aquele agente específico. O resto do workflow continua ou pausa graciosamente. Não há "aviso soft" que é ignorado — o corte é imposto no nível da plataforma.
 
 ### Ameaça 4: Exfiltração de dados
 
@@ -102,7 +102,7 @@ O OpenLegion coloca um único motor de políticas na frente de cada ação e sep
 
 **O motor de políticas.** Cada ação é uma intenção verificada antes de acontecer: chamada de ferramenta, delegação, aprovação, custo. É o único componente com acesso ao cofre, injeta credenciais fora do modelo e registra cada ação como um recibo que o dono pode ler.
 
-**Decisões do dono e do administrador.** O trabalho para para uma aprovação em três barreiras apenas: alcançar um terceiro em seu nome, apagar dados e agir sobre conteúdo não confiável. As aprovações são decididas no app por um dono ou administrador, nunca pelo próprio agente.
+As ferramentas e as políticas do modelo de agente determinam quais ações exigem aprovação. As aprovações são decididas no app por um dono ou administrador, nunca pelo próprio agente.
 
 **Isolamento de workspace.** Os agentes, tarefas, memória e recibos de um workspace têm escopo naquele workspace, e as concessões de permissão por agente o estreitam ainda mais. Nada que um agente faça alcança fora das concessões que o dono deu.
 
@@ -141,7 +141,7 @@ Controles de custo não são só governança financeira — são um mecanismo de
 
 A imposição de orçamento do OpenLegion funciona no nível do orquestrador:
 
-- Cada agente tem seu próprio orçamento configurável, medido em créditos de US$ 0,001 cada
+- Cada agente tem seu próprio orçamento configurável, medido em créditos
 - O uso é rastreado em tempo real, e o custo exato de cada tarefa fica visível
 - Quando um agente atinge seu limite, o orquestrador emite um corte rígido — o agente é encerrado
 - O resto do pipeline de workflow continua ou pausa graciosamente
@@ -185,11 +185,11 @@ Isolamento de agente significa rodar cada agente em seu próprio ambiente em san
 
 ### Por que agentes de IA precisam de controles de orçamento / custo?
 
-Agentes autônomos podem entrar em loops recursivos, fazer chamadas excessivas a APIs ou ser manipulados a consumir recursos muito além do necessário. Sem controles de orçamento, um único agente descontrolado pode drenar centenas de dólares em tokens em minutos. Em sistemas multiagente isso compõe — cada agente multiplica o risco. OpenLegion dá a cada agente seu próprio orçamento com corte rígido, medido em créditos de US$ 0,001 cada, impedindo que qualquer agente isolado cause custo ilimitado.
+Agentes autônomos podem entrar em loops recursivos, fazer chamadas excessivas a APIs ou ser manipulados a consumir recursos muito além do necessário. Sem controles de orçamento, um único agente descontrolado pode drenar centenas de dólares em tokens em minutos. Em sistemas multiagente isso compõe — cada agente multiplica o risco. OpenLegion dá a cada agente seu próprio orçamento com corte rígido, medido em créditos, impedindo que qualquer agente isolado cause custo ilimitado.
 
 ### Agentes de IA seguros são possíveis com chaves BYO?
 
-O OpenLegion não usa um modelo BYO (Bring Your Own) de chaves para LLMs — os modelos são escolhidos por preset, Smartest, Smart ou Normal, por agente ou por workspace. As credenciais de serviço que você traz, como tokens OAuth e chaves de API de terceiros, ficam num cofre e são injetadas fora do modelo, que só guarda um handle. Você ainda tem transparência total de custo: cada unidade de trabalho é um despertar registrado e medido em créditos de US$ 0,001 cada, e o custo exato de cada tarefa fica visível.
+O OpenLegion não usa um modelo BYO (Bring Your Own) de chaves para LLMs — os modelos são escolhidos por preset, Smartest, Smart ou Normal, por agente ou por workspace. As credenciais de serviço que você traz, como tokens OAuth e chaves de API de terceiros, ficam num cofre e são injetadas fora do modelo, que só guarda um handle. Você ainda tem transparência total de custo: cada unidade de trabalho é um despertar registrado e medido em créditos, e o custo exato de cada tarefa fica visível.
 
 ### O que é o OWASP Top 10 para agentes de IA?
 

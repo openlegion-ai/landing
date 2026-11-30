@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { useTranslations, useLocale } from "next-intl";
-import { DEMO_URL, DISCORD_URL, DOCS_URL, FOOTER_COLUMNS, GITHUB_URL, TWITTER_URL } from "@/lib/constants";
+import { API_REFERENCE_URL, QUICKSTART_URL, DEMO_URL, DISCORD_URL, DOCS_URL, FOOTER_COLUMNS, GITHUB_URL, TWITTER_URL } from "@/lib/constants";
 import { linkLocaleFor } from "@/lib/markdown";
 import { PreferredSourceButton } from "@/components/preferred-source-button";
 import { CookieSettingsButton } from "@/components/consent-manager";
@@ -14,6 +14,7 @@ export function Footer() {
   const s = useTranslations("site.footer");
   const tc = useTranslations("consent");
   const locale = useLocale();
+  const entry = useTranslations("entry");
 
   // Learn, Comparisons and Legal keep their translated labels: they are the
   // site's internal links to its ranking pages.
@@ -30,10 +31,11 @@ export function Footer() {
     {
       title: s("product"),
       links: [
+        { href: "/app", label: entry("navApp") },
         { href: "/#platform", label: s("productLinks.platform") },
         { href: "/#quickstart", label: s("productLinks.quickstart") },
         { href: "/#controls", label: s("productLinks.controls") },
-        { href: "/pricing", label: s("productLinks.pricing") },
+        { href: "/pricing", label: entry("partnerPricing") },
         { href: "/security", label: s("productLinks.security") },
         { href: "/faq", label: s("productLinks.faq") },
       ],
@@ -43,6 +45,8 @@ export function Footer() {
     {
       title: s("developers"),
       links: [
+        { href: QUICKSTART_URL, label: entry("quickstart"), external: true },
+        { href: API_REFERENCE_URL, label: entry("apiLink"), external: true },
         { href: GITHUB_URL, label: s("developerLinks.v1"), external: true },
         { href: DOCS_URL, label: s("developerLinks.v1docs"), external: true },
         { href: DISCORD_URL, label: s("developerLinks.discord"), external: true },

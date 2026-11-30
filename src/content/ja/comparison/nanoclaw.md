@@ -49,7 +49,7 @@ NanoClawとOpenLegionは、この空間で*両方とも*主要なセキュリテ
 | **マルチエージェント** | エージェント単位の権限を持つチーム | エージェントSwarm（Claude Codeチーム） |
 | **カスタマイズモデル** | アプリ内で設定 | 「Skills over Features」 — AIがソースを書き直す |
 | **GitHubスター** | 非公開 | 約7,200 |
-| **ライセンス** | エンジン：PolyForm Perimeter License 1.0.1 | MIT |
+| **ライセンス** | アーカイブされた V1 エンジン (PolyForm Perimeter 1.0.1) | MIT |
 | **既知のCVE** | 開示なし | 0 |
 
 ## NanoClawを選ぶ場合...
@@ -128,7 +128,7 @@ OpenLegionは同じ隔離基盤の上に本番インフラを構築します：�
 
 **NanoClaw**はNode.jsとApple Container（macOS）またはDocker（Linux）を必要とします。セットアップは対話的 — 設定ファイルを編集するのではなくClaude Code会話を通じて設定します。セルフホストが唯一のオプションで、ホスト型サービスはありません。
 
-**OpenLegion**にはセルフホスト版がなく、インストールするものもありません。ホスト型プラットフォームはすでに稼働しており、それらは一切不要です。Googleでサインインし、1,000クレジット・カード不要で無料で始めるか、月額$29でProを利用できます。自分で運用するランタイムやサーバーはありません。
+**OpenLegion**にはセルフホスト版がなく、インストールするものもありません。[OpenLegion App](/app) は招待制です。OpenLegion [Platform](/pricing) の料金は、提携を検討している企業に個別に案内しています。自分で運用するランタイムやサーバーはありません。
 
 ## 想定ユーザー
 
@@ -149,7 +149,7 @@ OpenLegionは問います：本番の作業は実行の隔離を超えて他に�
 ## CTA
 
 **隔離された実行の上に完全な本番スタックが必要ですか？**
-[今すぐ始める](https://app.openlegion.ai) | [ドキュメントを読む](https://docs.openlegion.ai) | [全比較を見る](/comparison)
+[Platform のクイックスタート](https://platform.openlegion.ai/docs/quickstart) | [V1 エンジンのドキュメント（アーカイブ）](https://docs.openlegion.ai) | [全比較を見る](/comparison)
 
 ---
 

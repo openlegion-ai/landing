@@ -42,7 +42,7 @@ schema_types:
 
 | | OpenLegion | OpenClaw | LangGraph | CrewAI | AutoGen | Semantic Kernel |
 |---|---|---|---|---|---|---|
-| **类型** | 平台 (PolyForm Perimeter License 1.0.1) | 智能体操作系统（开源） | 框架 + 平台 | 框架 + 平台 | 框架 | 企业 SDK |
+| **类型** | 已归档的 V1 引擎 (PolyForm Perimeter 1.0.1) | 智能体操作系统（开源） | 框架 + 平台 | 框架 + 平台 | 框架 | 企业 SDK |
 | **托管** | 托管 Web 应用 —— 无需安装 | 自托管或云端 | 自托管或 LangSmith | 自托管或 CrewAI AMP | 自托管 | 自托管（Azure 集成） |
 | **智能体隔离** | 每个任务一次沙箱化运行（始终开启） | Docker 容器（可选，需要 Docker 套接字） | 无内置 | Docker 仅用于 CodeInterpreter | Docker 用于代码执行 | 无（嵌入式 SDK） |
 | **凭证管理** | 凭证密钥库——在模型之外注入 | Secret Registry + SecretStr 掩码 | 环境变量 | 环境变量 | 环境变量 | Azure Key Vault 集成 |
@@ -51,7 +51,7 @@ schema_types:
 | **主要语言** | 无 —— 在 Web 应用中配置智能体 | Python | Python、JavaScript | Python | Python、.NET | .NET、Python、Java |
 | **LLM 支持** | 最智能、智能与普通三档预设 | 100+ 通过 LiteLLM | 任意通过 LangChain | 任意通过 LiteLLM | 任意通过配置 | Azure OpenAI + 其他 |
 | **GitHub 星标** | ~40 | ~67,300 | ~25,200 | ~33,400 | ~54,400 | ~26,900 |
-| **许可证** | PolyForm Perimeter License 1.0.1 | MIT（核心） | MIT | MIT（核心） | MIT | MIT |
+| **许可证** | 已归档的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT（核心） | MIT | MIT（核心） | MIT | MIT |
 | **最适合** | 安全优先的生产需求 | AI 驱动的软件开发 | 复杂的有状态工作流 | 快速原型、基于角色的团队 | 研究、Microsoft 生态 | .NET 企业、Azure 用户 |
 
 ## 何时选择每个框架
@@ -109,7 +109,7 @@ OpenLegion 是一个较年轻的项目，社区比其他选项小。如果你需
 | 预算执行 | 你自建 | 内置（单智能体） | 未包含 | 未包含 |
 | 可观测性 | 你集成 | 内置仪表板 | 内置（追踪、评估） | 内置（企业版） |
 | 多渠道部署 | 你自建 | 内置（4 个渠道 + webhooks） | 未包含 | 未包含 |
-| 定价 | 免费（+ 基础设施成本） | 免费 $0 · Pro $29/月 · Team $99/月 | 免费-$39/席位/月 + 用量 | 免费-$25/月 + 企业版 |
+| 定价 | 免费（+ 基础设施成本） | [OpenLegion App](/app) 采用邀请制。OpenLegion 会向有意合作的伙伴单独提供 [Platform](/pricing) 报价。 | 免费-$39/席位/月 + 用量 | 免费-$25/月 + 企业版 |
 
 对于正在评估顶级 AI 智能体框架的团队，诚实的回答是：如果安全和治理是你的首要优先级，OpenLegion 是为此量身打造的。如果生态成熟度和社区规模更重要，LangGraph 和 CrewAI 有显著优势。如果你在 Microsoft 生态中，Semantic Kernel（或新的 Microsoft Agent Framework）是自然的选择。
 
@@ -128,7 +128,7 @@ AI 智能体框架格局正在快速演变。几个新进入者正在获得关�
 ## CTA
 
 **需要为你的智能体团队提供生产级安全？**
-[立即开始](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai)
+[阅读 Platform 快速入门指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文档（已归档）](https://docs.openlegion.ai)
 
 ---
 
@@ -150,7 +150,7 @@ AI 智能体框架在五个关键维度上存在差异：编排模型（基于�
 
 ### 开源 vs 托管式 AI 智能体平台：有什么区别？
 
-开源 AI 智能体框架（LangGraph 核心、CrewAI 开源、AutoGen）提供智能体逻辑——你自建基础设施。托管式 [AI 智能体平台](/learn/ai-agent-platform) 增加运维层：容器配置、凭证密钥库、成本追踪、可观测性。OpenLegion 弥合了这一差距：引擎在 PolyForm Perimeter License 1.0.1 下以源码可用方式发布，而托管平台替你运行它。LangSmith 和 CrewAI AMP 是各自开源框架之上的付费托管层。
+开源 AI 智能体框架（LangGraph 核心、CrewAI 开源、AutoGen）提供智能体逻辑——你自建基础设施。托管式 [AI 智能体平台](/learn/ai-agent-platform) 增加运维层：容器配置、凭证密钥库、成本追踪、可观测性。已归档的 V1 引擎源代码采用 PolyForm Perimeter License 1.0.1 许可。当前的 App 和 Platform 均由 OpenLegion 托管。
 
 ### OpenLegion 相比 OpenClaw/LangGraph/CrewAI/AutoGen 处于什么位置？
 

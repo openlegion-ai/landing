@@ -51,9 +51,9 @@ OpenLegion एक security-first [AI एजेंट framework](/learn/ai-agent-
 | **Database** | चलाने को कोई नहीं — प्लेटफ़ॉर्म द्वारा managed | PostgreSQL + pgvector (external) |
 | **Integration** | अंतर्निहित | किसी भी framework में Python SDK + REST API (drop-in) |
 | **LLM providers** | Smartest, Smart और Normal presets | OpenAI, Anthropic, Gemini (memory operations के लिए) |
-| **Pricing** | Free $0, Pro $29/mo, Team $99/mo | Free (30 calls), Pro (600 calls), Enterprise |
+| **Pricing** | [OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। OpenLegion इच्छुक पार्टनर को [Platform](/pricing) की दरें सीधे बताता है। | Free (30 calls), Pro (600 calls), Enterprise |
 | **GitHub stars** | Pre-release | ~7,200-10,500 |
-| **License** | PolyForm Perimeter 1.0.1 (engine) | AGPL-3.0 (server) |
+| **License** | आर्काइव किया गया V1 इंजन (PolyForm Perimeter 1.0.1) | AGPL-3.0 (server) |
 | **Benchmark** | N/A | Locomo benchmark पर 92.09% accuracy |
 
 ## MemU चुनें यदि...
@@ -155,7 +155,7 @@ MemU की memory OpenLegion की अंतर्निहित memory स�
 ## CTA
 
 **Integrated security और memory के साथ Complete एजेंट infrastructure।**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
+[Platform की क्विकस्टार्ट गाइड पढ़ें](https://platform.openlegion.ai/docs/quickstart) | [V1 इंजन के दस्तावेज़ (आर्काइव)](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
 
 ---
 

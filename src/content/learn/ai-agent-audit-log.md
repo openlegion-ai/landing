@@ -164,7 +164,7 @@ For review cadence and escalation rules, see [AI agent governance](/learn/ai-age
 ## Get Started
 
 **Deploy AI agents where every tool call, delegation and approval is recorded as a receipt the owner can read.**
-[Join the waitlist](https://app.openlegion.ai/signin) | [Explore AI Agent Security](/learn/ai-agent-security)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [Explore AI Agent Security](/learn/ai-agent-security)
 
 ---
 

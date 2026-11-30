@@ -61,14 +61,14 @@ Mastra 的 Apache 2.0 许可证仅涵盖核心框架。ee/ 目录包含 Auth 集
 
 | **维度** | **Mastra** | **OpenLegion** |
 |---|---|---|
-| **语言支持** | 仅 TypeScript | 无 —— 智能体在 Web 应用中配置 |
-| **许可证** | Apache 2.0（核心）+ 专有 ee/ | PolyForm Perimeter License 1.0.1（引擎） |
+| **语言支持** | 仅 TypeScript | TypeScript SDK, HTTP API |
+| **许可证** | Apache 2.0（核心）+ 专有 ee/ | 已归档的 V1 引擎 (PolyForm Perimeter 1.0.1) |
 | **GitHub star** | 24,329（2026 年 5 月） | 预发布 |
 | **凭据模型** | 环境变量 — 智能体持有密钥 | 密钥库托管 — 智能体不持有密钥 |
 | **智能体隔离** | 进程级别 | 每个任务一次沙箱化运行 |
 | **RBAC** | 仅专有 ee/ 层 | 每个智能体的工具与密钥库授权（所有用户） |
 | **CVE 记录** | CVE-2025-61685（CVSS 6.5）+ 2 个未关闭 PR | 预发布 |
-| **Auth** | WorkOS AuthKit / better-auth（仅 ee/） | Google 登录；凭据留在密钥库中 |
+| **Auth** | WorkOS AuthKit / better-auth（仅 ee/） | 已获邀请的 Google 账号 登录；凭据留在密钥库中 |
 | **预算控制** | 无 | 每个智能体的积分预算 |
 | **多智能体** | 工作流编排 | 先目标、再任务、再智能体，并带委派 |
 | **未关闭 Issue** | 433（2026 年 5 月 26 日） | 预发布 |
@@ -87,9 +87,9 @@ OpenLegion 的凭证密钥库位于模型之外，处在智能体与它所调用
 
 ## 作为 Mastra 替代方案的 OpenLegion
 
-通过目标、任务与智能体，配合事件唤醒和委派进行多智能体协同。凭据由密钥库在模型之外注入。每个任务一次沙箱化运行。每个智能体一份积分预算，按每积分 $0.001 计量。模型通过预设选择——最智能、智能或普通。
+通过目标、任务与智能体，配合事件唤醒和委派进行多智能体协同。凭据由密钥库在模型之外注入。每个任务一次沙箱化运行。每个智能体一份积分预算，按积分计量。模型通过预设选择——最智能、智能或普通。
 
-**诚实的权衡**：没有任何 SDK 可以导入——OpenLegion 是托管 Web 应用，不是嵌入你自己服务里的库。社区规模小于 Mastra 的 24,329 star。
+OpenLegion Platform 提供 TypeScript SDK `@openlegion/platform` 和适用于其他后端的 HTTP API。工具函数在您自己的服务中运行。社区规模小于 Mastra 的 24,329 star。
 
 [了解 AI 智能体平台超越框架的价值](/learn/ai-agent-platform)。另请参阅 [OpenLegion vs LangGraph](/comparison/langgraph)、[OpenLegion vs CrewAI](/comparison/crewai)、[OpenLegion vs AutoGen](/comparison/autogen)。[2026 年 AI 智能体框架对比](/learn/ai-agent-frameworks)提供全景视图。
 <!-- SCHEMA: FAQPage -->
@@ -114,7 +114,7 @@ Mastra 企业 Auth 堆栈中有两个安全 PR 仍未合并：CVE-2026-42565（C
 
 ### TypeScript 开发者能使用 OpenLegion 吗？
 
-OpenLegion 不是任何语言的 SDK。它是一个托管 Web 应用：用 Google 登录，在浏览器中配置智能体——没有 TypeScript 包可以导入。当安全隔离要求高于语言偏好时，OpenLegion 是合适的选择。
+OpenLegion Platform 提供 TypeScript SDK `@openlegion/platform` 和适用于其他后端的 HTTP API。工具函数在您自己的服务中运行。
 
 ### Mastra 生产环境够稳定吗？
 
@@ -122,4 +122,4 @@ Mastra 拥有24,329 个 GitHub star 和自 2024 年 8 月以来活跃的开发�
 
 ## 开始使用
 
-OpenLegion 免费提供试用。[app.openlegion.ai 注册](https://app.openlegion.ai) 或[阅读平台文档](https://docs.openlegion.ai)。[OpenLegion vs LangGraph — 安全架构与 CVE 历史对比](/comparison/langgraph)。
+[OpenLegion App](/app) | [阅读 Platform 快速入门指南](https://platform.openlegion.ai/docs/quickstart) | [OpenLegion vs LangGraph — 安全架构与 CVE 历史对比](/comparison/langgraph)

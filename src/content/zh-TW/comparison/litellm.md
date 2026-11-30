@@ -123,11 +123,11 @@ LiteLLM聚合所有憑證，創造了已被證明易受CRITICAL SQL注入攻擊�
 
 ### 部署差異是什麼？
 
-LiteLLM在預設Docker映像檔中以root執行，無沙箱或權限分離。OpenLegion是代管網頁應用，沒有任何東西需要部署：以Google登入，每項任務按需在預設無網路存取的沙箱中執行。每個智能體都是持久紀錄，擁有自己的預算、自己的憑證範圍，以及每個動作的收據。
+LiteLLM在預設Docker映像檔中以root執行，無沙箱或權限分離。OpenLegion是代管網頁應用，沒有任何東西需要部署：以獲邀的 Google 帳戶登入，每項任務按需在預設無網路存取的沙箱中執行。每個智能體都是持久紀錄，擁有自己的預算、自己的憑證範圍，以及每個動作的收據。
 
 ### 我可以從LiteLLM遷移到OpenLegion嗎？
 
 是的。沒有提供者設定需要移轉，因為模型是以預設組合挑選 — Smartest、Smart或Normal — 可按智能體或按工作區設定。智能體仍需要的憑證會從集中式資料庫儲存遷移到金庫，模型只持有代號。
 
 **立即試用OpenLegion。**
-[開始使用](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai) | [比較AI智能體安全架構](/learn/ai-agent-security)
+[閱讀 Platform 快速入門指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文件（已封存）](https://docs.openlegion.ai) | [比較AI智能體安全架構](/learn/ai-agent-security)
