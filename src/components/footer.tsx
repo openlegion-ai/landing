@@ -32,7 +32,7 @@ export function Footer() {
       title: s("product"),
       links: [
         { href: "/app", label: entry("navApp") },
-        { href: "/#platform", label: s("productLinks.platform") },
+        { href: "/platform", label: s("productLinks.platform") },
         { href: "/#quickstart", label: s("productLinks.quickstart") },
         { href: "/#controls", label: s("productLinks.controls") },
         { href: "/pricing", label: entry("partnerPricing") },

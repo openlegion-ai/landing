@@ -204,7 +204,7 @@ export default async function LocaleLayout({
         applicationCategory: "DeveloperApplication",
         applicationSubCategory: tSchema("applicationSubCategory"),
         operatingSystem: "Web browser",
-        url: "https://www.openlegion.ai",
+        url: `https://www.openlegion.ai/${locale}/platform`,
         softwareVersion: "2.0",
         description: tSchema("softwareDescription"),
         publisher: { "@id": ORG_ID },

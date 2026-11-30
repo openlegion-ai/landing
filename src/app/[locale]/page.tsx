@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/home/hero";
-import { Controls, HomeFaq, ProductPaths, ReadingAndClose } from "@/components/home/sections";
+import { PlatformStory } from "@/components/home/platform-story";
+import { TeamWork } from "@/components/home/team-work";
+import { HomeFaq, ReadingAndClose } from "@/components/home/sections";
 import { JsonLd } from "@/components/json-ld";
 import { ogLocaleFor } from "@/lib/content-page-helpers";
 import { navPageAlternates, OG_LOCALE_MAP, PRODUCT_COPY_UPDATED, SITE_URL } from "@/lib/seo";
@@ -101,8 +103,8 @@ export default async function Home({ params }: PageProps) {
       <JsonLd data={[webPage, faq]} />
       <main id="main">
         <Hero />
-        <ProductPaths />
-        <Controls />
+        <TeamWork />
+        <PlatformStory />
         <HomeFaq items={faqItems} />
         <ReadingAndClose />
       </main>

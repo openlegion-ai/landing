@@ -84,6 +84,7 @@ function newestContentDate(entries: ReturnType<typeof getAllContentEntries>): Da
 const NAV_PAGES: { path: string; changeFrequency: SitemapEntry["changeFrequency"]; priority: number }[] = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
   { path: "/app", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/platform", changeFrequency: "monthly", priority: 0.9 },
   { path: "/pricing", changeFrequency: "monthly", priority: 0.9 },
   { path: "/faq", changeFrequency: "monthly", priority: 0.8 },
   { path: "/learn", changeFrequency: "weekly", priority: 0.85 },
@@ -99,7 +100,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Product and machine-readable copy can change independently of the article corpus.
   const productMod = new Date(PRODUCT_COPY_UPDATED);
   const derivativeMod = navMod > productMod ? navMod : productMod;
-  const updatedProductPaths = new Set(["/", "/app", "/pricing", "/faq", "/security"]);
+  const updatedProductPaths = new Set(["/", "/app", "/platform", "/pricing", "/faq", "/security"]);
   const navEntries = NAV_PAGES.flatMap(({ path, changeFrequency, priority }) =>
     perLanguage(alternatesForNavPath(path), { changeFrequency, priority }, () => updatedProductPaths.has(path) ? productMod : navMod),
   );

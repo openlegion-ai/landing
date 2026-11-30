@@ -22,7 +22,7 @@ export function Navbar() {
   const menuButton = useRef<HTMLButtonElement>(null);
   const links = [
     { label: entry("navApp"), href: "/app" },
-    { label: entry("navPlatform"), href: "/#platform" },
+    { label: entry("navPlatform"), href: "/platform" },
     { label: s("security"), href: "/security" },
     { label: entry("partnerPricing"), href: "/pricing" },
     { label: s("learn"), href: "/learn" },
@@ -59,7 +59,7 @@ export function Navbar() {
 
   function follow(href: string) {
     setOpen(false);
-    if (href === "/app" || href === "/#platform") {
+    if (href === "/app" || href === "/platform") {
       trackCtaClick({ location: "nav_product", locale, product: href === "/app" ? "app" : "platform", destination: href === "/app" ? "walkthrough" : "overview" });
     }
   }

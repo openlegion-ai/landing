@@ -7,7 +7,7 @@ import { buildBreadcrumbSchema, JsonLd } from "@/components/json-ld";
 import { CtaLink } from "@/components/site/cta-link";
 import { IconArrow, IconLock } from "@/components/site/icons";
 import { Link } from "@/i18n/navigation";
-import { APP_SIGNIN_URL, DEMO_URL, QUICKSTART_URL } from "@/lib/constants";
+import { APP_SIGNIN_URL, DEMO_URL } from "@/lib/constants";
 import { navPageAlternates, OG_LOCALE_MAP, PRODUCT_COPY_UPDATED, SITE_URL } from "@/lib/seo";
 import styles from "./page.module.css";
 
@@ -111,6 +111,9 @@ export default async function TeamAppPage({ params }: PageProps) {
                 <CtaLink href="#research" product="app" destination="walkthrough" location="app_hero" className="btn">
                   {t("walk")} <IconArrow />
                 </CtaLink>
+                <CtaLink href={DEMO_URL} product="app" destination="call" location="app_hero" className="btn btn-secondary">
+                  {nav("bookDemo")}
+                </CtaLink>
                 <a href="#access" className={styles.invitation}>
                   <IconLock /> {t("invite")}
                 </a>
@@ -129,6 +132,17 @@ export default async function TeamAppPage({ params }: PageProps) {
             </div>
           </div>
         </header>
+
+        <section className="hairline" aria-labelledby="team-setup-title">
+          <div className={`wrap ${styles.teamSetup}`}>
+            <div>
+              <h2 id="team-setup-title" className="t-h2">{t("teamHeading")}</h2>
+              <p className="t-lede mt-4">{t("teamBody")}</p>
+            </div>
+            <Image src={`${assetPath}/team-roles.webp`} width={520} height={742}
+              alt={t("rolesAlt")} className={styles.teamRoles} unoptimized />
+          </div>
+        </section>
 
         <section id="research" aria-labelledby="research-title" className={styles.research}>
           <div className={`wrap ${styles.researchSpread}`}>
@@ -178,7 +192,7 @@ export default async function TeamAppPage({ params }: PageProps) {
               <CtaLink href={DEMO_URL} product="app" destination="call" location="app_access" className="btn btn-secondary">
                 {nav("bookDemo")} <IconArrow />
               </CtaLink>
-              <CtaLink href={QUICKSTART_URL} product="platform" destination="quickstart" location="app_access" className="link-arrow">
+              <CtaLink href={`/${locale}/platform`} product="platform" destination="overview" location="app_access" className="link-arrow">
                 {t("build")} <IconArrow />
               </CtaLink>
             </div>

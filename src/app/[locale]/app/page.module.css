@@ -273,3 +273,22 @@
     border-inline-start: 1px solid var(--line-2);
   }
 }
+
+.teamSetup {
+  display: grid;
+  align-items: center;
+  gap: 1rem clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+.teamSetup h2 { max-inline-size: 21ch; }
+.teamSetup p { max-inline-size: 50ch; }
+@media (min-width: 48rem) {
+  .teamSetup { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.teamSetup .teamRoles {
+  justify-self: center;
+  inline-size: min(100%, 17.25rem);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-2);
+}

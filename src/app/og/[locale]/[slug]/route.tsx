@@ -26,6 +26,7 @@ import { OG_RENDERABLE_LOCALES } from "@/lib/content-page-helpers";
 // translation key.
 const STATIC_TITLE_KEYS: Record<string, string> = {
   home: "entry.title",
+  platform: "platformPage.title",
   learn: "metadata.learnTitle",
   pricing: "platformMeta.pricingTitle",
   faq: "platformMeta.faqTitle",

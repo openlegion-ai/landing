@@ -1,0 +1,322 @@
+.section {
+  padding-block: clamp(3.75rem, 8vw, 7.25rem);
+  border-block-start: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  scroll-margin-block-start: 4rem;
+}
+
+.intro {
+  display: grid;
+  align-items: end;
+  gap: 1.15rem;
+  margin-block-end: clamp(1.75rem, 3.8vw, 3.25rem);
+}
+
+.product,
+.fileHead,
+.choice span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.product {
+  margin-block-end: 1rem;
+  color: var(--blue-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.title {
+  max-inline-size: 18ch;
+  font-size: clamp(2.25rem, 1.3rem + 3.25vw, 4rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.053em;
+  text-wrap: balance;
+}
+
+.description {
+  max-inline-size: 39ch;
+  color: var(--fg-2);
+  font-size: clamp(1rem, 0.9rem + 0.38vw, 1.1875rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.bench {
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  scroll-margin-block-start: 5rem;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+  padding: 0.7rem clamp(1rem, 2.5vw, 2rem);
+  border-block-end: 1px solid var(--line-2);
+  background: var(--surface);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem;
+  min-inline-size: 0;
+}
+
+.choice {
+  position: relative;
+  max-inline-size: 100%;
+}
+
+.choice input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice span {
+  min-block-size: 2.75rem;
+  padding: 0.35rem clamp(0.58rem, 1.3vw, 1.05rem);
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  color: var(--fg-2);
+  font-size: 0.875rem;
+  font-weight: 560;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.choice svg { flex: none; }
+.choice:hover span { background: var(--tint-1); color: var(--fg); }
+.choice input:checked + span {
+  border-color: var(--line-2);
+  background: var(--surface-2);
+  color: var(--fg);
+  box-shadow: var(--lift);
+}
+.choice input:checked + span svg { color: var(--blue-ink); }
+.choice input:focus-visible + span { outline: 2px solid var(--blue-2); outline-offset: 2px; }
+
+.example {
+  color: var(--fg-3);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.workflow {
+  display: grid;
+  background: var(--surface);
+}
+
+/* Native selection keeps the entire example usable before hydration and without JS. */
+.bench:has(input:checked) .workflow { display: none; }
+.bench:has(input[value="sales"]:checked) [data-department="sales"],
+.bench:has(input[value="ops"]:checked) [data-department="ops"],
+.bench:has(input[value="research"]:checked) [data-department="research"] { display: grid; }
+
+.request {
+  display: grid;
+  align-content: center;
+  gap: clamp(1.35rem, 3vw, 2.5rem);
+  padding: clamp(1.3rem, 4vw, 3.25rem);
+}
+
+.caption {
+  color: var(--fg-3);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.brief {
+  max-inline-size: 30ch;
+  margin-block-start: 0.6rem;
+  font-size: clamp(1.3rem, 1rem + 0.9vw, 1.8rem);
+  line-height: 1.27;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+
+.steps {
+  display: grid;
+  gap: 0.65rem;
+  margin-block-start: 0.7rem;
+  color: var(--fg-2);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  list-style: none;
+}
+
+.steps li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+}
+
+.steps li + li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.5rem;
+  inset-block-end: calc(100% - 0.2rem);
+  height: 0.8rem;
+  border-inline-start: 1px solid var(--line-3);
+}
+
+.check {
+  position: relative;
+  display: grid;
+  place-content: center;
+  flex: 0 0 1.0625rem;
+  height: 1.0625rem;
+  top: 0.16rem;
+  border: 1px solid color-mix(in srgb, var(--blue) 27%, var(--line));
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--blue-ink);
+}
+
+.check svg { inline-size: 0.63rem; block-size: 0.63rem; }
+
+.tray {
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  padding: clamp(2.1rem, 4.2vw, 3.6rem) clamp(1.3rem, 4.5vw, 4.5rem);
+  overflow: hidden;
+  isolation: isolate;
+  background-color: color-mix(in srgb, var(--blue) 7%, var(--bg-2));
+  background-image: radial-gradient(color-mix(in srgb, var(--blue) 22%, transparent) 0.7px, transparent 0.8px);
+  background-position: center;
+  background-size: 9px 9px;
+}
+
+.folder {
+  --back: color-mix(in srgb, var(--blue) 49%, var(--surface-3));
+  --front: color-mix(in srgb, var(--blue) 32%, var(--surface-3));
+  --folder-tilt: -1.4deg;
+  position: relative;
+  isolation: isolate;
+  inline-size: 100%;
+  max-inline-size: 27rem;
+  padding: 0 5% 1.55rem;
+  border-radius: 0 0 7px 7px;
+  box-shadow: 0 18px 26px -20px color-mix(in srgb, var(--blue-3) 65%, transparent);
+}
+
+.folder::before {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  inset: 14% 0 0;
+  border-radius: 7px;
+  background: var(--back);
+  clip-path: polygon(0 0, 28% 0, 32% 8%, 100% 8%, 100% 100%, 0 100%);
+}
+
+.paper {
+  position: relative;
+  min-inline-size: 0;
+  border: 1px solid var(--line-3);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: 0 6px 12px -5px rgb(0 0 0 / 16%);
+  transform: rotate(var(--folder-tilt));
+  transform-origin: 50% 100%;
+}
+
+.fileHead {
+  padding: 0.75rem clamp(0.95rem, 2vw, 1.5rem);
+  border-block-end: 1px solid var(--line-2);
+  color: var(--fg-3);
+}
+
+.fileHead svg { flex: none; }
+.fileHead .caption { color: var(--fg-2); }
+
+.fileBody { padding: clamp(1rem, 1.9vw, 1.6rem) clamp(0.95rem, 2vw, 1.5rem) 2rem; }
+.fileMark { color: var(--blue-ink); margin-block-end: 0.6rem; }
+
+.fileName {
+  color: var(--fg);
+  font-size: clamp(1.25rem, 0.95rem + 1.15vw, 1.9rem);
+  font-weight: 530;
+  line-height: 1.35;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+.result {
+  max-inline-size: 37ch;
+  margin-block-start: 0.55rem;
+  color: var(--fg-2);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.pocket {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: flex;
+  align-items: end;
+  justify-content: end;
+  block-size: 2.6rem;
+  padding: 0 0.9rem 0.5rem;
+  border-block-end: 1px solid var(--back);
+  border-radius: 0 0 7px 7px;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--front) 85%, var(--surface)), var(--front));
+  color: color-mix(in srgb, var(--fg) 64%, var(--front));
+  clip-path: polygon(0 34%, 66% 34%, 71% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.folder:dir(rtl) { --folder-tilt: 1.4deg; }
+.folder:dir(rtl)::before { transform: scaleX(-1); }
+.folder:dir(rtl) .pocket { clip-path: polygon(0 0, 29% 0, 34% 34%, 100% 34%, 100% 100%, 0 100%); }
+
+.cta { min-block-size: 2.75rem; margin-block-start: 0.8rem; }
+
+@media (min-width: 48rem) {
+  .intro { grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr); gap: 6%; }
+  .description { justify-self: end; }
+  .workflow { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+  .tray { border-inline-start: 1px solid var(--line-2); }
+}
+
+@media (max-width: 47.99rem) {
+  .tray { border-block-start: 1px solid var(--line); }
+  .bar { align-items: start; padding-inline: 0.75rem; }
+  .example { padding-inline: 0.35rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .choice span { transition: background-color 160ms, color 160ms; }
+  .bench:has(input:focus) .brief { animation: brief-in 260ms var(--ease-out) both; }
+  .bench:has(input:focus) .check svg { animation: check-in 260ms var(--ease-out) 70ms both; }
+  .bench:has(input:focus) li + li .check svg { animation-delay: 140ms; }
+  .bench:has(input:focus) .paper { animation: file-in 520ms var(--ease-out) 130ms both; }
+
+  @keyframes brief-in {
+    from { opacity: 0.4; transform: translateY(3px); }
+  }
+  @keyframes check-in {
+    from { opacity: 0; scale: 0.5; }
+  }
+  @keyframes file-in {
+    from { opacity: 0.65; transform: translateY(13px) rotate(0deg); }
+    to { opacity: 1; transform: translateY(0) rotate(var(--folder-tilt)); }
+  }
+}

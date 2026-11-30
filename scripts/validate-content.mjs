@@ -304,7 +304,7 @@ function checkImages(content) {
 // Nav routes that exist as Next.js pages (not markdown-driven) — links to
 // these are valid even though they're absent from the content map.
 const STATIC_NAV_ROUTES = new Set([
-  "/", "/app", "/pricing", "/faq", "/security", "/terms", "/privacy",
+  "/", "/app", "/platform", "/pricing", "/faq", "/security", "/terms", "/privacy",
 ]);
 
 function checkInternalLinks(content, knownSlugs) {

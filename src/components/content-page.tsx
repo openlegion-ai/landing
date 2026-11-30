@@ -159,10 +159,13 @@ export function ContentPage({ page, locale }: ContentPageProps) {
           <div dangerouslySetInnerHTML={{ __html: html }} />
         </article>
 
-        {BUILDER_GUIDES.has(slug) && !html.includes(QUICKSTART_URL) && (
+        {BUILDER_GUIDES.has(slug) && !html.includes(`href="/${effectiveLocale}/platform"`) && (
           <aside className="mt-8 border-s-2 border-[var(--blue-ink)] ps-5">
             <p className="t-h3">{entryCopy("platformHeading")}</p>
-            <CtaLink href={QUICKSTART_URL} location="article_end" product="platform" destination="quickstart" className="link-arrow mt-2">{entryCopy("quickstart")}</CtaLink>
+            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+              <CtaLink href={`/${effectiveLocale}/platform`} location="article_end" product="platform" destination="overview" className="link-arrow">{entryCopy("buildPlatform")}</CtaLink>
+              {!html.includes(QUICKSTART_URL) && <CtaLink href={QUICKSTART_URL} location="article_end" product="platform" destination="quickstart" className="link-arrow">{entryCopy("quickstart")}</CtaLink>}
+            </div>
           </aside>
         )}
         {APP_COMPARISONS.has(slug) && !html.includes(`href="/${effectiveLocale}/app"`) && (

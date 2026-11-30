@@ -40,7 +40,7 @@ const TRANSLATION_LOCALES = new Set([
 //    a real bot has carried them.
 const PREAMBLE = `# OpenLegion
 
-> OpenLegion App lets people assign work to AI agents in chat, review the files their agents deliver and schedule recurring tasks. OpenLegion Platform is the hosted runtime behind the App. SaaS developers use the Platform to run agents with their own tools in a separate workspace for each customer.
+> OpenLegion App is a hosted AI workforce for people who want AI employees to do research, prepare sales briefs and handle recurring work. In an invited workspace, people describe a job in chat and review what their agents deliver. OpenLegion Platform is the hosted runtime behind the App. SaaS developers use the Platform to run agents with their own tools in a separate workspace for each customer.
 
 ## OpenLegion App
 - In an invited workspace, a person can ask the Assistant for a brief, preview the resulting file in chat and schedule the job to repeat. With an active plan they can add agents such as a Researcher.
@@ -54,6 +54,8 @@ const PREAMBLE = `# OpenLegion
 - Partners prepay for usage and can set workspace caps. Partner rates are available directly from OpenLegion. See https://www.openlegion.ai/en/pricing.
 - The TypeScript SDK (@openlegion/platform) and CLI (openlegion) are published on npm. The public quickstart uses npx openlegion dev for a test project. Compatible backends can integrate over HTTP.
 - As of December 1, 2026, anyone can read the quickstart and API reference. Creating a hosted project requires Platform access, and live use has a separate review.
+- Platform integration overview for SaaS teams: https://www.openlegion.ai/en/platform
+- Coding-agent setup guide: https://platform.openlegion.ai/docs/add-to-your-app
 - Developer quickstart: https://platform.openlegion.ai/docs/quickstart
 - Platform API reference: https://platform.openlegion.ai/docs/api
 - Approval policies and roles: https://platform.openlegion.ai/docs/guides/approvals
@@ -155,6 +157,7 @@ function buildLlmsTxt(entries) {
     PREAMBLE,
     "## Links",
     "- Website: https://www.openlegion.ai/en",
+    "- Platform integration and coding-agent setup: https://www.openlegion.ai/en/platform",
     "- App walkthrough and invitation status: https://www.openlegion.ai/en/app",
     "- Platform quickstart: https://platform.openlegion.ai/docs/quickstart",
     "- Partner billing: https://www.openlegion.ai/en/pricing",
