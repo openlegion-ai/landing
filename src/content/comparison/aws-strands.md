@@ -50,10 +50,10 @@ This is a direct **OpenLegion vs AWS Strands** comparison based on public docume
 | **Orchestration** | Goal-and-task coordination (goals → tasks → agents) | Model-driven (LLM decides tool order and flow) |
 | **Multi-agent** | An assistant that creates the teammates it needs and delegates to them | Agents-as-tools, handoffs, swarms, graphs |
 | **LLM support** | Smartest, Smart and Normal model presets | Bedrock, Anthropic, OpenAI, Gemini, Llama, Ollama, LiteLLM, llama.cpp |
-| **Deployment** | Hosted web app; sign in with Google | AgentCore Runtime (Lambda, Fargate, EC2) or self-hosted |
+| **Deployment** | Hosted web app; sign in with an invited Google account | AgentCore Runtime (Lambda, Fargate, EC2) or self-hosted |
 | **Dependencies** | None; nothing to install | strands-agents package + optional AWS services |
 | **GitHub stars** | Engine published source-available | ~5,100 |
-| **License** | Engine PolyForm Perimeter 1.0.1; platform proprietary | Apache 2.0 |
+| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **Best for** | Production teams requiring security-first governance | AWS teams needing model-driven agents with serverless deployment |
 
 ## Architecture Differences
@@ -86,7 +86,7 @@ OpenLegion puts one policy engine in front of every action: each task runs on de
 
 ## When to Choose OpenLegion
 
-**You need nothing to install.** Strands works outside AWS but loses AgentCore, IAM, and managed infrastructure. OpenLegion is a hosted web app: sign in with Google and start.
+**You need nothing to install.** Strands works outside AWS but loses AgentCore, IAM, and managed infrastructure. OpenLegion is a hosted web app: sign in with an invited Google account and start.
 
 **You need an auditable record of what ran.** Strands' model-driven approach means the LLM decides execution flow at runtime. This makes static auditing difficult. OpenLegion records every tool call, delegation and approval as a receipt the owner can read.
 
@@ -109,7 +109,7 @@ For the full landscape, see our [AI agent frameworks comparison](/learn/ai-agent
 ## CTA
 
 **Need production-grade security for your agent team?**
-[Get Started](https://app.openlegion.ai/onboarding) | [Read the Docs](https://docs.openlegion.ai)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai)
 
 ---
 
@@ -139,7 +139,7 @@ AWS Strands Agents SDK powers Amazon Q Developer and AWS Glue, providing real pr
 
 ### How does Strands pricing compare to OpenLegion?
 
-Strands is free (Apache 2.0). AWS service costs apply: Bedrock per-token pricing, AgentCore Runtime compute, Lambda/Fargate/EC2 infrastructure. OpenLegion's engine is source-available (PolyForm Perimeter License 1.0.1); the hosted platform is free to start with 1,000 credits, then $29/month for Pro.
+Strands is free (Apache 2.0). AWS service costs apply: Bedrock per-token pricing, AgentCore Runtime compute, Lambda/Fargate/EC2 infrastructure. The archived V1 engine is available under the PolyForm Perimeter License 1.0.1. OpenLegion runs the current App and Platform as hosted services. Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners.
 
 ---
 

@@ -51,7 +51,7 @@ NanoClaw e OpenLegion são os dois frameworks neste espaço que *ambos* tratam o
 | **Multiagente** | Times com permissões por agente | Agent Swarms (times do Claude Code) |
 | **Modelo de customização** | Configurado no app | "Skills over Features" — IA reescreve o fonte |
 | **Estrelas no GitHub** | Não divulgadas | ~7.200 |
-| **Licença** | Engine: PolyForm Perimeter License 1.0.1 | MIT |
+| **Licença** | Motor V1 arquivado (PolyForm Perimeter 1.0.1) | MIT |
 | **CVEs conhecidos** | Nenhum divulgado | 0 |
 
 ## Escolha NanoClaw se...
@@ -130,7 +130,7 @@ OpenLegion constrói infraestrutura de produção em cima da mesma fundação de
 
 **NanoClaw** exige Node.js e Apple Container (macOS) ou Docker (Linux). O setup é interativo — você configura por conversa com o Claude Code em vez de editar arquivos de config. Auto-hospedagem é a única opção; não há serviço hospedado.
 
-**OpenLegion** não tem edição auto-hospedada nem nada para você instalar. A plataforma hospedada já está no ar e não exige nada disso: basta entrar com o Google, começar grátis com 1,000 créditos e sem cartão, ou assinar o Pro por $29/mês. Não há runtime nem servidor seu para operar.
+**OpenLegion** não tem edição auto-hospedada nem nada para você instalar. O acesso ao [OpenLegion App](/app) é por convite. A OpenLegion informa os preços da [Platform](/pricing) diretamente aos parceiros interessados. Não há runtime nem servidor seu para operar.
 
 ## Para Quem É
 
@@ -151,7 +151,7 @@ Para o cenário completo, veja nossa [comparação de frameworks de agentes de I
 ## CTA
 
 **Precisa da stack de produção completa em cima de isolamento por contêiner?**
-[Começar Agora](https://app.openlegion.ai) | [Ler a Documentação](https://docs.openlegion.ai) | [Ver Todas as Comparações](/comparison)
+[Guia de início rápido da Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentação do motor V1 (arquivada)](https://docs.openlegion.ai) | [Ver Todas as Comparações](/comparison)
 
 ---
 

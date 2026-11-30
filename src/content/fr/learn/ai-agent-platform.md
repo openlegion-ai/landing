@@ -27,7 +27,7 @@ related:
 
 La plupart des équipes commencent par un framework. Elles enchaînent des nœuds LangGraph ou des crews CrewAI, font fonctionner une démo, puis se heurtent à un mur : qui gère les conteneurs ? Où vont les clés API ? Qu'est-ce qui empêche un agent voyou de brûler 500 $ en jetons du jour au lendemain ?
 
-Une **plateforme d'agents IA** répond à ces questions avant que vous n'écriviez votre premier agent. OpenLegion est une plateforme d'agents IA managée qui livre des exécutions de tâches en bac à sable, des identifiants conservés dans un coffre-fort, des budgets en crédits par agent et une coordination par objectifs et tâches (objectifs → tâches → agents) — tous activés par défaut. C'est une application web hébergée : connectez-vous avec Google et démarrez. Il n'y a rien à installer.
+Une **plateforme d'agents IA** répond à ces questions avant que vous n'écriviez votre premier agent. OpenLegion est une plateforme d'agents IA managée qui livre des exécutions de tâches en bac à sable, des identifiants conservés dans un coffre-fort, des budgets en crédits par agent et une coordination par objectifs et tâches (objectifs → tâches → agents) — tous activés par défaut. C'est une application web hébergée : connectez-vous avec un compte Google invité et démarrez. Il n'y a rien à installer.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -39,7 +39,7 @@ Une **plateforme d'agents IA** répond à ces questions avant que vous n'écrivi
 - **Plateforme, pas framework** — OpenLegion gère les exécutions, les identifiants, les budgets et les approbations. Vous gérez la logique d'agent.
 - **Identifiants conservés en coffre-fort** — Les identifiants sont injectés hors du modèle, qui ne détient jamais qu'une référence. Les agents ne voient jamais les clés brutes.
 - **Une exécution en bac à sable par tâche** — Chaque tâche s'exécute à la demande puis s'arrête : il n'y a aucun processus d'agent durable à compromettre, et le code que l'agent écrit tourne sans accès réseau par défaut.
-- **Application des budgets par agent** — Chaque agent porte son propre budget en crédits, mesuré à $0,001 le crédit, avec coupure stricte automatique. Pas de factures-surprises.
+- **Application des budgets par agent** — Chaque agent porte son propre budget en crédits, mesuré en crédits, avec coupure stricte automatique. Pas de factures-surprises.
 - **Préréglages de modèles** — Choisissez Smartest, Smart ou Normal par agent ou par espace de travail. Vous ne câblez jamais de fournisseur et ne faites jamais tourner de clé.
 - **Coordination auditable par objectifs et tâches** — Le travail s'organise objectifs → tâches → agents, avec un assistant qui crée les coéquipiers nécessaires. Pas d'« agent CEO » prenant des décisions opaques.
 - **Boîte à outils intégrée** — Recherche et récupération web, fichiers, mémoire longue durée, plannings, exécution de code en bac à sable et livrables partageables. Disponibles pour chaque agent.
@@ -51,7 +51,7 @@ La distinction entre frameworks d'agents IA et plateformes d'agents IA importe s
 
 **Les frameworks auto-hébergés** (LangGraph, CrewAI, AutoGen) vous donnent un contrôle maximal. Vous possédez l'infrastructure. Vous configurez les conteneurs. Vous construisez le pipeline d'identifiants. Cela fonctionne lorsque votre équipe a une capacité DevOps dédiée et une infrastructure existante avec laquelle les agents doivent s'intégrer profondément.
 
-**Les plateformes d'agents IA managées** gèrent la couche opérationnelle pour que votre équipe se concentre sur la logique d'agent. OpenLegion se place ici — mais avec une différence cruciale : le moteur qui la fait tourner est publié en source-disponible sous PolyForm Perimeter License 1.0.1. Vous obtenez des opérations de niveau plateforme (isolation des exécutions, coffre-fort, contrôles de budget) sans boîte noire en dessous.
+**Les plateformes d'agents IA managées** gèrent la couche opérationnelle pour que votre équipe se concentre sur la logique d'agent. Le moteur V1 est archivé et son code reste disponible sous licence PolyForm Perimeter License 1.0.1. OpenLegion héberge l’App et la Platform actuelles.
 
 La question n'est pas de savoir lequel est « meilleur ». C'est de savoir si votre équipe doit dépenser des heures d'ingénierie sur l'infrastructure de sécurité d'agents ou sur les agents eux-mêmes.
 
@@ -73,7 +73,7 @@ La question n'est pas de savoir lequel est « meilleur ». C'est de savoir si vo
 
 La plupart des plateformes IA managées font du choix du modèle votre problème : choisir un fournisseur, câbler une clé, la faire tourner, réajuster quand elle change. Cela crée deux problèmes : opacité des coûts et verrouillage fournisseur.
 
-OpenLegion adopte une approche différente. Les modèles sont choisis par préréglage — Smartest, Smart ou Normal — par agent ou par espace de travail : il n'y a aucun fournisseur à câbler ni clé à faire tourner. Le travail est mesuré en crédits à $0,001 l'unité, et le coût exact de chaque tâche est visible dans l'application.
+OpenLegion adopte une approche différente. Les modèles sont choisis par préréglage — Smartest, Smart ou Normal — par agent ou par espace de travail : il n'y a aucun fournisseur à câbler ni clé à faire tourner. Le travail est mesuré en crédits, et le coût exact de chaque tâche est visible dans l'application.
 
 Cela compte pour trois raisons :
 
@@ -91,7 +91,7 @@ Vous livrez un produit propulsé par des agents et avez besoin qu'il soit sécur
 
 ### Équipes startup en livraison rapide
 
-Votre équipe compte 2 à 10 ingénieurs. Vous avez besoin d'agents en production ce sprint, pas le trimestre prochain. Il n'y a aucune installation : OpenLegion est une application web hébergée et vous vous connectez avec Google. Le forfait gratuit est à $0 avec 1,000 crédits uniques et sans carte, si bien que votre premier agent travaille quelques minutes après votre inscription.
+OpenLegion communique les tarifs de la Platform aux partenaires intéressés. [Guide de démarrage de la Platform](https://platform.openlegion.ai/docs/quickstart).
 
 ### Équipes de sécurité d'entreprise
 
@@ -103,10 +103,10 @@ Vous avez besoin de traçage des requêtes et d'observabilité des workflows, d'
 |---|---|---|
 | **Runtime d'agent** | Vous configurez Docker, gérez les images, gérez le réseau | Les agents sont des enregistrements durables, pas des serveurs ; chaque tâche s'exécute à la demande dans un bac à sable puis s'arrête |
 | **Gestion des identifiants** | Variables d'environnement ou intégration de coffre-fort personnalisée | Identifiants en coffre-fort injectés hors du modèle — les agents ne voient jamais les clés brutes |
-| **Contrôles de coûts** | Suivi manuel, pas de limites strictes | Budgets en crédits par agent à $0,001 le crédit, avec coupure automatique |
+| **Contrôles de coûts** | Suivi manuel, pas de limites strictes | Budgets en crédits par agent, avec coupure automatique |
 | **Orchestration** | Coder votre propre logique de routage ou utiliser un routage basé LLM | Coordination par objectifs et tâches (objectifs → tâches → agents) — auditable |
 | **Observabilité** | Intégrer LangSmith, Datadog ou un journal personnalisé | Tableau de bord intégré avec streaming en direct, graphiques de coûts, traces de requêtes |
-| **Déploiement multi-canal** | Construire des intégrations par canal | Chat web sur tous les forfaits, Telegram et webhooks dès Pro, Slack et e-mail entrant sur Team et au-delà |
+| **Déploiement multi-canal** | Construire des intégrations par canal | Chat web dans l’App |
 | **Automatisation de navigateur** | Configurer Playwright/Puppeteer, gérer les instances Chrome | Non proposée au lancement — les agents lisent le web en direct avec la recherche et la récupération intégrées |
 | **Extensibilité d'outils** | Construire des intégrations personnalisées ou utiliser les outils LangChain | Intégrée — recherche et récupération web, fichiers, mémoire, plannings, exécution de code en bac à sable, livrables partageables |
 | **Mémoire d'agent** | Construire RAG personnalisé ou gestion d'état | Mémoire vectorielle persistante par agent avec gestion automatique du contexte |
@@ -136,7 +136,7 @@ OpenLegion sépare chaque espace de travail en quatre frontières de confiance p
 
 **Le moteur de politiques (fiable).** Une couche unique vérifie chaque action comme une intention avant qu'elle n'ait lieu et l'enregistre comme un reçu que le propriétaire peut lire : appel d'outil, délégation, approbation, coût. Elle détient le registre partagé d'objectifs et de tâches, le coffre-fort d'identifiants, la matrice d'autorisations et le budget en crédits de chaque agent. C'est le cerveau — et c'est le seul composant qui touche vos identifiants.
 
-**Décisions du propriétaire ou de l'administrateur.** Le travail s'arrête pour une approbation à trois barrières seulement : joindre un tiers en votre nom, supprimer des données et agir sur du contenu non fiable. La décision est prise dans l'application par un propriétaire ou un administrateur, jamais par un agent.
+Les outils et les règles du modèle d’agent déterminent quelles actions nécessitent une approbation. Une personne habilitée examine l’action en attente dans l’espace de travail.
 
 **Plan de contrôle interne uniquement.** Le niveau le plus restreint : les opérations administratives comme créer des agents, accorder des autorisations d'outils et changer de forfait, atteintes via une seule API d'administration délimitée à un espace de travail.
 
@@ -145,17 +145,17 @@ Cette architecture signifie que l'[orchestration d'agents IA](/learn/ai-agent-or
 ## Démarrer
 
 ```text
-1. Connectez-vous avec Google sur app.openlegion.ai — il n'y a rien à installer.
+1. L’accès à OpenLegion App se fait sur invitation.
 2. Dites à l'assistant ce que vous voulez faire faire ; il crée les agents nécessaires.
 3. Approuvez la première action qui atteint un tiers, puis lisez les reçus.
 ```
 
-Le forfait gratuit est à $0 avec 1,000 crédits uniques et sans carte. Pro est à $29/mois avec 10,000.
+L’accès à [OpenLegion App](/app) se fait sur invitation. OpenLegion communique les tarifs de la [Platform](/pricing) aux partenaires intéressés.
 
 ## CTA
 
 **Prêt à déployer des agents sécurisés ?**
-[Commencer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai)
+[Guide de démarrage de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentation du moteur V1 (archivée)](https://docs.openlegion.ai)
 
 ---
 
@@ -177,11 +177,11 @@ Une plateforme d'agents IA d'entreprise ajoute des contrôles de gouvernance, de
 
 ### Puis-je héberger des agents IA avec mes propres clés API ?
 
-Non, et vous n'en avez pas besoin. L'accès aux modèles est inclus : choisissez un préréglage — Smartest, Smart ou Normal — par agent ou par espace de travail, et OpenLegion s'occupe du fournisseur. Le travail est mesuré en crédits à $0,001 l'unité : vous voyez donc le coût exact de chaque tâche. Le forfait gratuit est à $0 avec 1,000 crédits uniques et sans carte.
+Non, et vous n'en avez pas besoin. L'accès aux modèles est inclus : choisissez un préréglage — Smartest, Smart ou Normal — par agent ou par espace de travail, et OpenLegion s'occupe du fournisseur. La Platform mesure la consommation en crédits et permet de plafonner les dépenses de chaque espace client.
 
 ### Agents IA managés vs auto-hébergés : quelle est la différence ?
 
-Les plateformes d'agents IA managées gèrent le provisionnement, le coffre-fort d'identifiants, les contrôles de coûts et l'observabilité pour vous. Auto-hébergé signifie que vous déployez un framework (LangGraph, CrewAI, AutoGen) sur votre propre infrastructure et construisez ces couches opérationnelles vous-même. Managé est plus rapide à mettre en production et nécessite moins d'investissement DevOps. Auto-hébergé donne un contrôle maximal de l'infrastructure. OpenLegion est managée : vous vous connectez avec Google et démarrez, et le moteur en dessous est publié en source-disponible sous PolyForm Perimeter License 1.0.1.
+Les plateformes d'agents IA managées gèrent le provisionnement, le coffre-fort d'identifiants, les contrôles de coûts et l'observabilité pour vous. Auto-hébergé signifie que vous déployez un framework (LangGraph, CrewAI, AutoGen) sur votre propre infrastructure et construisez ces couches opérationnelles vous-même. Managé est plus rapide à mettre en production et nécessite moins d'investissement DevOps. Auto-hébergé donne un contrôle maximal de l'infrastructure. Le moteur V1 est archivé et son code reste disponible sous licence PolyForm Perimeter License 1.0.1. OpenLegion héberge l’App et la Platform actuelles.
 
 ### Comment OpenLegion se compare-t-il aux autres plateformes d'agents IA ?
 
@@ -189,11 +189,11 @@ OpenLegion se différencie par son architecture axée sécurité. Selon la docum
 
 ### Quelle licence utilise OpenLegion ?
 
-Le moteur OpenLegion est publié en source-disponible sous la licence PolyForm Perimeter License 1.0.1 sur [GitHub](https://github.com/openlegion-ai/openlegion). La plateforme hébergée est propriétaire, et c'est là que les équipes exécutent des agents sans gérer la moindre infrastructure.
+Le code du moteur V1 archivé est disponible sur [GitHub](https://github.com/openlegion-ai/openlegion) sous licence PolyForm Perimeter License 1.0.1. OpenLegion héberge l’App et la Platform actuelles.
 
 ### À quelle vitesse puis-je déployer mon premier agent ?
 
-Quelques minutes, sans rien installer. Connectez-vous avec Google, dites à l'assistant ce que vous voulez faire faire, et il crée les agents nécessaires. Le forfait gratuit est à $0 avec 1,000 crédits uniques et sans carte : rien ne se dresse entre la connexion et votre première tâche.
+L’accès à [OpenLegion App](/app) se fait sur invitation. Demandez un brouillon à l’assistant dans le chat, puis examinez le fichier qu’il vous remet.
 
 ---
 

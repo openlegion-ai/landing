@@ -43,8 +43,8 @@ AgentOps is a Python observability SDK that records session replays, tracks toke
 | **Observability model** | Built-in audit trail, receipts, status events | Session replays, cost tracking, event graphs |
 | **Framework integration** | Native goal-and-task model | SDK wraps 8+ external frameworks |
 | **GitHub stats** | Early-stage | 578 forks, 810+ commits, 104 open issues (May 2026) |
-| **License** | PolyForm Perimeter License 1.0.1 | MIT |
-| **Deployment model** | Hosted web app (free, or $29/mo) | Cloud dashboard + open-source SDK |
+| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | MIT |
+| **Deployment model** | Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners. | Cloud dashboard + open-source SDK |
 
 ## Execution vs Monitoring: The Architectural Split
 
@@ -131,7 +131,7 @@ For teams building agents that handle production credentials, multi-tenant data,
 ## CTA
 
 **Secure execution, built-in observability.**
-[Get Started](https://app.openlegion.ai/onboarding) | [Read the Docs](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
 
 ---
 

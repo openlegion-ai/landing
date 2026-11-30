@@ -58,7 +58,7 @@ OpenLegion एक security-first [AI एजेंट प्लेटफ़ॉर
 | **Enterprise features** | अंतर्निहित: isolation, vault, budgets, audit logs | Filters (function invocation, prompt render, auto function), Copilot integration |
 | **Cloud integration** | Hosted, चलाने के लिए कोई cloud नहीं | Deep Azure integration (Key Vault, Managed Identity, Entra ID) |
 | **GitHub stars** | Published नहीं | ~27,300 |
-| **License** | Engine: PolyForm Perimeter License 1.0.1 | MIT |
+| **License** | आर्काइव किया गया V1 इंजन (PolyForm Perimeter 1.0.1) | MIT |
 | **Best for** | Security-first governance की आवश्यकता वाली Production teams | Copilot extensions build करने वाली Microsoft enterprise teams |
 
 ## Architecture Differences
@@ -97,9 +97,9 @@ OpenLegion हर action के आगे एक ही policy engine रखत�
 
 **आप platform migration risk से बचना चाहते हैं।** SK maintenance mode में प्रवेश कर रहा है। Microsoft Agent Framework में migration API changes introduce करता है। OpenLegion कोई planned deprecation के बिना सक्रिय रूप से विकसित है।
 
-**आप infrastructure नहीं चलाना चाहते।** OpenLegion एक hosted web app है: Google से sign in करें और शुरू करें। SK Azure के लिए optimized है और Microsoft ecosystem के बाहर significant functionality खोता है।
+**आप infrastructure नहीं चलाना चाहते।** OpenLegion एक hosted web app है: आमंत्रित Google खाते से sign in करें और शुरू करें। SK Azure के लिए optimized है और Microsoft ecosystem के बाहर significant functionality खोता है।
 
-Models preset से चुने जाते हैं: Smartest, Smart या Normal। काम $0.001 प्रति credit पर metered है।
+Models preset से चुने जाते हैं: Smartest, Smart या Normal। काम क्रेडिट में metered है।
 
 ## ईमानदार Trade-off
 
@@ -112,7 +112,7 @@ Semantic Kernel के पास deepest Microsoft integration, multi-language s
 ## CTA
 
 **अपनी एजेंट team के लिए production-grade security चाहिए?**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai)
+[Platform की क्विकस्टार्ट गाइड पढ़ें](https://platform.openlegion.ai/docs/quickstart) | [V1 इंजन के दस्तावेज़ (आर्काइव)](https://docs.openlegion.ai)
 
 ---
 

@@ -43,7 +43,7 @@ OpenLegion एक security-first [AI एजेंट फ्रेमवर्क
 | [**Semantic Kernel**](/comparison/semantic-kernel) | 27,300 | MIT | अंतर्निहित नहीं | DefaultAzureCredential | Free (open source) | Critical RCE (CVSS 9.9) | अपडेट आवृत्ति घटी |
 | [**OpenAI Agents SDK**](/comparison/openai-agents-sdk) | 19,200 | MIT | कोई नहीं (same process) | Env var API key | Free SDK; API usage-based | 0 | सक्रिय |
 | [**Dify**](/comparison/dify) | 131,000 | Modified Apache 2.0 | Plugin sandbox | Workspace-shared keys | Cloud $59-159/mo | CVE-2025-3466 (CVSS 9.8) | सक्रिय |
-| **OpenLegion** | new | PolyForm Perimeter License 1.0.1 (engine) | प्रति task sandboxed run (default और एकमात्र mode) | Vault में रखे (model के पास सिर्फ़ एक handle) | प्रति-एजेंट credit बजट, hard cutoff | n/a — hosted प्लेटफ़ॉर्म | सक्रिय |
+| **OpenLegion** | new | आर्काइव किया गया V1 इंजन (PolyForm Perimeter 1.0.1) | प्रति task sandboxed run (default और एकमात्र mode) | Vault में रखे (model के पास सिर्फ़ एक handle) | प्रति-एजेंट credit बजट, hard cutoff | n/a — hosted प्लेटफ़ॉर्म | सक्रिय |
 
 ## सुरक्षा अंतर
 
@@ -105,11 +105,11 @@ OpenLegion developer-first श्रेणी में बैठता है, 
 
 **Sandboxed task execution**: प्रत्येक task on demand चलता है और फिर रुक जाता है, इसलिए compromise करने के लिए कोई long-lived एजेंट process नहीं है, और एजेंट जो code लिखता है वह default पर बिना network access के एक sandbox में चलता है। यह default और एकमात्र mode है।
 
-**प्रति-एजेंट बजट प्रवर्तन**: हर एजेंट का अपना credit बजट होता है, $0.001 प्रति credit पर metered, एक स्वचालित hard cutoff के साथ। दर्ज infinite-loop, uncontrolled-iteration, और अप्रत्याशित-credit-drain समस्याओं को संबोधित करता है जो अन्य फ्रेमवर्क ने उजागर की हैं।
+**प्रति-एजेंट बजट प्रवर्तन**: हर एजेंट का अपना credit बजट होता है, क्रेडिट में metered, एक स्वचालित hard cutoff के साथ। दर्ज infinite-loop, uncontrolled-iteration, और अप्रत्याशित-credit-drain समस्याओं को संबोधित करता है जो अन्य फ्रेमवर्क ने उजागर की हैं।
 
 **Goal-and-task coordination (कोई CEO एजेंट नहीं)**: काम goals → tasks → एजेंट्स के रूप में organise होता है, एक assistant के साथ जो ज़रूरी teammates बनाता है और उन्हें delegate करता है, साथ ही उन चीज़ों के लिए event wakes जिन्हें किसी बात पर react करना है। प्रति-एजेंट budgets और record किए गए, replayable wakes runaway loops को bound करते हैं। हर tool call, delegation और approval एजेंट की identity, एक timestamp और exact cost के साथ record होता है।
 
-**Model presets + credits**: Models preset से चुने जाते हैं — Smartest, Smart या Normal — प्रति एजेंट या प्रति workspace, इसलिए maintain करने के लिए कोई provider wiring नहीं। काम $0.001 प्रति credit पर metered है; included credits हर महीने refresh होते हैं और खरीदे गए packs कभी expire नहीं होते।
+Platform उपयोग को क्रेडिट में मापता है और हर ग्राहक के वर्कस्पेस के लिए खर्च की सीमा तय करने देता है।
 
 तकनीकी विवरण के लिए, [AI एजेंट orchestration](/learn/ai-agent-orchestration) पेज देखें।
 
@@ -138,7 +138,7 @@ OpenLegion और LangGraph विभिन्न आवश्यकताओं
 
 ### सबसे सुरक्षित AI एजेंट फ्रेमवर्क क्या है?
 
-OpenLegion सुरक्षा को defense-in-depth के साथ एक primary design goal बनाता है: हर task के लिए एक sandboxed run, vault में रखे credentials, हर action के आगे एक policy engine, bounded execution, तीन walls पर owner की approval, और हर चीज़ के लिए एक receipt। अधिकांश अन्य फ्रेमवर्क या तो अंतर्निहित security defaults की कमी रखते हैं या केवल paid tiers में प्रदान करते हैं। हमारा [AI एजेंट सुरक्षा](/learn/ai-agent-security) विश्लेषण देखें।
+टूल की सेटिंग और टेम्पलेट की नीतियाँ तय करती हैं कि किन कार्रवाइयों के लिए मंज़ूरी चाहिए। अधिकांश अन्य फ्रेमवर्क या तो अंतर्निहित security defaults की कमी रखते हैं या केवल paid tiers में प्रदान करते हैं। हमारा [AI एजेंट सुरक्षा](/learn/ai-agent-security) विश्लेषण देखें।
 
 ### क्या AutoGen और Semantic Kernel अभी भी अनुरक्षित हैं?
 

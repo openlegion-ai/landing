@@ -28,7 +28,7 @@ related:
 
 # Verwaltetes KI-Agenten-Hosting für sichere Agenten-Flotten
 
-Sie wollten eine KI-Belegschaft. Was Sie bekamen, war ein zweiter Job in DevOps. Verwaltetes KI-Agenten-Hosting gibt diesen Job zurück. Es betreibt die Server, die Isolation, den Credential-Vault und die Budgets, die Ihre Agenten brauchen, sodass Sie nichts davon selbst provisionieren. OpenLegion ist eine gehostete Web-App: mit Google anmelden und loslegen, ohne Installation und ohne dedizierten VPS, mit Ihren Keys in einem Vault, den die Agenten nie berühren, und einem Budget für jeden Agenten standardmäßig. Sie bringen ein Ziel; wir betreiben den Unterbau.
+Sie wollten eine KI-Belegschaft. Was Sie bekamen, war ein zweiter Job in DevOps. Verwaltetes KI-Agenten-Hosting gibt diesen Job zurück. Es betreibt die Server, die Isolation, den Credential-Vault und die Budgets, die Ihre Agenten brauchen, sodass Sie nichts davon selbst provisionieren. OpenLegion ist eine gehostete Web-App: mit einem eingeladenen Google-Konto anmelden und loslegen, ohne Installation und ohne dedizierten VPS, mit Ihren Keys in einem Vault, den die Agenten nie berühren, und einem Budget für jeden Agenten standardmäßig. Sie bringen ein Ziel; wir betreiben den Unterbau.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -40,9 +40,9 @@ Sie wollten eine KI-Belegschaft. Was Sie bekamen, war ein zweiter Job in DevOps.
 - Verwaltetes KI-Agenten-Hosting entfernt die Arbeit zwischen Ihnen und einer laufenden Flotte: kein Server-Setup, kein Docker-Tuning, kein Vault zu betreiben.
 - Agenten sind dauerhafte Datensätze, keine Server: Einen anzulegen geht sofort, ein untätiger Agent kostet nichts, und ein Workspace kann Hunderte betreiben.
 - Credentials liegen in einem Vault und werden außerhalb des Modells injiziert, das immer nur ein Handle hält, sodass ein kompromittierter Agent sie nicht lesen kann.
-- Jeder Agent trägt sein eigenes Budget, und jede Arbeitseinheit ist ein festgehaltener Lauf, abgerechnet in Credits zu je $0,001.
-- Die Engine ist source-available unter der PolyForm Perimeter License 1.0.1 veröffentlicht; die gehostete Plattform ist proprietär.
-- Kostenlos sind 0 $ mit 1.000 einmaligen Credits ohne Kreditkarte; Pro kostet 29 $/Monat mit 10.000 Credits; Team 99 $/Monat mit 35.000.
+- Jeder Agent trägt sein eigenes Budget, und jede Arbeitseinheit ist ein festgehaltener Lauf, abgerechnet in Credits.
+- Die archivierte V1-Engine steht unter der PolyForm Perimeter License 1.0.1. OpenLegion betreibt die aktuelle App und die Platform als gehostete Dienste.
+- [OpenLegion App](/app) ist auf Einladung zugänglich. OpenLegion teilt die Preise für die [Platform](/pricing) interessierten Partnern direkt mit.
 
 ## Die versteckten Kosten von „Betreib einfach einen Agenten"
 
@@ -52,34 +52,34 @@ Irgendwo zwischen Prototyp und Produktion ändert die Arbeit still ihre Gestalt.
 
 Verwaltetes Hosting existiert, um genau diese Schicht zu absorbieren. Mit OpenLegions gehostetem Angebot bekommen Sie:
 
-- **Eine gehostete Web-App** ohne Installation und ohne dedizierten VPS — mit Google anmelden und loslegen.
+- **Eine gehostete Web-App** ohne Installation und ohne dedizierten VPS — mit einem eingeladenen Google-Konto anmelden und loslegen.
 - **Einen Sandbox-Lauf für jede Aufgabe** — jede Aufgabe läuft bei Bedarf und endet dann, und Code, den der Agent schreibt, hat standardmäßig keinen Netzwerkzugriff.
 - **Einen Credential-Vault**, der API-Keys und OAuth-Tokens vollständig außerhalb des Modells hält, das immer nur ein Handle hält.
 - **Budgetdurchsetzung pro Agent** mit Hartabschaltungen, sodass ein in einer Schleife hängender Agent keine Überraschungsrechnung erzeugen kann.
 - **Ein Control-Dashboard**, um Templates auszuspielen, mit Agenten zu chatten, Kosten und Zustand live zu beobachten und alles zu pausieren, was sich fehlverhält.
-- **Enthaltene Credits** in jedem Plan, monatlich erneuert, mit Modellen per Preset — Smartest, Smart oder Normal.
+- Die Platform misst die Nutzung in Credits und unterstützt Ausgabenlimits pro Kunden-Workspace.
 
 ## Verwaltetes Hosting vs. Self-Hosting: Wie man wählt
 
-OpenLegions Plattform gibt es nur gehostet, und die Engine darunter ist source-available veröffentlicht. Der Vergleich unten zeigt den allgemeinen Kompromiss zwischen selbst betriebener Agenten-Infrastruktur und betreiben lassen.
+Die Spalte zum Self-Hosting beschreibt die archivierte V1-Engine. Die aktuelle App und die Platform werden von OpenLegion gehostet.
 
-| Erwägung | Selbst gehostet (PolyForm Perimeter License 1.0.1) | Verwaltetes Hosting |
+| Erwägung | Archivierte V1-Engine (PolyForm Perimeter 1.0.1) | Verwaltetes Hosting |
 |---|---|---|
 | Wer betreibt die Server | Sie | OpenLegion |
-| Setup-Zeit | Drei Befehle auf Ihrer Maschine | Mit Google anmelden, nichts zu installieren |
+| Setup-Zeit | Drei Befehle auf Ihrer Maschine | Mit einem eingeladenen Google-Konto anmelden, nichts zu installieren |
 | Credential-Vault | Sie betreiben ihn | Für Sie betrieben, außerhalb des Modells |
 | Updates und Patching | Sie pullen und deployen neu | Für Sie eingespielt |
 | Datenresidenz | Vollständig auf Ihrer Infrastruktur | Auf der gehosteten Plattform, die wir betreiben |
 | Am besten für | Reguliert, air-gapped, volle Kontrolle | Teams, die heute ein laufendes Team wollen |
-| Kostenmodell | Ihre eigenen Serverkosten | Kostenlos 0 $, Pro 29 $/Monat, Team 99 $/Monat |
+| Kostenmodell | Ihre eigenen Serverkosten | [OpenLegion App](/app) ist auf Einladung zugänglich. OpenLegion teilt die Preise für die [Platform](/pricing) interessierten Partnern direkt mit. |
 
 Wählen Sie Self-Hosting, wenn Compliance, Datenresidenz oder die vollständige Kontrolle über den Host die Kosten des Betriebs überwiegen. Wählen Sie verwaltetes Hosting, wenn Sie Agenten noch heute Nachmittag bei der Arbeit haben wollen und lieber keinen Vault, keine Runtime und keine Update-Kadenz besitzen möchten. OpenLegion bietet zum Start nur die gehostete Plattform, es gibt also keine selbst gehostete Plattform, zu der man wechseln könnte.
 
 ## Was passiert, wenn Sie auf Deploy klicken
 
-Melden Sie sich mit Google an, und Ihr Workspace ist bereit — es gibt nichts zu provisionieren. Ein Assistent wird mit ihm erstellt, und er erstellt die Teammitglieder, die es braucht. Von dort beschreiben Sie das Team, das Sie wollen (ein Recherche-Desk, eine Sales-Pipeline, ein Content-Studio), und die Plattform legt jede Rolle als dauerhaften Datensatz mit eigenem Gedächtnis, eigenem Budget und eigenen Tool-Berechtigungen an.
+Eingeladene Nutzer können dem Assistenten Aufgaben zuweisen und Dateien im Chat prüfen. Mit einem aktiven App-Tarif können Sie Ihrem Workspace nach der Einladung weitere Agenten hinzufügen.
 
-Die Agenten koordinieren sich über die [Orchestrierungsebene](/learn/ai-agent-orchestration): Arbeit wird als Ziele zu Aufgaben zu Agenten organisiert, mit Event-Wakes und Delegation zwischen Teammitgliedern. Jede Aktion ist eine Absicht, die eine einzige Policy-Engine prüft, bevor sie geschieht, was das Verhalten auditierbar und die Kosten vorhersehbar hält. Sie sprechen mit Agenten in jedem Plan im Web-Chat, ab Pro über Telegram und Webhooks, ab Team über Slack und eingehende E-Mail.
+Planen Sie eine wöchentliche Ausführung, wenn Sie regelmäßig einen neuen Bericht erhalten möchten. In einem Produkt mit mehreren Agenten kann die [Orchestrierungsebene](/learn/ai-agent-orchestration) Aufgaben verteilen und deren Fortschritt verfolgen.
 
 ## Sicherheit, die Sie nicht selbst bauen müssen
 
@@ -95,7 +95,7 @@ Sie erben diese durch die Anmeldung, nicht durch das Lesen eines Härtungsleitfa
 
 ## Preise und wofür Sie zahlen
 
-Kostenlos sind 0 $ mit 1.000 einmaligen Credits ohne Kreditkarte; Pro kostet 29 $/Monat mit 10.000 Credits; Team 99 $/Monat mit 35.000; Enterprise startet bei 1.500 $. Arbeit wird in Credits zu je $0,001 abgerechnet, und die exakten Kosten jeder Aufgabe sind sichtbar. Enthaltene Credits erneuern sich monatlich; gekaufte Credit-Pakete verfallen nie. Die Abrechnung läuft über Stripe. Vergleichen Sie die Plan-Limits auf der [Preisseite](/pricing).
+[OpenLegion App](/app) ist auf Einladung zugänglich. OpenLegion teilt die Preise für die [Platform](/pricing) interessierten Partnern direkt mit. Die Platform misst die Nutzung in Credits und unterstützt Ausgabenlimits pro Kunden-Workspace.
 
 ## OpenLegions Sicht
 
@@ -104,7 +104,7 @@ Das meiste „KI-Agenten-Hosting" auf dem Markt ist ein geteilter Prozess, der d
 ## CTA
 
 **Stellen Sie ein sicheres Agenten-Team bereit, ohne die Infrastruktur zu betreiben.**
-[Loslegen](https://app.openlegion.ai) | [Preise ansehen](/pricing) | [Dokumentation lesen](https://docs.openlegion.ai)
+[Rundgang durch die App](/app) | [Preise ansehen](/pricing) | [Dokumentation der V1-Engine (archiviert)](https://docs.openlegion.ai)
 
 ---
 
@@ -114,11 +114,11 @@ Das meiste „KI-Agenten-Hosting" auf dem Markt ist ein geteilter Prozess, der d
 
 ### Was ist verwaltetes KI-Agenten-Hosting?
 
-Verwaltetes KI-Agenten-Hosting ist ein Dienst, der die Infrastruktur provisioniert und betreibt, die autonome KI-Agenten brauchen: isolierte Container, einen Credential-Vault, Budgetdurchsetzung, Networking und ein Control-Dashboard, sodass ein Team Agenten-Flotten ausspielen und betreiben kann, ohne diese Infrastruktur zu bauen oder zu warten. Bei OpenLegion melden Sie sich mit Google an und legen los — es gibt nichts zu installieren und keinen dedizierten VPS zu mieten.
+Verwaltetes KI-Agenten-Hosting ist ein Dienst, der die Infrastruktur provisioniert und betreibt, die autonome KI-Agenten brauchen: isolierte Container, einen Credential-Vault, Budgetdurchsetzung, Networking und ein Control-Dashboard, sodass ein Team Agenten-Flotten ausspielen und betreiben kann, ohne diese Infrastruktur zu bauen oder zu warten. Bei OpenLegion melden Sie sich mit einem eingeladenen Google-Konto an und legen los — es gibt nichts zu installieren und keinen dedizierten VPS zu mieten.
 
 ### Wie unterscheidet sich verwaltetes Hosting vom Self-Hosting von OpenLegion?
 
-OpenLegion ist eine gehostete Web-App, und es gibt zum Start keine selbst gehostete Plattform. Self-Hosting bedeutet allgemein, dass Sie die Server betreiben, den Vault betreiben und Updates selbst einspielen, was zu regulierten oder air-gapped Umgebungen passt. Verwaltetes Hosting bedeutet, dass OpenLegion die Plattform betreibt, den Vault betreibt und sie für Sie patcht. Die Engine darunter ist source-available unter der PolyForm Perimeter License 1.0.1 veröffentlicht; die gehostete Plattform ist proprietär.
+OpenLegion ist eine gehostete Web-App, und es gibt zum Start keine selbst gehostete Plattform. Self-Hosting bedeutet allgemein, dass Sie die Server betreiben, den Vault betreiben und Updates selbst einspielen, was zu regulierten oder air-gapped Umgebungen passt. Verwaltetes Hosting bedeutet, dass OpenLegion die Plattform betreibt, den Vault betreibt und sie für Sie patcht. Die archivierte V1-Engine steht unter der PolyForm Perimeter License 1.0.1. OpenLegion betreibt die aktuelle App und die Platform als gehostete Dienste.
 
 ### Ist es sicher, KI-Agenten zu hosten, die meine API- und Wallet-Keys halten?
 
@@ -126,16 +126,16 @@ Ja, wenn die Keys nie im Agenten selbst liegen. Bei OpenLegion werden API-Keys u
 
 ### Was kostet verwaltetes KI-Agenten-Hosting?
 
-Kostenlos sind 0 $ mit 1.000 einmaligen Credits ohne Kreditkarte; Pro kostet 29 $/Monat mit 10.000 Credits; Team 99 $/Monat mit 35.000; Enterprise startet bei 1.500 $. Die Gebühr deckt die gehostete Plattform, den Credential-Vault, das Dashboard und die enthaltenen Credits des Plans ab — es gibt keinen dedizierten VPS zu bezahlen. Arbeit wird in Credits zu je $0,001 abgerechnet, enthaltene Credits erneuern sich monatlich, gekaufte Credit-Pakete verfallen nie.
+OpenLegion App ist auf Einladung zugänglich. OpenLegion teilt die Preise für die Platform interessierten Partnern direkt mit. Die Platform misst die Nutzung in Credits und unterstützt Ausgabenlimits pro Kunden-Workspace.
 
 ### Muss ich Docker oder DevOps kennen, um verwaltetes Hosting zu nutzen?
 
-Nein. OpenLegion ist eine gehostete Web-App: mit Google anmelden und loslegen — es gibt nichts zu installieren. Sie arbeiten über ein Dashboard: Sie beschreiben das gewünschte Team, und der Assistent erstellt die nötigen Teammitglieder. Docker, Python und Server-Administration gehören überhaupt nicht dazu.
+Nein. OpenLegion ist eine gehostete Web-App: mit einem eingeladenen Google-Konto anmelden und loslegen — es gibt nichts zu installieren. Sie arbeiten über ein Dashboard: Sie beschreiben das gewünschte Team, und der Assistent erstellt die nötigen Teammitglieder. Docker, Python und Server-Administration gehören überhaupt nicht dazu.
 
 ### Kann ich später von verwaltetem Hosting zu Self-Hosting wechseln?
 
-Zum Start nicht. Die gehostete Plattform ist heute der einzige Weg, OpenLegion zu betreiben, und sie ist proprietär; die Engine darunter ist source-available unter der PolyForm Perimeter License 1.0.1 veröffentlicht. Es gibt noch keine selbst gehostete Distribution, zu der man migrieren könnte, planen Sie also vorerst mit der gehosteten Plattform.
+Zum Start nicht. Die archivierte V1-Engine steht unter der PolyForm Perimeter License 1.0.1. OpenLegion betreibt die aktuelle App und die Platform als gehostete Dienste.
 
 ### Wie viele Agenten kann ich in einem verwalteten Plan hosten?
 
-Agenten-Limits skalieren mit der Plan-Stufe, von einem kleinen Team im Einstiegsplan bis zu großen Teams in höheren Stufen, mit individuellen Limits für Enterprise. Agenten sind dauerhafte Datensätze statt Server, einen anzulegen geht also sofort und ein untätiger Agent kostet nichts — jeder Agent zählt als einer zum Limit, sodass ein Drei-Rollen-Team wie ein Dev-Team als drei Agenten zählt.
+Mit einem aktiven App-Tarif können Sie Ihrem Workspace nach der Einladung weitere Agenten hinzufügen.

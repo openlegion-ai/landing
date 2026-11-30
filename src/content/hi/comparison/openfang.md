@@ -55,7 +55,7 @@ OpenLegion sandboxed task runs, vault में रखे गए credentials, �
 | **Migration tools** | Manual | OpenClaw, LangChain, AutoGPT से अंतर्निहित |
 | **Desktop app** | नहीं | Tauri 2.0 native app |
 | **GitHub stars** | Engine source-available | ~9,300 |
-| **License** | Engine PolyForm Perimeter 1.0.1; प्लेटफ़ॉर्म proprietary | Apache 2.0 |
+| **License** | आर्काइव किया गया V1 इंजन (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **Production track record** | Hosted प्लेटफ़ॉर्म live | Pre-release (days old) |
 | **Known CVEs** | कोई published नहीं | 0 |
 
@@ -77,7 +77,7 @@ OpenLegion sandboxed task runs, vault में रखे गए credentials, �
 
 **आपको credential isolation चाहिए, केवल encryption नहीं।** दोनों frameworks rest पर secrets encrypt करते हैं। Architectural अंतर: OpenFang का AES-256-GCM vault encrypted keys store करता है जिन्हें एजेंट runtime memory में decrypt करता है (use के बाद zeroization के साथ)। OpenLegion credentials को model के बाहर inject करता है, जिसके पास सिर्फ़ एक handle रहता है — एक decrypted key कभी एजेंट के context या उसके run में नहीं आती। यदि एक एजेंट compromised है, extract करने के लिए कोई keys नहीं हैं।
 
-**आपको hard cutoffs के साथ प्रति-एजेंट cost controls चाहिए।** हर OpenLegion एजेंट अपना credit बजट रखता है, जो $0.001 प्रति credit पर metered है, एक automatic hard cutoff के साथ। OpenFang का documentation प्रति-एजेंट बजट enforcement describe नहीं करता — 24/7 स्वायत्त operation के लिए designed system में, यह एक meaningful gap है।
+**आपको hard cutoffs के साथ प्रति-एजेंट cost controls चाहिए।** हर OpenLegion एजेंट अपना credit बजट रखता है, जो क्रेडिट में metered है, एक automatic hard cutoff के साथ। OpenFang का documentation प्रति-एजेंट बजट enforcement describe नहीं करता — 24/7 स्वायत्त operation के लिए designed system में, यह एक meaningful gap है।
 
 **आप auditable routing चाहते हैं।** OpenLegion काम को goals → tasks → एजेंट्स के रूप में organise करता है और हर tool call, delegation और approval को एक receipt के रूप में record करता है जिसे owner पढ़ सकता है, ताकि runaway loops बजट द्वारा bounded हों। OpenFang का workflow engine LLM reasoning द्वारा controlled loops और conditional branching को support करता है, जो flexibility प्रदान करता है लेकिन LLM-driven routing introduce करता है।
 
@@ -135,7 +135,7 @@ OpenFang की crate structure technically impressive है: `openfang-kernel`
 
 **OpenFang** एक single ~32MB binary में compile करता है जो किसी भी Linux/macOS system पर चलता है। Binary से परे कोई runtime dependencies नहीं। Tauri desktop app एक native GUI प्रदान करता है। Self-hosted deployment straightforward है लेकिन Rust compilation या pre-built binaries चाहिए।
 
-**OpenLegion** का कोई self-hosted install नहीं है। Hosted प्लेटफ़ॉर्म live है और इसके लिए इनमें से कुछ भी ज़रूरी नहीं: Google से sign in करें, 1,000 credits के साथ बिना card free शुरू करें, या $29/month पर Pro लें। Compile करने के लिए कोई runtime नहीं, ship करने के लिए कोई binary नहीं और monitor करने के लिए कोई infrastructure नहीं, इस कीमत पर कि प्लेटफ़ॉर्म आप खुद नहीं चलाते।
+**OpenLegion** का कोई self-hosted install नहीं है। [OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। OpenLegion इच्छुक पार्टनर को [Platform](/pricing) की दरें सीधे बताता है। Compile करने के लिए कोई runtime नहीं, ship करने के लिए कोई binary नहीं और monitor करने के लिए कोई infrastructure नहीं, इस कीमत पर कि प्लेटफ़ॉर्म आप खुद नहीं चलाते।
 
 ## यह किसके लिए है
 
@@ -156,7 +156,7 @@ OpenLegion opposite bet लगाता है: उन तीन areas में
 ## CTA
 
 **Security architecture को action में देखने के लिए तैयार हैं?**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
+[Platform की क्विकस्टार्ट गाइड पढ़ें](https://platform.openlegion.ai/docs/quickstart) | [V1 इंजन के दस्तावेज़ (आर्काइव)](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
 
 ---
 

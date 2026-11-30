@@ -28,7 +28,7 @@ related:
 
 # Alojamiento Gestionado de Agentes de IA para Flotas Seguras
 
-Quería una fuerza de trabajo de IA. Lo que obtuvo fue un segundo empleo en DevOps. El alojamiento gestionado de agentes de IA le devuelve ese empleo. Ejecuta los servidores, el aislamiento, la bóveda de credenciales y los presupuestos que sus agentes necesitan, así que usted no aprovisiona nada de eso. OpenLegion es una app web alojada: inicia sesión con Google y empieza, sin nada que instalar y sin VPS dedicado que alquilar, con sus claves en una bóveda que los agentes nunca tocan y un presupuesto en cada agente de forma predeterminada. Usted aporta un objetivo; nosotros operamos el suelo por debajo.
+Quería una fuerza de trabajo de IA. Lo que obtuvo fue un segundo empleo en DevOps. El alojamiento gestionado de agentes de IA le devuelve ese empleo. Ejecuta los servidores, el aislamiento, la bóveda de credenciales y los presupuestos que sus agentes necesitan, así que usted no aprovisiona nada de eso. OpenLegion es una app web alojada: inicia sesión con una cuenta de Google invitada y empieza, sin nada que instalar y sin VPS dedicado que alquilar, con sus claves en una bóveda que los agentes nunca tocan y un presupuesto en cada agente de forma predeterminada. Usted aporta un objetivo; nosotros operamos el suelo por debajo.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -40,9 +40,9 @@ Quería una fuerza de trabajo de IA. Lo que obtuvo fue un segundo empleo en DevO
 - El alojamiento gestionado de agentes de IA elimina el trabajo entre usted y una flota en marcha: sin configuración de servidores, sin ajuste de Docker, sin bóveda que operar.
 - Los agentes son registros duraderos, no servidores: crear uno es instantáneo, un agente inactivo no cuesta nada y un espacio de trabajo puede ejecutar cientos.
 - Las credenciales viven en una bóveda y se inyectan fuera del modelo, que solo llega a retener un identificador, de modo que un agente comprometido no puede leerlas.
-- Cada agente lleva su propio presupuesto, y cada unidad de trabajo es un despertar registrado medido en créditos a $0.001 cada uno.
-- El motor se publica con código disponible bajo la PolyForm Perimeter License 1.0.1; la plataforma alojada es propietaria.
-- Gratis son 0$ con 1.000 créditos de una vez y sin tarjeta; Pro son 29$/mes con 10.000 créditos; Team son 99$/mes con 35.000.
+- Cada agente lleva su propio presupuesto, y cada unidad de trabajo es un despertar registrado medido en créditos.
+- El motor V1 está archivado y su código está disponible bajo la licencia PolyForm Perimeter License 1.0.1. OpenLegion aloja la App y la Platform actuales.
+- El acceso a [OpenLegion App](/app) es por invitación. OpenLegion comunica las tarifas de la [Platform](/pricing) a los socios interesados.
 
 ## El Coste Oculto de "Solo Ejecuta un Agente"
 
@@ -52,34 +52,34 @@ En algún punto entre el prototipo y la producción, el trabajo cambia de forma 
 
 El alojamiento gestionado existe para absorber exactamente esa capa. Con la oferta alojada de OpenLegion obtiene:
 
-- **Una app web alojada** sin nada que instalar y sin VPS dedicado que alquilar: inicia sesión con Google y empieza.
+- **Una app web alojada** sin nada que instalar y sin VPS dedicado que alquilar: inicia sesión con una cuenta de Google invitada y empieza.
 - **Una ejecución en sandbox para cada tarea**: cada tarea corre bajo demanda y luego se detiene, y el código que el agente escribe no tiene acceso a red por defecto.
 - **Una bóveda de credenciales** que mantiene las claves API y los tokens OAuth enteramente fuera del modelo, que solo llega a retener un identificador.
 - **Aplicación de presupuesto por agente** con cortes estrictos, así que un agente en bucle no puede generar una factura sorpresa.
 - **Un panel de control** para desplegar plantillas, chatear con agentes, observar coste y salud en vivo, y pausar cualquier cosa que se comporte mal.
-- **Créditos incluidos** en cada plan, renovados mensualmente, con modelos elegidos por preset: Smartest, Smart o Normal.
+- La Platform mide el uso en créditos y permite fijar un límite de gasto por espacio de trabajo de cliente.
 
 ## Alojamiento Gestionado vs Autoalojamiento: Cómo Elegir
 
-La plataforma de OpenLegion es solo alojada, y el motor por debajo se publica con código disponible. La comparación de abajo es la compensación general entre operar usted mismo la infraestructura de agentes y que se la operen.
+La columna de autoalojamiento describe el motor V1 archivado. OpenLegion aloja la App y la Platform actuales.
 
-| Consideración | Autoalojado (PolyForm Perimeter License 1.0.1) | Alojamiento gestionado |
+| Consideración | Motor V1 archivado (PolyForm Perimeter 1.0.1) | Alojamiento gestionado |
 |---|---|---|
 | Quién opera los servidores | Usted | OpenLegion |
-| Tiempo de configuración | Tres comandos en su máquina | Inicie sesión con Google, nada que instalar |
+| Tiempo de configuración | Tres comandos en su máquina | Inicie sesión con una cuenta de Google invitada, nada que instalar |
 | Bóveda de credenciales | Usted la opera | Operada por nosotros, fuera del modelo |
 | Actualizaciones y parcheo | Usted hace pull y redespliega | Aplicadas por usted |
 | Residencia de datos | Totalmente en su infraestructura | En la plataforma alojada que operamos |
 | Mejor para | Regulado, air-gapped, control total | Equipos que quieren un equipo en marcha hoy |
-| Modelo de coste | Sus propios costes de servidor | Gratis 0$, Pro 29$/mes, Team 99$/mes |
+| Modelo de coste | Sus propios costes de servidor | El acceso a [OpenLegion App](/app) es por invitación. OpenLegion comunica las tarifas de la [Platform](/pricing) a los socios interesados. |
 
 Elija autoalojamiento cuando el cumplimiento, la residencia de datos o el control total sobre el anfitrión pesen más que el coste de operarlo. Elija alojamiento gestionado cuando quiera agentes trabajando esta tarde y prefiera no poseer una bóveda, un runtime y una cadencia de actualizaciones. OpenLegion ofrece solo la plataforma alojada en el lanzamiento, así que no hay plataforma autoalojada a la que pasar.
 
 ## Qué Pasa Cuando Pulsa Desplegar
 
-Inicie sesión con Google y su espacio de trabajo está listo: no hay nada que aprovisionar. Con él se crea un asistente, que crea los compañeros de equipo que necesita. Desde ahí describe el equipo que quiere (una mesa de investigación, un pipeline de ventas, un estudio de contenido) y la plataforma crea cada rol como un registro duradero con su propia memoria, presupuesto y permisos de herramientas.
+Con una invitación puede asignar trabajo al asistente y revisar archivos en el chat. Con un plan activo de la App puede añadir agentes al espacio de trabajo al que se le ha invitado.
 
-Los agentes se coordinan a través de la [capa de orquestación](/learn/ai-agent-orchestration): el trabajo se organiza objetivos → tareas → agentes, con despertares por evento y delegación entre compañeros. Cada acción es una intención verificada por un único motor de políticas antes de ocurrir, lo que mantiene el comportamiento auditable y los costes predecibles. Usted habla con los agentes en el chat web en todos los planes, por Telegram y webhooks desde Pro, o Slack y email entrante en Team y superiores.
+Programe una ejecución semanal para recibir un informe actualizado. En un producto con varios agentes, la [capa de orquestación](/learn/ai-agent-orchestration) puede asignar tareas y seguir su progreso.
 
 ## Seguridad Que No Tiene Que Construir
 
@@ -95,7 +95,7 @@ Hereda esto al registrarse, no leyendo una guía de endurecimiento e implementá
 
 ## Precios y Por Qué Paga
 
-Gratis son 0$ con 1.000 créditos de una vez y sin tarjeta; Pro son 29$/mes con 10.000 créditos; Team son 99$/mes con 35.000; Enterprise empieza en 1.500$. El trabajo se mide en créditos a $0.001 cada uno, y el coste exacto de cada tarea es visible. Los créditos incluidos se renuevan mensualmente; los packs de créditos que compre nunca caducan. La facturación corre sobre Stripe. Compare los límites de los planes en la [página de precios](/pricing).
+El acceso a [OpenLegion App](/app) es por invitación. OpenLegion comunica las tarifas de la [Platform](/pricing) a los socios interesados. La Platform mide el uso en créditos y permite fijar un límite de gasto por espacio de trabajo de cliente.
 
 ## La Perspectiva de OpenLegion
 
@@ -104,7 +104,7 @@ La mayoría del "alojamiento de agentes de IA" en el mercado es un proceso compa
 ## CTA
 
 **Despliegue un equipo de agentes seguro sin operar la infraestructura.**
-[Empezar](https://app.openlegion.ai) | [Ver precios](/pricing) | [Leer la documentación](https://docs.openlegion.ai)
+[Ver cómo funciona la App](/app) | [Ver precios](/pricing) | [Documentación del motor V1 (archivada)](https://docs.openlegion.ai)
 
 ---
 
@@ -114,11 +114,11 @@ La mayoría del "alojamiento de agentes de IA" en el mercado es un proceso compa
 
 ### ¿Qué es el alojamiento gestionado de agentes de IA?
 
-El alojamiento gestionado de agentes de IA es un servicio que aprovisiona y opera la infraestructura que los agentes de IA autónomos necesitan (contenedores aislados, una bóveda de credenciales, aplicación de presupuesto, redes y un panel de control) de modo que un equipo puede desplegar y ejecutar flotas de agentes sin construir ni mantener esa infraestructura. Con OpenLegion inicia sesión con Google y empieza: no hay nada que instalar ni VPS dedicado que alquilar.
+El alojamiento gestionado de agentes de IA es un servicio que aprovisiona y opera la infraestructura que los agentes de IA autónomos necesitan (contenedores aislados, una bóveda de credenciales, aplicación de presupuesto, redes y un panel de control) de modo que un equipo puede desplegar y ejecutar flotas de agentes sin construir ni mantener esa infraestructura. Con OpenLegion inicia sesión con una cuenta de Google invitada y empieza: no hay nada que instalar ni VPS dedicado que alquilar.
 
 ### ¿En qué se diferencia el alojamiento gestionado del autoalojamiento de OpenLegion?
 
-OpenLegion es una app web alojada, y no hay plataforma autoalojada en el lanzamiento. Autoalojar en general significa que usted opera los servidores, opera la bóveda y aplica las actualizaciones usted mismo, lo que conviene a entornos regulados o air-gapped. El alojamiento gestionado significa que OpenLegion opera la plataforma, opera la bóveda y la parchea por usted. El motor por debajo se publica con código disponible bajo la PolyForm Perimeter License 1.0.1; la plataforma alojada es propietaria.
+OpenLegion es una app web alojada, y no hay plataforma autoalojada en el lanzamiento. Autoalojar en general significa que usted opera los servidores, opera la bóveda y aplica las actualizaciones usted mismo, lo que conviene a entornos regulados o air-gapped. El alojamiento gestionado significa que OpenLegion opera la plataforma, opera la bóveda y la parchea por usted. El motor V1 está archivado y su código está disponible bajo la licencia PolyForm Perimeter License 1.0.1. OpenLegion aloja la App y la Platform actuales.
 
 ### ¿Es seguro alojar agentes de IA que tienen mis claves API y de cartera?
 
@@ -126,15 +126,15 @@ Sí, cuando las claves nunca viven dentro del agente. En OpenLegion, las claves 
 
 ### ¿Cuánto cuesta el alojamiento gestionado de agentes de IA?
 
-Gratis son 0$ con 1.000 créditos de una vez y sin tarjeta; Pro son 29$/mes con 10.000 créditos; Team son 99$/mes con 35.000; Enterprise empieza en 1.500$. La tarifa cubre la plataforma alojada, la bóveda de credenciales, el panel y los créditos incluidos del plan: no hay VPS dedicado que pagar. El trabajo se mide en créditos a $0.001 cada uno, los créditos incluidos se renuevan mensualmente y los packs que compre nunca caducan.
+El acceso a OpenLegion App es por invitación. OpenLegion comunica las tarifas de la Platform a los socios interesados. La Platform mide el uso en créditos y permite fijar un límite de gasto por espacio de trabajo de cliente.
 
 ### ¿Necesito saber Docker o DevOps para usar el alojamiento gestionado?
 
-No. OpenLegion es una app web alojada: inicia sesión con Google y empieza, no hay nada que instalar. Usted trabaja a través de un panel: describe el equipo que quiere y el asistente crea los compañeros que necesita. Docker, Python y la administración de servidores no forman parte de ello en absoluto.
+No. OpenLegion es una app web alojada: inicia sesión con una cuenta de Google invitada y empieza, no hay nada que instalar. Usted trabaja a través de un panel: describe el equipo que quiere y el asistente crea los compañeros que necesita. Docker, Python y la administración de servidores no forman parte de ello en absoluto.
 
 ### ¿Puedo pasar del alojamiento gestionado al autoalojado más tarde?
 
-En el lanzamiento, no. La plataforma alojada es hoy la única forma de ejecutar OpenLegion, y es propietaria; el motor por debajo se publica con código disponible bajo la PolyForm Perimeter License 1.0.1. Todavía no hay una distribución autoalojada a la que migrar, así que cuente con la plataforma alojada por ahora.
+En el lanzamiento, no. El motor V1 está archivado y su código está disponible bajo la licencia PolyForm Perimeter License 1.0.1. OpenLegion aloja la App y la Platform actuales.
 
 ### ¿Cuántos agentes puedo alojar en un plan gestionado?
 

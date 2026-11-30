@@ -57,7 +57,7 @@ Dies ist ein direkter **OpenLegion vs. Semantic Kernel**-Vergleich auf Basis öf
 | **Enterprise-Funktionen** | Integriert: Isolation, Vault, Budgets, Audit-Logs | Filter (Function Invocation, Prompt Render, Auto Function), Copilot-Integration |
 | **Cloud-Integration** | Gehostet, keine eigene Cloud nötig | Tiefe Azure-Integration (Key Vault, Managed Identity, Entra ID) |
 | **GitHub-Stars** | Nicht veröffentlicht | ~27.300 |
-| **Lizenz** | Engine: PolyForm Perimeter License 1.0.1 | MIT |
+| **Lizenz** | Archivierte V1-Engine (PolyForm Perimeter 1.0.1) | MIT |
 | **Geeignet für** | Produktions-Teams mit Security-First-Governance | Microsoft-Enterprise-Teams, die Copilot-Erweiterungen bauen |
 
 ## Architektur-Unterschiede
@@ -96,7 +96,7 @@ OpenLegion stellt eine einzige Policy-Engine vor jede Aktion, und Agenten sind e
 
 **Sie wollen Plattform-Migrationsrisiko vermeiden.** SK tritt in den Wartungsmodus ein. Die Migration zum Microsoft Agent Framework führt API-Änderungen ein. OpenLegion wird ohne geplante Deprecation aktiv weiterentwickelt.
 
-**Sie wollen keine Infrastruktur betreiben.** OpenLegion ist eine gehostete Web-App: mit Google anmelden und loslegen. SK ist auf Azure optimiert und verliert außerhalb des Microsoft-Ökosystems wesentliche Funktionalität.
+**Sie wollen keine Infrastruktur betreiben.** OpenLegion ist eine gehostete Web-App: mit einem eingeladenen Google-Konto anmelden und loslegen. SK ist auf Azure optimiert und verliert außerhalb des Microsoft-Ökosystems wesentliche Funktionalität.
 
 Modelle werden per Preset gewählt: Smartest, Smart oder Normal.
 
@@ -111,7 +111,7 @@ Für die gesamte Landschaft siehe unseren [KI-Agenten-Frameworks-Vergleich](/lea
 ## CTA
 
 **Produktionsgrade Sicherheit für Ihr Agenten-Team?**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai)
+[Zur Kurzanleitung für die Platform](https://platform.openlegion.ai/docs/quickstart) | [Dokumentation der V1-Engine (archiviert)](https://docs.openlegion.ai)
 
 ---
 

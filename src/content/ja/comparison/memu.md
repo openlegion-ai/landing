@@ -49,9 +49,9 @@ OpenLegionは、タスクごとのサンドボックス実行、ボルト保管�
 | **データベース** | 運用するものなし — プラットフォームが管理 | PostgreSQL + pgvector（外部） |
 | **統合** | 組み込み | Python SDK + REST API（任意のフレームワークにドロップイン） |
 | **LLMプロバイダー** | Smartest・Smart・Normalのプリセット | OpenAI、Anthropic、Gemini（メモリ操作用） |
-| **価格** | 無料$0、Pro $29/月、Team $99/月 | 無料（30コール）、Pro（600コール）、Enterprise |
+| **価格** | [OpenLegion App](/app) は招待制です。OpenLegion [Platform](/pricing) の料金は、提携を検討している企業に個別に案内しています。 | 無料（30コール）、Pro（600コール）、Enterprise |
 | **GitHubスター** | プレリリース | 約7,200〜10,500 |
-| **ライセンス** | PolyForm Perimeter 1.0.1（エンジン） | AGPL-3.0（サーバー） |
+| **ライセンス** | アーカイブされた V1 エンジン (PolyForm Perimeter 1.0.1) | AGPL-3.0（サーバー） |
 | **ベンチマーク** | N/A | Locomoベンチマークで92.09%の精度 |
 
 ## MemUを選ぶ場合...
@@ -153,7 +153,7 @@ MemUのメモリはOpenLegionの組み込みメモリより洗練されていま
 ## CTA
 
 **統合されたセキュリティとメモリを備えた完全なエージェントインフラ。**
-[今すぐ始める](https://app.openlegion.ai) | [ドキュメントを読む](https://docs.openlegion.ai) | [全比較を見る](/comparison)
+[Platform のクイックスタート](https://platform.openlegion.ai/docs/quickstart) | [V1 エンジンのドキュメント（アーカイブ）](https://docs.openlegion.ai) | [全比較を見る](/comparison)
 
 ---
 

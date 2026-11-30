@@ -31,7 +31,7 @@ related:
 
 # KI-Social-Media-Management-Software mit autonomen Agenten
 
-**KI-Social-Media-Management-Software** ist über das Niveau von Tools zum Planen einzelner Tweets hinausgewachsen. Echte Autonomie bedeutet Agenten, die sich in Konten einloggen, eingehende Antworten lesen, Beiträge in Ihrem Markenton entwerfen und in geplanter Kadenz ausspielen — und nur dann an Menschen eskalieren, wenn die Policy es vorschreibt. OpenLegion ist eine KI-Social-Media-Management-Plattform: dauerhafte Agenten, die für X, LinkedIn, Instagram und TikTok planen und entwerfen und für Ihre Freigabe stoppen, bevor etwas Dritte erreicht. Melden Sie sich mit Google an — es gibt nichts zu installieren.
+**KI-Social-Media-Management-Software** ist über das Niveau von Tools zum Planen einzelner Tweets hinausgewachsen. Echte Autonomie bedeutet Agenten, die sich in Konten einloggen, eingehende Antworten lesen, Beiträge in Ihrem Markenton entwerfen und in geplanter Kadenz ausspielen — und nur dann an Menschen eskalieren, wenn die Policy es vorschreibt. OpenLegion ist eine KI-Social-Media-Management-Plattform: dauerhafte Agenten, die für X, LinkedIn, Instagram und TikTok planen und entwerfen und für Ihre Freigabe stoppen, bevor etwas Dritte erreicht. Melden Sie sich mit einem eingeladenen Google-Konto an — es gibt nichts zu installieren.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -44,11 +44,11 @@ related:
 - **Ein Agent pro Konto.** Jedes Social-Profil wird von einem eigenen Agenten-Datensatz betrieben, mit separatem Gedächtnis, separatem Credit-Budget und separaten Credentials im Vault. Ein kompromittierter Agent kann keine Cookies oder OAuth-Tokens anderer Konten leaken.
 - **Alle wichtigen Plattformen abgedeckt.** Einmal briefen, und die Agenten schreiben für X (ehemals Twitter), LinkedIn, Instagram, TikTok, Threads, Bluesky, Mastodon, Facebook, YouTube, Pinterest und Reddit — jeweils im nativen Format der Oberfläche.
 - **Logins erreichen den Agenten nie.** Session-Cookies, OAuth-Refresh-Tokens und Plattform-API-Keys liegen in einem Vault und werden außerhalb des Modells injiziert, das immer nur ein Handle hält.
-- **Harte Credit-Budgets** stoppen explodierende Kosten durch Reply-Spiralen. Jeder Agent trägt sein eigenes Budget, Arbeit wird in Credits zu je $0,001 abgerechnet, und die Plattform stoppt den Agenten auf den Credit genau.
+- **Harte Credit-Budgets** stoppen explodierende Kosten durch Reply-Spiralen. Jeder Agent trägt sein eigenes Budget, Arbeit wird in Credits abgerechnet, und die Plattform stoppt den Agenten auf den Credit genau.
 - **Deterministische Posting-Kadenz.** Ein Zeitplan definiert, wann jeder Agent aufwacht, woran er arbeitet und für welches Konto. Keine intransparenten "Das LLM hat entschieden, um 3 Uhr morgens zu posten"-Fehlermodi.
 - **Markenstimme bleibt über Sessions hinweg erhalten.** Jeder Agent unterhält sein eigenes Gedächtnis mit zugelassenen Formulierungen, gesperrten Themen, vergangener Post-Performance und Antwortmustern.
 - **Gehostet, mit source-available Engine.** Die Engine ist unter der PolyForm Perimeter License 1.0.1 veröffentlicht; die Plattform selbst ist gehostet, es gibt also nichts zu installieren und nichts zu betreiben.
-- **Modelle per Preset.** Wählen Sie Smartest, Smart oder Normal pro Agent oder pro Workspace. Arbeit wird in Credits zu je $0,001 abgerechnet, und die exakten Kosten jeder Aufgabe sind sichtbar.
+- **Modelle per Preset.** Wählen Sie Smartest, Smart oder Normal pro Agent oder pro Workspace. Arbeit wird in Credits abgerechnet, und die exakten Kosten jeder Aufgabe sind sichtbar.
 
 ## Jenseits von Schedulern: Was KI-Social-Media-Management bedeuten sollte
 
@@ -136,7 +136,7 @@ Weil das Team in normaler Sprache beschrieben wird, können Sie einen ganzen KI-
 | **Posting-Kadenz** | Visueller Scheduler | Visueller Scheduler | Zeitpläne — festgehalten, nachvollziehbar, auditierbar |
 | **Multi-Account** | Ja, in einem Dashboard | Ja, in einem Dashboard | Ja, mit strikter Isolation zwischen Konten |
 | **Modellwahl** | LLM des Anbieters | LLM des Anbieters | Modell-Presets Smartest, Smart und Normal |
-| **Selbst hostbar** | Nein | Nein | Nein — gehostet, mit einer Engine source-available unter PolyForm Perimeter License 1.0.1 |
+| **Selbst hostbar** | Nein | Nein | Archivierte V1-Engine (PolyForm Perimeter 1.0.1) |
 | **Geeignet für** | Teams mit scheduler-zentriertem Workflow | Schnelle Post-Generierung | Teams, die autonomen Multi-Account-Social-Betrieb fahren |
 
 Für einen tieferen Blick darauf, wie OpenLegion mit alternativen Agenten-Runtimes darunter abschneidet, siehe den vollständigen [Framework-Vergleichshub](/comparison).
@@ -154,9 +154,9 @@ In OpenLegion beschreiben Sie das gewünschte Team, und die Plattform stellt es 
 Jeder trägt sein eigenes Budget, eigene Credentials im Vault und persistentes Gedächtnis dessen, was funktioniert hat, und jede Aufgabe läuft gesandboxt. Arbeit wird als Ziele → Aufgaben → Agenten organisiert, sodass der Editor weiß, was der Analyst gelernt hat, und der Poster weiß, welchen Thread der Editor freigegeben hat.
 
 ```text
-1. Mit Google bei app.openlegion.ai anmelden — es gibt nichts zu installieren.
-2. Das gewünschte Social-Team beschreiben; der Assistent erstellt die Agenten dafür.
-3. Kostenlos starten: 0 $, 1.000 einmalige Credits, ohne Kreditkarte. Pro kostet 29 $/Monat.
+1. Mit einem eingeladenen Google-Konto bei openlegion-app.vercel.app/sign-in anmelden — es gibt nichts zu installieren.
+2. Beschreiben Sie dem Assistenten die Aufgabe.
+3. Prüfen Sie die gelieferte Datei im Chat.
 ```
 
 ## Gebaut für Agenturen, Creator und Inhouse-Marketing-Teams
@@ -182,7 +182,7 @@ Wenn Ihr Team drei Posts pro Woche verfassen muss, reicht ein Scheduler mit Gene
 ## CTA
 
 **Bereit, autonome Social-Media-Agenten bereitzustellen?**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai) | [Demo buchen](https://app.openlegion.ai)
+[Rundgang durch die App](/app) | [Dokumentation der V1-Engine (archiviert)](https://docs.openlegion.ai) | [Rundgang durch die App](/app)
 
 ---
 
@@ -208,7 +208,7 @@ Das hängt vollständig davon ab, wie die Credentials gespeichert werden. Bei Op
 
 ### Was kostet KI-Social-Media-Management?
 
-Arbeit wird in Credits zu je $0,001 abgerechnet, und die exakten Kosten jeder Aufgabe sind sichtbar. Kostenlos sind 0 $ mit 1.000 einmaligen Credits ohne Kreditkarte; Pro kostet 29 $/Monat mit 10.000 Credits; Team 99 $/Monat mit 35.000. Jeder Agent trägt sein eigenes Credit-Budget, das explodierende Kosten durch verkettete Antworten oder Reply-Spiralen stoppt. Modelle werden per Preset gewählt — Smartest, Smart oder Normal — pro Agent oder pro Workspace, sodass ein Fünf-Agenten-Social-Team auf Normal sehr wenig kostet.
+[OpenLegion App](/app) ist auf Einladung zugänglich. OpenLegion teilt die Preise für die [Platform](/pricing) interessierten Partnern direkt mit.
 
 ### Welche Social-Plattformen werden unterstützt?
 
@@ -220,7 +220,7 @@ Durch deterministische Rate-Limits und Kadenz im menschlichen Tempo. OpenLegions
 
 ### Kann ich einen Menschen für sensible Posts im Loop halten?
 
-Ja. Jeder Agent im Team kann an einen vorgesehenen Kanal eskalieren — Web-Chat, Telegram, Slack oder einen Webhook — zur menschlichen Freigabe vor dem Posten. Übliche Muster sind harte Eskalation jeder Antwort, die einen Wettbewerber erwähnt, jeder DM von einem Konto über einer Follower-Schwelle oder jedes Posts mit vorab markierten Stichworten. Der Agent wartet auf Freigabe und fährt dann mit der vom Menschen bearbeiteten Version fort, wobei er das Bearbeitungsmuster im Gedächtnis behält, damit künftige ähnliche Fälle näher am freigegebenen Stil liegen.
+Eingeladene Nutzer können dem Assistenten Aufgaben zuweisen und Dateien im Chat prüfen.
 
 ### Was ist das beste KI-Social-Media-Management-Tool 2026?
 
@@ -228,7 +228,7 @@ Das beste KI-Social-Media-Management-Tool hängt davon ab, ob Ihr Team einen Sch
 
 ### Ist OpenLegion Open-Source oder kostenlose KI-Social-Media-Management-Software?
 
-Die OpenLegion-Engine ist source-available unter PolyForm Perimeter License 1.0.1 veröffentlicht; die gehostete Plattform ist proprietär und der Weg, sie zu nutzen. Eine kostenlose Stufe gibt es trotzdem: 0 $, 1.000 einmalige Credits, ohne Kreditkarte. Die Sicherheits-Primitive — Credentials im Vault, gesandboxte Aufgabenläufe, eine Policy-Engine vor jeder Aktion, Budgets pro Agent — gehören zur Plattform und sind kein kostenpflichtiges Add-on.
+Die archivierte V1-Engine steht unter der PolyForm Perimeter License 1.0.1. OpenLegion betreibt die aktuelle App und die Platform als gehostete Dienste. OpenLegion App ist auf Einladung zugänglich.
 
 ### Funktioniert OpenLegion als KI-Social-Media-Management für Agenturen mit vielen Kunden?
 
@@ -236,4 +236,4 @@ Ja — Agenturen sind ein primärer Anwendungsfall. Bitten Sie den Assistenten u
 
 ### Wie starte ich mit KI-Social-Media-Management auf OpenLegion?
 
-Melden Sie sich mit Google unter app.openlegion.ai an — es gibt nichts zu installieren, und kostenlos sind 0 $ mit 1.000 einmaligen Credits ohne Kreditkarte. Sagen Sie dem Assistenten, welche Social-Konten abgedeckt werden sollen, und er erstellt für jedes einen Agenten, wählt ein Modell-Preset und setzt jeweils das Credit-Budget. Vom ersten Start bis zum ersten Entwurf dauert es unter zehn Minuten.
+[OpenLegion App](/app) ist auf Einladung zugänglich. Bitten Sie den Assistenten im Chat um einen Entwurf und prüfen Sie die gelieferte Datei.

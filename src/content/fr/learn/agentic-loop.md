@@ -101,7 +101,7 @@ La terminaison naturelle se produit lorsque l'étape de réflexion du LLM produi
 La terminaison basée sur le budget arrête la boucle lorsque l'agent a consommé un montant en dollars configuré.
 
 **Modèle d'application d'OpenLegion :**
-- Chaque agent porte son propre budget, fixé par agent dans l'application et mesuré en crédits valant $0,001 l'unité
+- Chaque agent porte son propre budget, fixé par agent dans l'application et mesuré en crédits
 - Le moteur de politiques suit les dépenses cumulées par agent en temps réel
 - Lorsqu'une itération de boucle dépasserait le budget restant, le moteur de politiques refuse l'intention avant qu'elle n'atteigne le modèle
 - L'agent reçoit une erreur structurée d'épuisement du budget

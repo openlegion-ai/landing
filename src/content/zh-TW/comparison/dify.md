@@ -52,9 +52,9 @@ OpenLegion 是一個代管的安全優先 [AI 代理平台](/learn/ai-agent-plat
 | **外掛生態圈** | 內建工具;推出時無外掛市集 | 120+ 外掛 |
 | **LLM 支援** | Smartest、Smart 與 Normal 預設 | 透過模型外掛支援 100+ |
 | **自我託管複雜度** | 不適用 — 沒有任何東西需要安裝 | 約 12 個 Docker 容器 |
-| **雲端選項** | 代管平台已上線:免費、$29/月、$99/月 | Dify Cloud:免費至 $159/月 |
+| **雲端選項** | [OpenLegion App](/app) 採邀請制。OpenLegion 會向有意合作的夥伴個別提供 [Platform](/pricing) 報價。 | Dify Cloud:免費至 $159/月 |
 | **GitHub 星數** | 引擎以 source-available 發布 | ~131,000 |
-| **授權** | 引擎 PolyForm Perimeter 1.0.1;平台專有 | 修改版 Apache 2.0 |
+| **授權** | 已封存的 V1 引擎 (PolyForm Perimeter 1.0.1) | 修改版 Apache 2.0 |
 | **最適合** | 需安全優先治理的生產團隊 | 採視覺化工作流程與 RAG 的低程式碼 AI 應用建構 |
 
 ## 架構差異
@@ -71,7 +71,7 @@ Dify 將視覺化工作流程建構器與代理執行環境結合。存在兩種
 
 ### OpenLegion 的架構
 
-OpenLegion 是代管網頁應用:以 Google 登入即可開始,沒有任何東西需要安裝。代理是持久紀錄而非伺服器,閒置的代理不花錢;每項任務按需執行後即停止。憑證存放於金庫,並在模型之外注入。目標與任務協調定義每代理確切的工具存取與預算。
+OpenLegion 是代管網頁應用:以 獲邀的 Google 帳戶 登入即可開始,沒有任何東西需要安裝。代理是持久紀錄而非伺服器,閒置的代理不花錢;每項任務按需執行後即停止。憑證存放於金庫,並在模型之外注入。目標與任務協調定義每代理確切的工具存取與預算。
 
 ## 何時選擇 Dify
 
@@ -93,7 +93,7 @@ OpenLegion 是代管網頁應用:以 Google 登入即可開始,沒有任何東�
 
 **你需要可稽核的編排。** 每個動作都由單一政策引擎檢查並記錄為收據,可供合規稽核。
 
-模型以預設組合挑選:Smartest、Smart 或 Normal。工作以點數計量,每點 $0.001。
+模型以預設組合挑選:Smartest、Smart 或 Normal。工作以點數計量。
 
 ## 誠實的取捨
 
@@ -106,7 +106,7 @@ Dify 具備社群(131K 星)、視覺化建構器、內建 RAG 與外掛生態圈
 ## CTA
 
 **金庫保管的憑證、會委派的代理,沒有任何東西需要安裝或營運。**
-[立即開始](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai)
+[閱讀 Platform 快速入門指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文件（已封存）](https://docs.openlegion.ai)
 
 ---
 
@@ -124,7 +124,7 @@ Dify 曾發生 CVSS 9.8 的重大沙箱逃逸弱點(CVE-2025-3466)、RBAC 繞過
 
 ### 我可以自我託管 Dify 嗎?
 
-可以,但自我託管的 Dify 需要約 12 個 Docker 容器,包括 PostgreSQL、Redis、MinIO、Weaviate 與 Nginx。OpenLegion 完全不需要:它是代管網頁應用,以 Google 登入即可開始。
+可以,但自我託管的 Dify 需要約 12 個 Docker 容器,包括 PostgreSQL、Redis、MinIO、Weaviate 與 Nginx。OpenLegion 完全不需要:它是代管網頁應用,以 獲邀的 Google 帳戶 登入即可開始。
 
 ### Dify 有每代理成本控制嗎?
 

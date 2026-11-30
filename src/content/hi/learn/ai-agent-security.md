@@ -60,7 +60,7 @@ Models preset से चुने जाते हैं — Smartest, Smart य
 
 **कितना common।** Prompt injection security audits के दौरान assessed 73% से अधिक production AI deployments में दिखाई देता है। OpenAI ने December 2025 में कहा कि prompt injection "is unlikely to ever be fully solved।" OWASP इसे LLM applications के लिए #1 vulnerability rank करता है। Real-world incidents में शामिल हैं एक browser एजेंट जिसे hidden instructions के माध्यम से 150 seconds में credentials चुराने के लिए tricked किया गया, और enterprise RAG systems जहाँ public documents में malicious content ने एजेंट्स को proprietary data leak करने का कारण बनाया।
 
-**OpenLegion इसे कैसे mitigate करता है।** OpenLegion multiple layers में defense in depth apply करता है। Unicode sanitization invisible characters (bidi overrides, tag characters, zero-width characters) को content के LLM context तक पहुँचने से पहले strip करता है — इन characters का सामान्यतः injected instructions hide करने के लिए उपयोग किया जाता है। Input validation path traversal को रोकता है और safe condition evaluation enforce करता है। Untrusted content पर act करना उन तीन walls में से एक है जहाँ काम owner की approval के लिए रुकता है, जो blast radius सीमित करता है: एक injected एजेंट केवल अपनी scoped permissions के भीतर ही act कर सकता है। यह अन्य एजेंट्स के data, credential vault, या host system तक नहीं पहुँच सकता।
+**OpenLegion इसे कैसे mitigate करता है। ** OpenLegion multiple layers में defense in depth apply करता है। Unicode sanitization invisible characters (bidi overrides, tag characters, zero-width characters) को content के LLM context तक पहुँचने से पहले strip करता है — इन characters का सामान्यतः injected instructions hide करने के लिए उपयोग किया जाता है। Input validation path traversal को रोकता है और safe condition evaluation enforce करता है। टूल की सेटिंग और टेम्पलेट की नीतियाँ तय करती हैं कि किन कार्रवाइयों के लिए मंज़ूरी चाहिए। यह अन्य एजेंट्स के data, credential vault, या host system तक नहीं पहुँच सकता।
 
 कोई system prompt injection से पूर्ण immunity guarantee नहीं कर सकता। OpenLegion का approach attack surface को minimize करना और damage को contain करना है।
 
@@ -70,7 +70,7 @@ Models preset से चुने जाते हैं — Smartest, Smart य
 
 **कितना common।** यह OWASP LLM10:2025 (Unbounded Consumption) के रूप में listed है। अधिकांश cloud billing systems automatically charges नहीं रोकते जब budgets exceeded होते हैं — alerts fire करते हैं, लेकिन meter चलता रहता है। CrewAI और LangGraph users की community reports token-burning loops का वर्णन करती हैं जिन्होंने 10x expected budgets consume किए।
 
-**OpenLegion इसे कैसे mitigate करता है।** Hard cutoff के साथ प्रति-एजेंट budgets। Team में प्रत्येक एजेंट का अपना बजट है, और काम की हर unit एक record किया गया wake है जो $0.001 प्रति credit पर metered है। जब limit पहुँच जाती है, [orchestration layer](/learn/ai-agent-orchestration) उस specific एजेंट को halt करती है। बाकी workflow gracefully जारी रहता है या pause होता है। कोई "soft warning" नहीं जो ignore हो — cutoff प्लेटफ़ॉर्म level पर enforced है।
+**OpenLegion इसे कैसे mitigate करता है।** Hard cutoff के साथ प्रति-एजेंट budgets। Team में प्रत्येक एजेंट का अपना बजट है, और काम की हर unit एक record किया गया wake है जो क्रेडिट में metered है। जब limit पहुँच जाती है, [orchestration layer](/learn/ai-agent-orchestration) उस specific एजेंट को halt करती है। बाकी workflow gracefully जारी रहता है या pause होता है। कोई "soft warning" नहीं जो ignore हो — cutoff प्लेटफ़ॉर्म level पर enforced है।
 
 ### Threat 4: Data exfiltration
 
@@ -102,7 +102,7 @@ OpenLegion हर action के आगे एक ही policy engine रखत�
 
 **Policy engine।** हर action को होने से पहले एक intent के रूप में check किया जाता है: tool call, delegation, approval, cost। यह vault तक access वाला एकमात्र component है, यह credentials को model के बाहर inject करता है, और हर action को एक receipt के रूप में record करता है जिसे owner पढ़ सके।
 
-**Owner और admin decisions।** काम केवल तीन walls पर approval के लिए रुकता है: आपकी ओर से किसी third party तक पहुँचना, data delete करना, और untrusted content पर act करना। Approvals app में एक owner या admin तय करता है, कभी एजेंट खुद नहीं।
+**Owner और admin decisions। टूल की सेटिंग और टेम्पलेट की नीतियाँ तय करती हैं कि किन कार्रवाइयों के लिए मंज़ूरी चाहिए। Approvals app में एक owner या admin तय करता है, कभी एजेंट खुद नहीं।
 
 **Workspace isolation।** एक workspace के एजेंट्स, tasks, memory और receipts उसी workspace तक scoped हैं, और प्रति-एजेंट permission grants इसे और संकीर्ण करते हैं। एजेंट जो कुछ करता है वह owner द्वारा दिए गए grants से बाहर नहीं जाता।
 
@@ -141,7 +141,7 @@ Cost controls केवल financial governance नहीं हैं — व�
 
 OpenLegion का बजट enforcement orchestrator level पर काम करता है:
 
-- प्रत्येक एजेंट का अपना configurable बजट है, $0.001 प्रति credit पर metered
+- प्रत्येक एजेंट का अपना configurable बजट है, क्रेडिट में metered
 - Usage real time में tracked है, और हर task की exact cost दिखती है
 - जब एक एजेंट अपनी limit hit करता है, orchestrator एक hard cutoff issue करता है — एजेंट halted है
 - बाकी workflow pipeline gracefully जारी रहता है या pause होता है
@@ -185,11 +185,11 @@ AI एजेंट सुरक्षा controls का set है जो स�
 
 ### AI एजेंट्स को बजट / cost controls क्यों चाहिए?
 
-स्वायत्त एजेंट्स recursive loops में प्रवेश कर सकते हैं, अत्यधिक API calls कर सकते हैं, या जितना आवश्यक है उससे कहीं अधिक resources consume करने के लिए manipulated हो सकते हैं। बजट controls के बिना, एक single runaway एजेंट minutes में सैकड़ों dollars tokens में drain कर सकता है। Multi-agent systems में यह compounds करता है — प्रत्येक एजेंट risk को गुणा करता है। OpenLegion हर एजेंट को उसका अपना बजट एक hard cutoff के साथ देता है, $0.001 प्रति credit पर metered, किसी भी single एजेंट को unbounded cost का कारण बनने से रोकता है।
+स्वायत्त एजेंट्स recursive loops में प्रवेश कर सकते हैं, अत्यधिक API calls कर सकते हैं, या जितना आवश्यक है उससे कहीं अधिक resources consume करने के लिए manipulated हो सकते हैं। बजट controls के बिना, एक single runaway एजेंट minutes में सैकड़ों dollars tokens में drain कर सकता है। Multi-agent systems में यह compounds करता है — प्रत्येक एजेंट risk को गुणा करता है। OpenLegion हर एजेंट को उसका अपना बजट एक hard cutoff के साथ देता है, क्रेडिट में metered, किसी भी single एजेंट को unbounded cost का कारण बनने से रोकता है।
 
 ### क्या secure AI एजेंट्स BYO keys के साथ संभव हैं?
 
-OpenLegion LLMs के लिए BYO (bring your own) key model का उपयोग नहीं करता — models preset से चुने जाते हैं, Smartest, Smart या Normal, प्रति एजेंट या प्रति workspace। जो service credentials आप लाते हैं, जैसे OAuth tokens और third-party API keys, एक vault में रखे जाते हैं और model के बाहर inject होते हैं, जिसके पास सिर्फ़ एक handle रहता है। आपको फिर भी full cost transparency मिलती है: काम की हर unit एक record किया गया wake है जो $0.001 प्रति credit पर metered है, और हर task की exact cost दिखती है।
+OpenLegion LLMs के लिए BYO (bring your own) key model का उपयोग नहीं करता — models preset से चुने जाते हैं, Smartest, Smart या Normal, प्रति एजेंट या प्रति workspace। जो service credentials आप लाते हैं, जैसे OAuth tokens और third-party API keys, एक vault में रखे जाते हैं और model के बाहर inject होते हैं, जिसके पास सिर्फ़ एक handle रहता है। आपको फिर भी full cost transparency मिलती है: काम की हर unit एक record किया गया wake है जो क्रेडिट में metered है, और हर task की exact cost दिखती है।
 
 ### AI एजेंट्स के लिए OWASP Top 10 क्या है?
 

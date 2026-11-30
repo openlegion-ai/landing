@@ -180,7 +180,7 @@ Example: agent processes 20 tasks/day, each consuming ~50K tokens at gpt-4o pric
 - Expected daily cost: 20 × 50,000 × ($10 / 1,000,000) = $10/day
 - Cap: $30–50/day
 
-In OpenLegion every agent carries its own budget, metered in credits at $0.001 each and set by the owner in the app. These limits are not bypassable by agent code — the policy engine rejects calls once the budget is reached. At 80% of the budget, an alert fires to the designated operator.
+In OpenLegion every agent carries its own budget, metered in credits and set by the owner in the app. These limits are not bypassable by agent code — the policy engine rejects calls once the budget is reached. At 80% of the budget, an alert fires to the designated operator.
 
 Never set "unlimited." An agent that can spend without limit converts any runaway loop from an operational nuisance to an unbound financial liability.
 

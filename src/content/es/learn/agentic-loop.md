@@ -101,7 +101,7 @@ La terminación natural ocurre cuando el paso de pensar del LLM emite una respue
 La terminación basada en presupuesto detiene el bucle cuando el agente ha consumido un monto en dólares configurado.
 
 **Modelo de aplicación de OpenLegion:**
-- Cada agente lleva su propio presupuesto, fijado por agente en la app y medido en créditos de $0.001 cada uno
+- Cada agente lleva su propio presupuesto, fijado por agente en la app y medido en créditos
 - El motor de políticas rastrea el gasto acumulado por agente en tiempo real
 - Cuando una iteración de bucle excedería el presupuesto restante, el motor de políticas rechaza la intención antes de llegar al modelo
 
@@ -173,7 +173,7 @@ La inyección de prompt via contenido de respuesta de herramienta — demostrada
 
 ### ¿Cómo previene OpenLegion los bucles agénticos descontrolados?
 
-OpenLegion aplica defensa en profundidad con dos capas de aplicación. Los límites de iteración por agente se aplican en la capa de aplicación. Cada agente lleva su propio presupuesto, medido en créditos de $0.001 cada uno, y el motor de políticas lo verifica antes de cada llamada al modelo. Cuando una iteración de bucle excedería el presupuesto restante, la intención se rechaza antes de ocurrir. Una inyección de prompt que instruye al agente a ignorar límites de presupuesto no puede anular la verificación de presupuesto del motor de políticas.
+OpenLegion aplica defensa en profundidad con dos capas de aplicación. Los límites de iteración por agente se aplican en la capa de aplicación. Cada agente lleva su propio presupuesto, medido en créditos, y el motor de políticas lo verifica antes de cada llamada al modelo. Cuando una iteración de bucle excedería el presupuesto restante, la intención se rechaza antes de ocurrir. Una inyección de prompt que instruye al agente a ignorar límites de presupuesto no puede anular la verificación de presupuesto del motor de políticas.
 
 ### ¿Cuál es la diferencia entre un bucle agéntico y un flujo de trabajo?
 

@@ -49,7 +49,7 @@ AgentOps 很好地解決了可觀測性問題：它對 LLM 呼叫進行插樁，
 | **預算執行** | 每個智能體的點數預算，嚴格截止 | 無執行，僅報告 |
 | **可觀測性** | 透過平台收據內置 | 主要使用場景，託管儀表板 |
 | **會話回放** | 透過目標 → 任務 → 智能體紀錄的稽核日誌 | 含 LLM 呼叫的完整回放 |
-| **授權條款** | 引擎 PolyForm Perimeter 1.0.1；平台專有 | MIT |
+| **授權條款** | 已封存的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT |
 | **GitHub Star** | 不適用 — 代管平台 | ~3,000 |
 
 ## OpenLegion 的觀點
@@ -76,14 +76,14 @@ OpenLegion 為每項任務執行一次沙箱運行：任務按需執行後即停
 
 如果您的主要需求是可觀測性，OpenLegion 透過目標與任務紀錄以及委派日誌提供內置稽核日誌記錄。它不如 AgentOps 會話回放那麼直觀，但與隔離和執行一起存在，而不是作為單獨的層。
 
-如果您的主要需求是安全執行，OpenLegion 解決了 AgentOps 無法解決的問題：智能體程式碼永遠不持有 API 金鑰；沙箱邊界防止被攻陷的智能體讀取其他智能體；預算執行在失控成本累積之前將其阻止。平台已上線：以 Google 登入，免費開始、享 1,000 點數且無需信用卡，或以 $29/月升級 Pro。
+如果您的主要需求是安全執行，OpenLegion 解決了 AgentOps 無法解決的問題：智能體程式碼永遠不持有 API 金鑰；沙箱邊界防止被攻陷的智能體讀取其他智能體；預算執行在失控成本累積之前將其阻止。[OpenLegion App](/app) 採邀請制。OpenLegion 會向有意合作的夥伴個別提供 [Platform](/pricing) 報價。
 
 有關監控選項的詳細分析，請探索 [AI 智能體可觀測性比較](/learn/ai-agent-observability)。有關安全架構，請參閱 [AI 智能體安全：憑證隔離和注入加固](/learn/ai-agent-security)。
 
 ## 行動號召
 
 **從設計起就內置安全性和可觀測性，而不是事後添加。**
-[立即開始](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai) | [查看所有比較](/comparison)
+[閱讀 Platform 快速入門指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文件（已封存）](https://docs.openlegion.ai) | [查看所有比較](/comparison)
 
 ---
 

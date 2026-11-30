@@ -57,7 +57,7 @@ OpenLegion 是一個代管、安全優先的 [AI 代理平台](/learn/ai-agent-p
 | **企業功能** | 內建:隔離、金庫、預算、稽核日誌 | Filters(function invocation、prompt render、auto function)、Copilot 整合 |
 | **雲端整合** | 代管,無需自行營運雲端 | 深度 Azure 整合(Key Vault、Managed Identity、Entra ID) |
 | **GitHub 星數** | 未公布 | ~27,300 |
-| **授權** | 引擎:PolyForm Perimeter License 1.0.1 | MIT |
+| **授權** | 已封存的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT |
 | **最適合** | 需安全優先治理的生產團隊 | 建構 Copilot 擴充的微軟企業團隊 |
 
 ## 架構差異
@@ -96,9 +96,9 @@ OpenLegion 在每個動作前都放上單一政策引擎,代理被明確視為�
 
 **你想避免平台遷移風險。** SK 進入維護模式。遷移至 Microsoft Agent Framework 引入 API 變更。OpenLegion 積極開發中,無計劃廢棄。
 
-**你不想營運基礎設施。** OpenLegion 是代管網頁應用:以 Google 登入即可開始。SK 為 Azure 最佳化,在微軟生態圈外失去重要功能。
+**你不想營運基礎設施。** OpenLegion 是代管網頁應用:以 獲邀的 Google 帳戶 登入即可開始。SK 為 Azure 最佳化,在微軟生態圈外失去重要功能。
 
-模型以預設組合挑選:Smartest、Smart 或 Normal。工作以點數計量,每點 $0.001。
+模型以預設組合挑選:Smartest、Smart 或 Normal。工作以點數計量。
 
 ## 誠實的取捨
 
@@ -111,7 +111,7 @@ Semantic Kernel 具備最深的微軟整合、多語言支援,並支撐最廣泛
 ## CTA
 
 **需要為你的代理團隊提供生產級安全?**
-[立即開始](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai)
+[閱讀 Platform 快速入門指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文件（已封存）](https://docs.openlegion.ai)
 
 ---
 
@@ -133,7 +133,7 @@ Python SDK 的 InMemoryVectorStore filter 中發現的重大 RCE 弱點(CVSS 9.9
 
 ### Semantic Kernel 能在 Azure 之外運作嗎?
 
-SK 支援多個模型供應商,可在 Azure 之外執行。然而,關鍵企業功能需要 Azure 服務。OpenLegion 是代管網頁應用:以 Google 登入即可開始,你這邊沒有任何東西需要營運。
+SK 支援多個模型供應商,可在 Azure 之外執行。然而,關鍵企業功能需要 Azure 服務。OpenLegion 是代管網頁應用:以 獲邀的 Google 帳戶 登入即可開始,你這邊沒有任何東西需要營運。
 
 ### Semantic Kernel filters 與 OpenLegion 安全相比如何?
 

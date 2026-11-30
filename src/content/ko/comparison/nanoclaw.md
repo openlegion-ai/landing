@@ -50,7 +50,7 @@ NanoClaw와 OpenLegion은 이 공간에서 실행 격리를 주요 보안 경계
 | **멀티 에이전트** | 에이전트별 권한이 있는 팀 | Agent Swarms (Claude Code 팀) |
 | **커스터마이제이션 모델** | 앱 안에서 구성 | "Skills over Features" — AI가 소스를 재작성 |
 | **GitHub 스타** | 비공개 | ~7,200 |
-| **라이선스** | 엔진: PolyForm Perimeter License 1.0.1 | MIT |
+| **라이선스** | 보관된 V1 엔진 (PolyForm Perimeter 1.0.1) | MIT |
 | **알려진 CVE** | 공개된 것 없음 | 0 |
 
 ## NanoClaw를 선택해야 할 때...
@@ -129,7 +129,7 @@ OpenLegion은 동일한 격리 기초 위에 프로덕션 인프라를 구축합
 
 **NanoClaw**는 Node.js와 Apple Container(macOS) 또는 Docker(Linux)를 요구합니다. 셋업은 대화형입니다 — 구성 파일을 편집하기보다 Claude Code 대화를 통해 구성합니다. 셀프 호스팅이 유일한 옵션입니다. 호스팅 서비스는 없습니다.
 
-**OpenLegion**은 셀프 호스팅 에디션이 없고 직접 설치할 것도 없습니다. 호스팅 플랫폼은 이미 운영 중이며 그중 어느 것도 필요하지 않습니다: Google로 로그인해 카드 없이 1,000 크레딧으로 무료로 시작하거나, $29/월의 Pro로 올라가면 됩니다. 직접 운영할 런타임이나 서버가 없습니다.
+**OpenLegion**은 셀프 호스팅 에디션이 없고 직접 설치할 것도 없습니다. [OpenLegion App](/app)은 초대를 받아야 이용할 수 있습니다. OpenLegion은 도입을 검토하는 파트너에게 [Platform](/pricing) 요금을 개별 안내합니다. 직접 운영할 런타임이나 서버가 없습니다.
 
 ## 누구를 위한 것인가
 
@@ -150,7 +150,7 @@ OpenLegion은 묻습니다: 실행 격리를 넘어 프로덕션 작업에 무�
 ## CTA
 
 **격리된 실행 위에 완전한 프로덕션 스택이 필요하십니까?**
-[지금 시작하기](https://app.openlegion.ai) | [문서 보기](https://docs.openlegion.ai) | [모든 비교 보기](/comparison)
+[Platform 빠른 시작 가이드](https://platform.openlegion.ai/docs/quickstart) | [V1 엔진 문서(보관됨)](https://docs.openlegion.ai) | [모든 비교 보기](/comparison)
 
 ---
 

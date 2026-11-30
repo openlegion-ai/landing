@@ -53,7 +53,7 @@ ZeroClaw และ OpenLegion มีความเชื่อร่วมว�
 | **Multi-agent** | ทีมพร้อมสิทธิ์รายเอเจนต์ | แบบงาน context แบบ clean-slate |
 | **การตั้งค่า** | ตั้งค่าในแอป | TOML reload ร้อน |
 | **ดาว GitHub** | ไม่ได้เผยแพร่ | ~21,600 |
-| **ใบอนุญาต** | เอนจิน: PolyForm Perimeter License 1.0.1 | Dual Apache 2.0 + MIT |
+| **ใบอนุญาต** | เอนจิน V1 ที่เก็บเข้าคลังแล้ว (PolyForm Perimeter 1.0.1) | Dual Apache 2.0 + MIT |
 | **CVE ที่ทราบ** | ไม่มีที่เปิดเผย | 0 |
 
 ## เลือก ZeroClaw ถ้า...
@@ -134,7 +134,7 @@ OpenLegion จัดการช่องว่าง 3 ตัวที่สำ
 
 **ZeroClaw** เป็นที่ self-host ง่ายที่สุดของ agent framework ใด หนึ่ง binary หนึ่ง TOML config ไม่มี dependency รันบนระบบ Linux ใด, macOS, Raspberry Pi หรือ VPS $5 การดีพลอย Docker มีให้แต่ไม่จำเป็น โหมด gateway ให้บริการ webhook สำหรับช่องทาง messaging
 
-**OpenLegion** ไม่มีเวอร์ชัน self-host และไม่มีอะไรให้คุณติดตั้ง แพลตฟอร์มที่โฮสต์เปิดใช้งานแล้วและไม่ต้องการสิ่งเหล่านั้นเลย: เข้าสู่ระบบด้วย Google เริ่มต้นฟรีด้วย 1,000 เครดิตโดยไม่ต้องใช้บัตร หรืออัปเกรดเป็น Pro ที่ $29/เดือน ไม่มีรันไทม์ให้ติดตั้งและไม่มีโครงสร้างพื้นฐานให้ดูแล แต่ก็ไม่มีอะไรรันบนฮาร์ดแวร์ของคุณเองอย่างที่ ZeroClaw ทำ
+**OpenLegion** ไม่มีเวอร์ชัน self-host และไม่มีอะไรให้คุณติดตั้ง [OpenLegion App](/app) เปิดให้ใช้งานตามคำเชิญ OpenLegion แจ้งราคาของ [Platform](/pricing) ให้พาร์ตเนอร์ที่สนใจโดยตรง
 
 ## เหมาะกับใคร
 
@@ -155,7 +155,7 @@ OpenLegion แลก footprint น้อยของ ZeroClaw เพื่อโ
 ## CTA
 
 **ต้องการความปลอดภัยระดับโปรดักชันสำหรับทีมเอเจนต์ของคุณหรือไม่**
-[เริ่มต้นใช้งาน](https://app.openlegion.ai) | [อ่านเอกสาร](https://docs.openlegion.ai) | [ดูการเปรียบเทียบทั้งหมด](/comparison)
+[อ่านคู่มือเริ่มต้นใช้งาน Platform](https://platform.openlegion.ai/docs/quickstart) | [เอกสารของเอนจิน V1 ที่เก็บเข้าคลังแล้ว](https://docs.openlegion.ai) | [ดูการเปรียบเทียบทั้งหมด](/comparison)
 
 ---
 

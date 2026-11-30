@@ -101,7 +101,7 @@ Natürliche Terminierung tritt auf, wenn der Denkschritt des LLM eine endgültig
 Budgetbasierte Terminierung stoppt die Schleife, wenn der Agent einen konfigurierten Dollarbetrag verbraucht hat.
 
 **OpenLegions Durchsetzungsmodell:**
-- Jeder Agent trägt sein eigenes Budget, pro Agent in der App gesetzt und in Credits zu je $0,001 abgerechnet
+- Jeder Agent trägt sein eigenes Budget, pro Agent in der App gesetzt und in Credits abgerechnet
 - Die Policy-Engine verfolgt die kumulierten Ausgaben pro Agent in Echtzeit
 - Wenn eine Loop-Iteration das verbleibende Budget überschreiten würde, weist die Policy-Engine die Absicht ab, bevor sie das Modell erreicht
 - Der Agent erhält einen strukturierten Budget-Erschöpfungsfehler

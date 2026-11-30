@@ -51,9 +51,9 @@ OpenLegion은 클라우드 생태계 폭보다 작업별 샌드박스 실행, �
 | **상호 운용성** | 웹훅, Slack, Telegram, Google 커넥터 | A2A 프로토콜(Linux Foundation, 150+ 파트너) + MCP |
 | **LLM 지원** | Smartest, Smart, Normal 프리셋 | Gemini 네이티브 + 100+ 모델을 위한 LiteLLM |
 | **배포** | 호스팅 웹 앱, 설치할 것 없음 | Vertex AI Agent Engine Runtime 또는 셀프 호스팅 |
-| **종속성** | 없음, 브라우저에서 Google로 로그인 | Google Cloud SDK + ADK 패키지 |
+| **종속성** | 없음, 브라우저에서 초대받은 Google 계정으로 로그인 | Google Cloud SDK + ADK 패키지 |
 | **GitHub 스타** | 해당 없음 | ~17,600 |
-| **라이선스** | 엔진 PolyForm Perimeter License 1.0.1 | Apache 2.0 |
+| **라이선스** | 보관된 V1 엔진 (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **적합 대상** | 보안 우선 거버넌스가 필요한 프로덕션 팀 | A2A 상호 운용성이 필요한 Google Cloud 팀 |
 
 ## 아키텍처 차이
@@ -84,7 +84,7 @@ OpenLegion은 모든 행동 앞에 단일 정책 엔진을 둡니다: 각 작업
 
 ## OpenLegion을 선택해야 할 때
 
-**인프라를 전혀 두고 싶지 않은 경우.** ADK는 Google Cloud에 최적화되어 있습니다. GCP 밖에서 실행하면 매니지드 샌드박싱, Secret Manager, Agent Engine을 잃습니다. OpenLegion은 호스팅 웹 앱입니다: Google로 로그인하면 바로 시작되며 설치할 것이 없습니다.
+**인프라를 전혀 두고 싶지 않은 경우.** ADK는 Google Cloud에 최적화되어 있습니다. GCP 밖에서 실행하면 매니지드 샌드박싱, Secret Manager, Agent Engine을 잃습니다. OpenLegion은 호스팅 웹 앱입니다: 초대받은 Google 계정으로 로그인하면 바로 시작되며 설치할 것이 없습니다.
 
 **자격 증명 보안이 클라우드 독립적이어야 하는 경우.** ADK의 자격 증명 관리는 Google Secret Manager에 의존합니다. OpenLegion은 자격 증명을 볼트에 보관하고 모델 외부에서 주입합니다.
 
@@ -92,9 +92,9 @@ OpenLegion은 모든 행동 앞에 단일 정책 엔진을 둡니다: 각 작업
 
 **안전하지 않은 폴백 없는 필수 격리가 필요한 경우.** ADK의 3계층 샌드박스 모델은 Unsafe 옵션을 포함합니다. OpenLegion은 건너뛸 방법 없이 모든 작업 실행을 샌드박스화합니다.
 
-**설치할 것이 없어야 하는 경우.** OpenLegion은 브라우저에서 실행됩니다: Google로 로그인하면 시작됩니다. ADK는 Google Cloud SDK와 패키지를 요구합니다.
+**설치할 것이 없어야 하는 경우.** OpenLegion은 브라우저에서 실행됩니다: 초대받은 Google 계정으로 로그인하면 시작됩니다. ADK는 Google Cloud SDK와 패키지를 요구합니다.
 
-모델은 Smartest, Smart, Normal 프리셋으로 선택합니다. 작업은 개당 $0.001인 크레딧으로 계량됩니다.
+모델은 Smartest, Smart, Normal 프리셋으로 선택합니다. 작업은 크레딧으로 계량됩니다.
 
 ## 솔직한 트레이드오프
 
@@ -107,7 +107,7 @@ Google ADK는 A2A 프로토콜, Google Cloud 통합, 깨끗한 보안 기록을 
 ## CTA
 
 **에이전트 팀을 위한 프로덕션급 보안이 필요하십니까?**
-[지금 시작하기](https://app.openlegion.ai) | [문서 보기](https://docs.openlegion.ai)
+[Platform 빠른 시작 가이드](https://platform.openlegion.ai/docs/quickstart) | [V1 엔진 문서(보관됨)](https://docs.openlegion.ai)
 
 ---
 
@@ -133,7 +133,7 @@ ADK는 세 가지 계층을 제공합니다: Vertex(Google 매니지드), Docker
 
 ### ADK 가격은 OpenLegion과 어떻게 비교됩니까?
 
-ADK는 무료입니다(Apache 2.0). Vertex AI Agent Engine Runtime은 vCPU-hr당 $0.0864에 1,000 이벤트당 $0.25가 듭니다. OpenLegion은 카드 없이 1,000 크레딧으로 무료 시작이며, Pro는 10,000 크레딧에 $29/월입니다.
+ADK는 무료입니다(Apache 2.0). Vertex AI Agent Engine Runtime은 vCPU-hr당 $0.0864에 1,000 이벤트당 $0.25가 듭니다. [OpenLegion App](/app)은 초대를 받아야 이용할 수 있습니다. OpenLegion은 도입을 검토하는 파트너에게 [Platform](/pricing) 요금을 개별 안내합니다.
 
 ### OpenLegion과 A2A 에이전트를 사용할 수 있습니까?
 

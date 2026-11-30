@@ -50,10 +50,10 @@ OpenLegion — security-first [AI-агентный фреймворк](/learn/ai
 | **Поддержка LLM** | Пресеты Smartest, Smart и Normal | Azure OpenAI, Anthropic, Ollama, Bedrock |
 | **Облачная интеграция** | Hosted, своё облако не нужно | Глубокая Azure (Foundry, Entra ID, Key Vault) |
 | **Мульти-агент** | Команды с правами на каждого агента | Conversations, group chat, nested agents, RoundRobin |
-| **Зависимости** | Никаких — вход через Google | Экосистема AutoGen + опциональные Azure-сервисы |
+| **Зависимости** | Никаких — вход через приглашённый аккаунт Google | Экосистема AutoGen + опциональные Azure-сервисы |
 | **GitHub-звёзды** | Не публикуется | ~54,700 (AutoGen) / ~5,700 (Agent Framework) |
 | **Известные уязвимости** | Не раскрывались | 97% успеха атак (COLM 2025 research) |
-| **Лицензия** | Движок: PolyForm Perimeter License 1.0.1 | MIT (оба) |
+| **Лицензия** | Архивный движок V1 (PolyForm Perimeter 1.0.1) | MIT (оба) |
 
 ## Выбирайте AutoGen / Microsoft Agent Framework, если...
 
@@ -77,7 +77,7 @@ OpenLegion — security-first [AI-агентный фреймворк](/learn/ai
 
 **Вам нужно принуждение бюджета на агента.** AutoGen не имеет механизма capа расходов агента. Мульти-агентные разговоры могут итерировать неограниченно, накапливая API-расходы. OpenLegion применяет жёсткие лимиты на агента с автоматическим cutoff.
 
-**Вы не хотите управлять инфраструктурой.** OpenLegion — hosted веб-приложение: вход через Google, и можно начинать — устанавливать нечего. Никакого cloud-провайдер lock-in, никакой Azure-зависимости.
+**Вы не хотите управлять инфраструктурой.** OpenLegion — hosted веб-приложение: вход через приглашённый аккаунт Google, и можно начинать — устанавливать нечего. Никакого cloud-провайдер lock-in, никакой Azure-зависимости.
 
 ## Сравнение модели безопасности
 
@@ -143,7 +143,7 @@ OpenLegion адресует core пробелы AutoGen без Azure-завис�
 
 **AutoGen / Agent Framework** можно self-host как Python-библиотеку. Agent Framework добавляет hosted-агенты через Azure AI Foundry для команд на Azure. Корпоративные функции (Key Vault, Entra ID, hosted-агенты) требуют Azure-инфраструктуру.
 
-**OpenLegion** не имеет self-hosted редакции, и на вашей инфраструктуре ставить нечего. Hosted-платформа уже работает и ничего из этого не требует: вход через Google, бесплатный старт с 1,000 кредитов и без карты — или тариф Pro за $29/месяц. Никакого Azure-аккаунта, никакого собственного облачного счёта.
+**OpenLegion** не имеет self-hosted редакции, и на вашей инфраструктуре ставить нечего. Доступ к [OpenLegion App](/app) предоставляется по приглашению. OpenLegion сообщает тарифы [Platform](/pricing) потенциальным партнёрам напрямую. Никакого Azure-аккаунта, никакого собственного облачного счёта.
 
 ## Для кого
 
@@ -164,7 +164,7 @@ OpenLegion адресует core пробелы AutoGen без Azure-завис�
 ## CTA
 
 **Production-безопасность без неопределённости миграции.**
-[Начать](https://app.openlegion.ai) | [Документация](https://docs.openlegion.ai) | [Все сравнения](/comparison)
+[Руководство по быстрому старту с Platform](https://platform.openlegion.ai/docs/quickstart) | [Документация движка V1 (архив)](https://docs.openlegion.ai) | [Все сравнения](/comparison)
 
 ---
 

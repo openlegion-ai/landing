@@ -49,7 +49,7 @@ AgentOps 很好地解决了可观测性问题：它对 LLM 调用进行插桩，
 | **预算执行** | 单智能体积分预算，硬性截止 | 无执行，仅报告 |
 | **可观测性** | 通过每个动作的回执内置 | 主要使用场景，托管仪表板 |
 | **会话回放** | 通过每次唤醒回执的审计日志 | 含 LLM 调用的完整回放 |
-| **许可证** | 引擎：PolyForm Perimeter 1.0.1 | MIT |
+| **许可证** | 已归档的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT |
 | **GitHub Star** | 未公布 | ~3,000 |
 
 ## OpenLegion 的观点
@@ -83,7 +83,7 @@ OpenLegion 让每个任务按需在自己的沙箱中运行，然后停止；智
 ## 行动号召
 
 **从设计起就内置安全性和可观测性，而不是事后添加。**
-[立即开始](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai) | [查看所有比较](/comparison)
+[阅读 Platform 快速入门指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文档（已归档）](https://docs.openlegion.ai) | [查看所有比较](/comparison)
 
 ---
 

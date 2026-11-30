@@ -50,10 +50,10 @@ Evaluating AutoGen in 2026 means evaluating a platform in transition. Teams choo
 | **LLM support** | Smartest, Smart and Normal presets | Azure OpenAI, Anthropic, Ollama, Bedrock |
 | **Cloud integration** | Hosted, no cloud to run | Deep Azure (Foundry, Entra ID, Key Vault) |
 | **Multi-agent** | Teams with per-agent permissions | Conversations, group chat, nested agents, RoundRobin |
-| **Dependencies** | None — sign in with Google | AutoGen ecosystem + optional Azure services |
+| **Dependencies** | None — sign in with an invited Google account | AutoGen ecosystem + optional Azure services |
 | **GitHub stars** | Not published | ~54,700 (AutoGen) / ~5,700 (Agent Framework) |
 | **Known vulnerabilities** | None disclosed | 97% attack success rate (COLM 2025 research) |
-| **License** | Engine: PolyForm Perimeter License 1.0.1 | MIT (both) |
+| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | MIT (both) |
 
 ## Choose AutoGen / Microsoft Agent Framework if...
 
@@ -77,7 +77,7 @@ Evaluating AutoGen in 2026 means evaluating a platform in transition. Teams choo
 
 **You need per-agent budget enforcement.** AutoGen has no mechanism to cap agent spending. Multi-agent conversations can iterate indefinitely, accumulating API costs. OpenLegion enforces hard per-agent limits with automatic cutoff.
 
-**You do not want to run infrastructure.** OpenLegion is a hosted web app: sign in with Google and start — there is nothing to install. No cloud provider lock-in, no Azure dependency.
+**You do not want to run infrastructure.** OpenLegion is a hosted web app: sign in with an invited Google account and start — there is nothing to install. No cloud provider lock-in, no Azure dependency.
 
 ## Security Model Comparison
 
@@ -143,7 +143,7 @@ OpenLegion addresses AutoGen's core gaps without Azure dependency: vault-held cr
 
 **AutoGen / Agent Framework** can be self-hosted as a Python library. The Agent Framework adds hosted agents via Azure AI Foundry for teams on Azure. Enterprise features (Key Vault, Entra ID, hosted agents) require Azure infrastructure.
 
-**OpenLegion** has no self-hosted edition and nothing to install on your infrastructure. The hosted platform is live and requires none of that: sign in with Google, start free with 1,000 credits and no card, or go Pro at $29/month. No Azure account, no cloud bill of your own.
+**OpenLegion** has no self-hosted edition and nothing to install on your infrastructure. Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners. No Azure account, no cloud bill of your own.
 
 ## Who It's For
 
@@ -164,7 +164,7 @@ For the full landscape, see our [AI agent frameworks comparison](/learn/ai-agent
 ## CTA
 
 **Production security without migration uncertainty.**
-[Get Started](https://app.openlegion.ai/onboarding) | [Read the Docs](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
 
 ---
 

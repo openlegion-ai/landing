@@ -51,9 +51,9 @@ OpenLegion เป็น [AI agent framework](/learn/ai-agent-platform) ที่
 | **ฐานข้อมูล** | ไม่มีอะไรต้องรัน — แพลตฟอร์มจัดการให้ | PostgreSQL + pgvector (ภายนอก) |
 | **การผสาน** | ในตัว | Python SDK + REST API (drop-in ใน framework ใดก็ได้) |
 | **ผู้ให้บริการ LLM** | พรีเซ็ต Smartest, Smart และ Normal | OpenAI, Anthropic, Gemini (สำหรับการดำเนินการหน่วยความจำ) |
-| **ราคา** | ฟรี $0, Pro $29/เดือน, Team $99/เดือน | ฟรี (30 call), Pro (600 call), Enterprise |
+| **ราคา** | [OpenLegion App](/app) เปิดให้ใช้งานตามคำเชิญ OpenLegion แจ้งราคาของ [Platform](/pricing) ให้พาร์ตเนอร์ที่สนใจโดยตรง | ฟรี (30 call), Pro (600 call), Enterprise |
 | **ดาว GitHub** | Pre-release | ~7,200-10,500 |
-| **ใบอนุญาต** | PolyForm Perimeter 1.0.1 (เอนจิน) | AGPL-3.0 (เซิร์ฟเวอร์) |
+| **ใบอนุญาต** | เอนจิน V1 ที่เก็บเข้าคลังแล้ว (PolyForm Perimeter 1.0.1) | AGPL-3.0 (เซิร์ฟเวอร์) |
 | **Benchmark** | N/A | ความแม่นยำ 92.09% บน benchmark Locomo |
 
 ## เลือก MemU ถ้า...
@@ -155,7 +155,7 @@ OpenLegion ผสานหน่วยความจำเข้าโมเด
 ## CTA
 
 **โครงสร้างพื้นฐานเอเจนต์ที่สมบูรณ์พร้อมความปลอดภัยและหน่วยความจำแบบบูรณาการ**
-[เริ่มต้นใช้งาน](https://app.openlegion.ai) | [อ่านเอกสาร](https://docs.openlegion.ai) | [ดูการเปรียบเทียบทั้งหมด](/comparison)
+[อ่านคู่มือเริ่มต้นใช้งาน Platform](https://platform.openlegion.ai/docs/quickstart) | [เอกสารของเอนจิน V1 ที่เก็บเข้าคลังแล้ว](https://docs.openlegion.ai) | [ดูการเปรียบเทียบทั้งหมด](/comparison)
 
 ---
 

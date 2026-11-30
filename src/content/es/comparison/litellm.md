@@ -138,4 +138,4 @@ LiteLLM se ejecuta como root en la imagen Docker por defecto sin sandboxing. Ope
 Sí. No hay configuraciones de proveedores que trasladar, porque los modelos se eligen por preset — Smartest, Smart o Normal — por agente o por espacio de trabajo.
 
 **Prueba OpenLegion hoy.**
-[Comenzar](https://app.openlegion.ai) | [Leer la documentación](https://docs.openlegion.ai) | [Comparar arquitectura de seguridad de agentes IA](/learn/ai-agent-security)
+[Guía de inicio rápido de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentación del motor V1 (archivada)](https://docs.openlegion.ai) | [Comparar arquitectura de seguridad de agentes IA](/learn/ai-agent-security)

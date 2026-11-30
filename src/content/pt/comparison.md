@@ -43,7 +43,7 @@ OpenLegion é um [framework de agentes de IA](/learn/ai-agent-platform) security
 | [**Semantic Kernel**](/comparison/semantic-kernel) | 27.300 | MIT | Nenhum embutido | DefaultAzureCredential | Gratuito (código aberto) | RCE crítico (CVSS 9,9) | Frequência reduzida de updates |
 | [**OpenAI Agents SDK**](/comparison/openai-agents-sdk) | 19.200 | MIT | Nenhum (mesmo processo) | Chave de API via variável de ambiente | SDK gratuito; uso da API cobrado | 0 | Ativo |
 | [**Dify**](/comparison/dify) | 131.000 | Apache 2.0 modificado | Sandbox de plugin | Chaves compartilhadas no workspace | Cloud US$ 59-159/mês | CVE-2025-3466 (CVSS 9,8) | Ativo |
-| **OpenLegion** | novo | PolyForm Perimeter License 1.0.1 (engine) | Execução em sandbox por tarefa (padrão e único modo) | Guardadas em cofre (o modelo só tem um handle) | Orçamento de créditos por agente, corte rígido | n/d — plataforma hospedada | Ativo |
+| **OpenLegion** | novo | Motor V1 arquivado (PolyForm Perimeter 1.0.1) | Execução em sandbox por tarefa (padrão e único modo) | Guardadas em cofre (o modelo só tem um handle) | Orçamento de créditos por agente, corte rígido | n/d — plataforma hospedada | Ativo |
 
 ## A Lacuna de Segurança
 
@@ -105,11 +105,11 @@ OpenLegion fica na categoria developer-first com um foco único em segurança de
 
 **Execução de tarefas em sandbox**: Cada tarefa roda sob demanda e depois para, então não existe processo de agente de longa duração para comprometer, e o código que o agente escreve roda num sandbox sem acesso à rede por padrão. Esse é o modo padrão e único.
 
-**Imposição de orçamento por agente**: Cada agente carrega seu próprio orçamento de créditos, medido em créditos de US$ 0,001 cada, com corte rígido automático. Resolve os problemas documentados de loop infinito, iteração descontrolada e drenagem imprevisível de créditos que outros frameworks já mostraram.
+**Imposição de orçamento por agente**: Cada agente carrega seu próprio orçamento de créditos, medido em créditos, com corte rígido automático. Resolve os problemas documentados de loop infinito, iteração descontrolada e drenagem imprevisível de créditos que outros frameworks já mostraram.
 
 **Coordenação por metas e tarefas (sem agente CEO)**: O trabalho é organizado em metas → tarefas → agentes, com um assistente que cria os colegas de equipe necessários e delega a eles, mais despertares por evento para tudo que precisa reagir a algo. Orçamentos por agente e despertares gravados e reproduzíveis limitam loops descontrolados. Cada chamada de ferramenta, delegação e aprovação é registrada com a identidade do agente, um timestamp e o custo exato.
 
-**Presets de modelo + créditos**: Os modelos são escolhidos por preset — Smartest, Smart ou Normal — por agente ou por workspace, então não há fiação de provedor para manter. O trabalho é medido em créditos de US$ 0,001 cada; os créditos incluídos renovam todo mês e os pacotes comprados nunca expiram.
+A Platform mede o uso em créditos e permite definir limites de gastos por espaço de trabalho de cada cliente.
 
 Para detalhes técnicos, veja a página de [orquestração de agentes de IA](/learn/ai-agent-orchestration).
 
@@ -138,7 +138,7 @@ OpenLegion e LangGraph atendem necessidades diferentes. LangGraph oferece workfl
 
 ### Qual é o framework de agentes de IA mais seguro?
 
-OpenLegion faz da segurança um objetivo de design primário com defesa em profundidade: uma execução em sandbox para cada tarefa, credenciais guardadas em cofre, um único motor de políticas na frente de cada ação, execução limitada, aprovação do dono em três barreiras e um recibo para tudo. A maioria dos outros frameworks ou não tem padrões de segurança embutidos ou os oferece apenas em tiers pagos. Veja nossa análise de [segurança de agentes de IA](/learn/ai-agent-security).
+As ferramentas e as políticas do modelo de agente determinam quais ações exigem aprovação. A maioria dos outros frameworks ou não tem padrões de segurança embutidos ou os oferece apenas em tiers pagos. Veja nossa análise de [segurança de agentes de IA](/learn/ai-agent-security).
 
 ### AutoGen e Semantic Kernel ainda são mantidos?
 

@@ -41,7 +41,7 @@ PydanticAI 出色地解決了一個問題：從 LLM 獲取結構化、經過驗�
 
 | 維度 | OpenLegion | PydanticAI |
 |---|---|---|
-| **類型** | 代管執行平台（引擎 PolyForm Perimeter 1.0.1） | Agent 函式庫 (MIT) |
+| **類型** | 已封存的 V1 引擎 (PolyForm Perimeter 1.0.1) | Agent 函式庫 (MIT) |
 | **憑證模型** | 金庫保管 — 模型只持有代號 | 透過 RunContext 注入 — 金鑰在進程記憶體中 |
 | **Agent 隔離** | 每項任務一次沙箱執行，預設無網路 | 共享 Python 進程；無容器隔離 |
 | **預算控制** | 每個 Agent 的點數預算，具硬截止 | 無 — 僅事後 result.usage() 報告 |
@@ -51,7 +51,7 @@ PydanticAI 出色地解決了一個問題：從 LLM 獲取結構化、經過驗�
 | **圖/工作流程** | 目標與任務協調 | pydantic_graph（v2 重寫進行中，PR #5465） |
 | **已知 CVE** | 無公開回報 | 0 |
 | **GitHub Star** | 引擎原始碼可取得 | ~17,362 |
-| **授權** | 引擎 PolyForm Perimeter 1.0.1；平台專有 | MIT |
+| **授權** | 已封存的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT |
 
 ## OpenLegion 的觀點
 
@@ -77,7 +77,7 @@ PydanticAI 在其所做的事情上確實出色。應用於 LLM 輸出的 Pydant
 
 **PydanticAI** 提供 result.usage()，在執行完成後傳回 Token 和請求計數。事後報告，無自動停止超出成本閾值 Agent 的機制。
 
-**OpenLegion** 為每個 Agent 提供自己的點數預算，以點數計量、每點 $0.001，並自動硬截止。這是執行，不是報告。
+**OpenLegion** 為每個 Agent 提供自己的點數預算，以點數計量，並自動硬截止。這是執行，不是報告。
 
 ## PydanticAI 擅長的方面
 
@@ -118,7 +118,7 @@ OpenLegion 提供 PydanticAI 開發者從零開始組裝的執行層。金庫保
 ## 行動號召
 
 **內建生產安全，而非事後連接。**
-[開始使用](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai) | [查看所有比較](/comparison)
+[閱讀 Platform 快速入門指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文件（已封存）](https://docs.openlegion.ai) | [查看所有比較](/comparison)
 
 ---
 

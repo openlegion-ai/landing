@@ -27,7 +27,7 @@ related:
 
 Si vous recherchez une **alternative à OpenClaw**, vous avez probablement rencontré l'un de ces points de friction : l'exigence du socket Docker accorde un accès hôte trop large pour votre posture de sécurité, vous avez besoin d'une isolation des identifiants qui va au-delà du masquage de secrets en-processus, vous voulez des contrôles de coûts par agent pour prévenir les dépenses incontrôlées, ou vous avez besoin d'une orchestration de flotte multi-agent plutôt que d'un seul agent de codage.
 
-OpenLegion est un [framework d'agents IA](/learn/ai-agent-platform) hébergé conçu pour les équipes nécessitant une sécurité et une gouvernance de niveau production. Connectez-vous avec Google — il n'y a rien à installer. Les modèles sont choisis par préréglage : Smartest, Smart ou Normal.
+OpenLegion est un [framework d'agents IA](/learn/ai-agent-platform) hébergé conçu pour les équipes nécessitant une sécurité et une gouvernance de niveau production. Connectez-vous avec un compte Google invité — il n'y a rien à installer. Les modèles sont choisis par préréglage : Smartest, Smart ou Normal.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -40,7 +40,7 @@ OpenLegion est un [framework d'agents IA](/learn/ai-agent-platform) hébergé co
 - **Identifiants conservés en coffre-fort** — Les identifiants vivent dans un coffre-fort et le modèle ne détient jamais qu'une référence. Les agents ne voient jamais les clés brutes ; l'identifiant est injecté hors du modèle.
 - **Contrôles de budget par agent** — Chaque agent porte son propre budget en crédits avec coupure stricte. Pas de factures-surprises.
 - **Coordination par objectifs et tâches** — Objectifs → tâches → agents, avec un assistant qui crée les coéquipiers dont il a besoin et leur délègue.
-- **Multi-canal** — Chat web sur tous les forfaits, Telegram et webhooks dès Pro, Slack et e-mail entrant sur Team et au-delà. Les agents travaillent là où vous travaillez déjà.
+- **Chat web dans l’App** — Les personnes invitées peuvent confier une tâche à l’assistant et consulter les fichiers dans le chat.
 - **Rien à exploiter** — Une application web hébergée. Pas de Redis, pas de Kubernetes, aucun serveur à vous.
 
 ## Comparaison rapide
@@ -68,22 +68,22 @@ Pour une analyse plus approfondie des différences architecturales, consultez no
 
 **Les équipes brûlant du budget sur des boucles d'agents** ont besoin de limites strictes. Sans contrôles de coûts intégrés, une boucle récursive ou un agent mal configuré peut consommer des centaines de dollars avant intervention manuelle. Les contrôles de budget par agent d'OpenLegion appliquent les limites à la [couche d'orchestration](/learn/ai-agent-orchestration) avec coupure automatique.
 
-**Les équipes déployant sur des canaux orientés client** ont besoin de plus d'une seule surface. OpenLegion met les agents dans le chat web sur tous les forfaits, Telegram et webhooks dès Pro, et Slack et e-mail entrant sur Team et au-delà.
+Les personnes invitées peuvent confier une tâche à l’assistant et consulter les fichiers dans le chat.
 
 ## Démarrer
 
 ```text
-1. Ouvrez l'application et connectez-vous avec Google.
-2. Dites à l'assistant ce que vous voulez faire faire.
-3. Démarrez gratuitement avec 1,000 crédits, sans carte bancaire.
+1. Ouvrez l'application et connectez-vous avec un compte Google invité.
+2. Indiquez à l’assistant ce dont vous avez besoin.
+3. Consultez le fichier qu’il vous remet dans le chat.
 ```
 
-Trois étapes, et le premier agent travaille en une minute environ. Aucun runtime, aucun conteneur, aucune infrastructure à vous.
+Les personnes invitées peuvent confier une tâche à l’assistant et consulter les fichiers dans le chat.
 
 ## CTA
 
 **Prêt pour une alternative sécurisée à OpenClaw ?**
-[Commencer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai)
+[Découvrir le fonctionnement de l’App](/app) | [Documentation du moteur V1 (archivée)](https://docs.openlegion.ai)
 
 ---
 
@@ -105,11 +105,11 @@ Utilisez OpenClaw si vous avez besoin d'un agent de codage IA spécialisé, voul
 
 ### OpenLegion exige-t-il mes clés API LLM ?
 
-Non. Les modèles viennent avec la plateforme et sont choisis par préréglage — Smartest, Smart ou Normal — par agent ou par espace de travail : il n'y a donc aucune clé de fournisseur à apporter. Le travail est mesuré en crédits à $0,001 l'unité et le coût exact de chaque tâche est visible. Les identifiants que vous connectez vivent dans un coffre-fort et sont injectés hors du modèle, qui ne détient jamais qu'une référence. Les agents ne voient jamais les clés brutes.
+Non. Les modèles viennent avec la plateforme et sont choisis par préréglage — Smartest, Smart ou Normal — par agent ou par espace de travail : il n'y a donc aucune clé de fournisseur à apporter. Le travail est mesuré en crédits et le coût exact de chaque tâche est visible. Les identifiants que vous connectez vivent dans un coffre-fort et sont injectés hors du modèle, qui ne détient jamais qu'une référence. Les agents ne voient jamais les clés brutes.
 
 ### Puis-je auto-héberger plutôt qu'utiliser OpenLegion hébergé ?
 
-Pas au lancement. OpenLegion est une application web hébergée : connectez-vous avec Google et démarrez — il n'y a rien à installer. Le moteur publié séparément est source-disponible sous licence PolyForm Perimeter License 1.0.1, mais la plateforme hébergée est propriétaire et n'a aucune édition auto-hébergée. Pas de Redis, pas de Kubernetes, aucune infrastructure à vous à exploiter. Le forfait gratuit est à $0 avec 1,000 crédits uniques et sans carte bancaire.
+Le moteur V1 est archivé et son code reste disponible sous licence PolyForm Perimeter License 1.0.1. OpenLegion héberge l’App et la Platform actuelles. L’accès à OpenLegion App se fait sur invitation.
 
 ### Quelle est la difficulté de migrer d'OpenClaw vers OpenLegion ?
 

@@ -48,7 +48,7 @@ related:
 
 | | OpenLegion | OpenClaw | LangGraph | CrewAI | AutoGen | Semantic Kernel |
 |---|---|---|---|---|---|---|
-| **タイプ** | プラットフォーム（PolyForm Perimeter License 1.0.1） | エージェントOS（オープンソース） | フレームワーク + プラットフォーム | フレームワーク + プラットフォーム | フレームワーク | エンタープライズSDK |
+| **タイプ** | アーカイブされた V1 エンジン (PolyForm Perimeter 1.0.1) | エージェントOS（オープンソース） | フレームワーク + プラットフォーム | フレームワーク + プラットフォーム | フレームワーク | エンタープライズSDK |
 | **ホスティング** | ホスト型Webアプリ — インストール不要 | セルフホストまたはクラウド | セルフホストまたはLangSmith | セルフホストまたはCrewAI AMP | セルフホスト | セルフホスト（Azure統合） |
 | **エージェント隔離** | すべてのタスクにサンドボックス実行（常時オン） | Dockerコンテナ（オプション、Dockerソケット必要） | 内蔵なし | CodeInterpreterのみDocker | コード実行用Docker | なし（埋め込みSDK） |
 | **クレデンシャル管理** | クレデンシャルボルト — モデルの外側で注入 | マスキング付きSecret Registry | 環境変数 | 環境変数 | 環境変数 | Azure Key Vault統合 |
@@ -57,7 +57,7 @@ related:
 | **主要言語** | なし — Webアプリでエージェントを設定 | Python | Python、JavaScript | Python | Python、.NET | .NET、Python、Java |
 | **LLMサポート** | Smartest・Smart・Normalのプリセット | LiteLLM経由で100+ | LangChain経由で任意 | LiteLLM経由で任意 | 設定経由で任意 | Azure OpenAI + その他 |
 | **GitHubスター** | 約40 | 約67,300 | 約25,200 | 約33,400 | 約54,400 | 約26,900 |
-| **ライセンス** | PolyForm Perimeter License 1.0.1 | MIT（コア） | MIT | MIT（コア） | MIT | MIT |
+| **ライセンス** | アーカイブされた V1 エンジン (PolyForm Perimeter 1.0.1) | MIT（コア） | MIT | MIT（コア） | MIT | MIT |
 | **適した用途** | セキュリティ最優先の本番運用 | AI駆動のソフトウェア開発 | 複雑なステートフルワークフロー | 迅速なプロトタイピング、ロールベースチーム | 研究、Microsoftエコシステム | .NETエンタープライズ、Azure環境 |
 
 ## 各フレームワークを選ぶべき場面
@@ -115,7 +115,7 @@ Microsoftエコシステム内で新規プロジェクトを開始するなら�
 | 予算強制 | 自前構築 | 内蔵（エージェント単位） | 含まれず | 含まれず |
 | 可観測性 | 統合 | 内蔵ダッシュボード | 内蔵（トレーシング、評価） | 内蔵（エンタープライズ） |
 | マルチチャネル展開 | 自前構築 | 内蔵（4チャネル + Webhook） | 含まれず | 含まれず |
-| 価格 | 無料（+インフラコスト） | 無料$0 ・ Pro $29/月 ・ Team $99/月 | 無料〜$39/シート/月 + 利用料 | 無料〜$25/月 + エンタープライズ |
+| 価格 | 無料（+インフラコスト） | [OpenLegion App](/app) は招待制です。OpenLegion [Platform](/pricing) の料金は、提携を検討している企業に個別に案内しています。 | 無料〜$39/シート/月 + 利用料 | 無料〜$25/月 + エンタープライズ |
 
 主要なAIエージェントフレームワークを評価するチームに対する正直な答え：セキュリティとガバナンスが最優先なら、OpenLegionがその目的で構築されています。エコシステムの成熟度とコミュニティサイズが最重要なら、LangGraphとCrewAIに大きな利点があります。Microsoftエコシステム内なら、Semantic Kernel（または新しいMicrosoft Agent Framework）が自然な選択です。
 
@@ -134,7 +134,7 @@ AIエージェントフレームワークの状況は急速に進化していま
 ## CTA
 
 **エージェントチームに本番グレードのセキュリティが必要ですか？**
-[今すぐ始める](https://app.openlegion.ai) | [ドキュメントを読む](https://docs.openlegion.ai)
+[Platform のクイックスタート](https://platform.openlegion.ai/docs/quickstart) | [V1 エンジンのドキュメント（アーカイブ）](https://docs.openlegion.ai)
 
 ---
 
@@ -156,7 +156,7 @@ AIエージェントフレームワークは5つの主要観点で異なりま�
 
 ### オープンソース vs マネージドAIエージェントプラットフォーム：違いは？
 
-オープンソースAIエージェントフレームワーク（LangGraphコア、CrewAIオープンソース、AutoGen）はエージェントロジックを提供 — インフラは自前で構築します。マネージド[AIエージェントプラットフォーム](/learn/ai-agent-platform)は運用層を追加します：コンテナのプロビジョニング、クレデンシャルボルト、コスト追跡、可観測性。OpenLegionはこのギャップを埋めます：エンジンはPolyForm Perimeter License 1.0.1でソース公開され、ホスト型プラットフォームがそれを運用します。LangSmithとCrewAI AMPはそれぞれのオープンソースフレームワーク上の有償マネージド層です。
+オープンソースAIエージェントフレームワーク（LangGraphコア、CrewAIオープンソース、AutoGen）はエージェントロジックを提供 — インフラは自前で構築します。マネージド[AIエージェントプラットフォーム](/learn/ai-agent-platform)は運用層を追加します：コンテナのプロビジョニング、クレデンシャルボルト、コスト追跡、可観測性。アーカイブされた V1 エンジンのソースは PolyForm Perimeter License 1.0.1 で公開されています。現在の App と Platform は OpenLegion がホストします。
 
 ### OpenLegionはOpenClaw/LangGraph/CrewAI/AutoGenとどう位置づけられますか？
 

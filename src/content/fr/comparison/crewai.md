@@ -49,11 +49,11 @@ CrewAI facilite la construction d'équipes d'agents. OpenLegion rend leur déplo
 | **Télémétrie** | Chaque action enregistrée comme un reçu pour le propriétaire | Activée par défaut ; collecte `base_url`, opt-out disponible |
 | **Multi-agent** | Un assistant qui crée les coéquipiers nécessaires et délègue | Crews avec agents basés sur les rôles, managers auto-générés |
 | **Support LLM** | Préréglages Smartest, Smart et Normal | 100+ via LiteLLM |
-| **Humain dans la boucle** | Approbations à trois barrières, décidées dans l'application | Flag `human_input=True` (basé sur terminal) |
+| **Humain dans la boucle** | Les outils et les règles du modèle d’agent déterminent quelles actions nécessitent une approbation. | Flag `human_input=True` (basé sur terminal) |
 | **Fonctionnalités entreprise** | Intégrées : isolation, coffre-fort, budgets, audit | AMP : SOC2, SSO, masquage PII, RBAC, VPC (paliers payants) |
 | **Étoiles GitHub** | Moteur publié en source-available | ~44 600 |
 | **CVE connues** | Aucune publiée | « Uncrew » (CVSS 9,2) ; taux d'exfiltration de données de 65 % en recherche |
-| **Licence** | Moteur PolyForm Perimeter 1.0.1 ; plateforme propriétaire | MIT |
+| **Licence** | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | MIT |
 
 ## Choisissez CrewAI si...
 
@@ -107,7 +107,7 @@ CrewAI facilite la construction d'équipes d'agents. OpenLegion rend leur déplo
 
 **CrewAI** n'a pas d'application des budgets intégrée. La « boucle infinie » — où les agents entrent dans des boucles de délibération infinies — est documentée dans les forums communautaires et les issues GitHub. Il n'y a pas de coupure automatique.
 
-**OpenLegion** donne à chaque agent son propre budget, mesuré en crédits à $0,001 l'unité, avec coupure stricte automatique.
+**OpenLegion** donne à chaque agent son propre budget, mesuré en crédits, avec coupure stricte automatique.
 
 ## L'écosystème de CrewAI : ce qu'il fait de mieux
 
@@ -145,7 +145,7 @@ OpenLegion fournit la couche de sécurité que CrewAI laisse à son palier entre
 
 **CrewAI** peut être auto-hébergé comme bibliothèque Python avec pip install. La plateforme AMP fournit un déploiement hébergé, une surveillance et des fonctionnalités entreprise aux paliers payants. Les déploiements auto-hébergés manquent des fonctionnalités de sécurité et de conformité disponibles sur AMP.
 
-**OpenLegion** n'a aucune installation auto-hébergée. La plateforme hébergée est en ligne et n'exige rien de tout cela : connectez-vous avec Google, démarrez gratuitement avec 1,000 crédits et sans carte bancaire, ou passez à Pro pour $29/mois. Les fonctionnalités de sécurité (identifiants en coffre-fort, exécutions en bac à sable, budgets) sont incluses dans tous les forfaits, y compris le gratuit — pas verrouillées derrière la tarification entreprise.
+**OpenLegion** n'a aucune installation auto-hébergée. L’accès à [OpenLegion App](/app) se fait sur invitation. OpenLegion communique les tarifs de la [Platform](/pricing) aux partenaires intéressés.
 
 ## Pour qui c'est
 
@@ -166,7 +166,7 @@ Pour le paysage complet, consultez notre [comparaison des frameworks d'agents IA
 ## CTA
 
 **Sécurité intégrée, pas vendue séparément.**
-[Commencer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
+[Guide de démarrage de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentation du moteur V1 (archivée)](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
 
 ---
 

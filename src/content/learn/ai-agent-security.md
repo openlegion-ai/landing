@@ -143,7 +143,7 @@ These controls limit what a manipulated agent can *do*; they do not stop it from
 ## Getting started
 
 **Run agents whose dangerous actions wait for you.**
-[Join the waitlist](https://app.openlegion.ai/signin)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart)
 
 For the wider picture, see [what an AI agent platform should include](/learn/ai-agent-platform) and our [AI agent frameworks comparison](/learn/ai-agent-frameworks), or compare [OpenLegion vs OpenClaw](/comparison/openclaw).
 

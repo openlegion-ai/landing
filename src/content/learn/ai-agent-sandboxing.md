@@ -182,7 +182,7 @@ Minimum egress policy for a task-scoped browser agent:
 
 ### Camoufox: Fingerprint-Resistant Browser Sandboxing
 
-Camoufox is a hardened Firefox fork designed for browser automation with anti-detection properties — randomized fingerprints, patched WebGL/canvas APIs, and headless mode that matches headed behavior for bot-detection evasion. OpenLegion has no browser automation at launch; its connectors are Google Calendar and the Google Drive files you pick. Where an agent does reach a third party on your behalf, that is one of the three walls where work stops for an owner's approval.
+Camoufox is a hardened Firefox fork designed for browser automation with anti-detection properties — randomized fingerprints, patched WebGL/canvas APIs, and headless mode that matches headed behavior for bot-detection evasion. OpenLegion has no browser automation at launch; its connectors are Google Calendar and the Google Drive files you pick. Tools and template policies determine which actions need approval.
 
 ## OpenLegion's Take: Hardening Defaults Are Non-Negotiable
 

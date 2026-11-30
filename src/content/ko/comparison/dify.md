@@ -52,9 +52,9 @@ OpenLegion은 비주얼 워크플로 빌딩보다 작업별 샌드박스 실행,
 | **플러그인 생태계** | 출시 시점에는 없음 | 120+ 플러그인 |
 | **LLM 지원** | Smartest, Smart, Normal 프리셋 | 모델 플러그인 통한 100+ |
 | **셀프 호스팅 복잡성** | 설치할 것 없음 — 호스팅 웹 앱 | ~12 Docker 컨테이너 |
-| **클라우드 옵션** | 호스팅 플랫폼 운영 중: 무료 ~ Pro $29/월 | Dify Cloud: 무료 ~ $159/월 |
+| **클라우드 옵션** | [OpenLegion App](/app)은 초대를 받아야 이용할 수 있습니다. OpenLegion은 도입을 검토하는 파트너에게 [Platform](/pricing) 요금을 개별 안내합니다. | Dify Cloud: 무료 ~ $159/월 |
 | **GitHub 스타** | 엔진은 소스 공개로 게시 | ~131,000 |
-| **라이선스** | 엔진 PolyForm Perimeter 1.0.1; 플랫폼은 독점 | 수정된 Apache 2.0 |
+| **라이선스** | 보관된 V1 엔진 (PolyForm Perimeter 1.0.1) | 수정된 Apache 2.0 |
 | **적합 대상** | 보안 우선 거버넌스가 필요한 프로덕션 팀 | 비주얼 워크플로와 RAG로 로우코드 AI 앱 빌딩 |
 
 ## 아키텍처 차이
@@ -106,7 +106,7 @@ Dify는 커뮤니티(131K 스타), 비주얼 빌더, 내장 RAG, 플러그인 �
 ## CTA
 
 **에이전트 팀을 위한 프로덕션급 보안이 필요하십니까?**
-[지금 시작하기](https://app.openlegion.ai) | [문서 보기](https://docs.openlegion.ai)
+[Platform 빠른 시작 가이드](https://platform.openlegion.ai/docs/quickstart) | [V1 엔진 문서(보관됨)](https://docs.openlegion.ai)
 
 ---
 
@@ -124,7 +124,7 @@ Dify는 치명적 CVSS 9.8 샌드박스 탈출 취약점(CVE-2025-3466), RBAC �
 
 ### Dify를 셀프 호스팅할 수 있습니까?
 
-가능하지만, 셀프 호스팅 Dify는 PostgreSQL, Redis, MinIO, Weaviate, Nginx를 포함한 ~12 Docker 컨테이너를 요구합니다. OpenLegion은 그중 어느 것도 요구하지 않습니다: Google로 로그인하면 되는 호스팅 웹 앱입니다.
+가능하지만, 셀프 호스팅 Dify는 PostgreSQL, Redis, MinIO, Weaviate, Nginx를 포함한 ~12 Docker 컨테이너를 요구합니다. OpenLegion은 그중 어느 것도 요구하지 않습니다: 초대받은 Google 계정으로 로그인하면 되는 호스팅 웹 앱입니다.
 
 ### Dify에 에이전트별 비용 통제가 있습니까?
 

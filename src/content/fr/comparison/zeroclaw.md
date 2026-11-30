@@ -53,7 +53,7 @@ ZeroClaw et OpenLegion partagent une conviction que la sécurité importe. Ils d
 | **Multi-agent** | Équipes avec permissions par agent | Contexte tâche par tâche, table rase |
 | **Configuration** | Configuré dans l'application | TOML rechargeable à chaud |
 | **Étoiles GitHub** | Non publiées | ~21 600 |
-| **Licence** | Moteur : PolyForm Perimeter License 1.0.1 | Double Apache 2.0 + MIT |
+| **Licence** | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | Double Apache 2.0 + MIT |
 | **CVE connues** | Aucune divulguée | 0 |
 
 ## Choisissez ZeroClaw si...
@@ -134,7 +134,7 @@ OpenLegion adresse les trois lacunes qui comptent le plus pour les déploiements
 
 **ZeroClaw** est le plus facile à auto-héberger de tout framework d'agents. Un binaire, une config TOML, pas de dépendances. S'exécute sur tout système Linux, macOS, Raspberry Pi ou VPS à 5 $. Déploiement Docker disponible mais optionnel. Le mode passerelle sert les webhooks pour les canaux de messagerie.
 
-**OpenLegion** n'a aucune édition auto-hébergée et rien à installer de votre côté. La plateforme hébergée est en ligne et n'exige rien de tout cela : connectez-vous avec Google, démarrez gratuitement avec 1,000 crédits et sans carte bancaire, ou passez à Pro pour $29/mois. Il n'y a aucun runtime à installer ni infrastructure à maintenir, mais rien ne s'exécute sur votre propre matériel comme le fait ZeroClaw.
+**OpenLegion** n'a aucune édition auto-hébergée et rien à installer de votre côté. L’accès à [OpenLegion App](/app) se fait sur invitation. OpenLegion communique les tarifs de la [Platform](/pricing) aux partenaires intéressés. Il n'y a aucun runtime à installer ni infrastructure à maintenir, mais rien ne s'exécute sur votre propre matériel comme le fait ZeroClaw.
 
 ## Pour qui c'est
 
@@ -155,7 +155,7 @@ Pour le paysage complet, consultez notre [comparaison des frameworks d'agents IA
 ## CTA
 
 **Besoin d'une sécurité de niveau production pour votre équipe d'agents ?**
-[Commencer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
+[Guide de démarrage de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentation du moteur V1 (archivée)](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
 
 ---
 

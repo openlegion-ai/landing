@@ -34,7 +34,7 @@ Uma única chamada ao GPT-4o preenchendo um contexto de 128k custa $0,32 apenas 
 
 ## Perspectiva da OpenLegion: limites de orçamento são um primitivo de segurança, não apenas FinOps
 
-A OpenLegion trata os limites de orçamento por agente como um primitivo de segurança aplicado na camada de infraestrutura. Cada agente carrega seu próprio orçamento, medido em créditos de US$ 0,001 cada. Quando um agente o esgota, as chamadas ao modelo para esse agente são recusadas, não o pipeline inteiro. Isso é um corte rígido, não um aviso suave.
+A OpenLegion trata os limites de orçamento por agente como um primitivo de segurança aplicado na camada de infraestrutura. Cada agente carrega seu próprio orçamento, medido em créditos. Quando um agente o esgota, as chamadas ao modelo para esse agente são recusadas, não o pipeline inteiro. Isso é um corte rígido, não um aviso suave.
 
 Para o contexto de segurança completo, ver [segurança de agentes IA e defesa contra negação de carteira](/learn/ai-agent-security).
 

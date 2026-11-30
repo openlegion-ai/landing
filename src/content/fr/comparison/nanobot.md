@@ -53,7 +53,7 @@ OpenLegion est un [framework d'agents IA](/learn/ai-agent-platform) axé sécuri
 | **Multi-agent** | Équipes d'agents avec permissions par agent | Génération de sous-agents (pas d'orchestration de flotte) |
 | **Mémoire** | Mémoire persistante par agent | Récupération basée sur grep (évite délibérément RAG) |
 | **Étoiles GitHub** | s/o (plateforme hébergée) | ~20 000-26 000 |
-| **Licence** | PolyForm Perimeter License 1.0.1 | MIT |
+| **Licence** | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | MIT |
 | **CVE connues** | Hébergé, corrigé de façon centralisée | **vulnérabilité critique du pont WhatsApp (CVSS 10.0)** + 3 patches critiques supplémentaires |
 | **Origine** | Indépendant | Laboratoire de recherche universitaire |
 
@@ -155,7 +155,7 @@ L'architecture d'OpenLegion empêche les classes de vulnérabilités de nanobot 
 
 **nanobot** est conçu pour l'auto-hébergement local. pip install, config JSON et un agent en marche en minutes. Aucun service hébergé n'existe. La nature légère signifie que tout système Linux, macOS ou même un Raspberry Pi peut l'héberger.
 
-**OpenLegion** n'est pas quelque chose que vous installez. La plateforme hébergée est en ligne et n'exige rien de tout cela : connectez-vous avec Google, démarrez gratuitement avec 1,000 crédits et sans carte bancaire, ou passez à Pro pour $29/mois. Les exécutions en bac à sable n'ajoutent aucune installation de votre côté mais fournissent la couche d'isolation qui rend le déploiement en production sûr.
+**OpenLegion** n'est pas quelque chose que vous installez. L’accès à [OpenLegion App](/app) se fait sur invitation. OpenLegion communique les tarifs de la [Platform](/pricing) aux partenaires intéressés. Les exécutions en bac à sable n'ajoutent aucune installation de votre côté mais fournissent la couche d'isolation qui rend le déploiement en production sûr.
 
 ## Pour qui c'est
 
@@ -174,7 +174,7 @@ Pour le paysage complet, consultez notre [comparaison des frameworks d'agents IA
 ## CTA
 
 **Déployez des agents avec une sécurité architecturale, pas aspirationnelle.**
-[Commencer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
+[Guide de démarrage de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentation du moteur V1 (archivée)](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
 
 ---
 

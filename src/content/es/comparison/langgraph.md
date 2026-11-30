@@ -47,7 +47,7 @@ LangGraph y OpenLegion representan dos respuestas diferentes a la misma pregunta
 | **Controles de presupuesto** | Presupuesto de créditos por agente, corte estricto | Ninguno nativo; LangSmith proporciona solo seguimiento de coste |
 | **Orquestación** | Coordinación por objetivos y tareas — objetivos → tareas → agentes (sin agente CEO) | Grafos dirigidos con ciclos, aristas condicionales, enrutamiento basado en Command |
 | **Ejecución duradera** | Estado de tarea persistido; cada despertar es reproducible | Basado en checkpoint (PostgreSQL/SQLite), sobrevive reinicios, time travel |
-| **Human-in-the-loop** | Puertas de aprobación en tres muros, decididas en la app | Primitiva `interrupt`, breakpoints configurables |
+| **Human-in-the-loop** | Las herramientas y las políticas de la plantilla determinan qué acciones requieren aprobación. | Primitiva `interrupt`, breakpoints configurables |
 | **Multi-agente** | Equipos de agentes con permisos por agente | Supervisor, Swarm, graph-of-graphs (composición de subgrafo) |
 | **Soporte de LLM** | Presets Smartest, Smart y Normal | 100+ vía integraciones LangChain |
 | **Observabilidad** | Panel integrado | LangSmith (tracing, evaluación, monitorización) |
@@ -55,8 +55,8 @@ LangGraph y OpenLegion representan dos respuestas diferentes a la misma pregunta
 | **Estrellas GitHub** | n/d (plataforma alojada) | ~25.200 |
 | **Descargas PyPI** | n/d (nada que instalar) | ~6,17 millones/mes |
 | **CVEs conocidos** | Plataforma alojada, parcheada centralmente | 4 críticos en ecosistema LangChain (hasta CVSS 9.3) |
-| **Licencia** | PolyForm Perimeter License 1.0.1 | MIT |
-| **Precios** | Gratis con 1,000 créditos; Pro $29/mes | Gratis (MIT); LangSmith Plus 39$/asiento/mes para auth/RBAC |
+| **Licencia** | Motor V1 archivado (PolyForm Perimeter 1.0.1) | MIT |
+| **Precios** | El acceso a [OpenLegion App](/app) es por invitación. OpenLegion comunica las tarifas de la [Platform](/pricing) a los socios interesados. | Gratis (MIT); LangSmith Plus 39$/asiento/mes para auth/RBAC |
 
 ## Elija LangGraph si...
 
@@ -80,7 +80,7 @@ LangGraph y OpenLegion representan dos respuestas diferentes a la misma pregunta
 
 **Necesita coordinación auditable por objetivos y tareas.** Los objetivos, las tareas y los permisos por agente pueden revisarse, versionarse y auditarse para cumplimiento antes de que ningún agente se ejecute. La coordinación está acotada por el propio presupuesto de créditos de cada agente y por el motor de políticas delante de cada acción. Los flujos basados en grafo con enrutamiento dinámico son más difíciles de auditar estáticamente, y los ciclos introducen la posibilidad de bucles infinitos sin detección acotada.
 
-**No quiere instalar nada.** OpenLegion es una app web alojada: inicia sesión con Google y empieza. LangGraph requiere el ecosistema LangChain y típicamente LangSmith (39$/asiento/mes en Plus) para funciones de producción como auth y RBAC.
+**No quiere instalar nada.** OpenLegion es una app web alojada: inicia sesión con una cuenta de Google invitada y empieza. LangGraph requiere el ecosistema LangChain y típicamente LangSmith (39$/asiento/mes en Plus) para funciones de producción como auth y RBAC.
 
 ## Comparación del Modelo de Seguridad
 
@@ -149,7 +149,7 @@ OpenLegion incluye primitivas de seguridad que LangGraph le requiere obtener ext
 
 **LangGraph** es una biblioteca Python que aloja usted mismo. LangSmith proporciona una plataforma cloud opcional para observabilidad, auth y RBAC. Autoalojar LangSmith Enterprise está disponible a precios empresariales. La licencia MIT da flexibilidad completa de despliegue.
 
-**OpenLegion** no es una biblioteca que usted aloje. La plataforma alojada ya está en marcha y no requiere nada de eso: inicia sesión con Google, empieza gratis con 1,000 créditos y sin tarjeta, o pasa a Pro por $29/mes. No hay nada que instalar, parchear ni operar por su cuenta.
+**OpenLegion** no es una biblioteca que usted aloje. El acceso a [OpenLegion App](/app) es por invitación. OpenLegion comunica las tarifas de la [Platform](/pricing) a los socios interesados. No hay nada que instalar, parchear ni operar por su cuenta.
 
 ## Para Quién Es
 
@@ -170,7 +170,7 @@ Para el panorama completo, consulte nuestra [comparativa de frameworks de agente
 ## CTA
 
 **Seguridad integrada, no atornillada.**
-[Empezar](https://app.openlegion.ai) | [Leer la documentación](https://docs.openlegion.ai) | [Ver todas las comparativas](/comparison)
+[Guía de inicio rápido de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentación del motor V1 (archivada)](https://docs.openlegion.ai) | [Ver todas las comparativas](/comparison)
 
 ---
 

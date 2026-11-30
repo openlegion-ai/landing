@@ -40,7 +40,7 @@ Die gute Nachricht: LLM-Kosten lassen sich stark komprimieren. Im Gegensatz zu I
 
 Die meisten Frameworks behandeln LLM-Kosten als Überwachungsproblem: Dashboard einrichten, Alarm bei Überschreitung des Schwellenwerts, nachträglich untersuchen. Der Zähler lief weiter, während Sie schliefen.
 
-OpenLegion behandelt agentenspezifische Budgets als Sicherheitsprimitivum, das auf Infrastrukturebene durchgesetzt wird. Jeder Agent trägt sein eigenes Budget, abgerechnet in Credits zu je $0,001. Wenn ein Agent es erschöpft, werden Modell-Aufrufe für diesen Agenten abgewiesen, nicht für die gesamte Pipeline, nur für den über Budget liegenden Agenten. Andere Agenten im Team laufen weiter. Dies ist ein harter Schnitt, keine weiche Warnung.
+OpenLegion behandelt agentenspezifische Budgets als Sicherheitsprimitivum, das auf Infrastrukturebene durchgesetzt wird. Jeder Agent trägt sein eigenes Budget, abgerechnet in Credits. Wenn ein Agent es erschöpft, werden Modell-Aufrufe für diesen Agenten abgewiesen, nicht für die gesamte Pipeline, nur für den über Budget liegenden Agenten. Andere Agenten im Team laufen weiter. Dies ist ein harter Schnitt, keine weiche Warnung.
 
 Drei konkrete Implikationen:
 

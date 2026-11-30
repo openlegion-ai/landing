@@ -49,10 +49,10 @@ OpenLegion은 모든 작업마다 샌드박스 실행, 볼트에 보관되는 �
 | **LLM 지원** | Smartest, Smart, Normal 프리셋 | Azure OpenAI, Anthropic, Ollama, Bedrock |
 | **클라우드 통합** | 호스팅, 직접 운영할 클라우드 없음 | 깊은 Azure (Foundry, Entra ID, Key Vault) |
 | **멀티 에이전트** | 에이전트별 권한이 있는 팀 | 대화, 그룹 채팅, 중첩 에이전트, RoundRobin |
-| **종속성** | 없음 — Google로 로그인 | AutoGen 생태계 + 선택적 Azure 서비스 |
+| **종속성** | 없음 — 초대받은 Google 계정으로 로그인 | AutoGen 생태계 + 선택적 Azure 서비스 |
 | **GitHub 스타** | 미공개 | ~54,700 (AutoGen) / ~5,700 (Agent Framework) |
 | **알려진 취약점** | 공개된 것 없음 | 97% 공격 성공률 (COLM 2025 연구) |
-| **라이선스** | 엔진: PolyForm Perimeter License 1.0.1 | MIT (둘 다) |
+| **라이선스** | 보관된 V1 엔진 (PolyForm Perimeter 1.0.1) | MIT (둘 다) |
 
 ## AutoGen / Microsoft Agent Framework를 선택해야 할 때...
 
@@ -76,7 +76,7 @@ OpenLegion은 모든 작업마다 샌드박스 실행, 볼트에 보관되는 �
 
 **에이전트별 예산 시행이 필요한 경우.** AutoGen에는 에이전트 지출에 상한을 두는 메커니즘이 없습니다. 멀티 에이전트 대화는 무한히 반복되며 API 비용을 누적할 수 있습니다. OpenLegion은 자동 컷오프와 함께 하드 에이전트별 한도를 시행합니다.
 
-**인프라를 직접 운영하고 싶지 않은 경우.** OpenLegion은 호스팅 웹 앱입니다: Google로 로그인하면 바로 시작되며 설치할 것이 없습니다. 클라우드 제공자 락인 없음, Azure 의존성 없음.
+**인프라를 직접 운영하고 싶지 않은 경우.** OpenLegion은 호스팅 웹 앱입니다: 초대받은 Google 계정으로 로그인하면 바로 시작되며 설치할 것이 없습니다. 클라우드 제공자 락인 없음, Azure 의존성 없음.
 
 ## 보안 모델 비교
 
@@ -142,7 +142,7 @@ OpenLegion은 Azure 의존성 없이 AutoGen의 핵심 격차를 해결합니다
 
 **AutoGen / Agent Framework**는 Python 라이브러리로 셀프 호스팅할 수 있습니다. Agent Framework는 Azure에 있는 팀을 위해 Azure AI Foundry를 통해 호스팅 에이전트를 추가합니다. 엔터프라이즈 기능(Key Vault, Entra ID, 호스팅 에이전트)은 Azure 인프라를 요구합니다.
 
-**OpenLegion**은 셀프 호스팅 에디션이 없고 여러분의 인프라에 설치할 것이 없습니다. 호스팅 플랫폼은 이미 운영 중이며 그중 어느 것도 필요하지 않습니다: Google로 로그인해 카드 없이 1,000 크레딧으로 무료로 시작하거나, $29/월의 Pro로 올라가면 됩니다. Azure 계정도, 직접 부담할 클라우드 비용도 없습니다.
+**OpenLegion**은 셀프 호스팅 에디션이 없고 여러분의 인프라에 설치할 것이 없습니다. [OpenLegion App](/app)은 초대를 받아야 이용할 수 있습니다. OpenLegion은 도입을 검토하는 파트너에게 [Platform](/pricing) 요금을 개별 안내합니다. Azure 계정도, 직접 부담할 클라우드 비용도 없습니다.
 
 ## 누구를 위한 것인가
 
@@ -163,7 +163,7 @@ OpenLegion은 마이그레이션 위험 없는 활발한 개발, 볼트에 보�
 ## CTA
 
 **마이그레이션 불확실성 없는 프로덕션 보안.**
-[지금 시작하기](https://app.openlegion.ai) | [문서 보기](https://docs.openlegion.ai) | [모든 비교 보기](/comparison)
+[Platform 빠른 시작 가이드](https://platform.openlegion.ai/docs/quickstart) | [V1 엔진 문서(보관됨)](https://docs.openlegion.ai) | [모든 비교 보기](/comparison)
 
 ---
 

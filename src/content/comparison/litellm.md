@@ -111,7 +111,7 @@ CVE-2026-42208 demonstrated this risk when SQL injection exposed LiteLLM's entir
 
 **Ephemeral execution** replaces the long-lived worker: each task runs on demand and then stops, so there is no standing agent process to escalate from. A run gains no privileges beyond the intents the policy engine has already approved for that agent.
 
-**Budget constraints** apply a credit budget per agent, preventing runaway spend that could starve other agents' work. Work is metered in credits at $0.001 each, the exact cost of every task is visible, and an agent that exhausts its budget stops.
+**Budget constraints** apply a credit budget per agent, preventing runaway spend that could starve other agents' work. Work is metered in credits, the exact cost of every task is visible, and an agent that exhausts its budget stops.
 
 **Sandbox isolation** means code the agent writes runs in a sandbox with no network access by default. Agents cannot reach another agent's data, or anything outside what the policy engine has granted them for that task.
 
@@ -183,11 +183,11 @@ LiteLLM aggregates all credentials creating a high-value attack target proven vu
 
 ### What are the deployment differences?
 
-LiteLLM runs as root in default Docker image with no sandboxing or privilege separation, creating maximum blast radius for container escape vulnerabilities. OpenLegion is a hosted web app with nothing to deploy: sign in with Google, and each task runs on demand in a sandbox with no network access by default. Each agent is a durable record with its own budget, its own credential scope, and a receipt for every action.
+LiteLLM runs as root in default Docker image with no sandboxing or privilege separation, creating maximum blast radius for container escape vulnerabilities. OpenLegion is a hosted web app with nothing to deploy: sign in with an invited Google account, and each task runs on demand in a sandbox with no network access by default. Each agent is a durable record with its own budget, its own credential scope, and a receipt for every action.
 
 ### Can I migrate from LiteLLM to OpenLegion?
 
 Yes. There are no provider configurations to carry over, because models are chosen by preset — Smartest, Smart or Normal — per agent or per workspace. The credentials your agents still need migrate from centralized database storage into the vault, where the model only ever holds a handle. Cost tracking continues through per-agent credit budgets rather than centralized gateway monitoring.
 
 **Try OpenLegion today.**
-[Get Started](https://app.openlegion.ai/onboarding) | [Read the Docs](https://docs.openlegion.ai) | [Compare AI agent security architecture](/learn/ai-agent-security)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai) | [Compare AI agent security architecture](/learn/ai-agent-security)

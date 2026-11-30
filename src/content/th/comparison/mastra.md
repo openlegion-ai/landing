@@ -58,8 +58,8 @@ CVE-2025-61685 (CVSS 6.5, 24 กันยายน 2025) เป็นช่อ�
 
 | **มิติ** | **Mastra** | **OpenLegion** |
 |---|---|---|
-| **รองรับภาษา** | TypeScript เท่านั้น | ไม่มี — ตั้งค่า agent ในเว็บแอป |
-| **ใบอนุญาต** | Apache 2.0 (core) + `ee/` กรรมสิทธิ์ | PolyForm Perimeter License 1.0.1 (เอนจิน) |
+| **รองรับภาษา** | TypeScript เท่านั้น | TypeScript SDK, HTTP API |
+| **ใบอนุญาต** | Apache 2.0 (core) + `ee/` กรรมสิทธิ์ | เอนจิน V1 ที่เก็บเข้าคลังแล้ว (PolyForm Perimeter 1.0.1) |
 | **GitHub Stars** | 24,329 (พฤษภาคม 2026) | Pre-release |
 | **โมเดลข้อมูลรับรอง** | Environment variables | เก็บใน vault — agent ไม่ถือคีย์ |
 | **การแยกตัว Agent** | ระดับ Process | การรันในแซนด์บ็อกซ์สำหรับทุกงาน |
@@ -80,9 +80,9 @@ Mastra agents รับ LLM API keys ผ่าน `process.env` CVE-2025-61685 �
 
 ## OpenLegion เป็นทางเลือก Mastra
 
-การประสานงาน multi-agent ผ่านเป้าหมาย งาน และ agent พร้อมการปลุกด้วย event และการมอบหมาย ข้อมูลรับรองที่เก็บใน vault และฉีดเข้าไปนอกโมเดล การรันในแซนด์บ็อกซ์สำหรับทุกงาน งบประมาณเครดิตต่อ agent ที่เครดิตละ $0.001 โมเดลเลือกด้วยพรีเซ็ต — Smartest, Smart หรือ Normal
+การประสานงาน multi-agent ผ่านเป้าหมาย งาน และ agent พร้อมการปลุกด้วย event และการมอบหมาย ข้อมูลรับรองที่เก็บใน vault และฉีดเข้าไปนอกโมเดล การรันในแซนด์บ็อกซ์สำหรับทุกงาน งบประมาณเครดิตต่อ agent โมเดลเลือกด้วยพรีเซ็ต — Smartest, Smart หรือ Normal
 
-**Trade-offs ที่ซื่อสัตย์:** ไม่มี SDK ให้ import — OpenLegion เป็นเว็บแอปที่โฮสต์ให้ ไม่ใช่ไลบรารีที่ฝังในบริการของคุณ ชุมชนเล็กกว่า 24,329 Stars ของ Mastra ไม่มี workflow visualization ในตัว
+OpenLegion Platform มี TypeScript SDK ชื่อ `@openlegion/platform` และ HTTP API สำหรับแบ็กเอนด์อื่น ฟังก์ชันของเครื่องมือทำงานในบริการของคุณเอง **Trade-offs ที่ซื่อสัตย์:** ไม่มี SDK ให้ import — OpenLegion เป็นเว็บแอปที่โฮสต์ให้ ไม่ใช่ไลบรารีที่ฝังในบริการของคุณ ชุมชนเล็กกว่า 24,329 Stars ของ Mastra ไม่มี workflow visualization ในตัว
 
 ดูสิ่งที่ [แพลตฟอร์ม AI agent ให้มากกว่าเฟรมเวิร์ค](/learn/ai-agent-platform) เปรียบเทียบ [OpenLegion กับ LangGraph](/comparison/langgraph), [OpenLegion กับ CrewAI](/comparison/crewai) และ [เฟรมเวิร์ค AI agent 2026](/learn/ai-agent-frameworks)
 

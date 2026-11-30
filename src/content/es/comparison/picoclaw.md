@@ -54,7 +54,7 @@ PicoClaw y OpenLegion ocupan extremos opuestos del espectro de despliegue. PicoC
 | **Capaz offline** | No (LLM cloud requerido) | Sí (modelo compañero PicoLM 1B) |
 | **Canales de mensajería** | Web, Telegram, Slack, email, webhooks | 8+ (Telegram, Discord, QQ, DingTalk, LINE, etc.) |
 | **Estrellas GitHub** | n/d (plataforma alojada) | ~20.000-21.000 |
-| **Licencia** | PolyForm Perimeter License 1.0.1 | MIT |
+| **Licencia** | Motor V1 archivado (PolyForm Perimeter 1.0.1) | MIT |
 | **CVEs conocidos** | Alojado, parcheado centralmente | 0 CVEs formales; múltiples brechas de seguridad documentadas |
 | **Creador** | Independiente | Empresa de hardware embebido |
 | **Código generado por IA** | No | Reclamación del 95% generado por IA |
@@ -149,7 +149,7 @@ OpenLegion aborda cada ítem en el framework de seguridad faltante de PicoClaw (
 
 **PicoClaw** compila a un único binario de ~8MB que corre en cualquier sistema RISC-V, ARM64 o x86_64. Sin dependencias de runtime. El modo gateway maneja webhooks. La operación offline es posible con PicoLM. La huella de despliegue es la más pequeña de cualquier framework de agentes.
 
-**OpenLegion** no es un binario que se despliegue. No puede correr en placas RISC-V de 10$. La plataforma alojada ya está en marcha y no requiere nada de eso: inicia sesión con Google, empieza gratis con 1,000 créditos y sin tarjeta, o pasa a Pro por $29/mes. Correr dentro de la plataforma descarta el hardware edge pero habilita el aislamiento de seguridad que PicoClaw carece.
+**OpenLegion** no es un binario que se despliegue. No puede correr en placas RISC-V de 10$. El acceso a [OpenLegion App](/app) es por invitación. OpenLegion comunica las tarifas de la [Platform](/pricing) a los socios interesados. Correr dentro de la plataforma descarta el hardware edge pero habilita el aislamiento de seguridad que PicoClaw carece.
 
 ## Para Quién Es
 
@@ -170,7 +170,7 @@ Para el panorama completo, consulte nuestra [comparativa de frameworks de agente
 ## CTA
 
 **Infraestructura de seguridad para equipos de agentes que manejan credenciales reales.**
-[Empezar](https://app.openlegion.ai) | [Leer la documentación](https://docs.openlegion.ai) | [Ver todas las comparativas](/comparison)
+[Guía de inicio rápido de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentación del motor V1 (archivada)](https://docs.openlegion.ai) | [Ver todas las comparativas](/comparison)
 
 ---
 

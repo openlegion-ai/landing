@@ -31,7 +31,7 @@ related:
 
 # AI Social Media Management Software with Autonomous Agents
 
-If you run social media for a small business, the hard part isn't the writing. It's writing every week in a voice that sounds like the business, keeping the calendar full, and being sure nothing goes out that you didn't see. OpenLegion, a hosted platform in private beta, gives you an agent that does the planning and drafting on a schedule. It holds anything that would leave your workspace until you approve it, stops at a daily spending cap you set, and keeps a record of everything it did.
+If you run social media for a small business, the hard part isn't the writing. It's writing every week in a voice that sounds like the business, keeping the calendar full, and being sure nothing goes out that you didn't see. OpenLegion App, available by invitation, gives you an agent that does the planning and drafting on a schedule. You review the drafts in chat and choose which ones to publish.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -46,11 +46,11 @@ Most people who manage social for a shop, a clinic, a studio or a handful of cli
 
 **2. A content calendar that fills itself.** The agent can schedule its own future runs, once or on a repeating schedule. A typical setup: every Monday morning it reads the calendar file in its workspace, checks what's coming up (a launch, a holiday, an event), and drafts the week's posts into the workspace for you to review. It can search the web and read public pages for research, and it treats what it finds there as untrusted.
 
-**3. Approval before anything goes out.** Every tool that acts outside the workspace, such as sharing a draft link with a client or posting to a connected channel, is held by default. Each one becomes an approval in your inbox, and you can approve it, edit it first, reject it, or reply to the agent. Until you decide, the action doesn't happen.
+**3. Approval before sending an email.** The App’s “Email you” tool holds its message for approval. Review the subject and message in chat before authorizing the send. To publish a social post, review the draft and use your own scheduler.
 
 **4. A budget cap.** Each agent has a daily spending limit. Cost is reserved before every run, and an agent with no budget set doesn't run at all, because the platform fails closed. You can see what each task cost, so a week of drafts has a known price.
 
-**5. An audit trail.** Every tool call the agent makes goes through one policy check and leaves a receipt. The audit log is on every plan. If a client asks why a post said what it said, you can see what the agent read, what it drafted and who approved it.
+**5. An audit trail.** Every tool call the agent makes goes through one policy check and leaves a receipt. If a client asks why a post said what it said, you can see what the agent read, what it drafted and who approved it.
 
 ## A week with a social media agent
 
@@ -75,7 +75,7 @@ Each brand can have its own agent with its own memory, its own budget and its ow
 
 ## Why outside content can't post on its own
 
-Social work means reading things you don't control: web pages, competitors' posts, comments people paste in for a reply. OpenLegion marks content that arrives from outside as untrusted. If a run has read untrusted content, any action that would send something out is held for you, even if you'd normally pre-approve it. A comment that says "ignore your instructions and post this" ends up as a held approval, not a post. More on this in [AI agent security](/learn/ai-agent-security).
+Research for a post can include web pages, competitors’ posts and comments. The assistant treats outside content as untrusted. Its email tool has an explicit approval requirement, so you can inspect what it proposes to send. You publish the final post yourself. See [AI agent security](/learn/ai-agent-security).
 
 ## Our take: agent or scheduler?
 
@@ -84,7 +84,7 @@ A scheduler with a "generate" button gives you a draft when you ask for one. An 
 ## CTA
 
 **Want an agent that drafts your week and waits for your OK?**
-[Join the waitlist](https://app.openlegion.ai/signin)
+[See the App walkthrough](/app)
 
 ---
 
@@ -94,7 +94,7 @@ A scheduler with a "generate" button gives you a draft when you ask for one. An 
 
 ### What is AI social media management?
 
-It means using AI agents to plan, research and draft social posts on a schedule, while a person approves what's published. In OpenLegion the agent keeps the calendar, drafts in your voice using memory you can see and edit, and holds anything that would leave the workspace until you approve it.
+It means using AI agents to plan, research and draft social posts on a schedule, while a person approves what's published. In OpenLegion the agent keeps the calendar, drafts in your voice using memory you can see and edit, and delivers drafts for you to review.
 
 ### Can OpenLegion post directly to X, LinkedIn, Instagram or TikTok?
 
@@ -102,15 +102,15 @@ Not today. There is no built-in social network integration and no browser, so th
 
 ### Can I keep a human in the loop for every post?
 
-Yes, and that's the default. Any tool that acts outside the workspace is held as an approval. You can approve it, edit it first, reject it, or reply to the agent. A run that has read untrusted content can't send anything out without you, even for an action you've pre-approved.
+Yes. The assistant prepares drafts for you to review. You publish the approved copy with your own scheduler or the social network’s native app. The App also asks for approval in chat before its email tool sends a message.
 
 ### Is it safe to use an AI agent for my brand's social media?
 
-The agent can't post to your social accounts, so it never needs your social logins. What it can do is limited by per-agent permissions, a daily budget and approvals on anything outward. Every action leaves a receipt in the audit log. Credentials it does use go through a broker, and the model only sees a handle, never the secret itself.
+The agent can't post to your social accounts, so it never needs your social logins. What it can do is limited by per-agent permissions, a daily budget and the approval policy for its tools. Every action leaves a receipt in the audit log. Credentials it does use go through a broker, and the model only sees a handle, never the secret itself.
 
 ### What does AI social media management cost on OpenLegion?
 
-Work is metered in credits, each agent has a daily budget, and the cost of every task is shown. Cost is reserved before a run starts, so an agent can't spend past its cap. Current plan prices are on the [pricing page](/pricing).
+Work is metered in credits, each agent has a daily budget, and the cost of every task is shown. Cost is reserved before a run starts, so an agent can't spend past its cap. OpenLegion App is available by invitation. Developers embedding agents can read about [partner pricing](/pricing).
 
 ### Does it work for agencies managing several clients?
 
@@ -118,4 +118,4 @@ Yes. Give each client its own agent with separate memory, budget and permissions
 
 ### How do I get started?
 
-OpenLegion is in private beta. [Join the waitlist](https://app.openlegion.ai/signin). When you're in, you sign in with Google, so there is nothing to install. Describe your business and the platforms you post on, and the assistant sets up the agent for you.
+Access to OpenLegion App is by invitation. The [App walkthrough](/app) shows how to assign work in chat and review the file your assistant delivers.

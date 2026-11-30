@@ -52,7 +52,7 @@ ZeroClaw und OpenLegion teilen die Überzeugung, dass Sicherheit zählt. Sie div
 | **Multi-Agent** | Teams mit Berechtigungen pro Agent | Task-basierter Clean-Slate-Kontext |
 | **Konfiguration** | In der App konfiguriert | TOML, hot-reloadable |
 | **GitHub-Stars** | Nicht veröffentlicht | ~21.600 |
-| **Lizenz** | Engine: PolyForm Perimeter License 1.0.1 | Dual Apache 2.0 + MIT |
+| **Lizenz** | Archivierte V1-Engine (PolyForm Perimeter 1.0.1) | Dual Apache 2.0 + MIT |
 | **Bekannte CVEs** | Keine offengelegt | 0 |
 
 ## Wählen Sie ZeroClaw, wenn …
@@ -133,7 +133,7 @@ OpenLegion adressiert die drei Lücken, die für Produktions-Deployments am wich
 
 **ZeroClaw** ist das am einfachsten selbst zu hostende Agenten-Framework. Ein Binary, eine TOML-Config, keine Abhängigkeiten. Läuft auf jedem Linux-System, macOS, Raspberry Pi oder 5-$-VPS. Docker-Deployment verfügbar, aber optional. Der Gateway-Modus bedient Webhooks für Messaging-Kanäle.
 
-**OpenLegion** hat keine Self-Hosted-Edition und nichts, was Sie installieren müssten. Die gehostete Plattform ist live und verlangt nichts davon: mit Google anmelden, kostenlos mit 1,000 Credits und ohne Kreditkarte starten oder für $29/Monat zu Pro wechseln. Es gibt keine Runtime zu installieren und keine Infrastruktur zu pflegen, dafür läuft nichts auf Ihrer eigenen Hardware, wie es ZeroClaw tut.
+**OpenLegion** hat keine Self-Hosted-Edition und nichts, was Sie installieren müssten. [OpenLegion App](/app) ist auf Einladung zugänglich. OpenLegion teilt die Preise für die [Platform](/pricing) interessierten Partnern direkt mit. Es gibt keine Runtime zu installieren und keine Infrastruktur zu pflegen, dafür läuft nichts auf Ihrer eigenen Hardware, wie es ZeroClaw tut.
 
 ## Für wen
 
@@ -154,7 +154,7 @@ Für die gesamte Landschaft siehe unseren [KI-Agenten-Frameworks-Vergleich](/lea
 ## CTA
 
 **Produktionsgrade Sicherheit für Ihr Agenten-Team?**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai) | [Alle Vergleiche ansehen](/comparison)
+[Zur Kurzanleitung für die Platform](https://platform.openlegion.ai/docs/quickstart) | [Dokumentation der V1-Engine (archiviert)](https://docs.openlegion.ai) | [Alle Vergleiche ansehen](/comparison)
 
 ---
 

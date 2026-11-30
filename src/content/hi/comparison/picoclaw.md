@@ -54,7 +54,7 @@ PicoClaw और OpenLegion deployment spectrum के opposite ends पर ब�
 | **Offline capable** | नहीं (cloud LLM required) | हाँ (PicoLM companion 1B model) |
 | **Messaging channels** | Web, Telegram, Slack, email, webhooks | 8+ (Telegram, Discord, QQ, DingTalk, LINE, etc.) |
 | **GitHub stars** | n/a (hosted प्लेटफ़ॉर्म) | ~20,000-21,000 |
-| **License** | PolyForm Perimeter License 1.0.1 | MIT |
+| **License** | आर्काइव किया गया V1 इंजन (PolyForm Perimeter 1.0.1) | MIT |
 | **Known CVEs** | Hosted, centrally patched | 0 formal CVEs; कई documented security gaps |
 | **Maker** | Independent | Embedded hardware company |
 | **AI-generated code** | नहीं | 95% AI-generated claim |
@@ -149,7 +149,7 @@ OpenLegion PicoClaw के missing security framework (#782) पर हर item 
 
 **PicoClaw** एक single ~8MB binary में compile करता है जो किसी भी RISC-V, ARM64, या x86_64 system पर चलता है। कोई runtime dependencies नहीं। Gateway mode webhooks handle करता है। PicoLM के साथ Offline operation possible है। Deployment footprint किसी भी एजेंट framework का सबसे छोटा है।
 
-**OpenLegion** कोई binary नहीं है जिसे आप deploy करें। यह $10 RISC-V boards पर चल नहीं सकता। Hosted प्लेटफ़ॉर्म live है और इसके लिए इनमें से कुछ भी ज़रूरी नहीं: Google से sign in करें, 1,000 credits के साथ बिना card free शुरू करें, या $29/month पर Pro लें। प्लेटफ़ॉर्म के अंदर चलना edge hardware को बाहर कर देता है लेकिन वह security isolation enable करता है जिसकी PicoClaw में कमी है।
+**OpenLegion** कोई binary नहीं है जिसे आप deploy करें। यह $10 RISC-V boards पर चल नहीं सकता। [OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। OpenLegion इच्छुक पार्टनर को [Platform](/pricing) की दरें सीधे बताता है। प्लेटफ़ॉर्म के अंदर चलना edge hardware को बाहर कर देता है लेकिन वह security isolation enable करता है जिसकी PicoClaw में कमी है।
 
 ## यह किसके लिए है
 
@@ -170,7 +170,7 @@ PicoClaw कुछ करता है जो कोई अन्य framework �
 ## CTA
 
 **Real credentials handle करने वाली एजेंट teams के लिए Security infrastructure।**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
+[Platform की क्विकस्टार्ट गाइड पढ़ें](https://platform.openlegion.ai/docs/quickstart) | [V1 इंजन के दस्तावेज़ (आर्काइव)](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
 
 ---
 

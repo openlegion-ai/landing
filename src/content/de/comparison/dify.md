@@ -52,9 +52,9 @@ Dies ist ein direkter **OpenLegion vs. Dify**-Vergleich auf Basis öffentlicher 
 | **Plugin-Ökosystem** | Kuratierte Tools und Connectors | 120+ Plugins |
 | **LLM-Unterstützung** | Presets Smartest, Smart und Normal | 100+ über Modell-Plugins |
 | **Self-Hosting-Komplexität** | Entfällt — nichts zu installieren | ~12 Docker-Container |
-| **Cloud-Option** | Gehostete Plattform live: kostenlos, Pro 29 $/Monat | Dify Cloud: kostenlos bis 159 $/Monat |
+| **Cloud-Option** | [OpenLegion App](/app) ist auf Einladung zugänglich. OpenLegion teilt die Preise für die [Platform](/pricing) interessierten Partnern direkt mit. | Dify Cloud: kostenlos bis 159 $/Monat |
 | **GitHub-Stars** | Nicht veröffentlicht | ~131.000 |
-| **Lizenz** | Engine PolyForm Perimeter 1.0.1; Plattform proprietär | Modifiziertes Apache 2.0 |
+| **Lizenz** | Archivierte V1-Engine (PolyForm Perimeter 1.0.1) | Modifiziertes Apache 2.0 |
 | **Geeignet für** | Produktions-Teams mit Security-First-Governance | Low-Code-KI-App-Bauen mit visuellen Workflows und RAG |
 
 ## Architektur-Unterschiede
@@ -106,7 +106,7 @@ Für die gesamte Landschaft siehe unseren [KI-Agenten-Frameworks-Vergleich](/lea
 ## CTA
 
 **Produktionsgrade Sicherheit für Ihr Agenten-Team?**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai)
+[Zur Kurzanleitung für die Platform](https://platform.openlegion.ai/docs/quickstart) | [Dokumentation der V1-Engine (archiviert)](https://docs.openlegion.ai)
 
 ---
 
@@ -124,7 +124,7 @@ Dify hatte eine kritische CVSS-9,8-Sandbox-Ausbruch-Schwachstelle (CVE-2025-3466
 
 ### Kann ich Dify selbst hosten?
 
-Ja, aber selbst gehostetes Dify benötigt ~12 Docker-Container einschließlich PostgreSQL, Redis, MinIO, Weaviate und Nginx. OpenLegion verlangt nichts davon: mit Google anmelden und loslegen.
+Ja, aber selbst gehostetes Dify benötigt ~12 Docker-Container einschließlich PostgreSQL, Redis, MinIO, Weaviate und Nginx. OpenLegion verlangt nichts davon: mit einem eingeladenen Google-Konto anmelden und loslegen.
 
 ### Hat Dify Pro-Agent-Kostenkontrollen?
 

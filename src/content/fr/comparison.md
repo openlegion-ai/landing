@@ -43,7 +43,7 @@ OpenLegion est un [framework d'agents IA](/learn/ai-agent-platform) axé sur la 
 | [**Semantic Kernel**](/comparison/semantic-kernel) | 27 300 | MIT | Aucun intégré | DefaultAzureCredential | Gratuit (open source) | RCE critique (CVSS 9,9) | Fréquence de mise à jour réduite |
 | [**OpenAI Agents SDK**](/comparison/openai-agents-sdk) | 19 200 | MIT | Aucun (même processus) | Clé API par variable d'env | SDK gratuit ; API à l'usage | 0 | Actif |
 | [**Dify**](/comparison/dify) | 131 000 | Apache 2.0 modifié | Sandbox de plugin | Clés partagées par espace de travail | Cloud 59-159 $/mois | CVE-2025-3466 (CVSS 9,8) | Actif |
-| **OpenLegion** | nouveau | PolyForm Perimeter License 1.0.1 (moteur) | Exécution en bac à sable par tâche (mode par défaut et unique) | Coffre-fort (le modèle ne détient qu'une référence) | Budget en crédits par agent, coupure stricte | s/o — plateforme hébergée | Actif |
+| **OpenLegion** | nouveau | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | Exécution en bac à sable par tâche (mode par défaut et unique) | Coffre-fort (le modèle ne détient qu'une référence) | Budget en crédits par agent, coupure stricte | s/o — plateforme hébergée | Actif |
 
 ## L'écart de sécurité
 
@@ -105,11 +105,11 @@ OpenLegion s'inscrit dans la catégorie orientée développeur avec un focus uni
 
 **Exécution des tâches en bac à sable** : Chaque tâche s'exécute à la demande puis s'arrête, si bien qu'il n'y a aucun processus d'agent durable à compromettre, et le code que l'agent écrit tourne dans un bac à sable sans accès réseau par défaut. C'est le mode par défaut et unique.
 
-**Application des budgets par agent** : Chaque agent porte son propre budget, mesuré en crédits à $0,001 l'unité, avec coupure stricte automatique. Adresse les problèmes documentés de boucles infinies, d'itération incontrôlée et de drain imprévisible de crédits que d'autres frameworks ont fait apparaître.
+**Application des budgets par agent** : Chaque agent porte son propre budget, mesuré en crédits, avec coupure stricte automatique. Adresse les problèmes documentés de boucles infinies, d'itération incontrôlée et de drain imprévisible de crédits que d'autres frameworks ont fait apparaître.
 
 **Coordination par objectifs et tâches (pas d'agent CEO)** : Le travail s'organise en objectifs → tâches → agents, avec un assistant qui crée les coéquipiers dont il a besoin et leur délègue, plus des réveils sur événement pour tout ce qui doit réagir. Les budgets par agent et des réveils enregistrés et rejouables bornent les boucles incontrôlées. Chaque appel d'outil, délégation et approbation est enregistré avec l'identité de l'agent, un horodatage et le coût exact.
 
-**Préréglages de modèles + crédits** : Les modèles sont choisis par préréglage — Smartest, Smart ou Normal — par agent ou par espace de travail : il n'y a donc aucun câblage de fournisseur à maintenir. Le travail est mesuré en crédits à $0,001 l'unité ; les crédits inclus se renouvellent chaque mois et les packs achetés n'expirent jamais.
+La Platform mesure la consommation en crédits et permet de plafonner les dépenses de chaque espace client.
 
 Pour les détails techniques, consultez la page [Orchestration d'agents IA](/learn/ai-agent-orchestration).
 
@@ -138,7 +138,7 @@ OpenLegion et LangGraph répondent à des besoins différents. LangGraph propose
 
 ### Quel est le framework d'agents IA le plus sécurisé ?
 
-OpenLegion fait de la sécurité un objectif de conception principal avec défense en profondeur : une exécution en bac à sable pour chaque tâche, des identifiants conservés dans un coffre-fort, un moteur de politiques unique devant chaque action, une exécution bornée, l'approbation du propriétaire à trois barrières et un reçu pour tout. La plupart des autres frameworks soit manquent de défauts de sécurité intégrés, soit ne les offrent que dans les paliers payants. Consultez notre analyse [Sécurité des agents IA](/learn/ai-agent-security).
+Les outils et les règles du modèle d’agent déterminent quelles actions nécessitent une approbation. La plupart des autres frameworks soit manquent de défauts de sécurité intégrés, soit ne les offrent que dans les paliers payants. Consultez notre analyse [Sécurité des agents IA](/learn/ai-agent-security).
 
 ### AutoGen et Semantic Kernel sont-ils encore maintenus ?
 

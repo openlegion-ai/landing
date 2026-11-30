@@ -51,9 +51,9 @@ This is a direct **OpenLegion vs Google ADK** comparison based on public documen
 | **Interoperability** | Webhooks, Slack, Telegram, Google connectors | A2A protocol (Linux Foundation, 150+ partners) + MCP |
 | **LLM support** | Smartest, Smart and Normal presets | Gemini native + LiteLLM for 100+ models |
 | **Deployment** | Hosted web app, nothing to install | Vertex AI Agent Engine Runtime or self-hosted |
-| **Dependencies** | None, sign in with Google in a browser | Google Cloud SDK + ADK packages |
+| **Dependencies** | None, sign in with an invited Google account in a browser | Google Cloud SDK + ADK packages |
 | **GitHub stars** | n/a | ~17,600 |
-| **License** | PolyForm Perimeter License 1.0.1 | Apache 2.0 |
+| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **Best for** | Production teams requiring security-first governance | Google Cloud teams needing A2A interoperability |
 
 ## Architecture Differences
@@ -84,7 +84,7 @@ OpenLegion puts one policy engine in front of every action: each task runs on de
 
 ## When to Choose OpenLegion
 
-**You want no infrastructure at all.** ADK is optimized for Google Cloud. Running it outside GCP means losing managed sandboxing, Secret Manager, and Agent Engine. OpenLegion is a hosted web app: sign in with Google and start, there is nothing to install.
+**You want no infrastructure at all.** ADK is optimized for Google Cloud. Running it outside GCP means losing managed sandboxing, Secret Manager, and Agent Engine. OpenLegion is a hosted web app: sign in with an invited Google account and start, there is nothing to install.
 
 **Credential security needs to be cloud-independent.** ADK's credential management depends on Google Secret Manager. OpenLegion holds credentials in a vault and injects them outside the model.
 
@@ -92,9 +92,9 @@ OpenLegion puts one policy engine in front of every action: each task runs on de
 
 **You need mandatory isolation with no unsafe fallback.** ADK's three-tier sandbox model includes an Unsafe option. OpenLegion sandboxes every task run, with no way to skip it.
 
-**You need nothing to install.** OpenLegion runs in the browser: sign in with Google and start. ADK requires Google Cloud SDK and packages.
+**You need nothing to install.** OpenLegion runs in the browser: sign in with an invited Google account and start. ADK requires Google Cloud SDK and packages.
 
-Models are chosen by preset: Smartest, Smart or Normal. Work is metered in credits at $0.001 each.
+Models are chosen by preset: Smartest, Smart or Normal. Work is metered in credits.
 
 ## The Honest Trade-off
 
@@ -107,7 +107,7 @@ For the full landscape, see our [AI agent frameworks comparison](/learn/ai-agent
 ## CTA
 
 **Need production-grade security for your agent team?**
-[Get Started](https://app.openlegion.ai/onboarding) | [Read the Docs](https://docs.openlegion.ai)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai)
 
 ---
 
@@ -133,7 +133,7 @@ ADK offers three tiers: Vertex (Google-managed), Docker, and Unsafe (no isolatio
 
 ### How does ADK pricing compare to OpenLegion?
 
-ADK is free (Apache 2.0). Vertex AI Agent Engine Runtime costs $0.0864/vCPU-hr plus $0.25 per 1,000 events. OpenLegion is free to start with 1,000 credits and no card, then $29/month on Pro with 10,000 credits.
+ADK is free (Apache 2.0). Vertex AI Agent Engine Runtime costs $0.0864/vCPU-hr plus $0.25 per 1,000 events. Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners.
 
 ### Can I use A2A agents with OpenLegion?
 

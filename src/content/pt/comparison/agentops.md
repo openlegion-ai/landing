@@ -49,7 +49,7 @@ As equipes que buscam alternativas ao AgentOps normalmente esbarram em um de tr�
 | **Aplicação do orçamento** | Orçamento de créditos por agente, corte rígido | Sem aplicação, apenas relatórios |
 | **Observabilidade** | Integrada, com recibo de cada ação | Caso de uso principal, painel hospedado |
 | **Replay de sessão** | Trilha de auditoria de metas, tarefas e delegações | Replay completo com chamadas LLM |
-| **Licença** | PolyForm Perimeter License 1.0.1 | MIT |
+| **Licença** | Motor V1 arquivado (PolyForm Perimeter 1.0.1) | MIT |
 | **GitHub stars** | Em estágio inicial | ~3.000 |
 
 ## A perspectiva da OpenLegion
@@ -83,7 +83,7 @@ Explore a [comparação de observabilidade de agentes de IA](/learn/ai-agent-obs
 ## Chamada para ação
 
 **Segurança e observabilidade desde o design, não adicionadas depois.**
-[Começar](https://app.openlegion.ai) | [Ler documentação](https://docs.openlegion.ai) | [Ver todas as comparações](/comparison)
+[Guia de início rápido da Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentação do motor V1 (arquivada)](https://docs.openlegion.ai) | [Ver todas as comparações](/comparison)
 
 ---
 

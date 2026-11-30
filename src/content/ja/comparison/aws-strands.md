@@ -49,10 +49,10 @@ OpenLegionは、クラウドインフラ統合よりもタスクごとのサン�
 | **オーケストレーション** | ゴールとタスクによる調整（ゴール → タスク → エージェント） | モデル駆動型（LLMがツール順序とフローを決定） |
 | **マルチエージェント** | 必要なチームメイトを作成して委任するアシスタント | エージェント・アズ・ツール、ハンドオフ、swarm、グラフ |
 | **LLMサポート** | Smartest・Smart・Normalのモデルプリセット | Bedrock、Anthropic、OpenAI、Gemini、Llama、Ollama、LiteLLM、llama.cpp |
-| **展開** | ホスト型Webアプリ、Googleでサインイン | AgentCore Runtime（Lambda、Fargate、EC2）またはセルフホスト |
+| **展開** | ホスト型Webアプリ、招待済みの Google アカウントでサインイン | AgentCore Runtime（Lambda、Fargate、EC2）またはセルフホスト |
 | **依存関係** | なし、インストール不要 | strands-agentsパッケージ + オプションのAWSサービス |
 | **GitHubスター** | エンジンをソース公開で提供 | 約5,100 |
-| **ライセンス** | エンジンはPolyForm Perimeter 1.0.1、プラットフォームはプロプライエタリ | Apache 2.0 |
+| **ライセンス** | アーカイブされた V1 エンジン (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **適した用途** | セキュリティ最優先のガバナンスを必要とする本番チーム | サーバーレス展開でモデル駆動型エージェントを必要とするAWSチーム |
 
 ## アーキテクチャの違い
@@ -85,7 +85,7 @@ OpenLegionはすべてのアクションの前段に単一のポリシーエン�
 
 ## OpenLegionを選ぶ場合
 
-**インストールするものが何もないほうがよい場合。** StrandsはAWS外でも動作しますが、AgentCore、IAM、マネージドインフラを失います。OpenLegionはホスト型Webアプリです：Googleでサインインして始めるだけ。
+**インストールするものが何もないほうがよい場合。** StrandsはAWS外でも動作しますが、AgentCore、IAM、マネージドインフラを失います。OpenLegionはホスト型Webアプリです：招待済みの Google アカウントでサインインして始めるだけ。
 
 **実行された内容の監査可能な記録が必要な場合。** Strandsのモデル駆動型アプローチは、LLMがランタイムに実行フローを決定することを意味します。これは静的監査を困難にします。OpenLegionはすべてのツール呼び出し、委任、承認を、オーナーが読めるレシートとして記録します。
 
@@ -108,7 +108,7 @@ AWS上に構築していてサーバーレス展開のモデル駆動型エー�
 ## CTA
 
 **エージェントチームに本番グレードのセキュリティが必要ですか？**
-[今すぐ始める](https://app.openlegion.ai) | [ドキュメントを読む](https://docs.openlegion.ai)
+[Platform のクイックスタート](https://platform.openlegion.ai/docs/quickstart) | [V1 エンジンのドキュメント（アーカイブ）](https://docs.openlegion.ai)
 
 ---
 
@@ -138,7 +138,7 @@ AWS Strands Agents SDKがAmazon Q DeveloperとAWS Glueを駆動し、規模に�
 
 ### Strandsの価格はOpenLegionとどう比較できますか？
 
-Strandsは無料（Apache 2.0）です。AWSサービスコストが適用されます：Bedrockのトークン単価、AgentCore Runtimeコンピュート、Lambda/Fargate/EC2インフラ。OpenLegionのエンジンはソース公開（PolyForm Perimeter License 1.0.1）で、ホスト型プラットフォームは1,000クレジットで無料で始められ、その後Proは月額$29です。
+Strandsは無料（Apache 2.0）です。AWSサービスコストが適用されます：Bedrockのトークン単価、AgentCore Runtimeコンピュート、Lambda/Fargate/EC2インフラ。アーカイブされた V1 エンジンのソースは PolyForm Perimeter License 1.0.1 で公開されています。現在の App と Platform は OpenLegion がホストします。[OpenLegion App](/app) は招待制です。OpenLegion [Platform](/pricing) の料金は、提携を検討している企業に個別に案内しています。
 
 ---
 

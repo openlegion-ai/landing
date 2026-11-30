@@ -38,7 +38,7 @@ La bonne nouvelle: les coûts LLM sont hautement compressibles. Contrairement au
 
 ## Avis d'OpenLegion: les plafonds budgétaires sont un primitif de sécurité, pas seulement FinOps
 
-La plupart des frameworks traitent le coût LLM comme un problème de surveillance. OpenLegion traite les budgets par agent comme un primitif de sécurité appliqué au niveau de la couche infrastructure. Chaque agent porte son propre budget, mesuré en crédits à $0,001 l'unité. Lorsqu'un agent l'épuise, les appels au modèle pour cet agent sont refusés, pas le pipeline entier. Les autres agents de l'équipe continuent à fonctionner. C'est une coupure stricte, pas un avertissement souple.
+La plupart des frameworks traitent le coût LLM comme un problème de surveillance. OpenLegion traite les budgets par agent comme un primitif de sécurité appliqué au niveau de la couche infrastructure. Chaque agent porte son propre budget, mesuré en crédits. Lorsqu'un agent l'épuise, les appels au modèle pour cet agent sont refusés, pas le pipeline entier. Les autres agents de l'équipe continuent à fonctionner. C'est une coupure stricte, pas un avertissement souple.
 
 Trois implications concrètes:
 

@@ -50,10 +50,10 @@ OpenLegion एक security-first [AI एजेंट framework](/learn/ai-agent-
 | **LLM support** | Smartest, Smart और Normal presets | Azure OpenAI, Anthropic, Ollama, Bedrock |
 | **Cloud integration** | Hosted, चलाने के लिए कोई cloud नहीं | Deep Azure (Foundry, Entra ID, Key Vault) |
 | **Multi-agent** | प्रति-एजेंट permissions के साथ Teams | Conversations, group chat, nested agents, RoundRobin |
-| **Dependencies** | कोई नहीं — Google से sign in करें | AutoGen ecosystem + optional Azure services |
+| **Dependencies** | कोई नहीं — आमंत्रित Google खाते से sign in करें | AutoGen ecosystem + optional Azure services |
 | **GitHub stars** | Published नहीं | ~54,700 (AutoGen) / ~5,700 (Agent Framework) |
 | **Known vulnerabilities** | कोई disclosed नहीं | 97% attack success rate (COLM 2025 research) |
-| **License** | Engine: PolyForm Perimeter License 1.0.1 | MIT (दोनों) |
+| **License** | आर्काइव किया गया V1 इंजन (PolyForm Perimeter 1.0.1) | MIT (दोनों) |
 
 ## AutoGen / Microsoft Agent Framework चुनें यदि...
 
@@ -77,7 +77,7 @@ OpenLegion एक security-first [AI एजेंट framework](/learn/ai-agent-
 
 **आपको प्रति-एजेंट बजट enforcement चाहिए।** AutoGen के पास एजेंट spending को cap करने का कोई mechanism नहीं है। Multi-agent conversations indefinitely iterate कर सकती हैं, API costs accumulate करते हुए। OpenLegion automatic cutoff के साथ hard प्रति-एजेंट limits enforce करता है।
 
-**आप infrastructure नहीं चलाना चाहते।** OpenLegion एक hosted web app है: Google से sign in करें और शुरू करें — install करने को कुछ नहीं है। कोई cloud provider lock-in नहीं, कोई Azure dependency नहीं।
+**आप infrastructure नहीं चलाना चाहते।** OpenLegion एक hosted web app है: आमंत्रित Google खाते से sign in करें और शुरू करें — install करने को कुछ नहीं है। कोई cloud provider lock-in नहीं, कोई Azure dependency नहीं।
 
 ## Security Model Comparison
 
@@ -143,7 +143,7 @@ OpenLegion Azure dependency के बिना AutoGen के core gaps को 
 
 **AutoGen / Agent Framework** एक Python library के रूप में self-hosted हो सकता है। Agent Framework Azure पर teams के लिए Azure AI Foundry के माध्यम से hosted agents जोड़ता है। Enterprise features (Key Vault, Entra ID, hosted agents) को Azure infrastructure चाहिए।
 
-**OpenLegion** का कोई self-hosted edition नहीं है और आपके infrastructure पर install करने को कुछ नहीं है। Hosted प्लेटफ़ॉर्म live है और इसके लिए इनमें से कुछ भी ज़रूरी नहीं: Google से sign in करें, 1,000 credits के साथ बिना card free शुरू करें, या $29/month पर Pro लें। कोई Azure account नहीं, अपना कोई cloud bill नहीं।
+**OpenLegion** का कोई self-hosted edition नहीं है और आपके infrastructure पर install करने को कुछ नहीं है। [OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। OpenLegion इच्छुक पार्टनर को [Platform](/pricing) की दरें सीधे बताता है। कोई Azure account नहीं, अपना कोई cloud bill नहीं।
 
 ## यह किसके लिए है
 
@@ -164,7 +164,7 @@ OpenLegion के पास migration risk के बिना सक्रि�
 ## CTA
 
 **Migration uncertainty के बिना production security।**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
+[Platform की क्विकस्टार्ट गाइड पढ़ें](https://platform.openlegion.ai/docs/quickstart) | [V1 इंजन के दस्तावेज़ (आर्काइव)](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
 
 ---
 

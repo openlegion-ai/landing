@@ -48,10 +48,10 @@ OpenLegionは、タスクごとのサンドボックス実行、ボルト保管�
 | **LLMサポート** | Smartest・Smart・Normalのプリセット | Azure OpenAI、Anthropic、Ollama、Bedrock |
 | **クラウド統合** | ホスト型、自分で動かすクラウドなし | 深いAzure（Foundry、Entra ID、Key Vault） |
 | **マルチエージェント** | エージェント単位の権限を持つチーム | 会話、グループチャット、ネストエージェント、RoundRobin |
-| **依存関係** | なし — Googleでサインイン | AutoGenエコシステム + オプションのAzureサービス |
+| **依存関係** | なし — 招待済みの Google アカウントでサインイン | AutoGenエコシステム + オプションのAzureサービス |
 | **GitHubスター** | 非公開 | 約54,700（AutoGen）/ 約5,700（Agent Framework） |
 | **既知の脆弱性** | 開示なし | 97%の攻撃成功率（COLM 2025研究） |
-| **ライセンス** | エンジン：PolyForm Perimeter License 1.0.1 | MIT（両方） |
+| **ライセンス** | アーカイブされた V1 エンジン (PolyForm Perimeter 1.0.1) | MIT（両方） |
 
 ## AutoGen / Microsoft Agent Frameworkを選ぶ場合...
 
@@ -75,7 +75,7 @@ OpenLegionは、タスクごとのサンドボックス実行、ボルト保管�
 
 **エージェント単位の予算強制が必要な場合。** AutoGenにはエージェント支出を上限化するメカニズムがありません。マルチエージェント会話は無期限に反復し、APIコストを累積する可能性があります。OpenLegionは自動カットオフ付きのエージェント単位ハードリミットを強制します。
 
-**インフラを運用したくない場合。** OpenLegionはホスト型Webアプリです：Googleでサインインして始めるだけ — インストールするものはありません。クラウドプロバイダーロックインなし、Azure依存なし。
+**インフラを運用したくない場合。** OpenLegionはホスト型Webアプリです：招待済みの Google アカウントでサインインして始めるだけ — インストールするものはありません。クラウドプロバイダーロックインなし、Azure依存なし。
 
 ## セキュリティモデル比較
 
@@ -141,7 +141,7 @@ OpenLegionはAzure依存なしにAutoGenのコアギャップに対処します�
 
 **AutoGen / Agent Framework**はPythonライブラリとしてセルフホスト可能です。Agent FrameworkはAzure上のチーム向けにAzure AI Foundry経由のホスト型エージェントを追加します。エンタープライズ機能（Key Vault、Entra ID、ホスト型エージェント）はAzureインフラを必要とします。
 
-**OpenLegion**にはセルフホスト版がなく、自社インフラにインストールするものもありません。ホスト型プラットフォームはすでに稼働しており、それらは一切不要です。Googleでサインインし、1,000クレジット・カード不要で無料で始めるか、月額$29でProを利用できます。Azureアカウント不要、自前のクラウド請求なし。
+**OpenLegion**にはセルフホスト版がなく、自社インフラにインストールするものもありません。[OpenLegion App](/app) は招待制です。OpenLegion [Platform](/pricing) の料金は、提携を検討している企業に個別に案内しています。Azureアカウント不要、自前のクラウド請求なし。
 
 ## 想定ユーザー
 
@@ -162,7 +162,7 @@ OpenLegionは移行リスクなしのアクティブな開発、ボルト保管�
 ## CTA
 
 **移行の不確実性なしの本番セキュリティ。**
-[今すぐ始める](https://app.openlegion.ai) | [ドキュメントを読む](https://docs.openlegion.ai) | [全比較を見る](/comparison)
+[Platform のクイックスタート](https://platform.openlegion.ai/docs/quickstart) | [V1 エンジンのドキュメント（アーカイブ）](https://docs.openlegion.ai) | [全比較を見る](/comparison)
 
 ---
 

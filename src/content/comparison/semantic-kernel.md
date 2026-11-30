@@ -44,10 +44,10 @@ OpenLegion's credential vault prevents the credential exposure CVE-2026-25592 (C
 | **Budget controls** | Per-agent credit budget, hard cutoff | None |
 | **Orchestration** | Goals → tasks → agents, run by an assistant | KernelPlugin composition; Process Framework (experimental) |
 | **Prompt templates** | Handled by the platform; models chosen by preset | Handlebars (deprecated); Liquid (recommended) |
-| **Dependency chain** | None — sign in with Google | NuGet (C#) / PyPI (Python) — large transitive surface |
+| **Dependency chain** | None — sign in with an invited Google account | NuGet (C#) / PyPI (Python) — large transitive surface |
 | **Migration risk** | None | SK → Microsoft Agent Framework RC (breaking API changes) |
 | **GitHub stars** | Not published | 27,979 |
-| **License** | Engine: PolyForm Perimeter License 1.0.1 | MIT |
+| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | MIT |
 
 ## Why Teams Are Looking for a Semantic Kernel Alternative
 
@@ -65,7 +65,7 @@ OpenLegion's sandboxed task runs prevent code injection from escaping the run: c
 
 ### NuGet dependency chain surface
 
-A dotnet build / NuGet restore for a Semantic Kernel C# project pulls a large transitive dependency graph. OpenLegion is a hosted web app: sign in with Google and start — there is no build step and no dependency graph on your side at all.
+A dotnet build / NuGet restore for a Semantic Kernel C# project pulls a large transitive dependency graph. OpenLegion is a hosted web app: sign in with an invited Google account and start — there is no build step and no dependency graph on your side at all.
 
 ## When to Choose Semantic Kernel
 
@@ -81,14 +81,14 @@ A dotnet build / NuGet restore for a Semantic Kernel C# project pulls a large tr
 
 **You cannot absorb the SK to Agent Framework migration.** OpenLegion has no deprecation timeline and no breaking migration in progress.
 
-**You do not want to run infrastructure.** OpenLegion is a hosted web app: sign in with Google and start. SK enterprise features require Azure.
+**You do not want to run infrastructure.** OpenLegion is a hosted web app: sign in with an invited Google account and start. SK enterprise features require Azure.
 
 **You need per-agent budget enforcement.** SK has no cost controls.
 
 For broader context see [AI agent frameworks](/learn/ai-agent-frameworks) and [AI agent security](/learn/ai-agent-security).
 
 **Security built in, not bolted on.**
-[Get Started with OpenLegion](https://app.openlegion.ai/onboarding) | [Read the Docs](https://docs.openlegion.ai)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai)
 
 ---
 

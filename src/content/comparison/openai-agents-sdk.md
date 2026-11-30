@@ -52,9 +52,9 @@ This is a direct **OpenLegion vs OpenAI Agents SDK** comparison based on public 
 | **Multi-agent** | Native team delegation (an assistant creates and delegates to teammates) | Handoffs between agents, agent-as-tool |
 | **LLM support** | Smartest, Smart and Normal presets | 100+ via LiteLLM (hosted tools OpenAI-only) |
 | **Tracing** | Built-in dashboard with live streaming, cost charts | Built-in tracing UI, zero-config, free |
-| **Dependencies** | None — sign in with Google | openai Python package |
+| **Dependencies** | None — sign in with an invited Google account | openai Python package |
 | **GitHub stars** | Not published | ~19,200 |
-| **License** | Engine: PolyForm Perimeter License 1.0.1 | MIT |
+| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | MIT |
 | **Best for** | Production teams requiring security-first governance | Rapid development with OpenAI models |
 
 ## Architecture Differences
@@ -93,7 +93,7 @@ OpenLegion puts one policy engine in front of every action, and each task runs o
 
 **You need goal-and-task coordination (goals → tasks → agents).** The SDK uses LLM-driven handoffs. OpenLegion's goals and tasks define the exact execution path before any agent runs.
 
-Work is metered in credits at $0.001 each, and the exact cost of a task is visible.
+Work is metered in credits, and the exact cost of a task is visible.
 
 ## The Honest Trade-off
 
@@ -106,7 +106,7 @@ For the full landscape, see our [AI agent frameworks comparison](/learn/ai-agent
 ## CTA
 
 **Need production-grade security for your agent team?**
-[Get Started](https://app.openlegion.ai/onboarding) | [Read the Docs](https://docs.openlegion.ai)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai)
 
 ---
 
@@ -128,7 +128,7 @@ No. All tools run in the same Python process as the agent. A compromised tool ca
 
 ### How do costs compare between the OpenAI SDK and OpenLegion?
 
-The SDK is free (MIT). API costs follow standard OpenAI pricing. Hosted tools add costs: web search at $25-30 per 1,000 queries, file search at $2.50 per 1,000 queries. No built-in spend limits. OpenLegion enforces per-agent hard budget cutoffs and meters work in credits at $0.001 each.
+The SDK is free (MIT). API costs follow standard OpenAI pricing. Hosted tools add costs: web search at $25-30 per 1,000 queries, file search at $2.50 per 1,000 queries. No built-in spend limits. OpenLegion enforces per-agent hard budget cutoffs and meters work in credits.
 
 ### Can I use OpenAI models with OpenLegion?
 

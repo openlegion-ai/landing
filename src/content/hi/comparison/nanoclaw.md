@@ -51,7 +51,7 @@ NanoClaw और OpenLegion इस space के दो frameworks हैं ज�
 | **Multi-agent** | प्रति-एजेंट permissions के साथ Teams | Agent Swarms (Claude Code teams) |
 | **Customization model** | App में configured | "Skills over Features" — AI source rewrite करता है |
 | **GitHub stars** | Published नहीं | ~7,200 |
-| **License** | Engine: PolyForm Perimeter License 1.0.1 | MIT |
+| **License** | आर्काइव किया गया V1 इंजन (PolyForm Perimeter 1.0.1) | MIT |
 | **Known CVEs** | कोई disclosed नहीं | 0 |
 
 ## NanoClaw चुनें यदि...
@@ -130,7 +130,7 @@ OpenLegion समान isolation foundation के ऊपर production infrast
 
 **NanoClaw** को Node.js और या तो Apple Container (macOS) या Docker (Linux) चाहिए। Setup interactive है — आप config files edit करने के बजाय Claude Code conversation के माध्यम से configure करते हैं। Self-hosting एकमात्र option है; कोई hosted service नहीं है।
 
-**OpenLegion** का कोई self-hosted edition नहीं है और आपके install करने को कुछ नहीं है। Hosted प्लेटफ़ॉर्म live है और इसके लिए इनमें से कुछ भी ज़रूरी नहीं: Google से sign in करें, 1,000 credits के साथ बिना card free शुरू करें, या $29/month पर Pro लें। खुद operate करने के लिए कोई runtime या server नहीं है।
+**OpenLegion** का कोई self-hosted edition नहीं है और आपके install करने को कुछ नहीं है। [OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। OpenLegion इच्छुक पार्टनर को [Platform](/pricing) की दरें सीधे बताता है। खुद operate करने के लिए कोई runtime या server नहीं है।
 
 ## यह किसके लिए है
 
@@ -151,7 +151,7 @@ OpenLegion पूछता है: run isolation से परे production क
 ## CTA
 
 **Isolated runs के ऊपर full production stack चाहिए?**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
+[Platform की क्विकस्टार्ट गाइड पढ़ें](https://platform.openlegion.ai/docs/quickstart) | [V1 इंजन के दस्तावेज़ (आर्काइव)](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
 
 ---
 

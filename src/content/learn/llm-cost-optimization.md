@@ -40,7 +40,7 @@ The good news: LLM costs are highly compressible. Unlike infrastructure costs (w
 
 Most frameworks treat LLM cost as a monitoring problem: set up a dashboard, get an alert when spend exceeds a threshold, investigate after the fact. The meter kept running while you were sleeping.
 
-OpenLegion treats per-agent budgets as a security primitive enforced at the infrastructure layer. Each agent carries its own budget, metered in credits at $0.001 each. When an agent exhausts it, model calls are refused for that agent — not the whole pipeline, just the over-budget agent. Other agents in the team continue running. This is a hard cutoff, not a soft warning.
+OpenLegion treats per-agent budgets as a security primitive enforced at the infrastructure layer. Each agent carries its own budget, metered in credits. When an agent exhausts it, model calls are refused for that agent — not the whole pipeline, just the over-budget agent. Other agents in the team continue running. This is a hard cutoff, not a soft warning.
 
 Three concrete implications:
 

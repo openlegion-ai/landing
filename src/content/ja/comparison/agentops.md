@@ -49,7 +49,7 @@ AgentOps の代替案を探しているチームは、通常3つの限界のい�
 | **予算適用** | エージェントごとのクレジット予算と厳格なカットオフ | 適用なし、レポートのみ |
 | **可観測性** | 監査証跡とレシートで組み込み | 主要ユースケース、ホスト型ダッシュボード |
 | **セッション再生** | ゴールとタスクの記録による監査ログ | LLM呼び出し付きの完全な再生 |
-| **ライセンス** | エンジンは PolyForm Perimeter 1.0.1、プラットフォームはプロプライエタリ | MIT |
+| **ライセンス** | アーカイブされた V1 エンジン (PolyForm Perimeter 1.0.1) | MIT |
 | **GitHubスター数** | 非公開 | ~3,000 |
 
 ## OpenLegion の見解
@@ -83,7 +83,7 @@ OpenLegion は各タスクをオンデマンドでサンドボックス内で実
 ## 行動喚起
 
 **セキュリティと可観測性を最初から設計に組み込み、後から追加しない。**
-[始める](https://app.openlegion.ai) | [ドキュメントを読む](https://docs.openlegion.ai) | [すべての比較を見る](/comparison)
+[Platform のクイックスタート](https://platform.openlegion.ai/docs/quickstart) | [V1 エンジンのドキュメント（アーカイブ）](https://docs.openlegion.ai) | [すべての比較を見る](/comparison)
 
 ---
 

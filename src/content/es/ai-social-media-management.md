@@ -31,7 +31,7 @@ related:
 
 # Software de Gestión de Redes Sociales con IA y Agentes Autónomos
 
-El **software de gestión de redes sociales con IA** ha superado las herramientas de "programar un tweet". Autonomía real significa agentes que inician sesión en cuentas, leen respuestas entrantes, redactan publicaciones con la voz de su marca y las envían según una cadencia — escalando a humanos solo cuando la política lo indica. OpenLegion es una plataforma de gestión de redes sociales con IA: agentes duraderos que planifican y redactan para X, LinkedIn, Instagram y TikTok, y se detienen para su aprobación antes de que nada llegue a un tercero. Inicia sesión con Google — no hay nada que instalar.
+El **software de gestión de redes sociales con IA** ha superado las herramientas de "programar un tweet". Autonomía real significa agentes que inician sesión en cuentas, leen respuestas entrantes, redactan publicaciones con la voz de su marca y las envían según una cadencia — escalando a humanos solo cuando la política lo indica. OpenLegion es una plataforma de gestión de redes sociales con IA: agentes duraderos que planifican y redactan para X, LinkedIn, Instagram y TikTok, y se detienen para su aprobación antes de que nada llegue a un tercero. Inicia sesión con una cuenta de Google invitada — no hay nada que instalar.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -44,11 +44,11 @@ El **software de gestión de redes sociales con IA** ha superado las herramienta
 - **Un agente por cuenta.** Cada perfil social lo opera su propio registro de agente, con memoria separada, presupuesto de créditos separado y credenciales en bóveda separadas. Un agente comprometido no puede filtrar la cookie ni el token OAuth de ninguna otra cuenta.
 - **Cobertura de todas las plataformas principales.** Con un solo briefing los agentes escriben para X (antes Twitter), LinkedIn, Instagram, TikTok, Threads, Bluesky, Mastodon, Facebook, YouTube, Pinterest y Reddit, en el formato nativo de cada superficie.
 - **Los inicios de sesión nunca tocan al agente.** Las cookies de sesión, los tokens OAuth de refresco y las claves API de plataforma viven en una bóveda y se inyectan fuera del modelo, que solo llega a retener un identificador.
-- **Presupuestos de créditos estrictos** detienen las explosiones de coste por espirales de respuesta. Cada agente lleva su propio presupuesto, el trabajo se mide en créditos a $0.001 cada uno y la plataforma lo detiene al crédito.
+- **Presupuestos de créditos estrictos** detienen las explosiones de coste por espirales de respuesta. Cada agente lleva su propio presupuesto, el trabajo se mide en créditos y la plataforma lo detiene al crédito.
 - **Cadencia de publicación determinista.** Un horario define cuándo despierta cada agente, en qué trabaja y para qué cuenta. Sin modos de fallo opacos del estilo "el LLM decidió publicar a las 3 de la mañana".
 - **La voz de marca persiste entre sesiones.** Cada agente mantiene su propia memoria de frases aprobadas, temas prohibidos, rendimiento previo de publicaciones y patrones de respuesta.
 - **Alojado, con un motor de código disponible.** El motor se publica bajo PolyForm Perimeter License 1.0.1; la plataforma en sí es alojada, así que no hay nada que instalar ni nada que operar.
-- **Modelos por preset.** Elija Smartest, Smart o Normal por agente o por espacio de trabajo. El trabajo se mide en créditos a $0.001 cada uno y el coste exacto de cada tarea es visible.
+- **Modelos por preset.** Elija Smartest, Smart o Normal por agente o por espacio de trabajo. El trabajo se mide en créditos y el coste exacto de cada tarea es visible.
 
 ## Más Allá de los Programadores: Qué Debe Significar la Gestión de Redes Sociales con IA
 
@@ -136,7 +136,7 @@ Como el equipo se describe en lenguaje natural, puede levantar una operación co
 | **Cadencia de publicación** | Programador visual | Programador visual | Horarios — registrados, reproducibles, auditables |
 | **Multi-cuenta** | Sí, en un solo panel | Sí, en un solo panel | Sí, con aislamiento estricto entre cuentas |
 | **Elección de modelo** | LLM del proveedor | LLM del proveedor | Presets de modelo Smartest, Smart y Normal |
-| **Autoalojable** | No | No | No — alojado, con un motor de código disponible bajo PolyForm Perimeter License 1.0.1 |
+| **Autoalojable** | No | No | Motor V1 archivado (PolyForm Perimeter 1.0.1) |
 | **Mejor para** | Equipos cómodos con flujo de trabajo guiado por programación | Generación rápida de publicaciones | Equipos que ejecutan operaciones sociales autónomas y multi-cuenta |
 
 Para una lectura más profunda sobre cómo se compara OpenLegion con runtimes de agentes alternativos por debajo, consulte el [hub completo de comparación de frameworks](/comparison).
@@ -154,9 +154,9 @@ Dentro de OpenLegion, usted describe el equipo que quiere y la plataforma lo lev
 Cada uno lleva su propio presupuesto, sus propias credenciales en bóveda y memoria persistente de lo que funcionó, y cada tarea corre en sandbox. El trabajo se organiza objetivos → tareas → agentes, para que el Editor sepa lo que aprendió el Analista y el Publicador sepa qué hilo aprobó el Editor.
 
 ```text
-1. Inicia sesión con Google en app.openlegion.ai — no hay nada que instalar.
-2. Describe el equipo social que quieres; el asistente crea los agentes.
-3. Empieza gratis: 0$, 1.000 créditos de una vez, sin tarjeta. Pro son 29$/mes.
+1. Inicia sesión con una cuenta de Google invitada en openlegion-app.vercel.app/sign-in — no hay nada que instalar.
+2. Dígale al asistente qué necesita.
+3. Revise el archivo que le entrega en el chat.
 ```
 
 ## Construido para Agencias, Creadores y Equipos de Marketing In-House
@@ -182,7 +182,7 @@ Si su equipo necesita redactar tres publicaciones a la semana, un programador co
 ## CTA
 
 **¿Listo para desplegar agentes autónomos de redes sociales?**
-[Empezar](https://app.openlegion.ai) | [Leer la documentación](https://docs.openlegion.ai) | [Reservar una demo](https://app.openlegion.ai)
+[Ver cómo funciona la App](/app) | [Documentación del motor V1 (archivada)](https://docs.openlegion.ai) | [Ver cómo funciona la App](/app)
 
 ---
 
@@ -208,7 +208,7 @@ Depende enteramente de cómo se almacenan las credenciales. Con OpenLegion, sus 
 
 ### ¿Cuánto cuesta la gestión de redes sociales con IA?
 
-El trabajo se mide en créditos a $0.001 cada uno, y el coste exacto de cada tarea es visible. Gratis son 0$ con 1.000 créditos de una vez y sin tarjeta; Pro son 29$/mes con 10.000 créditos; Team son 99$/mes con 35.000. Cada agente lleva su propio presupuesto de créditos, que detiene costes descontrolados por respuestas en cadena o espirales de respuesta. Los modelos se eligen por preset — Smartest, Smart o Normal — por agente o por espacio de trabajo, así que un equipo social de cinco agentes puede vivir en Normal y costar muy poco.
+El acceso a [OpenLegion App](/app) es por invitación. OpenLegion comunica las tarifas de la [Platform](/pricing) a los socios interesados.
 
 ### ¿Qué plataformas sociales soporta?
 
@@ -228,7 +228,7 @@ La mejor herramienta de gestión de redes sociales con IA depende de si su equip
 
 ### ¿Es OpenLegion software de gestión de redes sociales con IA de código abierto o gratuito?
 
-El motor de OpenLegion se publica con código disponible bajo PolyForm Perimeter License 1.0.1; la plataforma alojada es propietaria y es la forma de ejecutarlo. Aun así hay nivel gratuito: 0$, 1.000 créditos de una vez, sin tarjeta. Las primitivas de seguridad — credenciales en bóveda, ejecuciones de tarea en sandbox, un único motor de políticas delante de cada acción, presupuestos por agente — son de la plataforma, no un extra de pago.
+El motor V1 está archivado y su código está disponible bajo la licencia PolyForm Perimeter License 1.0.1. OpenLegion aloja la App y la Platform actuales. El acceso a OpenLegion App es por invitación.
 
 ### ¿Funciona OpenLegion como gestión de redes sociales con IA para agencias que operan muchos clientes?
 
@@ -236,4 +236,4 @@ Sí — las agencias son un caso de uso principal. Pida al asistente una configu
 
 ### ¿Cómo empiezo con la gestión de redes sociales con IA en OpenLegion?
 
-Inicie sesión con Google en app.openlegion.ai — no hay nada que instalar, y Gratis son 0$ con 1.000 créditos de una vez y sin tarjeta. Dígale al asistente qué cuentas sociales quiere cubrir y creará un agente para cada una, elegirá un preset de modelo y fijará el presupuesto de créditos de cada uno. Desde la primera ejecución hasta el primer borrador lleva menos de diez minutos.
+El acceso a [OpenLegion App](/app) es por invitación. Pida un borrador al asistente en el chat y revise el archivo que le entrega.

@@ -51,7 +51,7 @@ ZeroClawとOpenLegionはセキュリティが重要だという確信を共有�
 | **マルチエージェント** | エージェント単位の権限を持つチーム | クリーンスレートコンテキストのタスクベース |
 | **設定** | アプリ内で設定 | TOMLホットリロード可 |
 | **GitHubスター** | 非公開 | 約21,600 |
-| **ライセンス** | エンジン：PolyForm Perimeter License 1.0.1 | Apache 2.0 + MITデュアル |
+| **ライセンス** | アーカイブされた V1 エンジン (PolyForm Perimeter 1.0.1) | Apache 2.0 + MITデュアル |
 | **既知のCVE** | 開示なし | 0 |
 
 ## ZeroClawを選ぶ場合...
@@ -132,7 +132,7 @@ OpenLegionは本番展開に最も重要な3つのギャップに対処します
 
 **ZeroClaw**はいかなるエージェントフレームワークでも最もセルフホストが簡単です。1つのバイナリ、1つのTOML設定、依存なし。任意のLinuxシステム、macOS、Raspberry Pi、$5 VPSで動作します。Docker展開も可能ですがオプションです。ゲートウェイモードがメッセージングチャネル用のWebhookを提供します。
 
-**OpenLegion**にはセルフホスト版がなく、インストールするものもありません。ホスト型プラットフォームはすでに稼働しており、それらは一切不要です。Googleでサインインし、1,000クレジット・カード不要で無料で始めるか、月額$29でProを利用できます。インストールするランタイムも維持するインフラもありませんが、ZeroClawのように自前のハードウェアで動くものは何もありません。
+**OpenLegion**にはセルフホスト版がなく、インストールするものもありません。[OpenLegion App](/app) は招待制です。OpenLegion [Platform](/pricing) の料金は、提携を検討している企業に個別に案内しています。インストールするランタイムも維持するインフラもありませんが、ZeroClawのように自前のハードウェアで動くものは何もありません。
 
 ## 想定ユーザー
 
@@ -153,7 +153,7 @@ OpenLegionはZeroClawの最小フットプリントを本番セキュリティ�
 ## CTA
 
 **エージェントチームに本番グレードのセキュリティが必要ですか？**
-[今すぐ始める](https://app.openlegion.ai) | [ドキュメントを読む](https://docs.openlegion.ai) | [全比較を見る](/comparison)
+[Platform のクイックスタート](https://platform.openlegion.ai/docs/quickstart) | [V1 エンジンのドキュメント（アーカイブ）](https://docs.openlegion.ai) | [全比較を見る](/comparison)
 
 ---
 

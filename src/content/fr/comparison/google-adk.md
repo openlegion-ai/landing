@@ -52,9 +52,9 @@ C'est une comparaison directe **OpenLegion vs Google ADK** basée sur la documen
 | **Interopérabilité** | Webhooks, Slack, Telegram, connecteurs Google | Protocole A2A (Linux Foundation, 150+ partenaires) + MCP |
 | **Support LLM** | Préréglages Smartest, Smart et Normal | Gemini natif + LiteLLM pour 100+ modèles |
 | **Déploiement** | Application web hébergée, rien à installer | Vertex AI Agent Engine Runtime ou auto-hébergé |
-| **Dépendances** | Aucune, connectez-vous avec Google dans un navigateur | Google Cloud SDK + packages ADK |
+| **Dépendances** | Aucune, connectez-vous avec un compte Google invité dans un navigateur | Google Cloud SDK + packages ADK |
 | **Étoiles GitHub** | s/o | ~17 600 |
-| **Licence** | PolyForm Perimeter License 1.0.1 | Apache 2.0 |
+| **Licence** | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **Idéal pour** | Équipes de production nécessitant une gouvernance axée sécurité | Équipes Google Cloud ayant besoin d'interopérabilité A2A |
 
 ## Différences d'architecture
@@ -85,7 +85,7 @@ OpenLegion place un moteur de politiques unique devant chaque action : chaque t�
 
 ## Quand choisir OpenLegion
 
-**Vous ne voulez aucune infrastructure.** ADK est optimisé pour Google Cloud. L'exécuter hors GCP signifie perdre le bac à sable managé, Secret Manager et Agent Engine. OpenLegion est une application web hébergée : connectez-vous avec Google et démarrez, il n'y a rien à installer.
+**Vous ne voulez aucune infrastructure.** ADK est optimisé pour Google Cloud. L'exécuter hors GCP signifie perdre le bac à sable managé, Secret Manager et Agent Engine. OpenLegion est une application web hébergée : connectez-vous avec un compte Google invité et démarrez, il n'y a rien à installer.
 
 **La sécurité des identifiants doit être indépendante du cloud.** La gestion des identifiants d'ADK dépend de Google Secret Manager. OpenLegion conserve les identifiants dans un coffre-fort et les injecte hors du modèle.
 
@@ -93,9 +93,9 @@ OpenLegion place un moteur de politiques unique devant chaque action : chaque t�
 
 **Vous avez besoin d'isolation obligatoire sans repli non sécurisé.** Le modèle de bac à sable à trois paliers d'ADK inclut une option Unsafe. OpenLegion met chaque exécution de tâche en bac à sable, sans moyen de la sauter.
 
-**Vous ne voulez rien installer.** OpenLegion s'exécute dans le navigateur : connectez-vous avec Google et démarrez. ADK nécessite Google Cloud SDK et des packages.
+**Vous ne voulez rien installer.** OpenLegion s'exécute dans le navigateur : connectez-vous avec un compte Google invité et démarrez. ADK nécessite Google Cloud SDK et des packages.
 
-Les modèles sont choisis par préréglage : Smartest, Smart ou Normal. Le travail est mesuré en crédits à $0,001 l'unité.
+Les modèles sont choisis par préréglage : Smartest, Smart ou Normal. Le travail est mesuré en crédits.
 
 ## Le compromis honnête
 
@@ -108,7 +108,7 @@ Pour le paysage complet, consultez notre [comparaison des frameworks d'agents IA
 ## CTA
 
 **Besoin d'une sécurité de niveau production pour votre équipe d'agents ?**
-[Commencer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai)
+[Guide de démarrage de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentation du moteur V1 (archivée)](https://docs.openlegion.ai)
 
 ---
 
@@ -134,7 +134,7 @@ ADK offre trois paliers : Vertex (managé par Google), Docker et Unsafe (pas d'i
 
 ### Comment la tarification d'ADK se compare-t-elle à OpenLegion ?
 
-ADK est gratuit (Apache 2.0). Vertex AI Agent Engine Runtime coûte 0,0864 $/vCPU-h plus 0,25 $ par 1 000 événements. OpenLegion est gratuit pour démarrer avec 1,000 crédits et sans carte bancaire, puis $29/mois sur Pro avec 10,000 crédits.
+ADK est gratuit (Apache 2.0). Vertex AI Agent Engine Runtime coûte 0,0864 $/vCPU-h plus 0,25 $ par 1 000 événements. L’accès à [OpenLegion App](/app) se fait sur invitation. OpenLegion communique les tarifs de la [Platform](/pricing) aux partenaires intéressés.
 
 ### Puis-je utiliser des agents A2A avec OpenLegion ?
 

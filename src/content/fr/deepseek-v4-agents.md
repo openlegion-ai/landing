@@ -33,7 +33,7 @@ related:
 
 # Exécuter des agents basés sur DeepSeek en toute sécurité avec OpenLegion
 
-Les **agents basés sur DeepSeek** combinent les modèles DeepSeek avec une utilisation autonome d'outils — et OpenLegion est le framework d'agents IA qui les sécurise. Identifiants conservés dans un coffre-fort, une exécution en bac à sable pour chaque tâche et des contrôles de budget par agent livrés par défaut. Les modèles sont choisis par préréglage — Smartest, Smart ou Normal — et le travail est mesuré en crédits à $0,001 l'unité.
+Les **agents basés sur DeepSeek** combinent les modèles DeepSeek avec une utilisation autonome d'outils — et OpenLegion est le framework d'agents IA qui les sécurise. Identifiants conservés dans un coffre-fort, une exécution en bac à sable pour chaque tâche et des contrôles de budget par agent livrés par défaut. Les modèles sont choisis par préréglage — Smartest, Smart ou Normal — et le travail est mesuré en crédits.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -86,7 +86,7 @@ DeepSeek publie des modèles tels que `deepseek-chat` et `deepseek-coder`, plus 
 
 ## Comment exécuter des agents basés sur DeepSeek sur OpenLegion
 
-Configurer des agents prend environ 30 secondes dans l'application hébergée — pas de fichiers de configuration, pas d'édition YAML, rien à installer. Connectez-vous avec Google et le premier agent est prêt.
+Configurer des agents prend environ 30 secondes dans l'application hébergée — pas de fichiers de configuration, pas d'édition YAML, rien à installer. Connectez-vous avec un compte Google invité et le premier agent est prêt.
 
 ### Étape 1 : Sélectionnez votre fournisseur LLM
 
@@ -94,7 +94,7 @@ Il n'y a aucun fournisseur à choisir : OpenLegion exécute le modèle pour vous
 
 ### Étape 2 : Fournissez votre clé API
 
-Il n'y a aucune clé API de modèle à coller, ni carte bancaire pour démarrer. Les identifiants que vous ajoutez, pour les outils qu'un agent utilise, sont conservés dans le coffre-fort et injectés hors du modèle : un agent ne détient jamais qu'une référence et ne voit jamais la clé brute.
+L’accès à OpenLegion App se fait sur invitation. Les identifiants que vous ajoutez, pour les outils qu'un agent utilise, sont conservés dans le coffre-fort et injectés hors du modèle : un agent ne détient jamais qu'une référence et ne voit jamais la clé brute.
 
 ### Étape 3 : Sélectionnez le modèle
 
@@ -175,8 +175,8 @@ OpenLegion est hébergé : l'inférence s'exécute donc sur la plateforme, avec 
 
 ## CTA
 
-**Connectez-vous avec Google — votre couche de sécurité est prête.**
-[Commencer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
+**Connectez-vous avec un compte Google invité — votre couche de sécurité est prête.**
+[Découvrir le fonctionnement de l’App](/app) | [Documentation du moteur V1 (archivée)](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
 
 ---
 
@@ -190,7 +190,7 @@ Les agents basés sur DeepSeek sont des agents IA autonomes propulsés par un mo
 
 ### OpenLegion prend-il en charge DeepSeek ?
 
-OpenLegion exécute le modèle pour vous : vous ne sélectionnez donc jamais de fournisseur. Vous choisissez plutôt un préréglage — Smartest, Smart ou Normal — par agent ou par espace de travail, et la plateforme exécute le modèle correspondant. Il n'y a aucune clé API à coller, aucun compte d'agrégateur à configurer et aucun serveur d'inférence à monter ; le travail est mesuré en crédits à $0,001 l'unité, avec le coût exact de chaque tâche visible.
+OpenLegion exécute le modèle pour vous : vous ne sélectionnez donc jamais de fournisseur. Vous choisissez plutôt un préréglage — Smartest, Smart ou Normal — par agent ou par espace de travail, et la plateforme exécute le modèle correspondant. Il n'y a aucune clé API à coller, aucun compte d'agrégateur à configurer et aucun serveur d'inférence à monter ; le travail est mesuré en crédits, avec le coût exact de chaque tâche visible.
 
 ### Comment exécuter des agents basés sur DeepSeek en toute sécurité ?
 

@@ -45,7 +45,7 @@ LangGraph 与 OpenLegion 代表对同一问题的两种不同答案：智能体�
 | **预算控制** | 单智能体积分预算，硬性截止 | 原生无；LangSmith 仅提供成本追踪 |
 | **编排** | 目标与任务协调 —— 目标 → 任务 → 智能体（无 CEO 智能体） | 带环、条件边、基于 Command 路由的有向图 |
 | **持久化执行** | 任务状态持久化；每次唤醒都可重放 | 基于检查点（PostgreSQL/SQLite）、可在重启后恢复、时间旅行 |
-| **人在回路中** | 三道墙前的审批关卡，在应用内裁决 | `interrupt` 原语，可配置断点 |
+| **人在回路中** | 工具设置和模板策略决定哪些操作需要审批。 | `interrupt` 原语，可配置断点 |
 | **多智能体** | 带单智能体权限的智能体团队 | Supervisor、Swarm、graph-of-graphs（子图组合） |
 | **LLM 支持** | 最智能、智能与普通三档预设 | 通过 LangChain 集成支持 100+ |
 | **可观测性** | 内置仪表板 | LangSmith（追踪、评估、监控） |
@@ -53,8 +53,8 @@ LangGraph 与 OpenLegion 代表对同一问题的两种不同答案：智能体�
 | **GitHub 星标** | 不适用（托管平台） | ~25,200 |
 | **PyPI 下载** | 不适用（无需安装） | ~617 万/月 |
 | **已知 CVE** | 托管平台，集中打补丁 | LangChain 生态 4 个关键 CVE（最高 CVSS 9.3） |
-| **许可证** | PolyForm Perimeter License 1.0.1 | MIT |
-| **定价** | 免费版含 1,000 积分；Pro $29/月 | 免费（MIT）；LangSmith Plus $39/席位/月，提供认证/RBAC |
+| **许可证** | 已归档的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT |
+| **定价** | [OpenLegion App](/app) 采用邀请制。OpenLegion 会向有意合作的伙伴单独提供 [Platform](/pricing) 报价。 | 免费（MIT）；LangSmith Plus $39/席位/月，提供认证/RBAC |
 
 ## 如果你符合以下情况，请选择 LangGraph……
 
@@ -78,7 +78,7 @@ LangGraph 与 OpenLegion 代表对同一问题的两种不同答案：智能体�
 
 **你需要可审计的目标与任务协调。** 目标、任务和单智能体权限可以在任何智能体执行前接受审查、版本管理和合规审计。协调由每个智能体自己的积分预算，以及守在每个动作之前的策略引擎限制在边界内。带动态路由的基于图的工作流更难静态审计，且环带来无限循环的可能（如无有界检测）。
 
-**你不想安装任何东西。** OpenLegion 是一个托管 Web 应用：用 Google 登录即可开始。LangGraph 需要 LangChain 生态，并且通常需要 LangSmith（$39/席位/月 Plus 起）来获得认证、RBAC 等生产功能。
+**你不想安装任何东西。** OpenLegion 是一个托管 Web 应用：用 已获邀请的 Google 账号 登录即可开始。LangGraph 需要 LangChain 生态，并且通常需要 LangSmith（$39/席位/月 Plus 起）来获得认证、RBAC 等生产功能。
 
 ## 安全模型对比
 
@@ -147,7 +147,7 @@ OpenLegion 包含了 LangGraph 要求你从外部获取的安全原语：凭证�
 
 **LangGraph** 是你自托管的 Python 库。LangSmith 提供可选的云平台用于可观测性、认证和 RBAC。LangSmith 企业版的自托管按企业定价提供。MIT 许可证赋予完整部署灵活性。
 
-**OpenLegion** 不是一个由你自己托管的库。托管平台已经上线，这些都不需要：用 Google 登录即可，免费起步含 1,000 积分且无需绑卡，也可以每月 $29 升级 Pro。没有东西需要你自己安装、打补丁或运维。
+**OpenLegion** 不是一个由你自己托管的库。[OpenLegion App](/app) 采用邀请制。OpenLegion 会向有意合作的伙伴单独提供 [Platform](/pricing) 报价。没有东西需要你自己安装、打补丁或运维。
 
 ## 适用人群
 
@@ -168,7 +168,7 @@ OpenLegion 把安全架构、凭证保护和成本治理内置于框架。其目
 ## CTA
 
 **安全是内置的，而非外挂。**
-[立即开始](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai) | [查看所有对比](/comparison)
+[阅读 Platform 快速入门指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文档（已归档）](https://docs.openlegion.ai) | [查看所有对比](/comparison)
 
 ---
 

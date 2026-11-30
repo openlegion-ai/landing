@@ -42,7 +42,7 @@ Flowise é um construtor visual de arrastar e soltar para aplicações LLM com 5
 | **Histórico de CVE** | Plataforma hospedada, corrigida centralmente | 15 avisos HIGH/CRITICAL em maio de 2026 (CVSS 7,0-9,4) |
 | **Suporte multi-agente** | Modelo de time nativo, metas, tarefas, delegação | Limitado; principalmente design visual de fluxo único |
 | **Gerenciamento de credenciais** | Cofre de credenciais — agentes nunca têm chaves em texto simples | Armazenamento de credenciais acessível por usuários |
-| **Modelo de licença** | Engine com código-fonte disponível (PolyForm Perimeter 1.0.1) | Licença comercial não-OSI com restrições |
+| **Modelo de licença** | Motor V1 arquivado (PolyForm Perimeter 1.0.1) | Licença comercial não-OSI com restrições |
 | **Isolamento do espaço de trabalho** | Nível de execução — estrutural, não camada de aplicação | Camada de aplicação — repetidamente violada por bugs IDOR |
 | **Segurança de limites API** | Aplicada pelo motor de políticas; não contornável por agentes | Contornável — CVE-2026-46444 deixou endpoints de armazenamentos de vetores sem verificação de permissões |
 | **Complexidade de desenvolvimento** | Instruções de agente em linguagem simples | Construtor visual, código mínimo |
@@ -106,7 +106,7 @@ Veja o [panorama de frameworks de agentes IA](/learn/ai-agent-frameworks) para u
 ## Começar
 
 **Segurança estrutural, coordenação nativa de múltiplos agentes, licenciamento claro.**
-[Comece a construir](https://app.openlegion.ai) | [Leia a documentação](https://docs.openlegion.ai) | [Veja todas as comparações](/comparison)
+[Guia de início rápido da Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentação do motor V1 (arquivada)](https://docs.openlegion.ai) | [Veja todas as comparações](/comparison)
 
 ---
 

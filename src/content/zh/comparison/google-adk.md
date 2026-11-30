@@ -50,9 +50,9 @@ OpenLegion 是一个安全优先的 [AI 智能体平台](/learn/ai-agent-platfor
 | **互操作** | webhook、Slack、Telegram、Google 连接器 | A2A 协议（Linux 基金会，150+ 合作伙伴）+ MCP |
 | **LLM 支持** | 最智能、智能与普通三档预设 | Gemini 原生 + LiteLLM 接入 100+ 模型 |
 | **部署** | 托管 Web 应用，无需安装 | Vertex AI Agent Engine Runtime 或自托管 |
-| **依赖** | 无，在浏览器里用 Google 登录即可 | Google Cloud SDK + ADK 包 |
+| **依赖** | 无，在浏览器里用 已获邀请的 Google 账号 登录即可 | Google Cloud SDK + ADK 包 |
 | **GitHub 星标** | 不适用 | ~17,600 |
-| **许可证** | 引擎 PolyForm Perimeter 1.0.1；平台专有 | Apache 2.0 |
+| **许可证** | 已归档的 V1 引擎 (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **最适合** | 需要安全优先治理的生产团队 | 需要 A2A 互操作的 Google Cloud 团队 |
 
 ## 架构差异
@@ -83,7 +83,7 @@ OpenLegion 把统一的策略引擎放在每个动作之前：每个任务按需
 
 ## 何时选择 OpenLegion
 
-**你完全不想要基础设施。** ADK 针对 Google Cloud 进行了优化。在 GCP 之外运行意味着失去托管沙箱、Secret Manager 和 Agent Engine。OpenLegion 是一个托管 Web 应用：用 Google 登录即可开始，没有任何东西需要安装。
+**你完全不想要基础设施。** ADK 针对 Google Cloud 进行了优化。在 GCP 之外运行意味着失去托管沙箱、Secret Manager 和 Agent Engine。OpenLegion 是一个托管 Web 应用：用 已获邀请的 Google 账号 登录即可开始，没有任何东西需要安装。
 
 **凭证安全需要云独立。** ADK 的凭证管理依赖 Google Secret Manager。OpenLegion 把凭证保存在密钥库中，并在模型之外注入。
 
@@ -91,9 +91,9 @@ OpenLegion 把统一的策略引擎放在每个动作之前：每个任务按需
 
 **你需要无 unsafe 回退的强制隔离。** ADK 的三级沙箱模型包含 Unsafe 选项。OpenLegion 对每一次任务运行都做沙箱化，没有跳过方式。
 
-**你不想安装任何东西。** OpenLegion 在浏览器里运行：用 Google 登录即可开始。ADK 需要 Google Cloud SDK 和相关包。
+**你不想安装任何东西。** OpenLegion 在浏览器里运行：用 已获邀请的 Google 账号 登录即可开始。ADK 需要 Google Cloud SDK 和相关包。
 
-模型通过预设选择：最智能、智能或普通。工作按积分计量，每积分 $0.001。
+模型通过预设选择：最智能、智能或普通。工作按积分计量。
 
 ## 诚实的取舍
 
@@ -106,7 +106,7 @@ Google ADK 拥有 A2A 协议、Google Cloud 集成和干净的安全记录。Ope
 ## CTA
 
 **为你的智能体团队提供生产级安全？**
-[立即开始](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai)
+[阅读 Platform 快速入门指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文档（已归档）](https://docs.openlegion.ai)
 
 ---
 
@@ -132,7 +132,7 @@ ADK 提供三级：Vertex（Google 托管）、Docker 和 Unsafe（无隔离）�
 
 ### ADK 与 OpenLegion 的定价相比如何？
 
-ADK 免费（Apache 2.0）。Vertex AI Agent Engine Runtime 费用为 $0.0864/vCPU 小时加上每 1,000 事件 $0.25。OpenLegion 可免费起步，含 1,000 积分且无需绑卡，之后 Pro 为每月 $29，含 10,000 积分。
+ADK 免费（Apache 2.0）。Vertex AI Agent Engine Runtime 费用为 $0.0864/vCPU 小时加上每 1,000 事件 $0.25。[OpenLegion App](/app) 采用邀请制。OpenLegion 会向有意合作的伙伴单独提供 [Platform](/pricing) 报价。
 
 ### 我可以在 OpenLegion 中使用 A2A 智能体吗？
 

@@ -52,7 +52,7 @@ OpenLegion 是一個安全優先的 [AI 代理框架](/learn/ai-agent-platform),
 | **多代理** | 代理團隊,具每代理權限 | 子代理孵化(無艦隊編排) |
 | **記憶** | 每代理持久記憶 | 基於 grep 的檢索(刻意避免 RAG) |
 | **GitHub 星數** | 不適用(代管平台) | ~20,000-26,000 |
-| **授權** | 引擎 PolyForm Perimeter 1.0.1;平台專有 | MIT |
+| **授權** | 已封存的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT |
 | **已知 CVE** | 代管,集中修補 | **重大 WhatsApp 橋接器弱點(CVSS 10.0)** + 3 個額外重大修補 |
 | **起源** | 獨立 | 學術研究實驗室 |
 
@@ -154,7 +154,7 @@ OpenLegion 的架構在設計上防止 nanobot 的弱點類別:
 
 **nanobot** 為本地自我託管而設計。pip install、JSON 設定,數分鐘內代理運作。無託管服務存在。輕量本質意味著任何 Linux 系統、macOS,甚至 Raspberry Pi 都能託管。
 
-**OpenLegion** 不是你要安裝的東西。代管平台已上線,完全不需要這些:以 Google 登入,免費開始、享 1,000 點數且無需信用卡,或以 $29/月升級 Pro。沙箱執行不會增加你這邊任何設置,卻提供讓生產部署安全的隔離層。
+**OpenLegion** 不是你要安裝的東西。[OpenLegion App](/app) 採邀請制。OpenLegion 會向有意合作的夥伴個別提供 [Platform](/pricing) 報價。沙箱執行不會增加你這邊任何設置,卻提供讓生產部署安全的隔離層。
 
 ## 適合誰
 
@@ -173,7 +173,7 @@ nanobot 證明了你能在 4,000 行內重建 AI 代理執行環境。該成就�
 ## CTA
 
 **部署具架構性、非願景式安全的代理。**
-[立即開始](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai) | [查看所有比較](/comparison)
+[閱讀 Platform 快速入門指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文件（已封存）](https://docs.openlegion.ai) | [查看所有比較](/comparison)
 
 ---
 

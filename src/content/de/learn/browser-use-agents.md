@@ -102,7 +102,7 @@ Drei Ansätze: Verhaltensbasierter Browser (Fingerprint-Resistenz), Solver-Servi
 | **CAPTCHA-Unterstützung** | Entfällt — keine Browser-Automatisierung | Keine eingebaut | Keine eingebaut | Solver-Service |
 | **Container-Sandboxing** | Gesandboxter Aufgabenlauf, kein Netzwerk | Keines | Keines | Cloud-Sandbox |
 | **GitHub-Sterne** | — | 96.282 (Mai 2026) | N/A | ~9.000 |
-| **Lizenz** | PolyForm Perimeter 1.0.1 (Engine) | MIT | Apache 2.0 | MIT |
+| **Lizenz** | Archivierte V1-Engine (PolyForm Perimeter 1.0.1) | MIT | Apache 2.0 | MIT |
 
 ## Wann Browser-Agenten einsetzen (und wann nicht)
 

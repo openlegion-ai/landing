@@ -36,7 +36,7 @@ This is a direct **OpenLegion vs Manus AI** comparison based on public documenta
 - **Security concern**: Independent researchers at Aurascape discovered SilentBridge — a class of zero-click indirect prompt injection attacks against Manus that could access cloud metadata IPs and internal networks.
 - **Credential model**: Manus stores login credentials as encrypted session replay files uploaded to its backend. OpenLegion keeps credentials in a vault, injected outside the model — agents never see raw keys.
 - **Cost predictability**: Manus users report unpredictable credit consumption. One user spent 8,555 credits on a task reported as "100% complete" that was only 37% finished. OpenLegion gives every agent its own credit budget with a hard cutoff.
-- **Deployment**: Manus explicitly rejects local or self-hosted deployment. OpenLegion is a hosted web app — sign in with Google and start.
+- **Deployment**: Manus explicitly rejects local or self-hosted deployment. OpenLegion is a hosted web app — sign in with an invited Google account and start.
 
 ## Side-by-Side Comparison
 
@@ -44,7 +44,7 @@ This is a direct **OpenLegion vs Manus AI** comparison based on public documenta
 |---|---|---|
 | **Primary focus** | Secure multi-agent orchestration | Autonomous task execution |
 | **Architecture** | One policy engine in front of every action | Virtual computer per session (Firecracker microVM) |
-| **Source model** | Engine source-available (PolyForm Perimeter License 1.0.1) | Closed source (proprietary) |
+| **Source model** | Archived V1 engine (PolyForm Perimeter 1.0.1) | Closed source (proprietary) |
 | **Agent isolation** | A sandboxed run per task, no network access by default | Firecracker microVM per session (~150ms spin-up) |
 | **Credential management** | Vault-held — injected outside the model, agents never see keys | Encrypted session replay files uploaded to Manus backend |
 | **Budget / cost controls** | Per-agent credit budget with hard cutoff | Credit-based, no per-task limits, no rollover |
@@ -52,7 +52,7 @@ This is a direct **OpenLegion vs Manus AI** comparison based on public documenta
 | **Underlying models** | Smartest, Smart and Normal presets | Claude 3.5/3.7 Sonnet + Alibaba Qwen (no model choice) |
 | **Self-hosted** | No — hosted web app, nothing to install | No — cloud-only, explicitly rejected |
 | **Multi-agent** | Agents as durable records with per-agent tool grants | "Wide Research" deploys parallel sub-agents (no user control) |
-| **Pricing** | Free $0 (1,000 credits) to $99/mo (35,000 credits) | Free (300 credits/day) to $199/mo (19,900 credits) |
+| **Pricing** | Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners. | Free (300 credits/day) to $199/mo (19,900 credits) |
 | **Community** | Source-available engine on GitHub | 186,000+ Discord members |
 | **Best for** | Production teams requiring security-first governance | General-purpose autonomous task execution |
 
@@ -88,7 +88,7 @@ OpenLegion puts one policy engine in front of every action. Agents are durable r
 
 **You need cost predictability.** Manus credit consumption is unpredictable — users report tasks draining entire credit allowances with incomplete results. OpenLegion enforces a hard cutoff on each agent's credit budget, and shows the exact cost of every task. You control exactly what each agent can spend.
 
-**You need approvals you can enforce.** Manus gives users no control over sub-agent behavior. On OpenLegion work stops for an owner's approval at three walls: reaching a third party on your behalf, deleting data, and acting on untrusted content.
+**You need approvals you can enforce.** Manus gives users no control over sub-agent behavior. Tools and template policies determine which actions need approval. An authorized user reviews the held action in the workspace.
 
 **You need transparency and auditability.** Manus is a closed-source black box. OpenLegion's engine is published source-available and auditable. Every tool call, delegation and approval is recorded with the agent's identity, a timestamp and the exact cost of the task.
 
@@ -105,7 +105,7 @@ For the full landscape, see our [AI agent frameworks comparison](/learn/ai-agent
 ## CTA
 
 **Need production-grade security for your agent team?**
-[Get Started](https://app.openlegion.ai/onboarding) | [Read the Docs](https://docs.openlegion.ai)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai)
 
 ---
 
@@ -127,11 +127,11 @@ Manus stores login credentials as encrypted session replay files uploaded to its
 
 ### How much does Manus AI cost?
 
-Manus offers Free (300 daily credits), Plus ($39/month, 3,900 credits), and Pro ($199/month, 19,900 credits) tiers plus Team/Enterprise custom plans. Average task cost is approximately $2, but credit consumption is unpredictable. OpenLegion is $0 free with 1,000 one-time credits, $29/month for Pro with 10,000, and budgets every agent.
+Manus offers Free (300 daily credits), Plus ($39/month, 3,900 credits), and Pro ($199/month, 19,900 credits) tiers plus Team/Enterprise custom plans. Average task cost is approximately $2, but credit consumption is unpredictable. Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners.
 
 ### Can I self-host Manus AI?
 
-No. Manus AI is cloud-only with no self-hosted option. OpenLegion is a hosted web app too — sign in with Google, with nothing to install and no self-host option at launch.
+No. Manus AI is cloud-only with no self-hosted option. OpenLegion is a hosted web app too — sign in with an invited Google account, with nothing to install and no self-host option at launch.
 
 ### Can I migrate from Manus AI to OpenLegion?
 

@@ -47,7 +47,7 @@ LangGraph and OpenLegion represent two different answers to the same question: h
 | **Budget controls** | Per-agent credit budget, hard cutoff | None native; LangSmith provides cost tracking only |
 | **Orchestration** | Goal-and-task coordination — goals → tasks → agents (no CEO agent) | Directed graphs with cycles, conditional edges, Command-based routing |
 | **Durable execution** | Task state persisted; every wake replayable | Checkpoint-based (PostgreSQL/SQLite), survives restarts, time travel |
-| **Human-in-the-loop** | Approval gates at three walls, decided in-app | `interrupt` primitive, configurable breakpoints |
+| **Human-in-the-loop** | Tools and template policies determine which actions need approval. | `interrupt` primitive, configurable breakpoints |
 | **Multi-agent** | Teams of agents with per-agent permissions | Supervisor, Swarm, graph-of-graphs (subgraph composition) |
 | **LLM support** | Smartest, Smart and Normal presets | 100+ via LangChain integrations |
 | **Observability** | Built-in dashboard | LangSmith (tracing, evaluation, monitoring) |
@@ -55,8 +55,8 @@ LangGraph and OpenLegion represent two different answers to the same question: h
 | **GitHub stars** | n/a (hosted platform) | ~25,200 |
 | **PyPI downloads** | n/a (nothing to install) | ~6.17 million/month |
 | **Known CVEs** | Hosted platform, patched centrally | 4 critical in LangChain ecosystem (up to CVSS 9.3) |
-| **License** | PolyForm Perimeter License 1.0.1 | MIT |
-| **Pricing** | Free with 1,000 credits; Pro $29/mo | Free (MIT); LangSmith Plus $39/seat/mo for auth/RBAC |
+| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | MIT |
+| **Pricing** | Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners. | Free (MIT); LangSmith Plus $39/seat/mo for auth/RBAC |
 
 ## Choose LangGraph if...
 
@@ -80,7 +80,7 @@ LangGraph and OpenLegion represent two different answers to the same question: h
 
 **You need auditable goal-and-task coordination.** Goals, tasks and per-agent permissions can be reviewed, versioned, and compliance-audited before any agent executes. Coordination is bounded by each agent's own credit budget and by the policy engine in front of every action. Graph-based workflows with dynamic routing are harder to audit statically, and cycles introduce the possibility of infinite loops without bounded detection.
 
-**You want nothing to install.** OpenLegion is a hosted web app: sign in with Google and start. LangGraph requires the LangChain ecosystem and typically LangSmith ($39/seat/month on Plus) for production features like auth and RBAC.
+**You want nothing to install.** OpenLegion is a hosted web app: sign in with an invited Google account and start. LangGraph requires the LangChain ecosystem and typically LangSmith ($39/seat/month on Plus) for production features like auth and RBAC.
 
 ## Security Model Comparison
 
@@ -149,7 +149,7 @@ OpenLegion includes security primitives that LangGraph requires you to source ex
 
 **LangGraph** is a Python library you host yourself. LangSmith provides an optional cloud platform for observability, auth, and RBAC. Self-hosting LangSmith Enterprise is available at enterprise pricing. The MIT license gives full deployment flexibility.
 
-**OpenLegion** is not a library you host. The hosted platform is live and requires none of that: sign in with Google, start free with 1,000 credits and no card, or go Pro at $29/month. There is nothing to install, patch, or operate yourself.
+**OpenLegion** is not a library you host. Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners. There is nothing to install, patch, or operate yourself.
 
 ## Who It's For
 
@@ -170,7 +170,7 @@ For the full landscape, see our [AI agent frameworks comparison](/learn/ai-agent
 ## CTA
 
 **Security built in, not bolted on.**
-[Get Started](https://app.openlegion.ai/onboarding) | [Read the Docs](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
 
 ---
 

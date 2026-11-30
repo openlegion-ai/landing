@@ -127,9 +127,9 @@ Claude Code is the canonical single-developer harness: one person is user, opera
 | Records | Session logs for debugging | Receipts your customer and support team can read |
 | Untrusted input | Your files, plus pages the agent fetches | Other people's emails, pages and documents in every workspace |
 
-That is the job of a multi-tenant agent harness, and the category OpenLegion is in: a hosted agent harness for SaaS products and AI apps. It runs one isolated workspace per end customer, separated by row-level security. Every tool call is an intent checked by one policy engine before it runs, and every action leaves a receipt. Work stops for a person's approval at three walls only: reaching a third party, deleting data, and acting on untrusted content. Credits are reserved before each step, so a customer at their cap is refused before the run, not billed after. Secrets stay in a vault, and the model holds only a handle. More in [AI agent multi-tenancy](/learn/ai-agent-multi-tenancy), and step by step in [how to add AI agents to your app](/learn/add-ai-agents-to-your-app).
+That is the job of a multi-tenant agent harness, and the category OpenLegion is in: a hosted agent harness for SaaS products and AI apps. It runs one isolated workspace per end customer, separated by row-level security. Every tool call is an intent checked by one policy engine before it runs, and every action leaves a receipt. A tool can require approval for every call, and the template policy can hold additional actions. Credits are reserved before each step, so a customer at their cap is refused before the run, not billed after. Secrets stay in a vault, and the model holds only a handle. More in [AI agent multi-tenancy](/learn/ai-agent-multi-tenancy), and step by step in [how to add AI agents to your app](/learn/add-ai-agents-to-your-app).
 
-Tools are your own functions or MCP server, called with a signed request that names the customer, and each declares its effect. This is a preview of the TypeScript kit's API, which is in development, so names may change:
+Tools are your own functions or MCP server, called with a signed request that names the customer, and each declares its effect. The published TypeScript SDK exposes this tool through `defineTool`.
 
 ```ts
 import { defineTool } from "@openlegion/platform";
@@ -140,9 +140,10 @@ import { db } from "@/lib/db";
 export const draftCampaign = defineTool({
   description: "Draft an email campaign for one audience",
   input: z.object({ audienceId: z.string(), brief: z.string() }),
+  trust: "tool_verified",
   effect: "draft", // read · draft · write · egress
   run: async ({ audienceId, brief }, ctx) =>
-    db.campaigns.createDraft(ctx.externalRef, audienceId, brief),
+    db.campaigns.createDraft(ctx.external_ref, audienceId, brief),
 });
 ```
 
@@ -171,7 +172,7 @@ You have outgrown a homegrown harness when a retried step sends twice, one custo
 ## CTA
 
 **Give every customer their own agent without building the harness yourself.**
-[Request early access](https://app.openlegion.ai/signin) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
+[Read the developer quickstart](https://platform.openlegion.ai/docs/quickstart) | [Request Platform access](https://app.openlegion.ai/signin) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
 
 ---
 

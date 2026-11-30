@@ -49,7 +49,7 @@ related:
 
 | | OpenLegion | OpenClaw | LangGraph | CrewAI | AutoGen | Semantic Kernel |
 |---|---|---|---|---|---|---|
-| **類型** | 代管平台(引擎 PolyForm Perimeter 1.0.1) | 代理 OS(開源) | 框架 + 平台 | 框架 + 平台 | 框架 | 企業 SDK |
+| **類型** | 已封存的 V1 引擎 (PolyForm Perimeter 1.0.1) | 代理 OS(開源) | 框架 + 平台 | 框架 + 平台 | 框架 | 企業 SDK |
 | **託管** | 代管網頁應用 — 無需安裝 | 自我託管或雲端 | 自我託管或 LangSmith | 自我託管或 CrewAI AMP | 自我託管 | 自我託管(Azure 整合) |
 | **代理隔離** | 每項任務一次沙箱執行(永遠開啟) | Docker 容器(可選,需要 Docker socket) | 無內建 | 僅 CodeInterpreter 使用 Docker | Docker 用於程式碼執行 | 無(嵌入式 SDK) |
 | **憑證管理** | 憑證金庫 — 在模型之外注入 | 具遮罩的 Secret Registry | 環境變數 | 環境變數 | 環境變數 | Azure Key Vault 整合 |
@@ -58,7 +58,7 @@ related:
 | **主要語言** | 無 — 在網頁應用中設定代理 | Python | Python、JavaScript | Python | Python、.NET | .NET、Python、Java |
 | **LLM 支援** | Smartest、Smart 與 Normal 預設 | 透過 LiteLLM 支援 100+ | 透過 LangChain 任意 | 透過 LiteLLM 任意 | 透過設定任意 | Azure OpenAI + 其他 |
 | **GitHub 星數** | 未公布 | ~67,300 | ~25,200 | ~33,400 | ~54,400 | ~26,900 |
-| **授權** | 引擎 PolyForm Perimeter 1.0.1;平台專有 | MIT(核心) | MIT | MIT(核心) | MIT | MIT |
+| **授權** | 已封存的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT(核心) | MIT | MIT(核心) | MIT | MIT |
 | **最適合** | 安全優先需求的生產環境 | AI 驅動的軟體開發 | 複雜的狀態工作流程 | 快速原型、角色團隊 | 研究、微軟生態圈 | .NET 企業、Azure 用戶 |
 
 ## 何時選擇各框架
@@ -116,7 +116,7 @@ OpenLegion 是一個較年輕的專案,社群規模小於替代方案。若你�
 | 預算強制執行 | 自行建構 | 內建(每代理) | 不含 | 不含 |
 | 可觀測性 | 自行整合 | 內建儀表板 | 內建(追蹤、評估) | 內建(企業) |
 | 多通路部署 | 自行建構 | 內建(4 通路 + webhook) | 不含 | 不含 |
-| 定價 | 免費(+ 基礎設施成本) | 免費 $0 · Pro $29/月 · Team $99/月 | 免費 - $39/席次/月 + 用量 | 免費 - $25/月 + 企業 |
+| 定價 | 免費(+ 基礎設施成本) | [OpenLegion App](/app) 採邀請制。OpenLegion 會向有意合作的夥伴個別提供 [Platform](/pricing) 報價。 | 免費 - $39/席次/月 + 用量 | 免費 - $25/月 + 企業 |
 
 對於評估頂尖 AI 代理框架的團隊,誠實的答案是:若安全與治理是首要,OpenLegion 為此而生。若生態成熟度與社群規模最重要,LangGraph 與 CrewAI 具明顯優勢。若你在微軟生態圈,Semantic Kernel(或新的 Microsoft Agent Framework)是自然之選。
 
@@ -135,7 +135,7 @@ AI 代理框架版圖快速演進。多個新進入者正在累積動能:
 ## CTA
 
 **需要為你的代理團隊提供生產級安全?**
-[立即開始](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai)
+[閱讀 Platform 快速入門指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文件（已封存）](https://docs.openlegion.ai)
 
 ---
 
@@ -157,7 +157,7 @@ AI 代理框架在五大關鍵面向上有所不同:編排模型(圖式 vs 角�
 
 ### 開源 vs 代管 AI 代理平台:差別是什麼?
 
-開源 AI 代理框架(LangGraph 核心、CrewAI 開源版、AutoGen)提供代理邏輯 — 你建構基礎設施。代管 [AI 代理平台](/learn/ai-agent-platform) 則加上營運層:容器佈建、憑證金庫、成本追蹤、可觀測性。OpenLegion 跨越此鴻溝:引擎以 PolyForm Perimeter License 1.0.1 原始碼可取得發布,代管平台則由我們為你執行它。LangSmith 與 CrewAI AMP 則是各自開源框架之上的付費代管層。
+開源 AI 代理框架(LangGraph 核心、CrewAI 開源版、AutoGen)提供代理邏輯 — 你建構基礎設施。代管 [AI 代理平台](/learn/ai-agent-platform) 則加上營運層:容器佈建、憑證金庫、成本追蹤、可觀測性。已封存的 V1 引擎原始碼採用 PolyForm Perimeter License 1.0.1 授權。目前的 App 和 Platform 均由 OpenLegion 託管。
 
 ### OpenLegion 相對於 OpenClaw / LangGraph / CrewAI / AutoGen 的定位?
 

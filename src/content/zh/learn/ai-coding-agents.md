@@ -39,7 +39,7 @@ related:
 - 编码助手在编辑器中辅助人类。编码智能体则自行运行循环，朝着既定任务推进。
 - 令人兴奋的能力和危险的能力其实是同一个：执行代码并持有代码库凭证。隔离不是可选项。
 - OpenLegion 的助手会按工作需要创建团队——一个 PM、一个工程师和一个审查员智能体，每个都拥有自己的预算。
-- 引擎在 PolyForm Perimeter License 1.0.1 下源码可用，而托管平台负责运行这些智能体，因此没有任何东西需要安装。
+- 已归档的 V1 引擎源代码采用 PolyForm Perimeter License 1.0.1 许可。当前的 App 和 Platform 均由 OpenLegion 托管。
 
 ## 编码智能体究竟做什么
 
@@ -99,7 +99,7 @@ OpenLegion 从结构上堵住了每一个漏洞。智能体编写的代码默认
 ## CTA
 
 **部署一个安全的 AI 编码智能体团队。**
-[立即开始](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai) | [看看它如何对比](/comparison)
+[阅读 Platform 快速入门指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文档（已归档）](https://docs.openlegion.ai) | [看看它如何对比](/comparison)
 
 ---
 
@@ -125,8 +125,8 @@ AI 编码智能体是一种端到端执行软件任务的自主系统。给定�
 
 ### 我可以在自己的基础设施上运行 AI 编码智能体吗？
 
-发布时还不行。OpenLegion 是一个托管 Web 应用：用 Google 登录即可，没有任何东西需要安装。单独发布的引擎在 PolyForm Perimeter License 1.0.1 下源码可用，但运行这些智能体的平台是托管且专有的。智能体编写的代码默认运行在无网络访问的沙箱中，代码库凭证则留在密钥库里。
+发布时还不行。OpenLegion 是一个托管 Web 应用：用 已获邀请的 Google 账号 登录即可，没有任何东西需要安装。已归档的 V1 引擎源代码采用 PolyForm Perimeter License 1.0.1 许可。当前的 App 和 Platform 均由 OpenLegion 托管。
 
 ### 运行 AI 编码智能体要花多少钱？
 
-OpenLegion 按积分计量工作，每积分 $0.001，每个任务的确切成本都可见。模型通过预设选择——最智能、智能或普通——因此没有提供商密钥需要管理。每个智能体都有自己的预算，可阻止卡住的智能体累积出无上限的账单。免费版 $0，含 1,000 一次性积分且无需绑卡；Pro 每月 $29，含 10,000 积分；Team 每月 $99，含 35,000 积分。
+模型通过预设选择——最智能、智能或普通——因此没有提供商密钥需要管理。每个智能体都有自己的预算，可阻止卡住的智能体累积出无上限的账单。Platform 以积分计量用量，可为每个客户工作区设置支出上限。OpenLegion 会向有意合作的伙伴单独提供 Platform 报价。

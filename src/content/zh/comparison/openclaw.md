@@ -54,7 +54,7 @@ OpenClaw 和 OpenLegion 共享一个愿景——能自主行动的 AI 智能体�
 | **已知 CVE** | 无已披露 | 关键 RCE 漏洞（CVSS 8.8）+ 多项其他 |
 | **恶意技能** | 不适用 | 发现 400+ 恶意 ClawHub 技能 |
 | **作者状态** | 活跃 | 原作者已离开（2026 年初） |
-| **许可证** | 引擎：PolyForm Perimeter License 1.0.1 | MIT（核心） |
+| **许可证** | 已归档的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT（核心） |
 
 ## 如果你符合以下情况，请选择 OpenClaw……
 
@@ -92,7 +92,7 @@ OpenClaw 和 OpenLegion 共享一个愿景——能自主行动的 AI 智能体�
 
 **OpenClaw** 在 Docker 容器中运行智能体，但本地部署默认挂载 Docker 套接字。这赋予智能体容器创建并管理宿主上其他容器的能力——功能上等同于 root 访问。GitHub issue（#9154）报告默认情况下 SecurityAnalyzer 未在工具调用时被调用。
 
-**OpenLegion** 把统一的策略引擎放在每个动作之前：每一次工具调用、委派、审批和成本都是一个先经校验再发生的意图，并记录成所有者可读的回执。每个任务按需在自己的沙箱中运行然后停止，智能体编写的代码默认无网络访问，而且在三道墙前工作会停下来等所有者审批——代表你触达第三方、删除数据、以及对不可信内容采取行动。智能体被 *明确视为不受信*。
+**OpenLegion** 把统一的策略引擎放在每个动作之前：每一次工具调用、委派、审批和成本都是一个先经校验再发生的意图，并记录成所有者可读的回执。工具设置和模板策略决定哪些操作需要审批。智能体被 *明确视为不受信*。
 
 ### CVE 记录
 
@@ -146,7 +146,7 @@ OpenLegion 那个统一的策略引擎直接应对 OpenClaw 的核心风险：�
 
 **OpenClaw** 为自托管而设计，并提供可选的云层级。本地部署需要 Docker 加 Docker 套接字挂载。广泛的社区文档和 1880 万美元融资保障长期基础设施。
 
-**OpenLegion** 没有自托管版本，也没有任何东西要装到你的机器上。托管平台已经上线，这些都不需要：用 Google 登录即可，免费起步含 1,000 积分且无需绑卡，也可以每月 $29 升级 Pro。没有 Docker 套接字要挂载，也没有属于你的主机可触及。
+**OpenLegion** 没有自托管版本，也没有任何东西要装到你的机器上。[OpenLegion App](/app) 采用邀请制。OpenLegion 会向有意合作的伙伴单独提供 [Platform](/pricing) 报价。没有 Docker 套接字要挂载，也没有属于你的主机可触及。
 
 ## 适用人群
 
@@ -167,7 +167,7 @@ OpenLegion 是一个小团队做的年轻产品。它拥有 OpenClaw 没有的�
 ## CTA
 
 **为你的智能体团队提供生产级安全。**
-[立即开始](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai) | [查看所有对比](/comparison)
+[阅读 Platform 快速入门指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文档（已归档）](https://docs.openlegion.ai) | [查看所有对比](/comparison)
 
 ---
 
@@ -205,7 +205,7 @@ OpenClaw 的原作者于 2026 年初离开项目。OpenClaw 现由社区维护�
 
 ### 我能像 OpenClaw 一样自托管 OpenLegion 吗？
 
-不能。OpenClaw 在 Docker 上自托管；OpenLegion 是托管 Web 应用，没有自托管版本。用 Google 登录即可，免费起步含 1,000 积分且无需绑卡，也可以每月 $29 升级 Pro。
+不能。OpenClaw 在 Docker 上自托管；OpenLegion 是托管 Web 应用，没有自托管版本。OpenLegion App 采用邀请制。OpenLegion 会向有意合作的伙伴单独提供 Platform 报价。
 
 ---
 

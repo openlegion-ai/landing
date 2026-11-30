@@ -106,7 +106,7 @@ Essa distinção tem implicações diretas de segurança. Em um pipeline fixo, o
 
 Os resultados de ferramentas são o principal vetor de injeção em fluxos de trabalho agênticos. OWASP LLM02 (Injeção de prompt) é o principal risco para aplicações LLM no Top 10 de 2025. Para fluxos de trabalho agênticos, o risco é amplificado porque os agentes têm acesso a ferramentas, portanto uma instrução injetada pode causar ações no mundo real.
 
-O OpenLegion trata agir sobre conteúdo não confiável como uma das três barreiras em que o trabalho para para a aprovação do dono, mais uma execução em sandbox para limitar o raio de impacto de qualquer injeção bem-sucedida.
+As ferramentas e as políticas do modelo de agente determinam quais ações exigem aprovação.
 
 ### Ameaça 2: Amplificação de chamadas de ferramentas
 

@@ -40,37 +40,27 @@ const TRANSLATION_LOCALES = new Set([
 //    a real bot has carried them.
 const PREAMBLE = `# OpenLegion
 
-> OpenLegion is a hosted agent harness for SaaS products and AI apps. A developer (a partner) defines an agent and the tools it may call; OpenLegion runs one isolated workspace per end customer, checks every tool call against policy, keeps a receipt for each action, holds risky actions for a person's approval, meters usage against a credit cap per customer, and keeps each model tier on current models.
+> OpenLegion App lets people assign work to AI agents in chat, review the files their agents deliver and schedule recurring tasks. OpenLegion Platform is the hosted runtime behind the App. SaaS developers use the Platform to run agents with their own tools in a separate workspace for each customer.
 
-## When OpenLegion fits
-- A developer building a SaaS product or an AI app wants to add AI agents that act for their users, without building the agent harness (tool calling, isolation, approvals, metering, secrets, audit trail) themselves.
-- The agents need to call the developer's own functions or API, or an MCP server, on behalf of a specific customer, with each call signed and naming that customer.
-- Each customer needs their own isolated workspace, a usage cap that matches their plan, approval before risky actions, and a record of what the agent did.
-- The team wants current models without tracking releases: an agent picks a model tier, and OpenLegion keeps each tier on current models.
+## OpenLegion App
+- In an invited workspace, a person can ask the Assistant for a brief, preview the resulting file in chat and schedule the job to repeat. With an active plan they can add agents such as a Researcher.
+- The App's “Email you” tool requires approval before it sends the message. The person can review the proposed message in chat.
+- As of December 1, 2026, App access is by invitation. See the App walkthrough and the sign-in link for invited users at https://www.openlegion.ai/en/app.
 
-## When it does not fit yet
-- Self-hosting: the platform is hosted. (The archived previous-generation engine was self-hosted.)
-- Self-serve sign-up or published per-credit prices: the platform is in private beta, and partner prices are shared with early-access partners.
+## OpenLegion Platform
+- The partner keeps its own UI, authentication and business functions. Each hosted workspace is scoped to a customer and has its own data and spending limits.
+- A partner tool receives signed customer context. The handler scopes the operation using the customer reference, ctx.external_ref.
+- The template policy can allow, deny or hold a tool call. Setting requiresApproval: true holds each call to that tool until an authorized person decides. The customer's application can receive signed events and inspect action receipts.
+- Partners prepay for usage and can set workspace caps. Partner rates are available directly from OpenLegion. See https://www.openlegion.ai/en/pricing.
+- The TypeScript SDK (@openlegion/platform) and CLI (openlegion) are published on npm. The public quickstart uses npx openlegion dev for a test project. Compatible backends can integrate over HTTP.
+- As of December 1, 2026, anyone can read the quickstart and API reference. Creating a hosted project requires Platform access, and live use has a separate review.
+- Developer quickstart: https://platform.openlegion.ai/docs/quickstart
+- Platform API reference: https://platform.openlegion.ai/docs/api
+- Approval policies and roles: https://platform.openlegion.ai/docs/guides/approvals
+- Platform documentation index: https://platform.openlegion.ai/llms.txt
 
-## Status (November 2026)
-- The partner platform is in private beta. A small number of SaaS partners are being onboarded; others can request early access at https://www.openlegion.ai/en.
-- Partner prices are not published. How billing works is described at https://www.openlegion.ai/en/pricing.
-- A TypeScript kit for defining agents and tools is in development. Code on the website is a preview of its API, and names may change before release.
-- OpenLegion's own app for teams is behind a waitlist while the company focuses on partners.
-- Some older articles on this site describe the previous generation (a Python runtime with one Docker container per agent, a shared blackboard, and self-hosting). That engine is archived and no longer maintained; its source stays on GitHub (https://github.com/openlegion-ai/openlegion) under the PolyForm Perimeter License 1.0.1.
-
-## How the platform works
-- The partner keeps the customer relationship. OpenLegion never contacts a partner's customers: no emails, messages, notifications or OpenLegion branding reach them, and everything leaves through the partner's webhooks and API.
-- Each end customer gets a workspace, created or found by the partner's own reference. Workspace data is isolated with row-level security in the database.
-- Every tool call is an intent checked by one policy engine before it runs, and every action leaves a receipt.
-- Three kinds of action wait for a person's approval: reaching a third party on someone's behalf, deleting data, and acting on untrusted content. Approvals are decided by a person, never by an agent.
-- Content from the web, files and other people is labelled untrusted end to end and cannot trigger a send, a delete or a change on its own.
-- Secrets are encrypted at rest and injected outside the model, which holds only a handle. Tool output is scanned for leaked secrets.
-- Credits are reserved before each step runs. When a customer's cap or the partner's balance is reached, the work is refused rather than run and billed later. A suspended workspace stops at the next step.
-- Billing: one prepaid credit pool per partner, monthly and daily caps per customer workspace, top-ups as credit grants, and unused credits returned to the pool when a workspace is archived.
-- Integration: an HTTP API with separate test and live keys, signed calls to the partner's tools (their own functions or an MCP server), built-in web search and page fetching, and signed webhooks (timestamped HMAC, delivered at least once).
-- Models: an agent template picks a model tier (quality versus cost), not a model id, and OpenLegion keeps each tier on current models.
-- Not claimed: SOC 2, ISO 27001 or HIPAA certification, immunity to prompt injection, or a third-party penetration test.
+## Previous-generation engine
+Some articles describe OpenLegion V1, an archived Python runtime with one Docker container per agent, a shared blackboard and self-hosting. Its source is available under the PolyForm Perimeter License 1.0.1 at https://github.com/openlegion-ai/openlegion. Its historical documentation is at https://docs.openlegion.ai. The current App and Platform are hosted.
 `;
 
 // ── Discovery (mirrors src/lib/markdown.ts) ─────────────────────────────────
@@ -165,7 +155,9 @@ function buildLlmsTxt(entries) {
     PREAMBLE,
     "## Links",
     "- Website: https://www.openlegion.ai/en",
-    "- How billing works: https://www.openlegion.ai/en/pricing",
+    "- App walkthrough and invitation status: https://www.openlegion.ai/en/app",
+    "- Platform quickstart: https://platform.openlegion.ai/docs/quickstart",
+    "- Partner billing: https://www.openlegion.ai/en/pricing",
     "- Security: https://www.openlegion.ai/en/security",
     "- FAQ: https://www.openlegion.ai/en/faq",
     "- Previous-generation engine (archived, source-available): https://github.com/openlegion-ai/openlegion",

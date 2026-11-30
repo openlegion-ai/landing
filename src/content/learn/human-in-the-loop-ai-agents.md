@@ -161,7 +161,7 @@ Human-on-the-loop (HOTL) is distinct from human-in-the-loop. In HOTL, the agent 
 
 HOTL is appropriate for high-volume, low-stakes actions where the cost of individual review exceeds the risk of individual errors: tagging documents, generating draft responses, enriching data records. The human monitors the stream and intervenes on anomalies rather than approving each action.
 
-In OpenLegion's architecture, the agent notifies its owner directly. It sends a structured notification on the channels the workspace has connected: web chat on every plan, Telegram and webhooks from Pro, Slack and inbound email on Team and above. The owner can reply with a correction the agent receives between tool rounds — the intervention mechanism that allows mid-task redirection without requiring a hard restart.
+An invited App user can assign work to the Assistant and review files in chat.
 
 **When to use:** High-volume, reversible, low-stakes action streams where monitoring is more efficient than individual approval. Not appropriate for irreversible actions.
 
@@ -296,7 +296,7 @@ SLA definitions must be published to reviewers before the system goes live. Revi
 
 ### OpenLegion's Approval Mechanism
 
-OpenLegion's approval architecture delivers the approval request on every channel the workspace has connected: web chat, Telegram from Pro, Slack and inbound email on Team and above. The task stops and waits for an owner or admin to decide in the app.
+An invited App user can assign work to the Assistant and review files in chat.
 
 When the owner responds, the decision is recorded as a receipt containing: UTC timestamp, agent ID, task ID, action type, action payload hash, operator identity, decision (approved/rejected), and decision reason. The task resumes on the next wake.
 

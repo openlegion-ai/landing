@@ -56,7 +56,7 @@ OpenClaw e OpenLegion compartilham uma visão — agentes de IA que agem de form
 | **CVEs conhecidos** | Nenhum divulgado | Vulnerabilidade crítica de RCE (CVSS 8,8) + várias outras |
 | **Skills maliciosas** | N/A | 400+ skills maliciosas no ClawHub descobertas |
 | **Status do criador** | Ativo | Criador original deixou o projeto (início de 2026) |
-| **Licença** | Engine: PolyForm Perimeter License 1.0.1 | MIT (núcleo) |
+| **Licença** | Motor V1 arquivado (PolyForm Perimeter 1.0.1) | MIT (núcleo) |
 
 ## Escolha OpenClaw se...
 
@@ -94,7 +94,7 @@ OpenClaw e OpenLegion compartilham uma visão — agentes de IA que agem de form
 
 **OpenClaw** roda agentes em contêineres Docker, mas monta o Docker socket por padrão para deploy local. Isso dá ao contêiner do agente a habilidade de criar e gerenciar outros contêineres no host — o que é funcionalmente equivalente a acesso root. Uma issue no GitHub (#9154) reportou que o SecurityAnalyzer não estava sendo chamado em chamadas de ferramenta por padrão.
 
-**OpenLegion** coloca um único motor de políticas na frente de cada ação: cada chamada de ferramenta, delegação, aprovação e custo é uma intenção verificada antes de acontecer e registrada como um recibo que o dono pode ler. Cada tarefa roda sob demanda no seu próprio sandbox e depois para, o código que o agente escreve não tem acesso à rede por padrão, e o trabalho para para a aprovação do dono em três barreiras — alcançar um terceiro em seu nome, apagar dados e agir sobre conteúdo não confiável. Os agentes são *explicitamente não confiáveis*.
+**OpenLegion** coloca um único motor de políticas na frente de cada ação: cada chamada de ferramenta, delegação, aprovação e custo é uma intenção verificada antes de acontecer e registrada como um recibo que o dono pode ler. As ferramentas e as políticas do modelo de agente determinam quais ações exigem aprovação. Os agentes são *explicitamente não confiáveis*.
 
 ### O histórico de CVE
 
@@ -148,7 +148,7 @@ O único motor de políticas do OpenLegion endereça diretamente os riscos centr
 
 **OpenClaw** é desenhado para auto-hospedagem com um tier em nuvem opcional. Deploy local exige Docker com montagem do Docker socket. Documentação extensa da comunidade e os US$ 18,8M de financiamento garantem infraestrutura de longo prazo.
 
-**OpenLegion** não tem edição auto-hospedada nem nada para instalar na sua máquina. A plataforma hospedada já está no ar e não exige nada disso: basta entrar com o Google, começar grátis com 1,000 créditos e sem cartão, ou assinar o Pro por $29/mês. Não há Docker socket para montar nem host seu para alcançar.
+**OpenLegion** não tem edição auto-hospedada nem nada para instalar na sua máquina. O acesso ao [OpenLegion App](/app) é por convite. A OpenLegion informa os preços da [Platform](/pricing) diretamente aos parceiros interessados. Não há Docker socket para montar nem host seu para alcançar.
 
 ## Para Quem É
 
@@ -169,7 +169,7 @@ Para o cenário completo, veja nossa [comparação de frameworks de agentes de I
 ## CTA
 
 **Segurança grau de produção para o seu time de agentes.**
-[Começar Agora](https://app.openlegion.ai) | [Ler a Documentação](https://docs.openlegion.ai) | [Ver Todas as Comparações](/comparison)
+[Guia de início rápido da Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentação do motor V1 (arquivada)](https://docs.openlegion.ai) | [Ver Todas as Comparações](/comparison)
 
 ---
 
@@ -207,7 +207,7 @@ O criador original do OpenClaw deixou o projeto no início de 2026. OpenClaw ago
 
 ### Posso auto-hospedar OpenLegion como o OpenClaw?
 
-Não. OpenClaw se auto-hospeda no Docker; OpenLegion é uma aplicação web hospedada, sem edição auto-hospedada. Basta entrar com o Google e começar grátis com 1,000 créditos e sem cartão, ou assinar o Pro por $29/mês.
+Não. OpenClaw se auto-hospeda no Docker; OpenLegion é uma aplicação web hospedada, sem edição auto-hospedada. O acesso ao OpenLegion App é por convite. A OpenLegion informa os preços da Platform diretamente aos parceiros interessados.
 
 ---
 

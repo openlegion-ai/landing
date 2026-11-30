@@ -49,7 +49,7 @@ Les équipes cherchant des alternatives à AgentOps se heurtent typiquement à l
 | **Application du budget** | Budget en crédits par agent, coupure stricte | Aucune application, rapports uniquement |
 | **Observabilité** | Intégrée via les reçus de la plateforme | Cas d'usage principal, tableau de bord hébergé |
 | **Replay de session** | Journal d'audit via un reçu par action | Replay complet avec appels LLM |
-| **Licence** | Moteur en source-available (PolyForm Perimeter 1.0.1) | MIT |
+| **Licence** | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | MIT |
 | **GitHub stars** | Non publiées | ~3 000 |
 
 ## La perspective d'OpenLegion
@@ -83,7 +83,7 @@ Explorez la [comparaison observabilité agent IA](/learn/ai-agent-observability)
 ## Appel à l'action
 
 **Sécurité et observabilité dès la conception, pas ajoutées après.**
-[Démarrer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
+[Guide de démarrage de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentation du moteur V1 (archivée)](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
 
 ---
 

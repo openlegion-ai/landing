@@ -49,11 +49,11 @@ CrewAI macht es einfach, Agenten-Teams zu bauen. OpenLegion macht es sicher, sie
 | **Telemetrie** | Jede Aktion als Beleg für den Eigentümer erfasst | Standardmäßig an; erfasst `base_url`, Opt-out verfügbar |
 | **Multi-Agent** | Ein Assistent, der Teammitglieder erstellt und delegiert | Crews mit rollenbasierten Agenten, auto-generierte Manager |
 | **LLM-Unterstützung** | Presets Smartest, Smart und Normal | 100+ über LiteLLM |
-| **Human-in-the-Loop** | Freigaben an drei Stellen, in der App entschieden | `human_input=True`-Flag (terminalbasiert) |
+| **Human-in-the-Loop** | Tools und Vorlagenrichtlinien legen fest, welche Aktionen eine Freigabe erfordern. | `human_input=True`-Flag (terminalbasiert) |
 | **Enterprise-Funktionen** | Integriert: Isolation, Vault, Budgets, Audit | AMP: SOC2, SSO, PII-Masking, RBAC, VPC (kostenpflichtig) |
 | **GitHub-Stars** | Engine source-available veröffentlicht | ~44.600 |
 | **Bekannte CVEs** | Keine veröffentlicht | "Uncrew" (CVSS 9,2); 65 % Datenexfiltrationsrate in Forschung |
-| **Lizenz** | Engine PolyForm Perimeter 1.0.1; Plattform proprietär | MIT |
+| **Lizenz** | Archivierte V1-Engine (PolyForm Perimeter 1.0.1) | MIT |
 
 ## Wählen Sie CrewAI, wenn …
 
@@ -107,7 +107,7 @@ CrewAI macht es einfach, Agenten-Teams zu bauen. OpenLegion macht es sicher, sie
 
 **CrewAI** hat keine integrierte Budgetdurchsetzung. Der "Loop of Doom" — Agenten geraten in endlose Beratungsschleifen — ist in Community-Foren und GitHub-Issues dokumentiert. Es gibt keine automatische Abschaltung.
 
-**OpenLegion** gibt jedem Agenten ein eigenes Credit-Budget, abgerechnet in Credits zu je $0,001, mit automatischer Hartabschaltung.
+**OpenLegion** gibt jedem Agenten ein eigenes Credit-Budget, abgerechnet in Credits, mit automatischer Hartabschaltung.
 
 ## CrewAIs Ökosystem: Was es am besten kann
 
@@ -145,7 +145,7 @@ OpenLegion liefert die Sicherheitsschicht, die CrewAI seiner Enterprise-Stufe ü
 
 **CrewAI** kann als Python-Bibliothek mit pip install selbst gehostet werden. Die AMP-Plattform bietet gehostetes Deployment, Monitoring und Enterprise-Funktionen in kostenpflichtigen Stufen. Selbst gehostete Deployments fehlen die auf AMP verfügbaren Sicherheits- und Compliance-Funktionen.
 
-**OpenLegion** hat gar keine Installation vor Ort. Die gehostete Plattform ist live und verlangt nichts davon: mit Google anmelden, kostenlos mit 1,000 Credits und ohne Kreditkarte starten oder für $29/Monat zu Pro wechseln. Sicherheits-Funktionen (Credentials im Vault, Sandbox-Läufe, Budgets) gibt es in jedem Plan, auch im kostenlosen — nicht hinter Enterprise-Pricing.
+**OpenLegion** hat gar keine Installation vor Ort. [OpenLegion App](/app) ist auf Einladung zugänglich. OpenLegion teilt die Preise für die [Platform](/pricing) interessierten Partnern direkt mit.
 
 ## Für wen
 
@@ -166,7 +166,7 @@ Für die gesamte Landschaft siehe unseren [KI-Agenten-Frameworks-Vergleich](/lea
 ## CTA
 
 **Sicherheit eingebaut, nicht separat verkauft.**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai) | [Alle Vergleiche ansehen](/comparison)
+[Zur Kurzanleitung für die Platform](https://platform.openlegion.ai/docs/quickstart) | [Dokumentation der V1-Engine (archiviert)](https://docs.openlegion.ai) | [Alle Vergleiche ansehen](/comparison)
 
 ---
 

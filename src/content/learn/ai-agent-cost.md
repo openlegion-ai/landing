@@ -246,7 +246,7 @@ Three numbers that define why:
 
 **$0 infrastructure-layer cost control in LangChain, CrewAI, or AutoGen.** None of these frameworks have native per-agent budget enforcement at the infrastructure layer. The only cost controls available are application conventions that break under load, edge cases, and framework updates.
 
-OpenLegion's per-agent budget: every agent carries its own, enforced by the policy engine before each model call. When the budget is exhausted, the call is refused. The task hard-stops. No application code change required. Work is metered in credits at $0.001 each and every task shows its exact cost, so each budget change has a receipt. The budget cannot be raised by agent code at runtime.
+OpenLegion's per-agent budget: every agent carries its own, enforced by the policy engine before each model call. When the budget is exhausted, the call is refused. The task hard-stops. No application code change required. Work is metered in credits and every task shows its exact cost, so each budget change has a receipt. The budget cannot be raised by agent code at runtime.
 
 | **Cost control** | **OpenLegion** | **LangChain / LangGraph** | **CrewAI** | **AutoGen** | **OpenAI Agents SDK** |
 |---|---|---|---|---|---|

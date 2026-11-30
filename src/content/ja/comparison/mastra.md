@@ -61,8 +61,8 @@ MastraのApache 2.0ライセンスはコアフレームワークに限定され�
 
 | **項目** | **Mastra** | **OpenLegion** |
 |---|---|---|
-| **言語サポート** | TypeScriptのみ | なし — エージェントはWebアプリで設定 |
-| **ライセンス** | Apache 2.0 (コア) + 専有`ee/` | PolyForm Perimeter License 1.0.1（エンジン） |
+| **言語サポート** | TypeScriptのみ | TypeScript SDK, HTTP API |
+| **ライセンス** | Apache 2.0 (コア) + 専有`ee/` | アーカイブされた V1 エンジン (PolyForm Perimeter 1.0.1) |
 | **GitHubスター** | 24,329 (2026年5月) | プレリリース |
 | **認証情報モデル** | 環境変数 — エージェントがキーを保持 | ボルト保管 — エージェントはキーを保持しない |
 | **エージェント隔離** | プロセスレベル | タスクごとのサンドボックス実行 |
@@ -89,9 +89,9 @@ OpenLegionの認証情報ボルトは、エージェントと呼び出し先サ�
 
 ### OpenLegionプラットフォームの提供内容
 
-ゴール、タスク、エージェントによるマルチエージェント協調（イベントによるウェイクと委任付き）。モデルの外側で注入されるボルト保管の認証情報。タスクごとのサンドボックス実行、エージェントが書いたコードはデフォルトでネットワークアクセスなし。1クレジット$0.001で計量されるエージェントごとのクレジット予算。Smartest・Smart・Normalのプリセットによるモデル選択。
+ゴール、タスク、エージェントによるマルチエージェント協調（イベントによるウェイクと委任付き）。モデルの外側で注入されるボルト保管の認証情報。タスクごとのサンドボックス実行、エージェントが書いたコードはデフォルトでネットワークアクセスなし。クレジット単位で計量されるエージェントごとのクレジット予算。Smartest・Smart・Normalのプリセットによるモデル選択。
 
-**正直なトレードオフ**: インポートするSDKなし—OpenLegionはホスト型Webアプリであり、自社サービスに組み込むライブラリではありません。Mastraの24,329スターより小さいコミュニティ。
+OpenLegion Platform は TypeScript SDK の `@openlegion/platform` と、他のバックエンド向けの HTTP API を提供しています。ツールの関数は自社サービスで実行されます。Mastraの24,329スターより小さいコミュニティ。
 
 [AIエージェントプラットフォームがフレームワークを超えて提供するもの](/learn/ai-agent-platform)も専覧しています。また[OpenLegion vs LangGraph](/comparison/langgraph)、[OpenLegion vs CrewAI](/comparison/crewai)、[OpenLegion vs AutoGen](/comparison/autogen)もご覧ください。[AIエージェントフレームワーク比較2026](/learn/ai-agent-frameworks)で全体像を確認できます。
 
@@ -117,7 +117,7 @@ Mastraのエンタープライズ認証スタックに2つのセキュリティP
 
 ### TypeScript開発者はOpenLegionを使えますか？
 
-OpenLegionはどの言語のSDKでもありません。ホスト型Webアプリです：Googleでサインインしてブラウザでエージェントを設定します——インポートするTypeScriptパッケージはありません。自社コードベース内にエージェントを置きたいTypeScript優先のチームには、Mastra（0.17.0+にパッチ適用）、LangGraph、AutoGenのほうが自然な選択です。セキュリティ隔離要件が言語の好みを上回る場合にOpenLegionが適切な選択肢です。
+OpenLegion Platform は TypeScript SDK の `@openlegion/platform` と、他のバックエンド向けの HTTP API を提供しています。ツールの関数は自社サービスで実行されます。
 
 ### MastraはProduction利用に十分安定していますか？
 
@@ -125,4 +125,4 @@ Mastraは24,329のGitHubスターと2024年8月からの活発な開発を持ち
 
 ## 始めましょう
 
-OpenLegionは無料でお試しいただけます。[app.openlegion.aiで始める](https://app.openlegion.ai)か[プラットフォームドキュメントを読む](https://docs.openlegion.ai)。TypeScriptフレームワークを評価中ですか？[OpenLegion vs LangGraph — セキュリティアーキテクチャとCVE履歴の比較](/comparison/langgraph)をご覧ください。
+[OpenLegion App](/app) | [Platform のクイックスタート](https://platform.openlegion.ai/docs/quickstart) | [OpenLegion vs LangGraph — セキュリティアーキテクチャとCVE履歴の比較](/comparison/langgraph)

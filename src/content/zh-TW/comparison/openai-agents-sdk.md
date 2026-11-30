@@ -51,9 +51,9 @@ OpenLegion 是一個代管、安全優先的 [AI 代理平台](/learn/ai-agent-p
 | **多代理** | 原生團隊委派(由助理建立隊友並委派) | 代理間 handoff、代理即工具 |
 | **LLM 支援** | Smartest、Smart 與 Normal 預設 | 透過 LiteLLM 支援 100+(託管工具僅 OpenAI) |
 | **追蹤** | 內建儀表板,具即時串流、成本圖表 | 內建追蹤 UI,零設定、免費 |
-| **相依性** | 無 — 以 Google 登入 | openai Python 套件 |
+| **相依性** | 無 — 以 獲邀的 Google 帳戶 登入 | openai Python 套件 |
 | **GitHub 星數** | 未公布 | ~19,200 |
-| **授權** | 引擎:PolyForm Perimeter License 1.0.1 | MIT |
+| **授權** | 已封存的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT |
 | **最適合** | 需安全優先治理的生產團隊 | 以 OpenAI 模型快速開發 |
 
 ## 架構差異
@@ -92,7 +92,7 @@ OpenLegion 在每個動作前都放上單一政策引擎,每項任務按需在�
 
 **你需要目標與任務協調(目標 → 任務 → 代理)。** SDK 使用 LLM 驅動的 handoff。OpenLegion 的目標與任務在任何代理執行前定義精確的執行路徑。
 
-工作以點數計量,每點 $0.001,且每項任務的精確成本可見。
+工作以點數計量,且每項任務的精確成本可見。
 
 ## 誠實的取捨
 
@@ -105,7 +105,7 @@ OpenAI Agents SDK 具備簡潔性、開發者體驗,以及 OpenAI 模型整合�
 ## CTA
 
 **需要為你的代理團隊提供生產級安全?**
-[立即開始](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai)
+[閱讀 Platform 快速入門指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文件（已封存）](https://docs.openlegion.ai)
 
 ---
 
@@ -127,7 +127,7 @@ OpenAI Agents SDK(約 19,200 星)是一個用於多代理工作流程的輕量�
 
 ### OpenAI SDK 與 OpenLegion 的成本如何比較?
 
-SDK 免費(MIT)。API 成本依標準 OpenAI 定價。託管工具新增成本:網頁搜尋每 1,000 次查詢 $25-30、檔案搜尋每 1,000 次查詢 $2.50。無內建支出上限。OpenLegion 為每個代理強制執行硬性預算截止,並以點數計量工作,每點 $0.001。
+SDK 免費(MIT)。API 成本依標準 OpenAI 定價。託管工具新增成本:網頁搜尋每 1,000 次查詢 $25-30、檔案搜尋每 1,000 次查詢 $2.50。無內建支出上限。OpenLegion 為每個代理強制執行硬性預算截止,並以點數計量工作。
 
 ### 我能用 OpenLegion 連接 OpenAI 模型嗎?
 

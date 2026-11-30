@@ -31,7 +31,7 @@ related:
 
 # AI सोशल मीडिया मैनेजमेंट सॉफ्टवेयर स्वायत्त एजेंट्स के साथ
 
-**AI सोशल मीडिया मैनेजमेंट सॉफ्टवेयर** schedule-a-tweet टूल्स से आगे बढ़ चुका है। असली autonomy का अर्थ है ऐसे एजेंट्स जो खातों में लॉगिन करें, incoming replies पढ़ें, आपकी brand voice में posts draft करें, और cadence पर भेजें — पॉलिसी कहने पर ही humans को escalate करें। OpenLegion एक AI सोशल मीडिया मैनेजमेंट प्लेटफ़ॉर्म है: durable एजेंट्स जो X, LinkedIn, Instagram, और TikTok के लिए plan और draft करते हैं, और किसी third party तक कुछ भी पहुँचने से पहले आपकी approval के लिए रुक जाते हैं। Google से sign in करें — install करने को कुछ नहीं है।
+**AI सोशल मीडिया मैनेजमेंट सॉफ्टवेयर** schedule-a-tweet टूल्स से आगे बढ़ चुका है। असली autonomy का अर्थ है ऐसे एजेंट्स जो खातों में लॉगिन करें, incoming replies पढ़ें, आपकी brand voice में posts draft करें, और cadence पर भेजें — पॉलिसी कहने पर ही humans को escalate करें। OpenLegion एक AI सोशल मीडिया मैनेजमेंट प्लेटफ़ॉर्म है: durable एजेंट्स जो X, LinkedIn, Instagram, और TikTok के लिए plan और draft करते हैं, और किसी third party तक कुछ भी पहुँचने से पहले आपकी approval के लिए रुक जाते हैं। आमंत्रित Google खाते से sign in करें — install करने को कुछ नहीं है।
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -44,11 +44,11 @@ related:
 - **एक एजेंट प्रति account।** प्रत्येक सोशल profile अपने स्वयं के एजेंट record द्वारा चलाया जाता है, अलग memory, अलग credit बजट, और अलग vault में रखे credentials के साथ। एक compromised एजेंट किसी अन्य account के लिए cookie या OAuth token leak नहीं कर सकता।
 - **हर बड़ा प्लेटफ़ॉर्म covered।** एक बार brief करें और एजेंट्स X (पूर्व में Twitter), LinkedIn, Instagram, TikTok, Threads, Bluesky, Mastodon, Facebook, YouTube, Pinterest, और Reddit के लिए, हर surface के native format में लिखते हैं।
 - **Logins कभी एजेंट को touch नहीं करते।** Session cookies, OAuth refresh tokens, और platform API keys एक vault में रहते हैं और model के बाहर inject होते हैं, जिसके पास सिर्फ़ एक handle रहता है।
-- **Hard credit budgets** reply-spiral cost blowouts को रोकते हैं। हर एजेंट का अपना बजट होता है, काम $0.001 प्रति credit पर metered है, और प्लेटफ़ॉर्म एजेंट को credit पर रोक देता है।
+- **Hard credit budgets** reply-spiral cost blowouts को रोकते हैं। हर एजेंट का अपना बजट होता है, काम क्रेडिट में metered है, और प्लेटफ़ॉर्म एजेंट को credit पर रोक देता है।
 - **Deterministic posting cadence।** एक schedule परिभाषित करता है कि हर एजेंट कब जागता है, किस पर काम करता है, और किस account के लिए। कोई अपारदर्शी "LLM ने 3am पर post करने का निर्णय लिया" failure modes नहीं।
 - **Brand voice sessions में persist करता है।** प्रत्येक एजेंट approved phrasing, banned topics, prior post performance, और reply patterns की अपनी memory रखता है।
 - **Hosted, source-available engine के साथ।** Engine PolyForm Perimeter License 1.0.1 के तहत प्रकाशित है; प्लेटफ़ॉर्म खुद hosted है, इसलिए install करने को कुछ नहीं और operate करने को कुछ नहीं।
-- **Models preset से।** प्रति एजेंट या प्रति workspace Smartest, Smart या Normal चुनें। काम $0.001 प्रति credit पर metered है और हर task की exact cost दिखती है।
+- **Models preset से।** प्रति एजेंट या प्रति workspace Smartest, Smart या Normal चुनें। काम क्रेडिट में metered है और हर task की exact cost दिखती है।
 
 ## Schedulers से परे: AI सोशल मीडिया मैनेजमेंट का असली अर्थ
 
@@ -136,7 +136,7 @@ OpenLegion का deterministic orchestration आपको cadence को एक
 | **Posting cadence** | Visual scheduler | Visual scheduler | Schedules — recorded, replayable, auditable |
 | **Multi-account** | हाँ, एक dashboard में | हाँ, एक dashboard में | हाँ, accounts के बीच strict isolation के साथ |
 | **Model choice** | Vendor का LLM | Vendor का LLM | Smartest, Smart और Normal model presets |
-| **Self-hostable** | नहीं | नहीं | नहीं — hosted, engine PolyForm Perimeter License 1.0.1 के तहत source-available |
+| **Self-hostable** | नहीं | नहीं | आर्काइव किया गया V1 इंजन (PolyForm Perimeter 1.0.1) |
 | **Best for** | Scheduling-led workflow के साथ comfortable टीमें | Quick post generation | स्वायत्त, multi-account सोशल operations चलाने वाली टीमें |
 
 OpenLegion नीचे के alternative एजेंट runtimes से कैसे तुलना करता है, इस पर एक गहन reading के लिए, पूर्ण [framework comparison hub](/comparison) देखें।
@@ -154,9 +154,9 @@ OpenLegion के अंदर, आप अपनी इच्छित team desc
 प्रत्येक के पास अपना बजट, अपने vault में रखे credentials, और जो काम किया उसकी persistent memory है, और हर task sandboxed चलता है। काम goals → tasks → एजेंट्स के रूप में organise होता है, ताकि Editor जाने कि Analyst ने क्या सीखा और Poster जाने कि Editor ने कौन सा thread approve किया।
 
 ```text
-1. app.openlegion.ai पर Google से sign in करें — install करने को कुछ नहीं है।
-2. जो सोशल team आप चाहते हैं वह बताएँ; assistant उसके लिए एजेंट्स बना देता है।
-3. Free शुरू करें: $0, 1,000 one-time credits, कोई card नहीं। Pro $29/month है।
+1. openlegion-app.vercel.app/sign-in पर आमंत्रित Google खाते से sign in करें — install करने को कुछ नहीं है।
+2. असिस्टेंट को बताएँ कि आपको क्या चाहिए।
+3. चैट में दी गई फ़ाइल की समीक्षा करें।
 ```
 
 ## Agencies, Creators, और In-House Marketing Teams के लिए बनाया गया
@@ -182,7 +182,7 @@ Agencies के लिए AI सोशल मीडिया management इस c
 ## CTA
 
 **स्वायत्त सोशल मीडिया एजेंट्स deploy करने के लिए तैयार हैं?**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai) | [Demo book करें](https://app.openlegion.ai)
+[देखें कि App कैसे काम करता है](/app) | [V1 इंजन के दस्तावेज़ (आर्काइव)](https://docs.openlegion.ai) | [देखें कि App कैसे काम करता है](/app)
 
 ---
 
@@ -208,7 +208,7 @@ Buffer, Hootsuite, और Sprout Social एक manual scheduling product के 
 
 ### AI सोशल मीडिया मैनेजमेंट की कीमत क्या है?
 
-काम $0.001 प्रति credit पर metered है, और हर task की exact cost दिखती है। Free $0 है, 1,000 one-time credits और बिना card; Pro $29/month है, 10,000 credits के साथ; Team $99/month है, 35,000 के साथ। हर एजेंट का अपना credit बजट होता है, जो chained replies या reply spirals से runaway costs को रोकता है। Models preset से चुने जाते हैं — Smartest, Smart या Normal — प्रति एजेंट या प्रति workspace, इसलिए एक five-agent सोशल team Normal पर बहुत कम खर्च में बैठ सकती है।
+[OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। OpenLegion इच्छुक पार्टनर को [Platform](/pricing) की दरें सीधे बताता है।
 
 ### यह किन सोशल प्लेटफ़ॉर्म्स को support करता है?
 
@@ -220,7 +220,7 @@ Deterministic rate limits और human-pace cadence के माध्यम �
 
 ### क्या मैं sensitive posts के लिए loop में human रख सकता हूँ?
 
-हाँ। Team में कोई भी एजेंट post करने से पहले human approval के लिए एक designated channel — web chat, Telegram, Slack, या एक webhook — पर escalate कर सकता है। सामान्य patterns में शामिल हैं competitor mention करने वाले किसी भी reply, follower threshold से अधिक account से किसी भी DM, या pre-flagged keywords वाले किसी भी post को hard-escalate करना। एजेंट approval का wait करता है और फिर human-edited version के साथ proceed करता है, memory में edit pattern को persist करता है ताकि भविष्य के समान cases approved style के करीब lean करें।
+निमंत्रण मिलने पर आप असिस्टेंट को काम सौंप सकते हैं और चैट में फ़ाइलें देख सकते हैं।
 
 ### 2026 में सबसे अच्छा AI सोशल मीडिया मैनेजमेंट tool क्या है?
 
@@ -228,7 +228,7 @@ Deterministic rate limits और human-pace cadence के माध्यम �
 
 ### क्या OpenLegion open-source या free AI सोशल मीडिया मैनेजमेंट सॉफ्टवेयर है?
 
-OpenLegion engine PolyForm Perimeter License 1.0.1 के तहत source-available प्रकाशित है; hosted प्लेटफ़ॉर्म proprietary है और इसे चलाने का यही तरीका है। फिर भी एक free tier है: $0, 1,000 one-time credits, कोई card नहीं। Security primitives — vault में रखे credentials, sandboxed task runs, हर action के आगे एक policy engine, प्रति-एजेंट budgets — प्लेटफ़ॉर्म के हैं, कोई paid add-on नहीं।
+V1 इंजन आर्काइव में है और इसका सोर्स कोड PolyForm Perimeter License 1.0.1 के तहत उपलब्ध है। मौजूदा App और Platform को OpenLegion होस्ट करता है। OpenLegion App का इस्तेमाल करने के लिए निमंत्रण चाहिए।
 
 ### क्या OpenLegion कई clients चलाने वाली agencies के लिए AI सोशल मीडिया management के रूप में काम करता है?
 
@@ -236,4 +236,4 @@ OpenLegion engine PolyForm Perimeter License 1.0.1 के तहत source-avail
 
 ### मैं OpenLegion पर AI सोशल मीडिया मैनेजमेंट के साथ कैसे शुरू करूँ?
 
-app.openlegion.ai पर Google से sign in करें — install करने को कुछ नहीं है, और Free $0 है, 1,000 one-time credits और बिना card। Assistant को बताएँ कि आप किन सोशल accounts को cover करना चाहते हैं और वह प्रत्येक के लिए एक एजेंट बनाता है, एक model preset चुनता है, और हर एक का credit बजट सेट करता है। First-run-to-first-draft दस मिनट से कम लेता है।
+[OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। चैट में असिस्टेंट से ड्राफ़्ट माँगें और उसकी दी हुई फ़ाइल की समीक्षा करें।

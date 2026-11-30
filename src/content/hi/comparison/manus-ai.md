@@ -36,7 +36,7 @@ OpenLegion एक hosted, security-first [AI एजेंट प्लेटफ�
 - **Security concern**: Aurascape पर independent researchers ने SilentBridge discover किया — Manus के विरुद्ध zero-click indirect prompt injection attacks का एक class जो cloud metadata IPs और internal networks को access कर सकता है।
 - **Credential model**: Manus login credentials को अपने backend पर uploaded encrypted session replay files के रूप में store करता है। OpenLegion credentials को एक vault में रखता है, model के बाहर inject करते हुए — एजेंट्स कच्ची keys कभी नहीं देखते।
 - **Cost predictability**: Manus users अप्रत्याशित credit consumption report करते हैं। एक user ने एक task पर 8,555 credits खर्च किए जो "100% complete" report किया गया था जो केवल 37% finished था। OpenLegion हर एजेंट को उसका अपना credit बजट एक hard cutoff के साथ देता है।
-- **Deployment**: Manus explicitly local या self-hosted deployment reject करता है। OpenLegion एक hosted web app है — Google से sign in करें और शुरू करें।
+- **Deployment**: Manus explicitly local या self-hosted deployment reject करता है। OpenLegion एक hosted web app है — आमंत्रित Google खाते से sign in करें और शुरू करें।
 
 ## Side-by-Side Comparison
 
@@ -44,7 +44,7 @@ OpenLegion एक hosted, security-first [AI एजेंट प्लेटफ�
 |---|---|---|
 | **Primary focus** | Secure multi-agent orchestration | स्वायत्त task execution |
 | **Architecture** | हर action के आगे एक policy engine | प्रति session Virtual computer (Firecracker microVM) |
-| **Source model** | Engine source-available (PolyForm Perimeter License 1.0.1) | Closed source (proprietary) |
+| **Source model** | आर्काइव किया गया V1 इंजन (PolyForm Perimeter 1.0.1) | Closed source (proprietary) |
 | **एजेंट isolation** | प्रति task एक sandboxed run, default पर कोई network access नहीं | प्रति session Firecracker microVM (~150ms spin-up) |
 | **Credential management** | Vault में रखे — model के बाहर inject, एजेंट्स keys कभी नहीं देखते | Manus backend पर uploaded Encrypted session replay files |
 | **Budget / cost controls** | Hard cutoff के साथ प्रति-एजेंट credit बजट | Credit-based, कोई प्रति-task limits नहीं, कोई rollover नहीं |
@@ -52,7 +52,7 @@ OpenLegion एक hosted, security-first [AI एजेंट प्लेटफ�
 | **Underlying models** | Smartest, Smart और Normal presets | Claude 3.5/3.7 Sonnet + Alibaba Qwen (कोई model choice नहीं) |
 | **Self-hosted** | नहीं — hosted web app, install करने को कुछ नहीं | नहीं — cloud-only, explicitly rejected |
 | **Multi-agent** | प्रति-एजेंट tool grants के साथ एजेंट्स durable records के रूप में | "Wide Research" parallel sub-agents deploy करता है (कोई user control नहीं) |
-| **Pricing** | Free $0 (1,000 credits) से $99/mo (35,000 credits) | Free (300 credits/day) से $199/mo (19,900 credits) |
+| **Pricing** | [OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। OpenLegion इच्छुक पार्टनर को [Platform](/pricing) की दरें सीधे बताता है। | Free (300 credits/day) से $199/mo (19,900 credits) |
 | **Community** | GitHub पर source-available engine | 186,000+ Discord members |
 | **Best for** | Security-first governance की आवश्यकता वाली Production teams | General-purpose स्वायत्त task execution |
 
@@ -88,7 +88,7 @@ OpenLegion हर action के आगे एक ही policy engine रखत�
 
 **आपको cost predictability चाहिए।** Manus credit consumption अप्रत्याशित है — users incomplete results के साथ पूरे credit allowances drain करने वाले tasks report करते हैं। OpenLegion हर एजेंट के credit बजट पर एक hard cutoff enforce करता है, और हर task की exact cost दिखाता है। आप exactly control करते हैं कि प्रत्येक एजेंट क्या खर्च कर सकता है।
 
-**आपको ऐसी approvals चाहिए जिन्हें आप enforce कर सकें।** Manus users को sub-agent behavior पर कोई control नहीं देता। OpenLegion पर काम तीन walls पर owner की approval के लिए रुकता है: आपकी ओर से किसी third party तक पहुँचना, data delete करना, और untrusted content पर act करना।
+**आपको ऐसी approvals चाहिए जिन्हें आप enforce कर सकें।** Manus users को sub-agent behavior पर कोई control नहीं देता। टूल की सेटिंग और टेम्पलेट की नीतियाँ तय करती हैं कि किन कार्रवाइयों के लिए मंज़ूरी चाहिए। वर्कस्पेस में अधिकृत उपयोगकर्ता रुकी हुई कार्रवाई की समीक्षा करता है।
 
 **आपको transparency और auditability चाहिए।** Manus एक closed-source black box है। OpenLegion का engine source-available प्रकाशित और auditable है। हर tool call, delegation और approval एजेंट की identity, एक timestamp और task की exact cost के साथ record होता है।
 
@@ -105,7 +105,7 @@ Manus AI और OpenLegion fundamentally विभिन्न problems solve �
 ## CTA
 
 **अपनी एजेंट team के लिए production-grade security चाहिए?**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai)
+[Platform की क्विकस्टार्ट गाइड पढ़ें](https://platform.openlegion.ai/docs/quickstart) | [V1 इंजन के दस्तावेज़ (आर्काइव)](https://docs.openlegion.ai)
 
 ---
 
@@ -127,11 +127,11 @@ Manus login credentials को अपने cloud backend पर uploaded encryp
 
 ### Manus AI की कीमत क्या है?
 
-Manus Free (300 दैनिक credits), Plus ($39/month, 3,900 credits), और Pro ($199/month, 19,900 credits) tiers plus Team/Enterprise custom plans प्रदान करता है। औसत task cost लगभग $2 है, लेकिन credit consumption अप्रत्याशित है। OpenLegion 1,000 one-time credits के साथ $0 free है, Pro के लिए $29/month में 10,000, और हर एजेंट का बजट तय करता है।
+Manus Free (300 दैनिक credits), Plus ($39/month, 3,900 credits), और Pro ($199/month, 19,900 credits) tiers plus Team/Enterprise custom plans प्रदान करता है। औसत task cost लगभग $2 है, लेकिन credit consumption अप्रत्याशित है। [OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। OpenLegion इच्छुक पार्टनर को [Platform](/pricing) की दरें सीधे बताता है।
 
 ### क्या मैं Manus AI को self-host कर सकता हूँ?
 
-नहीं। Manus AI cloud-only है कोई self-hosted option के बिना। OpenLegion भी एक hosted web app है — Google से sign in करें, install करने को कुछ नहीं और launch पर कोई self-host option नहीं।
+नहीं। Manus AI cloud-only है कोई self-hosted option के बिना। OpenLegion भी एक hosted web app है — आमंत्रित Google खाते से sign in करें, install करने को कुछ नहीं और launch पर कोई self-host option नहीं।
 
 ### क्या मैं Manus AI से OpenLegion में migrate कर सकता हूँ?
 

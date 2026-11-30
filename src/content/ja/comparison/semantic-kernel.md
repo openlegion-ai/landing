@@ -56,7 +56,7 @@ OpenLegionは、エンタープライズSDKの幅広さよりもタスクごと�
 | **エンタープライズ機能** | 組み込み：サンドボックス実行、ボルト、予算、レシート | フィルタ（ファンクション呼び出し、プロンプトレンダー、自動ファンクション）、Copilot統合 |
 | **クラウド統合** | ホスト型、自分で動かすクラウドなし | 深いAzure統合（Key Vault、マネージドアイデンティティ、Entra ID） |
 | **GitHubスター** | 非公開 | 約27,300 |
-| **ライセンス** | エンジン：PolyForm Perimeter License 1.0.1 | MIT |
+| **ライセンス** | アーカイブされた V1 エンジン (PolyForm Perimeter 1.0.1) | MIT |
 | **適した用途** | セキュリティ最優先のガバナンスを必要とする本番チーム | Copilot拡張を構築するMicrosoftエンタープライズチーム |
 
 ## アーキテクチャの違い
@@ -95,9 +95,9 @@ OpenLegionはすべてのアクションの前段に単一のポリシーエン�
 
 **プラットフォーム移行リスクを避けたい場合。** SKはメンテナンスモードに入りつつあります。Microsoft Agent Frameworkへの移行はAPI変更を導入します。OpenLegionは予定された非推奨なしにアクティブに開発されています。
 
-**インフラを運用したくない場合。** OpenLegionはホスト型Webアプリです：Googleでサインインして始めるだけ。SKのエンタープライズ機能はAzureを必要とします。
+**インフラを運用したくない場合。** OpenLegionはホスト型Webアプリです：招待済みの Google アカウントでサインインして始めるだけ。SKのエンタープライズ機能はAzureを必要とします。
 
-モデルはプリセットで選択します：Smartest、Smart、Normal。作業は1クレジット$0.001で計量されます。
+モデルはプリセットで選択します：Smartest、Smart、Normal。作業はクレジット単位で計量されます。
 
 ## 正直なトレードオフ
 
@@ -110,7 +110,7 @@ MicrosoftのAIスタック上に構築しているなら、Semantic Kernel（ま
 ## CTA
 
 **エージェントチームに本番グレードのセキュリティが必要ですか？**
-[今すぐ始める](https://app.openlegion.ai) | [ドキュメントを読む](https://docs.openlegion.ai)
+[Platform のクイックスタート](https://platform.openlegion.ai/docs/quickstart) | [V1 エンジンのドキュメント（アーカイブ）](https://docs.openlegion.ai)
 
 ---
 

@@ -28,7 +28,7 @@ related:
 
 # Hospedagem Gerenciada de Agentes de IA para Frotas de Agentes Seguras
 
-Você queria uma força de trabalho de IA. O que ganhou foi um segundo emprego em DevOps. A hospedagem gerenciada de agentes de IA devolve esse emprego. Ela roda os servidores, o isolamento, o cofre de credenciais e os orçamentos de que seus agentes precisam, para que você não provisione nada disso. A OpenLegion é uma aplicação web hospedada: basta entrar com o Google e começar, sem nada para instalar e sem VPS dedicado para alugar, com suas chaves num cofre que os agentes nunca tocam e um orçamento em cada agente por padrão. Você traz um objetivo; nós rodamos o chão por baixo.
+Você queria uma força de trabalho de IA. O que ganhou foi um segundo emprego em DevOps. A hospedagem gerenciada de agentes de IA devolve esse emprego. Ela roda os servidores, o isolamento, o cofre de credenciais e os orçamentos de que seus agentes precisam, para que você não provisione nada disso. A OpenLegion é uma aplicação web hospedada: basta entrar com uma conta Google convidada e começar, sem nada para instalar e sem VPS dedicado para alugar, com suas chaves num cofre que os agentes nunca tocam e um orçamento em cada agente por padrão. Você traz um objetivo; nós rodamos o chão por baixo.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -40,9 +40,9 @@ Você queria uma força de trabalho de IA. O que ganhou foi um segundo emprego e
 - A hospedagem gerenciada de agentes de IA remove o trabalho entre você e um time rodando: sem configuração de servidor, sem ajuste de Docker, sem cofre para operar.
 - Os agentes são registros duráveis, não servidores: criar um é instantâneo, um agente ocioso não custa nada e um workspace pode rodar centenas.
 - As credenciais ficam num cofre e são injetadas fora do modelo, que só guarda um handle, então um agente comprometido não consegue lê-las.
-- Cada agente carrega seu próprio orçamento, e cada unidade de trabalho é um despertar registrado e medido em créditos de US$ 0,001 cada.
-- O motor é publicado com código-fonte disponível sob a PolyForm Perimeter License 1.0.1; a plataforma hospedada é proprietária.
-- O Free é $0 com 1,000 créditos únicos e sem cartão; o Pro custa $29/mês com 10.000 créditos; o Team custa $99/mês com 35.000.
+- Cada agente carrega seu próprio orçamento, e cada unidade de trabalho é um despertar registrado e medido em créditos.
+- O motor V1 está arquivado e seu código está disponível sob a licença PolyForm Perimeter License 1.0.1. A OpenLegion hospeda o App e a Platform atuais.
+- O acesso ao [OpenLegion App](/app) é por convite. A OpenLegion informa os preços da [Platform](/pricing) diretamente aos parceiros interessados.
 
 ## O Custo Oculto de "Apenas Rode um Agente"
 
@@ -52,34 +52,34 @@ Em algum ponto entre o protótipo e a produção, o trabalho muda de forma silen
 
 A hospedagem gerenciada existe para absorver exatamente essa camada. Com a oferta hospedada da OpenLegion você ganha:
 
-- **Uma aplicação web hospedada** sem nada para instalar e sem VPS dedicado para alugar — basta entrar com o Google e começar.
+- **Uma aplicação web hospedada** sem nada para instalar e sem VPS dedicado para alugar — basta entrar com uma conta Google convidada e começar.
 - **Uma execução em sandbox para cada tarefa** — cada tarefa roda sob demanda e depois para, e o código que o agente escreve não tem acesso à rede por padrão.
 - **Um cofre de credenciais** que mantém chaves de API e tokens OAuth inteiramente fora do modelo, que só guarda um handle.
 - **Imposição de orçamento por agente** com cortes rígidos, para que um agente em loop não gere uma fatura surpresa.
 - **Um dashboard de controle** para implantar templates, conversar com agentes, acompanhar custo e saúde ao vivo e pausar qualquer coisa que se comporte mal.
-- **Créditos incluídos** em todo plano, renovados todo mês, com os modelos escolhidos por preset — Smartest, Smart ou Normal.
+- A Platform mede o uso em créditos e permite definir limites de gastos por espaço de trabalho de cada cliente.
 
 ## Hospedagem Gerenciada vs Auto-Hospedagem: Como Escolher
 
-A plataforma da OpenLegion é apenas hospedada, e o motor por baixo é publicado com código-fonte disponível. A comparação abaixo é o trade-off geral entre rodar a infraestrutura de agentes você mesmo e tê-la rodando para você.
+A coluna sobre auto-hospedagem descreve o motor V1 arquivado. A OpenLegion hospeda o App e a Platform atuais.
 
-| Consideração | Auto-hospedado (PolyForm Perimeter License 1.0.1) | Hospedagem gerenciada |
+| Consideração | Motor V1 arquivado (PolyForm Perimeter 1.0.1) | Hospedagem gerenciada |
 |---|---|---|
 | Quem roda os servidores | Você | OpenLegion |
-| Tempo de setup | Três comandos na sua máquina | Entrar com o Google, nada para instalar |
+| Tempo de setup | Três comandos na sua máquina | Entrar com uma conta Google convidada, nada para instalar |
 | Cofre de credenciais | Você o opera | Operado para você, fora do modelo |
 | Atualizações e correções | Você puxa e reimplanta | Aplicadas para você |
 | Residência de dados | Totalmente na sua infraestrutura | Na plataforma hospedada que operamos |
 | Melhor para | Regulado, air-gapped, controle total | Times que querem um time rodando hoje |
-| Modelo de custo | Seus próprios custos de servidor | Free $0, Pro $29/mês, Team $99/mês |
+| Modelo de custo | Seus próprios custos de servidor | O acesso ao [OpenLegion App](/app) é por convite. A OpenLegion informa os preços da [Platform](/pricing) diretamente aos parceiros interessados. |
 
 Escolha auto-hospedagem quando conformidade, residência de dados ou controle total sobre o host pesarem mais que o custo de operá-lo. Escolha hospedagem gerenciada quando você quer agentes trabalhando nesta tarde e prefere não ser dono de um cofre, de um runtime e de uma cadência de atualizações. A OpenLegion oferece apenas a plataforma hospedada no lançamento, então não existe plataforma auto-hospedada para a qual migrar.
 
 ## O Que Acontece Quando Você Clica em Deploy
 
-Entre com o Google e seu workspace está pronto — não há nada para provisionar. Um assistente é criado junto, e ele cria os colegas de equipe necessários. A partir daí você descreve o time que quer (uma mesa de pesquisa, um pipeline de vendas, um estúdio de conteúdo) e a plataforma cria cada papel como um registro durável com sua própria memória, orçamento e permissões de ferramenta.
+Quem recebeu um convite pode atribuir tarefas ao assistente e revisar arquivos no chat. Um plano ativo do App permite adicionar agentes ao espaço de trabalho ao qual você recebeu acesso por convite.
 
-Os agentes coordenam pela [camada de orquestração](/learn/ai-agent-orchestration): o trabalho é organizado em metas, tarefas e agentes, com despertares por evento e delegação entre colegas de equipe. Cada ação é uma intenção verificada por um único motor de políticas antes de acontecer, o que mantém o comportamento auditável e os custos previsíveis. Você fala com os agentes no chat web em todos os planos, por Telegram e webhooks a partir do Pro, ou por Slack e e-mail de entrada no Team e acima.
+Agende uma execução semanal para receber um novo relatório. Num produto que coordena vários agentes, a [camada de orquestração](/learn/ai-agent-orchestration) pode distribuir tarefas e acompanhar o seu progresso.
 
 ## Segurança Que Você Não Precisa Construir
 
@@ -95,7 +95,7 @@ Você herda tudo isso ao se cadastrar, não ao ler um guia de endurecimento e im
 
 ## Preços e Pelo Que Você Paga
 
-O Free é $0 com 1,000 créditos únicos e sem cartão; o Pro custa $29/mês com 10.000 créditos; o Team custa $99/mês com 35.000; o Enterprise começa em $1.500. O trabalho é medido em créditos de US$ 0,001 cada, e o custo exato de cada tarefa fica visível. Os créditos incluídos renovam todo mês; os pacotes de créditos comprados nunca expiram. A cobrança roda no Stripe. Compare os limites dos planos na [página de preços](/pricing).
+O acesso ao [OpenLegion App](/app) é por convite. A OpenLegion informa os preços da [Platform](/pricing) diretamente aos parceiros interessados. A Platform mede o uso em créditos e permite definir limites de gastos por espaço de trabalho de cada cliente.
 
 ## A Visão do OpenLegion
 
@@ -104,7 +104,7 @@ A maioria da "hospedagem de agentes de IA" no mercado é um processo compartilha
 ## CTA
 
 **Implante um time de agentes seguro sem rodar a infraestrutura.**
-[Começar Agora](https://app.openlegion.ai) | [Ver Preços](/pricing) | [Ler a Documentação](https://docs.openlegion.ai)
+[Veja como funciona o App](/app) | [Ver Preços](/pricing) | [Documentação do motor V1 (arquivada)](https://docs.openlegion.ai)
 
 ---
 
@@ -118,7 +118,7 @@ Hospedagem gerenciada de agentes de IA é um serviço que provisiona e opera a i
 
 ### Como a hospedagem gerenciada é diferente de auto-hospedar o OpenLegion?
 
-A OpenLegion é uma aplicação web hospedada, e não existe plataforma auto-hospedada no lançamento. Auto-hospedar, em geral, significa que você roda os servidores, opera o cofre e aplica as atualizações por conta própria, o que serve para ambientes regulados ou air-gapped. Hospedagem gerenciada significa que a OpenLegion roda a plataforma, opera o cofre e a corrige para você. O motor por baixo é publicado com código-fonte disponível sob a PolyForm Perimeter License 1.0.1; a plataforma hospedada é proprietária.
+A OpenLegion é uma aplicação web hospedada, e não existe plataforma auto-hospedada no lançamento. Auto-hospedar, em geral, significa que você roda os servidores, opera o cofre e aplica as atualizações por conta própria, o que serve para ambientes regulados ou air-gapped. Hospedagem gerenciada significa que a OpenLegion roda a plataforma, opera o cofre e a corrige para você. O motor V1 está arquivado e seu código está disponível sob a licença PolyForm Perimeter License 1.0.1. A OpenLegion hospeda o App e a Platform atuais.
 
 ### É seguro hospedar agentes de IA que seguram minhas chaves de API e de carteira?
 
@@ -126,15 +126,15 @@ Sim, quando as chaves nunca ficam dentro do agente. Na OpenLegion, chaves de API
 
 ### Quanto custa a hospedagem gerenciada de agentes de IA?
 
-O Free é $0 com 1,000 créditos únicos e sem cartão; o Pro custa $29/mês com 10.000 créditos; o Team custa $99/mês com 35.000; o Enterprise começa em $1.500. A taxa cobre a plataforma hospedada, o cofre de credenciais, o dashboard e os créditos incluídos do plano — não há VPS dedicado para pagar. O trabalho é medido em créditos de US$ 0,001 cada, os créditos incluídos renovam todo mês e os pacotes comprados nunca expiram.
+O acesso ao OpenLegion App é por convite. A OpenLegion informa os preços da Platform diretamente aos parceiros interessados. A Platform mede o uso em créditos e permite definir limites de gastos por espaço de trabalho de cada cliente.
 
 ### Preciso saber Docker ou DevOps para usar hospedagem gerenciada?
 
-Não. A OpenLegion é uma aplicação web hospedada: basta entrar com o Google e começar — não há nada para instalar. Você trabalha por um dashboard: descreva o time que quer e o assistente cria os colegas de equipe necessários. Docker, Python e administração de servidor não fazem parte disso.
+Não. A OpenLegion é uma aplicação web hospedada: basta entrar com uma conta Google convidada e começar — não há nada para instalar. Você trabalha por um dashboard: descreva o time que quer e o assistente cria os colegas de equipe necessários. Docker, Python e administração de servidor não fazem parte disso.
 
 ### Posso migrar de hospedagem gerenciada para auto-hospedado depois?
 
-Não no lançamento. A plataforma hospedada é a única forma de rodar a OpenLegion hoje, e ela é proprietária; o motor por baixo é publicado com código-fonte disponível sob a PolyForm Perimeter License 1.0.1. Ainda não há distribuição auto-hospedada para a qual migrar, então conte com a plataforma hospedada por enquanto.
+Não no lançamento. O motor V1 está arquivado e seu código está disponível sob a licença PolyForm Perimeter License 1.0.1. A OpenLegion hospeda o App e a Platform atuais.
 
 ### Quantos agentes posso hospedar em um plano gerenciado?
 

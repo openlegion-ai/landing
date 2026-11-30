@@ -56,7 +56,7 @@ OpenClaw and OpenLegion share a vision — AI agents that act autonomously — b
 | **Known CVEs** | None disclosed | Critical RCE vulnerability (CVSS 8.8) + multiple others |
 | **Malicious skills** | N/A | 400+ malicious ClawHub skills discovered |
 | **Creator status** | Active | Original creator departed (early 2026) |
-| **License** | Engine: PolyForm Perimeter License 1.0.1 | MIT (core) |
+| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | MIT (core) |
 
 ## Choose OpenClaw if...
 
@@ -94,7 +94,7 @@ OpenClaw and OpenLegion share a vision — AI agents that act autonomously — b
 
 **OpenClaw** runs agents in Docker containers but mounts the Docker socket by default for local deployment. This gives the agent container the ability to create and manage other containers on the host — which is functionally equivalent to root access. A GitHub issue (#9154) reported that the SecurityAnalyzer was not being called on tool calls by default.
 
-**OpenLegion** puts one policy engine in front of every action: each tool call, delegation, approval and cost is an intent checked before it happens and recorded as a receipt the owner can read. Each task runs on demand in its own sandbox and then stops, code the agent writes has no network access by default, and work halts for an owner's approval at three walls — reaching a third party on your behalf, deleting data, and acting on untrusted content. Agents are *explicitly untrusted*.
+**OpenLegion** puts one policy engine in front of every action: each tool call, delegation, approval and cost is an intent checked before it happens and recorded as a receipt the owner can read. Tools and template policies determine which actions need approval. Agents are *explicitly untrusted*.
 
 ### The CVE record
 
@@ -148,7 +148,7 @@ OpenLegion's single policy engine directly addresses OpenClaw's core risks: noth
 
 **OpenClaw** is designed for self-hosting with an optional cloud tier. Local deployment requires Docker with Docker socket mounting. Extensive community documentation and the $18.8M funding ensure long-term infrastructure.
 
-**OpenLegion** has no self-hosted edition and nothing to install on your machine. The hosted platform is live and requires none of that: sign in with Google, start free with 1,000 credits and no card, or go Pro at $29/month. There is no Docker socket to mount and no host of yours to reach.
+**OpenLegion** has no self-hosted edition and nothing to install on your machine. Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners. There is no Docker socket to mount and no host of yours to reach.
 
 ## Who It's For
 
@@ -169,7 +169,7 @@ For the full landscape, see our [AI agent frameworks comparison](/learn/ai-agent
 ## CTA
 
 **Production-grade security for your agent team.**
-[Get Started](https://app.openlegion.ai/onboarding) | [Read the Docs](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
 
 ---
 
@@ -207,7 +207,7 @@ OpenClaw's original creator departed the project in early 2026. OpenClaw is now 
 
 ### Can I self-host OpenLegion like OpenClaw?
 
-No. OpenClaw self-hosts on Docker; OpenLegion is a hosted web app with no self-hosted edition. Sign in with Google and start free with 1,000 credits and no card, or go Pro at $29/month.
+No. OpenClaw self-hosts on Docker; OpenLegion is a hosted web app with no self-hosted edition. Access to OpenLegion App is by invitation. OpenLegion shares Platform pricing with prospective partners.
 
 ---
 

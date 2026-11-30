@@ -106,7 +106,7 @@ This distinction has direct security implications. In a fixed pipeline, the blas
 
 Tool results are the primary injection vector in agentic workflows. OWASP LLM02 (Prompt Injection) is the top risk for LLM applications in the 2025 Top 10. For agentic workflows, the risk is amplified because agents have tool access, so an injected instruction can cause real-world actions.
 
-OpenLegion treats acting on untrusted content as one of three walls where work stops for an owner approval, plus a sandboxed run to bound the blast radius of any successful injection.
+Tools and template policies determine which actions need approval.
 
 ### Threat 2: Tool call amplification
 

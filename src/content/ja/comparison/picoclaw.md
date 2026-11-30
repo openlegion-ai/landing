@@ -52,7 +52,7 @@ PicoClawとOpenLegionは展開スペクトルの両極を占めます。PicoClaw
 | **オフライン対応** | 不可（クラウドLLMが必要） | 可能（PicoLMコンパニオン1Bモデル） |
 | **メッセージングチャネル** | Web、Telegram、Slack、メール、Webhook | 8+（Telegram、Discord、QQ、DingTalk、LINEなど） |
 | **GitHubスター** | 該当なし（ホスト型プラットフォーム） | 約20,000〜21,000 |
-| **ライセンス** | PolyForm Perimeter License 1.0.1 | MIT |
+| **ライセンス** | アーカイブされた V1 エンジン (PolyForm Perimeter 1.0.1) | MIT |
 | **既知のCVE** | ホスト型、中央でパッチ適用 | 正式CVE 0件、複数の文書化されたセキュリティギャップ |
 | **メーカー** | 独立 | 組み込みハードウェア企業 |
 | **AI生成コード** | なし | 95%がAI生成と主張 |
@@ -147,7 +147,7 @@ OpenLegionはPicoClawの欠落セキュリティフレームワーク（#782）�
 
 **PicoClaw**は任意のRISC-V、ARM64、x86_64システムで動作する単一の約8MBバイナリにコンパイルされます。ランタイム依存なし。ゲートウェイモードがWebhookを扱います。PicoLMでオフライン運用が可能。展開フットプリントはいかなるエージェントフレームワークでも最小です。
 
-**OpenLegion**は展開するバイナリではありません。$10 RISC-Vボードでは動作できません。ホスト型プラットフォームはすでに稼働しており、それらは一切不要です。Googleでサインインし、1,000クレジット・カード不要で無料で始めるか、月額$29でProを利用できます。プラットフォーム内で動作することはエッジハードウェアを除外しますが、PicoClawが欠くセキュリティ隔離を可能にします。
+**OpenLegion**は展開するバイナリではありません。$10 RISC-Vボードでは動作できません。[OpenLegion App](/app) は招待制です。OpenLegion [Platform](/pricing) の料金は、提携を検討している企業に個別に案内しています。プラットフォーム内で動作することはエッジハードウェアを除外しますが、PicoClawが欠くセキュリティ隔離を可能にします。
 
 ## 想定ユーザー
 
@@ -168,7 +168,7 @@ PicoClawは他のいかなるフレームワークもできないことをしま
 ## CTA
 
 **実クレデンシャルを扱うエージェントチーム向けのセキュリティインフラ。**
-[今すぐ始める](https://app.openlegion.ai) | [ドキュメントを読む](https://docs.openlegion.ai) | [全比較を見る](/comparison)
+[Platform のクイックスタート](https://platform.openlegion.ai/docs/quickstart) | [V1 エンジンのドキュメント（アーカイブ）](https://docs.openlegion.ai) | [全比較を見る](/comparison)
 
 ---
 

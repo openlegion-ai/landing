@@ -52,7 +52,7 @@ OpenLegion agents are durable records, not servers: each task runs on demand and
 
 Prompt injection targeting multi-agent pipelines is a recurring attack class. An adversarial payload in external data retrieved by Agent A can propagate to Agent B through handoffs, accumulating injection weight at each hop.
 
-OpenLegion's delegation passes a structured task between agents rather than a raw string, and every delegation is an intent the policy engine checks before it happens. Acting on untrusted content is one of the three walls where work stops for an owner's approval, so an injected instruction cannot quietly cross a hop. These structural constraints on inter-agent communication limit injection propagation without requiring the agents themselves to detect and reject injections. See [AI agent security](/learn/ai-agent-security) for the broader threat model.
+OpenLegion's delegation passes a structured task between agents rather than a raw string, and every delegation is an intent the policy engine checks before it happens. Tools and template policies determine which actions need approval. These structural constraints on inter-agent communication limit injection propagation without requiring the agents themselves to detect and reject injections. See [AI agent security](/learn/ai-agent-security) for the broader threat model.
 
 ## Compliance and Audit Requirements
 
@@ -84,7 +84,7 @@ OpenLegion's per-agent budgets provide automatic containment for cost-related in
 
 LangGraph's runtime pulls in a large transitive dependency graph through the LangChain ecosystem. Each dependency is a potential supply chain attack vector. The state persistence model means any dependency involved in workflow state encoding is part of the credential exposure surface.
 
-OpenLegion is a hosted web app: sign in with Google and start — there is nothing to install. There is no runtime on your side to patch and no agent image whose transitive dependencies you have to track. The platform's dependency surface is maintained by the team that runs it.
+OpenLegion is a hosted web app: sign in with an invited Google account and start — there is nothing to install. There is no runtime on your side to patch and no agent image whose transitive dependencies you have to track. The platform's dependency surface is maintained by the team that runs it.
 
 ## Selecting Between the Two Platforms
 
@@ -117,7 +117,7 @@ OpenLegion is a hosted web app: sign in with Google and start — there is nothi
 | **Hard per-agent spending limits** | Not available | Built-in via per-agent credit budgets |
 | **Static pre-deployment permission audit** | Not available | Built-in via per-agent tool grants |
 | **Enterprise production track record** | Uber, LinkedIn, Klarna | New platform |
-| **Open-source license** | MIT | PolyForm Perimeter 1.0.1 (engine, source-available) |
+| **Open-source license** | MIT | Archived V1 engine (PolyForm Perimeter 1.0.1) |
 
 ## OpenLegion's Take
 
@@ -127,7 +127,7 @@ The security gap is real. Three documented vulnerabilities in the LangChain ecos
 
 OpenLegion's credential vault eliminates the credential-in-process pattern entirely. This is not a better implementation of the same security model — it is a different model. Whether that difference matters depends on your threat model: if a compromised agent gaining API key access is a reportable security incident for your organization, OpenLegion's architecture makes it structurally impossible. If your security posture accepts credentials in the agent process with external controls, LangGraph's flexibility and maturity are the better tradeoff.
 
-[Deploy agent workflows with structural credential isolation and per-agent spending limits on OpenLegion →](https://app.openlegion.ai)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart)
 
 <!-- SCHEMA: FAQPage -->
 ## Frequently Asked Questions

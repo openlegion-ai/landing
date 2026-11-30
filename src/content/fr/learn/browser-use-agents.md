@@ -106,7 +106,7 @@ Trois approches : navigateurs comportementaux (résistance aux empreintes), serv
 | **Support CAPTCHA** | Sans objet — pas d'automatisation de navigateur | Aucun intégré | Aucun intégré | Service de résolution |
 | **Sandboxing container** | Exécution de tâche en bac à sable, sans réseau par défaut | Aucun | Aucun | Cloud sandbox |
 | **Étoiles GitHub** | — | 96 282 (mai 2026) | N/A | ~9 000 |
-| **Licence** | PolyForm Perimeter 1.0.1 (moteur) | MIT | Apache 2.0 | MIT |
+| **Licence** | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | MIT | Apache 2.0 | MIT |
 
 ## Quand utiliser les agents navigateur (et quand éviter)
 

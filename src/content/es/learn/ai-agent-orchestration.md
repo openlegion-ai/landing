@@ -94,7 +94,7 @@ OpenLegion aplica el aislamiento de credenciales a nivel de orquestación. Cada 
 
 En un flujo multi-agente, los costes de tokens se distribuyen desigualmente. Un Agente Investigador podría consumir 10 veces los tokens de un Agente de Formato. Sin presupuestos por agente, solo puede establecer un límite global — lo que significa que un agente parlanchín puede privar a otros.
 
-OpenLegion rastrea el gasto por agente en tiempo real, medido en créditos a $0.001 cada uno. Cuando un agente agota su presupuesto, la plataforma detiene a ese agente específico y reenruta o pausa el flujo — sin matar todo el pipeline. Esto es lógica de orquestación, no solo monitorización.
+OpenLegion rastrea el gasto por agente en tiempo real, medido en créditos. Cuando un agente agota su presupuesto, la plataforma detiene a ese agente específico y reenruta o pausa el flujo — sin matar todo el pipeline. Esto es lógica de orquestación, no solo monitorización.
 
 ### Aplicación de permisos en toda la flota
 

@@ -52,7 +52,7 @@ ZeroClaw 與 OpenLegion 共享安全很重要的信念。它們在 *如何* 交�
 | **多代理** | 團隊,具每代理權限 | 任務式空白脈絡 |
 | **設定** | 在應用程式中設定 | 可熱載入的 TOML |
 | **GitHub 星數** | 未公布 | ~21,600 |
-| **授權** | 引擎:PolyForm Perimeter License 1.0.1 | 雙重 Apache 2.0 + MIT |
+| **授權** | 已封存的 V1 引擎 (PolyForm Perimeter 1.0.1) | 雙重 Apache 2.0 + MIT |
 | **已知 CVE** | 未揭露任何弱點 | 0 |
 
 ## 何時選擇 ZeroClaw
@@ -133,7 +133,7 @@ OpenLegion 處理生產部署中最重要的三個落差:憑證分離(模型之�
 
 **ZeroClaw** 是所有代理框架中最易自我託管的。一個二進位、一個 TOML 設定、無相依。在任何 Linux 系統、macOS、Raspberry Pi 或 $5 VPS 上執行。可選提供 Docker 部署。閘道模式為訊息通路服務 webhook。
 
-**OpenLegion** 沒有自我託管版本,也沒有任何東西要你安裝。代管平台已上線,完全不需要這些:以 Google 登入,免費開始、享 1,000 點數且無需信用卡,或以 $29/月升級 Pro。沒有執行環境要安裝、也沒有基礎設施要維護,但也不像 ZeroClaw 那樣在你自己的硬體上執行。
+**OpenLegion** 沒有自我託管版本,也沒有任何東西要你安裝。[OpenLegion App](/app) 採邀請制。OpenLegion 會向有意合作的夥伴個別提供 [Platform](/pricing) 報價。沒有執行環境要安裝、也沒有基礎設施要維護,但也不像 ZeroClaw 那樣在你自己的硬體上執行。
 
 ## 適合誰
 
@@ -154,7 +154,7 @@ OpenLegion 將 ZeroClaw 的極小足跡換為生產安全基礎設施。若你�
 ## CTA
 
 **需要為你的代理團隊提供生產級安全?**
-[立即開始](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai) | [查看所有比較](/comparison)
+[閱讀 Platform 快速入門指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文件（已封存）](https://docs.openlegion.ai) | [查看所有比較](/comparison)
 
 ---
 

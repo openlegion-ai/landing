@@ -31,7 +31,7 @@ related:
 
 # Logiciel de gestion des réseaux sociaux par IA avec agents autonomes
 
-Le **logiciel de gestion des réseaux sociaux par IA** a dépassé le stade des outils de programmation de tweets. L'autonomie réelle, ce sont des agents qui se connectent aux comptes, lisent les réponses entrantes, rédigent des publications dans la voix de votre marque et les diffusent selon une cadence — n'escaladant aux humains que lorsque la politique l'exige. OpenLegion est une plateforme de gestion des réseaux sociaux par IA : des agents durables qui planifient et rédigent pour X, LinkedIn, Instagram et TikTok, et s'arrêtent pour votre approbation avant que quoi que ce soit n'atteigne un tiers. Connectez-vous avec Google — il n'y a rien à installer.
+Le **logiciel de gestion des réseaux sociaux par IA** a dépassé le stade des outils de programmation de tweets. L'autonomie réelle, ce sont des agents qui se connectent aux comptes, lisent les réponses entrantes, rédigent des publications dans la voix de votre marque et les diffusent selon une cadence — n'escaladant aux humains que lorsque la politique l'exige. OpenLegion est une plateforme de gestion des réseaux sociaux par IA : des agents durables qui planifient et rédigent pour X, LinkedIn, Instagram et TikTok, et s'arrêtent pour votre approbation avant que quoi que ce soit n'atteigne un tiers. Connectez-vous avec un compte Google invité — il n'y a rien à installer.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -44,11 +44,11 @@ Le **logiciel de gestion des réseaux sociaux par IA** a dépassé le stade des 
 - **Un agent par compte.** Chaque profil social est piloté par son propre enregistrement d'agent, avec mémoire séparée, budget en crédits séparé et identifiants séparés dans un coffre-fort. Un agent compromis ne peut pas exposer le cookie ou le jeton OAuth d'un autre compte.
 - **Couverture de toutes les grandes plateformes.** Faites un brief une fois et les agents rédigent pour X (anciennement Twitter), LinkedIn, Instagram, TikTok, Threads, Bluesky, Mastodon, Facebook, YouTube, Pinterest et Reddit, au format natif de chaque surface.
 - **Les identifiants ne touchent jamais l'agent.** Cookies de session, jetons de rafraîchissement OAuth et clés API des plateformes vivent dans un coffre-fort et sont injectés hors du modèle, qui ne détient jamais qu'une référence.
-- **Budgets en crédits stricts** empêchent les explosions de coûts liées aux spirales de réponses. Chaque agent porte son propre budget, le travail est mesuré en crédits à $0,001 l'unité, et la plateforme arrête l'agent au crédit près.
+- **Budgets en crédits stricts** empêchent les explosions de coûts liées aux spirales de réponses. Chaque agent porte son propre budget, le travail est mesuré en crédits, et la plateforme arrête l'agent au crédit près.
 - **Cadence de publication déterministe.** Un planning définit quand chaque agent s'éveille, sur quoi il travaille et pour quel compte. Aucun mode d'échec opaque du type « le LLM a décidé de publier à 3h du matin ».
 - **La voix de marque persiste entre les sessions.** Chaque agent conserve sa propre mémoire des formulations approuvées, sujets interdits, performances passées et schémas de réponse.
 - **Hébergé, avec un moteur source-disponible.** Le moteur est publié sous PolyForm Perimeter License 1.0.1 ; la plateforme elle-même est hébergée, il n'y a donc rien à installer et rien à exploiter.
-- **Modèles par préréglage.** Choisissez Smartest, Smart ou Normal par agent ou par espace de travail. Le travail est mesuré en crédits à $0,001 l'unité et le coût exact de chaque tâche est visible.
+- **Modèles par préréglage.** Choisissez Smartest, Smart ou Normal par agent ou par espace de travail. Le travail est mesuré en crédits et le coût exact de chaque tâche est visible.
 
 ## Au-delà des planificateurs : ce que la gestion des réseaux sociaux par IA devrait signifier
 
@@ -136,7 +136,7 @@ Parce que l'équipe se décrit en langage courant, vous pouvez mettre en place u
 | **Cadence de publication** | Planificateur visuel | Planificateur visuel | Plannings — enregistrés, rejouables, auditables |
 | **Multi-comptes** | Oui, dans un seul tableau de bord | Oui, dans un seul tableau de bord | Oui, avec isolation stricte entre comptes |
 | **Choix du modèle** | LLM du fournisseur | LLM du fournisseur | Préréglages de modèles Smartest, Smart et Normal |
-| **Auto-hébergeable** | Non | Non | Non — hébergé, avec un moteur source-disponible sous PolyForm Perimeter License 1.0.1 |
+| **Auto-hébergeable** | Non | Non | Moteur V1 archivé (PolyForm Perimeter 1.0.1) |
 | **Idéal pour** | Équipes à l'aise avec un workflow centré programmation | Génération rapide de publications | Équipes exécutant des opérations sociales autonomes multi-comptes |
 
 Pour une lecture plus approfondie de la comparaison entre OpenLegion et les runtimes d'agents alternatifs en dessous, consultez le [hub de comparaison de frameworks](/comparison) complet.
@@ -154,9 +154,9 @@ Dans OpenLegion, vous décrivez l'équipe souhaitée et la plateforme la met en 
 Chacun porte son propre budget, ses propres identifiants en coffre-fort et une mémoire persistante de ce qui a fonctionné, et chaque tâche s'exécute en bac à sable. Le travail s'organise en objectifs → tâches → agents, pour que l'Editor sache ce que l'Analyst a appris et que le Poster sache quel fil l'Editor a approuvé.
 
 ```bash
-1. Connectez-vous avec Google sur app.openlegion.ai — il n'y a rien à installer.
-2. Décrivez l'équipe sociale voulue ; l'assistant crée les agents correspondants.
-3. Démarrez gratuitement : $0, 1,000 crédits uniques, sans carte. Pro est à $29/mois.
+1. Connectez-vous avec un compte Google invité sur openlegion-app.vercel.app/sign-in — il n'y a rien à installer.
+2. Indiquez à l’assistant ce dont vous avez besoin.
+3. Consultez le fichier qu’il vous remet dans le chat.
 ```
 
 ## Conçu pour les agences, les créateurs et les équipes marketing internes
@@ -182,7 +182,7 @@ Si votre équipe doit rédiger trois publications par semaine, un planificateur 
 ## CTA
 
 **Prêt à déployer des agents autonomes pour les réseaux sociaux ?**
-[Commencer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai) | [Réserver une démo](https://app.openlegion.ai)
+[Découvrir le fonctionnement de l’App](/app) | [Documentation du moteur V1 (archivée)](https://docs.openlegion.ai) | [Découvrir le fonctionnement de l’App](/app)
 
 ---
 
@@ -208,7 +208,7 @@ Cela dépend entièrement de la manière dont les identifiants sont stockés. Av
 
 ### Combien coûte la gestion des réseaux sociaux par IA ?
 
-Le travail est mesuré en crédits à $0,001 l'unité, et le coût exact de chaque tâche est visible. Le forfait gratuit est à $0 avec 1,000 crédits uniques et sans carte ; Pro est à $29/mois avec 10,000 crédits ; Team à $99/mois avec 35,000. Chaque agent porte son propre budget en crédits, ce qui arrête les coûts incontrôlés liés aux réponses en chaîne ou aux spirales de réponses. Les modèles sont choisis par préréglage — Smartest, Smart ou Normal — par agent ou par espace de travail, si bien qu'une équipe sociale de cinq agents peut tenir sur Normal pour très peu.
+L’accès à [OpenLegion App](/app) se fait sur invitation. OpenLegion communique les tarifs de la [Platform](/pricing) aux partenaires intéressés.
 
 ### Quelles plateformes sociales sont prises en charge ?
 
@@ -228,7 +228,7 @@ Le meilleur outil de gestion des réseaux sociaux par IA dépend si votre équip
 
 ### OpenLegion est-il un logiciel de gestion des réseaux sociaux par IA open-source ou gratuit ?
 
-Le moteur OpenLegion est publié en source-disponible sous PolyForm Perimeter License 1.0.1 ; la plateforme hébergée est propriétaire et c'est la façon de l'exécuter. Il existe malgré tout un palier gratuit : $0, 1,000 crédits uniques, sans carte. Les primitives de sécurité — identifiants en coffre-fort, exécutions de tâches en bac à sable, un moteur de politiques unique devant chaque action, budgets par agent — appartiennent à la plateforme, pas à une option payante.
+Le moteur V1 est archivé et son code reste disponible sous licence PolyForm Perimeter License 1.0.1. OpenLegion héberge l’App et la Platform actuelles. L’accès à OpenLegion App se fait sur invitation.
 
 ### OpenLegion fonctionne-t-il comme gestion des réseaux sociaux par IA pour les agences gérant de nombreux clients ?
 
@@ -236,4 +236,4 @@ Oui — les agences sont un cas d'usage principal. Demandez à l'assistant une c
 
 ### Comment démarrer avec la gestion des réseaux sociaux par IA sur OpenLegion ?
 
-Connectez-vous avec Google sur app.openlegion.ai — il n'y a rien à installer, et le forfait gratuit est à $0 avec 1,000 crédits uniques et sans carte. Dites à l'assistant quels comptes sociaux vous voulez couvrir : il crée un agent pour chacun, choisit un préréglage de modèle et fixe le budget en crédits de chacun. Du premier lancement au premier brouillon, il faut moins de dix minutes.
+L’accès à [OpenLegion App](/app) se fait sur invitation. Demandez un brouillon à l’assistant dans le chat, puis examinez le fichier qu’il vous remet.

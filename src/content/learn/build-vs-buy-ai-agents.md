@@ -126,7 +126,7 @@ These solve the runtime. Their core objects are agents, sessions and environment
 
 OpenLegion is our product, so weigh this accordingly. You define the agent and its tools as code. OpenLegion runs one isolated workspace per end customer, checks every tool call against policy, keeps a receipt for each action, holds three kinds of action for a person's approval (reaching a third party, deleting data, acting on untrusted content), and reserves credits against per-customer caps before each step. Keys stay in a vault the model never sees.
 
-Today it is in private beta and hosted only, with no published partner prices, a TypeScript kit still in development, and no SOC 2, ISO 27001 or HIPAA certification. For a buyer, that means joining as an early partner, not signing up and testing alone this afternoon.
+Today it is in private beta and hosted only, with no published partner prices, a TypeScript SDK and CLI published on npm, and no SOC 2, ISO 27001 or HIPAA certification. For a buyer, that means joining as an early partner, not signing up and testing alone this afternoon.
 
 | | Framework or SDK | Model vendor's managed agents | Multi-tenant agent harness |
 |---|---|---|---|
@@ -149,7 +149,7 @@ Buy when agents are a feature of your product, not the product. Buy when you nee
 
 ## The hybrid path most teams end up on
 
-Buy the harness, build the agent. Instructions, tools and UI hold your product knowledge, so keep them in your repo, and write tools as plain functions or an MCP server so they move with you. Here is a tool in OpenLegion's kit, shown as a preview of its API whose names may change before release:
+Buy the harness, build the agent. Instructions, tools and UI hold your product knowledge, so keep them in your repo, and write tools as plain functions or an MCP server so they move with you. This example uses OpenLegion’s published TypeScript SDK.
 
 ```ts
 import { defineTool } from "@openlegion/platform";
@@ -160,9 +160,10 @@ import { db } from "@/lib/db";
 export const draftCampaign = defineTool({
   description: "Draft an email campaign for one audience",
   input: z.object({ audienceId: z.string(), brief: z.string() }),
+  trust: "tool_verified",
   effect: "draft", // read · draft · write · egress
   run: async ({ audienceId, brief }, ctx) =>
-    db.campaigns.createDraft(ctx.externalRef, audienceId, brief),
+    db.campaigns.createDraft(ctx.external_ref, audienceId, brief),
 });
 ```
 
@@ -198,7 +199,7 @@ Our own limits matter here: OpenLegion is in private beta and hosted only, with 
 ## CTA
 
 **Build the agent your customers pay for. Skip building the harness.**
-[Request early access](https://app.openlegion.ai/signin) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
+[Read the developer quickstart](https://platform.openlegion.ai/docs/quickstart) | [Request Platform access](https://app.openlegion.ai/signin) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
 
 ---
 

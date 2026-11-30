@@ -53,7 +53,7 @@ ZeroClaw and OpenLegion share a conviction that security matters. They diverge o
 | **Multi-agent** | Teams with per-agent permissions | Task-based clean-slate context |
 | **Configuration** | Configured in the app | TOML hot-reloadable |
 | **GitHub stars** | Not published | ~21,600 |
-| **License** | Engine: PolyForm Perimeter License 1.0.1 | Dual Apache 2.0 + MIT |
+| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | Dual Apache 2.0 + MIT |
 | **Known CVEs** | None disclosed | 0 |
 
 ## Choose ZeroClaw if...
@@ -134,7 +134,7 @@ OpenLegion addresses the three gaps that matter most for production deployments:
 
 **ZeroClaw** is the easiest to self-host of any agent framework. One binary, one TOML config, no dependencies. Runs on any Linux system, macOS, Raspberry Pi, or $5 VPS. Docker deployment available but optional. The gateway mode serves webhooks for messaging channels.
 
-**OpenLegion** has no self-hosted edition and nothing for you to install. The hosted platform is live and requires none of that: sign in with Google, start free with 1,000 credits and no card, or go Pro at $29/month. There is no runtime to install and no infrastructure to maintain, but nothing runs on your own hardware the way ZeroClaw does.
+**OpenLegion** has no self-hosted edition and nothing for you to install. Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners. There is no runtime to install and no infrastructure to maintain, but nothing runs on your own hardware the way ZeroClaw does.
 
 ## Who It's For
 
@@ -155,7 +155,7 @@ For the full landscape, see our [AI agent frameworks comparison](/learn/ai-agent
 ## CTA
 
 **Need production-grade security for your agent team?**
-[Get Started](https://app.openlegion.ai/onboarding) | [Read the Docs](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
 
 ---
 

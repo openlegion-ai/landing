@@ -51,7 +51,7 @@ NanoClaw und OpenLegion sind die beiden Frameworks in diesem Bereich, die *beide
 | **Multi-Agent** | Teams mit Berechtigungen pro Agent | Agent Swarms (Claude-Code-Teams) |
 | **Anpassungsmodell** | In der App konfiguriert | "Skills over Features" — KI schreibt Quellcode um |
 | **GitHub-Stars** | Nicht veröffentlicht | ~7.200 |
-| **Lizenz** | Engine: PolyForm Perimeter License 1.0.1 | MIT |
+| **Lizenz** | Archivierte V1-Engine (PolyForm Perimeter 1.0.1) | MIT |
 | **Bekannte CVEs** | Keine offengelegt | 0 |
 
 ## Wählen Sie NanoClaw, wenn …
@@ -130,7 +130,7 @@ OpenLegion baut Produktionsinfrastruktur auf derselben Isolations-Grundlage auf:
 
 **NanoClaw** benötigt Node.js und entweder Apple Container (macOS) oder Docker (Linux). Das Setup ist interaktiv — Sie konfigurieren per Claude-Code-Konversation statt durch Bearbeiten von Config-Dateien. Self-Hosting ist die einzige Option; es gibt keinen gehosteten Dienst.
 
-**OpenLegion** hat keine Self-Hosted-Edition und nichts, was Sie installieren müssten. Die gehostete Plattform ist live und verlangt nichts davon: mit Google anmelden, kostenlos mit 1,000 Credits und ohne Kreditkarte starten oder für $29/Monat zu Pro wechseln. Es gibt keine eigene Runtime und keinen eigenen Server zu betreiben.
+**OpenLegion** hat keine Self-Hosted-Edition und nichts, was Sie installieren müssten. [OpenLegion App](/app) ist auf Einladung zugänglich. OpenLegion teilt die Preise für die [Platform](/pricing) interessierten Partnern direkt mit. Es gibt keine eigene Runtime und keinen eigenen Server zu betreiben.
 
 ## Für wen
 
@@ -151,7 +151,7 @@ Für die gesamte Landschaft siehe unseren [KI-Agenten-Frameworks-Vergleich](/lea
 ## CTA
 
 **Brauchen Sie den vollständigen Produktions-Stack auf isolierten Läufen?**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai) | [Alle Vergleiche ansehen](/comparison)
+[Zur Kurzanleitung für die Platform](https://platform.openlegion.ai/docs/quickstart) | [Dokumentation der V1-Engine (archiviert)](https://docs.openlegion.ai) | [Alle Vergleiche ansehen](/comparison)
 
 ---
 

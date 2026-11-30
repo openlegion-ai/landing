@@ -55,7 +55,7 @@ OpenLegion 是一個代管、安全優先的 [AI 代理框架](/learn/ai-agent-p
 | **遷移工具** | 手動 | 內建,從 OpenClaw、LangChain、AutoGPT |
 | **桌面應用** | 否 | Tauri 2.0 原生應用 |
 | **GitHub 星數** | 引擎原始碼可取得 | ~9,300 |
-| **授權** | 引擎 PolyForm Perimeter 1.0.1;平台專有 | Apache 2.0 |
+| **授權** | 已封存的 V1 引擎 (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **生產紀錄** | 代管平台已上線 | 預發布(數天大) |
 | **已知 CVE** | 無公開回報 | 0 |
 
@@ -77,7 +77,7 @@ OpenLegion 是一個代管、安全優先的 [AI 代理框架](/learn/ai-agent-p
 
 **你需要憑證隔離,而不僅是加密。** 兩個框架都對機密進行靜態加密。架構差異在於:OpenFang 的 AES-256-GCM 金庫儲存加密金鑰,由代理執行環境解密至記憶體(使用後歸零)。OpenLegion 在模型之外注入憑證,模型只持有代號 — 解密後的金鑰從不進入代理的脈絡或其執行環境。若代理被入侵,無金鑰可萃取。
 
-**你需要具硬性截止的每代理成本控制。** 每個 OpenLegion 代理都有自己的點數預算,以點數計量、每點 $0.001,並具自動硬性截止。OpenFang 的文件未描述每代理預算強制執行 — 在為 24/7 自主運作設計的系統中,這是有意義的落差。
+**你需要具硬性截止的每代理成本控制。** 每個 OpenLegion 代理都有自己的點數預算,以點數計量,並具自動硬性截止。OpenFang 的文件未描述每代理預算強制執行 — 在為 24/7 自主運作設計的系統中,這是有意義的落差。
 
 **你想要可稽核的路由。** OpenLegion 以目標 → 任務 → 代理組織工作,並將每次工具呼叫、委派與核可都記錄為擁有者可讀的收據,因此失控的迴圈受預算界限。OpenFang 的工作流程引擎支援由 LLM 推理控制的迴圈與條件分支,提供彈性但引入 LLM 驅動的路由。
 
@@ -135,7 +135,7 @@ OpenFang 的 crate 結構在技術上令人印象深刻:`openfang-kernel`(編排
 
 **OpenFang** 編譯為單一 ~32MB 二進位,可在任何 Linux/macOS 系統上執行。除二進位本身外,無執行時相依。Tauri 桌面應用提供原生 GUI。自我託管部署簡單直接,但需要 Rust 編譯或預建二進位。
 
-**OpenLegion** 沒有自我託管安裝。代管平台已上線,完全不需要這些:以 Google 登入,免費開始、享 1,000 點數且無需信用卡,或以 $29/月升級 Pro。沒有執行環境要編譯、沒有二進位要出貨、也沒有基礎設施要監控,代價是平台由我們而非由你營運。
+**OpenLegion** 沒有自我託管安裝。[OpenLegion App](/app) 採邀請制。OpenLegion 會向有意合作的夥伴個別提供 [Platform](/pricing) 報價。沒有執行環境要編譯、沒有二進位要出貨、也沒有基礎設施要監控,代價是平台由我們而非由你營運。
 
 ## 適合誰
 
@@ -156,7 +156,7 @@ OpenLegion 押下相反賭注:小而可稽核的控制面,加上深度安全保�
 ## CTA
 
 **準備好看見安全架構的實際運作?**
-[立即開始](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai) | [查看所有比較](/comparison)
+[閱讀 Platform 快速入門指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文件（已封存）](https://docs.openlegion.ai) | [查看所有比較](/comparison)
 
 ---
 

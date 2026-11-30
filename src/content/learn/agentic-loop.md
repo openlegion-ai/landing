@@ -123,7 +123,7 @@ Budget-based termination stops the loop when the agent has consumed a configured
 **Why budget-based termination is necessary even when max_turns is set:** `max_turns = 10` limits iteration count, but each iteration's cost varies by context size and model. A 10-iteration run with large tool responses (web pages, file contents) and GPT-4o may cost $2–5. A 10-iteration run with small tool responses and GPT-4o-mini may cost $0.10. `max_turns` provides iteration-count certainty but not cost certainty.
 
 **OpenLegion's budget enforcement model:**
-- Every agent carries its own budget, set per agent in the app and metered in credits worth $0.001 each
+- Every agent carries its own budget, set per agent in the app and metered in credits
 - The policy engine tracks cumulative spend per agent in real time
 - When a loop iteration would exceed the remaining budget, the policy engine refuses the intent before it reaches the model
 - The agent receives a structured budget-exhaustion error, not a 402 from the LLM provider
@@ -225,7 +225,7 @@ Prompt injection via tool response content — demonstrated by CVE-2024-5184 (Sy
 
 ### How does OpenLegion prevent runaway agentic loops?
 
-OpenLegion applies defense in depth with two enforcement layers. First, per-agent iteration limits are enforced at the application layer — the agent returns a structured error on max_turns exhaustion rather than silently truncating. Second, every agent carries its own budget, metered in credits worth $0.001 each, and the policy engine checks it before every model call. When a loop iteration would exceed the remaining budget, the intent is refused before it happens — the model never sees it. This means a prompt injection that instructs the agent to "ignore budget limits" changes only the LLM's context; it cannot override the policy engine's budget check, which operates out-of-band from the agent's reasoning loop. Runaway loops produce deterministic, bounded errors rather than unbounded API spend.
+OpenLegion applies defense in depth with two enforcement layers. First, per-agent iteration limits are enforced at the application layer — the agent returns a structured error on max_turns exhaustion rather than silently truncating. Second, every agent carries its own budget, metered in credits, and the policy engine checks it before every model call. When a loop iteration would exceed the remaining budget, the intent is refused before it happens — the model never sees it. This means a prompt injection that instructs the agent to "ignore budget limits" changes only the LLM's context; it cannot override the policy engine's budget check, which operates out-of-band from the agent's reasoning loop. Runaway loops produce deterministic, bounded errors rather than unbounded API spend.
 
 ### What is the difference between an agentic loop and a workflow?
 

@@ -138,4 +138,4 @@ LiteLLM executa como root na imagem Docker padrão sem sandboxing. OpenLegion é
 Sim. Não há configurações de provedor para transferir, porque os modelos são escolhidos por preset — Smartest, Smart ou Normal — por agente ou por workspace, e as credenciais que seus agentes ainda precisam migram para o cofre.
 
 **Experimente o OpenLegion hoje.**
-[Começar](https://app.openlegion.ai) | [Ler a documentação](https://docs.openlegion.ai) | [Comparar arquitetura de segurança de agentes IA](/learn/ai-agent-security)
+[Guia de início rápido da Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentação do motor V1 (arquivada)](https://docs.openlegion.ai) | [Comparar arquitetura de segurança de agentes IA](/learn/ai-agent-security)

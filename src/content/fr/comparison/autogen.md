@@ -50,10 +50,10 @@ OpenLegion est un [framework d'agents IA](/learn/ai-agent-platform) axé sécuri
 | **Support LLM** | Préréglages Smartest, Smart et Normal | Azure OpenAI, Anthropic, Ollama, Bedrock |
 | **Intégration cloud** | Hébergé, aucun cloud à exploiter | Profond Azure (Foundry, Entra ID, Key Vault) |
 | **Multi-agent** | Équipes avec permissions par agent | Conversations, chat de groupe, agents imbriqués, RoundRobin |
-| **Dépendances** | Aucune — connectez-vous avec Google | Écosystème AutoGen + services Azure optionnels |
+| **Dépendances** | Aucune — connectez-vous avec un compte Google invité | Écosystème AutoGen + services Azure optionnels |
 | **Étoiles GitHub** | Non publiées | ~54 700 (AutoGen) / ~5 700 (Agent Framework) |
 | **Vulnérabilités connues** | Aucune divulguée | Taux de succès d'attaque de 97 % (recherche COLM 2025) |
-| **Licence** | Moteur : PolyForm Perimeter License 1.0.1 | MIT (les deux) |
+| **Licence** | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | MIT (les deux) |
 
 ## Choisissez AutoGen / Microsoft Agent Framework si...
 
@@ -77,7 +77,7 @@ OpenLegion est un [framework d'agents IA](/learn/ai-agent-platform) axé sécuri
 
 **Vous avez besoin d'application des budgets par agent.** AutoGen n'a aucun mécanisme pour plafonner les dépenses des agents. Les conversations multi-agents peuvent itérer indéfiniment, accumulant des coûts API. OpenLegion applique des budgets en crédits stricts par agent avec coupure automatique.
 
-**Vous ne voulez pas exploiter d'infrastructure.** OpenLegion est une application web hébergée : connectez-vous avec Google et démarrez — il n'y a rien à installer. Aucun verrouillage de fournisseur cloud, aucune dépendance à Azure.
+**Vous ne voulez pas exploiter d'infrastructure.** OpenLegion est une application web hébergée : connectez-vous avec un compte Google invité et démarrez — il n'y a rien à installer. Aucun verrouillage de fournisseur cloud, aucune dépendance à Azure.
 
 ## Comparaison du modèle de sécurité
 
@@ -143,7 +143,7 @@ OpenLegion répond aux lacunes principales d'AutoGen sans dépendance Azure : le
 
 **AutoGen / Agent Framework** peut être auto-hébergé comme bibliothèque Python. L'Agent Framework ajoute des agents hébergés via Azure AI Foundry pour les équipes sur Azure. Les fonctionnalités entreprise (Key Vault, Entra ID, agents hébergés) nécessitent une infrastructure Azure.
 
-**OpenLegion** n'a aucune édition auto-hébergée et rien à installer sur votre infrastructure. La plateforme hébergée est en ligne et n'exige rien de tout cela : connectez-vous avec Google, démarrez gratuitement avec 1,000 crédits et sans carte bancaire, ou passez à Pro pour $29/mois. Aucun compte Azure, aucune facture cloud à votre charge.
+**OpenLegion** n'a aucune édition auto-hébergée et rien à installer sur votre infrastructure. L’accès à [OpenLegion App](/app) se fait sur invitation. OpenLegion communique les tarifs de la [Platform](/pricing) aux partenaires intéressés. Aucun compte Azure, aucune facture cloud à votre charge.
 
 ## Pour qui c'est
 
@@ -164,7 +164,7 @@ Pour le paysage complet, consultez notre [comparaison des frameworks d'agents IA
 ## CTA
 
 **Sécurité de production sans incertitude de migration.**
-[Commencer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
+[Guide de démarrage de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentation du moteur V1 (archivée)](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
 
 ---
 

@@ -56,7 +56,7 @@ OpenClaw और OpenLegion एक vision share करते हैं — स्
 | **Known CVEs** | कोई disclosed नहीं | Critical RCE vulnerability (CVSS 8.8) + कई अन्य |
 | **Malicious skills** | N/A | 400+ malicious ClawHub skills discovered |
 | **Creator status** | सक्रिय | Original creator departed (early 2026) |
-| **License** | Engine: PolyForm Perimeter License 1.0.1 | MIT (core) |
+| **License** | आर्काइव किया गया V1 इंजन (PolyForm Perimeter 1.0.1) | MIT (core) |
 
 ## OpenClaw चुनें यदि...
 
@@ -94,7 +94,7 @@ OpenClaw और OpenLegion एक vision share करते हैं — स्
 
 **OpenClaw** एजेंट्स को Docker containers में चलाता है लेकिन local deployment के लिए default रूप से Docker socket mount करता है। यह एजेंट कंटेनर को host पर अन्य containers create और manage करने की ability देता है — जो functionally root access के equivalent है। एक GitHub issue (#9154) ने report किया कि SecurityAnalyzer default रूप से tool calls पर call नहीं किया जा रहा था।
 
-**OpenLegion** हर action के आगे एक ही policy engine रखता है: हर tool call, delegation, approval और cost एक intent है जिसे होने से पहले check किया जाता है और एक receipt के रूप में record किया जाता है जिसे owner पढ़ सकता है। हर task on demand अपने sandbox में चलता है और फिर रुक जाता है, एजेंट जो code लिखता है उसके पास default पर कोई network access नहीं होता, और काम तीन walls पर owner की approval के लिए रुकता है — आपकी ओर से किसी third party तक पहुँचना, data delete करना, और untrusted content पर act करना। एजेंट्स *explicitly untrusted* हैं।
+**OpenLegion** हर action के आगे एक ही policy engine रखता है: हर tool call, delegation, approval और cost एक intent है जिसे होने से पहले check किया जाता है और एक receipt के रूप में record किया जाता है जिसे owner पढ़ सकता है। टूल की सेटिंग और टेम्पलेट की नीतियाँ तय करती हैं कि किन कार्रवाइयों के लिए मंज़ूरी चाहिए। एजेंट्स *explicitly untrusted* हैं।
 
 ### CVE record
 
@@ -148,7 +148,7 @@ OpenLegion का एकल policy engine OpenClaw के core risks को dire
 
 **OpenClaw** एक optional cloud tier के साथ self-hosting के लिए designed है। Local deployment को Docker socket mounting के साथ Docker चाहिए। Extensive community documentation और $18.8M funding long-term infrastructure ensure करते हैं।
 
-**OpenLegion** का कोई self-hosted edition नहीं है और आपकी machine पर install करने को कुछ नहीं है। Hosted प्लेटफ़ॉर्म live है और इसके लिए इनमें से कुछ भी ज़रूरी नहीं: Google से sign in करें, 1,000 credits के साथ बिना card free शुरू करें, या $29/month पर Pro लें। Mount करने के लिए कोई Docker socket नहीं है और पहुँचने के लिए आपका कोई host नहीं है।
+**OpenLegion** का कोई self-hosted edition नहीं है और आपकी machine पर install करने को कुछ नहीं है। [OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। OpenLegion इच्छुक पार्टनर को [Platform](/pricing) की दरें सीधे बताता है। Mount करने के लिए कोई Docker socket नहीं है और पहुँचने के लिए आपका कोई host नहीं है।
 
 ## यह किसके लिए है
 
@@ -169,7 +169,7 @@ OpenLegion एक छोटी team का एक युवा product है।
 ## CTA
 
 **अपनी एजेंट team के लिए Production-grade security।**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
+[Platform की क्विकस्टार्ट गाइड पढ़ें](https://platform.openlegion.ai/docs/quickstart) | [V1 इंजन के दस्तावेज़ (आर्काइव)](https://docs.openlegion.ai) | [सभी Comparisons देखें](/comparison)
 
 ---
 
@@ -207,7 +207,7 @@ OpenClaw के original creator 2026 की शुरुआत में projec
 
 ### क्या मैं OpenLegion को OpenClaw की तरह self-host कर सकता हूँ?
 
-नहीं। OpenClaw Docker पर self-host करता है; OpenLegion एक hosted web app है जिसका कोई self-hosted edition नहीं है। Google से sign in करें और 1,000 credits के साथ बिना card free शुरू करें, या $29/month पर Pro लें।
+नहीं। OpenClaw Docker पर self-host करता है; OpenLegion एक hosted web app है जिसका कोई self-hosted edition नहीं है। OpenLegion App का इस्तेमाल करने के लिए निमंत्रण चाहिए। OpenLegion इच्छुक पार्टनर को Platform की दरें सीधे बताता है।
 
 ---
 

@@ -49,11 +49,11 @@ CrewAI makes it easy to build agent teams. OpenLegion makes it safe to deploy th
 | **Telemetry** | Every action recorded as a receipt for the owner | On by default; collects `base_url`, opt-out available |
 | **Multi-agent** | An assistant that creates teammates and delegates | Crews with role-based agents, auto-generated managers |
 | **LLM support** | Smartest, Smart and Normal presets | 100+ via LiteLLM |
-| **Human-in-the-loop** | Approvals at three walls, decided in the app | `human_input=True` flag (terminal-based) |
+| **Human-in-the-loop** | Tools and template policies determine which actions need approval. | `human_input=True` flag (terminal-based) |
 | **Enterprise features** | Built-in: isolation, vault, budgets, audit | AMP: SOC2, SSO, PII masking, RBAC, VPC (paid tiers) |
 | **GitHub stars** | Engine published source-available | ~44,600 |
 | **Known CVEs** | None published | "Uncrew" (CVSS 9.2); 65% data exfiltration rate in research |
-| **License** | Engine PolyForm Perimeter 1.0.1; platform proprietary | MIT |
+| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | MIT |
 
 ## Choose CrewAI if...
 
@@ -107,7 +107,7 @@ CrewAI makes it easy to build agent teams. OpenLegion makes it safe to deploy th
 
 **CrewAI** has no built-in budget enforcement. The "loop of doom" — where agents enter infinite deliberation loops — is documented in community forums and GitHub issues. There is no automatic cutoff.
 
-**OpenLegion** gives every agent its own credit budget, metered in credits at $0.001 each, with automatic hard cutoff.
+**OpenLegion** gives every agent its own credit budget, metered in credits, with automatic hard cutoff.
 
 ## CrewAI's Ecosystem: What It Does Best
 
@@ -145,7 +145,7 @@ OpenLegion provides the security layer that CrewAI leaves to its enterprise tier
 
 **CrewAI** can be self-hosted as a Python library with pip install. The AMP platform provides hosted deployment, monitoring, and enterprise features at paid tiers. Self-hosted deployments lack the security and compliance features available on AMP.
 
-**OpenLegion** has no self-hosted install. The hosted platform is live and requires none of that: sign in with Google, start free with 1,000 credits and no card, or go Pro at $29/month. Security features (vault-held credentials, sandboxed runs, budgets) are on every plan, including the free one — not gated behind enterprise pricing.
+**OpenLegion** has no self-hosted install. Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners.
 
 ## Who It's For
 
@@ -166,7 +166,7 @@ For the full landscape, see our [AI agent frameworks comparison](/learn/ai-agent
 ## CTA
 
 **Security built in, not sold separately.**
-[Get Started](https://app.openlegion.ai/onboarding) | [Read the Docs](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
 
 ---
 

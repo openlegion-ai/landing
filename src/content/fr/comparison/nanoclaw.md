@@ -51,7 +51,7 @@ NanoClaw et OpenLegion sont les deux frameworks dans cet espace qui traitent *to
 | **Multi-agent** | Équipes avec permissions par agent | Agent Swarms (équipes Claude Code) |
 | **Modèle de personnalisation** | Configuré dans l'application | « Skills over Features » — l'IA réécrit le code source |
 | **Étoiles GitHub** | Non publiées | ~7 200 |
-| **Licence** | Moteur : PolyForm Perimeter License 1.0.1 | MIT |
+| **Licence** | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | MIT |
 | **CVE connues** | Aucune divulguée | 0 |
 
 ## Choisissez NanoClaw si...
@@ -130,7 +130,7 @@ OpenLegion construit l'infrastructure de production par-dessus la même fondatio
 
 **NanoClaw** nécessite Node.js et soit Apple Container (macOS) soit Docker (Linux). La configuration est interactive — vous configurez via la conversation Claude Code plutôt qu'en éditant des fichiers de configuration. L'auto-hébergement est la seule option ; il n'y a pas de service hébergé.
 
-**OpenLegion** n'a aucune édition auto-hébergée et rien à installer de votre côté. La plateforme hébergée est en ligne et n'exige rien de tout cela : connectez-vous avec Google, démarrez gratuitement avec 1,000 crédits et sans carte bancaire, ou passez à Pro pour $29/mois. Il n'y a ni runtime ni serveur à exploiter vous-même.
+**OpenLegion** n'a aucune édition auto-hébergée et rien à installer de votre côté. L’accès à [OpenLegion App](/app) se fait sur invitation. OpenLegion communique les tarifs de la [Platform](/pricing) aux partenaires intéressés. Il n'y a ni runtime ni serveur à exploiter vous-même.
 
 ## Pour qui c'est
 
@@ -151,7 +151,7 @@ Pour le paysage complet, consultez notre [comparaison des frameworks d'agents IA
 ## CTA
 
 **Besoin de la pile de production complète par-dessus des exécutions isolées ?**
-[Commencer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
+[Guide de démarrage de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentation du moteur V1 (archivée)](https://docs.openlegion.ai) | [Voir toutes les comparaisons](/comparison)
 
 ---
 

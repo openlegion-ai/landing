@@ -50,9 +50,9 @@ OpenLegion은 모든 작업마다 샌드박스 실행, 볼트에 보관되는 �
 | **데이터베이스** | 직접 운영할 것 없음 — 플랫폼이 관리 | PostgreSQL + pgvector (외부) |
 | **통합** | 내장 | Python SDK + REST API (모든 프레임워크에 드롭인) |
 | **LLM 제공자** | Smartest, Smart, Normal 프리셋 | OpenAI, Anthropic, Gemini (메모리 작업용) |
-| **가격** | 무료 $0, Pro $29/월, Team $99/월 | 무료 (30 호출), Pro (600 호출), Enterprise |
+| **가격** | [OpenLegion App](/app)은 초대를 받아야 이용할 수 있습니다. OpenLegion은 도입을 검토하는 파트너에게 [Platform](/pricing) 요금을 개별 안내합니다. | 무료 (30 호출), Pro (600 호출), Enterprise |
 | **GitHub 스타** | 프리릴리스 | ~7,200-10,500 |
-| **라이선스** | PolyForm Perimeter 1.0.1 (엔진) | AGPL-3.0 (서버) |
+| **라이선스** | 보관된 V1 엔진 (PolyForm Perimeter 1.0.1) | AGPL-3.0 (서버) |
 | **벤치마크** | 해당 없음 | Locomo 벤치마크에서 92.09% 정확도 |
 
 ## MemU를 선택해야 할 때...
@@ -154,7 +154,7 @@ MemU의 메모리는 OpenLegion의 내장 메모리보다 더 정교합니다. O
 ## CTA
 
 **통합 보안과 메모리를 갖춘 완전한 에이전트 인프라.**
-[지금 시작하기](https://app.openlegion.ai) | [문서 보기](https://docs.openlegion.ai) | [모든 비교 보기](/comparison)
+[Platform 빠른 시작 가이드](https://platform.openlegion.ai/docs/quickstart) | [V1 엔진 문서(보관됨)](https://docs.openlegion.ai) | [모든 비교 보기](/comparison)
 
 ---
 

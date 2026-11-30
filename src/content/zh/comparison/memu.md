@@ -49,9 +49,9 @@ OpenLegion 是一个安全优先的 [AI 智能体框架](/learn/ai-agent-platfor
 | **数据库** | 无需自行运行 —— 由平台托管 | PostgreSQL + pgvector（外部） |
 | **集成** | 内置 | Python SDK + REST API（可插入任何框架） |
 | **LLM 提供商** | 最智能、智能与普通三档预设 | OpenAI、Anthropic、Gemini（用于记忆操作） |
-| **定价** | 免费 $0、Pro $29/月、Team $99/月 | 免费（30 次调用）、Pro（600 次调用）、企业版 |
+| **定价** | [OpenLegion App](/app) 采用邀请制。OpenLegion 会向有意合作的伙伴单独提供 [Platform](/pricing) 报价。 | 免费（30 次调用）、Pro（600 次调用）、企业版 |
 | **GitHub 星标** | 预发布 | ~7,200-10,500 |
-| **许可证** | PolyForm Perimeter 1.0.1（引擎） | AGPL-3.0（服务端） |
+| **许可证** | 已归档的 V1 引擎 (PolyForm Perimeter 1.0.1) | AGPL-3.0（服务端） |
 | **基准** | 不适用 | Locomo 基准 92.09% 准确率 |
 
 ## 如果你符合以下情况，请选择 MemU……
@@ -153,7 +153,7 @@ MemU 的记忆比 OpenLegion 内置记忆更复杂精妙。Organize-Link-Evolve-
 ## CTA
 
 **带集成安全和记忆的完整智能体基础设施。**
-[立即开始](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai) | [查看所有对比](/comparison)
+[阅读 Platform 快速入门指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文档（已归档）](https://docs.openlegion.ai) | [查看所有对比](/comparison)
 
 ---
 

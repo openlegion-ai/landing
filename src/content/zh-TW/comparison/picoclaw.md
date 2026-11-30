@@ -53,7 +53,7 @@ PicoClaw 與 OpenLegion 佔據部署光譜的相反兩端。PicoClaw 將代理�
 | **可離線** | 否(需雲端 LLM) | 是(PicoLM 隨附 1B 模型) |
 | **訊息通路** | 網頁、Telegram、Slack、Email、Webhook | 8+(Telegram、Discord、QQ、DingTalk、LINE 等) |
 | **GitHub 星數** | 不適用(代管平台) | ~20,000-21,000 |
-| **授權** | 引擎 PolyForm Perimeter 1.0.1;平台專有 | MIT |
+| **授權** | 已封存的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT |
 | **已知 CVE** | 代管,集中修補 | 0 正式 CVE;多個有記錄的安全落差 |
 | **製造商** | 獨立 | 嵌入式硬體公司 |
 | **AI 生成程式碼** | 否 | 宣稱 95% AI 生成 |
@@ -148,7 +148,7 @@ OpenLegion 處理 PicoClaw 缺失安全框架(#782)上的每一項:憑證隔離(
 
 **PicoClaw** 編譯為單一 ~8MB 二進位,可在任何 RISC-V、ARM64 或 x86_64 系統上執行。無執行時相依。閘道模式處理 webhook。可使用 PicoLM 進行離線運作。部署足跡是所有代理框架中最小的。
 
-**OpenLegion** 不是你部署的二進位,也無法在 $10 RISC-V 板上執行。代管平台已上線,完全不需要這些:以 Google 登入,免費開始、享 1,000 點數且無需信用卡,或以 $29/月升級 Pro。在平台內執行排除了邊緣硬體,但啟用 PicoClaw 缺乏的安全隔離。
+**OpenLegion** 不是你部署的二進位,也無法在 $10 RISC-V 板上執行。[OpenLegion App](/app) 採邀請制。OpenLegion 會向有意合作的夥伴個別提供 [Platform](/pricing) 報價。在平台內執行排除了邊緣硬體,但啟用 PicoClaw 缺乏的安全隔離。
 
 ## 適合誰
 
@@ -169,7 +169,7 @@ PicoClaw 做了其他框架無法做到的事:它在 $10 硬體上執行具完�
 ## CTA
 
 **為處理真實憑證的代理團隊提供安全基礎設施。**
-[立即開始](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai) | [查看所有比較](/comparison)
+[閱讀 Platform 快速入門指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文件（已封存）](https://docs.openlegion.ai) | [查看所有比較](/comparison)
 
 ---
 

@@ -33,7 +33,7 @@ related:
 
 # Execute Agentes Baseados em DeepSeek com Segurança no OpenLegion
 
-**Agentes baseados em DeepSeek** combinam os modelos da DeepSeek com uso autônomo de ferramentas — e OpenLegion é o framework de agentes de IA que os protege. Credenciais guardadas em cofre, uma execução em sandbox para cada tarefa e controles de orçamento por agente vêm por padrão. Os modelos são escolhidos por preset — Smartest, Smart ou Normal — e o trabalho é medido em créditos de US$ 0,001 cada.
+**Agentes baseados em DeepSeek** combinam os modelos da DeepSeek com uso autônomo de ferramentas — e OpenLegion é o framework de agentes de IA que os protege. Credenciais guardadas em cofre, uma execução em sandbox para cada tarefa e controles de orçamento por agente vêm por padrão. Os modelos são escolhidos por preset — Smartest, Smart ou Normal — e o trabalho é medido em créditos.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -86,7 +86,7 @@ A DeepSeek publica modelos como `deepseek-chat` e `deepseek-coder`, além de rel
 
 ## Como Rodar Agentes Baseados em DeepSeek no OpenLegion
 
-Configurar agentes leva cerca de 30 segundos no app hospedado — sem arquivos de config, sem editar YAML, nada para instalar. Basta entrar com o Google e o primeiro agente está pronto.
+Configurar agentes leva cerca de 30 segundos no app hospedado — sem arquivos de config, sem editar YAML, nada para instalar. Basta entrar com uma conta Google convidada e o primeiro agente está pronto.
 
 ### Passo 1: Selecione seu provedor de LLM
 
@@ -94,7 +94,7 @@ Não há provedor para escolher: o OpenLegion roda o modelo por você. Você esc
 
 ### Passo 2: Forneça sua chave de API
 
-Não há chave de API de modelo para colar, e nenhum cartão é necessário para começar. As credenciais que você acrescentar, para as ferramentas que um agente usa, ficam no cofre e são injetadas fora do modelo, então um agente só guarda um handle e nunca vê a chave bruta.
+O acesso ao OpenLegion App é por convite. As credenciais que você acrescentar, para as ferramentas que um agente usa, ficam no cofre e são injetadas fora do modelo, então um agente só guarda um handle e nunca vê a chave bruta.
 
 ### Passo 3: Selecione o modelo
 
@@ -175,8 +175,8 @@ O OpenLegion é hospedado, então a inferência roda na plataforma, com as mesma
 
 ## CTA
 
-**Entre com o Google — sua camada de segurança está pronta.**
-[Começar Agora](https://app.openlegion.ai) | [Ler a Documentação](https://docs.openlegion.ai) | [Ver Todas as Comparações](/comparison)
+**Entre com uma conta Google convidada — sua camada de segurança está pronta.**
+[Veja como funciona o App](/app) | [Documentação do motor V1 (arquivada)](https://docs.openlegion.ai) | [Ver Todas as Comparações](/comparison)
 
 ---
 
@@ -190,7 +190,7 @@ Agentes baseados em DeepSeek são agentes de IA autônomos movidos por um modelo
 
 ### O OpenLegion suporta DeepSeek?
 
-O OpenLegion roda o modelo por você, então você nunca seleciona um provedor. Em vez disso você escolhe um preset — Smartest, Smart ou Normal — por agente ou por workspace, e a plataforma roda o modelo por trás. Não há chave de API para colar, conta de agregador para configurar nem inference server para subir; o trabalho é medido em créditos de US$ 0,001 cada, com o custo exato de cada tarefa visível.
+O OpenLegion roda o modelo por você, então você nunca seleciona um provedor. Em vez disso você escolhe um preset — Smartest, Smart ou Normal — por agente ou por workspace, e a plataforma roda o modelo por trás. Não há chave de API para colar, conta de agregador para configurar nem inference server para subir; o trabalho é medido em créditos, com o custo exato de cada tarefa visível.
 
 ### Como rodo agentes baseados em DeepSeek com segurança?
 

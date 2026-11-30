@@ -33,7 +33,7 @@ related:
 
 # Run DeepSeek-Based Agents Securely with OpenLegion
 
-**DeepSeek-based agents** combine DeepSeek's models with autonomous tool use — and OpenLegion is the AI agent framework that secures them. Vault-held credentials, a sandboxed run for every task, and per-agent budget controls ship by default. Models are chosen by preset - Smartest, Smart or Normal - and work is metered in credits at $0.001 each.
+**DeepSeek-based agents** combine DeepSeek's models with autonomous tool use — and OpenLegion is the AI agent framework that secures them. Vault-held credentials, a sandboxed run for every task, and per-agent budget controls ship by default. Models are chosen by preset - Smartest, Smart or Normal - and work is metered in credits.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -86,7 +86,7 @@ DeepSeek publishes models such as `deepseek-chat` and `deepseek-coder`, plus per
 
 ## How to Run DeepSeek-Based Agents on OpenLegion
 
-Setting up agents takes about 30 seconds in the hosted app — no config files, no YAML editing, nothing to install. Sign in with Google and the first agent is ready.
+Setting up agents takes about 30 seconds in the hosted app — no config files, no YAML editing, nothing to install. Sign in with an invited Google account and the first agent is ready.
 
 ### Step 1: Select your LLM provider
 
@@ -94,7 +94,7 @@ There is no provider to choose: OpenLegion runs the model for you. You pick a pr
 
 ### Step 2: Provide your API key
 
-There is no model API key to paste, and no card needed to start. The credentials you do add, for the tools an agent uses, are held in the vault and injected outside the model, so an agent only ever holds a handle and never sees the raw key.
+Access to OpenLegion App is by invitation. The credentials you do add, for the tools an agent uses, are held in the vault and injected outside the model, so an agent only ever holds a handle and never sees the raw key.
 
 ### Step 3: Select the model
 
@@ -175,8 +175,8 @@ OpenLegion is hosted, so inference runs on the platform, with the same [AI agent
 
 ## CTA
 
-**Sign in with Google — your security layer is ready.**
-[Get Started](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
+**Sign in with an invited Google account — your security layer is ready.**
+[See the App walkthrough](/app) | [V1 engine documentation (archived)](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
 
 ---
 
@@ -190,7 +190,7 @@ DeepSeek-based agents are autonomous AI agents powered by a DeepSeek model (such
 
 ### Does OpenLegion support DeepSeek?
 
-OpenLegion runs the model for you, so you never select a provider. You choose a preset instead — Smartest, Smart or Normal — per agent or per workspace, and the platform runs the model behind it. There is no API key to paste, no aggregator account to configure and no inference server to stand up; work is metered in credits at $0.001 each, with the exact cost of each task visible.
+OpenLegion runs the model for you, so you never select a provider. You choose a preset instead — Smartest, Smart or Normal — per agent or per workspace, and the platform runs the model behind it. There is no API key to paste, no aggregator account to configure and no inference server to stand up; work is metered in credits, with the exact cost of each task visible.
 
 ### How do I run DeepSeek-based agents securely?
 

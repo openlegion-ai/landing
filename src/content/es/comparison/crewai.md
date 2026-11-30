@@ -49,11 +49,11 @@ CrewAI facilita la construcción de equipos de agentes. OpenLegion hace seguro s
 | **Telemetría** | Cada acción queda registrada como un recibo para el propietario | Activada por defecto; recolecta `base_url`, opt-out disponible |
 | **Multi-agente** | Un asistente que crea compañeros de equipo y delega | Crews con agentes basados en roles, managers auto-generados |
 | **Soporte de LLM** | Presets Smartest, Smart y Normal | 100+ vía LiteLLM |
-| **Human-in-the-loop** | Aprobaciones en tres muros, decididas en la app | Flag `human_input=True` (basado en terminal) |
+| **Human-in-the-loop** | Las herramientas y las políticas de la plantilla determinan qué acciones requieren aprobación. | Flag `human_input=True` (basado en terminal) |
 | **Funciones empresariales** | Integradas: aislamiento, bóveda, presupuestos, auditoría | AMP: SOC2, SSO, enmascaramiento PII, RBAC, VPC (niveles de pago) |
 | **Estrellas GitHub** | Motor publicado como source-available | ~44.600 |
 | **CVEs conocidas** | Ninguna publicada | "Uncrew" (CVSS 9.2); 65% de tasa de exfiltración de datos en investigación |
-| **Licencia** | Motor PolyForm Perimeter 1.0.1; plataforma propietaria | MIT |
+| **Licencia** | Motor V1 archivado (PolyForm Perimeter 1.0.1) | MIT |
 
 ## Elija CrewAI si...
 
@@ -107,7 +107,7 @@ CrewAI facilita la construcción de equipos de agentes. OpenLegion hace seguro s
 
 **CrewAI** no tiene aplicación de presupuesto integrada. El "loop of doom" — donde los agentes entran en bucles infinitos de deliberación — está documentado en foros comunitarios e issues de GitHub. No hay corte automático.
 
-**OpenLegion** da a cada agente su propio presupuesto de créditos, medido en créditos a $0.001 cada uno, con corte automático estricto.
+**OpenLegion** da a cada agente su propio presupuesto de créditos, medido en créditos, con corte automático estricto.
 
 ## El Ecosistema de CrewAI: Qué Hace Mejor
 
@@ -145,7 +145,7 @@ OpenLegion proporciona la capa de seguridad que CrewAI deja a su nivel empresari
 
 **CrewAI** puede autoalojarse como biblioteca Python con pip install. La plataforma AMP proporciona despliegue alojado, monitorización y funciones empresariales en niveles de pago. Los despliegues autoalojados carecen de las funciones de seguridad y cumplimiento disponibles en AMP.
 
-**OpenLegion** no tiene instalación autoalojada. La plataforma alojada ya está en marcha y no requiere nada de eso: inicia sesión con Google, empieza gratis con 1,000 créditos y sin tarjeta, o pasa a Pro por $29/mes. Las funciones de seguridad (credenciales en bóveda, ejecuciones en sandbox, presupuestos) están en todos los planes, incluido el gratuito — no atadas detrás de precios empresariales.
+**OpenLegion** no tiene instalación autoalojada. El acceso a [OpenLegion App](/app) es por invitación. OpenLegion comunica las tarifas de la [Platform](/pricing) a los socios interesados.
 
 ## Para Quién Es
 
@@ -166,7 +166,7 @@ Para el panorama completo, consulte nuestra [comparativa de frameworks de agente
 ## CTA
 
 **Seguridad integrada, no vendida por separado.**
-[Empezar](https://app.openlegion.ai) | [Leer la documentación](https://docs.openlegion.ai) | [Ver todas las comparativas](/comparison)
+[Guía de inicio rápido de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentación del motor V1 (archivada)](https://docs.openlegion.ai) | [Ver todas las comparativas](/comparison)
 
 ---
 

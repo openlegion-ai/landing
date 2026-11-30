@@ -94,7 +94,7 @@ OpenLegion impõe isolamento de credenciais no nível da orquestração. Cada ta
 
 Em um workflow multiagente, os custos de token se distribuem de forma desigual. Um Agente de Pesquisa pode consumir 10x os tokens de um Agente de Formatação. Sem orçamentos por agente, você só consegue setar um limite global — o que significa que um agente tagarela pode passar fome nos outros.
 
-O OpenLegion rastreia gasto por agente em tempo real, medido em créditos de US$ 0,001 cada. Quando um agente esgota seu orçamento, a plataforma encerra aquele agente específico e reroteia ou pausa o workflow — sem matar o pipeline inteiro. Isso é lógica de orquestração, não só monitoramento.
+O OpenLegion rastreia gasto por agente em tempo real, medido em créditos. Quando um agente esgota seu orçamento, a plataforma encerra aquele agente específico e reroteia ou pausa o workflow — sem matar o pipeline inteiro. Isso é lógica de orquestração, não só monitoramento.
 
 ### Imposição de permissão pela frota
 

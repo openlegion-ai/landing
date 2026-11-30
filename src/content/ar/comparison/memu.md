@@ -50,9 +50,9 @@ OpenLegion هو [إطار وكلاء ذكاء اصطناعي](/learn/ai-agent-pl
 | **قاعدة البيانات** | لا شيء تشغّله — تديرها المنصة | PostgreSQL + pgvector (خارجي) |
 | **التكامل** | مدمج | Python SDK + REST API (قابل للإضافة لأي إطار) |
 | **مزوّدو LLM** | إعدادات مسبقة: الأذكى وذكي وعادي | OpenAI، Anthropic، Gemini (لعمليات الذاكرة) |
-| **التسعير** | مجاناً $0، Pro بـ $29 شهريًا، Team بـ $99 شهريًا | مجاناً (30 استدعاء)، Pro (600 استدعاء)، Enterprise |
+| **التسعير** | يتطلب الوصول إلى [OpenLegion App](/app) دعوة. تشارك OpenLegion أسعار [Platform](/pricing) مباشرةً مع الشركاء المهتمين. | مجاناً (30 استدعاء)، Pro (600 استدعاء)، Enterprise |
 | **نجوم GitHub** | قبل الإصدار | ~7,200-10,500 |
-| **الترخيص** | PolyForm Perimeter 1.0.1 (المحرّك) | AGPL-3.0 (الخادم) |
+| **الترخيص** | المحرّك V1 المؤرشف (PolyForm Perimeter 1.0.1) | AGPL-3.0 (الخادم) |
 | **المعيار** | غير متوفر | دقة 92.09% على معيار Locomo |
 
 ## اختر MemU إذا...
@@ -154,7 +154,7 @@ OpenLegion هو [إطار وكلاء ذكاء اصطناعي](/learn/ai-agent-pl
 ## دعوة لاتخاذ إجراء
 
 **بنية تحتية كاملة للوكلاء مع أمان وذاكرة متكاملة.**
-[ابدأ الآن](https://app.openlegion.ai) | [اقرأ التوثيق](https://docs.openlegion.ai) | [راجع كل المقارنات](/comparison)
+[دليل البدء السريع لمنصة OpenLegion](https://platform.openlegion.ai/docs/quickstart) | [وثائق المحرّك V1 المؤرشفة](https://docs.openlegion.ai) | [راجع كل المقارنات](/comparison)
 
 ---
 

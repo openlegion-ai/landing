@@ -43,7 +43,7 @@ OpenLegion is a security-first [AI agent framework](/learn/ai-agent-platform) bu
 | [**Semantic Kernel**](/comparison/semantic-kernel) | 27,300 | MIT | None built-in | DefaultAzureCredential | Free (open source) | Critical RCE (CVSS 9.9) | Reduced update frequency |
 | [**OpenAI Agents SDK**](/comparison/openai-agents-sdk) | 19,200 | MIT | None (same process) | Env var API key | Free SDK; API usage-based | 0 | Active |
 | [**Dify**](/comparison/dify) | 131,000 | Modified Apache 2.0 | Plugin sandbox | Workspace-shared keys | Cloud $59-159/mo | CVE-2025-3466 (CVSS 9.8) | Active |
-| **OpenLegion** | new | PolyForm Perimeter License 1.0.1 (engine) | Sandboxed run per task (default and only mode) | Vault-held (the model only holds a handle) | Per-agent credit budget, hard cutoff | n/a — hosted platform | Active |
+| **OpenLegion** | new | Archived V1 engine (PolyForm Perimeter 1.0.1) | Sandboxed run per task (default and only mode) | Vault-held (the model only holds a handle) | Per-agent credit budget, hard cutoff | n/a — hosted platform | Active |
 
 ## The Security Gap
 
@@ -105,11 +105,11 @@ OpenLegion sits in the developer-first category with a unique focus on productio
 
 **Sandboxed task execution**: Each task runs on demand and then stops, so there is no long-lived agent process to compromise, and code the agent writes runs in a sandbox with no network access by default. This is the default and only mode.
 
-**Per-agent budget enforcement**: Every agent carries its own credit budget, metered in credits at $0.001 each, with an automatic hard cutoff. Addresses the documented infinite-loop, uncontrolled-iteration, and unpredictable-credit-drain problems other frameworks have surfaced.
+**Per-agent budget enforcement**: Every agent carries its own credit budget, metered in credits, with an automatic hard cutoff. Addresses the documented infinite-loop, uncontrolled-iteration, and unpredictable-credit-drain problems other frameworks have surfaced.
 
 **Goal-and-task coordination (no CEO agent)**: Work is organised goals → tasks → agents, with an assistant that creates the teammates it needs and delegates to them, plus event wakes for anything that has to react to something. Per-agent budgets and recorded, replayable wakes bound runaway loops. Every tool call, delegation and approval is recorded with the agent's identity, a timestamp and the exact cost.
 
-**Model presets + credits**: Models are chosen by preset — Smartest, Smart or Normal — per agent or per workspace, so there is no provider wiring to maintain. Work is metered in credits at $0.001 each; included credits refresh monthly and purchased packs never expire.
+The Platform meters usage in credits and supports spending caps per customer workspace.
 
 For technical details, see the [AI agent orchestration](/learn/ai-agent-orchestration) page.
 
@@ -138,7 +138,7 @@ OpenLegion and LangGraph serve different needs. LangGraph offers graph-based sta
 
 ### What is the most secure AI agent framework?
 
-OpenLegion makes security a primary design goal with defense-in-depth: a sandboxed run for every task, vault-held credentials, one policy engine in front of every action, bounded execution, owner approval at three walls, and a receipt for everything. Most other frameworks either lack built-in security defaults or offer them only in paid tiers. See our [AI agent security](/learn/ai-agent-security) analysis.
+Tools and template policies determine which actions need approval. Most other frameworks either lack built-in security defaults or offer them only in paid tiers. See our [AI agent security](/learn/ai-agent-security) analysis.
 
 ### Are AutoGen and Semantic Kernel still maintained?
 

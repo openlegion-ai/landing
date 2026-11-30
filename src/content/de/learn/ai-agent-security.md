@@ -60,7 +60,7 @@ Modelle werden per Preset gewählt — Smartest, Smart oder Normal — pro Agent
 
 **Wie häufig.** Prompt Injection tritt in über 73 % der bei Sicherheits-Audits geprüften Produktions-KI-Deployments auf. OpenAI erklärte im Dezember 2025, dass Prompt Injection "wahrscheinlich nie vollständig gelöst wird". OWASP führt es als Schwachstelle Nr. 1 für LLM-Anwendungen. Reale Vorfälle umfassen einen Browser-Agenten, der innerhalb von 150 Sekunden über versteckte Anweisungen auf einer Webseite zum Credential-Diebstahl verleitet wurde, sowie Enterprise-RAG-Systeme, in denen bösartige Inhalte in öffentlichen Dokumenten dazu führten, dass Agenten proprietäre Daten leakten.
 
-**Wie OpenLegion das entschärft.** OpenLegion setzt Defense-in-Depth über mehrere Schichten ein. Unicode-Sanitisierung entfernt unsichtbare Zeichen (Bidi-Overrides, Tag-Zeichen, Zero-Width-Zeichen), bevor Inhalte den LLM-Kontext erreichen — diese Zeichen werden häufig genutzt, um injizierte Anweisungen zu verstecken. Input-Validierung verhindert Path-Traversal und erzwingt sichere Bedingungsauswertung. Das Handeln auf ungeprüften Inhalten ist eine der drei Stellen, an denen die Arbeit für eine Freigabe des Eigentümers stoppt, was den Blast Radius begrenzt: Ein injizierter Agent kann nur innerhalb seiner eigenen gescopten Berechtigungen handeln. Er kann nicht auf Daten anderer Agenten, den Credential-Vault oder das Host-System zugreifen.
+**Wie OpenLegion das entschärft.** OpenLegion setzt Defense-in-Depth über mehrere Schichten ein. Unicode-Sanitisierung entfernt unsichtbare Zeichen (Bidi-Overrides, Tag-Zeichen, Zero-Width-Zeichen), bevor Inhalte den LLM-Kontext erreichen — diese Zeichen werden häufig genutzt, um injizierte Anweisungen zu verstecken. Input-Validierung verhindert Path-Traversal und erzwingt sichere Bedingungsauswertung. Tools und Vorlagenrichtlinien legen fest, welche Aktionen eine Freigabe erfordern. Er kann nicht auf Daten anderer Agenten, den Credential-Vault oder das Host-System zugreifen.
 
 Kein System kann vollständige Immunität gegen Prompt Injection garantieren. OpenLegions Ansatz besteht darin, die Angriffsfläche zu minimieren und den Schaden einzudämmen.
 
@@ -70,7 +70,7 @@ Kein System kann vollständige Immunität gegen Prompt Injection garantieren. Op
 
 **Wie häufig.** Dies ist als OWASP LLM10:2025 (Unbounded Consumption) gelistet. Die meisten Cloud-Billing-Systeme stoppen Belastungen nicht automatisch bei Budgetüberschreitung — Alerts feuern, aber der Zähler läuft weiter. Community-Berichte von CrewAI- und LangGraph-Nutzern beschreiben Token-verbrennende Schleifen, die das 10-fache der erwarteten Budgets verbrauchten.
 
-**Wie OpenLegion das entschärft.** Pro-Agent-Budgets mit Hartabschaltung. Jeder Agent im Team hat ein eigenes Budget, und jede Arbeitseinheit ist ein festgehaltener Lauf, abgerechnet in Credits zu je $0,001. Wird das Limit erreicht, hält die [Orchestrierungsebene](/learn/ai-agent-orchestration) diesen spezifischen Agenten an. Der Rest des Workflows läuft weiter oder pausiert kontrolliert. Es gibt keine "weiche Warnung", die ignoriert wird — die Abschaltung erfolgt auf Plattform-Ebene.
+**Wie OpenLegion das entschärft.** Pro-Agent-Budgets mit Hartabschaltung. Jeder Agent im Team hat ein eigenes Budget, und jede Arbeitseinheit ist ein festgehaltener Lauf, abgerechnet in Credits. Wird das Limit erreicht, hält die [Orchestrierungsebene](/learn/ai-agent-orchestration) diesen spezifischen Agenten an. Der Rest des Workflows läuft weiter oder pausiert kontrolliert. Es gibt keine "weiche Warnung", die ignoriert wird — die Abschaltung erfolgt auf Plattform-Ebene.
 
 ### Bedrohung 4: Datenexfiltration
 
@@ -102,7 +102,7 @@ OpenLegion stellt eine einzige Policy-Engine vor jede Aktion und trennt einen Wo
 
 **Die Policy-Engine.** Jede Aktion ist eine Absicht, die geprüft wird, bevor sie geschieht: Tool-Aufruf, Delegation, Freigabe, Kosten. Sie ist die einzige Komponente mit Zugriff auf den Vault, injiziert Credentials außerhalb des Modells und hält jede Aktion als Beleg fest, den der Eigentümer lesen kann.
 
-**Entscheidungen von Eigentümer und Admin.** Die Arbeit stoppt nur an drei Stellen für eine Freigabe: beim Erreichen Dritter in Ihrem Namen, beim Löschen von Daten und beim Handeln auf ungeprüften Inhalten. Freigaben entscheidet in der App ein Eigentümer oder Admin, nie der Agent selbst.
+Tools und Vorlagenrichtlinien legen fest, welche Aktionen eine Freigabe erfordern. Freigaben entscheidet in der App ein Eigentümer oder Admin, nie der Agent selbst.
 
 **Workspace-Isolation.** Agenten, Aufgaben, Gedächtnis und Belege eines Workspace sind auf diesen Workspace begrenzt, und Berechtigungen pro Agent verengen das weiter. Nichts, was ein Agent tut, reicht über die Grants hinaus, die sein Eigentümer erteilt hat.
 
@@ -141,7 +141,7 @@ Kostenkontrollen sind nicht nur finanzielle Governance — sie sind ein Sicherhe
 
 OpenLegions Budgetdurchsetzung funktioniert auf Orchestrator-Ebene:
 
-- Jeder Agent hat ein eigenes konfigurierbares Budget, abgerechnet in Credits zu je $0,001
+- Jeder Agent hat ein eigenes konfigurierbares Budget, abgerechnet in Credits
 - Der Verbrauch wird in Echtzeit erfasst, und die exakten Kosten jeder Aufgabe sind sichtbar
 - Erreicht ein Agent sein Limit, gibt der Orchestrator eine Hartabschaltung aus — der Agent wird angehalten
 - Der Rest der Workflow-Pipeline läuft weiter oder pausiert kontrolliert
@@ -185,11 +185,11 @@ Agenten-Isolation bedeutet, jeden Agenten in seiner eigenen sandboxed Umgebung l
 
 ### Warum brauchen KI-Agenten Budget-/Kostenkontrollen?
 
-Autonome Agenten können in rekursive Schleifen geraten, exzessive API-Aufrufe machen oder dazu manipuliert werden, Ressourcen weit über das Notwendige hinaus zu verbrauchen. Ohne Budget-Kontrollen kann ein einzelner außer Kontrolle geratener Agent in Minuten hunderte Dollar in Tokens leeren. In Multi-Agenten-Systemen verstärkt sich das — jeder Agent multipliziert das Risiko. OpenLegion gibt jedem Agenten ein eigenes Budget mit harter Abschaltung, abgerechnet in Credits zu je $0,001, und verhindert so, dass ein einzelner Agent unbegrenzte Kosten verursacht.
+Autonome Agenten können in rekursive Schleifen geraten, exzessive API-Aufrufe machen oder dazu manipuliert werden, Ressourcen weit über das Notwendige hinaus zu verbrauchen. Ohne Budget-Kontrollen kann ein einzelner außer Kontrolle geratener Agent in Minuten hunderte Dollar in Tokens leeren. In Multi-Agenten-Systemen verstärkt sich das — jeder Agent multipliziert das Risiko. OpenLegion gibt jedem Agenten ein eigenes Budget mit harter Abschaltung, abgerechnet in Credits, und verhindert so, dass ein einzelner Agent unbegrenzte Kosten verursacht.
 
 ### Sind sichere KI-Agenten mit BYO-Keys möglich?
 
-OpenLegion nutzt für LLMs kein BYO-Key-Modell — Modelle werden per Preset gewählt, Smartest, Smart oder Normal, pro Agent oder pro Workspace. Die Dienst-Credentials, die Sie mitbringen, etwa OAuth-Tokens und Drittanbieter-API-Keys, liegen in einem Vault und werden außerhalb des Modells injiziert, das immer nur ein Handle hält. Volle Kostentransparenz bleibt: Jede Arbeitseinheit ist ein festgehaltener Lauf, abgerechnet in Credits zu je $0,001, und die exakten Kosten jeder Aufgabe sind sichtbar.
+OpenLegion nutzt für LLMs kein BYO-Key-Modell — Modelle werden per Preset gewählt, Smartest, Smart oder Normal, pro Agent oder pro Workspace. Die Dienst-Credentials, die Sie mitbringen, etwa OAuth-Tokens und Drittanbieter-API-Keys, liegen in einem Vault und werden außerhalb des Modells injiziert, das immer nur ein Handle hält. Volle Kostentransparenz bleibt: Jede Arbeitseinheit ist ein festgehaltener Lauf, abgerechnet in Credits, und die exakten Kosten jeder Aufgabe sind sichtbar.
 
 ### Was ist die OWASP Top 10 für KI-Agenten?
 

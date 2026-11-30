@@ -46,7 +46,7 @@ LangGraph와 OpenLegion은 동일한 질문에 대한 두 가지 다른 답을 �
 | **예산 통제** | 에이전트별 크레딧 예산, 하드 컷오프 | 네이티브 없음; LangSmith는 비용 추적만 제공 |
 | **오케스트레이션** | 목표·작업 기반 조율 — 목표 → 태스크 → 에이전트 (CEO 에이전트 없음) | 사이클이 있는 방향성 그래프, 조건부 엣지, Command 기반 라우팅 |
 | **내구성 있는 실행** | 작업 상태가 영속되고 모든 웨이크를 재생 가능 | 체크포인트 기반(PostgreSQL/SQLite), 재시작 후 생존, 타임 트래블 |
-| **휴먼 인 더 루프** | 앱에서 결정하는 세 가지 경계의 승인 게이트 | `interrupt` 프리미티브, 구성 가능한 브레이크포인트 |
+| **휴먼 인 더 루프** | 도구 설정과 템플릿 정책에 따라 어떤 작업에 승인이 필요한지 결정됩니다. | `interrupt` 프리미티브, 구성 가능한 브레이크포인트 |
 | **멀티 에이전트** | 에이전트별 권한이 있는 에이전트 팀 | Supervisor, Swarm, graph-of-graphs (서브그래프 구성) |
 | **LLM 지원** | Smartest, Smart, Normal 프리셋 | LangChain 통합 통한 100+ |
 | **관측 가능성** | 내장 대시보드 | LangSmith (트레이싱, 평가, 모니터링) |
@@ -54,8 +54,8 @@ LangGraph와 OpenLegion은 동일한 질문에 대한 두 가지 다른 답을 �
 | **GitHub 스타** | 해당 없음 (호스팅 플랫폼) | ~25,200 |
 | **PyPI 다운로드** | 해당 없음 (설치할 것 없음) | ~617만/월 |
 | **알려진 CVE** | 호스팅 플랫폼, 중앙에서 패치 | LangChain 생태계의 4개 치명적(CVSS 최대 9.3) |
-| **라이선스** | 엔진 PolyForm Perimeter License 1.0.1 | MIT |
-| **가격** | 1,000 크레딧으로 무료; Pro $29/월 | 무료(MIT); auth/RBAC를 위한 LangSmith Plus $39/시트/월 |
+| **라이선스** | 보관된 V1 엔진 (PolyForm Perimeter 1.0.1) | MIT |
+| **가격** | [OpenLegion App](/app)은 초대를 받아야 이용할 수 있습니다. OpenLegion은 도입을 검토하는 파트너에게 [Platform](/pricing) 요금을 개별 안내합니다. | 무료(MIT); auth/RBAC를 위한 LangSmith Plus $39/시트/월 |
 
 ## LangGraph를 선택해야 할 때...
 
@@ -79,7 +79,7 @@ LangGraph와 OpenLegion은 동일한 질문에 대한 두 가지 다른 답을 �
 
 **감사 가능한 목표·작업 기반 조율이 필요한 경우.** 목표, 태스크, 에이전트별 권한은 어떤 에이전트도 실행되기 전에 검토되고, 버전 관리되며, 컴플라이언스 감사될 수 있습니다. 조율은 각 에이전트의 크레딧 예산과 모든 행동 앞에 놓인 정책 엔진으로 제한됩니다. 동적 라우팅이 있는 그래프 기반 워크플로는 정적으로 감사하기 더 어렵고, 사이클은 제한된 감지 없이 무한 루프의 가능성을 도입합니다.
 
-**설치할 것이 없기를 원하는 경우.** OpenLegion은 호스팅 웹 앱입니다: Google로 로그인하면 시작됩니다. LangGraph는 LangChain 생태계와 일반적으로 auth와 RBAC 같은 프로덕션 기능을 위한 LangSmith($39/시트/월 Plus)를 요구합니다.
+**설치할 것이 없기를 원하는 경우.** OpenLegion은 호스팅 웹 앱입니다: 초대받은 Google 계정으로 로그인하면 시작됩니다. LangGraph는 LangChain 생태계와 일반적으로 auth와 RBAC 같은 프로덕션 기능을 위한 LangSmith($39/시트/월 Plus)를 요구합니다.
 
 ## 보안 모델 비교
 
@@ -148,7 +148,7 @@ OpenLegion은 LangGraph가 외부에서 소싱하도록 요구하는 보안 프�
 
 **LangGraph**는 직접 호스팅하는 Python 라이브러리입니다. LangSmith는 관측 가능성, auth, RBAC를 위한 선택적 클라우드 플랫폼을 제공합니다. LangSmith Enterprise의 셀프 호스팅은 엔터프라이즈 가격으로 사용 가능합니다. MIT 라이선스는 완전한 배포 유연성을 제공합니다.
 
-**OpenLegion**은 직접 호스팅하는 라이브러리가 아닙니다. 호스팅 플랫폼은 이미 운영 중이며 그중 어느 것도 필요하지 않습니다: Google로 로그인해 카드 없이 1,000 크레딧으로 무료로 시작하거나, $29/월의 Pro로 올라가면 됩니다. 직접 설치하거나 패치하거나 운영할 것이 없습니다.
+**OpenLegion**은 직접 호스팅하는 라이브러리가 아닙니다. [OpenLegion App](/app)은 초대를 받아야 이용할 수 있습니다. OpenLegion은 도입을 검토하는 파트너에게 [Platform](/pricing) 요금을 개별 안내합니다. 직접 설치하거나 패치하거나 운영할 것이 없습니다.
 
 ## 누구를 위한 것인가
 
@@ -169,7 +169,7 @@ OpenLegion은 보안 아키텍처, 자격 증명 보호, 비용 거버넌스가 
 ## CTA
 
 **덧붙인 것이 아닌 내장된 보안.**
-[지금 시작하기](https://app.openlegion.ai) | [문서 보기](https://docs.openlegion.ai) | [모든 비교 보기](/comparison)
+[Platform 빠른 시작 가이드](https://platform.openlegion.ai/docs/quickstart) | [V1 엔진 문서(보관됨)](https://docs.openlegion.ai) | [모든 비교 보기](/comparison)
 
 ---
 

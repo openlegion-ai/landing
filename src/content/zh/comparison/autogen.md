@@ -48,10 +48,10 @@ OpenLegion 是一个安全优先的 [AI 智能体框架](/learn/ai-agent-platfor
 | **LLM 支持** | 最智能、智能与普通三档预设 | Azure OpenAI、Anthropic、Ollama、Bedrock |
 | **云集成** | 托管服务，无需你自己跑云 | 深度 Azure（Foundry、Entra ID、Key Vault） |
 | **多智能体** | 带单智能体权限的团队 | 对话、群聊、嵌套智能体、RoundRobin |
-| **依赖** | 无 —— 用 Google 登录即可 | AutoGen 生态 + 可选 Azure 服务 |
+| **依赖** | 无 —— 用 已获邀请的 Google 账号 登录即可 | AutoGen 生态 + 可选 Azure 服务 |
 | **GitHub 星标** | 未公布 | ~54,700（AutoGen）/ ~5,700（Agent Framework） |
 | **已知漏洞** | 无已披露 | 97% 攻击成功率（COLM 2025 研究） |
-| **许可证** | 引擎：PolyForm Perimeter License 1.0.1 | MIT（两者） |
+| **许可证** | 已归档的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT（两者） |
 
 ## 如果你符合以下情况，请选择 AutoGen / Microsoft Agent Framework……
 
@@ -75,7 +75,7 @@ OpenLegion 是一个安全优先的 [AI 智能体框架](/learn/ai-agent-platfor
 
 **你需要单智能体预算执行。** AutoGen 没有任何机制能限制智能体支出。多智能体对话可以无限迭代，累积 API 成本。OpenLegion 为每个智能体分配自己的积分预算并自动硬性截止。
 
-**你不想运维基础设施。** OpenLegion 是一个托管 Web 应用：用 Google 登录即可开始——没有任何东西需要安装。无云厂商锁定，无 Azure 依赖。
+**你不想运维基础设施。** OpenLegion 是一个托管 Web 应用：用 已获邀请的 Google 账号 登录即可开始——没有任何东西需要安装。无云厂商锁定，无 Azure 依赖。
 
 ## 安全模型对比
 
@@ -141,7 +141,7 @@ OpenLegion 在不依赖 Azure 的情况下补足 AutoGen 的核心缺口：密�
 
 **AutoGen / Agent Framework** 可作为 Python 库自托管。Agent Framework 通过 Azure AI Foundry 为 Azure 上的团队增加托管智能体。企业功能（Key Vault、Entra ID、托管智能体）需要 Azure 基础设施。
 
-**OpenLegion** 没有自托管版本，也没有任何东西要装到你的基础设施上。托管平台已经上线，这些都不需要：用 Google 登录即可，免费起步含 1,000 积分且无需绑卡，也可以每月 $29 升级 Pro。不需要 Azure 账号，也不会有你自己的云账单。
+**OpenLegion** 没有自托管版本，也没有任何东西要装到你的基础设施上。[OpenLegion App](/app) 采用邀请制。OpenLegion 会向有意合作的伙伴单独提供 [Platform](/pricing) 报价。不需要 Azure 账号，也不会有你自己的云账单。
 
 ## 适用人群
 
@@ -162,7 +162,7 @@ OpenLegion 具备积极开发、无迁移风险、密钥库托管的凭证、沙
 ## CTA
 
 **没有迁移不确定性的生产安全。**
-[立即开始](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai) | [查看所有对比](/comparison)
+[阅读 Platform 快速入门指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文档（已归档）](https://docs.openlegion.ai) | [查看所有对比](/comparison)
 
 ---
 

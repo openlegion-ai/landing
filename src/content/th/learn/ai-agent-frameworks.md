@@ -49,7 +49,7 @@ related:
 
 | | OpenLegion | OpenClaw | LangGraph | CrewAI | AutoGen | Semantic Kernel |
 |---|---|---|---|---|---|---|
-| **ประเภท** | แพลตฟอร์ม (PolyForm Perimeter License 1.0.1) | Agent OS (โอเพนซอร์ส) | Framework + แพลตฟอร์ม | Framework + แพลตฟอร์ม | Framework | SDK องค์กร |
+| **ประเภท** | เอนจิน V1 ที่เก็บเข้าคลังแล้ว (PolyForm Perimeter 1.0.1) | Agent OS (โอเพนซอร์ส) | Framework + แพลตฟอร์ม | Framework + แพลตฟอร์ม | Framework | SDK องค์กร |
 | **การโฮสติง** | เว็บแอปที่โฮสต์ให้ — ไม่ต้องติดตั้งอะไร | Self-host หรือคลาวด์ | Self-host หรือ LangSmith | Self-host หรือ CrewAI AMP | Self-host | Self-host (ผสาน Azure) |
 | **การแยกเอเจนต์** | การรันในแซนด์บ็อกซ์สำหรับทุกงาน (เปิดเสมอ) | Docker container (เลือกได้ ต้องใช้ Docker socket) | ไม่มีในตัว | Docker เฉพาะ CodeInterpreter | Docker สำหรับการรันโค้ด | ไม่มี (SDK ฝังตัว) |
 | **การจัดการข้อมูลรับรอง** | Vault ข้อมูลรับรอง — ฉีดนอกโมเดล | Secret Registry พร้อม masking | Environment variable | Environment variable | Environment variable | ผสาน Azure Key Vault |
@@ -58,7 +58,7 @@ related:
 | **ภาษาหลัก** | ไม่มี — คุณตั้งค่าเอเจนต์ในเว็บแอป | Python | Python, JavaScript | Python | Python, .NET | .NET, Python, Java |
 | **รองรับ LLM** | พรีเซ็ต Smartest, Smart และ Normal | 100+ ผ่าน LiteLLM | ใดก็ได้ผ่าน LangChain | ใดก็ได้ผ่าน LiteLLM | ใดก็ได้ผ่าน config | Azure OpenAI + อื่น ๆ |
 | **ดาว GitHub** | ไม่ได้เผยแพร่ | ~67,300 | ~25,200 | ~33,400 | ~54,400 | ~26,900 |
-| **ใบอนุญาต** | PolyForm Perimeter License 1.0.1 (เอนจิน) | MIT (core) | MIT | MIT (core) | MIT | MIT |
+| **ใบอนุญาต** | เอนจิน V1 ที่เก็บเข้าคลังแล้ว (PolyForm Perimeter 1.0.1) | MIT (core) | MIT | MIT (core) | MIT | MIT |
 | **เหมาะสำหรับ** | โปรดักชันที่เน้นความปลอดภัยเป็นอันดับแรก | การพัฒนาซอฟต์แวร์ขับเคลื่อนด้วย AI | workflow แบบ stateful ที่ซับซ้อน | การสร้างต้นแบบรวดเร็ว ทีมแบบ role-based | งานวิจัย ระบบนิเวศ Microsoft | องค์กร .NET, ร้าน Azure |
 
 ## เมื่อใดควรเลือก Framework แต่ละตัว
@@ -116,7 +116,7 @@ OpenLegion เป็นโครงการที่อายุน้อยก
 | การบังคับงบประมาณ | คุณสร้างเอง | ในตัว (รายเอเจนต์) | ไม่รวม | ไม่รวม |
 | การสังเกตการณ์ | คุณผสาน | แดชบอร์ดในตัว | ในตัว (tracing, evaluation) | ในตัว (องค์กร) |
 | การดีพลอยหลายช่องทาง | คุณสร้างเอง | ในตัว (4 ช่องทาง + webhook) | ไม่รวม | ไม่รวม |
-| ราคา | ฟรี (+ ค่า infra) | ฟรี $0 · Pro $29/เดือน · Team $99/เดือน | ฟรี–$39/ที่นั่ง/เดือน + การใช้งาน | ฟรี–$25/เดือน + ระดับองค์กร |
+| ราคา | ฟรี (+ ค่า infra) | [OpenLegion App](/app) เปิดให้ใช้งานตามคำเชิญ OpenLegion แจ้งราคาของ [Platform](/pricing) ให้พาร์ตเนอร์ที่สนใจโดยตรง | ฟรี–$39/ที่นั่ง/เดือน + การใช้งาน | ฟรี–$25/เดือน + ระดับองค์กร |
 
 สำหรับทีมที่ประเมิน AI agent framework ระดับท็อป คำตอบที่ซื่อตรงคือ: หากความปลอดภัยและการกำกับดูแลเป็นลำดับความสำคัญสูงสุดของคุณ OpenLegion สร้างมาเพื่อสิ่งนี้โดยเฉพาะ หากความเป็นผู้ใหญ่ของระบบนิเวศและขนาดชุมชนสำคัญที่สุด LangGraph และ CrewAI มีข้อได้เปรียบที่สำคัญ หากคุณอยู่ในระบบนิเวศ Microsoft, Semantic Kernel (หรือ Microsoft Agent Framework ใหม่) เป็นตัวเลือกธรรมชาติ
 
@@ -135,7 +135,7 @@ OpenLegion เป็นโครงการที่อายุน้อยก
 ## CTA
 
 **ต้องการความปลอดภัยระดับโปรดักชันสำหรับทีมเอเจนต์ของคุณหรือไม่**
-[เริ่มต้นใช้งาน](https://app.openlegion.ai) | [อ่านเอกสาร](https://docs.openlegion.ai)
+[อ่านคู่มือเริ่มต้นใช้งาน Platform](https://platform.openlegion.ai/docs/quickstart) | [เอกสารของเอนจิน V1 ที่เก็บเข้าคลังแล้ว](https://docs.openlegion.ai)
 
 ---
 
@@ -157,7 +157,7 @@ AI agent framework ที่ดีที่สุดสำหรับโปร�
 
 ### โอเพนซอร์ส vs แพลตฟอร์ม AI agent แบบจัดการให้: ต่างกันอย่างไร
 
-AI agent framework โอเพนซอร์ส (LangGraph core, CrewAI โอเพนซอร์ส, AutoGen) ให้ logic ของเอเจนต์ — คุณสร้างโครงสร้างพื้นฐาน [แพลตฟอร์ม AI agent](/learn/ai-agent-platform)แบบจัดการให้เพิ่มชั้นเชิงปฏิบัติการ: การ provision คอนเทนเนอร์, การ vault ข้อมูลรับรอง, การติดตามต้นทุน, การสังเกตการณ์ OpenLegion เชื่อมช่องว่างนี้: เอนจินเผยแพร่แบบ source-available ภายใต้ PolyForm Perimeter License 1.0.1 และแพลตฟอร์มที่โฮสต์ให้รันมันให้คุณ พร้อมความสามารถของแพลตฟอร์มแบบจัดการให้ในตัว LangSmith และ CrewAI AMP เป็นชั้นจัดการให้แบบเสียเงินบนชั้น framework โอเพนซอร์สที่เกี่ยวข้อง
+AI agent framework โอเพนซอร์ส (LangGraph core, CrewAI โอเพนซอร์ส, AutoGen) ให้ logic ของเอเจนต์ — คุณสร้างโครงสร้างพื้นฐาน [แพลตฟอร์ม AI agent](/learn/ai-agent-platform)แบบจัดการให้เพิ่มชั้นเชิงปฏิบัติการ: การ provision คอนเทนเนอร์, การ vault ข้อมูลรับรอง, การติดตามต้นทุน, การสังเกตการณ์ ซอร์สโค้ดของเอนจิน V1 ที่เก็บเข้าคลังแล้วอยู่ภายใต้ PolyForm Perimeter License 1.0.1 ส่วน App และ Platform รุ่นปัจจุบันโฮสต์โดย OpenLegion
 
 ### OpenLegion อยู่ตรงไหนเทียบกับ OpenClaw/LangGraph/CrewAI/AutoGen
 
