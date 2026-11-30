@@ -341,42 +341,42 @@
     "message": "首发定价：免费方案含 1,000 积分，无需绑卡"
   },
   "metadata": {
-    "faqDescription": "关于 OpenLegion 常见问题的解答 — 面向 AI 智能体团队的托管平台。涵盖安全、积分与定价、模型、渠道、审批，以及它目前还做不到什么。",
-    "faqOgDescription": "关于 OpenLegion 常见问题的解答 — 安全、积分、模型、渠道、审批与限制。",
-    "faqOgTitle": "常见问题 — OpenLegion",
+    "faqDescription": "了解如何访问 App、将 Platform 集成到 SaaS 中、选择需要审批的操作，以及管理每位客户的支出。",
+    "faqOgDescription": "了解如何访问 App、将 Platform 集成到 SaaS 中、选择需要审批的操作，以及管理每位客户的支出。",
+    "faqOgTitle": "常见问题",
     "faqTitle": "常见问题",
-    "faqTwitterDescription": "关于 OpenLegion 常见问题的解答 — 安全、积分、模型、渠道、审批与限制。",
-    "faqTwitterTitle": "常见问题 — OpenLegion",
-    "homeDescription": "OpenLegion 为你配齐承担日常重复业务工作的 AI 智能体 — 调研、起草、跟进、报告。审批、单智能体预算，以及每个动作的回执。封闭内测中。",
-    "homeTitle": "AI 智能体平台与框架 - OpenLegion | 自动化一切，尽在掌控",
+    "faqTwitterDescription": "了解如何访问 App、将 Platform 集成到 SaaS 中、选择需要审批的操作，以及管理每位客户的支出。",
+    "faqTwitterTitle": "常见问题",
+    "homeDescription": "在 OpenLegion App 中将重复性工作交给 AI 智能体，或在自己的 SaaS 中运行安全的 AI 智能体，接入自己的工具，并为每位客户设置独立工作区。",
+    "homeTitle": "OpenLegion | 为你的团队或产品提供安全的 AI 智能体",
     "learnDescription": "运行生产级 AI 智能体的实用指南:运行时架构、协调模式、框架选型和智能体威胁模型。",
     "learnOgDescription": "运行生产级 AI 智能体的实用指南:运行时架构、协调模式、框架选型和智能体威胁模型。",
     "learnOgTitle": "学习 — AI 智能体框架、协调与安全",
     "learnTitle": "学习 — AI 智能体框架、协调与安全",
     "learnTwitterDescription": "运行生产级 AI 智能体的实用指南:运行时架构、协调模式、框架选型和智能体威胁模型。",
     "learnTwitterTitle": "学习 — AI 智能体框架、协调与安全",
-    "ogDescription": "承担日常重复业务工作的 AI 队友。任何离开工作区的动作都需审批，每个智能体都有预算，每个动作都有回执。封闭内测中。",
-    "ogImageAlt": "OpenLegion — AI 智能体框架与平台",
-    "ogTitle": "OpenLegion — AI 智能体框架与平台",
-    "pricingDescription": "首发定价：Free 含 1,000 积分，Pro $29/月含 10,000 积分，Team $99/月含 35,000 积分，企业版 $1,500 起。加入候补名单。",
-    "pricingOgDescription": "首发定价：Free、Pro $29/月、Team $99/月。加入候补名单。",
-    "pricingOgTitle": "AI 智能体平台定价 — 方案起价 $29/月 | OpenLegion",
-    "pricingTitle": "AI 智能体平台定价 — 方案起价 $29/月",
-    "pricingTwitterDescription": "首发定价：Free、Pro $29/月、Team $99/月。加入候补名单。",
-    "pricingTwitterTitle": "AI 智能体平台定价 — 方案起价 $29/月 | OpenLegion",
+    "ogDescription": "在 OpenLegion App 中将重复性工作交给 AI 智能体，或在自己的 SaaS 中运行安全的 AI 智能体，接入自己的工具，并为每位客户设置独立工作区。",
+    "ogImageAlt": "OpenLegion | 为你的团队或产品提供安全的 AI 智能体",
+    "ogTitle": "OpenLegion | 为你的团队或产品提供安全的 AI 智能体",
+    "pricingDescription": "Platform 合作伙伴可预付购买点数，并为每个客户工作区设置支出上限。请联系我们了解适用于项目的费率。",
+    "pricingOgDescription": "Platform 合作伙伴可预付购买点数，并为每个客户工作区设置支出上限。请联系我们了解适用于项目的费率。",
+    "pricingOgTitle": "定价：面向 SaaS 合作伙伴的计费方式",
+    "pricingTitle": "定价：面向 SaaS 合作伙伴的计费方式",
+    "pricingTwitterDescription": "Platform 合作伙伴可预付购买点数，并为每个客户工作区设置支出上限。请联系我们了解适用于项目的费率。",
+    "pricingTwitterTitle": "定价：面向 SaaS 合作伙伴的计费方式",
     "privacyDescription": "OpenLegion 隐私政策 — 我们如何在托管 AI 智能体平台和 openlegion.ai 网站上收集、使用并保护你的数据。",
     "privacyTitle": "隐私政策",
     "termsDescription": "OpenLegion 服务条款 — 托管 AI 智能体平台、通过 Stripe 以积分计费，以及 openlegion.ai 网站。",
     "termsTitle": "服务条款",
     "titleTemplate": "{title} | OpenLegion",
-    "twitterDescription": "承担日常重复业务工作的 AI 队友，带审批、预算和回执。封闭内测中 — 加入候补名单。",
-    "twitterTitle": "OpenLegion — AI 智能体框架与平台",
-    "securityTitle": "安全防护",
-    "securityDescription": "OpenLegion 如何保护你的工作区：经策略检查的工具调用、凭证密钥库、拒绝一切出站流量的沙箱、不可逆操作的审批 — 以及我们不宣称的事。",
-    "securityOgTitle": "安全防护 — OpenLegion",
-    "securityOgDescription": "经策略检查的工具调用、凭证密钥库、沙箱拒绝一切出站流量、不可逆操作的审批 — 以及我们拒绝作出的声明。",
-    "securityTwitterTitle": "安全防护 — OpenLegion",
-    "securityTwitterDescription": "经策略检查的工具调用、凭证密钥库、沙箱拒绝一切出站流量、不可逆操作的审批 — 以及我们拒绝作出的声明。"
+    "twitterDescription": "在 OpenLegion App 中将重复性工作交给 AI 智能体，或在自己的 SaaS 中运行安全的 AI 智能体，接入自己的工具，并为每位客户设置独立工作区。",
+    "twitterTitle": "OpenLegion | 为你的团队或产品提供安全的 AI 智能体",
+    "securityTitle": "安全：我们强制执行什么，不声称什么",
+    "securityDescription": "了解 OpenLegion Platform 如何隔离客户工作区、在凭据保管库中保护密钥，并对 SaaS 中的工具调用应用审批规则。",
+    "securityOgTitle": "安全：我们强制执行什么，不声称什么",
+    "securityOgDescription": "了解 OpenLegion Platform 如何隔离客户工作区、在凭据保管库中保护密钥，并对 SaaS 中的工具调用应用审批规则。",
+    "securityTwitterTitle": "安全：我们强制执行什么，不声称什么",
+    "securityTwitterDescription": "了解 OpenLegion Platform 如何隔离客户工作区、在凭据保管库中保护密钥，并对 SaaS 中的工具调用应用审批规则。"
   },
   "nav": {
     "ariaLabel": "主导航",
@@ -780,18 +780,19 @@
   "schema": {
     "applicationSubCategory": "AI 智能体平台",
     "areaServed": "全球",
-    "orgDescription": "面向 AI 智能体团队的托管平台 — 经策略检查的工具调用、审批卡片、单智能体预算，以及每个动作的回执。",
-    "serviceDescription": "托管式 AI 智能体团队：助手配齐按任务运行的智能体，伸向第三方和删除数据的动作需经审批，每个智能体都有预算，工作以积分计量，每积分 $0.001。",
+    "orgDescription": "使用 OpenLegion App，你可以在聊天中向 AI 智能体分配任务并查看交付的文件。通过 OpenLegion Platform，你可以将智能体集成到自己的 SaaS 中，为每位客户分配独立工作区。",
+    "serviceDescription": "面向 SaaS 公司的托管 AI 智能体基础设施：智能体按终端客户运行，通过合作伙伴自己的工具，带有策略检查、审批、回执和每位客户的积分上限。",
     "serviceName": "OpenLegion 托管平台",
     "serviceType": "AI 智能体平台",
-    "softwareDescription": "面向 AI 智能体团队的托管平台。智能体是按任务运行的持久化记录；每一次工具调用都经过策略检查并留下回执，密钥保存在模型永远看不到的密钥库中，代码则在隔离的沙箱里运行。",
+    "softwareDescription": "OpenLegion Platform 在每位客户各自的工作区中运行智能体。开发者可以接入自己的工具、设置审批规则和支出上限，并查看已完成操作的回执。",
     "softwareFeatureList": [
-      "按任务运行的智能体 — 没有服务器要维护",
-      "每一次工具调用都经策略检查，并留有回执",
-      "伸向第三方、删除数据和处理不可信内容均需审批",
-      "凭证密钥库 — 模型看到的是句柄，而不是密钥",
-      "沙箱中的代码执行",
-      "所有方案均支持网页聊天，付费方案提供更多渠道"
+      "每位终端客户一个隔离的工作区",
+      "执行前检查策略，完成后生成回执",
+      "工具审批规则",
+      "预付的组织积分池，配每位客户的积分上限",
+      "凭证密钥库：模型持有句柄，永远不持有密钥",
+      "独立的测试与正式模式",
+      "带签名的 webhook 和带签名的工具调用"
     ],
     "sourceCodeName": "OpenLegion v1 引擎(源代码)"
   },
@@ -1140,8 +1141,8 @@
     "headingHighlight": "不能承诺什么",
     "lede": "OpenLegion 运行的智能体会读取你的数据，并代表你行动。下面写的是这个产品今天真正强制执行的东西，写得足够直白，好让你拿它来要求我们 — 最后一节，则是我们并不宣称的那些事。",
     "guaranteesHeading": "今天就已成立的八件事",
-    "approvalsHeading": "工作在哪里停下来等你",
-    "approvals": "只有三道关卡，不多不少，这样当一张卡片出现时，它才仍然有分量：代表你联系第三方、删除数据，以及处理来自你工作区之外的内容。其余的一切都会照常运行，并留下一份你事后可以查看的回执。决定在应用内做出，由工作区所有者或管理员做出 — 永远不由智能体，也永远不由我们；你的渠道可以提醒你有一张卡片在等着。",
+    "approvalsHeading": "工具审批规则",
+    "approvals": "模板策略可允许、拒绝或暂缓操作。将工具的 requiresApproval 设为 true 后，每次调用都会等待有权限的人批准所提议的输入参数。",
     "notClaimedHeading": "我们不宣称的事",
     "notClaimed": "我们没有 SOC 2、ISO 27001 或 HIPAA 认证，也不会把产品描述为「符合 GDPR」或「符合 EU AI Act」 — 合规取决于你如何使用一个系统，而不是厂商自己颁给自己的徽章。任何会读取开放网络的系统，都无法对提示注入免疫；我们不公布攻击成功率数字，因为没有公开方法的数字只是营销。网页搜索和页面抓取运行在我们的服务器上，而不是代码沙箱内，所以说「完全沙箱化」是不对的。我们尚未委托第三方进行渗透测试。上述任何一点发生变化时，本页面也会随之更新。",
     "dataHeading": "你的数据",
@@ -1150,34 +1151,34 @@
     "contact": "发现了我们应该知道的问题？请发邮件到 {email}，我们会回复。",
     "email": "support@openlegion.ai",
     "updated": "最后审阅：2026 年 9 月",
-    "ctaNote": "加入候补名单，亲自看看这些审批卡片。",
-    "ctaLabel": "加入候补名单 →"
+    "ctaNote": "正在为自己的团队寻找智能体？OpenLegion App 仅限受邀用户访问。",
+    "ctaLabel": "了解团队应用"
   },
   "site": {
     "band": {
       "message": "封闭内测：我们正在接入少量 SaaS 合作伙伴。",
-      "cta": "申请抢先体验",
+      "cta": "申请平台访问权限",
       "short": "封闭内测"
     },
     "nav": {
-      "requestAccess": "申请体验",
-      "bookCall": "预约通话",
+      "requestAccess": "申请平台访问权限",
+      "bookCall": "预约集成咨询",
       "links": {
         "platform": "平台",
         "quickstart": "快速上手",
         "security": "安全",
-        "pricing": "定价",
+        "pricing": "合作伙伴定价",
         "learn": "学习"
       }
     },
     "footer": {
-      "brandDescription": "面向 SaaS 与 AI 应用的 AI 智能体。运行框架、工具和管控集于一个 API，每位客户一个工作区，并内置审批、回执和上限。",
+      "brandDescription": "使用 OpenLegion App，你可以在聊天中向 AI 智能体分配任务并查看交付的文件。通过 OpenLegion Platform，你可以将智能体集成到自己的 SaaS 中，为每位客户分配独立工作区。",
       "product": "产品",
       "productLinks": {
         "platform": "平台",
         "quickstart": "快速上手",
         "controls": "管控",
-        "pricing": "定价",
+        "pricing": "合作伙伴定价",
         "security": "安全",
         "faq": "常见问题"
       },
@@ -1602,7 +1603,7 @@
     "items": [
       {
         "q": "什么是 OpenLegion？",
-        "a": "一个让 SaaS 公司把 AI 智能体放进自己产品的平台。你以代码定义智能体及其工具；OpenLegion 为每位客户运行一个工作区，带有策略检查、审批、回执和每位客户的上限。"
+        "a": "使用 OpenLegion App，你可以在聊天中向 AI 智能体分配任务并查看交付的文件。通过 OpenLegion Platform，你可以将智能体集成到自己的 SaaS 中，为每位客户分配独立工作区。"
       },
       {
         "q": "为我的应用添加 AI 智能体，最简单的方式是什么？",
@@ -1610,15 +1611,15 @@
       },
       {
         "q": "集成需要多长时间？",
-        "a": "工具包的目标是十分钟内，在测试模式下让智能体在你的应用中调用你自己的一个函数。大约一小时可接入你的真实工具和 webhook，不到一天即可上线。"
+        "a": "获得托管项目访问权限后，可跟随快速入门指南在测试模式下对自己的函数发起一次带签名的调用。上线前，项目所有者或管理员需要完成检查并单独申请审核。"
       },
       {
         "q": "我的客户需要在 OpenLegion 注册吗？",
-        "a": "不需要。你的后端通过一次 API 调用为每位客户创建工作区。你的用户永远看不到 OpenLegion 的登录、邮件或标志。"
+        "a": "客户在你的产品中登录。你的后端使用自己的客户 ID 创建或查找对应的工作区。"
       },
       {
         "q": "OpenLegion 会联系我的客户吗？",
-        "a": "不会。这是平台的硬性规则：不向你的客户发送邮件、消息或通知。他们需要知道的事情会以 webhook 的形式送达你，由你决定告诉他们什么。"
+        "a": "客户登录的是你的产品。你的后端会在每次请求时标识客户、接收已签名事件，并控制用户看到的内容。接入的工具可以代表用户发送消息。"
       },
       {
         "q": "智能体的工具如何接入我的产品？",
@@ -1630,19 +1631,19 @@
       },
       {
         "q": "工作会在哪里停下等待审批？",
-        "a": "只在三道关卡：触达第三方、删除数据，以及基于不可信内容行动。你的客户在你的界面中审批，决定记为他们的决定。"
+        "a": "模板策略可允许、拒绝或暂缓操作。将工具的 requiresApproval 设为 true 后，每次调用都会等待有权限的人批准所提议的输入参数。"
       },
       {
         "q": "用量如何计费？",
         "a": "按积分。你的组织预付一个积分池，每位客户的工作区在你设定的上限内从中扣取。合作伙伴定价会与抢先体验的合作伙伴分享。"
       },
       {
-        "q": "小团队用得起 OpenLegion 吗？",
-        "a": "你只为实际运行的部分付费。闲置的工作区不消耗积分，测试模式不涉及资金流动，每位客户的上限会在失控支出发生之前将其截停。合作伙伴定价会与抢先体验的合作伙伴分享。"
+        "q": "小型 SaaS 团队使用 Platform 如何计费？",
+        "a": "使用费用从组织预付的点数中扣除。活跃工作区和超过内含额度的运行可能另收平台费用。具体费率可在账户中查看。"
       },
       {
         "q": "有测试模式吗？",
-        "a": "有。测试与正式是同一组织内彼此独立的世界，使用不同的密钥。测试模式在每月的测试额度内运行真实模型，并提供用于确定性 CI 的脚本化模型。"
+        "a": "托管测试项目使用独立密钥，并享有用于运行真实模型的月度测试额度。测试不会扣减生产余额。"
       },
       {
         "q": "智能体使用哪些模型？",
@@ -1654,34 +1655,34 @@
       },
       {
         "q": "OpenLegion 现在可以使用了吗？",
-        "a": "目前处于封闭内测。我们正在接入少量合作伙伴；请申请抢先体验，我们会与你联系。"
+        "a": "OpenLegion App 仅限受邀用户访问。Platform 快速入门指南和 TypeScript SDK 已公开。创建托管项目需要访问权限，上线还需单独审核。"
       }
     ],
     "production": {
       "q": "OpenLegion 如何在生产环境中保障 AI 智能体的安全？",
-      "a": "安全由平台在模型之外强制执行。每位客户的智能体、记忆和回执都隔离在各自的工作区中。每次工具调用在运行前都按策略检查，密钥保存在模型永远看不到的密钥库中，不可信内容未经审批无法触发发送、删除或更改。每一步都会留下回执。安全页面列出了我们强制执行的内容和我们不声称的内容。"
+      "a": "OpenLegion Platform 在独立工作区中隔离每位客户的智能体和数据。操作执行前会检查策略，待审批操作由有权限的人决定，已完成的操作会生成回执。"
     }
   },
   "platformMeta": {
     "homeTitle": "面向 SaaS 的生产级安全 AI 智能体 | OpenLegion",
-    "homeDescription": "在你的 SaaS 或 AI 应用内运行生产级安全 AI 智能体：你的函数即工具，每位客户独立隔离的工作区，内置审批、上限和回执。",
-    "homeOgTitle": "OpenLegion：在你的产品内运行安全的 AI 智能体",
-    "homeOgDescription": "面向 SaaS 与 AI 应用的智能体平台：你的函数即工具，每位客户独立隔离的工作区，内置审批、上限和回执。",
+    "homeDescription": "在 OpenLegion App 中将重复性工作交给 AI 智能体，或在自己的 SaaS 中运行安全的 AI 智能体，接入自己的工具，并为每位客户设置独立工作区。",
+    "homeOgTitle": "OpenLegion | 为你的团队或产品提供安全的 AI 智能体",
+    "homeOgDescription": "在 OpenLegion App 中将重复性工作交给 AI 智能体，或在自己的 SaaS 中运行安全的 AI 智能体，接入自己的工具，并为每位客户设置独立工作区。",
     "pricingTitle": "定价：面向 SaaS 合作伙伴的计费方式",
-    "pricingDescription": "OpenLegion 面向 SaaS 合作伙伴的计费方式：一个预付积分池，与你的套餐对应的每位客户上限，以积分授予方式追加额度，以及免费测试额度。",
+    "pricingDescription": "Platform 合作伙伴可预付购买点数，并为每个客户工作区设置支出上限。请联系我们了解适用于项目的费率。",
     "securityTitle": "安全：我们强制执行什么，不声称什么",
-    "securityDescription": "OpenLegion 平台为 SaaS 合作伙伴及其客户强制执行的内容：按客户隔离、策略检查的操作、审批、密钥库、带签名的调用，以及我们不声称的内容。",
+    "securityDescription": "了解 OpenLegion Platform 如何隔离客户工作区、在凭据保管库中保护密钥，并对 SaaS 中的工具调用应用审批规则。",
     "faqTitle": "常见问题",
-    "faqDescription": "写给开发者的解答：OpenLegion 如何把 AI 智能体放进你的 SaaS 并服务每位客户，集成、审批、计费和测试模式如何运作，以及目前可用的内容。"
+    "faqDescription": "了解如何访问 App、将 Platform 集成到 SaaS 中、选择需要审批的操作，以及管理每位客户的支出。"
   },
   "platformSchema": {
     "applicationSubCategory": "面向 SaaS 的 AI 智能体平台",
-    "orgDescription": "OpenLegion 是面向 SaaS 公司和 AI 应用开发者的 AI 智能体平台：一个托管的智能体运行框架，每位终端客户一个工作区，带有策略检查的操作、审批、回执和每位客户的上限。",
-    "softwareDescription": "一个托管的智能体运行框架，用于在 SaaS 产品和 AI 应用内于生产环境中运行安全的 AI 智能体。开发者以代码定义智能体和工具；OpenLegion 为每位终端客户运行一个隔离的工作区，按策略检查每次工具调用，保留回执，在三道关卡前停下等待审批，按每位客户的上限计量用量，并让模型档位保持使用最新模型。",
+    "orgDescription": "使用 OpenLegion App，你可以在聊天中向 AI 智能体分配任务并查看交付的文件。通过 OpenLegion Platform，你可以将智能体集成到自己的 SaaS 中，为每位客户分配独立工作区。",
+    "softwareDescription": "OpenLegion Platform 在每位客户各自的工作区中运行智能体。开发者可以接入自己的工具、设置审批规则和支出上限，并查看已完成操作的回执。",
     "softwareFeatureList": [
       "每位终端客户一个隔离的工作区",
-      "每次工具调用都经策略检查，并附回执",
-      "三道关卡的审批：触达第三方、删除、不可信内容",
+      "执行前检查策略，完成后生成回执",
+      "工具审批规则",
       "预付的组织积分池，配每位客户的积分上限",
       "凭证密钥库：模型持有句柄，永远不持有密钥",
       "独立的测试与正式模式",
@@ -1695,7 +1696,7 @@
   },
   "billingPage": {
     "title": "定价，以及计费如何运作",
-    "lede": "我们正与首批合作伙伴一起制定合作伙伴价格，你获得体验资格后我们会与你分享。已经确定的是资金如何流动，下面都有说明。",
+    "lede": "Platform 合作伙伴可预付购买点数，并为每个客户工作区设置支出上限。请联系我们了解适用于项目的费率。",
     "items": [
       {
         "title": "组织共用一个预付池",
@@ -1708,8 +1709,8 @@
         "proof": "PUT /workspaces/'{id}'/limits"
       },
       {
-        "title": "达到上限是拒绝，而不是账单",
-        "body": "运行在开始前即被拒绝，并触发一个 webhook，方便你展示自己的升级页面。用量提醒在达到 50%、80% 和 100% 时送达。",
+        "title": "工作区达到上限时",
+        "body": "每次运行都会在开始前预留预算。如果所需点数已被其他运行占用，本次运行可以等待。如果释放这些点数后预算仍会超过硬性上限，Platform 将拒绝启动。",
         "proof": "workspace.cap_reached · usage.threshold"
       },
       {
@@ -1724,8 +1725,8 @@
       },
       {
         "title": "测试模式不涉及资金流动",
-        "body": "测试工作区在每月的测试额度内运行真实模型，并提供免费的脚本化模型，用于确定性 CI。",
-        "proof": "model: ol-test-scripted"
+        "body": "托管测试项目使用独立密钥，并享有用于运行真实模型的月度测试额度。测试不会扣减生产余额。",
+        "proof": "olp_test_…"
       },
       {
         "title": "归档会退回备用金",
@@ -1754,27 +1755,27 @@
     ],
     "ctaTitle": "和我们聊聊定价",
     "ctaBody": "告诉我们你如何为自己的套餐定价，我们会展示上限和授予如何与之对应。",
-    "ctaPrimary": "预约通话",
-    "ctaSecondary": "申请抢先体验",
-    "direct": "想为自己的团队使用 OpenLegion 应用？在我们专注于合作伙伴期间，它需要排队等候名单。",
-    "directLink": "加入等候名单",
+    "ctaPrimary": "预约集成咨询",
+    "ctaSecondary": "申请平台访问权限",
+    "direct": "正在为自己的团队寻找智能体？OpenLegion App 仅限受邀用户访问。",
+    "directLink": "了解团队应用",
     "faqTitle": "计费问题",
     "faq": [
       {
         "q": "你们公布合作伙伴价格吗？",
-        "a": "暂未公布。我们正与首批合作伙伴一起制定，每位抢先体验的合作伙伴在上线前都会拿到价格。"
+        "a": "请联系我们了解合作伙伴价格。我们会在上线前告知适用于你项目的费率。"
       },
       {
         "q": "什么会消耗积分？",
-        "a": "模型调用和工具运行，按整数积分计入运行它们的工作区。每个操作的回执都会显示其成本。"
+        "a": "调用模型和使用计量收费的工具会消耗点数。使用记录显示取整后的点数及以百万分之一美元计的实际费用。"
       },
       {
         "q": "客户能超出他们的上限吗？",
-        "a": "只有在你把上限设为软性、并选定超额百分比时才可以。硬性上限会在运行开始前拒绝该次运行。"
+        "a": "硬性上限决定哪些运行可以启动。软性上限允许按你设定的比例超额。模型费用的后续调整可能改变记录的总额。"
       },
       {
         "q": "如果我们的积分池用完会怎样？",
-        "a": "余额偏低时会提醒你。一旦耗尽，新的运行会被拒绝，而不是赊账运行。"
+        "a": "工作区会先使用已获分配的点数。如果需要补充点数但组织余额不足，新的运行可能会被拒绝。"
       }
     ]
   },
@@ -1785,11 +1786,11 @@
     "now": [
       {
         "title": "每个操作先通过策略",
-        "body": "每次工具调用都是一个意图，运行前由同一个策略引擎检查，每个操作都会留下回执。"
+        "body": "执行操作前，平台会记录输入参数并按模板策略检查。操作完成后会生成回执。"
       },
       {
-        "title": "三道关卡的审批",
-        "body": "代表他人触达第三方、删除数据，以及基于不可信内容行动。决定由真人做出，绝不由智能体做出，也绝不由我们做出。"
+        "title": "工具审批规则",
+        "body": "模板策略可允许、拒绝或暂缓操作。将工具的 requiresApproval 设为 true 后，每次调用都会等待有权限的人批准所提议的输入参数。"
       },
       {
         "title": "模型永远看不到的密钥库",
@@ -1797,15 +1798,15 @@
       },
       {
         "title": "不可信内容带标记",
-        "body": "来自网页、文件和他人的内容从头到尾都被标记为不可信，无法自行触发发送、删除或更改。"
+        "body": "一次运行读取不可信内容后，Platform 会用 ctx.tainted 标记后续的工具调用。你的工具可据此限制可执行的操作。"
       },
       {
         "title": "通过行级安全实现隔离",
         "body": "每个工作区的数据在数据库本身中隔离，并对其运行跨租户测试。"
       },
       {
-        "title": "支出在发生前就被截停",
-        "body": "积分在一步运行之前先预留。达到上限或余额时，工作会被拒绝，而不是先运行、事后计费。"
+        "title": "工作区达到上限时",
+        "body": "每次运行都会在开始前预留预算。如果所需点数已被其他运行占用，本次运行可以等待。如果释放这些点数后预算仍会超过硬性上限，Platform 将拒绝启动。"
       },
       {
         "title": "步骤边界上的终止开关",
@@ -1836,24 +1837,82 @@
       }
     ],
     "customersTitle": "你的客户是你的",
-    "customers": "OpenLegion 从不联系合作伙伴的客户。没有邮件、消息、通知或 OpenLegion 品牌触达他们；一切都通过你的 webhook 和 API 发出。你可以通过 API 导出、归档或删除客户的工作区。",
+    "customers": "客户登录的是你的产品。你的后端会在每次请求时标识客户、接收已签名事件，并控制用户看到的内容。接入的工具可以代表用户发送消息。",
     "notClaimedTitle": "我们不声称的内容",
     "notClaimed": "我们没有 SOC 2、ISO 27001 或 HIPAA 认证，也不把平台描述为“符合 GDPR”或“符合欧盟 AI 法案”：合规取决于系统如何使用，而不是供应商自己颁发的徽章。任何读取开放网络的系统都无法完全免疫提示注入，我们也不公布攻击成功率的百分比，因为没有公开方法的数字只是营销。网页搜索和页面抓取运行在我们的服务器上，而不是在代码沙箱内，因此说“完全沙箱化”是不准确的。我们尚未委托第三方进行渗透测试。上述任何一项发生变化时，本页也会随之更新。",
     "contactTitle": "报告问题",
     "contact": "发现我们应该知道的问题？请发邮件至 {email}，我们会回复。",
     "email": "support@openlegion.ai",
-    "updated": "最近审阅：2026 年 11 月",
-    "cta": "申请抢先体验",
-    "flowTitle": "一个操作，从头到尾",
+    "updated": "最近核对日期为 2026 年 12 月 1 日",
+    "cta": "申请平台访问权限",
+    "flowTitle": "电子邮件审批示例",
     "ctaTitle": "带上你的安全评审人员",
     "ctaBody": "我们会逐行向他们讲解运行框架、API 契约和本页内容。",
-    "ctaCall": "预约通话"
+    "ctaCall": "预约集成咨询"
   },
   "faqPage": {
     "title": "常见问题",
-    "lede": "OpenLegion 如何为每位客户把 AI 智能体放进你的产品：集成、管控、计费，以及目前可用的内容。",
+    "lede": "了解如何访问 App、将 Platform 集成到 SaaS 中、选择需要审批的操作，以及管理每位客户的支出。",
     "cta": "还有疑问？",
-    "ctaLink": "预约通话",
-    "ctaAccess": "申请抢先体验"
+    "ctaLink": "预约集成咨询",
+    "ctaAccess": "申请平台访问权限",
+    "goLiveLink": "了解如何将平台项目上线"
+  },
+  "entry": {
+    "title": "面向团队和产品的安全 AI 智能体",
+    "lede": "在聊天中给助手安排定期任务，让它把简报发回来。也可以把智能体集成到你的 SaaS 中，让它调用你的工具，并为每位客户分配独立的工作区。",
+    "quickstart": "阅读开发者快速入门指南",
+    "seeApp": "了解团队应用",
+    "navApp": "团队应用",
+    "navPlatform": "平台",
+    "partnerPricing": "合作伙伴定价",
+    "platformAccess": "申请平台访问权限",
+    "book": "预约集成咨询",
+    "exampleLabel": "OpenLegion App",
+    "assistant": "助手",
+    "prompt": "调研一下适合小团队的笔记应用，整理出可选方案。",
+    "delivered": "已交付文件",
+    "briefTitle": "适合小团队的笔记应用",
+    "briefBody": "先比较各款应用的协同编辑、离线访问和团队权限，再选出入围方案。",
+    "exampleCaption": "示例来自团队应用的调研任务演示。",
+    "platformHeading": "将智能体集成到你的产品中",
+    "platformBody": "为每位客户分配一个工作区。智能体可以调用你的函数，按你设定的审批规则执行操作，并为每次操作留下回执。",
+    "toolCaption": "应用通过这个工具在给用户发邮件前征求同意。",
+    "apiLink": "查看 API 参考文档",
+    "controlsHeading": "由你决定智能体可以执行哪些操作",
+    "controlsBody": "将凭据保存在模型之外，为指定工具启用审批，并为每位客户设置支出上限。",
+    "securityLink": "查看安全控制措施",
+    "questions": "关于 OpenLegion 的常见问题",
+    "appQuestion": "不开发应用也能使用 OpenLegion 吗？",
+    "appAnswer": "可以。受邀用户可在 OpenLegion App 的聊天中分配工作、安排定期任务，并查看智能体交付的文件。",
+    "platformQuestion": "可以将智能体集成到我自己的 SaaS 中吗？",
+    "platformAnswer": "可以。OpenLegion Platform 提供托管运行时、TypeScript SDK 和 HTTP API。任何人都可以阅读快速入门指南，创建托管项目需要先获得访问权限。",
+    "approvalQuestion": "谁来审批操作？",
+    "approvalAnswer": "当操作暂停等待审批时，由具备相应权限的人决定是否放行。平台开发者可以将自己的工具设为需要审批。",
+    "accessQuestion": "如何获得使用权限？",
+    "accessAnswer": "OpenLegion App 采用邀请制。开发者可以阅读快速入门指南，并申请在平台上创建托管项目。",
+    "related": "开发者指南"
+  },
+  "teamApp": {
+    "metaTitle": "OpenLegion App｜处理定期任务的 AI 智能体",
+    "metaDescription": "在聊天中把调研和定期任务交给 AI 助手，查看它交付的文件，管理任务计划，并了解如何凭邀请使用应用。",
+    "name": "OpenLegion App",
+    "title": "把工作交给你的 AI 团队",
+    "lede": "让助手帮你调研问题、交付文件，或按计划定期检查。直接在同一段对话中查看结果。",
+    "walk": "查看调研任务示例",
+    "invite": "凭邀请使用。",
+    "signin": "登录应用",
+    "researchTitle": "提出问题，在聊天中打开调研简报",
+    "researchBody": "在这个示例中，助手比较了几款适合小团队的笔记应用，并在聊天中以文件形式交付调研结果。",
+    "researchAlt": "助手发来了 notes.md 文件，预览中显示了对小团队笔记应用的调研结果。",
+    "scheduleTitle": "为定期任务设置执行计划",
+    "scheduleBody": "告诉智能体要检查什么、多久检查一次。打开任务计划，即可查看下次执行时间、修改指令或暂停任务。",
+    "scheduleAlt": "应用的任务计划编辑器中显示了每周价格检查、下次执行时间和暂停按钮。",
+    "approvalTitle": "在操作执行前进行审批",
+    "approvalBody": "助手想给你发邮件时，会在聊天中展示拟执行的操作。打开详情，即可批准或拒绝。",
+    "approvalAlt": "审批卡片展示了拟发送的邮件，以及批准和拒绝两个选项。",
+    "accessTitle": "已经收到邀请了？",
+    "accessBody": "使用收到邀请的邮箱地址登录，即可进入你的工作区。",
+    "build": "将智能体集成到你的产品中"
   }
 }

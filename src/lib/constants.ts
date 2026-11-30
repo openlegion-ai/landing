@@ -58,6 +58,10 @@ export const NAV_LINKS = [
 ] as const;
 
 export const APP_URL = "https://app.openlegion.ai";
+export const APP_SIGNIN_URL = "https://openlegion-app.vercel.app/sign-in";
+export const PLATFORM_SIGNIN_URL = "https://platform.openlegion.ai/sign-in?for=developers";
+export const QUICKSTART_URL = "https://platform.openlegion.ai/docs/quickstart";
+export const API_REFERENCE_URL = "https://platform.openlegion.ai/docs/api";
 export const PRICING_URL = "/pricing";
 // Sign-up is waitlist-only until the v2 platform opens. The legacy app's
 // sign-in page is the waitlist: signing in with Google joins it (nothing is

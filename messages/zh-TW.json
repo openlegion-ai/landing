@@ -341,42 +341,42 @@
     "message": "首發定價：免費方案含 1,000 點數，無需信用卡"
   },
   "metadata": {
-    "faqDescription": "OpenLegion 常見問題解答 — 專為 AI 智慧代理團隊打造的代管平台。涵蓋安全性、點數與定價、模型、頻道、核可，以及目前還做不到的事。",
-    "faqOgDescription": "OpenLegion 常見問題解答 — 安全性、點數、模型、頻道、核可與限制。",
-    "faqOgTitle": "常見問題 — OpenLegion",
+    "faqDescription": "了解如何取得 App 的使用權、將 Platform 整合至 SaaS、選擇需核准的動作，以及管理每位客戶的支出。",
+    "faqOgDescription": "了解如何取得 App 的使用權、將 Platform 整合至 SaaS、選擇需核准的動作，以及管理每位客戶的支出。",
+    "faqOgTitle": "常見問題",
     "faqTitle": "常見問題",
-    "faqTwitterDescription": "OpenLegion 常見問題解答 — 安全性、點數、模型、頻道、核可與限制。",
-    "faqTwitterTitle": "常見問題 — OpenLegion",
-    "homeDescription": "OpenLegion 替您配置 AI 智慧代理，處理重複性的商務工作 — 研究、草稿、跟進、報告。內含核可機制、每個智慧代理的預算，以及每個動作的收據。封閉測試中。",
-    "homeTitle": "AI 智慧代理平台與框架 - OpenLegion | 自動化一切，掌握全局",
+    "faqTwitterDescription": "了解如何取得 App 的使用權、將 Platform 整合至 SaaS、選擇需核准的動作，以及管理每位客戶的支出。",
+    "faqTwitterTitle": "常見問題",
+    "homeDescription": "在 OpenLegion App 中將例行工作交給 AI 智慧代理，或在自己的 SaaS 中執行安全的 AI 智慧代理，串接自有工具並為每位客戶設定獨立工作區。",
+    "homeTitle": "OpenLegion | 為你的團隊或產品提供安全的 AI 智慧代理",
     "learnDescription": "運行生產級 AI 智慧代理的實用指南:執行階段架構、協調模式、框架選擇與代理威脅模型。",
     "learnOgDescription": "運行生產級 AI 智慧代理的實用指南:執行階段架構、協調模式、框架選擇與代理威脅模型。",
     "learnOgTitle": "學習 — AI 智慧代理框架、協調與安全",
     "learnTitle": "學習 — AI 智慧代理框架、協調與安全",
     "learnTwitterDescription": "運行生產級 AI 智慧代理的實用指南:執行階段架構、協調模式、框架選擇與代理威脅模型。",
     "learnTwitterTitle": "學習 — AI 智慧代理框架、協調與安全",
-    "ogDescription": "處理重複性商務工作的 AI 隊友。任何離開工作區的動作都要核可，每個智慧代理都有預算，每個動作都有收據。封閉測試中。",
-    "ogImageAlt": "OpenLegion — AI 智慧代理框架與平台",
-    "ogTitle": "OpenLegion — AI 智慧代理框架與平台",
-    "pricingDescription": "首發定價：Free 含 1,000 點數，Pro $29/月含 10,000 點數，Team $99/月含 35,000 點，Enterprise $1,500 起。加入候補名單。",
-    "pricingOgDescription": "首發定價：Free、Pro $29/月、Team $99/月。加入候補名單。",
-    "pricingOgTitle": "AI 智慧代理平台定價 — 方案 $29/月起 | OpenLegion",
-    "pricingTitle": "AI 智慧代理平台定價 — 方案 $29/月起",
-    "pricingTwitterDescription": "首發定價：Free、Pro $29/月、Team $99/月。加入候補名單。",
-    "pricingTwitterTitle": "AI 智慧代理平台定價 — 方案 $29/月起 | OpenLegion",
+    "ogDescription": "在 OpenLegion App 中將例行工作交給 AI 智慧代理，或在自己的 SaaS 中執行安全的 AI 智慧代理，串接自有工具並為每位客戶設定獨立工作區。",
+    "ogImageAlt": "OpenLegion | 為你的團隊或產品提供安全的 AI 智慧代理",
+    "ogTitle": "OpenLegion | 為你的團隊或產品提供安全的 AI 智慧代理",
+    "pricingDescription": "Platform 合作夥伴可預購點數，並為每個客戶工作區設定支出上限。請與我們聯絡，了解適用於專案的費率。",
+    "pricingOgDescription": "Platform 合作夥伴可預購點數，並為每個客戶工作區設定支出上限。請與我們聯絡，了解適用於專案的費率。",
+    "pricingOgTitle": "定價：SaaS 合作夥伴的計費方式",
+    "pricingTitle": "定價：SaaS 合作夥伴的計費方式",
+    "pricingTwitterDescription": "Platform 合作夥伴可預購點數，並為每個客戶工作區設定支出上限。請與我們聯絡，了解適用於專案的費率。",
+    "pricingTwitterTitle": "定價：SaaS 合作夥伴的計費方式",
     "privacyDescription": "OpenLegion 隱私權政策 — 我們在代管 AI 智慧代理平台與 openlegion.ai 網站上如何收集、使用與保護您的資料。",
     "privacyTitle": "隱私權政策",
     "termsDescription": "OpenLegion 服務條款 — 代管 AI 智慧代理平台、透過 Stripe 以點數計費，以及 openlegion.ai 網站。",
     "termsTitle": "服務條款",
     "titleTemplate": "{title} | OpenLegion",
-    "twitterDescription": "處理重複性商務工作的 AI 隊友，內含核可、預算與收據。封閉測試中 — 加入候補名單。",
-    "twitterTitle": "OpenLegion — AI 智慧代理框架與平台",
-    "securityTitle": "安全性",
-    "securityDescription": "OpenLegion 如何保護您的工作區：經政策檢查的工具呼叫、憑證 Vault、全面封鎖對外連線的沙箱、不可逆動作需要核可 — 以及我們不主張什麼。",
-    "securityOgTitle": "安全性 — OpenLegion",
-    "securityOgDescription": "經政策檢查的工具呼叫、憑證 Vault、沙箱全面封鎖對外連線、不可逆動作需要核可 — 以及我們拒絕做出的宣稱。",
-    "securityTwitterTitle": "安全性 — OpenLegion",
-    "securityTwitterDescription": "經政策檢查的工具呼叫、憑證 Vault、沙箱全面封鎖對外連線、不可逆動作需要核可 — 以及我們拒絕做出的宣稱。"
+    "twitterDescription": "在 OpenLegion App 中將例行工作交給 AI 智慧代理，或在自己的 SaaS 中執行安全的 AI 智慧代理，串接自有工具並為每位客戶設定獨立工作區。",
+    "twitterTitle": "OpenLegion | 為你的團隊或產品提供安全的 AI 智慧代理",
+    "securityTitle": "安全性：我們強制執行什麼，不宣稱什麼",
+    "securityDescription": "了解 OpenLegion Platform 如何隔離客戶工作區、透過憑證保管庫保護金鑰，並依核准規則檢查 SaaS 中的工具呼叫。",
+    "securityOgTitle": "安全性：我們強制執行什麼，不宣稱什麼",
+    "securityOgDescription": "了解 OpenLegion Platform 如何隔離客戶工作區、透過憑證保管庫保護金鑰，並依核准規則檢查 SaaS 中的工具呼叫。",
+    "securityTwitterTitle": "安全性：我們強制執行什麼，不宣稱什麼",
+    "securityTwitterDescription": "了解 OpenLegion Platform 如何隔離客戶工作區、透過憑證保管庫保護金鑰，並依核准規則檢查 SaaS 中的工具呼叫。"
   },
   "nav": {
     "ariaLabel": "主要導覽",
@@ -780,18 +780,19 @@
   "schema": {
     "applicationSubCategory": "AI 智慧代理平台",
     "areaServed": "全球",
-    "orgDescription": "專為 AI 智慧代理團隊打造的代管平台 — 經政策檢查的工具呼叫、核可卡片、每個智慧代理的預算，以及每個動作的收據。",
-    "serviceDescription": "代管的 AI 智慧代理團隊：由助理配置按任務執行的智慧代理，接觸第三方與刪除資料都需核可，每個智慧代理都有預算，工作則以每點 $0.001 的點數計量。",
+    "orgDescription": "使用 OpenLegion App，你可以在聊天中指派工作給 AI 智慧代理，並檢視交付的檔案。透過 OpenLegion Platform，你可以在自己的 SaaS 整合智慧代理，讓每位客戶都有獨立工作區。",
+    "serviceDescription": "為 SaaS 公司提供的代管 AI 智慧代理基礎設施：智慧代理依終端客戶，透過合作夥伴自己的工具運行，並具備政策檢查、核可、收據與每位客戶的點數上限。",
     "serviceName": "OpenLegion 代管平台",
     "serviceType": "AI 智慧代理平台",
-    "softwareDescription": "專為 AI 智慧代理團隊打造的代管平台。智慧代理是按任務執行的持久記錄；每一次工具呼叫都經政策檢查並留下收據，機密留在模型永遠看不到的 Vault 裡，程式碼則在隔離的沙箱中執行。",
+    "softwareDescription": "OpenLegion Platform 會在每位客戶各自的工作區執行智慧代理。開發者可串接自己的工具、設定核准規則和支出上限，並查看已完成動作的收據。",
     "softwareFeatureList": [
-      "按任務執行的智慧代理 — 沒有伺服器要管理",
-      "每一次工具呼叫都經政策檢查，並附上收據",
-      "接觸第三方、刪除資料與處理不可信內容都需核可",
-      "憑證 Vault — 模型看到的是代號，不是金鑰",
-      "沙箱程式碼執行",
-      "所有方案皆提供網頁聊天，付費方案支援更多頻道"
+      "每位終端客戶一個隔離的工作區",
+      "執行前檢查政策，完成後產生收據",
+      "工具的核准規則",
+      "每位客戶的點數上限，搭配預付的組織點數池",
+      "憑證保管庫：模型只持有代號，絕不持有金鑰",
+      "分開的測試與正式模式",
+      "簽章 Webhook 與簽章工具呼叫"
     ],
     "sourceCodeName": "OpenLegion v1 引擎(原始碼)"
   },
@@ -1140,8 +1141,8 @@
     "headingHighlight": "以及不能承諾什麼",
     "lede": "OpenLegion 執行的智慧代理會讀取您的資料，並代表您行動。以下是這個產品今天真正落實的事，寫得夠白，讓您可以拿它來要求我們 — 最後則是我們並未主張的那些事。",
     "guaranteesHeading": "今天就成立的八件事",
-    "approvalsHeading": "工作會在哪裡停下來等您",
-    "approvals": "三道關卡，而且只有三道，這樣一張卡片出現時才仍然有份量：代表您接觸第三方、刪除資料，以及處理來自工作區之外的內容。其餘一切照常執行，並留下您事後可以查閱的收據。決定是在應用程式中由工作區的擁有者或管理員做出 — 絕不由智慧代理，也絕不由我們；您的頻道可以通知您有一張卡片正在等待。",
+    "approvalsHeading": "工具的核准規則",
+    "approvals": "範本的政策可允許、拒絕動作，或等待核准。將工具的 requiresApproval 設為 true 後，每次呼叫都會等待具權限的人員核准提議的輸入參數。",
     "notClaimedHeading": "我們不主張什麼",
     "notClaimed": "我們沒有 SOC 2、ISO 27001 或 HIPAA 認證，也不會把這個產品形容為「GDPR 合規」或「EU AI Act 合規」 — 合規是使用一套系統的方式所具備的性質，不是廠商自己頒給自己的徽章。沒有任何會讀取公開網路的系統能免疫於提示注入；我們不公布攻擊成功率的百分比，因為一個沒有公開方法的數字，只是行銷。網頁搜尋與頁面擷取是在我們的伺服器上執行，而不是在程式碼沙箱裡，所以說「完全沙箱化」會是錯的。我們尚未委託第三方進行滲透測試。上述任何一點改變時，這個頁面也會跟著改。",
     "dataHeading": "您的資料",
@@ -1150,34 +1151,34 @@
     "contact": "發現了我們應該知道的事？請寄信到 {email}，我們會回覆。",
     "email": "support@openlegion.ai",
     "updated": "最後檢視：2026 年 9 月",
-    "ctaNote": "加入候補名單，親自看看那些核可卡片。",
-    "ctaLabel": "加入候補名單 →"
+    "ctaNote": "想為自己的團隊使用智慧代理嗎？OpenLegion App 採邀請制。",
+    "ctaLabel": "了解團隊應用程式"
   },
   "site": {
     "band": {
       "message": "封閉測試中：我們正在接納少數 SaaS 合作夥伴。",
-      "cta": "申請搶先體驗",
+      "cta": "申請平台使用權限",
       "short": "封閉測試"
     },
     "nav": {
-      "requestAccess": "申請使用",
-      "bookCall": "預約通話",
+      "requestAccess": "申請平台使用權限",
+      "bookCall": "預約整合諮詢",
       "links": {
         "platform": "平台",
         "quickstart": "快速入門",
         "security": "安全性",
-        "pricing": "定價",
+        "pricing": "合作夥伴方案與價格",
         "learn": "學習"
       }
     },
     "footer": {
-      "brandDescription": "為 SaaS 與 AI 應用打造的 AI 智慧代理。駕馭層、工具與控管整合在單一 API 之後，每位客戶各有一個工作區，並內建核可、收據與上限。",
+      "brandDescription": "使用 OpenLegion App，你可以在聊天中指派工作給 AI 智慧代理，並檢視交付的檔案。透過 OpenLegion Platform，你可以在自己的 SaaS 整合智慧代理，讓每位客戶都有獨立工作區。",
       "product": "產品",
       "productLinks": {
         "platform": "平台",
         "quickstart": "快速入門",
         "controls": "控管",
-        "pricing": "定價",
+        "pricing": "合作夥伴方案與價格",
         "security": "安全性",
         "faq": "常見問題"
       },
@@ -1602,7 +1603,7 @@
     "items": [
       {
         "q": "什麼是 OpenLegion？",
-        "a": "讓 SaaS 公司把 AI 智慧代理放進自家產品的平台。您以程式碼定義智慧代理及其工具；OpenLegion 為每位客戶運行一個工作區，並提供政策檢查、核可、收據與每位客戶的上限。"
+        "a": "使用 OpenLegion App，你可以在聊天中指派工作給 AI 智慧代理，並檢視交付的檔案。透過 OpenLegion Platform，你可以在自己的 SaaS 整合智慧代理，讓每位客戶都有獨立工作區。"
       },
       {
         "q": "要為我的應用程式加入 AI 智慧代理，最簡單的方法是什麼？",
@@ -1610,15 +1611,15 @@
       },
       {
         "q": "整合需要多久？",
-        "a": "套件的目標是十分鐘內，讓智慧代理在您的應用程式中以測試模式呼叫您自己的其中一個函式。約一小時可接上您真正的工具與 Webhook，一天內即可上線。"
+        "a": "取得託管專案的存取權後，即可依照快速入門指南，在測試模式下對自己的函式發出帶有簽章的呼叫。正式上線前，擁有者或管理員須完成專案檢查，並另外申請審核。"
       },
       {
         "q": "我的客戶需要向 OpenLegion 註冊嗎？",
-        "a": "不需要。您的後端以一次 API 呼叫為每位客戶建立工作區。您的使用者不會看到 OpenLegion 的登入、電子郵件或標誌。"
+        "a": "客戶登入你的產品。你的後端會以自己的客戶 ID 建立或尋找對應的工作區。"
       },
       {
         "q": "OpenLegion 會聯絡我的客戶嗎？",
-        "a": "不會。這是平台的硬性規則：不會對您的客戶發送電子郵件、訊息或通知。他們需要知道的事會以 Webhook 傳給您，由您決定要告訴他們什麼。"
+        "a": "客戶登入的是你的產品。你的後端會在每個請求中識別客戶、接收已簽章的事件，並控制使用者看見的內容。串接的工具可以代使用者發送訊息。"
       },
       {
         "q": "智慧代理的工具如何連到我的產品？",
@@ -1630,19 +1631,19 @@
       },
       {
         "q": "工作會在哪些地方停下來等待核可？",
-        "a": "只有三道關卡：觸及第三方、刪除資料，以及根據不可信內容採取行動。您的客戶在您的介面中核可，決定會記錄為他們所做。"
+        "a": "範本的政策可允許、拒絕動作，或等待核准。將工具的 requiresApproval 設為 true 後，每次呼叫都會等待具權限的人員核准提議的輸入參數。"
       },
       {
         "q": "用量如何計費？",
         "a": "以點數計費。您的組織預先儲值一個點數池，每位客戶的工作區在您設定的上限內從中扣用。合作夥伴定價會提供給搶先體驗的合作夥伴。"
       },
       {
-        "q": "小型團隊負擔得起 OpenLegion 嗎？",
-        "a": "您只需為實際執行的部分付費。閒置的工作區不消耗點數，測試模式不涉及任何金流，而每位客戶的上限會在失控的支出發生之前就加以阻止。合作夥伴定價會提供給搶先體驗的合作夥伴。"
+        "q": "小型 SaaS 團隊使用 Platform 如何計費？",
+        "a": "使用費從機構的預付點數扣除。活躍工作區以及超出內含額度的執行次數也可能產生平台費用。適用費率可在帳戶中查看。"
       },
       {
         "q": "有測試模式嗎？",
-        "a": "有。測試與正式是同一組織內兩個獨立的世界，金鑰也各自分開。測試模式以每月的測試額度執行真實模型，並提供腳本化模型，供持續整合進行可重現的測試。"
+        "a": "託管測試專案使用獨立金鑰，每月有測試額度可執行實際模型。測試不會扣減正式環境的餘額。"
       },
       {
         "q": "智慧代理使用哪些模型？",
@@ -1654,34 +1655,34 @@
       },
       {
         "q": "OpenLegion 現在可以使用了嗎？",
-        "a": "目前處於封閉測試。我們正在接納少數合作夥伴；請申請搶先體驗，我們會與您聯繫。"
+        "a": "OpenLegion App 採邀請制。Platform 快速入門指南和 TypeScript SDK 皆已公開。建立託管專案需取得存取權，正式上線另須通過審核。"
       }
     ],
     "production": {
       "q": "OpenLegion 如何確保 AI 智慧代理在正式環境中的安全？",
-      "a": "安全性由平台在模型之外強制執行。每位客戶的智慧代理、記憶與收據都隔離在各自的工作區中。每次工具呼叫在執行前都會依政策檢查，金鑰存放在模型永遠看不到的保管庫，不可信內容未經核可無法觸發寄送、刪除或變更。每一步都會留下收據。安全性頁面列出我們強制執行的項目，以及我們不宣稱的部分。"
+      "a": "OpenLegion Platform 以獨立工作區隔離每位客戶的智慧代理與資料。動作執行前會先檢查政策，待核准的動作由具權限的人員決定，完成後會產生收據。"
     }
   },
   "platformMeta": {
     "homeTitle": "正式環境的安全 AI 智慧代理，專為 SaaS 打造 | OpenLegion",
-    "homeDescription": "在您的 SaaS 或 AI 應用內運行安全的 AI 智慧代理：以您的函式為工具、每位客戶一個隔離工作區，並具備核可、上限與收據。",
-    "homeOgTitle": "OpenLegion：在您的產品內，安全運作的 AI 智慧代理",
-    "homeOgDescription": "為 SaaS 與 AI 應用打造的智慧代理平台：以您的函式為工具、每位客戶一個隔離工作區，並內建核可、上限與收據。",
+    "homeDescription": "在 OpenLegion App 中將例行工作交給 AI 智慧代理，或在自己的 SaaS 中執行安全的 AI 智慧代理，串接自有工具並為每位客戶設定獨立工作區。",
+    "homeOgTitle": "OpenLegion | 為你的團隊或產品提供安全的 AI 智慧代理",
+    "homeOgDescription": "在 OpenLegion App 中將例行工作交給 AI 智慧代理，或在自己的 SaaS 中執行安全的 AI 智慧代理，串接自有工具並為每位客戶設定獨立工作區。",
     "pricingTitle": "定價：SaaS 合作夥伴的計費方式",
-    "pricingDescription": "OpenLegion 對 SaaS 合作夥伴的計費方式：單一預付點數池、與您方案相符的每位客戶上限、以點數贈與補充額度，以及免費的測試額度。",
+    "pricingDescription": "Platform 合作夥伴可預購點數，並為每個客戶工作區設定支出上限。請與我們聯絡，了解適用於專案的費率。",
     "securityTitle": "安全性：我們強制執行什麼，不宣稱什麼",
-    "securityDescription": "OpenLegion 平台為 SaaS 合作夥伴及其客戶強制執行的項目：每位客戶隔離、政策檢查的動作、核可、保管庫、簽章呼叫，以及我們不宣稱的部分。",
+    "securityDescription": "了解 OpenLegion Platform 如何隔離客戶工作區、透過憑證保管庫保護金鑰，並依核准規則檢查 SaaS 中的工具呼叫。",
     "faqTitle": "常見問題",
-    "faqDescription": "給開發者的解答：OpenLegion 如何為您 SaaS 的每位客戶放入一個 AI 智慧代理、整合、核可、計費與測試模式如何運作，以及目前可用的功能。"
+    "faqDescription": "了解如何取得 App 的使用權、將 Platform 整合至 SaaS、選擇需核准的動作，以及管理每位客戶的支出。"
   },
   "platformSchema": {
     "applicationSubCategory": "為 SaaS 打造的 AI 智慧代理平台",
-    "orgDescription": "OpenLegion 是為 SaaS 公司與 AI 應用開發者打造的 AI 智慧代理平台：代管的智慧代理駕馭層，每位終端客戶一個工作區，並具備政策檢查的動作、核可、收據與每位客戶的上限。",
-    "softwareDescription": "代管的智慧代理駕馭層，用於在 SaaS 產品與 AI 應用內，於正式環境運行安全的 AI 智慧代理。開發人員以程式碼定義智慧代理與工具；OpenLegion 為每位終端客戶運行一個隔離的工作區，依政策檢查每次工具呼叫，保留收據，在三道關卡停下來等待核可，依每位客戶的上限計量用量，並讓模型等級跟上最新模型。",
+    "orgDescription": "使用 OpenLegion App，你可以在聊天中指派工作給 AI 智慧代理，並檢視交付的檔案。透過 OpenLegion Platform，你可以在自己的 SaaS 整合智慧代理，讓每位客戶都有獨立工作區。",
+    "softwareDescription": "OpenLegion Platform 會在每位客戶各自的工作區執行智慧代理。開發者可串接自己的工具、設定核准規則和支出上限，並查看已完成動作的收據。",
     "softwareFeatureList": [
       "每位終端客戶一個隔離的工作區",
-      "每次工具呼叫皆經政策檢查並附收據",
-      "三道關卡核可：觸及第三方、刪除、不可信內容",
+      "執行前檢查政策，完成後產生收據",
+      "工具的核准規則",
       "每位客戶的點數上限，搭配預付的組織點數池",
       "憑證保管庫：模型只持有代號，絕不持有金鑰",
       "分開的測試與正式模式",
@@ -1695,7 +1696,7 @@
   },
   "billingPage": {
     "title": "定價與計費方式",
-    "lede": "我們正與首批合作夥伴共同制定合作夥伴價格，待您取得使用權時會提供給您。已經確定的是金流如何運作，全部列在下方。",
+    "lede": "Platform 合作夥伴可預購點數，並為每個客戶工作區設定支出上限。請與我們聯絡，了解適用於專案的費率。",
     "items": [
       {
         "title": "組織共用一個預付點數池",
@@ -1708,8 +1709,8 @@
         "proof": "PUT /workspaces/'{id}'/limits"
       },
       {
-        "title": "達到上限是拒絕執行，而不是一筆帳單",
-        "body": "執行會在開始前遭拒，並觸發 Webhook，讓您顯示自己的升級畫面。用量警示會在 50%、80% 與 100% 時送出。",
+        "title": "工作區達到上限時",
+        "body": "每次執行會先保留預算。如果其他執行占用了所需點數，本次執行可以等候。若這些點數釋出後預算仍會超過硬性上限，Platform 就會拒絕啟動。",
         "proof": "workspace.cap_reached · usage.threshold"
       },
       {
@@ -1724,8 +1725,8 @@
       },
       {
         "title": "測試模式不涉及任何金流",
-        "body": "測試工作區以每月的測試額度執行真實模型，並提供免費的腳本化模型，供持續整合進行可重現的測試。",
-        "proof": "model: ol-test-scripted"
+        "body": "託管測試專案使用獨立金鑰，每月有測試額度可執行實際模型。測試不會扣減正式環境的餘額。",
+        "proof": "olp_test_…"
       },
       {
         "title": "封存會退回未用的餘額",
@@ -1754,27 +1755,27 @@
     ],
     "ctaTitle": "與我們談談定價",
     "ctaBody": "告訴我們您如何為自己的方案定價，我們會說明上限與點數贈與如何對應。",
-    "ctaPrimary": "預約通話",
-    "ctaSecondary": "申請搶先體驗",
-    "direct": "想為自己的團隊使用 OpenLegion 應用程式嗎？在我們專注於合作夥伴期間，需先加入候補名單。",
-    "directLink": "加入候補名單",
+    "ctaPrimary": "預約整合諮詢",
+    "ctaSecondary": "申請平台使用權限",
+    "direct": "想為自己的團隊使用智慧代理嗎？OpenLegion App 採邀請制。",
+    "directLink": "了解團隊應用程式",
     "faqTitle": "計費問題",
     "faq": [
       {
         "q": "你們會公開合作夥伴價格嗎？",
-        "a": "目前不會。我們正與首批合作夥伴共同制定，每位搶先體驗的合作夥伴都會在上線前取得。"
+        "a": "請聯絡我們查詢合作夥伴價格。我們會在正式上線前提供適用於你專案的費率。"
       },
       {
         "q": "什麼會消耗點數？",
-        "a": "模型呼叫與工具執行，以整數點數計量，記在執行該工作的工作區上。每個動作的收據都會顯示其成本。"
+        "a": "呼叫模型及使用按量收費的工具都會消耗點數。使用紀錄中可看到進位後的點數，以及精確到百萬分之一美元的實際費用。"
       },
       {
         "q": "客戶可以超過上限嗎？",
-        "a": "只有在您將上限設為彈性、並自訂超額百分比時才可以。硬性上限會在執行開始前就拒絕該次執行。"
+        "a": "硬性上限決定哪些執行可以啟動。彈性上限允許依你設定的比例超額使用。若之後調整模型費用，記錄的總額也可能改變。"
       },
       {
         "q": "如果我們的點數池用完會怎麼樣？",
-        "a": "餘額偏低時會通知您。一旦用盡，新的執行會被拒絕，而不是賒帳執行。"
+        "a": "工作區會先使用已分配的點數。若需補充點數而機構餘額不足，新的執行可能會遭拒。"
       }
     ]
   },
@@ -1785,11 +1786,11 @@
     "now": [
       {
         "title": "每個動作都先通過政策",
-        "body": "每次工具呼叫都是一項意圖，執行前由同一個政策引擎檢查，每個動作都會留下收據。"
+        "body": "執行動作前，平台會記錄輸入參數，並依範本政策檢查。動作完成後會產生收據。"
       },
       {
-        "title": "三道關卡核可",
-        "body": "代表他人觸及第三方、刪除資料，以及根據不可信內容採取行動。決定由人做出，絕不由智慧代理做出，也絕不由我們做出。"
+        "title": "工具的核准規則",
+        "body": "範本的政策可允許、拒絕動作，或等待核准。將工具的 requiresApproval 設為 true 後，每次呼叫都會等待具權限的人員核准提議的輸入參數。"
       },
       {
         "title": "模型永遠看不到的保管庫",
@@ -1797,15 +1798,15 @@
       },
       {
         "title": "不可信內容會被標示",
-        "body": "來自網頁、檔案與他人的內容從頭到尾都標示為不可信，無法自行觸發寄送、刪除或變更。"
+        "body": "一次執行讀取不受信任的內容後，Platform 會以 ctx.tainted 標記後續的工具呼叫。工具可依此限制可執行的動作。"
       },
       {
         "title": "以資料列層級安全性隔離",
         "body": "每個工作區的資料在資料庫本身即已隔離，並針對它執行跨租戶測試。"
       },
       {
-        "title": "支出在發生之前就停止",
-        "body": "點數在每一步執行前先預留。達到上限或餘額用盡時，工作會被拒絕，而不是先執行、事後再計費。"
+        "title": "工作區達到上限時",
+        "body": "每次執行會先保留預算。如果其他執行占用了所需點數，本次執行可以等候。若這些點數釋出後預算仍會超過硬性上限，Platform 就會拒絕啟動。"
       },
       {
         "title": "在步驟邊界生效的緊急停止",
@@ -1836,24 +1837,82 @@
       }
     ],
     "customersTitle": "您的客戶就是您的客戶",
-    "customers": "OpenLegion 絕不聯絡合作夥伴的客戶。不會有電子郵件、訊息、通知或 OpenLegion 品牌送到他們面前；一切都經由您的 Webhook 與 API 傳出。您可以透過 API 匯出、封存或清除客戶的工作區。",
+    "customers": "客戶登入的是你的產品。你的後端會在每個請求中識別客戶、接收已簽章的事件，並控制使用者看見的內容。串接的工具可以代使用者發送訊息。",
     "notClaimedTitle": "我們不宣稱的部分",
     "notClaimed": "我們沒有 SOC 2、ISO 27001 或 HIPAA 認證，也不會把平台描述為「符合 GDPR」或「符合歐盟 AI 法案」：合規取決於系統如何被使用，而不是供應商頒給自己的徽章。凡是讀取開放網路的系統，都無法完全免於提示詞注入，而且我們不公布攻擊成功率的百分比，因為沒有公開方法的數字只是行銷。網頁搜尋與頁面擷取在我們的伺服器上執行，而不是在程式碼沙箱內，因此說「完全沙箱化」並不正確。我們尚未委託第三方進行滲透測試。上述任何一項若有改變，本頁也會隨之更新。",
     "contactTitle": "回報問題",
     "contact": "發現我們應該知道的事嗎？請寄信到 {email}，我們會回覆。",
     "email": "support@openlegion.ai",
-    "updated": "最後審閱：2026 年 11 月",
-    "cta": "申請搶先體驗",
-    "flowTitle": "一個動作，從頭到尾",
+    "updated": "最近檢閱日期為 2026 年 12 月 1 日",
+    "cta": "申請平台使用權限",
+    "flowTitle": "電子郵件核准範例",
     "ctaTitle": "帶上您的安全審查人員",
     "ctaBody": "我們會逐行帶他們看過駕馭層、API 合約與本頁內容。",
-    "ctaCall": "預約通話"
+    "ctaCall": "預約整合諮詢"
   },
   "faqPage": {
     "title": "常見問題",
-    "lede": "OpenLegion 如何為每位客戶，在您的產品內放入一個 AI 智慧代理：整合、控管、計費，以及目前可用的功能。",
+    "lede": "了解如何取得 App 的使用權、將 Platform 整合至 SaaS、選擇需核准的動作，以及管理每位客戶的支出。",
     "cta": "還有問題嗎？",
-    "ctaLink": "預約通話",
-    "ctaAccess": "申請搶先體驗"
+    "ctaLink": "預約整合諮詢",
+    "ctaAccess": "申請平台使用權限",
+    "goLiveLink": "了解如何將平台專案正式上線"
+  },
+  "entry": {
+    "title": "為團隊與產品打造的安全 AI 代理",
+    "lede": "在對話中交辦例行工作，讓助理把摘要傳回來。您也可以將 AI 代理整合到自己的 SaaS，讓它使用您的工具，並為每位客戶提供獨立的工作區。",
+    "quickstart": "閱讀開發人員快速入門指南",
+    "seeApp": "瞭解團隊應用程式",
+    "navApp": "團隊應用程式",
+    "navPlatform": "平台",
+    "partnerPricing": "合作夥伴方案與價格",
+    "platformAccess": "申請平台使用權限",
+    "book": "預約整合諮詢",
+    "exampleLabel": "OpenLegion App",
+    "assistant": "助理",
+    "prompt": "幫我研究適合小型團隊的筆記軟體，整理出可選方案。",
+    "delivered": "已交付檔案",
+    "briefTitle": "適合小型團隊的筆記軟體",
+    "briefBody": "先比較協作編輯、離線存取與團隊權限，再挑出值得進一步評估的選項。",
+    "exampleCaption": "範例取自團隊應用程式的研究任務示範。",
+    "platformHeading": "將 AI 代理整合到您的產品中",
+    "platformBody": "為每位客戶建立專屬工作區。AI 代理可呼叫您的函式，依您設定的核准規則執行動作，並為每個動作留下執行紀錄。",
+    "toolCaption": "應用程式會透過這項工具，在寄送電子郵件給使用者前徵求同意。",
+    "apiLink": "瀏覽 API 參考文件",
+    "controlsHeading": "由您決定 AI 代理能執行哪些動作",
+    "controlsBody": "將憑證保存在模型以外，指定哪些工具須經核准，並為每位客戶設定支出上限。",
+    "securityLink": "查看安全控管措施",
+    "questions": "OpenLegion 常見問題",
+    "appQuestion": "不用開發應用程式也能使用 OpenLegion 嗎？",
+    "appAnswer": "可以。受邀使用者可在 OpenLegion App 的對話中交辦工作、為例行任務排程，並查看 AI 代理交付的檔案。",
+    "platformQuestion": "我可以將 AI 代理整合到自己的 SaaS 嗎？",
+    "platformAnswer": "可以。OpenLegion Platform 提供代管執行環境、TypeScript SDK 與 HTTP API。快速入門指南對外公開，建立代管專案則需取得使用權限。",
+    "approvalQuestion": "由誰核准動作？",
+    "approvalAnswer": "動作暫停等待核准時，由具備相應權限的人員決定是否放行。平台開發人員可將自己的工具設為必須經過核准。",
+    "accessQuestion": "如何取得使用權限？",
+    "accessAnswer": "OpenLegion App 採邀請制。開發人員可閱讀快速入門指南，並申請在平台上建立代管專案。",
+    "related": "開發人員指南"
+  },
+  "teamApp": {
+    "metaTitle": "OpenLegion App｜處理例行工作的 AI 代理",
+    "metaDescription": "在對話中把研究和例行任務交給 AI 助理，查看交付的檔案、管理排程，並瞭解如何憑邀請使用。",
+    "name": "OpenLegion App",
+    "title": "把工作交給您的 AI 團隊",
+    "lede": "請助理研究問題、交付檔案，或依排程定期檢查。您可以直接在同一段對話中查看成果。",
+    "walk": "查看研究任務範例",
+    "invite": "採邀請制。",
+    "signin": "登入應用程式",
+    "researchTitle": "提出問題，在對話中開啟研究摘要",
+    "researchBody": "在這個示範中，助理比較適合小型團隊的筆記軟體，並在對話中以檔案交付研究結果。",
+    "researchAlt": "助理傳來 notes.md 檔案，預覽畫面顯示適合小型團隊的筆記軟體研究結果。",
+    "scheduleTitle": "為例行工作設定排程",
+    "scheduleBody": "告訴 AI 代理檢查項目和頻率。開啟排程，即可查看下次執行時間、修改指示或暫停任務。",
+    "scheduleAlt": "應用程式的排程編輯器顯示每週價格檢查、下次執行時間及暫停按鈕。",
+    "approvalTitle": "執行前先審核動作",
+    "approvalBody": "助理想寄電子郵件給您時，會在對話中顯示預計執行的動作。開啟詳細資料後，即可核准或拒絕。",
+    "approvalAlt": "核准卡片顯示待寄出的電子郵件，並提供核准與拒絕兩個選項。",
+    "accessTitle": "已經收到邀請了嗎？",
+    "accessBody": "使用收到邀請的電子郵件地址登入，即可開啟您的工作區。",
+    "build": "將 AI 代理整合到您的產品中"
   }
 }

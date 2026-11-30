@@ -14,8 +14,17 @@ import {
   type EntityMention,
 } from "@/components/json-ld";
 import { PAGE_MENTIONS } from "@/lib/page-mentions";
+import { QUICKSTART_URL } from "@/lib/constants";
+import { CtaLink } from "@/components/site/cta-link";
 import { RelatedPages } from "@/components/related-pages";
 import { PreferredSourceButton } from "@/components/preferred-source-button";
+
+// Only these articles directly answer an implementation or end-user buying question.
+const BUILDER_GUIDES = new Set([
+  "/learn/add-ai-agents-to-your-app", "/learn/agent-harness", "/learn/ai-agent-multi-tenancy",
+  "/learn/ai-agent-audit-log", "/learn/ai-agent-frameworks",
+]);
+const APP_COMPARISONS = new Set(["/comparison/openclaw", "/openclaw-alternative"]);
 
 interface ContentPageProps {
   page: ContentPageData;
@@ -38,6 +47,7 @@ function formatDate(iso: string): string {
 
 export function ContentPage({ page, locale }: ContentPageProps) {
   const t = useTranslations("contentPage");
+  const entryCopy = useTranslations("entry");
   const { frontmatter, html, faqs, howTo } = page;
   const lastUpdated = normalizeDate(frontmatter.last_updated);
   const slug = frontmatter.slug;
@@ -149,6 +159,15 @@ export function ContentPage({ page, locale }: ContentPageProps) {
           <div dangerouslySetInnerHTML={{ __html: html }} />
         </article>
 
+        {BUILDER_GUIDES.has(slug) && !html.includes(QUICKSTART_URL) && (
+          <aside className="mt-8 border-s-2 border-[var(--blue-ink)] ps-5">
+            <p className="t-h3">{entryCopy("platformHeading")}</p>
+            <CtaLink href={QUICKSTART_URL} location="article_end" product="platform" destination="quickstart" className="link-arrow mt-2">{entryCopy("quickstart")}</CtaLink>
+          </aside>
+        )}
+        {APP_COMPARISONS.has(slug) && !html.includes(`href="/${effectiveLocale}/app"`) && (
+          <CtaLink href={`/${effectiveLocale}/app`} location="article_end" product="app" destination="walkthrough" className="link-arrow mt-6">{entryCopy("seeApp")}</CtaLink>
+        )}
         <PreferredSourceButton className="mt-10 flex justify-center" />
 
         <aside aria-label={t("relatedContentAriaLabel")}>

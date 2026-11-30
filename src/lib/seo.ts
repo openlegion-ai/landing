@@ -1,6 +1,7 @@
 import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from "@/lib/constants";
 
 export const SITE_URL = "https://www.openlegion.ai";
+export const PRODUCT_COPY_UPDATED = "2026-12-01";
 
 /**
  * Build the canonical URL + hreflang `languages` map for a nav-driven page

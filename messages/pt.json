@@ -341,42 +341,42 @@
     "message": "Preços de lançamento: o plano Free inclui 1,000 créditos, sem cartão"
   },
   "metadata": {
-    "faqDescription": "Respostas às dúvidas comuns sobre o OpenLegion, a plataforma hospedada para equipes de agentes de IA: segurança, créditos e preços, modelos, canais, aprovações e o que ele ainda não faz.",
-    "faqOgDescription": "Respostas às dúvidas comuns sobre o OpenLegion — segurança, créditos, modelos, canais, aprovações e limites.",
-    "faqOgTitle": "Perguntas frequentes — OpenLegion",
+    "faqDescription": "Como acessar o App, integrar a Platform ao seu SaaS, escolher quais ações exigem aprovação e gerenciar os gastos por cliente.",
+    "faqOgDescription": "Como acessar o App, integrar a Platform ao seu SaaS, escolher quais ações exigem aprovação e gerenciar os gastos por cliente.",
+    "faqOgTitle": "Perguntas frequentes",
     "faqTitle": "Perguntas frequentes",
-    "faqTwitterDescription": "Respostas às dúvidas comuns sobre o OpenLegion — segurança, créditos, modelos, canais, aprovações e limites.",
-    "faqTwitterTitle": "Perguntas frequentes — OpenLegion",
-    "homeDescription": "O OpenLegion monta agentes de IA para o trabalho recorrente do negócio — pesquisa, rascunhos, follow-ups, relatórios. Aprovações, orçamentos por agente e um recibo para cada ação. Beta privado.",
-    "homeTitle": "Plataforma e framework de agentes de IA - OpenLegion | Automatize tudo, mantenha o controle",
+    "faqTwitterDescription": "Como acessar o App, integrar a Platform ao seu SaaS, escolher quais ações exigem aprovação e gerenciar os gastos por cliente.",
+    "faqTwitterTitle": "Perguntas frequentes",
+    "homeDescription": "Delegue tarefas recorrentes a agentes de IA no OpenLegion App ou execute agentes de IA seguros no seu SaaS com suas ferramentas e um espaço por cliente.",
+    "homeTitle": "OpenLegion | Agentes de IA seguros para sua equipe ou seu produto",
     "learnDescription": "Guias práticos para operar agentes IA em produção: arquitetura de runtime, padrões de coordenação, seleção de framework e modelo de ameaças de agentes.",
     "learnOgDescription": "Guias práticos para operar agentes IA em produção: arquitetura de runtime, padrões de coordenação, seleção de framework e modelo de ameaças de agentes.",
     "learnOgTitle": "Aprender — Framework, Coordenação e Segurança de Agentes IA",
     "learnTitle": "Aprender — Framework, Coordenação e Segurança de Agentes IA",
     "learnTwitterDescription": "Guias práticos para operar agentes IA em produção: arquitetura de runtime, padrões de coordenação, seleção de framework e modelo de ameaças de agentes.",
     "learnTwitterTitle": "Aprender — Framework, Coordenação e Segurança de Agentes IA",
-    "ogDescription": "Colegas de equipe de IA que fazem o trabalho recorrente do negócio. Aprovação para tudo o que sai do seu espaço de trabalho, um orçamento por agente e um recibo para cada ação. Beta privado.",
-    "ogImageAlt": "OpenLegion — Framework de agentes de IA",
-    "ogTitle": "OpenLegion — Framework de agentes de IA",
-    "pricingDescription": "Preços de lançamento: Free com 1,000 créditos, Pro por $29/mês com 10,000 créditos, Team por $99/mês com 35,000, Empresarial a partir de $1,500. Entre na lista de espera.",
-    "pricingOgDescription": "Preços de lançamento: Free, Pro por $29/mês, Team por $99/mês. Entre na lista de espera.",
-    "pricingOgTitle": "Preços da plataforma de agentes de IA — a partir de $29/mês | OpenLegion",
-    "pricingTitle": "Preços da plataforma de agentes de IA — a partir de $29/mês",
-    "pricingTwitterDescription": "Preços de lançamento: Free, Pro por $29/mês, Team por $99/mês. Entre na lista de espera.",
-    "pricingTwitterTitle": "Preços da plataforma de agentes de IA — a partir de $29/mês | OpenLegion",
+    "ogDescription": "Delegue tarefas recorrentes a agentes de IA no OpenLegion App ou execute agentes de IA seguros no seu SaaS com suas ferramentas e um espaço por cliente.",
+    "ogImageAlt": "OpenLegion | Agentes de IA seguros para sua equipe ou seu produto",
+    "ogTitle": "OpenLegion | Agentes de IA seguros para sua equipe ou seu produto",
+    "pricingDescription": "Os parceiros da Platform compram créditos antecipadamente e definem limites de gastos para cada espaço de cliente. Fale conosco para saber as tarifas aplicáveis ao seu projeto.",
+    "pricingOgDescription": "Os parceiros da Platform compram créditos antecipadamente e definem limites de gastos para cada espaço de cliente. Fale conosco para saber as tarifas aplicáveis ao seu projeto.",
+    "pricingOgTitle": "Preços: como funciona a cobrança para parceiros de SaaS",
+    "pricingTitle": "Preços: como funciona a cobrança para parceiros de SaaS",
+    "pricingTwitterDescription": "Os parceiros da Platform compram créditos antecipadamente e definem limites de gastos para cada espaço de cliente. Fale conosco para saber as tarifas aplicáveis ao seu projeto.",
+    "pricingTwitterTitle": "Preços: como funciona a cobrança para parceiros de SaaS",
     "privacyDescription": "Política de privacidade do OpenLegion — como coletamos, usamos e protegemos seus dados na plataforma hospedada de agentes de IA e no site openlegion.ai.",
     "privacyTitle": "Política de privacidade",
     "termsDescription": "Termos de serviço do OpenLegion — a plataforma hospedada de agentes de IA, a cobrança em créditos pela Stripe e o site openlegion.ai.",
     "termsTitle": "Termos de serviço",
     "titleTemplate": "{title} | OpenLegion",
-    "twitterDescription": "Colegas de equipe de IA que fazem o trabalho recorrente do negócio, com aprovações, orçamentos e recibos. Beta privado — entre na lista de espera.",
-    "twitterTitle": "OpenLegion — Framework de agentes de IA",
-    "securityTitle": "Segurança",
-    "securityDescription": "Como o OpenLegion protege seu espaço de trabalho: chamadas de ferramenta checadas por políticas, cofre de credenciais, sandbox com saída de rede bloqueada, aprovações para ações irreversíveis — e o que não prometemos.",
-    "securityOgTitle": "Segurança — OpenLegion",
-    "securityOgDescription": "Chamadas de ferramenta checadas por políticas, cofre de credenciais, sandbox sem saída de rede, aprovações para ações irreversíveis — e as promessas que nos recusamos a fazer.",
-    "securityTwitterTitle": "Segurança — OpenLegion",
-    "securityTwitterDescription": "Chamadas de ferramenta checadas por políticas, cofre de credenciais, sandbox sem saída de rede, aprovações para ações irreversíveis — e as promessas que nos recusamos a fazer."
+    "twitterDescription": "Delegue tarefas recorrentes a agentes de IA no OpenLegion App ou execute agentes de IA seguros no seu SaaS com suas ferramentas e um espaço por cliente.",
+    "twitterTitle": "OpenLegion | Agentes de IA seguros para sua equipe ou seu produto",
+    "securityTitle": "Segurança: o que aplicamos e o que não afirmamos",
+    "securityDescription": "Veja como o OpenLegion Platform isola os espaços de cada cliente, protege credenciais em um cofre e aplica regras de aprovação às chamadas de ferramentas no seu SaaS.",
+    "securityOgTitle": "Segurança: o que aplicamos e o que não afirmamos",
+    "securityOgDescription": "Veja como o OpenLegion Platform isola os espaços de cada cliente, protege credenciais em um cofre e aplica regras de aprovação às chamadas de ferramentas no seu SaaS.",
+    "securityTwitterTitle": "Segurança: o que aplicamos e o que não afirmamos",
+    "securityTwitterDescription": "Veja como o OpenLegion Platform isola os espaços de cada cliente, protege credenciais em um cofre e aplica regras de aprovação às chamadas de ferramentas no seu SaaS."
   },
   "nav": {
     "ariaLabel": "Navegação principal",
@@ -780,18 +780,19 @@
   "schema": {
     "applicationSubCategory": "Plataforma de agentes de IA",
     "areaServed": "Em todo o mundo",
-    "orgDescription": "Plataforma hospedada para equipes de agentes de IA — chamadas de ferramenta checadas por políticas, cartões de aprovação, orçamentos por agente e um recibo para cada ação.",
-    "serviceDescription": "Equipes de agentes de IA hospedadas: um assistente monta agentes que rodam por tarefa, com aprovações para alcance a terceiros e exclusão de dados, orçamentos por agente e trabalho medido em créditos de $0.001 cada.",
+    "orgDescription": "No OpenLegion App, você atribui tarefas a agentes de IA pelo chat e analisa os arquivos que eles entregam. Com o OpenLegion Platform, você integra agentes ao seu SaaS com um espaço de trabalho por cliente.",
+    "serviceDescription": "Infraestrutura hospedada de agentes de IA para empresas de SaaS: os agentes rodam por cliente final por meio das ferramentas do próprio parceiro, com checagens de política, aprovações, recibos e limites de créditos por cliente.",
     "serviceName": "Plataforma hospedada OpenLegion",
     "serviceType": "Plataforma de agentes de IA",
-    "softwareDescription": "Plataforma hospedada para equipes de agentes de IA. Os agentes são registros duráveis que rodam por tarefa; cada chamada de ferramenta é checada por políticas e vira um recibo, os segredos ficam em um cofre que o modelo nunca vê e o código roda em um sandbox isolado.",
+    "softwareDescription": "O OpenLegion Platform executa agentes em espaços de trabalho separados por cliente. Você conecta suas ferramentas, define regras de aprovação e limites de gastos e consulta os comprovantes das ações concluídas.",
     "softwareFeatureList": [
-      "Agentes que rodam por tarefa — sem servidores para administrar",
-      "Cada chamada de ferramenta checada por políticas, com recibo",
-      "Aprovações para alcance a terceiros, exclusão de dados e conteúdo não confiável",
-      "Cofre de credenciais — o modelo vê uma referência, nunca uma chave",
-      "Execução de código em sandbox",
-      "Chat web em todos os planos, com mais canais nos planos pagos"
+      "Um espaço de trabalho isolado por cliente final",
+      "Verificação de políticas antes da execução e comprovantes de ações concluídas",
+      "Regras de aprovação das ferramentas",
+      "Limites de créditos por cliente com um pool pré-pago da organização",
+      "Cofre de credenciais: o modelo guarda uma referência, nunca uma chave",
+      "Modos de teste e de produção separados",
+      "Webhooks assinados e chamadas de ferramenta assinadas"
     ],
     "sourceCodeName": "Motor OpenLegion v1 (código-fonte)"
   },
@@ -1140,8 +1141,8 @@
     "headingHighlight": "o que não podemos",
     "lede": "O OpenLegion roda agentes que leem seus dados e agem em seu nome. Abaixo está o que o produto realmente impõe hoje, escrito de forma simples o bastante para você nos cobrar — e, no fim, as coisas que não estamos prometendo.",
     "guaranteesHeading": "Oito coisas que são verdade hoje",
-    "approvalsHeading": "Onde o trabalho para e espera por você",
-    "approvals": "Três barreiras, e apenas três, para que um cartão ainda signifique alguma coisa quando aparecer: alcançar terceiros em seu nome, apagar dados e agir sobre conteúdo que chegou de fora do seu espaço de trabalho. Todo o resto roda e deixa um recibo que você pode ler depois. As decisões são tomadas no aplicativo, pelo proprietário ou por um administrador do espaço de trabalho — nunca por um agente e nunca por nós; os seus canais podem avisar que há um cartão esperando.",
+    "approvalsHeading": "Regras de aprovação das ferramentas",
+    "approvals": "A política do modelo de agente pode permitir, negar ou suspender uma ação até a aprovação. Com requiresApproval definido como true, cada chamada à ferramenta aguarda que uma pessoa autorizada aprove os parâmetros propostos.",
     "notClaimedHeading": "O que não prometemos",
     "notClaimed": "Não temos certificação SOC 2, ISO 27001 nem HIPAA, e não descrevemos o produto como \"em conformidade com o GDPR\" ou \"em conformidade com o EU AI Act\" — conformidade é uma propriedade de como você usa um sistema, não um selo que um fornecedor concede a si mesmo. Nenhum sistema que lê a web aberta é imune a prompt injection; não publicamos percentuais de sucesso de ataque, porque um número sem método publicado é marketing. A busca na web e a leitura de páginas rodam nos nossos servidores, não dentro do sandbox de código, então dizer \"totalmente em sandbox\" seria errado. Não contratamos um teste de invasão de terceiros. Quando qualquer uma dessas coisas mudar, esta página muda junto.",
     "dataHeading": "Seus dados",
@@ -1150,34 +1151,34 @@
     "contact": "Encontrou algo que deveríamos saber? Escreva para {email} e vamos responder.",
     "email": "support@openlegion.ai",
     "updated": "Última revisão: setembro de 2026",
-    "ctaNote": "Entre na lista de espera para ver os cartões de aprovação com seus próprios olhos.",
-    "ctaLabel": "Entre na lista de espera →"
+    "ctaNote": "Procura agentes para a sua própria equipe? O acesso ao OpenLegion App é por convite.",
+    "ctaLabel": "Conheça o aplicativo para equipes"
   },
   "site": {
     "band": {
       "message": "Beta privado: estamos integrando um pequeno número de parceiros de SaaS.",
-      "cta": "Solicitar acesso antecipado",
+      "cta": "Solicitar acesso à plataforma",
       "short": "Beta privado"
     },
     "nav": {
-      "requestAccess": "Solicitar acesso",
-      "bookCall": "Agendar uma conversa",
+      "requestAccess": "Solicitar acesso à plataforma",
+      "bookCall": "Agendar uma conversa sobre a integração",
       "links": {
         "platform": "Plataforma",
         "quickstart": "Início rápido",
         "security": "Segurança",
-        "pricing": "Preços",
+        "pricing": "Preços para parceiros",
         "learn": "Aprender"
       }
     },
     "footer": {
-      "brandDescription": "Agentes de IA para SaaS e apps de IA. O harness, as ferramentas e os controles por trás de uma única API, com um espaço de trabalho por cliente e aprovações, recibos e limites já incluídos.",
+      "brandDescription": "No OpenLegion App, você atribui tarefas a agentes de IA pelo chat e analisa os arquivos que eles entregam. Com o OpenLegion Platform, você integra agentes ao seu SaaS com um espaço de trabalho por cliente.",
       "product": "Produto",
       "productLinks": {
         "platform": "Plataforma",
         "quickstart": "Início rápido",
         "controls": "Controles",
-        "pricing": "Preços",
+        "pricing": "Preços para parceiros",
         "security": "Segurança",
         "faq": "FAQ"
       },
@@ -1602,7 +1603,7 @@
     "items": [
       {
         "q": "O que é o OpenLegion?",
-        "a": "Uma plataforma para empresas de SaaS colocarem agentes de IA dentro do próprio produto. Você define o agente e suas ferramentas como código; o OpenLegion executa um espaço de trabalho por cliente, com checagens de política, aprovações, recibos e limites por cliente."
+        "a": "No OpenLegion App, você atribui tarefas a agentes de IA pelo chat e analisa os arquivos que eles entregam. Com o OpenLegion Platform, você integra agentes ao seu SaaS com um espaço de trabalho por cliente."
       },
       {
         "q": "Qual é a forma mais fácil de adicionar agentes de IA ao meu app?",
@@ -1610,15 +1611,15 @@
       },
       {
         "q": "Quanto tempo leva uma integração?",
-        "a": "A meta do kit é dez minutos até um agente chamando uma das suas próprias funções no seu app, em modo de teste. Cerca de uma hora leva às suas ferramentas e webhooks reais, e menos de um dia leva ao ar."
+        "a": "Com acesso a um projeto hospedado, o guia de início rápido mostra como fazer uma chamada assinada a uma função sua no modo de teste. Para entrar em produção, um proprietário ou administrador conclui as verificações do projeto e solicita uma análise separada."
       },
       {
         "q": "Meus clientes se cadastram no OpenLegion?",
-        "a": "Não. Seu backend cria um espaço de trabalho para cada cliente com uma chamada de API. Seus usuários nunca veem um login, e-mail ou logotipo do OpenLegion."
+        "a": "Cada cliente entra no seu produto. Seu backend cria ou localiza o espaço de trabalho com o identificador que você atribuiu ao cliente."
       },
       {
         "q": "O OpenLegion algum dia entrará em contato com os meus clientes?",
-        "a": "Não. É uma regra rígida da plataforma: nenhum e-mail, mensagem ou notificação para os seus clientes. Tudo o que eles devem saber chega a você como um webhook, e você decide o que contar a eles."
+        "a": "Seus clientes entram no seu produto. Seu backend identifica o cliente em cada solicitação, recebe eventos assinados e controla o que os usuários veem. As ferramentas conectadas podem enviar mensagens em nome deles."
       },
       {
         "q": "Como as ferramentas do agente chegam ao meu produto?",
@@ -1630,19 +1631,19 @@
       },
       {
         "q": "Onde o trabalho para para aguardar aprovação?",
-        "a": "Somente em três barreiras: alcançar um terceiro, apagar dados e agir sobre conteúdo não confiável. Seu cliente aprova na sua interface e a decisão é registrada como dele."
+        "a": "A política do modelo de agente pode permitir, negar ou suspender uma ação até a aprovação. Com requiresApproval definido como true, cada chamada à ferramenta aguarda que uma pessoa autorizada aprove os parâmetros propostos."
       },
       {
         "q": "Como o uso é cobrado?",
         "a": "Em créditos. Sua organização pré-paga um único pool, e o espaço de trabalho de cada cliente consome dele dentro dos limites que você define. Os preços para parceiros são compartilhados com os parceiros de acesso antecipado."
       },
       {
-        "q": "O OpenLegion é acessível para uma equipe pequena?",
-        "a": "Você paga somente pelo que roda. Um espaço de trabalho parado não usa créditos, o modo de teste não move dinheiro e os limites por cliente barram gastos descontrolados antes que aconteçam. Os preços para parceiros são compartilhados com os parceiros de acesso antecipado."
+        "q": "Quanto custa a Platform para uma pequena equipe de SaaS?",
+        "a": "O uso é descontado dos créditos pré-pagos da organização. Também podem ser cobradas taxas por espaços ativos e por execuções além da franquia incluída. Sua conta mostra as tarifas aplicáveis."
       },
       {
         "q": "Existe um modo de teste?",
-        "a": "Sim. Teste e produção são mundos separados dentro de uma organização, com chaves separadas. O modo de teste roda modelos reais com uma franquia mensal de teste, e um modelo com respostas roteirizadas para CI determinístico."
+        "a": "Projetos de teste hospedados usam chaves separadas e uma franquia mensal para executar modelos reais. O uso em testes não consome o saldo de produção."
       },
       {
         "q": "Quais modelos os agentes usam?",
@@ -1654,34 +1655,34 @@
       },
       {
         "q": "O OpenLegion já está disponível?",
-        "a": "Está em beta privado. Estamos integrando um pequeno número de parceiros; solicite acesso antecipado e entraremos em contato."
+        "a": "O acesso ao OpenLegion App é por convite. O guia de início rápido da Platform e o SDK de TypeScript são públicos. Projetos hospedados exigem acesso, e a entrada em produção passa por uma análise separada."
       }
     ],
     "production": {
       "q": "Como o OpenLegion mantém os agentes de IA seguros em produção?",
-      "a": "A segurança é aplicada pela plataforma, fora do modelo. Os agentes, a memória e os recibos de cada cliente ficam isolados no próprio espaço de trabalho. Cada chamada de ferramenta é checada contra a política antes de rodar, as chaves ficam em um cofre que o modelo nunca vê, e conteúdo não confiável não pode disparar um envio, uma exclusão ou uma alteração sem aprovação. Cada etapa deixa um recibo. A página de segurança lista o que aplicamos e o que não afirmamos."
+      "a": "O OpenLegion Platform isola os agentes e os dados de cada cliente em seu próprio espaço. A política é verificada antes da execução. Uma pessoa autorizada decide sobre as ações pendentes, e as concluídas geram um comprovante."
     }
   },
   "platformMeta": {
     "homeTitle": "Agentes de IA seguros em produção para SaaS | OpenLegion",
-    "homeDescription": "Execute agentes de IA seguros em produção dentro do seu SaaS ou app de IA: suas funções como ferramentas, um espaço de trabalho isolado por cliente, aprovações, limites e recibos.",
-    "homeOgTitle": "OpenLegion: agentes de IA seguros, dentro do seu produto",
-    "homeOgDescription": "A plataforma de agentes para SaaS e apps de IA: suas funções como ferramentas, um espaço de trabalho isolado por cliente e aprovações, limites e recibos já incluídos.",
+    "homeDescription": "Delegue tarefas recorrentes a agentes de IA no OpenLegion App ou execute agentes de IA seguros no seu SaaS com suas ferramentas e um espaço por cliente.",
+    "homeOgTitle": "OpenLegion | Agentes de IA seguros para sua equipe ou seu produto",
+    "homeOgDescription": "Delegue tarefas recorrentes a agentes de IA no OpenLegion App ou execute agentes de IA seguros no seu SaaS com suas ferramentas e um espaço por cliente.",
     "pricingTitle": "Preços: como funciona a cobrança para parceiros de SaaS",
-    "pricingDescription": "Como funciona a cobrança do OpenLegion para parceiros de SaaS: um pool de créditos pré-pago, um limite por cliente que acompanha os seus planos, adicionais como concessões e franquia de teste grátis.",
+    "pricingDescription": "Os parceiros da Platform compram créditos antecipadamente e definem limites de gastos para cada espaço de cliente. Fale conosco para saber as tarifas aplicáveis ao seu projeto.",
     "securityTitle": "Segurança: o que aplicamos e o que não afirmamos",
-    "securityDescription": "O que a plataforma OpenLegion aplica para parceiros de SaaS e seus clientes: isolamento por cliente, ações checadas por política, aprovações, cofre, chamadas assinadas e o que não afirmamos.",
+    "securityDescription": "Veja como o OpenLegion Platform isola os espaços de cada cliente, protege credenciais em um cofre e aplica regras de aprovação às chamadas de ferramentas no seu SaaS.",
     "faqTitle": "Perguntas frequentes",
-    "faqDescription": "Respostas para quem constrói: como o OpenLegion coloca um agente de IA dentro do seu SaaS para cada cliente, como funcionam integração, aprovações, cobrança e modo de teste, e o que já está disponível."
+    "faqDescription": "Como acessar o App, integrar a Platform ao seu SaaS, escolher quais ações exigem aprovação e gerenciar os gastos por cliente."
   },
   "platformSchema": {
     "applicationSubCategory": "Plataforma de agentes de IA para SaaS",
-    "orgDescription": "O OpenLegion é a plataforma de agentes de IA para empresas de SaaS e criadores de apps de IA: um harness de agentes hospedado com um espaço de trabalho por cliente final, ações checadas por política, aprovações, recibos e limites por cliente.",
-    "softwareDescription": "Um harness de agentes hospedado para executar agentes de IA seguros em produção dentro de produtos SaaS e apps de IA. Os desenvolvedores definem agentes e ferramentas como código; o OpenLegion executa um espaço de trabalho isolado por cliente final, checa cada chamada de ferramenta contra a política, guarda recibos, para e espera aprovação em três barreiras, mede o uso contra limites por cliente e mantém os níveis de modelo nos modelos atuais.",
+    "orgDescription": "No OpenLegion App, você atribui tarefas a agentes de IA pelo chat e analisa os arquivos que eles entregam. Com o OpenLegion Platform, você integra agentes ao seu SaaS com um espaço de trabalho por cliente.",
+    "softwareDescription": "O OpenLegion Platform executa agentes em espaços de trabalho separados por cliente. Você conecta suas ferramentas, define regras de aprovação e limites de gastos e consulta os comprovantes das ações concluídas.",
     "softwareFeatureList": [
       "Um espaço de trabalho isolado por cliente final",
-      "Toda chamada de ferramenta checada por política, com recibo",
-      "Aprovações em três barreiras: alcance de terceiros, exclusão, conteúdo não confiável",
+      "Verificação de políticas antes da execução e comprovantes de ações concluídas",
+      "Regras de aprovação das ferramentas",
       "Limites de créditos por cliente com um pool pré-pago da organização",
       "Cofre de credenciais: o modelo guarda uma referência, nunca uma chave",
       "Modos de teste e de produção separados",
@@ -1695,7 +1696,7 @@
   },
   "billingPage": {
     "title": "Preços e como funciona a cobrança",
-    "lede": "Estamos definindo os preços para parceiros com nossos primeiros parceiros e vamos compartilhá-los com você quando tiver acesso. O que já está definido é como o dinheiro se move, e está tudo abaixo.",
+    "lede": "Os parceiros da Platform compram créditos antecipadamente e definem limites de gastos para cada espaço de cliente. Fale conosco para saber as tarifas aplicáveis ao seu projeto.",
     "items": [
       {
         "title": "Um pool pré-pago para a sua organização",
@@ -1708,8 +1709,8 @@
         "proof": "PUT /workspaces/'{id}'/limits"
       },
       {
-        "title": "Um limite atingido é uma recusa, não uma cobrança",
-        "body": "A execução é recusada antes de começar, e um webhook é disparado para você mostrar a sua própria tela de upgrade. Alertas de uso chegam em 50, 80 e 100 por cento.",
+        "title": "Quando um espaço atinge o limite",
+        "body": "Cada execução reserva seu orçamento antes de começar. Se outras execuções estiverem usando os créditos necessários, ela pode aguardar. Se o orçamento ainda exceder o limite rígido após a liberação desses créditos, a Platform recusa a execução.",
         "proof": "workspace.cap_reached · usage.threshold"
       },
       {
@@ -1724,8 +1725,8 @@
       },
       {
         "title": "O modo de teste não move dinheiro",
-        "body": "Espaços de trabalho de teste rodam modelos reais com uma franquia mensal de teste, e um modelo com respostas roteirizadas sem custo para CI determinístico.",
-        "proof": "model: ol-test-scripted"
+        "body": "Projetos de teste hospedados usam chaves separadas e uma franquia mensal para executar modelos reais. O uso em testes não consome o saldo de produção.",
+        "proof": "olp_test_…"
       },
       {
         "title": "Arquivar devolve o saldo",
@@ -1754,27 +1755,27 @@
     ],
     "ctaTitle": "Fale com a gente sobre preços",
     "ctaBody": "Conte como você precifica os seus próprios planos e mostraremos como limites e concessões se encaixam neles.",
-    "ctaPrimary": "Agendar uma conversa",
-    "ctaSecondary": "Solicitar acesso antecipado",
-    "direct": "Procurando o app do OpenLegion para a sua própria equipe? Ele está em lista de espera enquanto focamos nos parceiros.",
-    "directLink": "Entrar na lista de espera",
+    "ctaPrimary": "Agendar uma conversa sobre a integração",
+    "ctaSecondary": "Solicitar acesso à plataforma",
+    "direct": "Procura agentes para a sua própria equipe? O acesso ao OpenLegion App é por convite.",
+    "directLink": "Conheça o aplicativo para equipes",
     "faqTitle": "Perguntas sobre cobrança",
     "faq": [
       {
         "q": "Vocês publicam os preços para parceiros?",
-        "a": "Ainda não. Estamos definindo-os com nossos primeiros parceiros, e todo parceiro de acesso antecipado os recebe antes de entrar em produção."
+        "a": "Consulte os preços para parceiros com a nossa equipe. Informamos as tarifas aplicáveis ao seu projeto antes da entrada em produção."
       },
       {
         "q": "O que consome créditos?",
-        "a": "Chamadas de modelo e execuções de ferramentas, medidas em créditos inteiros contra o espaço de trabalho que as executou. O recibo de cada ação mostra o seu custo."
+        "a": "Chamadas a modelos e ferramentas cobradas por uso consomem créditos. Os registros mostram os créditos arredondados e o custo exato em milionésimos de dólar."
       },
       {
         "q": "Um cliente pode ultrapassar o limite?",
-        "a": "Somente se você tornar o limite flexível, com um percentual de excedente que você escolhe. Um limite rígido recusa a execução antes de ela começar."
+        "a": "Um limite rígido determina quais execuções podem começar. Um limite flexível admite o percentual excedente que você definir. Ajustes posteriores nos custos dos modelos podem alterar o total registrado."
       },
       {
         "q": "O que acontece se o nosso pool acabar?",
-        "a": "Você é avisado enquanto ele está baixo. Quando estiver vazio, novas execuções são recusadas em vez de rodarem a crédito."
+        "a": "O espaço usa os créditos que já recebeu. Se precisar de uma recarga e o saldo comum não for suficiente, uma nova execução poderá ser recusada."
       }
     ]
   },
@@ -1785,11 +1786,11 @@
     "now": [
       {
         "title": "Toda ação passa primeiro pela política",
-        "body": "Cada chamada de ferramenta é uma intenção checada por um único mecanismo de políticas antes de rodar, e toda ação deixa um recibo."
+        "body": "Antes de executar uma ação, a plataforma registra os parâmetros e verifica se seguem a política do modelo de agente. As ações concluídas têm um comprovante."
       },
       {
-        "title": "Aprovação em três barreiras",
-        "body": "Alcançar um terceiro em nome de alguém, apagar dados e agir sobre conteúdo não confiável. As decisões são tomadas por uma pessoa, nunca por um agente e nunca por nós."
+        "title": "Regras de aprovação das ferramentas",
+        "body": "A política do modelo de agente pode permitir, negar ou suspender uma ação até a aprovação. Com requiresApproval definido como true, cada chamada à ferramenta aguarda que uma pessoa autorizada aprove os parâmetros propostos."
       },
       {
         "title": "Um cofre que o modelo nunca vê",
@@ -1797,15 +1798,15 @@
       },
       {
         "title": "Conteúdo não confiável é marcado",
-        "body": "Conteúdo da web, de arquivos e de outras pessoas é marcado como não confiável de ponta a ponta e não pode disparar por conta própria um envio, uma exclusão ou uma alteração."
+        "body": "Quando uma execução lê conteúdo não confiável, a Platform sinaliza as chamadas seguintes com ctx.tainted. Sua ferramenta pode usar esse sinal para restringir as ações."
       },
       {
         "title": "Isolamento por segurança no nível da linha",
         "body": "Os dados de cada espaço de trabalho são isolados no próprio banco de dados, e testes entre inquilinos rodam contra ele."
       },
       {
-        "title": "O gasto para antes de acontecer",
-        "body": "Os créditos são reservados antes de uma etapa rodar. Quando um limite ou saldo é atingido, o trabalho é recusado, e não executado e cobrado depois."
+        "title": "Quando um espaço atinge o limite",
+        "body": "Cada execução reserva seu orçamento antes de começar. Se outras execuções estiverem usando os créditos necessários, ela pode aguardar. Se o orçamento ainda exceder o limite rígido após a liberação desses créditos, a Platform recusa a execução."
       },
       {
         "title": "Um botão de emergência no limite da etapa",
@@ -1836,24 +1837,82 @@
       }
     ],
     "customersTitle": "Seus clientes são seus",
-    "customers": "O OpenLegion nunca entra em contato com os clientes de um parceiro. Nenhum e-mail, mensagem, notificação ou marca do OpenLegion chega a eles; tudo sai pelos seus webhooks e pela sua API. Você pode exportar, arquivar ou apagar o espaço de trabalho de um cliente por API.",
+    "customers": "Seus clientes entram no seu produto. Seu backend identifica o cliente em cada solicitação, recebe eventos assinados e controla o que os usuários veem. As ferramentas conectadas podem enviar mensagens em nome deles.",
     "notClaimedTitle": "O que não afirmamos",
     "notClaimed": "Não temos certificação SOC 2, ISO 27001 ou HIPAA, e não descrevemos a plataforma como “em conformidade com o GDPR” ou “em conformidade com o EU AI Act”: conformidade é uma propriedade de como um sistema é usado, não um selo que o fornecedor concede a si mesmo. Nenhum sistema que lê a web aberta é imune a injeção de prompt, e não publicamos percentuais de sucesso de ataques, porque um número sem método publicado é marketing. A busca na web e a leitura de páginas rodam em nossos servidores, não dentro do sandbox de código, então dizer “totalmente isolado em sandbox” seria errado. Não contratamos um teste de penetração de terceiros. Quando algo disso mudar, esta página muda junto.",
     "contactTitle": "Relatar um problema",
     "contact": "Encontrou algo que devemos saber? Escreva para {email} e responderemos.",
     "email": "support@openlegion.ai",
-    "updated": "Última revisão: novembro de 2026",
-    "cta": "Solicitar acesso antecipado",
-    "flowTitle": "Uma ação, do início ao fim",
+    "updated": "Última revisão em 1º de dezembro de 2026",
+    "cta": "Solicitar acesso à plataforma",
+    "flowTitle": "Exemplo de aprovação de um e-mail",
     "ctaTitle": "Traga o seu revisor de segurança",
     "ctaBody": "Vamos guiá-lo pelo harness, pelo contrato da API e por esta página, linha por linha.",
-    "ctaCall": "Agendar uma conversa"
+    "ctaCall": "Agendar uma conversa sobre a integração"
   },
   "faqPage": {
     "title": "Perguntas frequentes",
-    "lede": "Como o OpenLegion coloca um agente de IA dentro do seu produto para cada cliente: integração, controle, cobrança e o que já está disponível.",
+    "lede": "Como acessar o App, integrar a Platform ao seu SaaS, escolher quais ações exigem aprovação e gerenciar os gastos por cliente.",
     "cta": "Ainda tem uma pergunta?",
-    "ctaLink": "Agendar uma conversa",
-    "ctaAccess": "Solicitar acesso antecipado"
+    "ctaLink": "Agendar uma conversa sobre a integração",
+    "ctaAccess": "Solicitar acesso à plataforma",
+    "goLiveLink": "Como entrar em produção com a plataforma"
+  },
+  "entry": {
+    "title": "Agentes de IA seguros para sua equipe ou seu produto.",
+    "lede": "Atribua uma tarefa recorrente a um assistente e receba um resumo no chat. Você também pode integrar um agente ao seu SaaS com suas próprias ferramentas e um espaço de trabalho para cada cliente.",
+    "quickstart": "Ler o guia de início rápido para desenvolvedores",
+    "seeApp": "Conhecer o app para equipes",
+    "navApp": "App para equipes",
+    "navPlatform": "Plataforma",
+    "partnerPricing": "Preços para parceiros",
+    "platformAccess": "Solicitar acesso à plataforma",
+    "book": "Agendar uma conversa sobre a integração",
+    "exampleLabel": "OpenLegion App",
+    "assistant": "Assistente",
+    "prompt": "Pesquise apps de anotações para uma equipe pequena e faça um resumo das opções.",
+    "delivered": "Arquivo entregue",
+    "briefTitle": "Apps de anotações para uma equipe pequena",
+    "briefBody": "Compare a edição colaborativa, o acesso offline e as permissões da equipe antes de selecionar os apps mais adequados.",
+    "exampleCaption": "Exemplo da demonstração de pesquisa no app.",
+    "platformHeading": "Integre um agente ao seu produto.",
+    "platformBody": "Dê a cada cliente um espaço de trabalho. Seu agente chama suas funções, verifica as regras de aprovação que você definiu e deixa um recibo de cada ação.",
+    "toolCaption": "O app usa essa ferramenta para pedir sua autorização antes de enviar um e-mail para você.",
+    "apiLink": "Consultar a referência da API",
+    "controlsHeading": "Você decide o que um agente pode fazer.",
+    "controlsBody": "Mantenha as credenciais fora do modelo, exija aprovação para determinadas ferramentas e defina um limite de gastos por cliente.",
+    "securityLink": "Ver os controles de segurança",
+    "questions": "Perguntas sobre o OpenLegion",
+    "appQuestion": "Posso usar o OpenLegion sem criar um app?",
+    "appAnswer": "Sim. No OpenLegion App, quem recebe um convite pode atribuir tarefas pelo chat, agendar tarefas recorrentes e revisar os arquivos entregues pelos agentes.",
+    "platformQuestion": "Posso integrar agentes ao meu próprio SaaS?",
+    "platformAnswer": "Sim. O OpenLegion Platform oferece um ambiente de execução hospedado, um SDK para TypeScript e uma API HTTP. O guia de início rápido é público. É preciso ter acesso à plataforma para usar projetos hospedados.",
+    "approvalQuestion": "Quem aprova uma ação?",
+    "approvalAnswer": "Quando uma ação aguarda aprovação, quem decide é uma pessoa com as permissões necessárias. Quem desenvolve ferramentas para a plataforma pode definir quais exigem aprovação.",
+    "accessQuestion": "Como consigo acesso?",
+    "accessAnswer": "O acesso ao OpenLegion App é por convite. Desenvolvedores podem ler o guia de início rápido e solicitar um projeto hospedado na plataforma.",
+    "related": "Guias para desenvolvedores"
+  },
+  "teamApp": {
+    "metaTitle": "OpenLegion App | Agentes de IA para tarefas recorrentes",
+    "metaDescription": "Delegue pesquisas e tarefas recorrentes a um assistente de IA pelo chat. Revise os arquivos entregues, gerencie agendamentos e saiba como funciona o acesso por convite.",
+    "name": "OpenLegion App",
+    "title": "Dê uma tarefa à sua equipe de IA.",
+    "lede": "Peça a um assistente que pesquise um assunto, entregue um arquivo ou repita uma verificação em intervalos regulares. Confira o resultado na mesma conversa.",
+    "walk": "Ver um exemplo de pesquisa",
+    "invite": "Acesso por convite.",
+    "signin": "Entrar no app",
+    "researchTitle": "Da pergunta ao resumo em um arquivo.",
+    "researchBody": "Neste exemplo, o assistente compara apps de anotações para uma equipe pequena e entrega os resultados da pesquisa em um arquivo no chat.",
+    "researchAlt": "O assistente entrega o arquivo notes.md com uma prévia da pesquisa sobre apps de anotações para uma equipe pequena.",
+    "scheduleTitle": "Agende suas tarefas recorrentes.",
+    "scheduleBody": "Diga ao agente o que verificar e com que frequência. Abra o agendamento para ver a próxima execução, alterar as instruções ou pausar a tarefa.",
+    "scheduleAlt": "O editor de agendamentos mostra uma verificação semanal de preços, a próxima execução e um botão de pausa.",
+    "approvalTitle": "Revise a ação antes da execução.",
+    "approvalBody": "Quando o assistente pede permissão para enviar um e-mail para você, ele mostra a ação proposta no chat. Abra os detalhes e aprove ou rejeite a ação.",
+    "approvalAlt": "Um cartão de aprovação mostra o e-mail proposto com opções para aprovar ou rejeitar o envio.",
+    "accessTitle": "Já recebeu um convite?",
+    "accessBody": "Entre com o endereço de e-mail do seu convite para abrir seu espaço de trabalho.",
+    "build": "Integrar agentes ao seu produto"
   }
 }

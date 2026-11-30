@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllContentEntries, getContentLastUpdated } from "@/lib/markdown";
 import { normalizeDate } from "@/lib/content-page-helpers";
+import { PRODUCT_COPY_UPDATED } from "@/lib/seo";
 import { SUPPORTED_LOCALES } from "@/lib/constants";
 
 const BASE = "https://www.openlegion.ai";
@@ -82,6 +83,7 @@ function newestContentDate(entries: ReturnType<typeof getAllContentEntries>): Da
 
 const NAV_PAGES: { path: string; changeFrequency: SitemapEntry["changeFrequency"]; priority: number }[] = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
+  { path: "/app", changeFrequency: "monthly", priority: 0.9 },
   { path: "/pricing", changeFrequency: "monthly", priority: 0.9 },
   { path: "/faq", changeFrequency: "monthly", priority: 0.8 },
   { path: "/learn", changeFrequency: "weekly", priority: 0.85 },
@@ -94,8 +96,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries = getAllContentEntries();
   const navMod = newestContentDate(entries);
 
+  // Product and machine-readable copy can change independently of the article corpus.
+  const productMod = new Date(PRODUCT_COPY_UPDATED);
+  const derivativeMod = navMod > productMod ? navMod : productMod;
+  const updatedProductPaths = new Set(["/", "/app", "/pricing", "/faq", "/security"]);
   const navEntries = NAV_PAGES.flatMap(({ path, changeFrequency, priority }) =>
-    perLanguage(alternatesForNavPath(path), { changeFrequency, priority }, () => navMod),
+    perLanguage(alternatesForNavPath(path), { changeFrequency, priority }, () => updatedProductPaths.has(path) ? productMod : navMod),
   );
 
   const contentEntries = entries.flatMap((entry) => {
@@ -114,13 +120,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const aiResources: MetadataRoute.Sitemap = [
     {
       url: `${BASE}/llms.txt`,
-      lastModified: navMod,
+      lastModified: derivativeMod,
       changeFrequency: "monthly" as const,
       priority: 0.5,
     },
     {
       url: `${BASE}/llms-full.txt`,
-      lastModified: navMod,
+      lastModified: derivativeMod,
       changeFrequency: "monthly" as const,
       priority: 0.5,
     },

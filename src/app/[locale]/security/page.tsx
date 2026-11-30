@@ -25,12 +25,12 @@ const SURFACES = [
   "POST /workspaces/{id}/suspend",
 ];
 
-/** One action through the harness, as the API records it. */
+/** Illustrate the App's email_me declaration and the resulting approval lifecycle. */
 const FLOW: Array<[string, string, string]> = [
-  ["intent", "schedule_send", "egress"],
-  ["policy", "requires_approval", "third_party"],
-  ["approval.decided", "usr_412", "approved"],
-  ["receipt", "act_5Hq2Lm8w", "3 credits"],
+  ["email_me", "effect", "egress"],
+  ["requiresApproval", "email_me", "true"],
+  ["approval.decided", "decision", "approve"],
+  ["receipt", "action.status", "completed"],
 ];
 
 const READING: Array<[string, string]> = [
@@ -118,10 +118,10 @@ export default async function SecurityPage({ params }: PageProps) {
           lede={t("lede")}
           meta={t("updated")}
           aside={
-            <figure className="panel overflow-hidden" aria-hidden="true">
+            <figure className="panel overflow-hidden">
               <figcaption className="panel-head">
                 <span className="font-semibold text-[var(--fg)]">{t("flowTitle")}</span>
-                <span className="t-mono text-[0.75rem] text-[var(--fg-3)]" dir="ltr">ws_8f2KqL3xT9</span>
+                <span className="t-mono text-[0.75rem] text-[var(--fg-3)]" dir="ltr">email_me</span>
               </figcaption>
               <ol className="px-5 py-3 sm:px-6" dir="ltr">
                 {FLOW.map(([k, id, v], i) => (
@@ -219,10 +219,10 @@ export default async function SecurityPage({ params }: PageProps) {
         </section>
 
         <CtaBand id="sec-cta" title={t("ctaTitle")} body={t("ctaBody")}>
-          <CtaLink href={WAITLIST_URL} location="security_access" className="btn">
+          <CtaLink href={WAITLIST_URL} product="platform" destination="access" location="security_access" className="btn">
             {t("cta")} <IconArrow />
           </CtaLink>
-          <CtaLink href={DEMO_URL} location="security_call" className="btn btn-secondary">
+          <CtaLink href={DEMO_URL} product="platform" destination="call" location="security_call" className="btn btn-secondary">
             {t("ctaCall")}
           </CtaLink>
         </CtaBand>
