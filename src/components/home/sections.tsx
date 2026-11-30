@@ -41,6 +41,7 @@ export function ReadingAndClose() {
   const guides = [
     { href: "/learn/add-ai-agents-to-your-app", label: reading("addAgents") },
     { href: "/learn/agent-harness", label: reading("harness") },
+    { href: "/learn/ai-agent-security", label: reading("security") },
     { href: "/learn/ai-agent-multi-tenancy", label: reading("multiTenancy") },
     { href: "/learn/ai-agent-audit-log", label: reading("audit") },
     { href: "/comparison", label: reading("comparisons") },

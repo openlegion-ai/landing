@@ -61,8 +61,9 @@ const controls = [
 export default async function TeamAppPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, tc, nav] = await Promise.all([
+  const [t, tc, nav, work, entry] = await Promise.all([
     getTranslations("teamApp"), getTranslations("contentPage"), getTranslations("nav"),
+    getTranslations("teamWork"), getTranslations("entry"),
   ]);
   const { canonical } = navPageAlternates(locale, "/app");
   const breadcrumb = buildBreadcrumbSchema(t("name"), "/app", locale, { home: tc("breadcrumbHome") });
@@ -138,6 +139,11 @@ export default async function TeamAppPage({ params }: PageProps) {
             <div>
               <h2 id="team-setup-title" className="t-h2">{t("teamHeading")}</h2>
               <p className="t-lede mt-4">{t("teamBody")}</p>
+              <section id="sales-prep" aria-labelledby="sales-prep-title" className="mt-6 scroll-mt-24 border-s-2 border-[var(--blue-ink)] ps-4">
+                <h3 id="sales-prep-title" className="t-h3">{t("salesPrepTitle")}</h3>
+                <blockquote className="t-body mt-2">{work("salesBrief")}</blockquote>
+                <p className="t-body mt-2">{work("salesResult")}</p>
+              </section>
             </div>
             <Image src={`${assetPath}/team-roles.webp`} width={520} height={742}
               alt={t("rolesAlt")} className={styles.teamRoles} unoptimized />
@@ -166,6 +172,9 @@ export default async function TeamAppPage({ params }: PageProps) {
               <Icon className={styles.controlIcon} aria-hidden="true" />
               <h2 id={title} className="t-h2">{t(title)}</h2>
               <p className="t-body">{t(body)}</p>
+              {id === "approval" && (
+                <Link href="/security" className="link-arrow mt-2">{entry("securityLink")} <IconArrow /></Link>
+              )}
               <div className={styles.controlStage}>
                 <Image
                   src={`${assetPath}/${file}`} width={width} height={height}

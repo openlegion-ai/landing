@@ -1860,7 +1860,7 @@
   },
   "entry": {
     "title": "Ein Prompt und dein KI-Team legt los.",
-    "lede": "In der OpenLegion App bereitet dein KI-Team Verkaufsgespräche vor, recherchiert und erledigt deine wöchentlichen Aufgaben. Mit OpenLegion Platform bietest du deinen Kunden Agenten direkt in deiner Software an. Du bestimmst die Tools und Berechtigungen.",
+    "lede": "Lass deine KI-Mitarbeiter in der OpenLegion App Verkaufsgespräche vorbereiten, recherchieren und deine wöchentlichen Aufgaben erledigen. Mit OpenLegion Platform integrierst du sichere KI-Agenten in dein SaaS-Produkt und nutzt dafür deine eigenen Tools und Berechtigungen.",
     "quickstart": "Quickstart für Entwickler lesen",
     "seeApp": "Team-App entdecken",
     "navApp": "Team-App",
@@ -1903,7 +1903,8 @@
     "pause": "Animation pausieren",
     "play": "Animation abspielen",
     "replay": "Animation erneut abspielen",
-    "orderQuestion": "Wo ist die Bestellung A-1001?"
+    "orderQuestion": "Wo ist die Bestellung A-1001?",
+    "securePlatformHeading": "Setze sichere KI-Agenten im Produktivbetrieb ein."
   },
   "teamApp": {
     "metaTitle": "KI-Mitarbeiter für Recherchen und wiederkehrende Aufgaben | OpenLegion App",
@@ -1928,7 +1929,8 @@
     "build": "Agenten ins eigene Produkt integrieren",
     "teamHeading": "Starte mit einer Aufgabe. Hol dir die passenden Spezialisten ins Team.",
     "teamBody": "Mit deiner Einladung erhältst du einen Workspace mit einem Assistenten. Beschreibe die Aufgabe im Chat. Mit einem aktiven Tarif kannst du spezialisierte Agenten hinzufügen, ihnen jeweils eine Rolle zuweisen und regelmäßige Prüfungen einplanen.",
-    "rolesAlt": "Die App bietet Agenten für Recherche, Meetingvorbereitung und Wochenberichte mit jeweils eigener Aufgabe."
+    "rolesAlt": "Die App bietet Agenten für Recherche, Meetingvorbereitung und Wochenberichte mit jeweils eigener Aufgabe.",
+    "salesPrepTitle": "Ein KI-Vertriebsagent für die Gesprächsvorbereitung"
   },
   "teamWork": {
     "label": "OpenLegion App",

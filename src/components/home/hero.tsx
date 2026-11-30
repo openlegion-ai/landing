@@ -41,7 +41,7 @@ export function Hero() {
             {sentences.map(({ index, segment }) => <span key={index}>{segment}</span>)}
           </h1>
           <div className={styles.copy}>
-            <p className={styles.intro}>{t("entry.lede")}</p>
+            <p id="product-summary" className={styles.intro}>{t("entry.lede")}</p>
             <ProductActions location="hero" />
           </div>
         </div>

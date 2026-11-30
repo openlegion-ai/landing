@@ -1860,7 +1860,7 @@
   },
   "entry": {
     "title": "Una instrucción y tu equipo de IA se pone en marcha.",
-    "lede": "En OpenLegion App, tu equipo de IA prepara tus reuniones comerciales, investiga y se encarga de tus tareas semanales. Con OpenLegion Platform, ofrece a tus clientes agentes integrados en tu software, con tus herramientas y permisos.",
+    "lede": "En OpenLegion App, encarga a tus empleados de IA la preparación de tus reuniones comerciales, tus investigaciones y tus tareas semanales. Con OpenLegion Platform, integra agentes de IA seguros en tu aplicación SaaS con tus propias herramientas y permisos.",
     "quickstart": "Leer la guía de inicio rápido para desarrolladores",
     "seeApp": "Explorar la app para equipos",
     "navApp": "App para equipos",
@@ -1903,7 +1903,8 @@
     "pause": "Pausar la animación",
     "play": "Reproducir la animación",
     "replay": "Volver a reproducir la animación",
-    "orderQuestion": "¿Dónde está el pedido A-1001?"
+    "orderQuestion": "¿Dónde está el pedido A-1001?",
+    "securePlatformHeading": "Ejecuta agentes de IA seguros en producción."
   },
   "teamApp": {
     "metaTitle": "Empleados de IA para investigar y realizar tareas recurrentes | OpenLegion App",
@@ -1928,7 +1929,8 @@
     "build": "Integrar agentes en tu producto",
     "teamHeading": "Empieza con una tarea. Incorpora a los especialistas que necesites.",
     "teamBody": "Con tu invitación accedes a un espacio de trabajo con un asistente. Describe la tarea en el chat. Con un plan activo puedes añadir agentes especializados, asignar una función a cada uno y programar comprobaciones periódicas.",
-    "rolesAlt": "La aplicación ofrece agentes de investigación, preparación de reuniones e informes semanales, cada uno con su propia tarea."
+    "rolesAlt": "La aplicación ofrece agentes de investigación, preparación de reuniones e informes semanales, cada uno con su propia tarea.",
+    "salesPrepTitle": "Un agente de ventas con IA para preparar reuniones"
   },
   "teamWork": {
     "label": "OpenLegion App",

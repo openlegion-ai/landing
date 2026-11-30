@@ -9,6 +9,8 @@ import styles from "./workspace-scene.module.css";
 const departments = ["sales", "ops", "research"] as const;
 type Department = (typeof departments)[number];
 
+const appSections = { sales: "sales-prep", ops: "schedule", research: "research" } as const;
+
 const files = {
   sales: "account-brief.md",
   ops: "vendor-pricing.md",
@@ -199,7 +201,7 @@ export function WorkspaceScene({ stage, running }: { stage: number; running: boo
                   <h3 className={styles.fileTitle} id={`${sceneId}-${department}-title`}>{work(`${department}File`)}</h3>
                   <div className={styles.excerpt}><FileEvidence department={department} /></div>
                   <footer className={styles.fileFoot}>
-                    <CtaLink className={styles.walkthrough} href={`/${locale}/app#${department === "ops" ? "schedule" : "research"}`}
+                    <CtaLink className={styles.walkthrough} href={`/${locale}/app#${appSections[department]}`}
                       product="app" destination="walkthrough" location={`hero_${department}_report`}>
                       {work("openApp")} <ArrowUpRight aria-hidden="true" size={14} />
                     </CtaLink>

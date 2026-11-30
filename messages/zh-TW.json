@@ -1860,7 +1860,7 @@
   },
   "entry": {
     "title": "一句指令，AI 團隊就開工",
-    "lede": "在 OpenLegion App 裡，把業務拜訪準備、研究和每週例行作業交給 AI 員工。透過 OpenLegion Platform，讓客戶直接在您的軟體裡使用 AI 代理。工具與權限由您設定。",
+    "lede": "在 OpenLegion App 中，把業務拜訪準備、研究和每週例行作業交給 AI 員工。透過 OpenLegion Platform，您可以將安全的 AI 代理整合到自家的 SaaS 產品中，沿用既有的工具與權限設定。",
     "quickstart": "閱讀開發人員快速入門指南",
     "seeApp": "瞭解團隊應用程式",
     "navApp": "團隊應用程式",
@@ -1903,7 +1903,8 @@
     "pause": "暫停動畫",
     "play": "播放動畫",
     "replay": "重播動畫",
-    "orderQuestion": "訂單 A-1001 送到哪裡了？"
+    "orderQuestion": "訂單 A-1001 送到哪裡了？",
+    "securePlatformHeading": "在正式環境中安全執行 AI 代理"
   },
   "teamApp": {
     "metaTitle": "把研究與例行工作交給 AI 員工｜OpenLegion App",
@@ -1928,7 +1929,8 @@
     "build": "將 AI 代理整合到您的產品中",
     "teamHeading": "先交辦一件事，再依需要加入成員",
     "teamBody": "接受邀請後，您就能進入工作區，在對話中告訴助理要做什麼。在方案有效期間，您可以加入專責不同任務的 AI 代理、指派各自的職責，並設定例行檢查的時間。",
-    "rolesAlt": "應用程式中可選的研究、會議準備與週報代理，各有自己的職責。"
+    "rolesAlt": "應用程式中可選的研究、會議準備與週報代理，各有自己的職責。",
+    "salesPrepTitle": "協助準備業務會議的 AI 代理"
   },
   "teamWork": {
     "label": "OpenLegion App",

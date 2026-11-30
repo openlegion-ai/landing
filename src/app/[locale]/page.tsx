@@ -48,14 +48,16 @@ export default async function Home({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const [meta, entry] = await Promise.all([
+  const [meta, entry, production] = await Promise.all([
     getTranslations("platformMeta"),
     getTranslations("entry"),
+    getTranslations("homeFaq.production"),
   ]);
-  const faqItems = ["app", "platform", "approval", "access"].map((topic) => ({
-    q: entry(`${topic}Question`),
-    a: entry(`${topic}Answer`),
-  }));
+  const faqItems = ["app", "platform", "production", "approval", "access"].map((topic) =>
+    topic === "production"
+      ? { q: production("q"), a: production("a") }
+      : { q: entry(`${topic}Question`), a: entry(`${topic}Answer`) },
+  );
   const url = `${SITE_URL}/${locale}`;
   const webPageId = `${url}#webpage`;
   const faqId = `${url}#faq`;
@@ -83,7 +85,7 @@ export default async function Home({ params }: PageProps) {
     },
     speakable: {
       "@type": "SpeakableSpecification",
-      cssSelector: ["#hero-title", ".definition-block", "#faq"],
+      cssSelector: ["#hero-title", "#product-summary"],
     },
   };
   const faq = {

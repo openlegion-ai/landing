@@ -1860,7 +1860,7 @@
   },
   "entry": {
     "title": "지시 한마디면 AI 팀이 일을 시작합니다",
-    "lede": "OpenLegion App에서 영업 준비와 조사, 매주 반복되는 업무를 AI 직원에게 맡기세요. OpenLegion Platform으로 고객이 쓸 AI 에이전트를 자사 제품에 추가하고, 도구와 권한도 직접 설정하세요.",
+    "lede": "OpenLegion App에서 영업 준비와 조사, 매주 반복되는 업무를 AI 직원에게 맡기세요. OpenLegion Platform을 사용하면 기존 도구와 권한 설정을 그대로 활용해 안전한 AI 에이전트를 자사 SaaS 제품에 통합할 수 있습니다.",
     "quickstart": "개발자용 빠른 시작 가이드 읽기",
     "seeApp": "팀용 앱 살펴보기",
     "navApp": "팀용 앱",
@@ -1903,7 +1903,8 @@
     "pause": "애니메이션 일시 정지",
     "play": "애니메이션 재생",
     "replay": "애니메이션 다시 재생",
-    "orderQuestion": "주문 A-1001은 지금 어디쯤 왔나요?"
+    "orderQuestion": "주문 A-1001은 지금 어디쯤 왔나요?",
+    "securePlatformHeading": "프로덕션 환경에서 AI 에이전트를 안전하게 운영하세요"
   },
   "teamApp": {
     "metaTitle": "조사와 정기 업무를 맡길 AI 직원 | OpenLegion App",
@@ -1928,7 +1929,8 @@
     "build": "제품에 에이전트 통합하기",
     "teamHeading": "업무 하나부터 맡기고, 필요한 팀원을 추가하세요",
     "teamBody": "초대를 수락하면 어시스턴트가 있는 워크스페이스에 들어갈 수 있습니다. 채팅으로 맡기려는 일을 설명하세요. 요금제 이용 기간에는 전문 에이전트를 추가해 각자 역할을 맡기고 정기 점검 일정도 설정할 수 있습니다.",
-    "rolesAlt": "앱에서 선택할 수 있는 조사, 회의 준비, 주간 보고서 에이전트와 각자의 역할."
+    "rolesAlt": "앱에서 선택할 수 있는 조사, 회의 준비, 주간 보고서 에이전트와 각자의 역할.",
+    "salesPrepTitle": "영업 미팅을 준비하는 AI 에이전트"
   },
   "teamWork": {
     "label": "OpenLegion App",

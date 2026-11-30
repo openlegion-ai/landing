@@ -1860,7 +1860,7 @@
   },
   "entry": {
     "title": "一句指令，让 AI 团队开工",
-    "lede": "在 OpenLegion App 里，把销售准备、调研和每周的例行工作交给 AI 员工。用 OpenLegion Platform 把智能体集成到你的软件中，让客户直接使用。工具和权限由你设定。",
+    "lede": "在 OpenLegion App 中，把销售准备、调研和每周的例行工作交给 AI 员工。通过 OpenLegion Platform，你可以将安全的 AI 智能体集成到自己的 SaaS 产品中，沿用现有的工具和权限设置。",
     "quickstart": "阅读开发者快速入门指南",
     "seeApp": "了解团队应用",
     "navApp": "团队应用",
@@ -1903,7 +1903,8 @@
     "pause": "暂停动画",
     "play": "播放动画",
     "replay": "重播动画",
-    "orderQuestion": "订单 A-1001 到哪儿了？"
+    "orderQuestion": "订单 A-1001 到哪儿了？",
+    "securePlatformHeading": "在生产环境中安全运行 AI 智能体"
   },
   "teamApp": {
     "metaTitle": "把调研和定期工作交给 AI 员工｜OpenLegion App",
@@ -1928,7 +1929,8 @@
     "build": "将智能体集成到你的产品中",
     "teamHeading": "先交办一项工作，再按需添加成员",
     "teamBody": "接受邀请后，你就能进入工作区，在聊天中告诉助手要做什么。套餐有效期间，你可以添加专业智能体，为每个成员分配职责，并设定定期检查的时间。",
-    "rolesAlt": "应用中可选的研究、会议准备和周报智能体，每个智能体都有自己的职责。"
+    "rolesAlt": "应用中可选的研究、会议准备和周报智能体，每个智能体都有自己的职责。",
+    "salesPrepTitle": "帮你准备销售会议的 AI 智能体"
   },
   "teamWork": {
     "label": "OpenLegion App",

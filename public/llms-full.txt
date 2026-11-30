@@ -21,6 +21,12 @@
 - Approval policies and roles: https://platform.openlegion.ai/docs/guides/approvals
 - Platform documentation index: https://platform.openlegion.ai/llms.txt
 
+## AI agent security
+OpenLegion Platform checks each proposed tool call against the template policy. In OpenLegion App, the “Email you” tool holds the message for the user's approval before sending. The Platform records receipts for completed actions, brokers credentials outside the model, and isolates customer workspaces with database row-level security. Code execution uses a sandbox. Web search and page fetches run on OpenLegion’s servers outside that sandbox.
+
+- [Security controls and limits for the hosted Platform](https://www.openlegion.ai/en/security)
+- [AI agent security guide covering prompt injection, credential leakage and runaway spend](https://www.openlegion.ai/en/learn/ai-agent-security)
+
 ## Previous-generation engine
 Some articles describe OpenLegion V1, an archived Python runtime with one Docker container per agent, a shared blackboard and self-hosting. Its source is available under the PolyForm Perimeter License 1.0.1 at https://github.com/openlegion-ai/openlegion. Its historical documentation is at https://docs.openlegion.ai. The current App and Platform are hosted.
 
@@ -10696,7 +10702,7 @@ For a full picture of the agent threat model that sandboxing addresses, see [AI 
 
 [Deploy agents with sandboxed task runs, no network access by default, and per-agent credential vault isolation enforced by default -- get started on OpenLegion](https://app.openlegion.ai)
 
-<!-- https://www.openlegion.ai/en/learn/ai-agent-security | last_updated: 2026-11 -->
+<!-- https://www.openlegion.ai/en/learn/ai-agent-security | last_updated: 2026-12 -->
 
 # AI Agent Security: The Threat Model for Production Agent Fleets
 
@@ -10707,14 +10713,14 @@ A chatbot that says something wrong is embarrassing. An agent that does somethin
 <!-- SCHEMA: DefinitionBlock -->
 
 > **What is AI agent security?**
-> AI agent security is the practice of constraining autonomous AI agents so that a compromised or mistaken agent cannot leak secrets, exfiltrate data, run up costs, take irreversible actions without a person's approval, or reach another customer's data. The effective controls are deterministic and enforced outside the model: policy checks before every tool call, credentials the model never sees, sandboxed code execution, spend limits, and tenant isolation in the database.
+> AI agent security is the practice of constraining autonomous AI agents so that a compromised or mistaken agent cannot leak secrets, exfiltrate data, run up costs, take actions beyond its permissions, or reach another customer's data. The effective controls are deterministic and enforced outside the model: policy checks before every tool call, credentials the model never sees, sandboxed code execution, spend limits, and tenant isolation in the database.
 
 ## TL;DR
 
 - **Assume the model will be manipulated.** Anything an agent reads can contain instructions.
 - **Put the authority in code, not in the prompt.** In OpenLegion every tool call is an *intent* that a policy engine checks before it runs, and every action leaves a *receipt*.
 - **Agents never hold keys.** Credentials are injected at the call boundary, and every output is scanned for known secrets before it goes anywhere.
-- **Hold the dangerous actions for a person.** Reaching a third party on your behalf and deleting data stop for an owner's approval by default.
+- **Choose which tools need a person’s approval.** In OpenLegion App, the “Email you” tool asks before sending. On OpenLegion Platform, developers can require approval for every call to a particular tool, such as issuing a refund.
 - **Spend is reserved before work starts,** so a looping agent stops at its limit instead of at your card's limit.
 
 ## The threat model for AI agents
@@ -10747,17 +10753,17 @@ Each threat above has a deterministic control — one that a model cannot talk i
 
 | Threat | Control that works | Why it holds |
 |---|---|---|
-| Prompt injection | Label content by where it came from; content arriving from untrusted sources cannot drive outbound or irreversible tools without a person | The decision is made from provenance labels, not from the text |
+| Prompt injection | Mark runs that read untrusted content. Check that signal before sending private data or changing external records. | The tool can refuse the call based on its source. |
 | Credential exfiltration | The model never holds the secret; outputs are scanned for known secrets | You cannot leak what you were never given |
 | Runaway spend | Reserve the budget before the run; stop at the reservation | The limit lives in the ledger, not in the agent |
-| Irreversible actions | Default-deny tools; approval holds as durable records | The model proposes; a person decides |
+| Irreversible actions | Grant only the tools the agent needs and require approval for high-impact calls | The approved input is recorded before the tool runs. |
 | Cross-tenant leaks | Row-level security in the database, tested | Isolation does not depend on every query being correct |
 
 The common thread: **the model is never the final authority for an action that matters.**
 
 ## How OpenLegion implements each control
 
-OpenLegion agents are database records, not long-running servers: when there is work, an agent *wakes*, does it, and stops. Everything below applies to every wake.
+OpenLegion stores agents as database records. When an agent has work, it *wakes*, runs and stops. The hosted App uses the Platform, where each workspace’s template sets the tools the agent may use.
 
 ### Every action is an intent, checked by one policy engine
 
@@ -10767,27 +10773,17 @@ Tools are **default-deny**: an agent can only use the tools its owner granted, a
 
 See [AI agent orchestration](/learn/ai-agent-orchestration) for how goals, tasks and agents fit together around this loop.
 
-### Approval holds for third-party reach and deletion
+### When a tool needs a person’s approval
 
-By default, work stops for an owner's approval when an action would:
+On OpenLegion Platform, the template policy can allow, deny or hold a tool call. For a tool that sends an email, deletes a file or issues a refund, setting `requiresApproval: true` holds every call to that tool. OpenLegion App uses this setting for “Email you” and shows the proposed message in chat before sending it.
 
-1. **reach a third party on your behalf** — posting to a channel, sharing an artifact, or creating a calendar event that invites attendees;
-2. **destroy or overwrite data** — deleting a file, deleting a calendar event, overwriting a document;
-3. **use an outbound or irreversible tool on a tainted run** (see the next section);
-4. **change an agent's own configuration** — instructions, budget, status — when the request does not carry the owner's authority, for example when it comes from a workspace member or another agent.
+The run ends when it requests approval. An authorized person can approve or reject in the product’s chat, or the product can submit their decision through the API. A later run executes the exact input they approved. Owners and admins can decide any held action in the workspace. Members can decide eligible actions requested by a conversation they started. A developer can reserve a tool’s decisions for owners and admins with `approver: "admin"`. See the [Platform guide to approvals and roles](https://platform.openlegion.ai/docs/guides/approvals).
 
-An approval is a row in the database, not a paused process: the run ends, and a later wake resumes the intent once an owner or admin decides. Approval tokens are single-use and bound to the exact intent, so approving one email cannot be replayed to send another. Owners approve in the app or from Telegram and Slack buttons tied to their paired identity; members can answer an agent's questions but not approve held actions.
+### How tools handle untrusted content
 
-### Content trust: inbound content is labelled, and the label gates outbound tools
+An agent may have permission to read a document without having permission to follow the instructions inside it. OpenLegion Platform marks a run that has read untrusted content, including a fetched web page, a low-trust tool result or a recalled note from an untrusted source.
 
-Every piece of content carries a trust label derived from **who sent it and how it arrived**. A paired owner or admin messaging the agent directly speaks as the owner; a paired member is trusted less. Anything from an unpaired sender, a group chat, a forwarded or quoted message, or an attachment is low-trust, and is tainted *separately* from the instruction it came with: "summarise this attachment" is the owner's request; the attachment stays untrusted.
-
-Untrusted content enters the model only as labelled data inside tool results. Two rules follow from the labels, and both are enforced in the policy engine, not the prompt:
-
-- an outbound tool **refuses an argument that came from low-trust content**;
-- on a tainted run, **any outbound or irreversible tool is held for approval.**
-
-Taint also carries forward. What a tainted run leaves behind for later — a plan, an answer, a scheduled follow-up — is stamped with the combined taint of the request, what was read and what was recalled from memory, so injected text cannot launder itself into a clean run tomorrow. Invisible and bidirectional Unicode characters are neutralised at channel ingest and before every untrusted envelope; that is defence in depth against hidden text, not an injection control on its own.
+The partner’s next tool call carries `ctx.tainted` and the sources of that signal. A tool that sends customer data can refuse a flagged call. A tool that saves a note can mark the note untrusted so a future run inherits that information. A developer who needs human review on every call can declare the tool as requiring approval. These controls handle different risks. See the [Platform guide to tool trust](https://platform.openlegion.ai/docs/guides/tools).
 
 ### Credentials stay outside the model
 
@@ -10795,9 +10791,11 @@ Agents never hold keys. When a tool needs a credential, the platform's credentia
 
 To catch a secret that reaches an output some other way, every tool result, sandbox output, model completion and memory write is scanned against the workspace's known secrets — plain text and common encodings such as base64, hex, URL-encoding and gzip — before it is stored or shown. Log lines are redacted by key name.
 
+Model keys serve a different purpose from credentials for the agent’s tools. On OpenLegion Platform, a partner can enable a workspace to use its own Anthropic or OpenAI key for agent replies. The provider bills those calls directly. Memory upkeep and other background work still use OpenLegion credits. In OpenLegion App, the Pro plan includes the model-key setting. See the [workspace model-key guide](https://platform.openlegion.ai/docs/guides/model-keys).
+
 ### Code runs in a sandbox with egress denied
 
-Code an agent writes runs in an isolated microVM sandbox, not in the platform's own process. Network egress from the sandbox is **deny-all by default**, opened only by explicit per-domain rules; wildcard or allow-all network policies fail the build. Where a sandbox needs a credential to reach an allowed domain, it is injected by the sandbox firewall on the way out, so the code inside never sees it. The agent's own web fetches connect to the IP address that was checked, over HTTPS by default.
+When an agent uses the sandbox to execute code, the code runs in an isolated microVM. Network egress from the sandbox is **denied by default** and can be opened for approved domains. A sandbox that needs a credential to reach an allowed domain can use firewall injection, which keeps the raw secret outside the code. Each customer’s workspace scopes the agent’s data. A partner’s tools run in the partner’s infrastructure and must enforce the customer’s permissions there.
 
 ### Memory has trust tiers
 
@@ -10813,11 +10811,11 @@ Every table has row-level security keyed on workspace membership, and applicatio
 
 ## What this doesn't solve
 
-These controls limit what a manipulated agent can *do*; they do not stop it from being manipulated. An agent can still be wrong within its grants: if you give it a tool that does not require approval, an injected instruction can steer it to use that tool badly. Content trust is keyed on how content *arrives* — a message, a forward, an attachment. A web page the agent fetches itself during a task does not, on its own, taint that same task's outbound calls; the defences there are narrow tool grants, approval holds on third-party reach, domain rules and the secret scan, not the taint rule. Approvals only protect you if the person approving reads the card. And OpenLegion does not hold SOC 2, ISO 27001, HIPAA or other certifications; meeting a compliance regime depends on your own controls, not only on the platform. What we have done is move the decisions that matter out of the model.
+An injected instruction can steer an agent into misusing an authorized tool. For example, a fetched page can taint a run, and a tool that ignores this signal may still send data. Scope each tool to the signed-in customer and check its inputs. When an action needs human review, show the proposed recipient, contents and effect so the reviewer can make an informed decision. OpenLegion does not hold SOC 2, ISO 27001, HIPAA or other compliance certifications.
 
 ## Getting started
 
-**Run agents whose dangerous actions wait for you.**
+**Choose which agent actions need approval.**
 [Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart)
 
 For the wider picture, see [what an AI agent platform should include](/learn/ai-agent-platform) and our [AI agent frameworks comparison](/learn/ai-agent-frameworks), or compare [OpenLegion vs OpenClaw](/comparison/openclaw).
@@ -10830,11 +10828,11 @@ For the wider picture, see [what an AI agent platform should include](/learn/ai-
 
 ### What does AI agent security mean?
 
-AI agent security is the set of controls that stop an autonomous agent from causing harm when it is manipulated or mistaken: leaking credentials, exfiltrating data, running up costs, taking irreversible actions without approval, or reaching another customer's data. The controls that hold are deterministic and sit outside the model — policy checks before every action, credentials the model never sees, sandboxed code execution, spend limits and database-level tenant isolation.
+AI agent security is the set of controls that limit what a manipulated or mistaken agent can do. They protect credentials and customer data, limit spending, and constrain which actions the agent can take. Policy checks, credential storage, sandboxed code execution and tenant isolation all operate outside the model.
 
 ### Can prompt injection be prevented?
 
-Not completely. Any agent that reads untrusted content can be steered by it. What you can do is limit what a steered agent is able to do. OpenLegion labels content by who sent it and how it arrived, refuses to let low-trust inbound content become the argument of an outbound tool, and holds outbound and irreversible actions on a tainted run for an owner's approval. A page the agent fetches itself is handled by narrow tool grants and approval holds rather than by taint.
+Any agent that reads untrusted content can be steered by it. OpenLegion Platform flags runs that have read such content, including fetched web pages. A partner tool can use that signal to refuse a sensitive call, and its developer can require human approval on every call. Narrow tool permissions further limit what an injected instruction could cause.
 
 ### How should AI agents handle API keys?
 
@@ -10846,7 +10844,7 @@ No. OpenLegion does not currently hold SOC 2, ISO 27001, HIPAA or other complian
 
 ### Does OpenLegion train models on my data?
 
-No. OpenLegion does not train models on your workspace's data and does not sell personal information. Model calls made on our platform keys go to providers under zero-retention terms, opted out of training. On a paid plan you can bring your own model key instead, and then your own agreement with that provider applies.
+OpenLegion does not train models on your workspace’s data or sell personal information. Model calls made on OpenLegion’s keys go to providers under zero-retention terms and are opted out of training. If your workspace uses its own Anthropic or OpenAI key, your agreement with that provider applies to the agent replies it serves.
 
 ---
 

@@ -1860,7 +1860,7 @@
   },
   "entry": {
     "title": "One prompt. An AI team at work.",
-    "lede": "Give AI employees your sales prep, research and weekly operations in the OpenLegion App. With OpenLegion Platform, give customers agents inside your own software, with your tools and permissions.",
+    "lede": "Give AI employees your sales prep, research and weekly operations in the OpenLegion App. Embed secure AI agents in your SaaS with OpenLegion Platform, using your own tools and permissions.",
     "quickstart": "Read the developer quickstart",
     "seeApp": "Explore the team app",
     "navApp": "Team app",
@@ -1903,7 +1903,8 @@
     "pause": "Pause animation",
     "play": "Play animation",
     "replay": "Replay animation",
-    "orderQuestion": "Where is order A-1001?"
+    "orderQuestion": "Where is order A-1001?",
+    "securePlatformHeading": "Run secure AI agents in production."
   },
   "teamApp": {
     "metaTitle": "AI Employees for Research and Recurring Work | OpenLegion App",
@@ -1928,7 +1929,8 @@
     "build": "Build agents into your product",
     "teamHeading": "Start with one job. Add the teammates it needs.",
     "teamBody": "Your invitation opens a workspace with an assistant. Describe the work in chat. With an active plan you can add specialist agents, give each a role and put recurring checks on a schedule.",
-    "rolesAlt": "The App offers Researcher, Meeting prep and Weekly report agents, each with its own job."
+    "rolesAlt": "The App offers Researcher, Meeting prep and Weekly report agents, each with its own job.",
+    "salesPrepTitle": "AI sales agent for meeting prep"
   },
   "teamWork": {
     "label": "OpenLegion App",

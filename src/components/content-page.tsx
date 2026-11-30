@@ -22,7 +22,9 @@ import { PreferredSourceButton } from "@/components/preferred-source-button";
 // Only these articles directly answer an implementation or end-user buying question.
 const BUILDER_GUIDES = new Set([
   "/learn/add-ai-agents-to-your-app", "/learn/agent-harness", "/learn/ai-agent-multi-tenancy",
-  "/learn/ai-agent-audit-log", "/learn/ai-agent-frameworks",
+  "/learn/ai-agent-audit-log", "/learn/ai-agent-frameworks", "/learn/ai-agent-security",
+  "/learn/build-vs-buy-ai-agents", "/learn/managed-agents",
+  "/comparison/pydantic-ai", "/comparison/google-adk", "/comparison/autogen",
 ]);
 const APP_COMPARISONS = new Set(["/comparison/openclaw", "/openclaw-alternative"]);
 
@@ -48,6 +50,7 @@ function formatDate(iso: string): string {
 export function ContentPage({ page, locale }: ContentPageProps) {
   const t = useTranslations("contentPage");
   const entryCopy = useTranslations("entry");
+  const tApp = useTranslations("teamApp");
   const { frontmatter, html, faqs, howTo } = page;
   const lastUpdated = normalizeDate(frontmatter.last_updated);
   const slug = frontmatter.slug;
@@ -61,6 +64,10 @@ export function ContentPage({ page, locale }: ContentPageProps) {
   const hasTranslation =
     locale === "en" || (entry?.availableLocales.includes(locale) ?? false);
   const effectiveLocale = hasTranslation ? locale : "en";
+  const platformHref = `/${effectiveLocale}/platform`;
+  const salesPrepHref = `/${effectiveLocale}/app#sales-prep`;
+  const offerPlatform = BUILDER_GUIDES.has(slug) && !html.includes(`href="${platformHref}"`);
+  const offerSalesExample = slug === "/learn/build-vs-buy-ai-agents" && !html.includes(`href="${salesPrepHref}"`);
 
   // Translated breadcrumb labels match the on-page breadcrumb the user sees
   // and keep BreadcrumbList JSON-LD localized for SERP rich results.
@@ -159,11 +166,14 @@ export function ContentPage({ page, locale }: ContentPageProps) {
           <div dangerouslySetInnerHTML={{ __html: html }} />
         </article>
 
-        {BUILDER_GUIDES.has(slug) && !html.includes(`href="/${effectiveLocale}/platform"`) && (
+        {(offerPlatform || offerSalesExample) && (
           <aside className="mt-8 border-s-2 border-[var(--blue-ink)] ps-5">
-            <p className="t-h3">{entryCopy("platformHeading")}</p>
+            {!offerSalesExample && <p className="t-h3">{entryCopy("platformHeading")}</p>}
             <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
-              <CtaLink href={`/${effectiveLocale}/platform`} location="article_end" product="platform" destination="overview" className="link-arrow">{entryCopy("buildPlatform")}</CtaLink>
+              {offerSalesExample && (
+                <CtaLink href={salesPrepHref} location="article_end" product="app" destination="walkthrough" className="link-arrow">{tApp("salesPrepTitle")}</CtaLink>
+              )}
+              {offerPlatform && <CtaLink href={platformHref} location="article_end" product="platform" destination="overview" className="link-arrow">{entryCopy("buildPlatform")}</CtaLink>}
               {!html.includes(QUICKSTART_URL) && <CtaLink href={QUICKSTART_URL} location="article_end" product="platform" destination="quickstart" className="link-arrow">{entryCopy("quickstart")}</CtaLink>}
             </div>
           </aside>

@@ -1860,7 +1860,7 @@
   },
   "entry": {
     "title": "Une consigne, et votre équipe IA se met au travail.",
-    "lede": "Dans OpenLegion App, votre équipe IA prépare vos rendez-vous commerciaux, mène vos recherches et gère vos tâches hebdomadaires. Avec OpenLegion Platform, proposez à vos clients des agents intégrés à votre logiciel, avec vos outils et vos règles d’accès.",
+    "lede": "Dans OpenLegion App, confiez à vos collaborateurs IA la préparation de vos rendez-vous commerciaux, vos recherches et vos tâches hebdomadaires. Avec OpenLegion Platform, intégrez des agents IA sécurisés à votre application SaaS en utilisant vos propres outils et règles d’accès.",
     "quickstart": "Lire le guide de démarrage rapide pour les développeurs",
     "seeApp": "Découvrir l’appli pour les équipes",
     "navApp": "Appli pour les équipes",
@@ -1903,7 +1903,8 @@
     "pause": "Mettre l’animation en pause",
     "play": "Lire l’animation",
     "replay": "Rejouer l’animation",
-    "orderQuestion": "Où en est la commande A-1001 ?"
+    "orderQuestion": "Où en est la commande A-1001 ?",
+    "securePlatformHeading": "Exécutez des agents IA sécurisés en production."
   },
   "teamApp": {
     "metaTitle": "Des collaborateurs IA pour vos recherches et vos tâches récurrentes | OpenLegion App",
@@ -1928,7 +1929,8 @@
     "build": "Intégrer des agents à votre produit",
     "teamHeading": "Partez d’une mission. Ajoutez les spécialistes qu’il vous faut.",
     "teamBody": "Votre invitation vous donne accès à un espace de travail avec un assistant. Décrivez la mission dans le chat. Avec un abonnement actif, vous pouvez ajouter des agents spécialisés, attribuer un rôle à chacun et programmer des vérifications régulières.",
-    "rolesAlt": "L’application propose des agents de recherche, de préparation de réunions et de rapport hebdomadaire, chacun avec sa propre mission."
+    "rolesAlt": "L’application propose des agents de recherche, de préparation de réunions et de rapport hebdomadaire, chacun avec sa propre mission.",
+    "salesPrepTitle": "Un agent IA pour préparer vos rendez-vous commerciaux"
   },
   "teamWork": {
     "label": "OpenLegion App",

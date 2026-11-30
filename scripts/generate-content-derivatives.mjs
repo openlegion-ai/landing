@@ -61,6 +61,12 @@ const PREAMBLE = `# OpenLegion
 - Approval policies and roles: https://platform.openlegion.ai/docs/guides/approvals
 - Platform documentation index: https://platform.openlegion.ai/llms.txt
 
+## AI agent security
+OpenLegion Platform checks each proposed tool call against the template policy. In OpenLegion App, the “Email you” tool holds the message for the user's approval before sending. The Platform records receipts for completed actions, brokers credentials outside the model, and isolates customer workspaces with database row-level security. Code execution uses a sandbox. Web search and page fetches run on OpenLegion’s servers outside that sandbox.
+
+- [Security controls and limits for the hosted Platform](https://www.openlegion.ai/en/security)
+- [AI agent security guide covering prompt injection, credential leakage and runaway spend](https://www.openlegion.ai/en/learn/ai-agent-security)
+
 ## Previous-generation engine
 Some articles describe OpenLegion V1, an archived Python runtime with one Docker container per agent, a shared blackboard and self-hosting. Its source is available under the PolyForm Perimeter License 1.0.1 at https://github.com/openlegion-ai/openlegion. Its historical documentation is at https://docs.openlegion.ai. The current App and Platform are hosted.
 `;

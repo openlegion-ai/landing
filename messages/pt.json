@@ -1860,7 +1860,7 @@
   },
   "entry": {
     "title": "Um comando e sua equipe de IA entra em ação.",
-    "lede": "No OpenLegion App, sua equipe de IA prepara reuniões de vendas, faz pesquisas e cuida das tarefas da semana. Com o OpenLegion Platform, ofereça aos seus clientes agentes integrados ao seu software, com suas ferramentas e permissões.",
+    "lede": "No OpenLegion App, seus colaboradores de IA preparam reuniões de vendas, fazem pesquisas e cuidam das suas rotinas semanais. Com o OpenLegion Platform, você integra agentes de IA seguros ao seu produto SaaS usando suas próprias ferramentas e permissões.",
     "quickstart": "Ler o guia de início rápido para desenvolvedores",
     "seeApp": "Explorar o app para equipes",
     "navApp": "App para equipes",
@@ -1903,7 +1903,8 @@
     "pause": "Pausar animação",
     "play": "Reproduzir animação",
     "replay": "Repetir animação",
-    "orderQuestion": "Onde está o pedido A-1001?"
+    "orderQuestion": "Onde está o pedido A-1001?",
+    "securePlatformHeading": "Execute agentes de IA seguros em produção."
   },
   "teamApp": {
     "metaTitle": "Colaboradores de IA para pesquisas e tarefas recorrentes | OpenLegion App",
@@ -1928,7 +1929,8 @@
     "build": "Integrar agentes ao seu produto",
     "teamHeading": "Comece com uma tarefa. Adicione os especialistas de que precisar.",
     "teamBody": "Com o convite, você entra em um espaço de trabalho com um assistente. Descreva a tarefa no chat. Com um plano ativo, você pode adicionar agentes especializados, definir o papel de cada um e agendar verificações periódicas.",
-    "rolesAlt": "O app oferece agentes para pesquisa, preparação de reuniões e relatórios semanais, cada um com sua própria função."
+    "rolesAlt": "O app oferece agentes para pesquisa, preparação de reuniões e relatórios semanais, cada um com sua própria função.",
+    "salesPrepTitle": "Um agente de vendas com IA para preparar reuniões"
   },
   "teamWork": {
     "label": "OpenLegion App",

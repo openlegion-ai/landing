@@ -14,7 +14,7 @@ function IntegrationMap() {
   const t = useTranslations();
 
   return (
-    <ol className={styles.map}>
+    <ol id="architecture" className={styles.map}>
       <li className={styles.product}>
         <div className={styles.window}>
           <div className={styles.windowHead}>
@@ -132,6 +132,7 @@ function ControlsLedger() {
   return (
     <section id="controls" className={styles.controls} aria-labelledby="features">
       <h3 id="features" className={styles.controlsHeading}>{t("entry.controlsHeading")}</h3>
+      <p id="security" className="t-body mb-4">{t("entry.controlsBody")}</p>
       <dl>
         {controls.map(({ id, icon: Icon, title, body, field }) => (
           <div key={field} id={id} className={styles.controlRow}>
@@ -160,7 +161,7 @@ export function PlatformStory() {
         <div className={styles.intro}>
           <div>
             <p className={styles.productName}><Braces size={16} aria-hidden="true" /> OpenLegion Platform</p>
-            <h2 id="platform-title" className={styles.title}>{t("platformHeading")}</h2>
+            <h2 id="platform-title" className={styles.title}>{t("securePlatformHeading")}</h2>
           </div>
           <div className={styles.introText}>
             <p>{t("platformBody")}</p>
