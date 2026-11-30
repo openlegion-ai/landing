@@ -22,6 +22,7 @@ export function ProductActions({ location }: { location: "hero" | "close" }) {
 
 export function Hero() {
   const t = useTranslations("entry");
+  const labels = useTranslations();
   const locale = useLocale();
   return (
     <section id="hero" className={styles.hero} aria-labelledby="hero-title">
@@ -33,11 +34,13 @@ export function Hero() {
         </div>
         <TeamRelay
           name={t("relay")}
-          artifact={{ title: t("briefTitle"), href: `/${locale}/app#research` }}
+          app={t("exampleLabel")}
+          platform={labels("platformPage.name")}
+          artifactHref={`/${locale}/app#research`}
           stages={[
-            { label: t("assign"), line: t("assignmentLine") },
-            { label: t("research"), line: t("researchLine") },
-            { label: t("deliver"), line: t("deliveryLine") },
+            { label: t("assign"), caption: labels("teamWork.assignment"), line: t("prompt") },
+            { label: t("research"), caption: t("assistant"), line: t("researchLine") },
+            { label: t("deliver"), caption: "notes.md", line: t("briefTitle") },
           ]}
           playback={{ pause: t("pause"), play: t("play"), replay: t("replay") }}
         />
