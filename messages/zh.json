@@ -1859,8 +1859,8 @@
     "goLiveLink": "了解如何将平台项目上线"
   },
   "entry": {
-    "title": "把工作交给 AI 团队，也让客户在你的产品中用上 AI 智能体",
-    "lede": "在 OpenLegion App 中，你可以把工作交给一支由 AI 员工组成的团队。通过 OpenLegion Platform，你也可以让客户直接在你的软件中使用智能体，由你决定智能体能调用哪些工具、拥有哪些权限。",
+    "title": "一句指令，让 AI 团队开工",
+    "lede": "在 OpenLegion App 里，把销售准备、调研和每周的例行工作交给 AI 员工。用 OpenLegion Platform 把智能体集成到你的软件中，让客户直接使用。工具和权限由你设定。",
     "quickstart": "阅读开发者快速入门指南",
     "seeApp": "了解团队应用",
     "navApp": "团队应用",
@@ -1902,7 +1902,8 @@
     "deliveryLine": "对比简报已完成，等你审阅。",
     "pause": "暂停动画",
     "play": "播放动画",
-    "replay": "重播动画"
+    "replay": "重播动画",
+    "orderQuestion": "订单 A-1001 到哪儿了？"
   },
   "teamApp": {
     "metaTitle": "把调研和定期工作交给 AI 员工｜OpenLegion App",
@@ -1977,5 +1978,20 @@
     "setup3": "在产品中展示智能体聊天界面，通过执行回执或带签名的 Webhook 跟踪工作进展。",
     "productionHeading": "从测试项目迁移到生产环境",
     "productionBody": "文档向所有人开放。托管测试需要平台访问权限。连接器、Webhook、模板、支出上限和测试运行通过上线检查后，所有者或管理员即可申请审核。"
+  },
+  "workspace": {
+    "team": "你的团队",
+    "salesRole": "会前准备",
+    "opsRole": "周报",
+    "researchRole": "调研员",
+    "priceUnit": "每席每月",
+    "previous": "上周",
+    "current": "本周",
+    "salesFinding": "里斯本新办公室",
+    "salesQuestion": "里斯本团队打算怎么安排新人入职？",
+    "callQuestion": "通话时问问",
+    "researchFinding": "离线编辑",
+    "researchNote": "团队重新联网后，改动会自动同步。",
+    "researchGap": "需要联网才能编辑。"
   }
 }

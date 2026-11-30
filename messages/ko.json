@@ -1859,8 +1859,8 @@
     "goLiveLink": "Platform 프로덕션 전환 가이드"
   },
   "entry": {
-    "title": "AI 팀에 업무를 맡기고, 제품에도 AI 에이전트를 탑재하세요",
-    "lede": "OpenLegion App에서는 AI 직원으로 구성된 팀에 업무를 맡길 수 있습니다. OpenLegion Platform을 이용하면 고객이 우리 제품 안에서 AI 에이전트를 사용할 수 있습니다. 에이전트에 연결할 도구와 허용할 작업은 직접 정할 수 있습니다.",
+    "title": "지시 한마디면 AI 팀이 일을 시작합니다",
+    "lede": "OpenLegion App에서 영업 준비와 조사, 매주 반복되는 업무를 AI 직원에게 맡기세요. OpenLegion Platform으로 고객이 쓸 AI 에이전트를 자사 제품에 추가하고, 도구와 권한도 직접 설정하세요.",
     "quickstart": "개발자용 빠른 시작 가이드 읽기",
     "seeApp": "팀용 앱 살펴보기",
     "navApp": "팀용 앱",
@@ -1902,7 +1902,8 @@
     "deliveryLine": "완성된 비교 보고서를 검토할 수 있습니다.",
     "pause": "애니메이션 일시 정지",
     "play": "애니메이션 재생",
-    "replay": "애니메이션 다시 재생"
+    "replay": "애니메이션 다시 재생",
+    "orderQuestion": "주문 A-1001은 지금 어디쯤 왔나요?"
   },
   "teamApp": {
     "metaTitle": "조사와 정기 업무를 맡길 AI 직원 | OpenLegion App",
@@ -1977,5 +1978,20 @@
     "setup3": "제품 내에 에이전트 채팅 화면을 표시하고, 실행 기록이나 서명된 웹훅으로 작업 진행 상황을 추적합니다.",
     "productionHeading": "테스트 프로젝트에서 운영 환경으로 전환하기",
     "productionBody": "문서는 누구나 읽을 수 있습니다. 호스팅된 환경에서 테스트하려면 플랫폼 접근 권한이 필요합니다. 커넥터, 웹훅, 템플릿, 지출 한도와 테스트 실행을 확인한 후 소유자나 관리자가 운영 전환 심사를 요청할 수 있습니다."
+  },
+  "workspace": {
+    "team": "우리 팀",
+    "salesRole": "미팅 준비",
+    "opsRole": "주간 보고서",
+    "researchRole": "리서처",
+    "priceUnit": "1인당 월 요금",
+    "previous": "지난주",
+    "current": "이번 주",
+    "salesFinding": "리스본 신규 사무실",
+    "salesQuestion": "리스본 팀은 신입 직원 온보딩을 어떻게 진행할 예정인가요?",
+    "callQuestion": "통화 때 물어보기",
+    "researchFinding": "오프라인 편집",
+    "researchNote": "팀이 다시 온라인 상태가 되면 변경 사항이 동기화됩니다.",
+    "researchGap": "편집하려면 인터넷 연결이 필요합니다."
   }
 }

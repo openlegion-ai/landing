@@ -49,11 +49,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 // These are individual examples from the recorded walkthrough.
 const controls = [
   {
-    title: "scheduleTitle", body: "scheduleBody", alt: "scheduleAlt",
+    id: "schedule", title: "scheduleTitle", body: "scheduleBody", alt: "scheduleAlt",
     file: "weekly-schedule.webp", width: 700, height: 506, icon: CalendarClock,
   },
   {
-    title: "approvalTitle", body: "approvalBody", alt: "approvalAlt",
+    id: "approval", title: "approvalTitle", body: "approvalBody", alt: "approvalAlt",
     file: "email-approval.webp", width: 724, height: 437, icon: ShieldCheck,
   },
 ] as const;
@@ -161,8 +161,8 @@ export default async function TeamAppPage({ params }: PageProps) {
         </section>
 
         <div className={`wrap ${styles.controls}`}>
-          {controls.map(({ title, body, alt, file, width, height, icon: Icon }) => (
-            <section key={title} className={styles.control} aria-labelledby={title}>
+          {controls.map(({ id, title, body, alt, file, width, height, icon: Icon }) => (
+            <section key={id} id={id} className={styles.control} aria-labelledby={title}>
               <Icon className={styles.controlIcon} aria-hidden="true" />
               <h2 id={title} className="t-h2">{t(title)}</h2>
               <p className="t-body">{t(body)}</p>

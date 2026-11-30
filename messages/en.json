@@ -1859,8 +1859,8 @@
     "goLiveLink": "Going live with the Platform"
   },
   "entry": {
-    "title": "Run an AI team. Build one into your product.",
-    "lede": "Give a job to a team of AI employees in the OpenLegion App. Or use OpenLegion Platform to give customers agents inside your own software, with your tools and permissions.",
+    "title": "One prompt. An AI team at work.",
+    "lede": "Give AI employees your sales prep, research and weekly operations in the OpenLegion App. With OpenLegion Platform, give customers agents inside your own software, with your tools and permissions.",
     "quickstart": "Read the developer quickstart",
     "seeApp": "Explore the team app",
     "navApp": "Team app",
@@ -1902,7 +1902,8 @@
     "deliveryLine": "A comparison brief is ready for review.",
     "pause": "Pause animation",
     "play": "Play animation",
-    "replay": "Replay animation"
+    "replay": "Replay animation",
+    "orderQuestion": "Where is order A-1001?"
   },
   "teamApp": {
     "metaTitle": "AI Employees for Research and Recurring Work | OpenLegion App",
@@ -1977,5 +1978,20 @@
     "setup3": "Render agent chat in your product and use receipts or signed webhooks to follow the work.",
     "productionHeading": "Move from a test project to production.",
     "productionBody": "The docs are public. Hosted testing requires Platform access. After the connector, webhook, template, spending cap and test run pass the live checks, an owner or admin can request review."
+  },
+  "workspace": {
+    "team": "Your team",
+    "salesRole": "Meeting prep",
+    "opsRole": "Weekly report",
+    "researchRole": "Researcher",
+    "priceUnit": "per seat / month",
+    "previous": "Last week",
+    "current": "This week",
+    "salesFinding": "New office in Lisbon",
+    "salesQuestion": "How will the Lisbon team handle onboarding?",
+    "callQuestion": "Ask on the call",
+    "researchFinding": "Offline editing",
+    "researchNote": "Syncs changes when the team reconnects.",
+    "researchGap": "Requires a connection to edit."
   }
 }

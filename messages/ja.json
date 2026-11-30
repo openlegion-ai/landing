@@ -1859,8 +1859,8 @@
     "goLiveLink": "Platform で本番利用を開始する手順"
   },
   "entry": {
-    "title": "業務をAIチームに任せる。自社製品にも組み込める。",
-    "lede": "OpenLegion Appでは、AIスタッフのチームに仕事を依頼できます。OpenLegion Platformなら、顧客が自社製品の中でAIエージェントを使えるようになります。エージェントが使うツールも、その権限も自社で設定できます。",
+    "title": "ひとつの指示で、AIチームが動き出す。",
+    "lede": "OpenLegion Appでは、商談の準備や調査、毎週の定例業務をAIスタッフに任せられます。OpenLegion Platformなら、顧客が使えるAIエージェントを自社製品に組み込み、ツールや権限も自社で設定できます。",
     "quickstart": "開発者向けクイックスタートを読む",
     "seeApp": "チーム向けアプリを見る",
     "navApp": "チーム向けアプリ",
@@ -1902,7 +1902,8 @@
     "deliveryLine": "比較レポートが届き、内容を確認できます。",
     "pause": "アニメーションを一時停止",
     "play": "アニメーションを再生",
-    "replay": "アニメーションを最初から再生"
+    "replay": "アニメーションを最初から再生",
+    "orderQuestion": "注文番号A-1001の商品は今どこですか？"
   },
   "teamApp": {
     "metaTitle": "調査や定期業務を任せられるAIスタッフ｜OpenLegion App",
@@ -1977,5 +1978,20 @@
     "setup3": "製品内にエージェントとのチャット画面を表示し、実行記録や署名付きWebhookで作業状況を追跡します。",
     "productionHeading": "テストプロジェクトから本番環境へ",
     "productionBody": "ドキュメントは公開されています。ホスト環境でのテストにはプラットフォームへのアクセス権が必要です。コネクター、Webhook、テンプレート、支出上限、テスト実行の確認後、オーナーまたは管理者が本番移行の審査を申請できます。"
+  },
+  "workspace": {
+    "team": "あなたのチーム",
+    "salesRole": "商談準備",
+    "opsRole": "週次レポート",
+    "researchRole": "リサーチャー",
+    "priceUnit": "1席あたりの月額",
+    "previous": "先週",
+    "current": "今週",
+    "salesFinding": "リスボンの新オフィス",
+    "salesQuestion": "リスボンのチームは新入社員をどう受け入れる予定ですか？",
+    "callQuestion": "商談で聞く",
+    "researchFinding": "オフライン編集",
+    "researchNote": "チームがオンラインに戻ると、変更内容が同期されます。",
+    "researchGap": "編集にはインターネット接続が必要です。"
   }
 }

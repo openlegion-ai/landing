@@ -1859,8 +1859,8 @@
     "goLiveLink": "Cómo pasar a producción con la plataforma"
   },
   "entry": {
-    "title": "Dirige un equipo de IA o integra uno en tu producto.",
-    "lede": "Encarga una tarea a tu equipo de empleados de IA en OpenLegion App. Con OpenLegion Platform también puedes ofrecer agentes a tus clientes dentro de tu propio software, con las herramientas y los permisos que tú definas.",
+    "title": "Una instrucción y tu equipo de IA se pone en marcha.",
+    "lede": "En OpenLegion App, tu equipo de IA prepara tus reuniones comerciales, investiga y se encarga de tus tareas semanales. Con OpenLegion Platform, ofrece a tus clientes agentes integrados en tu software, con tus herramientas y permisos.",
     "quickstart": "Leer la guía de inicio rápido para desarrolladores",
     "seeApp": "Explorar la app para equipos",
     "navApp": "App para equipos",
@@ -1902,7 +1902,8 @@
     "deliveryLine": "Ya puedes revisar el informe comparativo.",
     "pause": "Pausar la animación",
     "play": "Reproducir la animación",
-    "replay": "Volver a reproducir la animación"
+    "replay": "Volver a reproducir la animación",
+    "orderQuestion": "¿Dónde está el pedido A-1001?"
   },
   "teamApp": {
     "metaTitle": "Empleados de IA para investigar y realizar tareas recurrentes | OpenLegion App",
@@ -1977,5 +1978,20 @@
     "setup3": "Integra el chat del agente en tu producto y sigue su trabajo mediante los recibos o los webhooks firmados.",
     "productionHeading": "Pasa del proyecto de prueba a producción.",
     "productionBody": "La documentación es pública. Las pruebas alojadas requieren acceso a la plataforma. Tras verificar el conector, el webhook, la plantilla, el límite de gasto y la ejecución de prueba, un propietario o administrador puede solicitar la revisión."
+  },
+  "workspace": {
+    "team": "Tu equipo",
+    "salesRole": "Preparación de reuniones",
+    "opsRole": "Informe semanal",
+    "researchRole": "Investigador",
+    "priceUnit": "por usuario al mes",
+    "previous": "Semana pasada",
+    "current": "Esta semana",
+    "salesFinding": "Nueva oficina en Lisboa",
+    "salesQuestion": "¿Cómo gestionará el equipo de Lisboa el proceso de incorporación?",
+    "callQuestion": "Preguntar en la llamada",
+    "researchFinding": "Edición sin conexión",
+    "researchNote": "Sincroniza los cambios cuando el equipo vuelve a conectarse.",
+    "researchGap": "Requiere conexión para editar."
   }
 }

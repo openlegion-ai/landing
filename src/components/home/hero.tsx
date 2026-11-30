@@ -1,6 +1,7 @@
 import { ArrowUpRight, Braces } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { NextIntlClientProvider, useLocale, useMessages, useTranslations } from "next-intl";
 import { CtaLink } from "@/components/site/cta-link";
+import { pickMessages } from "@/i18n/pick-messages";
 import { TeamRelay } from "./team-relay";
 import styles from "./home.module.css";
 
@@ -20,30 +21,43 @@ export function ProductActions({ location }: { location: "hero" | "close" }) {
   );
 }
 
+// Only the two interactive examples need these messages in the browser.
+const sceneMessages = [
+  "workspace", "teamWork", "entry.delivered", "entry.quickstart", "entry.orderQuestion",
+  "home.demo.app", "home.parties.cust.label", "trustPage.api.3.title",
+];
+
 export function Hero() {
-  const t = useTranslations("entry");
-  const labels = useTranslations();
+  const t = useTranslations();
   const locale = useLocale();
+  const title = t("entry.title");
+  const sentences = Array.from(new Intl.Segmenter(locale, { granularity: "sentence" }).segment(title));
+  const messages = pickMessages(useMessages(), sceneMessages);
   return (
     <section id="hero" className={styles.hero} aria-labelledby="hero-title">
       <div className={`wrap ${styles.spread}`}>
-        <div className={styles.copy}>
-          <h1 id="hero-title" className={styles.title}>{t("title")}</h1>
-          <p className={styles.intro}>{t("lede")}</p>
-          <ProductActions location="hero" />
+        <div className={styles.opening}>
+          <h1 id="hero-title" className={styles.title}>
+            {sentences.map(({ index, segment }) => <span key={index}>{segment}</span>)}
+          </h1>
+          <div className={styles.copy}>
+            <p className={styles.intro}>{t("entry.lede")}</p>
+            <ProductActions location="hero" />
+          </div>
         </div>
-        <TeamRelay
-          name={t("relay")}
-          app={t("exampleLabel")}
-          platform={labels("platformPage.name")}
-          artifactHref={`/${locale}/app#research`}
-          stages={[
-            { label: t("assign"), caption: labels("teamWork.assignment"), line: t("prompt") },
-            { label: t("research"), caption: t("assistant"), line: t("researchLine") },
-            { label: t("deliver"), caption: "notes.md", line: t("briefTitle") },
-          ]}
-          playback={{ pause: t("pause"), play: t("play"), replay: t("replay") }}
-        />
+        <div className={styles.stage}>
+          <NextIntlClientProvider messages={messages}>
+            <TeamRelay
+              name={t("teamWork.example")}
+              products={{ app: t("entry.exampleLabel"), platform: t("platformPage.name") }}
+              stages={{
+                app: [t("entry.assign"), t("entry.research"), t("entry.deliver")],
+                platform: [t("home.demo.steps.0"), t("home.demo.steps.1"), t("home.stack.vis.returns")],
+              }}
+              playback={{ pause: t("entry.pause"), play: t("entry.play"), replay: t("entry.replay") }}
+            />
+          </NextIntlClientProvider>
+        </div>
       </div>
     </section>
   );

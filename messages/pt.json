@@ -1859,8 +1859,8 @@
     "goLiveLink": "Como entrar em produção com a plataforma"
   },
   "entry": {
-    "title": "Trabalhe com uma equipe de IA ou integre uma ao seu produto.",
-    "lede": "Delegue uma tarefa à sua equipe de colaboradores de IA no OpenLegion App. Com o OpenLegion Platform, você também pode oferecer agentes aos clientes dentro do seu próprio software, com as ferramentas e permissões que você definir.",
+    "title": "Um comando e sua equipe de IA entra em ação.",
+    "lede": "No OpenLegion App, sua equipe de IA prepara reuniões de vendas, faz pesquisas e cuida das tarefas da semana. Com o OpenLegion Platform, ofereça aos seus clientes agentes integrados ao seu software, com suas ferramentas e permissões.",
     "quickstart": "Ler o guia de início rápido para desenvolvedores",
     "seeApp": "Explorar o app para equipes",
     "navApp": "App para equipes",
@@ -1902,7 +1902,8 @@
     "deliveryLine": "O comparativo está pronto para sua revisão.",
     "pause": "Pausar animação",
     "play": "Reproduzir animação",
-    "replay": "Repetir animação"
+    "replay": "Repetir animação",
+    "orderQuestion": "Onde está o pedido A-1001?"
   },
   "teamApp": {
     "metaTitle": "Colaboradores de IA para pesquisas e tarefas recorrentes | OpenLegion App",
@@ -1977,5 +1978,20 @@
     "setup3": "Inclua o chat com o agente no seu produto e acompanhe o trabalho pelos recibos ou webhooks assinados.",
     "productionHeading": "Passe do projeto de teste para a produção.",
     "productionBody": "A documentação é pública. Os testes hospedados exigem acesso à plataforma. Depois de verificar o conector, o webhook, o modelo, o limite de gastos e a execução de teste, um proprietário ou administrador pode solicitar a revisão."
+  },
+  "workspace": {
+    "team": "Sua equipe",
+    "salesRole": "Preparo de reuniões",
+    "opsRole": "Relatório semanal",
+    "researchRole": "Pesquisador",
+    "priceUnit": "por usuário por mês",
+    "previous": "Semana passada",
+    "current": "Esta semana",
+    "salesFinding": "Novo escritório em Lisboa",
+    "salesQuestion": "Como a equipe de Lisboa vai cuidar da integração?",
+    "callQuestion": "Perguntar na chamada",
+    "researchFinding": "Edição offline",
+    "researchNote": "Sincroniza as alterações quando a equipe volta a ficar online.",
+    "researchGap": "É preciso estar online para editar."
   }
 }

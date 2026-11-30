@@ -1859,8 +1859,8 @@
     "goLiveLink": "了解如何將平台專案正式上線"
   },
   "entry": {
-    "title": "把工作交給 AI 團隊，也讓客戶在您的產品中使用 AI 代理",
-    "lede": "在 OpenLegion App 中，您可以把工作交給一群 AI 員工。也可以透過 OpenLegion Platform，讓客戶直接在您的軟體中使用 AI 代理，由您決定代理可以使用哪些工具、擁有哪些權限。",
+    "title": "一句指令，AI 團隊就開工",
+    "lede": "在 OpenLegion App 裡，把業務拜訪準備、研究和每週例行作業交給 AI 員工。透過 OpenLegion Platform，讓客戶直接在您的軟體裡使用 AI 代理。工具與權限由您設定。",
     "quickstart": "閱讀開發人員快速入門指南",
     "seeApp": "瞭解團隊應用程式",
     "navApp": "團隊應用程式",
@@ -1902,7 +1902,8 @@
     "deliveryLine": "比較摘要已完成，可以審閱了。",
     "pause": "暫停動畫",
     "play": "播放動畫",
-    "replay": "重播動畫"
+    "replay": "重播動畫",
+    "orderQuestion": "訂單 A-1001 送到哪裡了？"
   },
   "teamApp": {
     "metaTitle": "把研究與例行工作交給 AI 員工｜OpenLegion App",
@@ -1977,5 +1978,20 @@
     "setup3": "在產品中顯示與 AI 代理對話的介面，透過執行紀錄或附有簽章的 Webhook 追蹤工作進度。",
     "productionHeading": "從測試專案移至正式環境",
     "productionBody": "文件公開供所有人閱讀。託管測試需要平台存取權。連接器、Webhook、範本、支出上限與測試執行通過上線檢查後，擁有者或管理員即可申請審核。"
+  },
+  "workspace": {
+    "team": "您的團隊",
+    "salesRole": "會前準備",
+    "opsRole": "週報",
+    "researchRole": "研究員",
+    "priceUnit": "每席每月",
+    "previous": "上週",
+    "current": "本週",
+    "salesFinding": "里斯本新辦公室",
+    "salesQuestion": "里斯本團隊打算怎麼安排新人到職？",
+    "callQuestion": "通話時詢問",
+    "researchFinding": "離線編輯",
+    "researchNote": "團隊重新連線後，修改內容就會自動同步。",
+    "researchGap": "需要連上網路才能編輯。"
   }
 }

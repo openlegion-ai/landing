@@ -1859,8 +1859,8 @@
     "goLiveLink": "Passer en production avec la plateforme"
   },
   "entry": {
-    "title": "Pilotez une équipe d’agents IA ou intégrez-en une à votre produit.",
-    "lede": "Dans OpenLegion App, confiez une mission à votre équipe de collaborateurs IA. Avec OpenLegion Platform, vos clients peuvent aussi utiliser des agents directement dans votre logiciel, avec les outils et les droits que vous définissez.",
+    "title": "Une consigne, et votre équipe IA se met au travail.",
+    "lede": "Dans OpenLegion App, votre équipe IA prépare vos rendez-vous commerciaux, mène vos recherches et gère vos tâches hebdomadaires. Avec OpenLegion Platform, proposez à vos clients des agents intégrés à votre logiciel, avec vos outils et vos règles d’accès.",
     "quickstart": "Lire le guide de démarrage rapide pour les développeurs",
     "seeApp": "Découvrir l’appli pour les équipes",
     "navApp": "Appli pour les équipes",
@@ -1902,7 +1902,8 @@
     "deliveryLine": "Vous pouvez maintenant relire le comparatif.",
     "pause": "Mettre l’animation en pause",
     "play": "Lire l’animation",
-    "replay": "Rejouer l’animation"
+    "replay": "Rejouer l’animation",
+    "orderQuestion": "Où en est la commande A-1001 ?"
   },
   "teamApp": {
     "metaTitle": "Des collaborateurs IA pour vos recherches et vos tâches récurrentes | OpenLegion App",
@@ -1977,5 +1978,20 @@
     "setup3": "Intégrez le chat avec l’agent à votre produit et suivez son travail à l’aide des reçus ou des webhooks signés.",
     "productionHeading": "Passez du projet de test à la production.",
     "productionBody": "La documentation est publique. Les tests hébergés nécessitent un accès à la plateforme. Après vérification du connecteur, du webhook, du modèle, du plafond de dépenses et de l’exécution de test, un propriétaire ou administrateur peut demander la validation."
+  },
+  "workspace": {
+    "team": "Votre équipe",
+    "salesRole": "Préparation de réunion",
+    "opsRole": "Rapport hebdomadaire",
+    "researchRole": "Chargé de recherche",
+    "priceUnit": "par utilisateur et par mois",
+    "previous": "Semaine dernière",
+    "current": "Cette semaine",
+    "salesFinding": "Nouveau bureau à Lisbonne",
+    "salesQuestion": "Comment l’équipe de Lisbonne compte-t-elle gérer l’intégration ?",
+    "callQuestion": "À demander pendant l’appel",
+    "researchFinding": "Édition hors ligne",
+    "researchNote": "Synchronise les modifications dès que l’équipe se reconnecte.",
+    "researchGap": "La modification nécessite une connexion."
   }
 }

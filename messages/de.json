@@ -1859,8 +1859,8 @@
     "goLiveLink": "Mit der Plattform in den Livebetrieb gehen"
   },
   "entry": {
-    "title": "Arbeite mit einem KI-Team oder integriere eines in dein Produkt.",
-    "lede": "Gib deinem Team aus KI-Mitarbeitern in der OpenLegion App einen Auftrag. Mit OpenLegion Platform kannst du deinen Kunden KI-Agenten direkt in deiner Software anbieten. Du bestimmst, welche Tools und Berechtigungen die Agenten haben.",
+    "title": "Ein Prompt und dein KI-Team legt los.",
+    "lede": "In der OpenLegion App bereitet dein KI-Team Verkaufsgespräche vor, recherchiert und erledigt deine wöchentlichen Aufgaben. Mit OpenLegion Platform bietest du deinen Kunden Agenten direkt in deiner Software an. Du bestimmst die Tools und Berechtigungen.",
     "quickstart": "Quickstart für Entwickler lesen",
     "seeApp": "Team-App entdecken",
     "navApp": "Team-App",
@@ -1902,7 +1902,8 @@
     "deliveryLine": "Der Vergleich liegt zur Prüfung bereit.",
     "pause": "Animation pausieren",
     "play": "Animation abspielen",
-    "replay": "Animation erneut abspielen"
+    "replay": "Animation erneut abspielen",
+    "orderQuestion": "Wo ist die Bestellung A-1001?"
   },
   "teamApp": {
     "metaTitle": "KI-Mitarbeiter für Recherchen und wiederkehrende Aufgaben | OpenLegion App",
@@ -1977,5 +1978,20 @@
     "setup3": "Binde den Chat mit dem Agenten in dein Produkt ein. Anhand von Belegen oder signierten Webhooks kannst du die Arbeit des Agenten verfolgen.",
     "productionHeading": "Vom Testprojekt in den Produktivbetrieb.",
     "productionBody": "Die Dokumentation ist öffentlich. Für gehostete Tests brauchst du Platform-Zugang. Sind Connector, Webhook, Vorlage, Ausgabenlimit und Testlauf geprüft, kann ein Inhaber oder Admin die Freigabe beantragen."
+  },
+  "workspace": {
+    "team": "Dein Team",
+    "salesRole": "Gesprächsvorbereitung",
+    "opsRole": "Wochenbericht",
+    "researchRole": "Rechercheagent",
+    "priceUnit": "pro Nutzer und Monat",
+    "previous": "Letzte Woche",
+    "current": "Diese Woche",
+    "salesFinding": "Neues Büro in Lissabon",
+    "salesQuestion": "Wie will das Team in Lissabon das Onboarding gestalten?",
+    "callQuestion": "Im Gespräch fragen",
+    "researchFinding": "Offline bearbeiten",
+    "researchNote": "Synchronisiert Änderungen, sobald das Team wieder online ist.",
+    "researchGap": "Zum Bearbeiten ist eine Internetverbindung erforderlich."
   }
 }

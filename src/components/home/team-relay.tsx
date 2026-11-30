@@ -1,14 +1,15 @@
 "use client";
 
-import { Activity, ArrowUpRight, FileCheck2, MessageSquare, Pause, Play, RotateCcw, ScanSearch } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { CtaLink } from "@/components/site/cta-link";
-import { RelayField } from "./relay-field";
+import { Braces, Check, Layers2, Pause, Play, RotateCcw } from "lucide-react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { EmbedScene } from "./embed-scene";
+import { WorkspaceScene } from "./workspace-scene";
 import styles from "./team-relay.module.css";
 
-const icons = [MessageSquare, ScanSearch, FileCheck2];
-const durations = [3400, 3800, 1600];
+const durations = [3500, 4600, 1800];
 const motionQuery = "(prefers-reduced-motion: no-preference)";
+const products = ["app", "platform"] as const;
+type Product = typeof products[number];
 
 function listenToMotion(notify: () => void) {
   const query = window.matchMedia(motionQuery);
@@ -18,16 +19,16 @@ function listenToMotion(notify: () => void) {
 
 type RelayProps = {
   name: string;
-  app: string;
-  platform: string;
-  artifactHref: string;
-  stages: { label: string; caption: string; line: string }[];
+  products: Record<Product, string>;
+  stages: Record<Product, [string, string, string]>;
   playback: { pause: string; play: string; replay: string };
 };
 
-export function TeamRelay({ name, app, platform, artifactHref, stages, playback }: RelayProps) {
+export function TeamRelay({ name, products: names, stages, playback }: RelayProps) {
+  const id = useId();
   const frame = useRef<HTMLElement>(null);
-  const clock = useRef({ stage: -1, remaining: 0 });
+  const clock = useRef({ product: "app" as Product, stage: 0, remaining: durations[0] });
+  const [product, setProduct] = useState<Product>("app");
   const [visible, setVisible] = useState(false);
   const [stage, setStage] = useState(0);
   const [ended, setEnded] = useState(false);
@@ -36,7 +37,7 @@ export function TeamRelay({ name, app, platform, artifactHref, stages, playback 
   const playing = (requested ?? motion) && !ended;
   const running = visible && playing;
   const PlaybackIcon = ended ? RotateCcw : playing ? Pause : Play;
-  const last = stages.length - 1;
+  const last = durations.length - 1;
 
   useEffect(() => {
     if (!frame.current) return;
@@ -55,7 +56,19 @@ export function TeamRelay({ name, app, platform, artifactHref, stages, playback 
   }, []);
 
   useEffect(() => {
-    if (clock.current.stage !== stage) clock.current = { stage, remaining: durations[stage] };
+    const onHashChange = () => {
+      if (/^#(?:department|workflow)-(?:sales|ops|research)$/.test(window.location.hash)) {
+        setProduct("app");
+      }
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  useEffect(() => {
+    if (clock.current.stage !== stage || clock.current.product !== product) {
+      clock.current = { product, stage, remaining: durations[stage] };
+    }
     if (!running) return;
     const active = clock.current;
     const start = performance.now();
@@ -67,7 +80,13 @@ export function TeamRelay({ name, app, platform, artifactHref, stages, playback 
       window.clearTimeout(timer);
       active.remaining = Math.max(0, active.remaining - (performance.now() - start));
     };
-  }, [last, running, stage]);
+  }, [last, product, running, stage]);
+
+  function changeProduct(next: Product) {
+    setProduct(next);
+    setStage(0);
+    setEnded(false);
+  }
 
   function togglePlayback() {
     if (ended) {
@@ -84,45 +103,39 @@ export function TeamRelay({ name, app, platform, artifactHref, stages, playback 
   }
 
   return (
-    <figure ref={frame} className={styles.relay} data-stage={stage} data-running={running} aria-label={name}>
+    <figure ref={frame} className={styles.relay} data-stage={stage} data-running={running} data-product={product} aria-label={name}>
       <figcaption className={styles.header}>
-        <span className={styles.app}><Activity className={styles.mark} size={18} aria-hidden="true" />{app}</span>
+        <fieldset className={styles.products} aria-label={name}>
+          {products.map((key) => {
+            const Icon = key === "app" ? Layers2 : Braces;
+            return (
+              <label key={key}>
+                <input type="radio" name={`${id}-product`} value={key} checked={product === key}
+                  onChange={() => changeProduct(key)} aria-controls={`${id}-${key}`} />
+                <span><Icon size={16} aria-hidden="true" />{names[key]}</span>
+              </label>
+            );
+          })}
+        </fieldset>
         <span className={styles.example}>{name}</span>
         <button type="button" className={styles.playback} onClick={togglePlayback}
           aria-label={ended ? playback.replay : playing ? playback.pause : playback.play}>
           <PlaybackIcon aria-hidden="true" size={15} />
         </button>
       </figcaption>
-      <div className={styles.diagram}>
-        <RelayField moving={running && motion} />
-        <span className={styles.engineName}>{platform}</span>
+      <div id={`${id}-app`} className={styles.appPanel}>
+        <WorkspaceScene stage={product === "app" ? stage : 0} running={product === "app" && running && motion} />
       </div>
-      <div className={styles.controls} role="group" aria-label={name}>
-        {stages.map(({ label }, index) => (
-          <button type="button" key={label} aria-pressed={stage === index}
-            data-past={index < stage} onClick={() => selectStage(index)}>
-            <i className={styles.tick} aria-hidden="true" />{label}
+      <div id={`${id}-platform`} className={styles.platformPanel}>
+        <EmbedScene stage={product === "platform" ? stage : 0} running={product === "platform" && running && motion} />
+      </div>
+      <div className={styles.steps} role="group" aria-label={names[product]}>
+        {stages[product].map((label, index) => (
+          <button type="button" key={label} aria-pressed={stage === index} data-past={index < stage}
+            onClick={() => selectStage(index)}>
+            <span className={styles.stepMark} aria-hidden="true">{index < stage && <Check size={11} />}</span>{label}
           </button>
         ))}
-      </div>
-      <div className={styles.readout}>
-        {stages.map(({ label, caption, line }, index) => {
-          const Icon = icons[index];
-          const delivered = index === last;
-          return (
-            <div key={label} className={styles.row} data-active={stage === index}
-              aria-hidden={stage === index ? undefined : true} inert={stage !== index}>
-              <span className={styles.statusIcon}><Icon size={18} aria-hidden="true" /></span>
-              <div className={styles.content}>
-                <small>{delivered ? <bdi dir="ltr">{caption}</bdi> : caption}</small>
-                {delivered
-                  ? <CtaLink href={artifactHref} product="app" destination="walkthrough" location="hero_delivered_file"
-                      className={styles.file}>{line}<ArrowUpRight size={17} aria-hidden="true" /></CtaLink>
-                  : <p>{line}</p>}
-              </div>
-            </div>
-          );
-        })}
       </div>
     </figure>
   );

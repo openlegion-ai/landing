@@ -1,3 +1,4 @@
+import { pickMessages } from "@/i18n/pick-messages";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
@@ -110,23 +111,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 /** Send only the messages needed by interactive navigation and consent controls. */
 const CLIENT_MESSAGE_PATHS = ["common", "consent", "nav", "site", "entry.navApp", "entry.navPlatform", "entry.partnerPricing"];
-
-type Messages = Record<string, unknown>;
-function pickMessages(all: Messages, paths: string[]): Messages {
-  const out: Messages = {};
-  for (const path of paths) {
-    const keys = path.split(".");
-    let src: unknown = all;
-    for (const k of keys) src = src && typeof src === "object" ? (src as Messages)[k] : undefined;
-    if (src === undefined) continue;
-    let dst = out;
-    keys.slice(0, -1).forEach((k) => {
-      dst = (dst[k] ??= {}) as Messages;
-    });
-    dst[keys[keys.length - 1]] = src;
-  }
-  return out;
-}
 
 export default async function LocaleLayout({
   children,
