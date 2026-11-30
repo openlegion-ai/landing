@@ -27,6 +27,9 @@ const BUILDER_GUIDES = new Set([
   "/comparison/pydantic-ai", "/comparison/google-adk", "/comparison/autogen",
 ]);
 const APP_COMPARISONS = new Set(["/comparison/openclaw", "/openclaw-alternative"]);
+const LEGACY_RUNTIME_ARTICLES = new Set([
+  "/learn/build-ai-agent", "/comparison/flowise", "/comparison/litellm",
+]);
 
 interface ContentPageProps {
   page: ContentPageData;
@@ -160,6 +163,14 @@ export function ContentPage({ page, locale }: ContentPageProps) {
               {t("updatedPrefix")}{formatDate(lastUpdated)}
             </time>
           </div>
+          {LEGACY_RUNTIME_ARTICLES.has(slug) && (
+            <p role="note" className="t-small mt-4 border-s-2 border-[var(--line-2)] ps-4">
+              {t.rich("legacyRuntimeNote", {
+                platform: (label) => <Link href="/platform" className="link">{label}</Link>,
+                security: (label) => <Link href="/security" className="link">{label}</Link>,
+              })}
+            </p>
+          )}
         </div>
 
         <article className="prose">

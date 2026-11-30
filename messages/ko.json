@@ -66,6 +66,7 @@
     "text": "사이트 이용 현황을 측정하고 마케팅을 개선하기 위해 쿠키를 사용합니다. 쿠키를 허용하거나 거부할 수 있으며, 언제든지 선택을 변경할 수 있습니다."
   },
   "contentPage": {
+    "legacyRuntimeNote": "이 글의 일부 예시는 v1을 비롯한 이전 버전의 OpenLegion을 다룹니다. 현재 사양은 <platform>호스팅형 플랫폼</platform>과 <security>보안 제어</security> 안내에서 확인할 수 있습니다.",
     "breadcrumbAriaLabel": "탐색 경로",
     "breadcrumbComparisons": "비교",
     "breadcrumbHome": "홈",

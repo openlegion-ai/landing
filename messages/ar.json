@@ -66,6 +66,7 @@
     "text": "نستخدم ملفات تعريف الارتباط لقياس كيفية استخدام الموقع وتحسين التسويق لدينا. يمكنك قبولها أو رفضها وتغيير اختيارك في أي وقت."
   },
   "contentPage": {
+    "legacyRuntimeNote": "تعود بعض الأمثلة في هذا المقال إلى إصدارات سابقة من OpenLegion، منها v1. اطّلع على <platform>المنصة المستضافة</platform> و<security>ضوابط الأمان الحالية</security> فيها.",
     "breadcrumbAriaLabel": "مسار التنقل",
     "breadcrumbComparisons": "المقارنات",
     "breadcrumbHome": "الرئيسية",

@@ -66,6 +66,7 @@
     "text": "我们使用 Cookie 来了解网站的使用情况并改进营销。您可以接受或拒绝，并可随时更改您的选择。"
   },
   "contentPage": {
+    "legacyRuntimeNote": "本文的部分示例涉及 OpenLegion 的早期版本，包括 v1。请参阅<platform>托管平台</platform>及其<security>当前的安全控制措施</security>。",
     "breadcrumbAriaLabel": "面包屑导航",
     "breadcrumbComparisons": "方案对比",
     "breadcrumbHome": "首页",

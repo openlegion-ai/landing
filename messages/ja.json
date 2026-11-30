@@ -66,6 +66,7 @@
     "text": "当サイトでは、利用状況の測定とマーケティングの改善のために Cookie を使用しています。同意または拒否を選択でき、選択はいつでも変更できます。"
   },
   "contentPage": {
+    "legacyRuntimeNote": "この記事には、v1 を含む旧バージョンの OpenLegion を扱った例があります。現在の仕様は、<platform>ホスト型プラットフォーム</platform>とその<security>セキュリティ対策</security>をご覧ください。",
     "breadcrumbAriaLabel": "パンくずリスト",
     "breadcrumbComparisons": "比較",
     "breadcrumbHome": "ホーム",

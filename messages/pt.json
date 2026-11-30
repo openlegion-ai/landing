@@ -66,6 +66,7 @@
     "text": "Usamos cookies para medir como o site é utilizado e melhorar nosso marketing. Você pode aceitá-los ou rejeitá-los e alterar sua escolha a qualquer momento."
   },
   "contentPage": {
+    "legacyRuntimeNote": "Alguns exemplos deste artigo se referem a versões anteriores do OpenLegion, incluindo a v1. Consulte a <platform>plataforma hospedada</platform> e seus <security>controles de segurança atuais</security>.",
     "breadcrumbAriaLabel": "Caminho de navegação",
     "breadcrumbComparisons": "Comparações",
     "breadcrumbHome": "Início",
