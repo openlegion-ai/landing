@@ -63,6 +63,11 @@ export function ogLocaleFor(locale: string): string {
   return OG_RENDERABLE_LOCALES.has(locale) ? locale : "en";
 }
 
+/** Use a brand card when the bundled image font cannot render the page's writing system. */
+export function productSharePath(locale: string, product: "home" | "app" | "platform"): string {
+  return OG_RENDERABLE_LOCALES.has(locale) ? `/og/${locale}/${product}.png` : "/product-share.png";
+}
+
 /** OG image path for a given content slug under a locale (locale-clamped). */
 export function ogImagePath(slug: string, locale: string = "en"): string {
   const slugForOg = slug.replace(/^\//, "").replace(/\//g, "-");

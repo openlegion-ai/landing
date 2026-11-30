@@ -6,7 +6,7 @@ description: >-
 slug: /comparison/google-adk
 primary_keyword: openlegion vs google adk
 date_published: 2026-03
-last_updated: 2026-03
+last_updated: 2026-12
 schema_types:
  - FAQPage
 related:
@@ -20,23 +20,23 @@ related:
 
 Google का Agent Development Kit (ADK) एजेंट framework landscape में सबसे architecturally ambitious entry है। ~17,600 GitHub stars, तीन agent types (LLM, Workflow, Custom), और Linux Foundation को 150+ partners के साथ donated A2A (Agent-to-Agent) protocol के साथ, ADK स्वयं को multi-agent systems के लिए interoperability standard के रूप में position करता है। यह Vertex AI Agent Engine Runtime पर natively deploy करता है और Google Cloud services के साथ deeply integrate करता है।
 
-OpenLegion एक security-first [AI एजेंट प्लेटफ़ॉर्म](/learn/ai-agent-platform) है जो cloud ecosystem breadth के बजाय sandboxed task runs, vault में रखे गए credentials, और प्रति-एजेंट बजट controls को प्राथमिकता देता है।
+OpenLegion कोड को अस्थायी सैंडबॉक्स में चलाता है। क्रेडेंशियल मॉडल से बाहर रखें, चुने हुए टूल के लिए मंज़ूरी ज़रूरी करें और हर ग्राहक के खर्च की सीमा तय करें। [AI एजेंट प्लेटफ़ॉर्म](/learn/ai-agent-platform)
 
-यह लिखने के समय public documentation पर आधारित एक direct **OpenLegion बनाम Google ADK** comparison है।
+यह लिखने के समय public documentation पर आधारित एक direct **OpenLegion बनाम Google ADK** comparison है। दूसरे उत्पादों की तुलना मार्च 2026 की समीक्षा पर आधारित है।
 
 <!-- SCHEMA: DefinitionBlock -->
 
 > **OpenLegion और Google ADK में क्या अंतर है?**
-> Google ADK एक event-driven async एजेंट framework है तीन agent types और A2A interoperability protocol के साथ, Google Cloud deployment के लिए optimized। OpenLegion एक security-first एजेंट प्लेटफ़ॉर्म है हर task के लिए एक sandboxed run, vault में रखे गए credentials, प्रति-एजेंट credit budgets, और goal-and-task coordination (goals → tasks → एजेंट्स) के साथ। ADK सबसे broadest एजेंट interoperability प्रदान करता है; OpenLegion सबसे मजबूत production security defaults प्रदान करता है।
+> Google ADK एक event-driven async एजेंट framework है तीन agent types और A2A interoperability protocol के साथ, Google Cloud deployment के लिए optimized। OpenLegion कोड को अस्थायी सैंडबॉक्स में चलाता है। सीक्रेट स्टोरेज में एन्क्रिप्टेड रहते हैं, ब्रोकर किए जाते हैं और मॉडल के बाहर इंजेक्ट होते हैं, जिसके पास केवल एक हैंडल होता है। लीक स्कैन लौटते समय टूल आउटपुट को जाँचता है।
 
 ## TL;DR
 
 - **Google ADK** सही choice है जब आपको A2A protocol interoperability, Google Cloud integration, और Vertex AI deployment के साथ tiered sandboxing चाहिए।
-- **OpenLegion** सही choice है जब credential isolation, sandboxed task runs, प्रति-एजेंट cost controls, और हर action के लिए एक record की गई receipt hard requirements हैं।
+- **OpenLegion** — क्रेडेंशियल मॉडल से बाहर रखें, चुने हुए टूल के लिए मंज़ूरी ज़रूरी करें और हर ग्राहक के खर्च की सीमा तय करें।
 - **A2A protocol**: ADK ने Agent-to-Agent communication का pioneer किया, अब Salesforce, SAP, Deloitte सहित 150+ partners के साथ Linux Foundation project।
 - **Google ecosystem lock-in**: ADK Vertex AI Agent Engine Runtime ($0.0864/vCPU-hr + $0.25/1K events) पर चलता है। Self-hosted managed sandboxing खोता है।
 - **Credential model**: ADK Google Secret Manager का उपयोग करता है। OpenLegion credentials को एक vault में रखता है और उन्हें model के बाहर inject करता है।
-- **Sandbox tiers**: ADK तीन levels (Vertex, Docker, Unsafe) प्रदान करता है। OpenLegion हर task run को sandbox करता है, कोई unsafe fallback नहीं।
+- **Sandbox tiers**: ADK तीन levels (Vertex, Docker, Unsafe) प्रदान करता है। OpenLegion कोड को अस्थायी सैंडबॉक्स में चलाता है।
 
 ## Side-by-Side Comparison
 
@@ -44,14 +44,14 @@ OpenLegion एक security-first [AI एजेंट प्लेटफ़ॉर
 |---|---|---|
 | **Primary focus** | Secure multi-agent orchestration | A2A interoperability के साथ Event-driven एजेंट framework |
 | **Architecture** | हर action के आगे एक policy engine | तीन agent types (LLM, Workflow, Custom) के साथ Runner/Events |
-| **एजेंट isolation** | हर task के लिए एक sandboxed run, default पर कोई network नहीं | Tiered: Vertex sandbox (managed), Docker, Unsafe (कोई isolation नहीं) |
+| **एजेंट isolation** | OpenLegion कोड को अस्थायी सैंडबॉक्स में चलाता है। | Tiered: Vertex sandbox (managed), Docker, Unsafe (कोई isolation नहीं) |
 | **Credential management** | Vault में रखे, model के बाहर inject, एजेंट्स keys कभी नहीं देखते | Google Secret Manager integration |
-| **Budget / cost controls** | Hard cutoff के साथ प्रति-एजेंट credit बजट | कोई अंतर्निहित नहीं; Vertex billing प्रति vCPU-hr और events |
-| **Orchestration** | Goal-and-task coordination (goals → tasks → एजेंट्स) | Sequential, Parallel, और Loop workflows के साथ Event-driven async |
-| **Interoperability** | Webhooks, Slack, Telegram, Google connectors | A2A protocol (Linux Foundation, 150+ partners) + MCP |
-| **LLM support** | Smartest, Smart और Normal presets | Gemini native + 100+ models के लिए LiteLLM |
+| **Budget / cost controls** | हर ग्राहक के लिए एक सीमा, जो आपके प्लान से मेल खाती है | कोई अंतर्निहित नहीं; Vertex billing प्रति vCPU-hr और events |
+| **Orchestration** | कार्रवाई शुरू होने से पहले प्लेटफ़ॉर्म उसके इनपुट दर्ज करता है और उन्हें टेम्पलेट की नीति के अनुसार जाँचता है। पूरी हुई कार्रवाई की रसीद मिलती है। | Sequential, Parallel, और Loop workflows के साथ Event-driven async |
+| **Interoperability** | इवेंट टाइमस्टैम्प-युक्त HMAC से साइन होते हैं और कम से कम एक बार डिलीवर होते हैं, एक स्थिर इवेंट आईडी के साथ। | A2A protocol (Linux Foundation, 150+ partners) + MCP |
+| **LLM support** | App में Fast और Thorough मोड उपलब्ध हैं। | Gemini native + 100+ models के लिए LiteLLM |
 | **Deployment** | Hosted web app, install करने को कुछ नहीं | Vertex AI Agent Engine Runtime या self-hosted |
-| **Dependencies** | कोई नहीं, browser में आमंत्रित Google खाते से sign in करें | Google Cloud SDK + ADK packages |
+| **Dependencies** | OpenLegion App के आमंत्रण से एक ऐसा वर्कस्पेस खुलता है जिसमें शुरू में एक Assistant होता है। Assistant को कोई काम भेजने के लिए App का सक्रिय प्लान ज़रूरी है। | Google Cloud SDK + ADK packages |
 | **GitHub stars** | n/a | ~17,600 |
 | **License** | आर्काइव किया गया V1 इंजन (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **Best for** | Security-first governance की आवश्यकता वाली Production teams | A2A interoperability की आवश्यकता वाली Google Cloud teams |
@@ -70,7 +70,7 @@ ADK के लिए कोई direct CVEs मौजूद नहीं है�
 
 ### OpenLegion का architecture
 
-OpenLegion हर action के आगे एक ही policy engine रखता है: हर task on demand एक sandbox में default पर बिना network access के चलता है, फिर रुक जाता है। Credentials एक vault में रहते हैं और model के बाहर inject होते हैं। Goal-and-task coordination execution से पहले प्रति एजेंट exact tool access, permissions, और budgets define करता है।
+OpenLegion कोड को अस्थायी सैंडबॉक्स में चलाता है। वेब खोज और पेज फ़ेच करने का काम उस सैंडबॉक्स के बाहर OpenLegion के सर्वर पर होता है। कार्रवाई शुरू होने से पहले प्लेटफ़ॉर्म उसके इनपुट दर्ज करता है और उन्हें टेम्पलेट की नीति के अनुसार जाँचता है। पूरी हुई कार्रवाई की रसीद मिलती है।
 
 ## Google ADK कब चुनें
 
@@ -84,21 +84,21 @@ OpenLegion हर action के आगे एक ही policy engine रखत�
 
 ## OpenLegion कब चुनें
 
-**आप बिल्कुल भी infrastructure नहीं चाहते।** ADK Google Cloud के लिए optimized है। इसे GCP के बाहर चलाने का अर्थ है managed sandboxing, Secret Manager, और Agent Engine खोना। OpenLegion एक hosted web app है: आमंत्रित Google खाते से sign in करें और शुरू करें, install करने को कुछ नहीं है।
+**आप बिल्कुल भी infrastructure नहीं चाहते।** ADK Google Cloud के लिए optimized है। इसे GCP के बाहर चलाने का अर्थ है managed sandboxing, Secret Manager, और Agent Engine खोना। OpenLegion App के आमंत्रण से एक ऐसा वर्कस्पेस खुलता है जिसमें शुरू में एक Assistant होता है। Assistant को कोई काम भेजने के लिए App का सक्रिय प्लान ज़रूरी है।
 
 **Credential security को cloud-independent होना चाहिए।** ADK का credential management Google Secret Manager पर निर्भर करता है। OpenLegion credentials को एक vault में रखता है और उन्हें model के बाहर inject करता है।
 
-**आपको प्रति-एजेंट बजट enforcement चाहिए।** ADK के पास कोई अंतर्निहित cost controls नहीं हैं। Vertex प्रति vCPU-hr और प्रति event bill करता है। OpenLegion हर एजेंट को उसका अपना credit बजट hard cutoff के साथ देता है।
+**हर ग्राहक के लिए एक सीमा, जो आपके प्लान से मेल खाती है** ADK के पास कोई अंतर्निहित cost controls नहीं हैं। Vertex प्रति vCPU-hr और प्रति event bill करता है। हर वर्कस्पेस को एक मासिक और एक दैनिक सीमा दें, हार्ड या सॉफ़्ट, जो आपके ग्राहक का प्लान नवीनीकृत होने के दिन नवीनीकृत होती है। नए वर्कस्पेस आपके टेम्पलेट की डिफ़ॉल्ट सीमा लेते हैं।
 
-**आपको unsafe fallback के बिना अनिवार्य isolation चाहिए।** ADK के three-tier sandbox model में एक Unsafe option शामिल है। OpenLegion हर task run को sandbox करता है, इसे skip करने का कोई तरीका नहीं है।
+**कोड निष्पादन** ADK के three-tier sandbox model में एक Unsafe option शामिल है। OpenLegion कोड को अस्थायी सैंडबॉक्स में चलाता है। वेब खोज और पेज फ़ेच करने का काम उस सैंडबॉक्स के बाहर OpenLegion के सर्वर पर होता है।
 
-**आप चाहते हैं कि install करने को कुछ न हो।** OpenLegion browser में चलता है: आमंत्रित Google खाते से sign in करें और शुरू करें। ADK को Google Cloud SDK और packages चाहिए।
+**आप चाहते हैं कि install करने को कुछ न हो।** OpenLegion App के आमंत्रण से एक ऐसा वर्कस्पेस खुलता है जिसमें शुरू में एक Assistant होता है। ADK को Google Cloud SDK और packages चाहिए।
 
-Models preset से चुने जाते हैं: Smartest, Smart या Normal। काम क्रेडिट में metered है।
+App में Fast और Thorough मोड उपलब्ध हैं। App के Pro प्लान में आप Anthropic या OpenAI की अपनी मॉडल कुंजी इस्तेमाल कर सकते हैं।
 
 ## ईमानदार Trade-off
 
-Google ADK के पास A2A protocol, Google Cloud integration, और एक clean security record है। OpenLegion के पास hosted architecture, हर task के लिए एक sandboxed run, और credential independence है।
+Google ADK के पास A2A protocol, Google Cloud integration, और एक clean security record है। OpenLegion कोड को अस्थायी सैंडबॉक्स में चलाता है। हर वर्कस्पेस का डेटा डेटाबेस में ही अलग रखा जाता है, और उस पर क्रॉस-टेनेंट टेस्ट चलते हैं।
 
 यदि आपको एजेंट interoperability और Google Cloud deployment चाहिए, उत्तर ADK है। यदि आपको production security चाहिए बिना अपना कुछ भी चलाए, उत्तर OpenLegion है।
 
@@ -117,7 +117,7 @@ Google ADK के पास A2A protocol, Google Cloud integration, और ए�
 
 ### OpenLegion और Google ADK में क्या अंतर है?
 
-Google ADK (~17,600 stars) A2A interoperability और Google Cloud integration के साथ एक event-driven एजेंट framework है। OpenLegion एक security-first [AI एजेंट framework](/learn/ai-agent-platform) है हर task के लिए एक sandboxed run, vault में रखे गए credentials, और प्रति-एजेंट credit budgets के साथ। ADK cross-framework interoperability में excel करता है; OpenLegion hosted production security में excel करता है।
+Google ADK (~17,600 stars) A2A interoperability और Google Cloud integration के साथ एक event-driven एजेंट framework है। OpenLegion कोड को अस्थायी सैंडबॉक्स में चलाता है। सीक्रेट स्टोरेज में एन्क्रिप्टेड रहते हैं, ब्रोकर किए जाते हैं और मॉडल के बाहर इंजेक्ट होते हैं, जिसके पास केवल एक हैंडल होता है। लीक स्कैन लौटते समय टूल आउटपुट को जाँचता है। [AI एजेंट framework](/learn/ai-agent-platform)
 
 ### A2A protocol क्या है?
 
@@ -129,7 +129,7 @@ ADK self-hosted deployment को support करता है लेकिन GC
 
 ### ADK sandboxing OpenLegion से कैसे तुलना करती है?
 
-ADK तीन tiers प्रदान करता है: Vertex (Google-managed), Docker, और Unsafe (कोई isolation नहीं)। OpenLegion हर एजेंट के हर task run को sandbox करता है, कोई unsafe option नहीं। पूर्ण comparison के लिए हमारा [AI एजेंट security](/learn/ai-agent-security) page देखें।
+ADK तीन tiers प्रदान करता है: Vertex (Google-managed), Docker, और Unsafe (कोई isolation नहीं)। OpenLegion कोड को अस्थायी सैंडबॉक्स में चलाता है। वेब खोज और पेज फ़ेच करने का काम उस सैंडबॉक्स के बाहर OpenLegion के सर्वर पर होता है। [AI एजेंट security](/learn/ai-agent-security)
 
 ### ADK pricing OpenLegion से कैसे तुलना करती है?
 

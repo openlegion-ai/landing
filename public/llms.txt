@@ -1,9 +1,9 @@
 # OpenLegion
 
-> OpenLegion App is a hosted AI workforce for people who want AI employees to do research, prepare sales briefs and handle recurring work. In an invited workspace, people describe a job in chat and review what their agents deliver. OpenLegion Platform is the hosted runtime behind the App. SaaS developers use the Platform to run agents with their own tools in a separate workspace for each customer.
+> OpenLegion App is a hosted AI workforce for people who want AI employees to do research, prepare sales briefs and handle recurring work. Invited users open a workspace with one Assistant. An active App plan is required to send it a task. OpenLegion Platform is the hosted runtime behind the App. SaaS developers use the Platform to run agents with their own tools in a separate workspace for each customer.
 
 ## OpenLegion App
-- In an invited workspace, a person can ask the Assistant for a brief, preview the resulting file in chat and schedule the job to repeat. With an active plan they can add agents such as a Researcher.
+- The user can ask the Assistant for a brief, preview the delivered file in chat and schedule recurring work. If the job needs a specialist, the user adds the agent and sets its role.
 - The App's “Email you” tool requires approval before it sends the message. The person can review the proposed message in chat.
 - As of December 1, 2026, App access is by invitation. See the App walkthrough and the sign-in link for invited users at https://www.openlegion.ai/en/app.
 

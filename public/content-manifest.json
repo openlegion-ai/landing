@@ -57,7 +57,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-03",
+      "lastUpdated": "2026-12",
       "pageType": "hub",
       "related": [
         "/learn/ai-agent-frameworks",
@@ -354,7 +354,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-03",
+      "lastUpdated": "2026-12",
       "pageType": "comparison",
       "related": [
         "/comparison/langgraph",
@@ -2015,7 +2015,7 @@
     {
       "slug": "/learn/ai-agent-platform",
       "title": "AI Agent Platform — Deploy Secure Agents",
-      "description": "OpenLegion is a managed AI agent platform with sandboxed task runs, credential vaulting, and per-agent budgets. Nothing to install.",
+      "description": "Compare managed and self-hosted AI agents. Learn how OpenLegion scopes customer workspaces, sandboxes code, handles credentials and enforces spending limits.",
       "primaryKeyword": "ai agent platform",
       "secondaryKeywords": [
         "managed ai agent platform",
@@ -2027,7 +2027,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-03",
+      "lastUpdated": "2026-12",
       "pageType": "learn",
       "related": [
         "/learn/ai-agent-orchestration",

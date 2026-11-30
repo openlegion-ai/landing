@@ -6,7 +6,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { GITHUB_URL, DISCORD_URL, TWITTER_URL, RTL_LOCALES, SUPPORTED_LOCALES } from "@/lib/constants";
-import { ogLocaleFor } from "@/lib/content-page-helpers";
+import { productSharePath } from "@/lib/content-page-helpers";
 import { Navbar } from "@/components/navbar";
 import { ConsentManager } from "@/components/consent-manager";
 import { gaBootstrapScript } from "@/lib/consent";
@@ -21,6 +21,7 @@ export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
     { media: "(prefers-color-scheme: dark)", color: "#07080b" },
+    { color: "#ffffff" },
   ],
   colorScheme: "light dark",
 };
@@ -90,14 +91,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       siteName: "OpenLegion",
       url: `${base}/${locale}`,
       locale: OG_LOCALE_MAP[locale] || "en_US",
-      images: [{ url: `/og/${ogLocaleFor(locale)}/home.png`, width: 1200, height: 630, alt: t("homeOgTitle") }],
+      images: [{ url: productSharePath(locale, "home"), width: 1200, height: 630, alt: t("homeOgTitle") }],
     },
     twitter: {
       card: "summary_large_image",
       site: "@openlegion",
       title: t("homeOgTitle"),
       description: t("homeOgDescription"),
-      images: [`/og/${ogLocaleFor(locale)}/home.png`],
+      images: [productSharePath(locale, "home")],
     },
     robots: {
       index: true,
@@ -133,11 +134,12 @@ export default async function LocaleLayout({
   const messages = pickMessages(await getMessages(), CLIENT_MESSAGE_PATHS);
   const tNav = await getTranslations("common");
   const tSchema = await getTranslations("platformSchema");
+  const app = await getTranslations("teamApp");
 
   // Stable @id refs let AI assistants and search engines resolve every entity
   // on this site to the same canonical record — Organization, WebSite,
   // SoftwareApplication, SoftwareSourceCode, and the managed-hosting Service.
-  // All five are emitted in a single @graph so the relationships (publisher,
+  // These entities share a single @graph so the relationships (publisher,
   // author, provider) collapse to ID references rather than
   // duplicated nested objects.
   const ORG_ID = "https://www.openlegion.ai/#organization";
@@ -183,6 +185,17 @@ export default async function LocaleLayout({
       },
       {
         "@type": "SoftwareApplication",
+        "@id": "https://www.openlegion.ai/#app",
+        name: app("name"),
+        url: `https://www.openlegion.ai/${locale}/app`,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web browser",
+        description: app("metaDescription"),
+        publisher: { "@id": ORG_ID },
+        screenshot: "https://www.openlegion.ai/team-app/research-preview.webp",
+      },
+      {
+        "@type": "SoftwareApplication",
         "@id": SOFTWARE_ID,
         name: "OpenLegion Platform",
         applicationCategory: "DeveloperApplication",
@@ -225,7 +238,7 @@ export default async function LocaleLayout({
   };
 
   return (
-    <html lang={locale} dir={RTL_LOCALES.has(locale) ? "rtl" : "ltr"}>
+    <html lang={locale} data-scroll-behavior="smooth" dir={RTL_LOCALES.has(locale) ? "rtl" : "ltr"}>
       <head>
         <link
           rel="alternate"

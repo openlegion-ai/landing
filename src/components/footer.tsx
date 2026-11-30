@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Link } from "@/i18n/navigation";
+import { PageLink } from "@/components/site/page-link";
 import { useTranslations, useLocale } from "next-intl";
 import { API_REFERENCE_URL, QUICKSTART_URL, DEMO_URL, DISCORD_URL, DOCS_URL, FOOTER_COLUMNS, GITHUB_URL, TWITTER_URL } from "@/lib/constants";
 import { linkLocaleFor } from "@/lib/markdown";
@@ -32,9 +32,7 @@ export function Footer() {
       title: s("product"),
       links: [
         { href: "/app", label: entry("navApp") },
-        { href: "/platform", label: s("productLinks.platform") },
-        { href: "/#quickstart", label: s("productLinks.quickstart") },
-        { href: "/#controls", label: s("productLinks.controls") },
+        { href: "/platform", label: entry("navPlatform") },
         { href: "/pricing", label: entry("partnerPricing") },
         { href: "/security", label: s("productLinks.security") },
         { href: "/faq", label: s("productLinks.faq") },
@@ -64,14 +62,14 @@ export function Footer() {
       <div className="wrap pb-10 pt-16 md:pt-20">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_2fr] lg:gap-16">
           <div className="max-w-sm">
-            <Link href="/" className="inline-flex items-center gap-2.5" aria-label="OpenLegion">
-              <Image src="/logo.png" alt="" width={28} height={28} sizes="28px" className="rounded-full" />
+            <PageLink href="/" className="inline-flex items-center gap-2.5" aria-label="OpenLegion">
+              <Image src="/logo.png" alt="" width={32} height={32} sizes="32px" className="rounded-full" />
               <span className="text-[1.0625rem] font-semibold tracking-[-0.02em] text-[var(--fg)]">OpenLegion</span>
-            </Link>
+            </PageLink>
             <p className="t-small mt-5">{s("brandDescription")}</p>
             <p className="t-fine mt-5">{s("aiDisclosure")}</p>
           </div>
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 xl:grid-cols-5">
+          <div className="grid min-w-0 grid-cols-2 gap-x-6 gap-y-10 [overflow-wrap:anywhere] sm:grid-cols-3 xl:grid-cols-5">
             {columns.map((col) => (
               <div key={col.title}>
                 <p className="text-[0.8125rem] font-semibold text-[var(--fg)]">{col.title}</p>
@@ -83,9 +81,9 @@ export function Footer() {
                           {l.label}
                         </a>
                       ) : (
-                        <Link href={l.href} locale={linkLocaleFor(l.href, locale)} className={linkCls}>
+                        <PageLink href={l.href} locale={linkLocaleFor(l.href, locale)} className={linkCls}>
                           {l.label}
-                        </Link>
+                        </PageLink>
                       )}
                     </li>
                   ))}

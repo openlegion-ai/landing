@@ -8,7 +8,7 @@ colors:
   surface-raised: "#141823"
   text-primary: "#f4f5f8"
   text-secondary: "#a6acbb"
-  text-tertiary: "#7a8193"
+  text-tertiary: "#858da0"
   hairline: "rgb(255 255 255 / 0.075)"
   hairline-strong: "rgb(255 255 255 / 0.12)"
   hairline-hover: "rgb(255 255 255 / 0.2)"
@@ -274,7 +274,7 @@ A near-monochrome product palette in two themes: graphite surfaces and white-alp
 
 ### Primary
 - **Action** (`action`, Text Primary #f4f5f8, hover pure white): the fill of every primary button, with Canvas text. This is the frontier-lab convention on dark: the most important button is the brightest thing on the screen, not a saturated hue.
-- **Action Blue** (`action-blue`): the selection highlight at 35% alpha, the hero stage light at 13%, the agent's new-draft ring and the blue tag background at 14%.
+- **Action Blue** (`action-blue`): the hero stage light at 13%, the agent's new-draft ring and the blue tag background at 14%.
 - **Action Blue Deep** (`action-blue-deep`): the start of the meter fill.
 - **Signal Blue** (`signal-blue`): links and arrow links, the focus outline, the active code-tab underline, link underlines on hover and the end of the meter fill.
 - **Blue Ink** (`blue-ink`): blue on dark for text: workspace ids (`ws_…`), the draft-effect chip, blue tags, arrow-link hover, and code punctuation and function names.
@@ -304,10 +304,11 @@ A near-monochrome product palette in two themes: graphite surfaces and white-alp
 **The State-Only Rule.** Green, amber and red mean ok, held and danger. They are never decoration, never a section colour and never a heading colour.
 
 ### Themes
-The page follows the system setting (`prefers-color-scheme`); there is no toggle. `:root` carries the dark palette, and `@media (prefers-color-scheme: light)` swaps the same token names for light values, so components never name a theme. `html` declares `color-scheme: light dark`, and the browser chrome follows through a light and a dark `theme-color`.
+The page starts with a light palette at `:root`. When the device requests dark mode, `@media (prefers-color-scheme: dark)` changes the palette and the native `color-scheme` before the first paint. The browser chrome follows the same preference, with white as its fallback. The page responds when the device setting changes.
 - **Light values:** Canvas #ffffff, Canvas Alt #f7f8fa, Surface #ffffff, Surface Raised #f3f5f8, Surface 3 #eaedf2; Text Primary #0b0d12, Secondary #4a5163, Tertiary #636a7c; Hairlines graphite `rgb(12 16 28)` at 8%, 12% and 22%; Signal Blue and Action Blue #2563eb, Blue Ink and Action Blue Deep #1d4ed8; State OK #047857, Hold #a14a07, Danger #c81e1e; Article Border #e6e9ef.
 - **Contrast floor:** the light text and signal colours are the darker steps of the dark theme's hues, picked so every one clears 4.5:1 on white, on Canvas Alt and on its own 12% state tint.
-- **Ink islands:** `.code-panel`, `.term` and `.prose pre` redeclare the dark palette on themselves, so code and the terminal read the same in both themes. They keep the page's shadows, so on paper they sit on a soft graphite drop.
+- Code samples in `.code-panel` and `.prose pre` use the dark palette in both modes. They inherit the page shadow so a code sample on paper casts a soft graphite shadow.
+- Selected text uses opaque blue with white text in the light palette and pale blue with navy text in the dark palette. Forced-colors mode uses the system highlight.
 - **Tints, not white washes:** hover and neutral fills use `--tint-1` and `--tint-2` (white at 4% and 7% on dark, graphite at 3.5% and 6% on light). State and blue tints are `color-mix()` of the state token with transparent, so one rule serves both themes.
 - **The partner app** in the hero has its own tokens (`--app-bg`, `--app-bar`, `--app-side`): a graphite window on dark, a white window with a #fbfbfc bar and a #f7f8fa sidebar on light.
 
@@ -361,7 +362,7 @@ There is no bento. Each section gets one piece of evidence; attributes that need
 
 **The atmosphere: an arc over a field** (Jeff chose it 2026-11-04 for every page). One idea opens and closes each page. The sky is an **arc** of blue light falling from the top right (`.stage::before`, tokens `--arc*`). The ground is a **field** of customer workspaces receding to a horizon behind the product (`AgentField`, a canvas). Most tiles sleep in a cool grey; about one in ten is awake, an agent working, and glows blue. Each awake tile breathes on its own 5 to 11 second cycle. The field converges on the product (`[data-field-anchor]`) with the horizon behind its lower half. It always keeps the copy (`[data-field-copy]`) and small captions (`[data-field-clear]`) clear. It is never behind text.
 - **Where:** the home hero (`.stage .stage-top`, full strength); inner-page headers on pricing, security and FAQ (`.stage-quiet`, about 60%); the home closing CTA (`.stage-close`, where the light rises from the field so there is no seam at the top); reading pages get only the arc, quiet, behind the title (`.top-light`); panels and the 404 get a small arc (`.glow`).
-- **Under the navbar:** the first stage on a page runs up under the bar (`.stage-top`, -65px). The bar is transparent at the top and turns solid with a hairline once scrolled.
+- The first stage extends beneath the sticky navigation bar. The bar uses the page canvas and a bottom hairline at every scroll position.
 - **Phones and stacked layouts:** the horizon sits just under the actions, so the window rises out of it; the field shows in the gap, the gutters and below.
 - **Light theme:** a pale periwinkle arc on paper; sleeping tiles in graphite at 11%, awake ones in Action Blue.
 - The older atmosphere token `--aurora-blue` (with `--aurora-k`: 1 on dark, 0.6 on light) remains only for the harness map's wash, its core's ambient light and the statement rail.
@@ -409,10 +410,8 @@ Product-soft corners on a small scale: 6px for chips and inline code, 8px for sm
 - **Style:** the hero chat input only: 40px tall, Surface ground, 1px Hairline Strong, 10px radius, with a 28px send button that fills white when the message is ready. The site has no forms of its own; CTAs leave for the waitlist sign-in.
 
 ### Navigation
-- **Style:** a 64px Canvas bar with the round logo and a 600 wordmark. Links are 0.875rem in Text Secondary, 40px tall, with an 8px radius. The bar carries links, "Book a call" and one small white primary; the language switcher lives in the footer's bottom bar (and the mobile menu), and there is no announcement strip above the bar.
-- **Hover:** text goes to Text Primary on `--tint-1`.
-- **Scrolled:** the bottom border fades in from transparent to Hairline Strong.
-- **Mobile:** below 1024px, a small primary button and a 44px toggle open a full-width list of 48px rows with trailing arrows.
+- The 64px bar carries the round logo, main links and a sign-in menu. Links use 0.875rem Text Secondary and a 40px target. Hover uses Text Primary on `--tint-1`. A blue underline identifies the current page or section. Header and footer page links open at the top, including when a visitor reopens the current page.
+- Below 1024px, a 44px menu control opens the full-width list of 48px rows. The language selector appears in the mobile menu and footer.
 - **Breadcrumb:** 0.875rem Text Tertiary, links in Text Secondary, `/` separators in Hairline Hover.
 
 ### Meter

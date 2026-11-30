@@ -24,6 +24,7 @@ export function TeamWork() {
   const t = useTranslations();
   const app = useTranslations("teamApp");
   const locale = useLocale();
+  const chatAlt = `${t("entry.prompt")} ${t("entry.delivered")} · notes.md`;
 
   return (
     <section id="use-cases" aria-labelledby="app-proof-label" className={styles.section}>
@@ -51,6 +52,7 @@ export function TeamWork() {
             <div className={styles.copy}>
               <h2 id={`app-proof-${id}-title`} className={styles.title}>{app(`${id}Title`)}</h2>
               <p className={styles.body}>{app(`${id}Body`)}</p>
+              {id === "schedule" && <p className={styles.caption}>{app("scheduleCaption")}</p>}
               <CtaLink href={`/${locale}/app#${id}`} product="app" destination="walkthrough"
                 location="home_app" className={`link-arrow ${styles.cta}`}>
                 {t("teamWork.openApp")} <IconArrow className="size-4 shrink-0 rtl:-scale-x-100" />
@@ -58,7 +60,7 @@ export function TeamWork() {
             </div>
             <div className={styles.capture}>
               <Image src={`/team-app/${image}`} width={width} height={height}
-                alt={app(`${id}Alt`)} unoptimized className={styles.image} />
+                alt={id === "research" ? chatAlt : app(`${id}Alt`)} unoptimized className={styles.image} />
             </div>
           </article>
         ))}

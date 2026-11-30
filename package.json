@@ -10,7 +10,8 @@
     "lint": "eslint",
     "generate:content": "node scripts/generate-content-derivatives.mjs",
     "translation:status": "node scripts/translation-status.mjs",
-    "indexnow:submit": "node scripts/indexnow-submit.mjs"
+    "indexnow:submit": "node scripts/indexnow-submit.mjs",
+    "test:landing": "playwright test"
   },
   "dependencies": {
     "framer-motion": "^12.34.3",
@@ -29,6 +30,7 @@
     "unified": "^11.0.5"
   },
   "devDependencies": {
+    "@playwright/test": "1.62.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

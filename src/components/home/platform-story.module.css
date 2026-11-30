@@ -1,411 +1,164 @@
 .platform {
-  border-block: 1px solid var(--line-2);
   background: var(--bg-2);
-  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+  border-block-end: 1px solid var(--line-2);
+  padding-block: clamp(3rem, 6.5vw, 6rem);
   overflow-wrap: anywhere;
 }
 
-.intro,
-.details {
-  display: grid;
-  gap: 1.25rem;
-}
+.intro, .controls { display: grid; gap: 1.7rem; }
 
-.productName,
-.editorBar,
-.command,
-.windowHead,
-.controlRow dt {
+.productName, .editorBar, .windowHead, .controlRow dt {
   display: flex;
   align-items: center;
-  gap: .6rem;
+  gap: .55rem;
 }
 
 .productName {
-  margin-block-end: .85rem;
-  color: var(--blue-ink);
-  font: 550 .875rem/1.35 var(--font-mono);
+  margin-block-end: 1.25rem;
+  color: var(--fg);
+  font-size: .9375rem;
+  font-weight: 600;
 }
 
-.title,
-.controlsHeading {
+.productName svg, .windowHead svg { flex: none; color: var(--blue-ink); }
+
+.title, .controlsHeading {
   color: var(--fg);
-  line-height: 1.04;
-  font-weight: 540;
+  font-weight: 500;
+  line-height: 1.06;
   letter-spacing: -.045em;
   text-wrap: balance;
 }
 
-.title {
-  max-inline-size: 18ch;
-  font-size: clamp(2.3rem, 4.5vw, 4rem);
-}
-
+.title { max-inline-size: 16ch; font-size: clamp(2.15rem, 1.5rem + 2.65vw, 3.9rem); }
 .introText {
-  align-self: end;
-  max-inline-size: 45ch;
+  margin-block-start: 1.15rem;
+  max-inline-size: 41ch;
   color: var(--fg-2);
-  font-size: clamp(1rem, 1.7vw, 1.15rem);
+  font-size: clamp(1rem, .94rem + .35vw, 1.16rem);
   line-height: 1.55;
 }
 
-.introLinks {
+.introLinks, .sourceLinks, .moreLinks {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .25rem 1.25rem;
-  margin-block-start: 1rem;
+  gap: .25rem 1.3rem;
 }
+
+.introLinks { margin-block-start: 1.3rem; }
+.hostedAccess { max-inline-size: 48ch; margin-block-start: .5rem; font-size: .875rem; color: var(--fg-2); line-height: 1.55; }
+.platform a { min-block-size: 2.75rem; max-inline-size: 100%; white-space: normal; }
+.source { min-inline-size: 0; }
+.source .editor { border-radius: var(--r); box-shadow: none; }
+.editorBar {
+  padding: .8rem 1.1rem;
+  background: var(--code-head);
+  color: var(--fg-2);
+  font: .8125rem/1.4 var(--font-mono);
+}
+.editorBar { border-block-end: 1px solid var(--line-2); }
+.editorBar svg, .customerRef { color: var(--blue-ink); }
+.editor .sourceText {
+  padding: 1rem 1.1rem;
+  color: var(--code-fg);
+  font: .8125rem/1.55 var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.keyword { color: #c4b5fd; }
+.string { color: #bfd9b3; }
+.call { color: #ecd6b2; }
+.customerRef { font-weight: 600; }
+.sourceLinks { margin-block-start: .4rem; }
 
 .map {
-  --map-rule: color-mix(in srgb, var(--blue-2) 48%, var(--line-2));
   display: grid;
-  align-items: center;
   justify-items: center;
-  margin-block: clamp(1.8rem, 3.4vw, 3rem);
-  padding: clamp(1.25rem, 3vw, 2.75rem);
-  overflow: hidden;
+  align-items: center;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  margin-block: clamp(2rem, 4vw, 3.25rem) clamp(2.5rem, 5vw, 4.5rem);
   border: 1px solid var(--line-2);
-  border-radius: var(--r-lg);
-  background-color: var(--bg);
-  background-image: radial-gradient(circle, var(--line-2) .8px, transparent .9px);
-  background-size: 12px 12px;
+  border-radius: var(--r);
+  background: var(--bg);
 }
 
-.product,
-.workspace {
-  z-index: 1;
-  inline-size: min(100%, 22rem);
-}
-
-.window {
-  overflow: hidden;
-  border: 1px solid var(--line-3);
-  border-radius: 10px;
+.product, .workspace { inline-size: min(100%, 23rem); }
+.window, .workspaceSheet {
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-sm);
   background: var(--surface);
-  box-shadow: var(--shadow-2);
+  overflow: hidden;
 }
-
 .windowHead {
-  padding: .65rem .95rem;
-  border-block-end: 1px solid var(--line-2);
-  background: var(--surface-2);
+  padding: .7rem .95rem;
+  border-block-end: 1px solid var(--line);
   color: var(--fg);
   font-size: .875rem;
 }
-
-.windowHead svg {
-  color: var(--fg-3);
-}
-
-.windowBody {
-  display: grid;
-  justify-items: start;
-  gap: .5rem;
-  padding: .85rem .95rem;
-  color: var(--fg-2);
-  font-size: .72rem;
-}
-
-.windowBody .component {
-  color: var(--blue-ink);
-  font-size: .95rem;
-}
+.windowBody, .workspaceSheet { display: grid; justify-items: start; gap: .2rem; padding: .75rem .95rem; }
+.windowBody { color: var(--fg-2); font-size: .75rem; }
+.windowBody .component { color: var(--blue-ink); font-size: .9375rem; }
 
 .connection {
-  position: relative;
   display: grid;
   justify-items: center;
-  align-content: center;
+  justify-self: stretch;
+  position: relative;
   gap: .15rem;
-  padding-block: 1.3rem;
+  padding-block: .9rem;
   color: var(--fg);
   font-size: .875rem;
   text-align: center;
 }
-
-.connection::before,
-.connection::after {
-  position: absolute;
-  inset-inline-start: 50%;
-  block-size: 1rem;
-  border-inline-start: 1px solid var(--map-rule);
-  content: "";
-}
-
-.connection::before { inset-block-start: 0; }
-.connection::after { inset-block-end: 0; }
-
-.packetPath {
-  position: absolute;
-  inset-inline-start: 50%;
-  inset-block: 0;
-  inline-size: 0;
-  pointer-events: none;
-}
-
-.signal,
-.connection strong,
-.connection code {
-  position: relative;
-  z-index: 1;
-  background-color: var(--bg);
-}
-
-.signal {
-  display: grid;
-  place-items: center;
-  margin-block-end: .3rem;
-  inline-size: 2rem;
-  block-size: 2rem;
-  border: 1px solid var(--map-rule);
-  border-radius: 50%;
-  background: var(--bg);
-  color: var(--blue-ink);
-}
-
+.signal { color: var(--blue-ink); }
 .signal svg { transform: rotate(90deg); }
-
-.connection code,
-.workspaceId {
-  color: var(--blue-ink);
-  font-size: .75rem;
-}
-
-.layers {
-  position: relative;
-  isolation: isolate;
-  margin-inline-end: .65rem;
-  margin-block-end: .65rem;
-}
-
-.layers::before,
-.layers::after,
-.workspaceSheet {
-  border: 1px solid var(--map-rule);
-  border-radius: 10px;
-}
-
-.layers::before,
-.layers::after {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: var(--bg-2);
-  content: "";
-}
-
-.layers::before {
-  inset-inline: .65rem -.65rem;
-  inset-block: .65rem -.65rem;
-}
-
-.layers::after {
-  inset-inline: .325rem -.325rem;
-  inset-block: .325rem -.325rem;
-}
-
-.workspaceSheet {
-  display: grid;
-  align-content: center;
-  gap: .35rem;
-  padding: .8rem 1rem;
-  background: color-mix(in srgb, var(--blue) 7%, var(--surface));
-  color: var(--fg);
-}
-
-.workspaceSheet strong {
-  font-size: .9375rem;
-  line-height: 1.35;
-}
-
-.workspaceId {
-  justify-self: start;
-  font-family: var(--font-mono);
-}
-
+.connection code, .workspaceId { color: var(--fg-2); font: .75rem/1.4 var(--font-mono); }
+.workspaceSheet { padding: .9rem .95rem; border-inline-start: 3px solid var(--blue-2); }
+.workspaceSheet strong { color: var(--fg); font-size: .9375rem; line-height: 1.35; }
 .resources {
   display: flex;
   flex-wrap: wrap;
-  gap: .25rem .75rem;
-  border-block-start: 1px solid var(--line-2);
-  padding-block-start: .45rem;
-  margin-block-start: .15rem;
+  gap: .25rem .85rem;
+  margin-block-start: .35rem;
   color: var(--fg-2);
-  font-size: .75rem;
-}
-
-.details {
-  align-items: start;
-  gap: 2.5rem;
-}
-
-.source,
-.controls {
-  min-inline-size: 0;
-}
-
-.editorBar,
-.command {
-  padding: .9rem 1.15rem;
-  background: var(--code-head);
-  color: var(--fg-2);
-  font-family: var(--font-mono);
   font-size: .8125rem;
 }
 
-.editorBar {
-  border-block-end: 1px solid var(--line-2);
-}
-
-.editorBar svg,
-.customerRef {
-  color: var(--blue-ink);
-}
-
-.editor .sourceText {
-  padding: 1rem 1.15rem;
-  color: var(--code-fg);
-  font-size: clamp(.74rem, 1.1vw, .875rem);
-  line-height: 1.65;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.keyword { color: #c4b5fd; }
-.string { color: #c7daa9; }
-.call { color: #f2ce93; }
-.customerRef { font-weight: 600; }
-
-.command {
+.controls {
+  align-items: start;
+  padding-block-start: clamp(2rem, 4vw, 3.5rem);
   border-block-start: 1px solid var(--line-2);
-  color: var(--fg);
 }
+.controlsHeading { max-inline-size: 18ch; font-size: clamp(1.95rem, 1.2rem + 2.5vw, 3.3rem); }
+.controlIntro p { max-inline-size: 40ch; margin-block-start: 1rem; }
+.moreLinks { margin-block-start: .7rem; }
+.controlRow { border-block-end: 1px solid var(--line-2); padding-block: 1.05rem; }
+.controlRow:first-child { padding-block-start: 0; }
+.controlRow dt { align-items: flex-start; color: var(--fg); font-weight: 600; line-height: 1.4; }
+.controlRow svg { flex: none; margin-block-start: .1rem; color: var(--blue-ink); }
+.controlRow dd { margin-block-start: .35rem; margin-inline-start: calc(19px + .55rem); color: var(--fg-2); font-size: .9375rem; line-height: 1.55; }
 
-.command svg { color: var(--fg-2); }
+.platform :is(.title, .controlsHeading):is(:lang(ar), :lang(hi), :lang(th)) { line-height: 1.22; letter-spacing: normal; }
+.platform :is(.title, .controlsHeading):is(:lang(zh), :lang(ja), :lang(ko)) { line-height: 1.16; letter-spacing: -.025em; }
 
-.sourceLinks,
-.moreLinks {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .25rem 1.4rem;
-  margin-block-start: .65rem;
-}
-
-.platform a {
-  min-block-size: 2.75rem;
-  max-inline-size: 100%;
-  white-space: normal;
-}
-
-.controlsHeading {
-  max-inline-size: 20ch;
-  margin-block-end: .7rem;
-  font-size: clamp(1.65rem, 2.7vw, 2.35rem);
-}
-
-.controlRow {
-  padding-block: .95rem;
-  border-block-end: 1px solid var(--line-2);
-}
-
-.controlRow dt {
-  color: var(--fg);
-  font-size: 1rem;
-  line-height: 1.35;
-  font-weight: 600;
-}
-
-.controlRow svg {
-  align-self: start;
-  flex: none;
-  margin-block-start: .05rem;
-  color: var(--blue-ink);
-}
-
-.controlRow dd {
-  margin-block-start: .35rem;
-  margin-inline-start: calc(19px + .6rem);
-}
-
-.controlRow p {
-  max-inline-size: 55ch;
-  color: var(--fg-2);
-  font-size: .875rem;
-  line-height: 1.55;
-}
-
-.controlRow code {
-  display: inline-block;
-  margin-block-start: .3rem;
-  color: var(--blue-ink);
-  font-size: .75rem;
-}
-
-@media (min-width: 50rem) {
-  .intro,
-  .details {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-    gap: clamp(2.25rem, 5.5vw, 5.5rem);
+@media (min-width: 52rem) {
+  .intro, .controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr); column-gap: clamp(2.5rem, 5vw, 5rem); }
+  .intro { align-items: center; }
+  .map { grid-template-columns: minmax(0, 1fr) minmax(0, .82fr) minmax(0, 1fr); }
+  .connection { padding: 0 .625rem; }
+  .connection::before, .connection::after {
+    position: absolute;
+    inset-block-start: .6rem;
+    inline-size: calc(50% - 1.1rem);
+    border-block-start: 1px solid var(--line-3);
+    content: "";
   }
-
-  .map {
-    grid-template-columns: minmax(0, 1fr) minmax(0, .82fr) minmax(0, 1fr);
-    padding-block: clamp(2rem, 3.5vw, 3.35rem);
-  }
-
-  .connection {
-    inline-size: 100%;
-    padding: 0 .85rem;
-  }
-
-  .connection::before,
-  .connection::after {
-    inset: auto;
-    inset-block-start: 1rem;
-    inline-size: calc(50% - 1rem);
-    block-size: 0;
-    border: 0;
-    border-block-start: 1px solid var(--map-rule);
-  }
-
   .connection::before { inset-inline-start: 0; }
   .connection::after { inset-inline-end: 0; }
-  .packetPath {
-    inset-inline: 0;
-    inset-block: 1rem auto;
-    inline-size: auto;
-    block-size: 0;
-  }
   .signal svg { transform: none; }
 }
 
-/* The customer's workspace calls the partner tool, then receives its result.
-   One pass follows the map into view. Static browsers keep the complete map. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .map { view-timeline-name: --signed-call; }
-    .packetPath::after {
-      position: absolute;
-      z-index: 1;
-      width: 7px;
-      height: 7px;
-      margin: -3.5px;
-      border-radius: 50%;
-      background: var(--blue-2);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue-2) 16%, transparent);
-      content: "";
-      opacity: 0;
-      animation: toolCall linear both;
-      animation-timeline: --signed-call;
-      animation-range: entry 30% cover 60%;
-    }
-  }
-}
-
-@keyframes toolCall {
-  0%, 100% { inset-block-start: 100%; inset-inline-start: 100%; opacity: 0; }
-  4%, 96% { opacity: 1; }
-  44%, 54% { inset-block-start: 0%; inset-inline-start: 0%; opacity: 1; }
+@media (max-width: 51.99rem) {
+  .platform > div { max-inline-size: 44rem; }
 }

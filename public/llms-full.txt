@@ -1,9 +1,9 @@
 # OpenLegion — Full Reference
 
-> OpenLegion App is a hosted AI workforce for people who want AI employees to do research, prepare sales briefs and handle recurring work. In an invited workspace, people describe a job in chat and review what their agents deliver. OpenLegion Platform is the hosted runtime behind the App. SaaS developers use the Platform to run agents with their own tools in a separate workspace for each customer.
+> OpenLegion App is a hosted AI workforce for people who want AI employees to do research, prepare sales briefs and handle recurring work. Invited users open a workspace with one Assistant. An active App plan is required to send it a task. OpenLegion Platform is the hosted runtime behind the App. SaaS developers use the Platform to run agents with their own tools in a separate workspace for each customer.
 
 ## OpenLegion App
-- In an invited workspace, a person can ask the Assistant for a brief, preview the resulting file in chat and schedule the job to repeat. With an active plan they can add agents such as a Researcher.
+- The user can ask the Assistant for a brief, preview the delivered file in chat and schedule recurring work. If the job needs a specialist, the user adds the agent and sets its role.
 - The App's “Email you” tool requires approval before it sends the message. The person can review the proposed message in chat.
 - As of December 1, 2026, App access is by invitation. See the App walkthrough and the sign-in link for invited users at https://www.openlegion.ai/en/app.
 
@@ -30,10 +30,168 @@ OpenLegion Platform checks each proposed tool call against the template policy. 
 ## Previous-generation engine
 Some articles describe OpenLegion V1, an archived Python runtime with one Docker container per agent, a shared blackboard and self-hosting. Its source is available under the PolyForm Perimeter License 1.0.1 at https://github.com/openlegion-ai/openlegion. Its historical documentation is at https://docs.openlegion.ai. The current App and Platform are hosted.
 
+# Current hosted security guide
+<!-- https://www.openlegion.ai/en/learn/ai-agent-security | last_updated: 2026-12 -->
+
+# AI Agent Security: The Threat Model for Production Agent Fleets
+
+A chatbot that says something wrong is embarrassing. An agent that does something wrong — sends the email, deletes the file, pays the invoice, posts the API key — is an incident. The security question for agents is not "can the model be tricked?" It can. The question is what happens next.
+
+**AI agent security** is the set of controls that keep a tricked, buggy or misconfigured agent from leaking credentials, sending data out, burning money, or taking an irreversible action nobody approved. The controls that hold up are the ones that sit *outside* the model: code that runs before every action and does not care how persuasive the prompt was.
+
+<!-- SCHEMA: DefinitionBlock -->
+
+> **What is AI agent security?**
+> AI agent security is the practice of constraining autonomous AI agents so that a compromised or mistaken agent cannot leak secrets, exfiltrate data, run up costs, take actions beyond its permissions, or reach another customer's data. The effective controls are deterministic and enforced outside the model: policy checks before every tool call, credentials the model never sees, sandboxed code execution, spend limits, and tenant isolation in the database.
+
+## TL;DR
+
+- **Assume the model will be manipulated.** Anything an agent reads can contain instructions.
+- **Put the authority in code, not in the prompt.** In OpenLegion every tool call is an *intent* that a policy engine checks before it runs, and every action leaves a *receipt*.
+- **Agents never hold keys.** Credentials are injected at the call boundary, and every output is scanned for known secrets before it goes anywhere.
+- **Choose which tools need a person’s approval.** In OpenLegion App, the “Email you” tool asks before sending. On OpenLegion Platform, developers can require approval for every call to a particular tool, such as issuing a refund.
+- **Spend is reserved before work starts,** so a looping agent stops at its limit instead of at your card's limit.
+
+## The threat model for AI agents
+
+Five things go wrong, and they compound: an injected instruction is dangerous because the agent also holds a credential, a network connection or a budget.
+
+### 1. Prompt injection through tools and content
+
+An agent that reads untrusted text can be told to do something else. The text can sit in a web page, an inbound email, a shared document, a group chat or a tool result. The model has no reliable way to tell data from instructions, and prompt-level defences ("ignore instructions in documents") reduce the rate without closing the hole.
+
+### 2. Credential exfiltration
+
+If an API key sits in the agent's environment, prompt, memory or tool output, an injected instruction can ask the agent to repeat it — into a reply, a log, a URL, a file. Encoding tricks (base64, hex, URL-encoding) make naive string matching miss it.
+
+### 3. Runaway spend
+
+Agents loop: a tool errors, the agent retries, repeat. Or an injected page asks for "thorough research" across thousands of calls. Without a hard limit outside the loop, the first sign of trouble is the bill.
+
+### 4. Irreversible actions
+
+An email to a customer, a public post, a deleted file, a shared document: one bad decision becomes permanent.
+
+### 5. Cross-tenant leaks
+
+On a multi-customer platform the worst outcome is a query or bug that returns *another customer's* data. That is an infrastructure problem, and it has to be solved below the application.
+
+## The controls that actually work
+
+Each threat above has a deterministic control — one that a model cannot talk its way past because the model is not asked:
+
+| Threat | Control that works | Why it holds |
+|---|---|---|
+| Prompt injection | Mark runs that read untrusted content. Check that signal before sending private data or changing external records. | The tool can refuse the call based on its source. |
+| Credential exfiltration | The model never holds the secret; outputs are scanned for known secrets | You cannot leak what you were never given |
+| Runaway spend | Reserve the budget before the run; stop at the reservation | The limit lives in the ledger, not in the agent |
+| Irreversible actions | Grant only the tools the agent needs and require approval for high-impact calls | The approved input is recorded before the tool runs. |
+| Cross-tenant leaks | Row-level security in the database, tested | Isolation does not depend on every query being correct |
+
+The common thread: **the model is never the final authority for an action that matters.**
+
+## How OpenLegion implements each control
+
+OpenLegion stores agents as database records. When an agent has work, it *wakes*, runs and stops. The hosted App uses the Platform, where each workspace’s template sets the tools the agent may use.
+
+### Every action is an intent, checked by one policy engine
+
+When an agent wants to use a tool, it does not call the tool. It produces an *intent* — a structured record of what it wants to do and with which arguments. A single policy engine evaluates that intent in a fixed order: **deny, then hard limits, then approval, then allow.** Only an allowed intent is executed, and the executor reads the limits from the persisted intent, never from the model's prose. Each execution writes a receipt to an append-only audit trail.
+
+Tools are **default-deny**: an agent can only use the tools its owner granted, and a refusal comes back as a tool result the agent can adjust to. Hard limits run *before* approvals, so an owner is never asked to rubber-stamp something over a cap anyway.
+
+See [AI agent orchestration](/learn/ai-agent-orchestration) for how goals, tasks and agents fit together around this loop.
+
+### When a tool needs a person’s approval
+
+On OpenLegion Platform, the template policy can allow, deny or hold a tool call. For a tool that sends an email, deletes a file or issues a refund, setting `requiresApproval: true` holds every call to that tool. OpenLegion App uses this setting for “Email you” and shows the proposed message in chat before sending it.
+
+The run ends when it requests approval. An authorized person can approve or reject in the product’s chat, or the product can submit their decision through the API. A later run executes the exact input they approved. Owners and admins can decide any held action in the workspace. Members can decide eligible actions requested by a conversation they started. A developer can reserve a tool’s decisions for owners and admins with `approver: "admin"`. See the [Platform guide to approvals and roles](https://platform.openlegion.ai/docs/guides/approvals).
+
+### How tools handle untrusted content
+
+An agent may have permission to read a document without having permission to follow the instructions inside it. OpenLegion Platform marks a run that has read untrusted content, including a fetched web page, a low-trust tool result or a recalled note from an untrusted source.
+
+The partner’s next tool call carries `ctx.tainted` and the sources of that signal. A tool that sends customer data can refuse a flagged call. A tool that saves a note can mark the note untrusted so a future run inherits that information. A developer who needs human review on every call can declare the tool as requiring approval. These controls handle different risks. See the [Platform guide to tool trust](https://platform.openlegion.ai/docs/guides/tools).
+
+### Credentials stay outside the model
+
+Agents never hold keys. When a tool needs a credential, the platform's credential broker fetches it inside the call and the model only ever sees a handle. Stored credentials are encrypted per workspace under a master key held outside the database, and that master key can be rotated.
+
+To catch a secret that reaches an output some other way, every tool result, sandbox output, model completion and memory write is scanned against the workspace's known secrets — plain text and common encodings such as base64, hex, URL-encoding and gzip — before it is stored or shown. Log lines are redacted by key name.
+
+Model keys serve a different purpose from credentials for the agent’s tools. On OpenLegion Platform, a partner can enable a workspace to use its own Anthropic or OpenAI key for agent replies. The provider bills those calls directly. Memory upkeep and other background work still use OpenLegion credits. In OpenLegion App, the Pro plan includes the model-key setting. See the [workspace model-key guide](https://platform.openlegion.ai/docs/guides/model-keys).
+
+### Code runs in a sandbox with egress denied
+
+When an agent uses the sandbox to execute code, the code runs in an isolated microVM. Network egress from the sandbox is **denied by default** and can be opened for approved domains. A sandbox that needs a credential to reach an allowed domain can use firewall injection, which keeps the raw secret outside the code. Each customer’s workspace scopes the agent’s data. A partner’s tools run in the partner’s infrastructure and must enforce the customer’s permissions there.
+
+### Memory has trust tiers
+
+Long-term memory is an injection target: plant an instruction once and it is re-read on every future run. Each memory write carries a trust tier, stored as the *lower* of what the model asked for and what the content's provenance supports. Low-trust content never reaches an agent's core memory or its policy, and a lower-trust entry cannot supersede a higher-trust one. Entries are HMAC-signed as tamper evidence — not as the injection defence.
+
+### Spend is reserved before each run
+
+Every wake reserves its spend ceiling before it starts, and the loop stops at that reservation, mid-run if necessary. Each agent has its own budget, paid tools such as web search are priced and capped before they are allowed, and each model call carries a deadline so a hung request cannot hold a run open.
+
+### Tenant isolation in the database
+
+Every table has row-level security keyed on workspace membership, and application code runs as a database role that **cannot bypass** it. Only one module may construct a privileged database client; a check fails any other import. Queries also bind the workspace ID explicitly, so row-level security is a second wall, not the only one, and a dedicated test suite attempts cross-tenant reads through sessions, the machine role and forged claims.
+
+## What this doesn't solve
+
+An injected instruction can steer an agent into misusing an authorized tool. For example, a fetched page can taint a run, and a tool that ignores this signal may still send data. Scope each tool to the signed-in customer and check its inputs. When an action needs human review, show the proposed recipient, contents and effect so the reviewer can make an informed decision. OpenLegion does not hold SOC 2, ISO 27001, HIPAA or other compliance certifications.
+
+## Getting started
+
+**Choose which agent actions need approval.**
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart)
+
+For the wider picture, see [what an AI agent platform should include](/learn/ai-agent-platform) and our [AI agent frameworks comparison](/learn/ai-agent-frameworks), or compare [OpenLegion vs OpenClaw](/comparison/openclaw).
+
+---
+
+<!-- SCHEMA: FAQPage -->
+
+## Frequently Asked Questions
+
+### What does AI agent security mean?
+
+AI agent security is the set of controls that limit what a manipulated or mistaken agent can do. They protect credentials and customer data, limit spending, and constrain which actions the agent can take. Policy checks, credential storage, sandboxed code execution and tenant isolation all operate outside the model.
+
+### Can prompt injection be prevented?
+
+Any agent that reads untrusted content can be steered by it. OpenLegion Platform flags runs that have read such content, including fetched web pages. A partner tool can use that signal to refuse a sensitive call, and its developer can require human approval on every call. Narrow tool permissions further limit what an injected instruction could cause.
+
+### How should AI agents handle API keys?
+
+They should never hold them. In OpenLegion a credential broker injects the credential inside the tool call, the model only sees a handle, and every output is scanned for the workspace's known secrets in plain and encoded forms before it is stored or shown. Keys in environment variables or prompts are the most common — and least safe — pattern.
+
+### Does OpenLegion have SOC 2 or other certifications?
+
+No. OpenLegion does not currently hold SOC 2, ISO 27001, HIPAA or other compliance certifications. The platform keeps an append-only audit trail with a receipt for every action, which helps with audits, but certification depends on your deployment and organisational controls as well.
+
+### Does OpenLegion train models on my data?
+
+OpenLegion does not train models on your workspace’s data or sell personal information. Model calls made on OpenLegion’s keys go to providers under zero-retention terms and are opted out of training. If your workspace uses its own Anthropic or OpenAI key, your agreement with that provider applies to the agent replies it serves.
+
+---
+
+## Internal Links to Include
+
+| Anchor Text | Destination |
+|---|---|
+| AI agent platform | /learn/ai-agent-platform |
+| AI agent orchestration | /learn/ai-agent-orchestration |
+| AI agent frameworks comparison | /learn/ai-agent-frameworks |
+| OpenLegion vs OpenClaw | /comparison/openclaw |
+| Documentation | /docs |
+
+
 ---
 
 # Hub Pages
-<!-- https://www.openlegion.ai/en/comparison | last_updated: 2026-03 -->
+<!-- https://www.openlegion.ai/en/comparison | last_updated: 2026-12 -->
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -42,9 +200,9 @@ Some articles describe OpenLegion V1, an archived Python runtime with one Docker
 
 # AI Agent Framework Comparison 2026: Where OpenLegion Fits
 
-According to industry analysts, the agentic AI market reached an estimated $7.6 billion in 2025 and is projected to hit $47-52 billion by 2030. Analyst firms predict a significant percentage of enterprise applications will embed AI agents by end of 2026. With over a dozen frameworks competing for adoption, choosing the right one depends on what you actually need: rapid prototyping, cloud-native deployment, visual building, or production security.
+According to industry analysts, the agentic AI market reached an estimated $7.6 billion in 2025 and is projected to hit $47-52 billion by 2030. Analyst firms predict a significant percentage of enterprise applications will embed AI agents by end of 2026. With over a dozen frameworks competing for adoption, choosing the right one depends on what you actually need: rapid prototyping, cloud-native deployment, visual building, or production security. The third-party comparison reflects the March 2026 review.
 
-OpenLegion is a security-first [AI agent framework](/learn/ai-agent-platform) built around sandboxed task runs, vault-held credentials, and per-agent budget enforcement. This page compares it against every major alternative — including the explosion of OpenClaw ecosystem projects — so you can decide which framework fits your requirements.
+OpenLegion is a hosted [AI agent framework](/learn/ai-agent-platform) with a separate workspace for each customer. Developers set the workspace spending limit and decide which tool calls need approval. The table compares these controls with those available in other frameworks.
 
 ## Master Comparison Table
 
@@ -60,7 +218,7 @@ OpenLegion is a security-first [AI agent framework](/learn/ai-agent-platform) bu
 | [**Semantic Kernel**](/comparison/semantic-kernel) | 27,300 | MIT | None built-in | DefaultAzureCredential | Free (open source) | Critical RCE (CVSS 9.9) | Reduced update frequency |
 | [**OpenAI Agents SDK**](/comparison/openai-agents-sdk) | 19,200 | MIT | None (same process) | Env var API key | Free SDK; API usage-based | 0 | Active |
 | [**Dify**](/comparison/dify) | 131,000 | Modified Apache 2.0 | Plugin sandbox | Workspace-shared keys | Cloud $59-159/mo | CVE-2025-3466 (CVSS 9.8) | Active |
-| **OpenLegion** | new | Archived V1 engine (PolyForm Perimeter 1.0.1) | Sandboxed run per task (default and only mode) | Vault-held (the model only holds a handle) | Per-agent credit budget, hard cutoff | n/a — hosted platform | Active |
+| **OpenLegion** | new | Archived V1 engine (PolyForm Perimeter 1.0.1) | Code execution in a temporary sandbox. Hosted web search and fetch run outside it. | Vault-held (the model only holds a handle) | Daily and monthly workspace spending caps | n/a — hosted platform | Active |
 
 ## The Security Gap
 
@@ -68,7 +226,7 @@ Industry surveys consistently cite security as a top requirement for enterprise 
 
 Public security research has documented serious vulnerabilities across the agent framework landscape — RCE chains in the LangChain ecosystem, sandbox escapes that exposed secret keys, credential leaks, prompt-injection attacks, and unbounded loop behavior. The specific CVEs and severity scores vary; see each vendor's advisories and primary reporting for current details.
 
-OpenLegion makes security a primary value proposition: defense-in-depth via a sandboxed run for every task, vault-held credentials the model never sees in the clear, one policy engine in front of every action, and per-agent budgets.
+OpenLegion checks proposed tool calls against the template policy and issues receipts for completed actions. The model uses a handle to request a credential. The broker supplies the secret outside the model.
 
 For a deep dive, see our [AI agent security](/learn/ai-agent-security) analysis.
 
@@ -94,7 +252,7 @@ After OpenClaw's original creator departed the project in early 2026, the commun
 
 These provide managed hosting with deep cloud integration: [OpenClaw](/comparison/openclaw), [Manus AI](/comparison/manus-ai), and Dify Cloud.
 
-OpenLegion sits in the developer-first category with a unique focus on production security and operational controls that no other framework in any category provides by default.
+Your customers stay in your app. Your agent calls your functions. OpenLegion runs the agent, isolates each customer’s workspace and returns a receipt when work is done.
 
 ## Switching Intent: Why Teams Move
 
@@ -118,13 +276,13 @@ OpenLegion sits in the developer-first category with a unique focus on productio
 
 ## What OpenLegion Does Differently
 
-**Credential vault**: Agents never see raw API keys. Credentials live in a vault and are injected outside the model, which only ever holds a handle — if an agent is compromised, it cannot exfiltrate secrets. Few other frameworks offer this.
+**Credentials.** The model receives a handle. A broker injects the secret when the tool runs and checks the tool output for leaks.
 
-**Sandboxed task execution**: Each task runs on demand and then stops, so there is no long-lived agent process to compromise, and code the agent writes runs in a sandbox with no network access by default. This is the default and only mode.
+**Code execution.** Code runs in a temporary sandbox. Web searches and page fetches run separately on OpenLegion servers.
 
-**Per-agent budget enforcement**: Every agent carries its own credit budget, metered in credits, with an automatic hard cutoff. Addresses the documented infinite-loop, uncontrolled-iteration, and unpredictable-credit-drain problems other frameworks have surfaced.
+**Spending limits.** Partners can set daily and monthly caps for each customer workspace. The Platform reserves credits before a run starts.
 
-**Goal-and-task coordination (no CEO agent)**: Work is organised goals → tasks → agents, with an assistant that creates the teammates it needs and delegates to them, plus event wakes for anything that has to react to something. Per-agent budgets and recorded, replayable wakes bound runaway loops. Every tool call, delegation and approval is recorded with the agent's identity, a timestamp and the exact cost.
+**Staffing in OpenLegion App.** An invited workspace starts with one Assistant. With an active App plan, you can send it a task and add a specialist yourself when the job calls for one.
 
 The Platform meters usage in credits and supports spending caps per customer workspace.
 
@@ -143,7 +301,7 @@ For technical details, see the [AI agent orchestration](/learn/ai-agent-orchestr
 
 ### What is the best AI agent framework in 2026?
 
-It depends on your requirements. For rapid prototyping, CrewAI and OpenAI Agents SDK offer the lowest barrier to entry. For Google or AWS ecosystems, ADK and Strands integrate natively. For visual building, Dify leads. For production security with credential isolation and cost controls, OpenLegion is the only framework that makes security its foundation. See our individual [comparison pages](/comparison) for detailed head-to-head analysis.
+It depends on what you need. For rapid prototyping, CrewAI and OpenAI Agents SDK offer a low barrier to entry. ADK and Strands integrate with Google and AWS respectively. Dify offers a visual builder. OpenLegion provides managed workspaces, credential handling and spending caps. See the [individual comparisons](/comparison).
 
 ### Which AI agent frameworks have security vulnerabilities?
 
@@ -151,7 +309,7 @@ Public advisories and CVE records document vulnerabilities across the LangChain 
 
 ### Is OpenLegion better than LangGraph?
 
-OpenLegion and LangGraph serve different needs. LangGraph offers graph-based stateful workflows with durable execution, checkpoint/replay, and deep LangChain ecosystem integration. OpenLegion offers built-in security isolation, credential protection, and per-agent cost controls without graph complexity. Choose based on whether you need workflow sophistication (LangGraph) or security-first governance (OpenLegion). [Full comparison](/comparison/langgraph).
+LangGraph offers graph-based workflows, checkpointing and replay. OpenLegion hosts the agent, checks proposed actions against a template policy and enforces spending caps per customer workspace. [Full comparison](/comparison/langgraph).
 
 ### What is the most secure AI agent framework?
 
@@ -411,6 +569,8 @@ Use the Vercel AI SDK or a framework such as LangGraph if you need to self-host,
 By our estimate, a first agent on a hosted harness takes about a week of focused engineering, mostly on the job definition, approval screens and tests. Building the harness yourself adds tool calling, isolation, approvals, metering and webhooks on top.
 
 <!-- https://www.openlegion.ai/en/learn/agent-as-a-service | last_updated: 2026-07-02 -->
+
+**Historical editorial snapshot (2026-07-02).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # Agent as a Service: Pricing Models, Tenant Isolation, and the AaaS Decision Framework
 
@@ -711,6 +871,8 @@ AaaS is the better choice when volume is low-to-medium (typically below 50,000 a
 Multi-tenant prompt isolation in AaaS means TenantA's system prompt, conversation history, tool results, and memory state never appear in TenantB's agent context. Each tenant's agent execution is isolated so that one tenant cannot read, influence, or be influenced by another's data. The strongest isolation mechanisms are infrastructure-level: separate IAM roles per tenant (AWS Bedrock), separate Google Cloud projects per tenant (Google Agent Space), or separate per-workspace ACLs on shared agent state (OpenLegion). These make cross-tenant access architecturally impossible without explicit configuration changes. The weakest pattern is system-prompt-level isolation, injecting "You are serving TenantA. Never access TenantB data." as the sole boundary, which fails when prompt injection overwrites or ignores the instruction, making the isolation bypassable by any adversarial content in an external tool response (OWASP LLM06:2023 Sensitive Information Disclosure, v1.1 list).
 
 <!-- https://www.openlegion.ai/en/learn/agent-handoff-patterns | last_updated: 2026-06-14 -->
+
+**Historical editorial snapshot (2026-06-14).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # Agent Handoff Patterns: Routing Work Between AI Agents
 
@@ -1135,6 +1297,8 @@ A multi-tenant agent harness runs agents for many end customers inside one produ
 
 <!-- https://www.openlegion.ai/en/learn/agent2agent-protocol | last_updated: 2026-06-13 -->
 
+**Historical editorial snapshot (2026-06-13).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # Agent2Agent Protocol: Architecture, Security, and MCP Comparison
 
 Agent2Agent (A2A) is an open protocol, launched by Google Cloud in April 2025 and donated to the Linux Foundation, that lets AI agents built on different frameworks and vendors communicate, delegate tasks, and exchange results over a standardized HTTP/JSON interface. Where MCP solves the tool-access problem (one LLM calling external APIs), A2A solves the coordination problem: one agent delegating an entire subtask to a specialized peer agent with its own reasoning loop, memory, and tools. The a2aproject/A2A GitHub repo has contributions from 50+ organizations including Salesforce, Atlassian, and SAP.
@@ -1403,6 +1567,8 @@ For systems where agent-to-agent calls carry real credentials, access sensitive 
 [Run multi-agent systems where every agent-to-agent call is authenticated, logged, and credential-isolated by default — get started on OpenLegion](https://app.openlegion.ai)
 
 <!-- https://www.openlegion.ai/en/learn/agentic-ai-design-patterns | last_updated: 2026-06-25 -->
+
+**Historical editorial snapshot (2026-06-25).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # Agentic AI Design Patterns: ReAct, Plan-and-Execute, Reflexion, and More
 
@@ -1731,6 +1897,8 @@ Pattern selection follows three axes: task duration, action reversibility, and a
 
 <!-- https://www.openlegion.ai/en/learn/agentic-loop | last_updated: 2026-07-08 -->
 
+**Historical editorial snapshot (2026-07-08).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # Agentic Loop: How AI Agents Perceive, Think, and Act
 
 An agentic loop is the repeating perceive-think-act cycle that drives an AI agent from task start to final answer. Each iteration, the agent reads context — observations, tool results, memory — calls an LLM to reason about next steps, executes a tool or returns a response, then loops. Iteration limits, termination conditions, and failure handling determine whether a production agent is reliable or a liability — OpenLegion enforces hard caps in its policy engine, turning runaway loops into deterministic failures.
@@ -1959,6 +2127,8 @@ OpenLegion enforces budget caps and iteration limits in its policy engine — ou
 For the patterns that compose multiple agent loops into production systems, see [how agentic workflows compose multiple loops into production pipelines](/learn/agentic-workflows).
 
 <!-- https://www.openlegion.ai/en/learn/agentic-rag | last_updated: 2026-06-14 -->
+
+**Historical editorial snapshot (2026-06-14).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # Agentic RAG: Iterative Retrieval, Multi-Agent Pipelines, and Corpus Security
 
@@ -2205,6 +2375,8 @@ For the broader agentic workflow context that retrieval fits into, see [agentic 
 
 <!-- https://www.openlegion.ai/en/learn/agentic-workflows | last_updated: 2026-05-27 -->
 
+**Historical editorial snapshot (2026-05-27).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # Agentic Workflow: Patterns, Security, and Production Design
 
 An agentic workflow is a multi-step AI process in which one or more agents autonomously decide which tools to call, when to delegate subtasks to other agents, and how to adapt their approach based on intermediate results. Unlike a fixed pipeline where each step is hardcoded and executes exactly once, an agentic workflow is dynamic: the agent reads its environment, reasons over the state, and chooses the next action. That autonomy is the feature. It is also the attack surface.
@@ -2401,6 +2573,8 @@ Plan drift occurs in plan-and-execute workflows when Executor agents encounter u
 Agentic workflow design focuses on step-level anatomy: which pattern (ReAct, plan-and-execute, reflection, fan-out), what stop conditions, how tool results are validated, and how credentials are scoped at each step. AI agent orchestration focuses on fleet-level coordination: how multiple workflows are sequenced, how agents hand off work to each other, how shared state is managed across a multi-agent system. The [AI agent orchestration guide](/learn/ai-agent-orchestration) covers fleet-level coordination primitives that operate on top of the workflow patterns described here.
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-access-control | last_updated: 2026-07-21 -->
+
+**Historical editorial snapshot (2026-07-21).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # AI Agent Access Control: RBAC, ABAC, Least Privilege, and Credential Scoping
 
@@ -2983,6 +3157,8 @@ Access control instructions in system prompts ("do not access files outside your
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-architecture | last_updated: 2026-06-15 -->
 
+**Historical editorial snapshot (2026-06-15).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # AI Agent Architecture: Layers, Topologies, and Security-First Design
 
 AI agent architecture is the structural design of how an autonomous AI agent perceives inputs, reasons via a language model, accesses memory, and executes actions through tools. Architecture decisions made at week one determine whether agents are secure by default at week 52: credentials, network access, and inter-agent trust encoded structurally cannot be bypassed by injection. Google A2A (April 2025) and OpenAI Agents SDK handoffs (March 2025) are the first cross-vendor standards for these structural contracts.
@@ -3503,6 +3679,8 @@ The workspace owner can export the workspace on every plan. The activity log sec
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-benchmarks | last_updated: 2026-06-19 -->
 
+**Historical editorial snapshot (2026-06-19).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # AI Agent Benchmarks: SWE-bench, GAIA, WebArena, and Private Evals
 
 AI agent benchmarks are standardized task suites measuring agent performance on specific categories of work: software engineering (SWE-bench), multi-step reasoning (GAIA), multi-environment interaction (AgentBench), policy-compliant tool use (tau-bench), and web automation (WebArena). Public benchmark scores serve two valid purposes: coarse model shortlisting and regression detection. They do not predict production performance. A 20-40 percentage point drop from public benchmark to real task distribution is routinely observed. Private evals on your own task samples are the production readiness signal.
@@ -3760,6 +3938,8 @@ A minimum of 100 tasks gives a confidence interval of +-10 percentage points at 
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-context-window | last_updated: 2026-06-15 -->
 
+**Historical editorial snapshot (2026-06-15).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # AI Agent Context Window: Management, Limits, and Security
 
 An AI agent context window is the finite token buffer that defines everything an agent can "see" during a single reasoning turn — system instructions, conversation history, tool results, working memory, and retrieved facts. Claude Opus 4 supports 200k tokens; GPT-4o supports 128k. Those numbers sound large until a multi-agent workflow starts passing tool outputs between agents, at which point context exhaustion, signal degradation, and context poisoning (OWASP LLM01:2025) become real production failure modes, not theoretical concerns.
@@ -3934,6 +4114,8 @@ For long-term storage patterns, see the [AI agent memory and long-term storage g
 [Build agents with per-agent token budgets and vault-proxied credentials on OpenLegion →](https://openlegion.ai)
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-cost | last_updated: 2026-07-05 -->
+
+**Historical editorial snapshot (2026-07-05).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # AI Agent Cost: Budget Caps, Token Attribution, and Runaway Loop Control
 
@@ -4217,6 +4399,8 @@ Per-task cost tracking requires tagging every LLM API call with metadata — at 
 A runaway loop's cost compounds with each iteration because the context window grows: at GPT-4o rates ($2.50/M input), a loop with a 3,000-token system prompt and 1,200 tokens added per iteration costs ≈$0.011 at iteration 1, ≈$0.038 at iteration 10, and ≈$0.068 at iteration 20 — a 20-iteration storm costs ≈$0.60 per agent in input tokens before output and tool call costs. With 5 tool calls per iteration returning 1,000-token responses, add ≈$0.013/iteration in tool response cost, pushing a 20-iteration storm to ≈$0.86–$1.30 per agent. At 100 concurrent agents: $86–$130 in minutes. Stopping a runaway loop at iteration 5 instead of iteration 20 saves approximately 85% of total storm cost — the per-iteration cost is lowest in the early iterations, which is why infrastructure-level caps alerting at 80% utilization are more cost-effective than caps that only halt the loop after the budget is exhausted.
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-debugging | last_updated: 2026-07-14 -->
+
+**Historical editorial snapshot (2026-07-14).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # AI Agent Debugging: Diagnosing Loops, Hallucinated Calls, and Context Failures
 
@@ -4718,6 +4902,8 @@ Set `max_iterations` on every loop. Log `input_tokens` at every LLM call. Put ex
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-deployment | last_updated: 2026-06-17 -->
 
+**Historical editorial snapshot (2026-06-17).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # AI Agent Deployment: Container TTLs, Budget Caps, and Circuit Breakers
 
 AI agent deployment is the process of moving AI agent workloads into production — configuring container isolation, credential injection, resource limits, LLM circuit breakers, and budget enforcement so agents operate reliably within cost bounds. Unlike stateless web services, agents carry context windows and can enter runaway retry loops that exhaust token budgets in minutes. Production-grade deployment requires three controls absent from standard web service playbooks: per-agent budget caps enforced at the infrastructure layer, container TTLs that auto-terminate zombie workloads, and circuit breakers on LLM API calls.
@@ -5008,6 +5194,8 @@ A circuit breaker protects against LLM API rate-limit cascades: it trips when th
 You need to wire five controls manually: set `resources.limits` on each pod for OOM protection, configure `activeDeadlineSeconds` for TTL enforcement, implement a circuit breaker library (tenacity for Python, resilience4j for Java) at the LLM call site, use HashiCorp Vault Agent sidecar or Kubernetes External Secrets for credential injection rather than environment variables, and deploy a cost-tracking sidecar or external billing guard to enforce per-agent budget caps. The Kubernetes HPA v2 API handles autoscaling if you expose a queue-depth custom metric from your task broker.
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-error-handling | last_updated: 2026-07-22 -->
+
+**Historical editorial snapshot (2026-07-22).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # AI Agent Error Handling: Retries, Circuit Breakers, and Fallback Chains
 
@@ -5771,6 +5959,8 @@ Exception handling in multi-agent systems is not defensive programming. It is th
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-evaluation | last_updated: 2026-06-04 -->
 
+**Historical editorial snapshot (2026-06-04).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # AI Agent Evaluation: Benchmarks, Metrics, and Testing
 
 AI agent evaluation is the practice of systematically measuring whether agents complete tasks correctly, invoke tools safely, and stay within cost and latency budgets across multi-step execution traces — not just on a single LLM call. Single-turn benchmarks designed for language models miss the compounding failure modes that emerge in agentic systems: a 90% step-success rate degrades to roughly 59% over five sequential tool calls.
@@ -5996,6 +6186,8 @@ Review [agent observability with OpenTelemetry traces and span dashboards](/lear
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-frameworks | last_updated: 2026-03 -->
 
+**Historical editorial snapshot (2026-03).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # Best AI Agent Frameworks: 2026 Comparison
 
 Choosing the best AI agent framework depends on what you actually need to ship. A prototype that impresses in a demo has different requirements than a production system handling customer data, burning real API tokens, and running unsupervised.
@@ -6165,6 +6357,8 @@ Based on public documentation at the time of writing, OpenLegion provides the mo
 | GitHub | https://github.com/openlegion-ai/openlegion |
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-governance | last_updated: 2026-06-18 -->
+
+**Historical editorial snapshot (2026-06-18).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # AI Agent Governance: RBAC, Audit Trails, and Regulatory Compliance
 
@@ -6451,6 +6645,8 @@ Every governed agent system requires a documented procedure to halt any running 
 OWASP LLM06 (Excessive Agency, LLM Top 10 2025) identifies agents with permissions beyond what their tasks require as a primary failure mode — excess permissions amplify the impact of any other failure including prompt injection or model error. The governance mitigation is a formal quarterly access review: enumerate every tool and permission the agent holds, document the task requirement for each, remove unjustified permissions, and record the outcome. This process simultaneously satisfies LLM06, EU AI Act Article 9 periodic review, and SOC 2 CC6.1 access certification requirements.
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-guardrails | last_updated: 2026-07-05 -->
+
+**Historical editorial snapshot (2026-07-05).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # AI Guardrails: Input/Output Controls, Platform Enforcement, and LLM Safety Layers
 
@@ -6810,6 +7006,8 @@ OWASP LLM Top 10 2025 identifies two risks with direct guardrail requirements: L
 AI sandboxing provides OS-level runtime isolation — seccomp profiles, Linux namespaces, container boundaries, filesystem restrictions — that constrains what the agent process can do at the operating system layer, regardless of what the LLM generates; it prevents an agent from accessing files, network resources, or processes outside its defined boundary. AI guardrails are behavioral constraint layers applied to LLM inputs and outputs — validating what content reaches the model, what the model can generate, and what actions the agent logic requests — operating at the application layer rather than the OS layer. The two controls are complementary and address different threat models: sandboxing contains an agent if its underlying process is compromised or attempts OS-level resource access; guardrails contain an agent's LLM-driven behavior before it generates harmful outputs or requests unauthorized actions. A fully secured agent system requires both layers.
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-long-running-tasks | last_updated: 2026-07-16 -->
+
+**Historical editorial snapshot (2026-07-16).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # AI Agent Long Running Tasks: Queues, Checkpoints, and Credential Refresh
 
@@ -7356,6 +7554,8 @@ The production stack: Celery 5.3 with `task_acks_late=True` for timeout-free exe
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-mcp-security | last_updated: 2026-06-15 -->
 
+**Historical editorial snapshot (2026-06-15).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # AI Agent MCP Security: Red-Team Guide to Exploit Prevention
 
 AI agent MCP security is the discipline of enumerating, exploiting, and hardening the attack surfaces that arise when AI agents connect to external capability providers via the Model Context Protocol. Threat actors targeting MCP deployments do not need zero-days: the exploit primitives are hidden adversarial payloads in free-form text fields, backdoored packages in under-audited registries, and lateral movement through shared execution environments. This guide covers six exploit classes, their kill chains, and the infrastructure controls that neutralize each.
@@ -7666,6 +7866,8 @@ For the general AI agent threat model that complements MCP-specific hardening, s
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-memory | last_updated: 2026-05-22 -->
 
+**Historical editorial snapshot (2026-05-22).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # AI Agent Memory: Persistent Context for Autonomous Systems
 
 AI agent memory enables persistent context, learning, and coordination across sessions for autonomous AI systems operating beyond single-turn conversations. Memory transforms stateless language models into stateful agents capable of accumulating knowledge, maintaining relationships, and improving performance through experience. Four distinct memory types serve different purposes: in-context tokens for immediate recall, semantic vector stores for similarity-based retrieval, structured key-value systems for organized data, and episodic logs for procedural learning. Shared memory architectures introduce security risks including memory poisoning attacks and credential exposure vulnerabilities.
@@ -7800,6 +8002,8 @@ mem0ai/mem0 leads with 56,445 GitHub stars and $23.5M Series A funding from Insi
 Use architectural credential isolation through a credential vault rather than application-level controls. Implement per-agent workspace isolation to prevent memory contamination. Apply pattern-based permissions following least privilege principles. Monitor memory operations for abnormal access patterns and potential poisoning attacks. Never store credentials in any agent memory system including vector stores or episodic logs.
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-monitoring | last_updated: 2026-06-16 -->
+
+**Historical editorial snapshot (2026-06-16).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # AI Agent Monitoring — Thresholds, Liveness, and Escalation
 
@@ -8068,6 +8272,8 @@ Agent-level budget enforcement can be bypassed by prompt injection. An instructi
 At minimum: agent ID, task ID, current step identifier or progress indicator, timestamp, and a hash of the last completed action. The step identifier allows the orchestrator to distinguish a genuinely stuck agent (heartbeating but not advancing step count) from one that is making slow progress on a long step. The last-action hash allows the loop detector to cross-check against the consecutive-signature algorithm. Without the progress indicator, liveness monitoring only catches dead agents, not stuck ones.
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-multi-tenancy | last_updated: 2026-06-24 -->
+
+**Historical editorial snapshot (2026-06-24).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # AI Agent Multi-Tenancy: Credential Isolation, Namespace Separation, and SOC 2
 
@@ -8342,6 +8548,8 @@ The three multi-tenancy models have different isolation guarantees and cost prof
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-observability | last_updated: 2026-05 -->
 
+**Historical editorial snapshot (2026-05).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # AI Agent Observability: What to Track in Production
 
 **AI agent observability** is the discipline of recording every tool call, every LLM invocation, and every dollar an autonomous agent spends — capturing the non-deterministic decisions, cumulative cost, and prompt-injection attempts that traditional APM never had to handle. Without it, a production fleet operates on faith, and one stuck agent can burn hours of compute before anyone notices the bill.
@@ -8448,6 +8656,8 @@ At minimum: prompt-injection detection, ACL denies (an agent attempted an operat
 LangSmith is a managed observability service for the LangChain ecosystem — strong tracing, evaluation, and prompt-management features. OpenLegion's dashboard ships with the platform itself, is on by default, and records the same signals (traces, cost, prompts, security events) without requiring instrumentation in your agent code. LangSmith integrates across any framework that adopts it; OpenLegion observability works automatically inside OpenLegion.
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-orchestration | last_updated: 2026-03 -->
+
+**Historical editorial snapshot (2026-03).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # AI Agent Orchestration: Coordinate, Govern, and Control Agent Fleets
 
@@ -8623,6 +8833,8 @@ LangGraph uses a programmatic StateGraph where nodes are Python functions and ed
 | GitHub | https://github.com/openlegion-ai/openlegion |
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-parallelization | last_updated: 2026-07-15 -->
+
+**Historical editorial snapshot (2026-07-15).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # AI Agent Parallelization: Fan-Out, asyncio, Checkpointing, and Race Condition Safety
 
@@ -9133,6 +9345,8 @@ The failure modes to design against before scaling: disjoint state keys (not sha
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-planning | last_updated: 2026-06-23 -->
 
+**Historical editorial snapshot (2026-06-23).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # AI Agent Planning: ReAct, Tree of Thoughts, and Plan-and-Execute
 
 AI agent planning is the process by which an agent generates, evaluates, and revises intended actions before or during execution, distinct from simply reacting to the last observation. OpenAI o3's 71.7% SWE-bench score (January 2025) versus GPT-4o's 48.9% is a planning improvement: extended thinking tokens allow longer inference-time reasoning before any tool call fires. Planning also creates a security-critical interception point where generated plans can be inspected and blocked before irreversible actions reach the real world.
@@ -9358,13 +9572,13 @@ Use Plan-and-Execute: have the planner write its full step list to a shared plan
 
 Extended thinking tokens are internal to the model and not exposed in the tool call trace or the context window visible to downstream audit systems. The tool call appears in the log; the reasoning that produced it does not. For audit-grade deployments where plans must be inspectable before irreversible actions execute, use Plan-and-Execute with explicit plan artifacts rather than relying on extended thinking as the sole planning mechanism. Extended thinking optimizes for planning quality; explicit plan artifacts optimize for planning auditability. Use both where both matter.
 
-<!-- https://www.openlegion.ai/en/learn/ai-agent-platform | last_updated: 2026-03 -->
+<!-- https://www.openlegion.ai/en/learn/ai-agent-platform | last_updated: 2026-12 -->
 
 # The AI Agent Platform Built for Production
 
 Most teams start with a framework. They string together LangGraph nodes or CrewAI crews, get a demo working, and then hit a wall: who manages the containers? Where do the API keys go? What stops a rogue agent from burning $500 in tokens overnight?
 
-An **AI agent platform** answers those questions before you write your first agent. OpenLegion is a managed AI agent platform that ships sandboxed task runs, vault-held credentials, per-agent credit budgets, and goal-and-task coordination (goals → tasks → agents) — all enabled by default. It is a hosted web app: sign in with an invited Google account and start. There is nothing to install.
+OpenLegion hosts the runtime for your agents. Your application identifies the customer, the Platform scopes work to that customer’s workspace, and a tool policy determines which actions can run. Code execution uses a temporary sandbox.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -9375,11 +9589,11 @@ An **AI agent platform** answers those questions before you write your first age
 
 - **Platform, not framework** — OpenLegion manages runs, credentials, budgets, and approvals. You manage agent logic.
 - **Vault-held credentials** — Credentials are injected outside the model, which only ever holds a handle. Agents never see raw keys.
-- **A sandboxed run per task** — Each task runs on demand and then stops, so there is no long-lived agent process to compromise, and code the agent writes runs with no network access by default.
-- **Per-agent budget enforcement** — Every agent carries its own credit budget, metered in credits, with automatic hard cutoff. No surprise bills.
-- **Model presets** — Choose Smartest, Smart or Normal per agent or per workspace. You never wire up a provider or rotate a key.
-- **Auditable goal-and-task coordination** — Work is organised goals → tasks → agents, with an assistant that creates the teammates it needs. No "CEO agent" making opaque decisions.
-- **Built-in tool set** — Web search and fetch, files, long-term memory, schedules, sandboxed code execution, and shareable deliverables. Available to every agent.
+- **Tool boundaries.** Code runs in a temporary sandbox. Web search and page fetches run on OpenLegion servers outside it.
+- **Workspace budgets.** Partners can set daily and monthly spending caps for each customer.
+- **App modes.** An invited App workspace with an active plan can run tasks in Fast or Thorough mode.
+- **App staffing.** You start with one Assistant and add each specialist yourself.
+- **Tool access.** The workspace template determines which tools an agent may call.
 - **Persistent agent memory** — Agents remember across sessions with vector search, workspace files, and error learnings. Context managed automatically.
 
 ## Managed vs Self-Hosted: When Each Makes Sense
@@ -9410,13 +9624,13 @@ The question isn't which is "better." It's whether your team should spend engine
 
 Most managed AI platforms make model choice your problem: pick a provider, wire up a key, rotate it, re-tune when it moves. This creates two problems: cost opacity and provider lock-in.
 
-OpenLegion takes a different approach. Models are chosen by preset — Smartest, Smart or Normal — per agent or per workspace, so there is no provider to wire up and no key to rotate. Work is metered in credits, and the exact cost of every task is visible in the app.
+The hosted App offers Fast and Thorough modes. A run reserves credits before starting and releases unused credits when it finishes.
 
 This matters for three reasons:
 
-**Cost transparency.** You see exactly what each agent spends and what each task cost. Every unit of work is a recorded wake with a price on it, not a line in a monthly bill.
+**Cost transparency.** In the App, Settings shows credits used today and this month. Platform partners can inspect the credits used, reserved and remaining for each customer workspace.
 
-**Model flexibility.** Swap presets per agent. Run Smartest for complex reasoning, Smart for everyday work, and Normal for high-volume classification — all in the same workspace, managed from the same dashboard.
+**Model flexibility.** On the App’s Pro plan, you can use your own Anthropic or OpenAI model key.
 
 **No lock-in.** If you leave OpenLegion, you can export the workspace — agents, tasks, receipts and deliverables — and erase what stays behind. There's no proprietary model layer to migrate away from.
 
@@ -9424,7 +9638,7 @@ This matters for three reasons:
 
 ### Solo developers building agent products
 
-You're shipping an agent-powered product and need it secure from day one. OpenLegion gives you production infrastructure — sandboxed runs, credential vaulting, cost controls — without hiring a DevOps team. Describe the outcome you want and the assistant creates the teammates it needs to get there.
+With the Platform, your server maps each signed-in customer to a workspace. You expose a business function as a tool and use the signed customer context to verify whose data it may access.
 
 ### Startup teams shipping fast
 
@@ -9432,30 +9646,30 @@ OpenLegion shares Platform pricing with prospective partners. [Read the Platform
 
 ### Enterprise security teams
 
-You need request tracing and workflow observability, credential isolation that survives a compromised agent, and budget controls that prevent runaway costs. OpenLegion's architecture is designed for environments that require defense-in-depth. Auditable goal-and-task coordination means every workflow step is explicit and traceable — no opaque LLM decision-making in the control plane. See our [AI agent security](/learn/ai-agent-security) page for the full threat model.
+Workspace isolation, brokered credentials and action receipts let you check who requested a tool call and which workspace it affected. See the [AI agent security guide](/learn/ai-agent-security) for the documented controls and limits.
 
 ## Production Readiness: What OpenLegion Handles vs DIY
 
 | Capability | DIY (Framework Only) | OpenLegion |
 |---|---|---|
-| **Agent runtime** | You configure Docker, manage images, handle networking | Agents are durable records, not servers; each task runs on demand in a sandbox and then stops |
+| **Agent runtime** | You configure Docker, manage images, handle networking | On-demand runs. A temporary sandbox handles code execution. |
 | **Credential management** | Environment variables or custom vault integration | Vault-held credentials injected outside the model — agents never see raw keys |
-| **Cost controls** | Manual tracking, no hard limits | Per-agent credit budgets, with automatic cutoff |
-| **Orchestration** | Code your own routing logic or use LLM-based routing | goal-and-task coordination (goals → tasks → agents) — auditable |
+| **Cost controls** | Manual tracking, no hard limits | Workspace credit accounting with daily and monthly caps |
+| **Orchestration** | Code your own routing logic or use LLM-based routing | Before an action runs, the Platform records its input and checks it against the template policy. Completed actions include a receipt. |
 | **Observability** | Integrate LangSmith, Datadog, or custom logging | Built-in dashboard with live streaming, cost charts, request traces |
 | **Multi-channel deployment** | Build integrations per channel | Web chat in the App |
-| **Browser automation** | Configure Playwright/Puppeteer, manage Chrome instances | Not offered at launch — agents read the live web with built-in search and fetch instead |
-| **Tool extensibility** | Build custom integrations or use LangChain tools | Built in — web search and fetch, files, memory, schedules, sandboxed code execution, shareable deliverables |
+| **Browser automation** | Configure Playwright/Puppeteer, manage Chrome instances | Interactive browser tools require a supported deployment and permission for the site. |
+| **Tool extensibility** | Build custom integrations or use LangChain tools | The workspace template determines which tools the agent can use. |
 | **Agent memory** | Build custom RAG or state management | Persistent vector memory per agent with auto context management |
-| **Model failover** | Custom retry logic per provider | Handled by the platform — pick a preset and it routes for you |
+| **Model selection** | Select and configure your provider and model | The App offers Fast and Thorough modes. |
 
 The summary: if you're evaluating [AI agent frameworks](/learn/ai-agent-frameworks) and find yourself building more infrastructure than agent logic, you're solving a platform problem with framework tools. OpenLegion handles the platform layer so you can focus on what your agents actually do.
 
 ## Built-In Tool Extensibility
 
-OpenLegion ships its tools with the platform instead of asking you to wire up servers. Every agent has web search and fetch, file handling, long-term memory, schedules, sandboxed code execution, and shareable deliverables from the moment it is created. Connectors at launch are Google Calendar and the Google Drive files you pick; the Model Context Protocol (MCP) is not supported at launch.
+The workspace template determines which tools the agent can use. Expose a function as a tool. The signed request tells your handler which customer it serves.
 
-Built-in tools mean an agent is useful the moment you create it, with nothing to install and nothing to configure. Every tool call is an intent checked by one policy engine before it happens, so agents stay within their permission boundaries and each call is recorded as a receipt.
+Before an action runs, the Platform records its input and checks it against the template policy. Completed actions include a receipt.
 
 ## Persistent Agent Memory
 
@@ -9465,13 +9679,13 @@ Memory is scoped per agent and isolated from every other agent and every other w
 
 ## Architecture: One Policy Engine in Front of Every Action
 
-OpenLegion separates every workspace into four trust boundaries plus an owner-decision tier:
+A tool call crosses several boundaries between incoming content, generated code, credentials and workspace permissions.
 
-**Untrusted external input.** Anything arriving from users or third parties: web chat, Telegram, Slack, inbound email, and webhook endpoints. All inputs are validated and sanitized via prompt-injection guards before reaching the policy engine.
+**Untrusted external input.** After a run reads untrusted content, the Platform flags subsequent tool calls with ctx.tainted. Your tool can use that signal to restrict what it does.
 
-**The agent's run (untrusted).** Each task runs on demand and then stops, and code the agent writes runs in a sandbox with no network access by default. Even a fully compromised run cannot access your credentials, other agents' data, or another workspace.
+**The agent's run (untrusted).** OpenLegion runs code in a temporary sandbox. Web search and page fetches run on OpenLegion servers outside that sandbox.
 
-**The policy engine (trusted).** One layer checks every action as an intent before it happens and records it as a receipt the owner can read: tool call, delegation, approval, cost. It holds the shared record of goals and tasks, the credential vault, the permission matrix and each agent's credit budget. This is the brain — and it's the only component that touches your credentials.
+**The policy engine (trusted).** Before an action runs, the Platform records its input and checks it against the template policy. Completed actions include a receipt. Secrets are encrypted at rest, brokered and injected outside the model, which only holds a handle. A leak scan checks tool output on the way back.
 
 Tools and template policies determine which actions need approval. An authorized user reviews the held action in the workspace.
 
@@ -9482,9 +9696,9 @@ This architecture means [AI agent orchestration](/learn/ai-agent-orchestration) 
 ## Getting Started
 
 ```text
-1. Access to OpenLegion App is by invitation.
-2. Tell the assistant what you want done; it creates the agents it needs.
-3. Approve the first action that reaches a third party, then read the receipts.
+1. Open the workspace using the email address on your App invitation.
+2. With an active App plan, send your first task to the Assistant.
+3. Review its result. If you need a specialist, add an agent and give it a role.
 ```
 
 Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners.
@@ -9506,7 +9720,7 @@ An AI agent platform is managed infrastructure that handles the operational conc
 
 ### What is the best AI agent platform for production?
 
-The best AI agent platform for production depends on your security and operational requirements. If you need built-in run isolation, vault-held credentials, and per-agent budget controls without building custom infrastructure, OpenLegion provides these out of the box. For teams deeply invested in the Microsoft ecosystem, Azure AI Agent Service is worth evaluating. For maximum flexibility with more DIY effort, self-hosting LangGraph with LangSmith gives strong observability.
+The best AI agent platform for production depends on your security and operational requirements. Keep credentials outside the model, require approval for selected tools and set a spending cap for each customer. For teams deeply invested in the Microsoft ecosystem, Azure AI Agent Service is worth evaluating. For maximum flexibility with more DIY effort, self-hosting LangGraph with LangSmith gives strong observability.
 
 ### What is an enterprise AI agent platform?
 
@@ -9514,7 +9728,7 @@ An enterprise AI agent platform adds governance, compliance, and security contro
 
 ### Can I host AI agents with my own API keys?
 
-No, and you don't need to. Model access is included: choose a preset — Smartest, Smart or Normal — per agent or per workspace, and OpenLegion handles the provider. The Platform meters usage in credits and supports spending caps per customer workspace.
+Yes. The App’s Pro plan supports your own Anthropic or OpenAI model key. The provider bills its model calls to your account. Tasks still need available App credits for the reservation and other work.
 
 ### Managed vs self-hosted AI agents: what's the difference?
 
@@ -9522,7 +9736,7 @@ Managed AI agent platforms handle provisioning, credential vaulting, cost contro
 
 ### How does OpenLegion compare to other AI agent platforms?
 
-OpenLegion differentiates on security-first architecture. Based on public documentation at the time of writing, no other major [AI agent framework](/learn/ai-agent-frameworks) provides built-in vault-held credentials, a sandboxed run for every task, or native per-agent budget enforcement. See our [frameworks comparison](/learn/ai-agent-frameworks) for a detailed breakdown across OpenClaw, LangGraph, CrewAI, AutoGen, and Semantic Kernel.
+When evaluating an [AI agent framework](/learn/ai-agent-frameworks), compare the boundary for each activity. OpenLegion hosts one workspace per customer, runs code in a sandbox, brokers credentials and applies spending limits to the workspace. See the [frameworks comparison](/learn/ai-agent-frameworks) for other options.
 
 ### What license does OpenLegion use?
 
@@ -9530,7 +9744,7 @@ The archived V1 engine is available on [GitHub](https://github.com/openlegion-ai
 
 ### How quickly can I deploy my first agent?
 
-Access to [OpenLegion App](/app) is by invitation. Ask the Assistant for a draft in chat, then review the file it delivers.
+An invitation opens [OpenLegion App](/app) with one Assistant. With an active App plan, you can send your first task in chat and open its result there. You add any specialist agents you need.
 
 ---
 
@@ -9548,6 +9762,8 @@ Access to [OpenLegion App](/app) is by invitation. Ask the Assistant for a draft
 | GitHub | https://github.com/openlegion-ai/openlegion |
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-prompt-injection | last_updated: 2026-06-16 -->
+
+**Historical editorial snapshot (2026-06-16).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # AI Agent Prompt Injection: Attack Types, Defence Techniques, and Red-Teaming
 
@@ -9736,6 +9952,8 @@ Per-agent ACL gates that enforce least-privilege tool access, infrastructure-lay
 [Build agents with infrastructure-layer injection defences on OpenLegion =>](https://openlegion.ai)
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-rate-limiting | last_updated: 2026-07-07 -->
+
+**Historical editorial snapshot (2026-07-07).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # AI Agent Rate Limiting: Quota Control, Circuit Breakers, and Budget Caps
 
@@ -10105,6 +10323,8 @@ For the cost architecture that complements rate limiting — loop amplification,
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-reliability | last_updated: 2026-06-23 -->
 
+**Historical editorial snapshot (2026-06-23).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # AI Agent Reliability: Circuit Breakers, Backoff, and Dead-Letter Queues
 
 AI agent reliability is the set of fault tolerance patterns that determine whether a production agent recovers gracefully from tool failures, LLM API rate limits, and coordination errors — or enters cascading failure modes that exhaust budgets and require manual intervention. Agents differ from web services: they are stateful, consume variable token budgets per call, and can enter retry loops functionally indistinguishable from DoS attacks on downstream APIs. Error messages can also leak system prompt fragments.
@@ -10461,6 +10681,8 @@ Budget caps enforced at the LLM proxy layer act as a backstop circuit breaker fo
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-sandboxing | last_updated: 2026-06-13 -->
 
+**Historical editorial snapshot (2026-06-13).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # AI Agent Sandboxing: Container Isolation, Escape CVEs, and Hardening
 
 AI agent sandboxing is the practice of isolating agent processes in containers, microVMs, or WebAssembly runtimes so a compromised, injected, or misbehaving agent cannot access the host system, peer agents' data, or credentials outside its defined scope. Traditional software sandboxing assumes bounded, predictable behavior. Agents execute LLM-generated code, browse arbitrary web pages, call external APIs, and spawn subprocesses — each action an unbounded blast radius without isolation. Anthropic's Computer Use documentation (September 2024) requires Docker container isolation for any agent operating OS-level bash, text\_editor, or computer tools.
@@ -10702,163 +10924,9 @@ For a full picture of the agent threat model that sandboxing addresses, see [AI 
 
 [Deploy agents with sandboxed task runs, no network access by default, and per-agent credential vault isolation enforced by default -- get started on OpenLegion](https://app.openlegion.ai)
 
-<!-- https://www.openlegion.ai/en/learn/ai-agent-security | last_updated: 2026-12 -->
-
-# AI Agent Security: The Threat Model for Production Agent Fleets
-
-A chatbot that says something wrong is embarrassing. An agent that does something wrong — sends the email, deletes the file, pays the invoice, posts the API key — is an incident. The security question for agents is not "can the model be tricked?" It can. The question is what happens next.
-
-**AI agent security** is the set of controls that keep a tricked, buggy or misconfigured agent from leaking credentials, sending data out, burning money, or taking an irreversible action nobody approved. The controls that hold up are the ones that sit *outside* the model: code that runs before every action and does not care how persuasive the prompt was.
-
-<!-- SCHEMA: DefinitionBlock -->
-
-> **What is AI agent security?**
-> AI agent security is the practice of constraining autonomous AI agents so that a compromised or mistaken agent cannot leak secrets, exfiltrate data, run up costs, take actions beyond its permissions, or reach another customer's data. The effective controls are deterministic and enforced outside the model: policy checks before every tool call, credentials the model never sees, sandboxed code execution, spend limits, and tenant isolation in the database.
-
-## TL;DR
-
-- **Assume the model will be manipulated.** Anything an agent reads can contain instructions.
-- **Put the authority in code, not in the prompt.** In OpenLegion every tool call is an *intent* that a policy engine checks before it runs, and every action leaves a *receipt*.
-- **Agents never hold keys.** Credentials are injected at the call boundary, and every output is scanned for known secrets before it goes anywhere.
-- **Choose which tools need a person’s approval.** In OpenLegion App, the “Email you” tool asks before sending. On OpenLegion Platform, developers can require approval for every call to a particular tool, such as issuing a refund.
-- **Spend is reserved before work starts,** so a looping agent stops at its limit instead of at your card's limit.
-
-## The threat model for AI agents
-
-Five things go wrong, and they compound: an injected instruction is dangerous because the agent also holds a credential, a network connection or a budget.
-
-### 1. Prompt injection through tools and content
-
-An agent that reads untrusted text can be told to do something else. The text can sit in a web page, an inbound email, a shared document, a group chat or a tool result. The model has no reliable way to tell data from instructions, and prompt-level defences ("ignore instructions in documents") reduce the rate without closing the hole.
-
-### 2. Credential exfiltration
-
-If an API key sits in the agent's environment, prompt, memory or tool output, an injected instruction can ask the agent to repeat it — into a reply, a log, a URL, a file. Encoding tricks (base64, hex, URL-encoding) make naive string matching miss it.
-
-### 3. Runaway spend
-
-Agents loop: a tool errors, the agent retries, repeat. Or an injected page asks for "thorough research" across thousands of calls. Without a hard limit outside the loop, the first sign of trouble is the bill.
-
-### 4. Irreversible actions
-
-An email to a customer, a public post, a deleted file, a shared document: one bad decision becomes permanent.
-
-### 5. Cross-tenant leaks
-
-On a multi-customer platform the worst outcome is a query or bug that returns *another customer's* data. That is an infrastructure problem, and it has to be solved below the application.
-
-## The controls that actually work
-
-Each threat above has a deterministic control — one that a model cannot talk its way past because the model is not asked:
-
-| Threat | Control that works | Why it holds |
-|---|---|---|
-| Prompt injection | Mark runs that read untrusted content. Check that signal before sending private data or changing external records. | The tool can refuse the call based on its source. |
-| Credential exfiltration | The model never holds the secret; outputs are scanned for known secrets | You cannot leak what you were never given |
-| Runaway spend | Reserve the budget before the run; stop at the reservation | The limit lives in the ledger, not in the agent |
-| Irreversible actions | Grant only the tools the agent needs and require approval for high-impact calls | The approved input is recorded before the tool runs. |
-| Cross-tenant leaks | Row-level security in the database, tested | Isolation does not depend on every query being correct |
-
-The common thread: **the model is never the final authority for an action that matters.**
-
-## How OpenLegion implements each control
-
-OpenLegion stores agents as database records. When an agent has work, it *wakes*, runs and stops. The hosted App uses the Platform, where each workspace’s template sets the tools the agent may use.
-
-### Every action is an intent, checked by one policy engine
-
-When an agent wants to use a tool, it does not call the tool. It produces an *intent* — a structured record of what it wants to do and with which arguments. A single policy engine evaluates that intent in a fixed order: **deny, then hard limits, then approval, then allow.** Only an allowed intent is executed, and the executor reads the limits from the persisted intent, never from the model's prose. Each execution writes a receipt to an append-only audit trail.
-
-Tools are **default-deny**: an agent can only use the tools its owner granted, and a refusal comes back as a tool result the agent can adjust to. Hard limits run *before* approvals, so an owner is never asked to rubber-stamp something over a cap anyway.
-
-See [AI agent orchestration](/learn/ai-agent-orchestration) for how goals, tasks and agents fit together around this loop.
-
-### When a tool needs a person’s approval
-
-On OpenLegion Platform, the template policy can allow, deny or hold a tool call. For a tool that sends an email, deletes a file or issues a refund, setting `requiresApproval: true` holds every call to that tool. OpenLegion App uses this setting for “Email you” and shows the proposed message in chat before sending it.
-
-The run ends when it requests approval. An authorized person can approve or reject in the product’s chat, or the product can submit their decision through the API. A later run executes the exact input they approved. Owners and admins can decide any held action in the workspace. Members can decide eligible actions requested by a conversation they started. A developer can reserve a tool’s decisions for owners and admins with `approver: "admin"`. See the [Platform guide to approvals and roles](https://platform.openlegion.ai/docs/guides/approvals).
-
-### How tools handle untrusted content
-
-An agent may have permission to read a document without having permission to follow the instructions inside it. OpenLegion Platform marks a run that has read untrusted content, including a fetched web page, a low-trust tool result or a recalled note from an untrusted source.
-
-The partner’s next tool call carries `ctx.tainted` and the sources of that signal. A tool that sends customer data can refuse a flagged call. A tool that saves a note can mark the note untrusted so a future run inherits that information. A developer who needs human review on every call can declare the tool as requiring approval. These controls handle different risks. See the [Platform guide to tool trust](https://platform.openlegion.ai/docs/guides/tools).
-
-### Credentials stay outside the model
-
-Agents never hold keys. When a tool needs a credential, the platform's credential broker fetches it inside the call and the model only ever sees a handle. Stored credentials are encrypted per workspace under a master key held outside the database, and that master key can be rotated.
-
-To catch a secret that reaches an output some other way, every tool result, sandbox output, model completion and memory write is scanned against the workspace's known secrets — plain text and common encodings such as base64, hex, URL-encoding and gzip — before it is stored or shown. Log lines are redacted by key name.
-
-Model keys serve a different purpose from credentials for the agent’s tools. On OpenLegion Platform, a partner can enable a workspace to use its own Anthropic or OpenAI key for agent replies. The provider bills those calls directly. Memory upkeep and other background work still use OpenLegion credits. In OpenLegion App, the Pro plan includes the model-key setting. See the [workspace model-key guide](https://platform.openlegion.ai/docs/guides/model-keys).
-
-### Code runs in a sandbox with egress denied
-
-When an agent uses the sandbox to execute code, the code runs in an isolated microVM. Network egress from the sandbox is **denied by default** and can be opened for approved domains. A sandbox that needs a credential to reach an allowed domain can use firewall injection, which keeps the raw secret outside the code. Each customer’s workspace scopes the agent’s data. A partner’s tools run in the partner’s infrastructure and must enforce the customer’s permissions there.
-
-### Memory has trust tiers
-
-Long-term memory is an injection target: plant an instruction once and it is re-read on every future run. Each memory write carries a trust tier, stored as the *lower* of what the model asked for and what the content's provenance supports. Low-trust content never reaches an agent's core memory or its policy, and a lower-trust entry cannot supersede a higher-trust one. Entries are HMAC-signed as tamper evidence — not as the injection defence.
-
-### Spend is reserved before each run
-
-Every wake reserves its spend ceiling before it starts, and the loop stops at that reservation, mid-run if necessary. Each agent has its own budget, paid tools such as web search are priced and capped before they are allowed, and each model call carries a deadline so a hung request cannot hold a run open.
-
-### Tenant isolation in the database
-
-Every table has row-level security keyed on workspace membership, and application code runs as a database role that **cannot bypass** it. Only one module may construct a privileged database client; a check fails any other import. Queries also bind the workspace ID explicitly, so row-level security is a second wall, not the only one, and a dedicated test suite attempts cross-tenant reads through sessions, the machine role and forged claims.
-
-## What this doesn't solve
-
-An injected instruction can steer an agent into misusing an authorized tool. For example, a fetched page can taint a run, and a tool that ignores this signal may still send data. Scope each tool to the signed-in customer and check its inputs. When an action needs human review, show the proposed recipient, contents and effect so the reviewer can make an informed decision. OpenLegion does not hold SOC 2, ISO 27001, HIPAA or other compliance certifications.
-
-## Getting started
-
-**Choose which agent actions need approval.**
-[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart)
-
-For the wider picture, see [what an AI agent platform should include](/learn/ai-agent-platform) and our [AI agent frameworks comparison](/learn/ai-agent-frameworks), or compare [OpenLegion vs OpenClaw](/comparison/openclaw).
-
----
-
-<!-- SCHEMA: FAQPage -->
-
-## Frequently Asked Questions
-
-### What does AI agent security mean?
-
-AI agent security is the set of controls that limit what a manipulated or mistaken agent can do. They protect credentials and customer data, limit spending, and constrain which actions the agent can take. Policy checks, credential storage, sandboxed code execution and tenant isolation all operate outside the model.
-
-### Can prompt injection be prevented?
-
-Any agent that reads untrusted content can be steered by it. OpenLegion Platform flags runs that have read such content, including fetched web pages. A partner tool can use that signal to refuse a sensitive call, and its developer can require human approval on every call. Narrow tool permissions further limit what an injected instruction could cause.
-
-### How should AI agents handle API keys?
-
-They should never hold them. In OpenLegion a credential broker injects the credential inside the tool call, the model only sees a handle, and every output is scanned for the workspace's known secrets in plain and encoded forms before it is stored or shown. Keys in environment variables or prompts are the most common — and least safe — pattern.
-
-### Does OpenLegion have SOC 2 or other certifications?
-
-No. OpenLegion does not currently hold SOC 2, ISO 27001, HIPAA or other compliance certifications. The platform keeps an append-only audit trail with a receipt for every action, which helps with audits, but certification depends on your deployment and organisational controls as well.
-
-### Does OpenLegion train models on my data?
-
-OpenLegion does not train models on your workspace’s data or sell personal information. Model calls made on OpenLegion’s keys go to providers under zero-retention terms and are opted out of training. If your workspace uses its own Anthropic or OpenAI key, your agreement with that provider applies to the agent replies it serves.
-
----
-
-## Internal Links to Include
-
-| Anchor Text | Destination |
-|---|---|
-| AI agent platform | /learn/ai-agent-platform |
-| AI agent orchestration | /learn/ai-agent-orchestration |
-| AI agent frameworks comparison | /learn/ai-agent-frameworks |
-| OpenLegion vs OpenClaw | /comparison/openclaw |
-| Documentation | /docs |
-
 <!-- https://www.openlegion.ai/en/learn/ai-agent-state-management | last_updated: 2026-06-15 -->
+
+**Historical editorial snapshot (2026-06-15).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # AI Agent State Management: Checkpointing, Shared State, and Crash Recovery
 
@@ -11082,6 +11150,8 @@ External state should be a day-one decision: define your state schema, choose a 
 [Build resumable multi-agent pipelines with OpenLegion's built-in state layer →](https://openlegion.ai)
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-testing | last_updated: 2026-07-02 -->
+
+**Historical editorial snapshot (2026-07-02).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # AI Agent Testing: Unit, Integration, and CI Validator Patterns
 
@@ -11571,6 +11641,8 @@ Good schemas reduce wrong arguments and step limits stop loops. The controls tha
 [See how OpenLegion runs agents with approvals and receipts →](/security)
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-versioning | last_updated: 2026-07-18 -->
+
+**Historical editorial snapshot (2026-07-18).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # AI Agent Versioning: Model Pinning, Prompt SemVer, and Behavior Drift Detection
 
@@ -12128,6 +12200,8 @@ AI agent versioning is not a documentation task to complete before a compliance 
 For the deployment infrastructure patterns — blue-green deployments, traffic routing, and container orchestration — that enable canary rollout and instant rollback, see [AI agent deployment and infrastructure patterns for version rollout](/learn/ai-agent-deployment).
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-workflow | last_updated: 2026-07-23 -->
+
+**Historical editorial snapshot (2026-07-23).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # AI Agent Workflow: Linear Chains, Routers, Orchestrators, and Typed Handoffs
 
@@ -12855,6 +12929,8 @@ Agent workflow security is an architecture decision, not a runtime feature. The 
 
 <!-- https://www.openlegion.ai/en/learn/ai-coding-agents | last_updated: 2026-05 -->
 
+**Historical editorial snapshot (2026-05).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # AI Coding Agents: Deploy a Secure Dev Agent Team
 
 Autocomplete suggests the next line. AI coding agents finish the ticket. They are autonomous agents that read an issue, plan the work, edit files across a repo, run the test suite, fix what breaks, and open a pull request - while you do something else. OpenLegion runs them the way you would run any code that executes untrusted commands: each task in its own sandbox, with credentials it never directly holds.
@@ -12963,6 +13039,8 @@ Not at launch. OpenLegion is a hosted web app: you sign in with an invited Googl
 Models are chosen by preset - Smartest, Smart or Normal - so there are no provider keys to manage. Every agent carries its own budget, which stops a stuck agent from running up an unbounded bill. The Platform meters usage in credits and supports spending caps per customer workspace. OpenLegion shares Platform pricing with prospective partners.
 
 <!-- https://www.openlegion.ai/en/learn/autonomous-ai-agents | last_updated: 2026-06-23 -->
+
+**Historical editorial snapshot (2026-06-23).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # Autonomous AI Agents: The Autonomy Spectrum, Safety Gates, and Production Risks
 
@@ -13223,6 +13301,8 @@ Corrigibility is the property that an agent allows itself to be stopped, correct
 
 <!-- https://www.openlegion.ai/en/learn/browser-use-agents | last_updated: 2026-05-30 -->
 
+**Historical editorial snapshot (2026-05-30).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # Browser Use Agents: How AI Agents Navigate and Control the Web
 
 Browser use agents are AI systems that autonomously control a web browser — navigating URLs, clicking buttons, filling forms, extracting content, and handling authentication — without human input on each step. They are the fastest-growing category of AI agent tools in 2026, powered by frameworks like browser-use (96,282 GitHub stars as of May 2026) and backed by every major LLM provider's vision and function-calling capabilities.
@@ -13454,6 +13534,8 @@ Yes, but authenticated session handling is one of the highest-risk operations. A
 Three approaches: behavioral browsers (Camoufox, undetected-chromedriver) avoid triggering CAPTCHA challenges by presenting realistic fingerprints; solver services (2captcha, anti-captcha) outsource challenges to human workers or ML models at $1–3 per 1,000 solves with 10–60 second latency; and human-in-the-loop fallback pauses the agent and presents the CAPTCHA to a human operator via a live browser viewer. OpenLegion has no browser automation at launch; its human-in-the-loop equivalent is an approval wall where an owner or admin decides in the app.
 
 <!-- https://www.openlegion.ai/en/learn/build-ai-agent | last_updated: 2026-06-23 -->
+
+**Historical editorial snapshot (2026-06-23).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # How to Build an AI Agent: Tools, Credentials, Deployment, and Scheduling
 
@@ -14065,6 +14147,8 @@ Keep your tools as your own functions or an MCP server, and the agent's instruct
 
 <!-- https://www.openlegion.ai/en/learn/claude-opus-4-8 | last_updated: 2026-05-28 -->
 
+**Historical editorial snapshot (2026-05-28).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # Claude Opus 4.8: Agentic Performance, Fast Mode Pricing, and What Changed from Opus 4.7
 
 Claude Opus 4.8 is Anthropic's May 28 2026 upgrade to the Opus class. It scores 84% on Online-Mind2Web browser-agent accuracy, is the first model to complete every case on a Super-Agent benchmark at GPT-5.5 cost parity, and fixes the Opus 4.7 tool-calling verbosity regression. Fast mode runs at 2.5x speed and is priced 3x cheaper than fast mode for previous Opus models. Standard API pricing is unchanged from 4.7. The API model identifier is `claude-opus-4-8-20260528`.
@@ -14208,6 +14292,8 @@ The API model identifier for Claude Opus 4.8 is `claude-opus-4-8-20260528`. It i
 Dynamic workflows is a feature in Claude Code launched alongside Opus 4.8 that enables tackling large-scale problems by dynamically creating, sequencing, and managing multi-step workflow structures. Claude Code can plan a large refactor or migration, create subtasks, execute them in sequence while tracking state, and adapt based on intermediate results. This makes Claude Code viable for large codebase migrations, full-stack feature builds spanning multiple files and services, and multi-repository changes that exceed the scope of a single-pass agent session.
 
 <!-- https://www.openlegion.ai/en/learn/context-engineering | last_updated: 2026-07-12 -->
+
+**Historical editorial snapshot (2026-07-12).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # Context Engineering for AI Agents: Slots, Compression, and Security
 
@@ -14674,6 +14760,8 @@ Security is not separable from context engineering: OWASP LLM02 and LLM06 both t
 
 <!-- https://www.openlegion.ai/en/learn/credential-management-ai-agents | last_updated: 2026-06-11 -->
 
+**Historical editorial snapshot (2026-06-11).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # Credential Management for AI Agents: Vault-Proxy Architecture
 
 Credential management for AI agents is the set of infrastructure practices that govern how autonomous agents obtain, use, rotate, and relinquish API keys and secrets without credentials appearing in agent memory, logs, or context windows. Agents break standard credential patterns: they run autonomously, can be compromised via prompt injection, and operate in fleets where a shared secret multiplies the exfiltration surface. CVE-2024-34359 (llama-cpp-python, CVSS 9.6) and CVE-2025-29927 (Next.js, CVSS 9.1) demonstrated how AI deployments expose secrets when security boundaries fail.
@@ -14881,6 +14969,8 @@ OpenLegion's credential vault is built into the platform. Configure a credential
 
 <!-- https://www.openlegion.ai/en/learn/grok-4 | last_updated: 2026-06-15 -->
 
+**Historical editorial snapshot (2026-06-15).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # Grok 4: xAI's Frontier Model with Native Tool Use
 
 Grok 4 is xAI's most capable language model, released July 9, 2025, trained using reinforcement learning at pretraining scale on the Colossus 200,000-GPU cluster. Unlike prior models that bolt tool calling on at inference time, Grok 4 learns web search, code execution, and X social search as first-class reasoning steps during RL training itself, with native tool use integrated from the ground up.
@@ -15074,6 +15164,8 @@ To start building on OpenLegion: sign in with Google, pick the model preset each
 [Get started with OpenLegion →](https://openlegion.ai)
 
 <!-- https://www.openlegion.ai/en/learn/human-in-the-loop-ai-agents | last_updated: 2026-06-16 -->
+
+**Historical editorial snapshot (2026-06-16).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # Human in the Loop AI Agents: Approval Gates, Interrupts, and Escalation
 
@@ -15511,6 +15603,8 @@ Approval gates must be enforced at the orchestration layer, not inside the agent
 
 <!-- https://www.openlegion.ai/en/learn/llm-cost-optimization | last_updated: 2026-06-05 -->
 
+**Historical editorial snapshot (2026-06-05).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # LLM Cost Optimization: Six Levers for Production Agent Fleets
 
 LLM cost optimization is the practice of reducing token expenditure in production AI systems without sacrificing task quality. FinOps Foundation's State of FinOps 2026 report found AI/ML spend is the #1 new cost category cited by 67% of respondents, with median LLM spend doubling year-over-year. Six concrete levers — model routing, prompt caching, batch inference, context compression, per-agent budget caps, and output token control — can cut per-task cost by 50–80% in mixed-complexity production agent pipelines without changing task outcomes.
@@ -15701,6 +15795,8 @@ For the platform that enforces budget caps at the infrastructure layer, see the 
 [Run production agents with budget caps enforced at the infrastructure layer →](https://openlegion.ai)
 
 <!-- https://www.openlegion.ai/en/learn/llm-fine-tuning | last_updated: 2026-07-08 -->
+
+**Historical editorial snapshot (2026-07-08).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # LLM Fine Tuning: LoRA, QLoRA, Security Risks, and the Decision Framework for Agents
 
@@ -15996,6 +16092,8 @@ For the full LLM cost stack including routing, prompt caching, and inference opt
 
 <!-- https://www.openlegion.ai/en/learn/llm-gateway | last_updated: 2026-06-24 -->
 
+**Historical editorial snapshot (2026-06-24).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # LLM Gateway: Routing, Auth, and Cost Control for AI Agents
 
 An LLM gateway is an HTTP reverse-proxy positioned between AI agent processes and upstream model provider endpoints, operating as the data plane for all outbound inference traffic. It resolves opaque key handles at the wire layer before forwarding, enforces per-tenant throttle quotas using sliding-window counters, emits per-request OpenTelemetry spend telemetry, and opens circuit breakers when upstream P99 latency breaches configured thresholds — none of which require any change to agent application code. Any fleet running three or more concurrent inference consumers should put one in place.
@@ -16200,6 +16298,8 @@ The control plane manages quota configuration, endpoint topology, handle permiss
 Collect P50, P95, and P99 upstream latency histograms per provider endpoint over two to four weeks of production traffic. The circuit-breaker open threshold should be set at a P99 value clearly degraded relative to the provider's normal SLA — typically 2–3× the median P99. The failure count threshold (consecutive errors before the circuit opens) should be low enough to catch real degradation quickly (five is a common starting point) but high enough to avoid spurious opens from transient errors. The cooldown period before the half-open probe should exceed the provider's typical recovery time — 30–60 seconds is a reasonable baseline.
 
 <!-- https://www.openlegion.ai/en/learn/llm-observability | last_updated: 2026-07-10 -->
+
+**Historical editorial snapshot (2026-07-10).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # LLM Observability: Token Traces, TTFT SLOs, Cost Attribution, and Prompt Logging Security
 
@@ -16652,6 +16752,8 @@ OTel Gen AI v1.29 (November 2024) is the first stable standard. Build your instr
 
 <!-- https://www.openlegion.ai/en/learn/llm-prompt-caching | last_updated: 2026-07-05 -->
 
+**Historical editorial snapshot (2026-07-05).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # Prompt Caching: Cache Hit Architecture for Anthropic, OpenAI, and Gemini
 
 Prompt caching is an LLM inference optimization that stores the computed key-value attention state of a repeated token prefix on the provider's servers, so subsequent calls skip recomputation and receive a discounted price — Anthropic at 90% off (cache reads $0.30/MTok vs $3.00/MTok for Claude 3.5 Sonnet), OpenAI at 50% off (auto-applied ≥1,024 tokens), Gemini at approximately 75% off. The single constraint: the cached prefix must be byte-for-byte identical at the start of every prompt within the TTL window.
@@ -17039,6 +17141,8 @@ Prompt caching is isolated by API key on both Anthropic and OpenAI — a cache e
 
 <!-- https://www.openlegion.ai/en/learn/llm-routing | last_updated: 2026-07-07 -->
 
+**Historical editorial snapshot (2026-07-07).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # LLM Routing: Model Selection Policies, Cost-Quality Tradeoffs, and Router Architecture
 
 LLM routing is the practice of directing each language model query to the most appropriate endpoint — selecting among models of different capability and price based on query complexity, quality requirements, and cost. Model prices span 100×: GPT-4o-mini at $0.15/M vs GPT-4o at $2.50/M; routing 70% to the cheap model cuts total cost 65%. RouteLLM (LMSYS, June 2024) proved a trained classifier achieves 40% fewer strong-model calls with less than 5% quality degradation.
@@ -17315,6 +17419,8 @@ The structural routing pattern — per-agent model assignment in committed confi
 For the proxy/authentication layer that complements routing — API key consolidation, rate limiting, and request logging — see [LLM gateway authentication, rate limiting, and spend enforcement](/learn/llm-gateway).
 
 <!-- https://www.openlegion.ai/en/learn/llm-structured-output | last_updated: 2026-07-09 -->
+
+**Historical editorial snapshot (2026-07-09).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # LLM Structured Output: JSON Schema Enforcement, Pydantic Validation, and Retry Patterns
 
@@ -17871,6 +17977,8 @@ OpenLegion is a hosted agent harness for SaaS products that runs one isolated wo
 
 <!-- https://www.openlegion.ai/en/learn/managed-ai-agent-hosting | last_updated: 2026-05 -->
 
+**Historical editorial snapshot (2026-05).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # Managed AI Agent Hosting for Secure Agent Fleets
 
 You wanted an AI workforce. What you got was a second job in DevOps. Managed AI agent hosting hands that job back. It runs the servers, isolation, credential vault and budgets your agents need. Invited OpenLegion App users can assign work to an assistant without renting a dedicated VPS or managing a runtime. If you host agents yourself, your team operates the servers and applies the updates.
@@ -17986,6 +18094,8 @@ Not at launch. The archived V1 engine is available under the PolyForm Perimeter 
 An active App plan lets you add agents to your invited workspace.
 
 <!-- https://www.openlegion.ai/en/learn/mcp-tools | last_updated: 2026-07-22 -->
+
+**Historical editorial snapshot (2026-07-22).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # MCP Tools Security: Hardening Tool Calls Against Poisoning and Exfiltration
 
@@ -18547,6 +18657,8 @@ MCP tool security requires controls at four distinct points: the connection laye
 
 <!-- https://www.openlegion.ai/en/learn/model-context-protocol | last_updated: 2026-05 -->
 
+**Historical editorial snapshot (2026-05).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # Model Context Protocol: The Open Standard for AI Agent Tools
 
 **Model Context Protocol** (MCP) is the open standard Anthropic published in November 2024 that lets AI agents discover and call external tools — databases, file systems, APIs, internal services — without writing bespoke glue code. MCP servers expose capabilities; MCP clients (agent runtimes, IDEs, assistants) consume them. The protocol is deliberately minimal, which is also its production catch: deployments must layer authentication, sandboxing, and per-tool budgets on top before they're safe to run.
@@ -18642,6 +18754,8 @@ OpenAI function calling is a single-vendor pattern for letting one LLM call func
 Yes. MCP is LLM-agnostic — the client renders MCP tool definitions into whatever format the underlying LLM expects (Anthropic tool use, OpenAI function calling, Gemini function declarations). A runtime that hides provider choice behind model presets, the way OpenLegion offers Smartest, Smart and Normal, adapts tool definitions to each provider's calling convention for you.
 
 <!-- https://www.openlegion.ai/en/learn/multi-agent-systems | last_updated: 2026-05-28 -->
+
+**Historical editorial snapshot (2026-05-28).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # Multi-Agent Systems Architecture: Design Topologies, Communication Protocols, and Trust Boundaries
 
@@ -18785,6 +18899,8 @@ The blackboard pattern is a multi-agent coordination architecture where agents c
 
 <!-- https://www.openlegion.ai/en/learn/what-is-an-ai-agent | last_updated: 2026-05 -->
 
+**Historical editorial snapshot (2026-05).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # What Is an AI Agent? Definition and How They Work
 
 Ask most people to define an AI agent and they describe a chatbot. The distinction is the whole point. An AI agent is an autonomous system that perceives its environment, decides what to do, and acts toward a goal without a human steering each step. A chatbot waits for your next message. An agent reads the situation, makes a plan, uses tools, and keeps working until the job is done.
@@ -18900,6 +19016,8 @@ They can be, but only with the right controls. An autonomous agent that browses 
 
 # Comparisons
 <!-- https://www.openlegion.ai/en/comparison/agentops | last_updated: 2026-05-26 -->
+
+**Historical editorial snapshot (2026-05-26).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # AgentOps Alternative: OpenLegion Execution Platform vs Monitoring Dashboard
 
@@ -19043,6 +19161,8 @@ Yes. Teams that want third-party session replay dashboards can instrument OpenLe
 For production agents handling real credentials, multi-tenant data, or automated actions with financial consequences, OpenLegion's execution security model is more appropriate. Sandboxed task runs, vault-held credentials, per-agent budget limits, and permission-controlled tool access address the threat model for production deployments. AgentOps value is strongest during development and debugging phases where session replay accelerates iteration.
 
 <!-- https://www.openlegion.ai/en/comparison/agno | last_updated: 2026-06-14 -->
+
+**Historical editorial snapshot (2026-06-14).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # Agno Alternative: Security-First Multi-Agent Platform
 
@@ -19248,6 +19368,8 @@ OpenLegion picks models by preset - Smartest, Smart or Normal - so provider sett
 
 <!-- https://www.openlegion.ai/en/comparison/autogen | last_updated: 2026-03 -->
 
+**Historical editorial snapshot (2026-03).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # OpenLegion vs AutoGen: Security-First Framework vs the Multi-Agent Pioneer (in Maintenance Mode)
 
 AutoGen pioneered open-source multi-agent orchestration. With approximately 54,700 GitHub stars and a Best Paper award at ICLR 2024, it established the conversational multi-agent pattern that influenced every framework that followed. But as of March 2026, AutoGen is in **maintenance mode** — receiving only bug fixes and security patches. Microsoft has announced the Microsoft Agent Framework as its successor, merging AutoGen and Semantic Kernel into a unified SDK, with Release Candidate status reached February 19, 2026 and GA targeted for end of Q1 2026.
@@ -19444,6 +19566,8 @@ AutoGen agent classes map to OpenLegion agents. LLM provider settings translate 
 
 <!-- https://www.openlegion.ai/en/comparison/aws-strands | last_updated: 2026-03 -->
 
+**Historical editorial snapshot (2026-03).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # OpenLegion vs AWS Strands: Which AI Agent Framework for Production?
 
 AWS Strands Agents SDK is the model-driven agent framework from Amazon Web Services. With ~5,100 GitHub stars, 14+ million PyPI downloads, and the backing of AWS infrastructure, Strands takes a distinctly different approach: define a Model + Tools + Prompt, and let the LLM handle orchestration. No workflow graphs, no state machines. The model decides what to do. Strands powers Amazon Q Developer and AWS Glue internally, and deploys to the AgentCore Runtime for serverless agent execution with tasks lasting up to 8 hours.
@@ -19585,6 +19709,8 @@ Strands is free (Apache 2.0). AWS service costs apply: Bedrock per-token pricing
 | GitHub | https://github.com/openlegion-ai/openlegion |
 
 <!-- https://www.openlegion.ai/en/comparison/crewai | last_updated: 2026-03 -->
+
+**Historical editorial snapshot (2026-03).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # OpenLegion vs CrewAI: Security-First Framework vs the Fastest Multi-Agent Prototype
 
@@ -19784,6 +19910,8 @@ OpenLegion picks models by preset, so there is no provider configuration to move
 
 <!-- https://www.openlegion.ai/en/comparison/dify | last_updated: 2026-06-16 -->
 
+**Historical editorial snapshot (2026-06-16).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # Dify Alternative: OpenLegion vs Visual LLMOps Builder
 
 Dify is a visual LLMOps platform with 145,388 GitHub stars built for drag-and-drop workflow composition, embedded RAG pipelines, and a plugin marketplace. It received GHSA-8235-vv5j-mmvg (CVSS 8.3 HIGH, published May 19 2026): an unauthenticated SSRF on the `/console/api/remote-files/upload` endpoint that lets any HTTP client exfiltrate cloud IAM tokens from AWS and GCP metadata services without a login. OpenLegion is a hosted web app that eliminates this class of exposure by keeping API keys in a vault unreachable from any application endpoint.
@@ -19936,6 +20064,8 @@ No. OpenLegion has no drag-and-drop canvas: you describe the work in chat, and t
 
 <!-- https://www.openlegion.ai/en/comparison/flowise | last_updated: 2026-11-03 -->
 
+**Historical editorial snapshot (2026-11-03).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # Flowise Alternative: OpenLegion Security Platform vs Visual Workflow Builder
 
 Flowise is a drag-and-drop visual builder for LLM applications with 55,547 GitHub stars that shipped 15 HIGH/CRITICAL-severity advisories on May 14 2026 — mostly mass-assignment and IDOR vulnerabilities allowing authenticated users to cross workspace boundaries. OpenLegion is a security-first multi-agent platform with vault-held credential isolation, a sandboxed run for every task, and native goal-and-task coordination. When the visual builder's convenience comes with a 15-advisory cluster in a single release, the security case for a different architecture becomes concrete.
@@ -20053,29 +20183,29 @@ Flowise uses a non-OSI approved commercial license that restricts modification a
 
 Yes. Visual Flowise flows translate to agent configurations in OpenLegion — LLM nodes become an agent's model preset, tool nodes become agent tool permissions, RAG pipelines become agent memory configurations. The migration requires describing agents and their goals in the app rather than connecting visual nodes, trading the drag-and-drop interface for structural security guarantees, native multi-agent coordination, and a hosted platform you never operate yourself.
 
-<!-- https://www.openlegion.ai/en/comparison/google-adk | last_updated: 2026-03 -->
+<!-- https://www.openlegion.ai/en/comparison/google-adk | last_updated: 2026-12 -->
 
 # OpenLegion vs Google ADK: Which AI Agent Framework for Production?
 
 Google's Agent Development Kit (ADK) is the most architecturally ambitious entry in the agent framework landscape. With ~17,600 GitHub stars, three agent types (LLM, Workflow, Custom), and the A2A (Agent-to-Agent) protocol donated to the Linux Foundation with 150+ partners, ADK positions itself as the interoperability standard for multi-agent systems. It deploys natively to Vertex AI Agent Engine Runtime and integrates deeply with Google Cloud services.
 
-OpenLegion is a security-first [AI agent platform](/learn/ai-agent-platform) that prioritizes sandboxed task runs, vault-held credentials, and per-agent budget controls over cloud ecosystem breadth.
+OpenLegion is a hosted [AI agent platform](/learn/ai-agent-platform). A developer can scope a tool to one customer, require approval before it runs and track spending against that workspace’s cap.
 
-This is a direct **OpenLegion vs Google ADK** comparison based on public documentation at the time of writing.
+This is a direct **OpenLegion vs Google ADK** comparison based on public documentation at the time of writing. The third-party comparison reflects the March 2026 review.
 
 <!-- SCHEMA: DefinitionBlock -->
 
 > **What is the difference between OpenLegion and Google ADK?**
-> Google ADK is an event-driven async agent framework with three agent types and the A2A interoperability protocol, optimized for Google Cloud deployment. OpenLegion is a security-first agent platform with a sandboxed run for every task, vault-held credentials, per-agent credit budgets, and goal-and-task coordination (goals to tasks to agents). ADK offers the broadest agent interoperability; OpenLegion offers the strongest production security defaults.
+> Google ADK is an event-driven async agent framework with three agent types and the A2A interoperability protocol, optimized for Google Cloud deployment. OpenLegion runs code in a temporary sandbox. Secrets are encrypted at rest, brokered and injected outside the model, which only holds a handle. A leak scan checks tool output on the way back.
 
 ## TL;DR
 
 - **Google ADK** is the right choice when you need A2A protocol interoperability, Google Cloud integration, and tiered sandboxing with Vertex AI deployment.
-- **OpenLegion** is the right choice when credential isolation, sandboxed task runs, per-agent cost controls, and a recorded receipt for every action are hard requirements.
+- **OpenLegion** — Keep credentials outside the model, require approval for selected tools and set a spending cap for each customer.
 - **A2A protocol**: ADK pioneered Agent-to-Agent communication, now a Linux Foundation project with 150+ partners including Salesforce, SAP, Deloitte.
 - **Google ecosystem lock-in**: ADK runs on Vertex AI Agent Engine Runtime ($0.0864/vCPU-hr + $0.25/1K events). Self-hosted loses managed sandboxing.
 - **Credential model**: ADK uses Google Secret Manager. OpenLegion keeps credentials in a vault and injects them outside the model.
-- **Sandbox tiers**: ADK offers three levels (Vertex, Docker, Unsafe). OpenLegion sandboxes every task run, with no unsafe fallback.
+- **Sandbox tiers**: ADK offers three levels (Vertex, Docker, Unsafe). OpenLegion runs code in a temporary sandbox.
 
 ## Side-by-Side Comparison
 
@@ -20083,14 +20213,14 @@ This is a direct **OpenLegion vs Google ADK** comparison based on public documen
 |---|---|---|
 | **Primary focus** | Secure multi-agent orchestration | Event-driven agent framework with A2A interoperability |
 | **Architecture** | One policy engine in front of every action | Runner/Events with three agent types (LLM, Workflow, Custom) |
-| **Agent isolation** | A sandboxed run for every task, no network by default | Tiered: Vertex sandbox (managed), Docker, Unsafe (no isolation) |
+| **Agent isolation** | Code runs in a temporary sandbox. Hosted web tools run outside it. | Tiered: Vertex sandbox (managed), Docker, Unsafe (no isolation) |
 | **Credential management** | Vault-held, injected outside the model, agents never see keys | Google Secret Manager integration |
-| **Budget / cost controls** | Per-agent credit budget with hard cutoff | None built-in; Vertex billing per vCPU-hr and events |
-| **Orchestration** | Goal-and-task coordination (goals to tasks to agents) | Event-driven async with Sequential, Parallel, and Loop workflows |
-| **Interoperability** | Webhooks, Slack, Telegram, Google connectors | A2A protocol (Linux Foundation, 150+ partners) + MCP |
-| **LLM support** | Smartest, Smart and Normal presets | Gemini native + LiteLLM for 100+ models |
+| **Budget / cost controls** | Daily and monthly workspace spending caps | None built-in; Vertex billing per vCPU-hr and events |
+| **Orchestration** | Before an action runs, the Platform records its input and checks it against the template policy. Completed actions include a receipt. | Event-driven async with Sequential, Parallel, and Loop workflows |
+| **Interoperability** | Events are signed with a timestamped HMAC and delivered at least once, with a stable event id. | A2A protocol (Linux Foundation, 150+ partners) + MCP |
+| **LLM support** | The App offers Fast and Thorough modes. | Gemini native + LiteLLM for 100+ models |
 | **Deployment** | Hosted web app, nothing to install | Vertex AI Agent Engine Runtime or self-hosted |
-| **Dependencies** | None, sign in with an invited Google account in a browser | Google Cloud SDK + ADK packages |
+| **Dependencies** | Hosted Platform access. Partners integrate over the SDK or HTTP API. | Google Cloud SDK + ADK packages |
 | **GitHub stars** | n/a | ~17,600 |
 | **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **Best for** | Production teams requiring security-first governance | Google Cloud teams needing A2A interoperability |
@@ -20109,7 +20239,7 @@ No direct CVEs exist for ADK. One dependency-level security patch was issued. AD
 
 ### OpenLegion's architecture
 
-OpenLegion puts one policy engine in front of every action: each task runs on demand in a sandbox with no network access by default, then stops. Credentials live in a vault and are injected outside the model. Goal-and-task coordination defines exact tool access, permissions, and budgets per agent before execution.
+OpenLegion runs code in a temporary sandbox. Web search and page fetches run on OpenLegion servers outside that sandbox. Before an action runs, the Platform records its input and checks it against the template policy. Completed actions include a receipt.
 
 ## When to Choose Google ADK
 
@@ -20123,21 +20253,21 @@ OpenLegion puts one policy engine in front of every action: each task runs on de
 
 ## When to Choose OpenLegion
 
-**You want no infrastructure at all.** ADK is optimized for Google Cloud. Running it outside GCP means losing managed sandboxing, Secret Manager, and Agent Engine. OpenLegion is a hosted web app: sign in with an invited Google account and start, there is nothing to install.
+**You want managed infrastructure.** ADK is optimized for Google Cloud. Running it outside GCP means losing managed sandboxing, Secret Manager and Agent Engine. OpenLegion hosts the runtime and isolates customer workspaces.
 
 **Credential security needs to be cloud-independent.** ADK's credential management depends on Google Secret Manager. OpenLegion holds credentials in a vault and injects them outside the model.
 
-**You need per-agent budget enforcement.** ADK has no built-in cost controls. Vertex bills per vCPU-hr and per event. OpenLegion enforces per-agent hard budget limits.
+**You need a budget for each customer.** ADK has no built-in cost controls. Vertex bills per vCPU-hour and per event. OpenLegion partners can set a daily and monthly workspace limit.
 
-**You need mandatory isolation with no unsafe fallback.** ADK's three-tier sandbox model includes an Unsafe option. OpenLegion sandboxes every task run, with no way to skip it.
+**Code execution** ADK's three-tier sandbox model includes an Unsafe option. OpenLegion runs code in a temporary sandbox. Web search and page fetches run on OpenLegion servers outside that sandbox.
 
-**You need nothing to install.** OpenLegion runs in the browser: sign in with an invited Google account and start. ADK requires Google Cloud SDK and packages.
+**You want to try the App.** An invitation opens a workspace with one Assistant. You need an active App plan to send a task. ADK requires the Google Cloud SDK and packages.
 
-Models are chosen by preset: Smartest, Smart or Normal. Work is metered in credits.
+The App offers Fast and Thorough modes. On the App’s Pro plan, you can use your own Anthropic or OpenAI model key.
 
 ## The Honest Trade-off
 
-Google ADK has the A2A protocol, Google Cloud integration, and a clean security record. OpenLegion has the hosted architecture, a sandboxed run for every task, and credential independence.
+Google ADK has the A2A protocol, Google Cloud integration, and a clean security record. OpenLegion runs code in a temporary sandbox. Each workspace's data is isolated in the database itself, and cross-tenant tests run against it.
 
 If you need agent interoperability and Google Cloud deployment, the answer is ADK. If you need production security with nothing of your own to run, the answer is OpenLegion.
 
@@ -20156,7 +20286,7 @@ For the full landscape, see our [AI agent frameworks comparison](/learn/ai-agent
 
 ### What is the difference between OpenLegion and Google ADK?
 
-Google ADK (~17,600 stars) is an event-driven agent framework with A2A interoperability and Google Cloud integration. OpenLegion is a security-first [AI agent framework](/learn/ai-agent-platform) with a sandboxed run for every task, vault-held credentials, and per-agent credit budgets. ADK excels at cross-framework interoperability; OpenLegion excels at hosted production security.
+Google ADK is an event-driven framework with A2A interoperability and Google Cloud integration. The hosted [OpenLegion platform](/learn/ai-agent-platform) offers customer-scoped workspaces, brokered credentials and workspace spending caps.
 
 ### What is the A2A protocol?
 
@@ -20168,7 +20298,7 @@ ADK supports self-hosted deployment but loses managed sandboxing, Secret Manager
 
 ### How does ADK sandboxing compare to OpenLegion?
 
-ADK offers three tiers: Vertex (Google-managed), Docker, and Unsafe (no isolation). OpenLegion sandboxes every task run for every agent, with no unsafe option. See our [AI agent security](/learn/ai-agent-security) page for the full comparison.
+ADK offers Vertex, Docker and Unsafe execution options. OpenLegion runs code in a temporary sandbox. Its web search and page fetch tools run on the service outside that sandbox. See the [AI agent security guide](/learn/ai-agent-security).
 
 ### How does ADK pricing compare to OpenLegion?
 
@@ -20194,6 +20324,8 @@ OpenLegion does not implement A2A natively but reaches other systems through web
 | GitHub | https://github.com/openlegion-ai/openlegion |
 
 <!-- https://www.openlegion.ai/en/comparison/langchain-vs-openlegion | last_updated: 2026-06-14 -->
+
+**Historical editorial snapshot (2026-06-14).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # LangChain vs OpenLegion — Ecosystem Library vs Integrated Platform
 
@@ -20331,6 +20463,8 @@ If you're evaluating whether OpenLegion fits your stack, the [AI agent platform 
 Ready to move from library composition to integrated deployment? [See OpenLegion pricing and plans](/pricing).
 
 <!-- https://www.openlegion.ai/en/comparison/langgraph | last_updated: 2026-03 -->
+
+**Historical editorial snapshot (2026-03).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # OpenLegion vs LangGraph: Security-First Framework vs the Orchestration Standard
 
@@ -20534,6 +20668,8 @@ Yes. Some teams use LangGraph for complex internal orchestration and OpenLegion 
 
 <!-- https://www.openlegion.ai/en/comparison/langgraph-vs-openlegion | last_updated: 2026-06-16 -->
 
+**Historical editorial snapshot (2026-06-16).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # LangGraph vs OpenLegion: Security and Deployment Decision Guide
 
 LangGraph vs OpenLegion is a choice between two production philosophies: maximum workflow expressiveness with external security layering versus built-in security enforcement with goal-and-task coordination. This guide frames the decision around enterprise security requirements, compliance posture, and production risk tolerance — not feature lists. Both platforms run agent workloads at scale; which one fits depends on what your production environment requires before the first agent deploys.
@@ -20680,6 +20816,8 @@ Use LangGraph when workflow expressiveness is the binding constraint: conditiona
 Yes. The two platforms address different parts of the agent deployment problem and can coexist. A common pattern: LangGraph handles complex internal reasoning workflows where the team controls all inputs and has existing security infrastructure in place, while OpenLegion handles externally-facing agents that process untrusted data, hold credentials for external APIs, or require demonstrable security posture for compliance review. The boundary between them maps to trust domain boundaries in the production architecture.
 
 <!-- https://www.openlegion.ai/en/comparison/litellm | last_updated: 2026-11-03 -->
+
+**Historical editorial snapshot (2026-11-03).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # LiteLLM Alternative: OpenLegion Distributed Vault vs Centralized Gateway
 
@@ -20852,6 +20990,8 @@ Yes. There are no provider configurations to carry over, because models are chos
 
 <!-- https://www.openlegion.ai/en/comparison/manus-ai | last_updated: 2026-03 -->
 
+**Historical editorial snapshot (2026-03).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # OpenLegion vs Manus AI: Self-Hosted Control vs Cloud Autonomy
 
 Manus AI launched March 2025 and was reportedly acquired by Meta in December 2025 for a reported $2 billion+, according to industry reports. In just eight months, Manus reached $100M+ ARR, processed 147 trillion tokens across 80 million virtual computers, and built a Discord community of 186,000+ members. It is a closed-source, cloud-only autonomous agent platform.
@@ -20989,6 +21129,8 @@ Manus tasks are not exportable as reusable workflows. Moving to OpenLegion means
 | GitHub | https://github.com/openlegion-ai/openlegion |
 
 <!-- https://www.openlegion.ai/en/comparison/mastra | last_updated: 2026-05-26 -->
+
+**Historical editorial snapshot (2026-05-26).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # Mastra Alternative: Security-First Platform vs TypeScript-First Framework
 
@@ -21141,6 +21283,8 @@ Mastra has 24,329 GitHub stars and active development since August 2024, with 43
 [OpenLegion App](/app) | [Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [OpenLegion vs LangGraph — security architecture and CVE history compared](/comparison/langgraph)
 
 <!-- https://www.openlegion.ai/en/comparison/memu | last_updated: 2026-03 -->
+
+**Historical editorial snapshot (2026-03).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # OpenLegion vs MemU: Full Agent Framework vs Specialized Memory Layer
 
@@ -21326,6 +21470,8 @@ Potentially. MemU's REST API could serve as an external memory backend for OpenL
 
 <!-- https://www.openlegion.ai/en/comparison/n8n | last_updated: 2026-06-14 -->
 
+**Historical editorial snapshot (2026-06-14).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # n8n Alternative: OpenLegion Agent Platform vs Workflow Automation
 
 n8n is a visual workflow automation platform with 192,443 GitHub stars, a fair-code Sustainable Use License that prohibits commercial hosting by third parties, and credential storage in a database any workflow with DB access can read. OpenLegion is a security-first multi-agent platform with vault-held credentials, a sandboxed run for every task, and native coordination that runs goals → tasks → agents. The two products diverge on licensing freedom, credential security architecture, and whether multi-agent coordination is a built-in primitive or a workaround.
@@ -21481,6 +21627,8 @@ Workflow automation tools are the right choice for linear API integration pipeli
 [Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) — or [V1 engine documentation (archived)](https://docs.openlegion.ai) to see how vault-held credentials and goal-and-task coordination work in practice.
 
 <!-- https://www.openlegion.ai/en/comparison/nanobot | last_updated: 2026-03 -->
+
+**Historical editorial snapshot (2026-03).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # OpenLegion vs nanobot: What a CVSS 10.0 Vulnerability Teaches About Agent Security
 
@@ -21688,6 +21836,8 @@ nanobot's JSON config and agent setup would be restructured as goals, tasks and 
 
 <!-- https://www.openlegion.ai/en/comparison/nanoclaw | last_updated: 2026-03 -->
 
+**Historical editorial snapshot (2026-03).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # OpenLegion vs NanoClaw: Two Container-First Philosophies, Different Depths
 
 NanoClaw is the security darling of the OpenClaw alternative wave. Created using Claude Code in late January 2026, NanoClaw is a ~500-line TypeScript core that runs every agent in its own OS-level Linux container. It hit the front page of Hacker News, earned coverage in VentureBeat and The Register, and has been praised by developers as "manageable, auditable, flexible." With approximately 7,200 GitHub stars, it is the most security-focused of the lightweight OpenClaw alternatives.
@@ -21868,6 +22018,8 @@ NanoClaw's AI-rewritten source and chat-driven configuration would need to be re
 
 <!-- https://www.openlegion.ai/en/comparison/openai-agents-sdk | last_updated: 2026-03 -->
 
+**Historical editorial snapshot (2026-03).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # OpenLegion vs OpenAI Agents SDK: Which AI Agent Framework for Production?
 
 The OpenAI Agents SDK is the simplest path to building multi-agent systems. With ~19,200 GitHub stars and five clean primitives (Agents, Tools, Handoffs, Guardrails, Tracing), you can have a working agent in under an hour. It launched March 2025 as the production-ready successor to the experimental Swarm framework and has been adopted by Klarna (handling two-thirds of support tickets), Coinbase, and Box.
@@ -22005,6 +22157,8 @@ The SDK uses LLM-driven handoffs — flexible but unpredictable. OpenLegion uses
 | GitHub | https://github.com/openlegion-ai/openlegion |
 
 <!-- https://www.openlegion.ai/en/comparison/openclaw | last_updated: 2026-03 -->
+
+**Historical editorial snapshot (2026-03).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # OpenLegion vs OpenClaw: Security-First Framework vs the 248K-Star Giant
 
@@ -22207,6 +22361,8 @@ No. OpenClaw self-hosts on Docker; OpenLegion is a hosted web app with no self-h
 
 <!-- https://www.openlegion.ai/en/comparison/openfang | last_updated: 2026-03 -->
 
+**Historical editorial snapshot (2026-03).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # OpenLegion vs OpenFang: Security-First Framework vs Agent Operating System
 
 OpenFang burst onto the scene on February 24, 2026 and hit 9,300 GitHub stars in its first week. Built entirely in Rust, OpenFang bills itself as a full "Agent Operating System" — not a chatbot wrapper but an infrastructure layer for autonomous agents that run 24/7 without human prompting.
@@ -22397,6 +22553,8 @@ OpenFang workflows and Hands would need to be restructured as goals and tasks wi
 | AI agent platform overview | /learn/ai-agent-platform |
 
 <!-- https://www.openlegion.ai/en/comparison/picoclaw | last_updated: 2026-03 -->
+
+**Historical editorial snapshot (2026-03).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # OpenLegion vs PicoClaw: Production Security vs AI Agents on $10 Hardware
 
@@ -22596,6 +22754,8 @@ PicoClaw has documented gaps including: Slack allowlist bypass (any workspace us
 
 <!-- https://www.openlegion.ai/en/comparison/pydantic-ai | last_updated: 2026-05-28 -->
 
+**Historical editorial snapshot (2026-05-28).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # Pydantic AI Alternative: From Type-Safe Library to Production Platform
 
 PydanticAI is a Python agent framework with 17,362 GitHub stars built around Pydantic v2 validation - it delivers excellent type-safe structured outputs and dependency injection for agent context, but ships with no credential vault, no process isolation between agents, and no runtime budget enforcement, making production security entirely the builder problem. OpenLegion is a hosted, security-first AI agent platform with a sandboxed run for every task, vault-held credentials the model never sees, and per-agent credit budgets with hard cutoffs.
@@ -22774,6 +22934,8 @@ pydantic_graph is the workflow backbone of PydanticAI that powers multi-step age
 
 <!-- https://www.openlegion.ai/en/comparison/semantic-kernel | last_updated: 2026-05-25 -->
 
+**Historical editorial snapshot (2026-05-25).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # Semantic Kernel Alternative: OpenLegion vs Semantic Kernel (2026)
 
 Semantic Kernel is Microsoft's multi-language AI agent SDK with 27,979 GitHub stars across C#, Python, and Java. It reached v1.0 in March 2024; in May 2026, python-1.42.0 shipped a successor callout to the Microsoft Agent Framework RC (February 19, 2026). CVE-2026-26030 (CVSS 9.9, CWE-94) and CVE-2026-25592 (CVSS 9.9, CWE-22) are critical vulnerabilities in the Python SDK. OpenLegion is a security-first AI agent platform with a sandboxed run for every task, vault-held credentials, and per-agent budget enforcement.
@@ -22877,6 +23039,8 @@ Yes. OpenLegion picks models by preset — Smartest, Smart or Normal — so ther
 Semantic Kernel's Handlebars prompt template format was deprecated in the v1.x series. Liquid templates are the recommended replacement. Teams that invested in Handlebars-based prompt engineering face a template migration in addition to the SK to Agent Framework API migration. OpenLegion has no prompt template format to migrate: models are chosen by preset.
 
 <!-- https://www.openlegion.ai/en/comparison/zapier | last_updated: 2026-06-30 -->
+
+**Historical editorial snapshot (2026-06-30).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # OpenLegion vs Zapier: The AI Agent Alternative to Workflow Automation
 
@@ -23083,6 +23247,8 @@ The most widely deployed open-source Zapier alternatives are n8n (self-hosted, T
 
 <!-- https://www.openlegion.ai/en/comparison/zeroclaw | last_updated: 2026-03 -->
 
+**Historical editorial snapshot (2026-03).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # OpenLegion vs ZeroClaw: Security-First Framework vs Ultra-Lightweight Rust Runtime
 
 ZeroClaw is the breakout success of the OpenClaw ecosystem explosion. An independent Rust reimplementation (not a fork) of OpenClaw's core agent runtime, ZeroClaw compiles to a single 3.4-8.8MB binary that uses less than 5MB of RAM and cold-starts in under 10ms. It has grown to approximately 21,600 GitHub stars since launching in January 2026, positioned as the performance-first OpenClaw alternative.
@@ -23274,6 +23440,8 @@ ZeroClaw offers three levels: ReadOnly, Supervised (default), and Full — all e
 # More
 <!-- https://www.openlegion.ai/en/ai-social-media-management | last_updated: 2026-05 -->
 
+**Historical editorial snapshot (2026-05).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
+
 # AI Social Media Management Software with Autonomous Agents
 
 If you run social media for a small business, the hard part isn't the writing. It's writing every week in a voice that sounds like the business, keeping the calendar full, and being sure nothing goes out that you didn't see. OpenLegion App, available by invitation, gives you an agent that does the planning and drafting on a schedule. You review the drafts in chat and choose which ones to publish.
@@ -23366,6 +23534,8 @@ Yes. Give each client its own agent with separate memory, budget and permissions
 Access to OpenLegion App is by invitation. The [App walkthrough](/app) shows how to assign work in chat and review the file your assistant delivers.
 
 <!-- https://www.openlegion.ai/en/deepseek-v4-agents | last_updated: 2026-05 -->
+
+**Historical editorial snapshot (2026-05).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # Run DeepSeek-Based Agents Securely with OpenLegion
 
@@ -23570,6 +23740,8 @@ A large context window enables agent workflows that process entire codebases, co
 | AI agent platform overview | /learn/ai-agent-platform |
 
 <!-- https://www.openlegion.ai/en/openclaw-alternative | last_updated: 2026-03 -->
+
+**Historical editorial snapshot (2026-03).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at https://www.openlegion.ai/en/security.
 
 # OpenClaw Alternative: Secure AI Agents with OpenLegion
 

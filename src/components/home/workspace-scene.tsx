@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUpRight, Check, ChevronRight, FileText, MessageSquareText, UsersRound } from "lucide-react";
+import { ArrowUpRight, Check, FileSearch, FileText, Inbox } from "lucide-react";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef } from "react";
 import { CtaLink } from "@/components/site/cta-link";
@@ -9,12 +10,11 @@ import styles from "./workspace-scene.module.css";
 const departments = ["sales", "ops", "research"] as const;
 type Department = (typeof departments)[number];
 
-const appSections = { sales: "sales-prep", ops: "schedule", research: "research" } as const;
-
-const files = {
-  sales: "account-brief.md",
-  ops: "vendor-pricing.md",
-  research: "notes.md",
+// The fixed App avatars for Meeting prep, Weekly report and Researcher.
+const examples = {
+  sales: { avatar: 2, file: "account-brief.md", walkthrough: "sales-prep" },
+  ops: { avatar: 32, file: "vendor-pricing.md", walkthrough: "schedule" },
+  research: { avatar: 14, file: "notes.md", walkthrough: "research" },
 } as const;
 
 function departmentFromHash() {
@@ -22,48 +22,13 @@ function departmentFromHash() {
   return match?.[1] as Department | undefined;
 }
 
-// Three geometric role marks work at both roster and compact switcher sizes.
-function RoleMark({ department }: { department: Department }) {
-  return (
-    <svg className={styles.roleMark} data-role={department} aria-hidden="true" viewBox="0 0 42 42" fill="none">
-      {department === "sales" && <>
-        <path fill="#f2c5a6" d="M0 0h42v42H0z" />
-        <g fill="#8b4237">
-          <path d="M6 29 29 6h7L13 29z" />
-          <path d="m6 35 29-29v7L13 35z" />
-          <path d="m16 35 19-19v8L24 35z" />
-        </g>
-      </>}
-      {department === "ops" && <>
-        <path fill="#ceccff" d="M0 0h42v42H0z" />
-        <g fill="#4844bd">
-          <path d="m5 24 16 8 16-8v4l-16 8-16-8z" />
-          <path d="m5 17 16 8 16-8v4l-16 8-16-8z" />
-          <path d="m5 14 16-8 16 8-16 8z" />
-        </g>
-        <path d="m21 8 11.8 6L21 20l-11.8-6z" stroke="#bbb9ff" strokeWidth=".8" />
-      </>}
-      {department === "research" && <>
-        <path fill="#c2deca" d="M0 0h42v42H0z" />
-        <g fill="#386956">
-          <path d="M19.5 34 5 24V9l14.5 11zM22 34l15-10V9L22 20z" />
-          <path d="m21 17-8-6 8-5 8 5z" />
-        </g>
-        <path d="m7 15 10 7.5m-10-3.8 10 7.5m18-11.2-10 7.5m10-3.8-10 7.5" stroke="#c2deca" strokeWidth="1" />
-      </>}
-    </svg>
-  );
-}
-
 function PriceComparison() {
   const locale = useLocale();
   const t = useTranslations("workspace");
-  const id = useId();
   const previous = 20;
   const current = 25;
   const dollars = new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   const change = new Intl.NumberFormat(locale, { style: "percent", signDisplay: "always" }).format((current - previous) / previous);
-  const chartLabel = `${t("previous")} ${dollars.format(previous)}, ${t("current")} ${dollars.format(current)} (${change})`;
 
   return (
     <div className={styles.pricing}>
@@ -71,21 +36,15 @@ function PriceComparison() {
         <bdi>Folio Pro</bdi>
         <span>{t("priceUnit")}</span>
       </div>
-      <div className={styles.chart} role="img" aria-label={chartLabel}>
-        <div className={styles.chartGrid} aria-hidden="true" />
-        <svg className={styles.plot} aria-hidden="true" viewBox="0 0 300 80" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#817cee" stopOpacity=".30" />
-              <stop offset="1" stopColor="#817cee" stopOpacity=".04" />
-            </linearGradient>
-          </defs>
-          <path d="M0 66 300 31V80H0Z" fill={`url(#${id})`} />
-          <path d="M0 66 300 31" fill="none" stroke="#9892d9" strokeWidth="1.7" vectorEffect="non-scaling-stroke" />
-          <path className={styles.trace} d="M0 66 300 31" pathLength="1" fill="none" stroke="#4d4be4" strokeWidth="2.3" />
+      <div className={styles.chart} role="img"
+        aria-label={`${t("previous")} ${dollars.format(previous)}, ${t("current")} ${dollars.format(current)} (${change})`}>
+        <svg className={styles.plot} viewBox="0 0 320 70" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 61 320 26V70H0Z" fill="currentColor" opacity=".065" />
+          <path d="m0 61 320-35" fill="none" stroke="currentColor" strokeWidth="1.8" vectorEffect="non-scaling-stroke" />
+          <path className={styles.trace} d="m0 61 320-35" pathLength="1" fill="none" stroke="currentColor" strokeWidth="3" vectorEffect="non-scaling-stroke" />
         </svg>
-        <div className={styles.lastPrice}><bdi>{dollars.format(previous)}</bdi></div>
-        <div className={styles.newPrice}><span className={styles.delta}><bdi>{change}</bdi></span><bdi>{dollars.format(current)}</bdi></div>
+        <bdi className={styles.lastPrice}>{dollars.format(previous)}</bdi>
+        <div className={styles.newPrice}><bdi className={styles.delta}>{change}</bdi><bdi>{dollars.format(current)}</bdi></div>
         <i className={styles.startPoint} aria-hidden="true" /><i className={styles.endPoint} aria-hidden="true" />
       </div>
       <div className={styles.axis} aria-hidden="true"><span>{t("previous")}</span><span>{t("current")}</span></div>
@@ -107,7 +66,7 @@ function FileEvidence({ department }: { department: Department }) {
 
   return (
     <div className={styles.researchEvidence}>
-      <div className={styles.evidenceHead}><span>{t("researchFinding")}</span></div>
+      <div className={styles.evidenceHead}><strong>{t("researchFinding")}</strong></div>
       <dl>
         <div><dt><bdi>Inkrail</bdi></dt><dd>{t("researchNote")}</dd></div>
         <div><dt><bdi>Leafgrid</bdi></dt><dd>{t("researchGap")}</dd></div>
@@ -116,24 +75,51 @@ function FileEvidence({ department }: { department: Department }) {
   );
 }
 
-export function WorkspaceScene({ stage, running }: { stage: number; running: boolean }) {
+function WorkingEvidence({ department }: { department: Department }) {
+  const locale = useLocale();
+  const t = useTranslations("workspace");
+  if (department === "ops") {
+    const price = new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(20);
+    return (
+      <div className={styles.workingNotes}>
+        <div className={styles.evidenceHead}><bdi>Folio Pro</bdi><span>{t("priceUnit")}</span></div>
+        <p className={styles.lookup}><span>{t("previous")}</span><bdi>{price}</bdi></p>
+      </div>
+    );
+  }
+  return (
+    <div className={styles.workingNotes}>
+      <div className={styles.evidenceHead}><bdi>{department === "sales" ? "Orchid Works" : "Inkrail"}</bdi></div>
+      <p>{t(department === "sales" ? "salesFinding" : "researchNote")}</p>
+    </div>
+  );
+}
+
+export function WorkspaceScene({ stage, running, onChangeDepartment }: {
+  stage: number;
+  running: boolean;
+  onChangeDepartment: () => void;
+}) {
   const scene = useRef<HTMLDivElement>(null);
   const work = useTranslations("teamWork");
   const t = useTranslations("workspace");
   const entry = useTranslations("entry");
   const locale = useLocale();
   const sceneId = useId();
-  const delivered = stage === 2;
 
   useEffect(() => {
+    let frame = 0;
     const sync = () => {
       const linked = departmentFromHash();
       if (!linked) return;
       const input = scene.current?.querySelector<HTMLInputElement>(`input[value="${linked}"]`);
       if (input) input.checked = true;
-      document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: "start", behavior: "instant" });
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: "start", behavior: "instant" });
+      });
     };
-    const frame = requestAnimationFrame(sync);
+    sync();
     window.addEventListener("hashchange", sync);
     return () => {
       cancelAnimationFrame(frame);
@@ -141,75 +127,75 @@ export function WorkspaceScene({ stage, running }: { stage: number; running: boo
     };
   }, []);
 
-  function updateFragment(next: Department) {
+  function selectDepartment(next: Department) {
     if (departmentFromHash()) {
       const nextHash = window.location.hash.replace(/-(sales|ops|research)$/, `-${next}`);
       window.history.replaceState(window.history.state, "", nextHash);
     }
+    onChangeDepartment();
   }
 
   return (
     <div ref={scene} className={styles.scene} data-stage={stage} data-running={running}>
       <div className={styles.workspace}>
-        <div className={styles.rail}>
-          <fieldset className={styles.roster}>
-            <legend><span><UsersRound size={15} aria-hidden="true" />{t("team")}</span></legend>
-            <div className={styles.roles}>
-              {departments.map((key) => (
-                <label className={styles.role} id={`department-${key}`} key={key}>
-                  <input type="radio" name={`${sceneId}-department`} value={key} defaultChecked={key === "ops"}
-                    onChange={() => updateFragment(key)} aria-controls={`workflow-${key}`} />
-                  <span className={styles.roleInner}>
-                    <RoleMark department={key} />
-                    <span className={styles.roleText}><strong>{work(key)}</strong><small>{t(`${key}Role`)}</small></span>
-                    <ChevronRight className={styles.activeChevron} size={13} aria-hidden="true" />
-                  </span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        </div>
+        <fieldset className={styles.roster}>
+          <legend className="sr-only">{t("team")}</legend>
+          <div className={styles.roles}>
+            {departments.map((key) => (
+              <label className={styles.role} id={`department-${key}`} key={key}>
+                <input type="radio" name={`${sceneId}-department`} value={key} defaultChecked={key === "ops"}
+                  onChange={() => selectDepartment(key)} aria-controls={`workflow-${key} ${sceneId}-${key}-report`} />
+                <span><Image src={`/avatars/${examples[key].avatar}.svg`} alt="" width={32} height={32} />{work(key)}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
         {departments.map((department) => (
-          <div key={department} className={styles.workflow} id={`workflow-${department}`} data-department={department}>
-            <section className={styles.assignment} aria-labelledby={`${sceneId}-${department}-prompt`}>
+          <div key={department} className={styles.workflow} data-department={department}>
+            <section className={styles.assignment} id={`workflow-${department}`} aria-labelledby={`${sceneId}-${department}-prompt`}>
               <div className={styles.prompt}>
-                <p className={styles.caption}><MessageSquareText size={15} aria-hidden="true" />{work("assignment")}</p>
-                <h3 id={`${sceneId}-${department}-prompt`}>{work(`${department}Brief`)}</h3>
+                <p className={styles.caption}>{work("assignment")}</p>
+                <h3 id={`${sceneId}-${department}-prompt`}><q>{work(`${department}Brief`)}</q></h3>
               </div>
               <div className={styles.tasks}>
-                <h4 className={styles.caption}>{work("actions")}</h4>
-                <ol>
-                  {(["Step1", "Step2"] as const).map((step, index) => {
-                    const checked = delivered || (stage === 1 && index === 0);
-                    return (
-                      <li key={step} data-done={checked} data-active={stage === 1 && index === 1}>
-                        <span className={styles.taskDot} aria-hidden="true">{checked && <Check size={11} strokeWidth={2.7} />}</span>
+                <div>
+                  <h4>{t(`${department}Role`)} <small>· {work("actions")}</small></h4>
+                  <ol>
+                    {(["Step1", "Step2"] as const).map((step, index) => (
+                      <li key={step} data-done={stage === 2 || (stage === 1 && index === 0)} data-active={stage === 1 && index === 1}>
+                        <span className={styles.taskMark} aria-hidden="true"><Check size={10} strokeWidth={2.8} /></span>
                         <span>{work(`${department}${step}`)}</span>
                       </li>
-                    );
-                  })}
-                </ol>
+                    ))}
+                  </ol>
+                </div>
               </div>
             </section>
-            <div className={styles.desk}>
+            <div className={styles.desk} id={`${sceneId}-${department}-report`}>
               <div className={styles.sheets}>
-                <article className={styles.paper} aria-labelledby={`${sceneId}-${department}-title`}>
+                <article className={`${styles.paper} ${styles.briefCard}`} aria-hidden={stage !== 0}>
+                  <div className={styles.fileMeta}><span><Inbox size={15} aria-hidden="true" />{work("delivery")}</span></div>
+                  <h3 className={styles.fileTitle}>{work(`${department}File`)}</h3>
+                  <p className={styles.requestedOutput}>{work(`${department}Result`)}</p>
+                </article>
+                <article className={styles.paper} aria-hidden={stage !== 1}>
+                  <div className={styles.fileMeta}><span><FileSearch size={15} aria-hidden="true" />{work("actions")}</span></div>
+                  <h3 className={styles.fileTitle}>{t(`${department}Role`)}</h3>
+                  <WorkingEvidence department={department} />
+                </article>
+                <article className={styles.paper} aria-hidden={stage !== 2} aria-labelledby={`${sceneId}-${department}-title`}>
                   <div className={styles.fileMeta}>
-                    <span><FileText size={13} aria-hidden="true" /><bdi dir="ltr">{files[department]}</bdi></span>
-                    <span className={styles.paperMark} aria-hidden="true"><i /><i /><i /><i /><i /></span>
+                    <span><FileText size={14} aria-hidden="true" /><bdi dir="ltr">{examples[department].file}</bdi></span>
+                    <span className={styles.receipt}><Check size={12} aria-hidden="true" />{entry("delivered")}</span>
                   </div>
                   <h3 className={styles.fileTitle} id={`${sceneId}-${department}-title`}>{work(`${department}File`)}</h3>
                   <div className={styles.excerpt}><FileEvidence department={department} /></div>
                   <footer className={styles.fileFoot}>
-                    <CtaLink className={styles.walkthrough} href={`/${locale}/app#${appSections[department]}`}
+                    <CtaLink className={styles.walkthrough} href={`/${locale}/app#${examples[department].walkthrough}`}
                       product="app" destination="walkthrough" location={`hero_${department}_report`}>
                       {work("openApp")} <ArrowUpRight aria-hidden="true" size={14} />
                     </CtaLink>
                   </footer>
-                  {delivered && <div className={styles.deliveryReceipt}>
-                    <span className={styles.fileSeal}><Check size={13} strokeWidth={2.4} aria-hidden="true" /></span>
-                    {entry("delivered")}
-                  </div>}
                 </article>
               </div>
             </div>

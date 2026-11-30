@@ -1,8 +1,7 @@
 import {
-  ArrowUpRight, BookOpen, Boxes, Braces, CornerDownLeft, FileCode2,
-  FileJson, Fingerprint, PackageCheck, PanelsTopLeft, Store,
+  ArrowUpRight, BookOpen, Braces, FileCode2, FileJson, Fingerprint, PackageCheck, PanelsTopLeft,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { CtaLink } from "@/components/site/cta-link";
 import { QUICKSTART_URL } from "@/lib/constants";
 import styles from "./embed-scene.module.css";
@@ -73,85 +72,74 @@ function SourceLine({ text }: { text: string }) {
   });
 }
 
-export function EmbedScene({ stage, running }: { stage: number; running: boolean }) {
+function CustomerCard({ stage }: { stage: number }) {
   const t = useTranslations();
-  const index = stage === 1 || stage === 2 ? stage : 0;
-  const { file, kind, icon: FileIcon, source, focus } = frames[index];
-  const activeLines: readonly number[] = focus;
+  const locale = useLocale();
+  const eta = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" })
+    .format(new Date("2026-11-08T00:00:00Z"));
 
   return (
-    <div className={styles.scene} data-running={running}>
+    <div className={styles.card}>
+      <div className={styles.previewHead}>
+        <span><PanelsTopLeft size={16} aria-hidden="true" />{t("home.demo.app")}</span>
+        <span className={styles.customer}><span className="sr-only">{t("home.parties.cust.label")} · </span><bdi>Acme Coffee</bdi></span>
+      </div>
+      <div className={styles.thread}>
+        <p className={styles.question}>{t("entry.orderQuestion")}</p>
+        <div className={styles.call} aria-hidden={stage < 1}>
+          <Fingerprint size={18} aria-hidden="true" />
+          <div>
+            <p className={styles.fieldLabel}>{t("trustPage.api.3.title")}</p>
+            <bdi className={styles.tool} dir="ltr">lookup_order</bdi>
+            <p className={styles.scope} dir="ltr">ctx.external_ref = <b>cust_acme</b></p>
+          </div>
+        </div>
+        <div className={styles.result} aria-hidden={stage < 2}>
+          <div className={styles.order}>
+            <bdi className={styles.orderNumber}>A-1001</bdi>
+            <span className={styles.item}>{t("workspace.orderItem")}</span>
+          </div>
+          <dl className={styles.fields}>
+            <div><dt>{t("workspace.orderStatus")}</dt><dd className={styles.shipped}><PackageCheck size={14} aria-hidden="true" />{t("workspace.orderShipped")}</dd></div>
+            <div><dt>{t("workspace.orderEta")}</dt><dd><time dateTime="2026-11-08">{eta}</time></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function EmbedScene({ stage, running }: { stage: number; running: boolean }) {
+  const t = useTranslations();
+
+  return (
+    <div className={styles.scene} data-stage={stage} data-running={running}>
       <figure className={styles.editor}>
-        <figcaption className={styles.editorHead}>
-          <FileIcon size={18} aria-hidden="true" />
-          <bdi dir="ltr">{file}</bdi>
-          <span className={styles.fileKind} dir="ltr">{kind}</span>
+        <figcaption className={styles.headers}>
+          {frames.map(({ file, kind, icon: Icon }, index) => (
+            <span className={styles.editorHead} aria-hidden={index !== stage} key={file}>
+              <Icon size={18} aria-hidden="true" />
+              <bdi dir="ltr">{file}</bdi>
+              <span className={styles.fileKind} dir="ltr">{kind}</span>
+            </span>
+          ))}
         </figcaption>
-        <pre className={styles.source} dir="ltr"><code key={file}>{source.map((line, i) => (
-          <span key={i} className={styles.line} data-active={activeLines.includes(i + 1)}>
-            <span className={styles.lineNumber} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-            <span className={styles.lineText}><SourceLine text={line} />{i + 1 < source.length && "\n"}</span>
-          </span>
-        ))}</code></pre>
+        <pre className={styles.source} dir="ltr">{frames.map(({ file, source, focus }, index) => (
+          <code key={file} aria-hidden={index !== stage}>{source.map((line, i) => (
+            <span key={i} className={styles.line} data-active={(focus as readonly number[]).includes(i + 1)}>
+              <span className={styles.lineNumber} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <span className={styles.lineText}><SourceLine text={line} />{i + 1 < source.length && "\n"}</span>
+            </span>
+          ))}</code>
+        ))}</pre>
         <CtaLink href={QUICKSTART_URL} location="home_hero" product="platform" destination="quickstart" className={styles.guide}>
           <BookOpen size={15} aria-hidden="true" />
           {t("entry.quickstart")}
           <ArrowUpRight size={15} aria-hidden="true" className={styles.arrow} />
         </CtaLink>
       </figure>
-
       <div className={styles.preview}>
-        <div className={styles.previewHead}>
-          <PanelsTopLeft size={16} aria-hidden="true" />
-          {t("home.demo.app")}
-        </div>
-        <div className={styles.stageArea}>
-          <div className={styles.card} key={index}>
-            {index === 0 ? (
-              <>
-                <div className={styles.cardHead}>
-                  <span className={styles.stamp}><Store size={21} aria-hidden="true" /></span>
-                  <div>
-                    <p className={styles.fieldLabel}>{t("home.parties.cust.label")}</p>
-                    <p className={styles.account} dir="ltr">Acme Coffee</p>
-                  </div>
-                </div>
-                <div className={styles.conversation}>
-                  <p className={styles.question}>{t("entry.orderQuestion")}</p>
-                  <CornerDownLeft size={17} aria-hidden="true" />
-                </div>
-              </>
-            ) : index === 1 ? (
-              <>
-                <div className={styles.cardHead}>
-                  <span className={styles.stamp}><Fingerprint size={22} aria-hidden="true" /></span>
-                  <div>
-                    <p className={styles.fieldLabel}>{t("trustPage.api.3.title")}</p>
-                    <p className={styles.tool} dir="ltr">lookup_order</p>
-                  </div>
-                </div>
-                <dl className={styles.fields}>
-                  <div><dt><bdi dir="ltr">ctx.external_ref</bdi></dt><dd><bdi dir="ltr">cust_acme</bdi></dd></div>
-                  <div><dt><bdi dir="ltr">number</bdi></dt><dd><bdi dir="ltr">A-1001</bdi></dd></div>
-                </dl>
-              </>
-            ) : (
-              <>
-                <div className={styles.cardHead}>
-                  <span className={styles.stamp}><Boxes size={22} aria-hidden="true" /></span>
-                  <div>
-                    <p className={styles.fieldLabel}><bdi dir="ltr">A-1001</bdi></p>
-                    <p className={styles.account} dir="ltr">Espresso machine</p>
-                  </div>
-                </div>
-                <dl className={styles.fields}>
-                  <div><dt><bdi dir="ltr">status</bdi></dt><dd className={styles.shipped}><PackageCheck size={15} aria-hidden="true" /><bdi dir="ltr">shipped</bdi></dd></div>
-                  <div><dt><bdi dir="ltr">eta</bdi></dt><dd><bdi dir="ltr">2026-11-08</bdi></dd></div>
-                </dl>
-              </>
-            )}
-          </div>
-        </div>
+        <CustomerCard stage={stage} />
       </div>
     </div>
   );

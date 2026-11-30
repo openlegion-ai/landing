@@ -1,8 +1,7 @@
 ---
 title: AI एजेंट प्लेटफ़ॉर्म — Secure एजेंट्स Deploy करें
 description: >-
- OpenLegion एक managed AI एजेंट प्लेटफ़ॉर्म है sandboxed task runs, credential
- vaulting, और प्रति-एजेंट budgets के साथ। Install करने को कुछ नहीं।
+  OpenLegion कोड को अस्थायी सैंडबॉक्स में चलाता है। क्रेडेंशियल मॉडल से बाहर रखें, चुने हुए टूल के लिए मंज़ूरी ज़रूरी करें और हर ग्राहक के खर्च की सीमा तय करें।
 slug: /learn/ai-agent-platform
 primary_keyword: ai agent platform
 secondary_keywords:
@@ -12,7 +11,7 @@ secondary_keywords:
  - ai agent credential security
  - production ai agent infrastructure
 date_published: 2026-03
-last_updated: 2026-03
+last_updated: 2026-12
 schema_types:
  - FAQPage
 related:
@@ -26,7 +25,7 @@ related:
 
 अधिकांश teams एक framework के साथ शुरू करती हैं। वे LangGraph nodes या CrewAI crews को एक साथ string करती हैं, एक demo को काम करवाती हैं, और फिर एक wall से टकराती हैं: containers कौन manage करता है? API keys कहाँ जाती हैं? एक rogue एजेंट को रात भर में $500 tokens में burn करने से क्या रोकता है?
 
-एक **AI एजेंट प्लेटफ़ॉर्म** आपके पहले एजेंट को लिखने से पहले उन प्रश्नों का उत्तर देता है। OpenLegion एक managed AI एजेंट प्लेटफ़ॉर्म है जो sandboxed task runs, vault में रखे credentials, प्रति-एजेंट credit budgets, और goal-and-task coordination (goals → tasks → एजेंट्स) ship करता है — सभी default रूप से enabled। यह एक hosted web app है: आमंत्रित Google खाते से sign in करें और शुरू करें। Install करने को कुछ नहीं है।
+आपके ग्राहक आपके ऐप में ही काम करते हैं और एजेंट आपके फ़ंक्शन कॉल करता है। OpenLegion एजेंट चलाता है, हर ग्राहक का वर्कस्पेस अलग रखता है और काम पूरा होने पर उसका रिकॉर्ड लौटाता है। OpenLegion कोड को अस्थायी सैंडबॉक्स में चलाता है।
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -37,11 +36,11 @@ related:
 
 - **Platform, framework नहीं** — OpenLegion runs, credentials, budgets, और approvals manage करता है। आप एजेंट logic manage करते हैं।
 - **Vault में रखे credentials** — Credentials model के बाहर inject होते हैं, जिसके पास सिर्फ़ एक handle रहता है। एजेंट्स कच्ची keys कभी नहीं देखते।
-- **प्रति task एक sandboxed run** — प्रत्येक task on demand चलता है और फिर रुक जाता है, इसलिए compromise करने के लिए कोई long-lived एजेंट process नहीं है, और एजेंट जो code लिखता है वह default पर बिना network access के चलता है।
-- **प्रति-एजेंट बजट enforcement** — हर एजेंट का अपना credit बजट होता है, क्रेडिट में metered, automatic hard cutoff के साथ। कोई surprise bills नहीं।
-- **Model presets** — प्रति एजेंट या प्रति workspace Smartest, Smart या Normal चुनें। आप कभी कोई provider wire up नहीं करते और न कोई key rotate करते हैं।
-- **Auditable goal-and-task coordination** — काम goals → tasks → एजेंट्स के रूप में organise होता है, एक assistant के साथ जो ज़रूरी teammates बनाता है। कोई "CEO एजेंट" अपारदर्शी decisions नहीं करता।
-- **अंतर्निहित tool set** — Web search और fetch, files, long-term memory, schedules, sandboxed code execution, और shareable deliverables। हर एजेंट के लिए available।
+- **कोड निष्पादन** OpenLegion कोड को अस्थायी सैंडबॉक्स में चलाता है। वेब खोज और पेज फ़ेच करने का काम उस सैंडबॉक्स के बाहर OpenLegion के सर्वर पर होता है।
+- **हर ग्राहक के लिए एक सीमा, जो आपके प्लान से मेल खाती है** हर वर्कस्पेस को एक मासिक और एक दैनिक सीमा दें, हार्ड या सॉफ़्ट, जो आपके ग्राहक का प्लान नवीनीकृत होने के दिन नवीनीकृत होती है। नए वर्कस्पेस आपके टेम्पलेट की डिफ़ॉल्ट सीमा लेते हैं।
+- **Model presets** App में Fast और Thorough मोड उपलब्ध हैं।
+- ज़रूरत पड़ने पर आप खुद एक विशेषज्ञ एजेंट जोड़कर उसकी भूमिका तय कर सकते हैं।
+- **अंतर्निहित tool set** वर्कस्पेस का टेम्पलेट तय करता है कि एजेंट कौन से टूल इस्तेमाल कर सकता है।
 - **Persistent एजेंट memory** — एजेंट्स vector search, workspace files, और error learnings के साथ sessions में याद रखते हैं। Context automatically managed।
 
 ## Managed बनाम Self-Hosted: प्रत्येक कब Sense करता है
@@ -72,13 +71,13 @@ AI एजेंट frameworks और AI एजेंट platforms के बी�
 
 अधिकांश managed AI platforms model choice को आपकी समस्या बना देते हैं: एक provider चुनें, एक key wire up करें, उसे rotate करें, बदलने पर फिर से tune करें। यह दो समस्याएँ बनाता है: cost opacity और provider lock-in।
 
-OpenLegion एक भिन्न approach लेता है। Models preset से चुने जाते हैं — Smartest, Smart या Normal — प्रति एजेंट या प्रति workspace, इसलिए wire up करने के लिए कोई provider नहीं और rotate करने के लिए कोई key नहीं। काम क्रेडिट में metered है, और हर task की exact cost app में दिखती है।
+App में Fast और Thorough मोड उपलब्ध हैं।
 
 यह तीन कारणों से मायने रखता है:
 
-**Cost transparency।** आप exactly देखते हैं कि प्रत्येक एजेंट क्या खर्च करता है और प्रत्येक task की क्या cost रही। काम की हर unit एक record किया गया wake है जिस पर एक कीमत लगी है, मासिक bill की एक line नहीं।
+**Cost transparency।** हर वर्कस्पेस खाता-बही से सीधे इस्तेमाल हुए, आरक्षित और बचे क्रेडिट बताता है, इसलिए आपके UI में “बचे क्रेडिट” हमेशा सही रहते हैं।
 
-**Model flexibility।** प्रति एजेंट presets swap करें। Complex reasoning के लिए Smartest चलाएँ, रोज़मर्रा के काम के लिए Smart, और high-volume classification के लिए Normal — सभी समान workspace में, समान dashboard से managed।
+**Model flexibility।** App के Pro प्लान में आप Anthropic या OpenAI की अपनी मॉडल कुंजी इस्तेमाल कर सकते हैं।
 
 **कोई lock-in नहीं।** यदि आप OpenLegion छोड़ते हैं, आप workspace export कर सकते हैं — एजेंट्स, tasks, receipts और deliverables — और जो पीछे रहता है उसे मिटा सकते हैं। दूर migrate करने के लिए कोई proprietary model layer नहीं है।
 
@@ -86,7 +85,7 @@ OpenLegion एक भिन्न approach लेता है। Models preset 
 
 ### एजेंट products build करने वाले Solo developers
 
-आप एक agent-powered product ship कर रहे हैं और इसे पहले दिन से secure चाहते हैं। OpenLegion आपको production infrastructure देता है — sandboxed runs, credential vaulting, cost controls — DevOps team को hire किए बिना। आप जो नतीजा चाहते हैं वह बताएँ और assistant उसके लिए ज़रूरी teammates बना देता है।
+अपने ऐप के साइन-इन को इस तरह जोड़ें कि हर ग्राहक को अपना अलग वर्कस्पेस मिले। एक फ़ंक्शन को टूल के रूप में उपलब्ध कराएँ। हस्ताक्षरित अनुरोध से आपके हैंडलर को पता चलता है कि अनुरोध किस ग्राहक के लिए है।
 
 ### तेज़ ship करने वाली Startup teams
 
@@ -94,30 +93,30 @@ OpenLegion इच्छुक पार्टनर को Platform की द�
 
 ### Enterprise सुरक्षा teams
 
-आपको request tracing और workflow observability चाहिए, credential isolation जो एक compromised एजेंट से बच जाए, और बजट controls जो runaway costs को रोकें। OpenLegion का architecture उन environments के लिए designed है जिन्हें defense-in-depth चाहिए। Auditable goal-and-task coordination का अर्थ है कि हर workflow step explicit और traceable है — control plane में कोई अपारदर्शी LLM decision-making नहीं। पूर्ण threat model के लिए हमारा [AI एजेंट सुरक्षा](/learn/ai-agent-security) पेज देखें।
+हर वर्कस्पेस का डेटा डेटाबेस में ही अलग रखा जाता है, और उस पर क्रॉस-टेनेंट टेस्ट चलते हैं। कार्रवाई शुरू होने से पहले प्लेटफ़ॉर्म उसके इनपुट दर्ज करता है और उन्हें टेम्पलेट की नीति के अनुसार जाँचता है। पूरी हुई कार्रवाई की रसीद मिलती है। [AI एजेंट सुरक्षा](/learn/ai-agent-security)
 
 ## Production Readiness: OpenLegion क्या handle करता है बनाम DIY
 
 | क्षमता | DIY (केवल Framework) | OpenLegion |
 |---|---|---|
-| **एजेंट runtime** | आप Docker configure करते हैं, images manage करते हैं, networking handle करते हैं | एजेंट्स durable records हैं, servers नहीं; हर task on demand एक sandbox में चलकर रुक जाता है |
+| **एजेंट runtime** | आप Docker configure करते हैं, images manage करते हैं, networking handle करते हैं | OpenLegion कोड को अस्थायी सैंडबॉक्स में चलाता है। |
 | **Credential management** | Environment variables या custom vault integration | Vault में रखे credentials model के बाहर inject — एजेंट्स कच्ची keys कभी नहीं देखते |
-| **Cost controls** | Manual tracking, कोई hard limits नहीं | Automatic cutoff के साथ प्रति-एजेंट दैनिक/मासिक budgets |
-| **Orchestration** | अपनी खुद की routing logic code करें या LLM-आधारित routing का उपयोग करें | goal-and-task coordination (goals → tasks → एजेंट्स) — auditable |
+| **Cost controls** | Manual tracking, कोई hard limits नहीं | हर ग्राहक के लिए एक सीमा, जो आपके प्लान से मेल खाती है |
+| **Orchestration** | अपनी खुद की routing logic code करें या LLM-आधारित routing का उपयोग करें | कार्रवाई शुरू होने से पहले प्लेटफ़ॉर्म उसके इनपुट दर्ज करता है और उन्हें टेम्पलेट की नीति के अनुसार जाँचता है। पूरी हुई कार्रवाई की रसीद मिलती है। |
 | **Observability** | LangSmith, Datadog, या custom logging integrate करें | Live streaming, cost charts, request traces के साथ अंतर्निहित dashboard |
 | **Multi-channel deployment** | प्रति channel integrations build करें | App में वेब चैट |
-| **Browser automation** | Playwright/Puppeteer configure करें, Chrome instances manage करें | Launch पर नहीं — एजेंट्स इसके बजाय अंतर्निहित search और fetch से live web पढ़ते हैं |
-| **Tool extensibility** | Custom integrations build करें या LangChain tools का उपयोग करें | अंतर्निहित — web search और fetch, files, memory, schedules, sandboxed code execution, shareable deliverables |
+| **Browser automation** | Playwright/Puppeteer configure करें, Chrome instances manage करें | इंटरैक्टिव ब्राउज़र टूल के लिए ऐसे डिप्लॉयमेंट की ज़रूरत होती है जो उन्हें सपोर्ट करे, साथ ही उस साइट की अनुमति भी चाहिए। |
+| **Tool extensibility** | Custom integrations build करें या LangChain tools का उपयोग करें | वर्कस्पेस का टेम्पलेट तय करता है कि एजेंट कौन से टूल इस्तेमाल कर सकता है। |
 | **एजेंट memory** | Custom RAG या state management build करें | Auto context management के साथ प्रति एजेंट persistent vector memory |
-| **Model failover** | प्रति provider Custom retry logic | प्लेटफ़ॉर्म द्वारा handled — एक preset चुनें और यह आपके लिए route करता है |
+| **Model failover** | प्रति provider Custom retry logic | App में Fast और Thorough मोड उपलब्ध हैं। |
 
 सारांश: यदि आप [AI एजेंट frameworks](/learn/ai-agent-frameworks) का मूल्यांकन कर रहे हैं और खुद को एजेंट logic से अधिक infrastructure build करते हुए पाते हैं, तो आप framework tools के साथ एक platform problem solve कर रहे हैं। OpenLegion platform layer handle करता है ताकि आप focus कर सकें कि आपके एजेंट्स वास्तव में क्या करते हैं।
 
 ## अंतर्निहित Tool Extensibility
 
-OpenLegion अपने tools प्लेटफ़ॉर्म के साथ ship करता है, आपसे servers wire up करवाने के बजाय। हर एजेंट के पास बनते ही web search और fetch, file handling, long-term memory, schedules, sandboxed code execution, और shareable deliverables होते हैं। Launch पर connectors हैं Google Calendar और आपके चुने हुए Google Drive files; Model Context Protocol (MCP) launch पर supported नहीं है।
+वर्कस्पेस का टेम्पलेट तय करता है कि एजेंट कौन से टूल इस्तेमाल कर सकता है। एक फ़ंक्शन को टूल के रूप में उपलब्ध कराएँ। हस्ताक्षरित अनुरोध से आपके हैंडलर को पता चलता है कि अनुरोध किस ग्राहक के लिए है।
 
-अंतर्निहित tools का अर्थ है कि एक एजेंट बनते ही उपयोगी है, install करने को कुछ नहीं और configure करने को कुछ नहीं। हर tool call एक intent है जिसे होने से पहले एक ही policy engine check करता है, इसलिए एजेंट्स अपनी permission boundaries के अंदर रहते हैं और हर call एक receipt के रूप में record होती है।
+कार्रवाई शुरू होने से पहले प्लेटफ़ॉर्म उसके इनपुट दर्ज करता है और उन्हें टेम्पलेट की नीति के अनुसार जाँचता है। पूरी हुई कार्रवाई की रसीद मिलती है।
 
 ## Persistent एजेंट Memory
 
@@ -129,11 +128,11 @@ Memory प्रति एजेंट scoped है और हर दूसर�
 
 OpenLegion हर workspace को चार trust boundaries plus एक owner-decision tier में separate करता है:
 
-**Untrusted external input।** Users या third parties से आने वाली कोई भी चीज़: web chat, Telegram, Slack, inbound email, और webhook endpoints। सभी inputs policy engine तक पहुँचने से पहले prompt-injection guards के माध्यम से validated और sanitized होते हैं।
+**Untrusted external input।** जब किसी रन में अविश्वसनीय सामग्री पढ़ी जाती है, तो Platform उसके बाद की टूल कॉल पर ctx.tainted का संकेत देता है। आपका टूल इस संकेत के आधार पर अपनी कार्रवाइयाँ सीमित कर सकता है।
 
-**एजेंट का run (untrusted)।** प्रत्येक task on demand चलता है और फिर रुक जाता है, और एजेंट जो code लिखता है वह default पर बिना network access के एक sandbox में चलता है। एक पूरी तरह compromised run भी आपके credentials, अन्य एजेंट्स के data, या किसी दूसरे workspace तक access नहीं कर सकता।
+**एजेंट का run (untrusted)।** OpenLegion कोड को अस्थायी सैंडबॉक्स में चलाता है। वेब खोज और पेज फ़ेच करने का काम उस सैंडबॉक्स के बाहर OpenLegion के सर्वर पर होता है।
 
-**Policy engine (trusted)।** एक ही layer हर action को होने से पहले एक intent के रूप में check करती है और उसे एक receipt के रूप में record करती है जिसे owner पढ़ सके: tool call, delegation, approval, cost। यह goals और tasks का साझा record, credential vault, permission matrix और हर एजेंट का credit बजट रखती है। यह brain है — और यह एकमात्र component है जो आपके credentials को touch करता है।
+**Policy engine (trusted)।** कार्रवाई शुरू होने से पहले प्लेटफ़ॉर्म उसके इनपुट दर्ज करता है और उन्हें टेम्पलेट की नीति के अनुसार जाँचता है। पूरी हुई कार्रवाई की रसीद मिलती है। सीक्रेट स्टोरेज में एन्क्रिप्टेड रहते हैं, ब्रोकर किए जाते हैं और मॉडल के बाहर इंजेक्ट होते हैं, जिसके पास केवल एक हैंडल होता है। लीक स्कैन लौटते समय टूल आउटपुट को जाँचता है।
 
 टूल की सेटिंग और टेम्पलेट की नीतियाँ तय करती हैं कि किन कार्रवाइयों के लिए मंज़ूरी चाहिए। वर्कस्पेस में अधिकृत उपयोगकर्ता रुकी हुई कार्रवाई की समीक्षा करता है।
 
@@ -144,9 +143,9 @@ OpenLegion हर workspace को चार trust boundaries plus एक owner-
 ## शुरुआत
 
 ```text
-1. OpenLegion App का इस्तेमाल करने के लिए निमंत्रण चाहिए।
-2. Assistant को बताएँ कि आप क्या करवाना चाहते हैं; यह ज़रूरी एजेंट्स बना देता है।
-3. किसी third party तक पहुँचने वाले पहले action को approve करें, फिर receipts पढ़ें।
+1. OpenLegion App के आमंत्रण से एक ऐसा वर्कस्पेस खुलता है जिसमें शुरू में एक Assistant होता है।
+2. Assistant को कोई काम भेजने के लिए App का सक्रिय प्लान ज़रूरी है।
+3. ज़रूरत पड़ने पर आप खुद एक विशेषज्ञ एजेंट जोड़कर उसकी भूमिका तय कर सकते हैं।
 ```
 
 [OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। OpenLegion इच्छुक पार्टनर को [Platform](/pricing) की दरें सीधे बताता है।
@@ -168,7 +167,7 @@ OpenLegion हर workspace को चार trust boundaries plus एक owner-
 
 ### Production के लिए सबसे अच्छा AI एजेंट प्लेटफ़ॉर्म क्या है?
 
-Production के लिए सबसे अच्छा AI एजेंट प्लेटफ़ॉर्म आपकी सुरक्षा और operational आवश्यकताओं पर निर्भर करता है। यदि आपको custom infrastructure build किए बिना अंतर्निहित run isolation, vault में रखे credentials, और प्रति-एजेंट बजट controls चाहिए, OpenLegion इन्हें out of the box प्रदान करता है। Microsoft ecosystem में deeply invested teams के लिए, Azure AI Agent Service evaluate करने योग्य है। अधिक DIY effort के साथ maximum flexibility के लिए, LangSmith के साथ LangGraph self-hosting मजबूत observability देता है।
+Production के लिए सबसे अच्छा AI एजेंट प्लेटफ़ॉर्म आपकी सुरक्षा और operational आवश्यकताओं पर निर्भर करता है। क्रेडेंशियल मॉडल से बाहर रखें, चुने हुए टूल के लिए मंज़ूरी ज़रूरी करें और हर ग्राहक के खर्च की सीमा तय करें। Microsoft ecosystem में deeply invested teams के लिए, Azure AI Agent Service evaluate करने योग्य है। अधिक DIY effort के साथ maximum flexibility के लिए, LangSmith के साथ LangGraph self-hosting मजबूत observability देता है।
 
 ### Enterprise AI एजेंट प्लेटफ़ॉर्म क्या है?
 
@@ -176,7 +175,7 @@ Production के लिए सबसे अच्छा AI एजेंट प�
 
 ### क्या मैं अपनी खुद की API keys के साथ AI एजेंट्स host कर सकता हूँ?
 
-नहीं, और आपको ज़रूरत भी नहीं। Model access शामिल है: प्रति एजेंट या प्रति workspace एक preset चुनें — Smartest, Smart या Normal — और OpenLegion provider संभालता है। Platform उपयोग को क्रेडिट में मापता है और हर ग्राहक के वर्कस्पेस के लिए खर्च की सीमा तय करने देता है।
+App के Pro प्लान में आप Anthropic या OpenAI की अपनी मॉडल कुंजी इस्तेमाल कर सकते हैं। App में Fast और Thorough मोड उपलब्ध हैं।
 
 ### Managed बनाम self-hosted AI एजेंट्स: अंतर क्या है?
 
@@ -184,7 +183,7 @@ Managed AI एजेंट platforms आपके लिए provisioning, creden
 
 ### OpenLegion अन्य AI एजेंट platforms से कैसे तुलना करता है?
 
-OpenLegion security-first architecture पर differentiate करता है। लिखने के समय public documentation के आधार पर, कोई अन्य बड़ा [AI एजेंट framework](/learn/ai-agent-frameworks) अंतर्निहित vault में रखे credentials, हर task के लिए एक sandboxed run, या native प्रति-एजेंट बजट enforcement प्रदान नहीं करता। OpenClaw, LangGraph, CrewAI, AutoGen, और Semantic Kernel में विस्तृत breakdown के लिए हमारा [frameworks comparison](/learn/ai-agent-frameworks) देखें।
+OpenLegion कोड को अस्थायी सैंडबॉक्स में चलाता है। क्रेडेंशियल मॉडल से बाहर रखें, चुने हुए टूल के लिए मंज़ूरी ज़रूरी करें और हर ग्राहक के खर्च की सीमा तय करें। [AI एजेंट framework](/learn/ai-agent-frameworks) · [frameworks comparison](/learn/ai-agent-frameworks)
 
 ### OpenLegion कौन सी license उपयोग करता है?
 
@@ -192,7 +191,7 @@ OpenLegion security-first architecture पर differentiate करता है�
 
 ### मैं अपना पहला एजेंट कितनी जल्दी deploy कर सकता हूँ?
 
-[OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। चैट में असिस्टेंट से ड्राफ़्ट माँगें और उसकी दी हुई फ़ाइल की समीक्षा करें।
+OpenLegion App के आमंत्रण से एक ऐसा वर्कस्पेस खुलता है जिसमें शुरू में एक Assistant होता है। Assistant को कोई काम भेजने के लिए App का सक्रिय प्लान ज़रूरी है। [OpenLegion App](/app)
 
 ---
 

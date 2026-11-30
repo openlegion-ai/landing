@@ -1,8 +1,7 @@
 ---
 title: AI Agent Platform — Deploy Secure Agents
 description: >-
- OpenLegion is a managed AI agent platform with sandboxed task runs, credential
- vaulting, and per-agent budgets. Nothing to install.
+  Compare managed and self-hosted AI agents. Learn how OpenLegion scopes customer workspaces, sandboxes code, handles credentials and enforces spending limits.
 slug: /learn/ai-agent-platform
 primary_keyword: ai agent platform
 secondary_keywords:
@@ -12,7 +11,7 @@ secondary_keywords:
  - ai agent credential security
  - production ai agent infrastructure
 date_published: 2026-03
-last_updated: 2026-03
+last_updated: 2026-12
 schema_types:
  - FAQPage
 related:
@@ -26,7 +25,7 @@ related:
 
 Most teams start with a framework. They string together LangGraph nodes or CrewAI crews, get a demo working, and then hit a wall: who manages the containers? Where do the API keys go? What stops a rogue agent from burning $500 in tokens overnight?
 
-An **AI agent platform** answers those questions before you write your first agent. OpenLegion is a managed AI agent platform that ships sandboxed task runs, vault-held credentials, per-agent credit budgets, and goal-and-task coordination (goals → tasks → agents) — all enabled by default. It is a hosted web app: sign in with an invited Google account and start. There is nothing to install.
+OpenLegion hosts the runtime for your agents. Your application identifies the customer, the Platform scopes work to that customer’s workspace, and a tool policy determines which actions can run. Code execution uses a temporary sandbox.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -37,11 +36,11 @@ An **AI agent platform** answers those questions before you write your first age
 
 - **Platform, not framework** — OpenLegion manages runs, credentials, budgets, and approvals. You manage agent logic.
 - **Vault-held credentials** — Credentials are injected outside the model, which only ever holds a handle. Agents never see raw keys.
-- **A sandboxed run per task** — Each task runs on demand and then stops, so there is no long-lived agent process to compromise, and code the agent writes runs with no network access by default.
-- **Per-agent budget enforcement** — Every agent carries its own credit budget, metered in credits, with automatic hard cutoff. No surprise bills.
-- **Model presets** — Choose Smartest, Smart or Normal per agent or per workspace. You never wire up a provider or rotate a key.
-- **Auditable goal-and-task coordination** — Work is organised goals → tasks → agents, with an assistant that creates the teammates it needs. No "CEO agent" making opaque decisions.
-- **Built-in tool set** — Web search and fetch, files, long-term memory, schedules, sandboxed code execution, and shareable deliverables. Available to every agent.
+- **Tool boundaries.** Code runs in a temporary sandbox. Web search and page fetches run on OpenLegion servers outside it.
+- **Workspace budgets.** Partners can set daily and monthly spending caps for each customer.
+- **App modes.** An invited App workspace with an active plan can run tasks in Fast or Thorough mode.
+- **App staffing.** You start with one Assistant and add each specialist yourself.
+- **Tool access.** The workspace template determines which tools an agent may call.
 - **Persistent agent memory** — Agents remember across sessions with vector search, workspace files, and error learnings. Context managed automatically.
 
 ## Managed vs Self-Hosted: When Each Makes Sense
@@ -72,13 +71,13 @@ The question isn't which is "better." It's whether your team should spend engine
 
 Most managed AI platforms make model choice your problem: pick a provider, wire up a key, rotate it, re-tune when it moves. This creates two problems: cost opacity and provider lock-in.
 
-OpenLegion takes a different approach. Models are chosen by preset — Smartest, Smart or Normal — per agent or per workspace, so there is no provider to wire up and no key to rotate. Work is metered in credits, and the exact cost of every task is visible in the app.
+The hosted App offers Fast and Thorough modes. A run reserves credits before starting and releases unused credits when it finishes.
 
 This matters for three reasons:
 
-**Cost transparency.** You see exactly what each agent spends and what each task cost. Every unit of work is a recorded wake with a price on it, not a line in a monthly bill.
+**Cost transparency.** In the App, Settings shows credits used today and this month. Platform partners can inspect the credits used, reserved and remaining for each customer workspace.
 
-**Model flexibility.** Swap presets per agent. Run Smartest for complex reasoning, Smart for everyday work, and Normal for high-volume classification — all in the same workspace, managed from the same dashboard.
+**Model flexibility.** On the App’s Pro plan, you can use your own Anthropic or OpenAI model key.
 
 **No lock-in.** If you leave OpenLegion, you can export the workspace — agents, tasks, receipts and deliverables — and erase what stays behind. There's no proprietary model layer to migrate away from.
 
@@ -86,7 +85,7 @@ This matters for three reasons:
 
 ### Solo developers building agent products
 
-You're shipping an agent-powered product and need it secure from day one. OpenLegion gives you production infrastructure — sandboxed runs, credential vaulting, cost controls — without hiring a DevOps team. Describe the outcome you want and the assistant creates the teammates it needs to get there.
+With the Platform, your server maps each signed-in customer to a workspace. You expose a business function as a tool and use the signed customer context to verify whose data it may access.
 
 ### Startup teams shipping fast
 
@@ -94,30 +93,30 @@ OpenLegion shares Platform pricing with prospective partners. [Read the Platform
 
 ### Enterprise security teams
 
-You need request tracing and workflow observability, credential isolation that survives a compromised agent, and budget controls that prevent runaway costs. OpenLegion's architecture is designed for environments that require defense-in-depth. Auditable goal-and-task coordination means every workflow step is explicit and traceable — no opaque LLM decision-making in the control plane. See our [AI agent security](/learn/ai-agent-security) page for the full threat model.
+Workspace isolation, brokered credentials and action receipts let you check who requested a tool call and which workspace it affected. See the [AI agent security guide](/learn/ai-agent-security) for the documented controls and limits.
 
 ## Production Readiness: What OpenLegion Handles vs DIY
 
 | Capability | DIY (Framework Only) | OpenLegion |
 |---|---|---|
-| **Agent runtime** | You configure Docker, manage images, handle networking | Agents are durable records, not servers; each task runs on demand in a sandbox and then stops |
+| **Agent runtime** | You configure Docker, manage images, handle networking | On-demand runs. A temporary sandbox handles code execution. |
 | **Credential management** | Environment variables or custom vault integration | Vault-held credentials injected outside the model — agents never see raw keys |
-| **Cost controls** | Manual tracking, no hard limits | Per-agent credit budgets, with automatic cutoff |
-| **Orchestration** | Code your own routing logic or use LLM-based routing | goal-and-task coordination (goals → tasks → agents) — auditable |
+| **Cost controls** | Manual tracking, no hard limits | Workspace credit accounting with daily and monthly caps |
+| **Orchestration** | Code your own routing logic or use LLM-based routing | Before an action runs, the Platform records its input and checks it against the template policy. Completed actions include a receipt. |
 | **Observability** | Integrate LangSmith, Datadog, or custom logging | Built-in dashboard with live streaming, cost charts, request traces |
 | **Multi-channel deployment** | Build integrations per channel | Web chat in the App |
-| **Browser automation** | Configure Playwright/Puppeteer, manage Chrome instances | Not offered at launch — agents read the live web with built-in search and fetch instead |
-| **Tool extensibility** | Build custom integrations or use LangChain tools | Built in — web search and fetch, files, memory, schedules, sandboxed code execution, shareable deliverables |
+| **Browser automation** | Configure Playwright/Puppeteer, manage Chrome instances | Interactive browser tools require a supported deployment and permission for the site. |
+| **Tool extensibility** | Build custom integrations or use LangChain tools | The workspace template determines which tools the agent can use. |
 | **Agent memory** | Build custom RAG or state management | Persistent vector memory per agent with auto context management |
-| **Model failover** | Custom retry logic per provider | Handled by the platform — pick a preset and it routes for you |
+| **Model selection** | Select and configure your provider and model | The App offers Fast and Thorough modes. |
 
 The summary: if you're evaluating [AI agent frameworks](/learn/ai-agent-frameworks) and find yourself building more infrastructure than agent logic, you're solving a platform problem with framework tools. OpenLegion handles the platform layer so you can focus on what your agents actually do.
 
 ## Built-In Tool Extensibility
 
-OpenLegion ships its tools with the platform instead of asking you to wire up servers. Every agent has web search and fetch, file handling, long-term memory, schedules, sandboxed code execution, and shareable deliverables from the moment it is created. Connectors at launch are Google Calendar and the Google Drive files you pick; the Model Context Protocol (MCP) is not supported at launch.
+The workspace template determines which tools the agent can use. Expose a function as a tool. The signed request tells your handler which customer it serves.
 
-Built-in tools mean an agent is useful the moment you create it, with nothing to install and nothing to configure. Every tool call is an intent checked by one policy engine before it happens, so agents stay within their permission boundaries and each call is recorded as a receipt.
+Before an action runs, the Platform records its input and checks it against the template policy. Completed actions include a receipt.
 
 ## Persistent Agent Memory
 
@@ -127,13 +126,13 @@ Memory is scoped per agent and isolated from every other agent and every other w
 
 ## Architecture: One Policy Engine in Front of Every Action
 
-OpenLegion separates every workspace into four trust boundaries plus an owner-decision tier:
+A tool call crosses several boundaries between incoming content, generated code, credentials and workspace permissions.
 
-**Untrusted external input.** Anything arriving from users or third parties: web chat, Telegram, Slack, inbound email, and webhook endpoints. All inputs are validated and sanitized via prompt-injection guards before reaching the policy engine.
+**Untrusted external input.** After a run reads untrusted content, the Platform flags subsequent tool calls with ctx.tainted. Your tool can use that signal to restrict what it does.
 
-**The agent's run (untrusted).** Each task runs on demand and then stops, and code the agent writes runs in a sandbox with no network access by default. Even a fully compromised run cannot access your credentials, other agents' data, or another workspace.
+**The agent's run (untrusted).** OpenLegion runs code in a temporary sandbox. Web search and page fetches run on OpenLegion servers outside that sandbox.
 
-**The policy engine (trusted).** One layer checks every action as an intent before it happens and records it as a receipt the owner can read: tool call, delegation, approval, cost. It holds the shared record of goals and tasks, the credential vault, the permission matrix and each agent's credit budget. This is the brain — and it's the only component that touches your credentials.
+**The policy engine (trusted).** Before an action runs, the Platform records its input and checks it against the template policy. Completed actions include a receipt. Secrets are encrypted at rest, brokered and injected outside the model, which only holds a handle. A leak scan checks tool output on the way back.
 
 Tools and template policies determine which actions need approval. An authorized user reviews the held action in the workspace.
 
@@ -144,9 +143,9 @@ This architecture means [AI agent orchestration](/learn/ai-agent-orchestration) 
 ## Getting Started
 
 ```text
-1. Access to OpenLegion App is by invitation.
-2. Tell the assistant what you want done; it creates the agents it needs.
-3. Approve the first action that reaches a third party, then read the receipts.
+1. Open the workspace using the email address on your App invitation.
+2. With an active App plan, send your first task to the Assistant.
+3. Review its result. If you need a specialist, add an agent and give it a role.
 ```
 
 Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners.
@@ -168,7 +167,7 @@ An AI agent platform is managed infrastructure that handles the operational conc
 
 ### What is the best AI agent platform for production?
 
-The best AI agent platform for production depends on your security and operational requirements. If you need built-in run isolation, vault-held credentials, and per-agent budget controls without building custom infrastructure, OpenLegion provides these out of the box. For teams deeply invested in the Microsoft ecosystem, Azure AI Agent Service is worth evaluating. For maximum flexibility with more DIY effort, self-hosting LangGraph with LangSmith gives strong observability.
+The best AI agent platform for production depends on your security and operational requirements. Keep credentials outside the model, require approval for selected tools and set a spending cap for each customer. For teams deeply invested in the Microsoft ecosystem, Azure AI Agent Service is worth evaluating. For maximum flexibility with more DIY effort, self-hosting LangGraph with LangSmith gives strong observability.
 
 ### What is an enterprise AI agent platform?
 
@@ -176,7 +175,7 @@ An enterprise AI agent platform adds governance, compliance, and security contro
 
 ### Can I host AI agents with my own API keys?
 
-No, and you don't need to. Model access is included: choose a preset — Smartest, Smart or Normal — per agent or per workspace, and OpenLegion handles the provider. The Platform meters usage in credits and supports spending caps per customer workspace.
+Yes. The App’s Pro plan supports your own Anthropic or OpenAI model key. The provider bills its model calls to your account. Tasks still need available App credits for the reservation and other work.
 
 ### Managed vs self-hosted AI agents: what's the difference?
 
@@ -184,7 +183,7 @@ Managed AI agent platforms handle provisioning, credential vaulting, cost contro
 
 ### How does OpenLegion compare to other AI agent platforms?
 
-OpenLegion differentiates on security-first architecture. Based on public documentation at the time of writing, no other major [AI agent framework](/learn/ai-agent-frameworks) provides built-in vault-held credentials, a sandboxed run for every task, or native per-agent budget enforcement. See our [frameworks comparison](/learn/ai-agent-frameworks) for a detailed breakdown across OpenClaw, LangGraph, CrewAI, AutoGen, and Semantic Kernel.
+When evaluating an [AI agent framework](/learn/ai-agent-frameworks), compare the boundary for each activity. OpenLegion hosts one workspace per customer, runs code in a sandbox, brokers credentials and applies spending limits to the workspace. See the [frameworks comparison](/learn/ai-agent-frameworks) for other options.
 
 ### What license does OpenLegion use?
 
@@ -192,7 +191,7 @@ The archived V1 engine is available on [GitHub](https://github.com/openlegion-ai
 
 ### How quickly can I deploy my first agent?
 
-Access to [OpenLegion App](/app) is by invitation. Ask the Assistant for a draft in chat, then review the file it delivers.
+An invitation opens [OpenLegion App](/app) with one Assistant. With an active App plan, you can send your first task in chat and open its result there. You add any specialist agents you need.
 
 ---
 

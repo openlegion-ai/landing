@@ -6,7 +6,7 @@ import { PlatformStory } from "@/components/home/platform-story";
 import { TeamWork } from "@/components/home/team-work";
 import { HomeFaq, ReadingAndClose } from "@/components/home/sections";
 import { JsonLd } from "@/components/json-ld";
-import { ogLocaleFor } from "@/lib/content-page-helpers";
+import { productSharePath } from "@/lib/content-page-helpers";
 import { navPageAlternates, OG_LOCALE_MAP, PRODUCT_COPY_UPDATED, SITE_URL } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ locale: string }> };
@@ -17,9 +17,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     getTranslations({ locale, namespace: "platformMeta" }),
     getTranslations({ locale, namespace: "entry" }),
   ]);
-  const title = entry("title");
+  const title = meta("homeOgTitle");
   const description = entry("lede");
-  const image = `/og/${ogLocaleFor(locale)}/home.png`;
+  const image = productSharePath(locale, "home");
 
   return {
     title: { absolute: meta("homeTitle") },
@@ -53,10 +53,10 @@ export default async function Home({ params }: PageProps) {
     getTranslations("entry"),
     getTranslations("homeFaq.production"),
   ]);
-  const faqItems = ["app", "platform", "production", "approval", "access"].map((topic) =>
+  const faqItems = ["app", "salesPrep", "platform", "production", "approval", "access"].map((topic) =>
     topic === "production"
-      ? { q: production("q"), a: production("a") }
-      : { q: entry(`${topic}Question`), a: entry(`${topic}Answer`) },
+      ? { topic, q: production("q"), a: production("a") }
+      : { topic, q: entry(`${topic}Question`), a: entry(`${topic}Answer`) },
   );
   const url = `${SITE_URL}/${locale}`;
   const webPageId = `${url}#webpage`;
@@ -79,13 +79,13 @@ export default async function Home({ params }: PageProps) {
     hasPart: { "@id": faqId },
     primaryImageOfPage: {
       "@type": "ImageObject",
-      url: `${SITE_URL}/og/${ogLocaleFor(locale)}/home.png`,
+      url: `${SITE_URL}${productSharePath(locale, "home")}`,
       width: 1200,
       height: 630,
     },
     speakable: {
       "@type": "SpeakableSpecification",
-      cssSelector: ["#hero-title", "#product-summary"],
+      cssSelector: ["#hero-title", "#team-intro", "#builder-intro"],
     },
   };
   const faq = {

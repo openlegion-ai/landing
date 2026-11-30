@@ -1,8 +1,7 @@
 ---
 title: KI-Agenten-Plattform — Sichere Agenten bereitstellen
 description: >-
- OpenLegion ist eine verwaltete KI-Agenten-Plattform mit gesandboxten Aufgabenläufen,
- Credential-Vaulting und Budgets pro Agent. Nichts zu installieren.
+  OpenLegion führt Code in einer temporären Sandbox aus. Halte Zugangsdaten vom Modell fern, lege für bestimmte Tools eine Freigabepflicht fest und setze für jeden Kunden ein Ausgabenlimit.
 slug: /learn/ai-agent-platform
 primary_keyword: ki-agenten-plattform
 secondary_keywords:
@@ -12,7 +11,7 @@ secondary_keywords:
  - ai agent credential security
  - production ai agent infrastructure
 date_published: 2026-03
-last_updated: 2026-03
+last_updated: 2026-12
 schema_types:
  - FAQPage
 related:
@@ -26,7 +25,7 @@ related:
 
 Die meisten Teams starten mit einem Framework. Sie verketten LangGraph-Knoten oder CrewAI-Crews, bekommen eine Demo zum Laufen und stoßen dann an eine Wand: Wer verwaltet die Container? Wo liegen die API-Keys? Was hält einen außer Kontrolle geratenen Agenten davon ab, über Nacht 500 $ in Tokens zu verbrennen?
 
-Eine **KI-Agenten-Plattform** beantwortet diese Fragen, bevor Sie Ihren ersten Agenten schreiben. OpenLegion ist eine verwaltete KI-Agenten-Plattform, die gesandboxte Aufgabenläufe, Credentials im Vault, Credit-Budgets pro Agent und Ziel-und-Aufgaben-Koordination (Ziele → Aufgaben → Agenten) mitbringt — alle standardmäßig aktiviert. Es ist eine gehostete Web-App: mit einem eingeladenen Google-Konto anmelden und loslegen. Es gibt nichts zu installieren.
+Deine Kunden bleiben in deiner App. Dein Agent ruft deine Funktionen auf. OpenLegion führt den Agenten aus, isoliert den Workspace jedes Kunden und liefert nach Abschluss der Aufgabe einen Beleg. OpenLegion führt Code in einer temporären Sandbox aus.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -37,11 +36,11 @@ Eine **KI-Agenten-Plattform** beantwortet diese Fragen, bevor Sie Ihren ersten A
 
 - **Plattform, nicht Framework** — OpenLegion verwaltet Läufe, Credentials, Budgets und Freigaben. Sie verwalten Agentenlogik.
 - **Credentials im Vault** — Credentials werden außerhalb des Modells injiziert, das immer nur ein Handle hält. Agenten sehen nie rohe Keys.
-- **Ein Sandbox-Lauf pro Aufgabe** — Jede Aufgabe läuft bei Bedarf und endet dann, es gibt also keinen langlebigen Agentenprozess zu kompromittieren, und Code, den der Agent schreibt, läuft standardmäßig ohne Netzwerkzugriff.
-- **Budgetdurchsetzung pro Agent** — Jeder Agent trägt sein eigenes Credit-Budget, abgerechnet, mit automatischer Hartabschaltung. Keine Überraschungsrechnungen.
-- **Modell-Presets** — Wählen Sie Smartest, Smart oder Normal pro Agent oder pro Workspace. Sie verdrahten nie einen Provider und rotieren nie einen Key.
-- **Auditierbare Ziel-und-Aufgaben-Koordination** — Arbeit wird als Ziele → Aufgaben → Agenten organisiert, mit einem Assistenten, der die nötigen Teammitglieder erstellt. Kein "CEO-Agent" trifft intransparente Entscheidungen.
-- **Integriertes Tool-Set** — Web-Suche und -Abruf, Dateien, Langzeitgedächtnis, Zeitpläne, gesandboxte Code-Ausführung und teilbare Ergebnisse. Für jeden Agenten verfügbar.
+- **Codeausführung** OpenLegion führt Code in einer temporären Sandbox aus. Websuchen und Seitenabrufe laufen außerhalb dieser Sandbox auf den Servern von OpenLegion.
+- **Ein Limit pro Kunde, das deine Pläne abbildet** Gib jedem Workspace ein Monats- und ein Tageslimit, hart oder weich, erneuert an dem Tag, an dem der Plan deines Kunden sich erneuert. Neue Workspaces übernehmen das Standardlimit deiner Vorlage.
+- **Modell-Presets** Die App bietet die Modi Fast und Thorough.
+- Bei Bedarf fügen Sie selbst einen spezialisierten Agenten hinzu und legen seine Rolle fest.
+- **Integriertes Tool-Set** Die Vorlage des Arbeitsbereichs bestimmt, welche Werkzeuge der Agent verwenden darf.
 - **Persistentes Agenten-Gedächtnis** — Agenten erinnern sich session-übergreifend per Vektor-Suche, Workspace-Dateien und Fehlerlernen. Kontext wird automatisch verwaltet.
 
 ## Verwaltet vs. selbst gehostet: Wann was Sinn ergibt
@@ -72,13 +71,13 @@ Die Frage ist nicht, welches "besser" ist. Es ist die Frage, ob Ihr Team Enginee
 
 Die meisten verwalteten KI-Plattformen machen die Modellwahl zu Ihrem Problem: Provider wählen, Key verdrahten, rotieren, nachjustieren. Das schafft zwei Probleme: Kostenintransparenz und Provider-Lock-in.
 
-OpenLegion geht einen anderen Weg. Modelle werden per Preset gewählt — Smartest, Smart oder Normal — pro Agent oder pro Workspace, es gibt also keinen Provider zu verdrahten und keinen Key zu rotieren. Arbeit wird in Credits abgerechnet, und die exakten Kosten jeder Aufgabe sind in der App sichtbar.
+Die App bietet die Modi Fast und Thorough.
 
 Das zählt aus drei Gründen:
 
-**Kostentransparenz.** Sie sehen genau, was jeder Agent ausgibt und was jede Aufgabe gekostet hat. Jede Arbeitseinheit ist ein festgehaltener Lauf mit einem Preis daran, keine Zeile in einer Monatsrechnung.
+**Kostentransparenz.** Jeder Workspace meldet verbrauchte, reservierte und verbleibende Credits direkt aus dem Hauptbuch, sodass die Anzeige „Credits übrig“ in deiner UI immer stimmt.
 
-**Modell-Flexibilität.** Tauschen Sie Presets pro Agent. Betreiben Sie Smartest für komplexes Reasoning, Smart für Alltagsarbeit und Normal für hochvolumige Klassifizierung — alles im selben Workspace, verwaltet aus demselben Dashboard.
+**Modell-Flexibilität.** Im Pro-Tarif der App können Sie Ihren eigenen Modellschlüssel von Anthropic oder OpenAI verwenden.
 
 **Kein Lock-in.** Wenn Sie OpenLegion verlassen, können Sie den Workspace exportieren — Agenten, Aufgaben, Belege und Ergebnisse — und löschen, was zurückbleibt. Es gibt keine proprietäre Modellschicht, von der Sie wegmigrieren müssen.
 
@@ -86,7 +85,7 @@ Das zählt aus drei Gründen:
 
 ### Solo-Entwickler, die Agenten-Produkte bauen
 
-Sie spielen ein agentengetriebenes Produkt aus und brauchen es ab Tag eins sicher. OpenLegion liefert Produktionsinfrastruktur — Sandbox-Läufe, Credential-Vaulting, Kostenkontrollen — ohne ein DevOps-Team einstellen zu müssen. Beschreiben Sie das gewünschte Ergebnis, und der Assistent erstellt die Teammitglieder, die es braucht.
+Verknüpfe die Anmeldung in deiner App mit einem eigenen, isolierten Workspace für jeden Kunden. Stelle eine Funktion als Tool bereit. An der signierten Anfrage erkennt dein Handler, für welchen Kunden er sie verarbeitet.
 
 ### Startup-Teams, die schnell ausliefern
 
@@ -94,30 +93,30 @@ OpenLegion teilt die Preise für die Platform interessierten Partnern direkt mit
 
 ### Enterprise-Sicherheits-Teams
 
-Sie brauchen Request-Tracing und Workflow-Observability, Credential-Isolation, die einen kompromittierten Agenten übersteht, und Budget-Kontrollen, die explodierende Kosten verhindern. OpenLegions Architektur ist für Umgebungen ausgelegt, die Defense-in-Depth erfordern. Auditierbare Ziel-und-Aufgaben-Koordination bedeutet, dass jeder Workflow-Schritt explizit und nachvollziehbar ist — kein intransparentes LLM-Entscheiden in der Control Plane. Siehe unsere Seite zur [KI-Agenten-Sicherheit](/learn/ai-agent-security) für das vollständige Threat Model.
+Die Daten jedes Workspace sind in der Datenbank selbst isoliert, und mandantenübergreifende Tests laufen dagegen. Vor der Ausführung speichert die Plattform die Eingaben einer Aktion und prüft sie anhand der Richtlinie der Vorlage. Für abgeschlossene Aktionen gibt es einen Beleg. [KI-Agenten-Sicherheit](/learn/ai-agent-security)
 
 ## Produktionsreife: Was OpenLegion übernimmt vs. DIY
 
 | Funktion | DIY (nur Framework) | OpenLegion |
 |---|---|---|
-| **Agenten-Runtime** | Sie konfigurieren Docker, verwalten Images, übernehmen Networking | Agenten sind dauerhafte Datensätze, keine Server; jede Aufgabe läuft bei Bedarf in einer Sandbox und endet dann |
+| **Agenten-Runtime** | Sie konfigurieren Docker, verwalten Images, übernehmen Networking | OpenLegion führt Code in einer temporären Sandbox aus. |
 | **Credential-Verwaltung** | Umgebungsvariablen oder eigene Vault-Integration | Credentials im Vault, außerhalb des Modells injiziert — Agenten sehen nie rohe Keys |
-| **Kostenkontrollen** | Manuelles Tracking, keine harten Limits | Credit-Budgets pro Agent, mit automatischer Abschaltung |
-| **Orchestrierung** | Eigene Routing-Logik oder LLM-basiertes Routing | Ziel-und-Aufgaben-Koordination (Ziele → Aufgaben → Agenten) — auditierbar |
+| **Kostenkontrollen** | Manuelles Tracking, keine harten Limits | Ein Limit pro Kunde, das deine Pläne abbildet |
+| **Orchestrierung** | Eigene Routing-Logik oder LLM-basiertes Routing | Vor der Ausführung speichert die Plattform die Eingaben einer Aktion und prüft sie anhand der Richtlinie der Vorlage. Für abgeschlossene Aktionen gibt es einen Beleg. |
 | **Observability** | LangSmith, Datadog oder eigenes Logging integrieren | Integriertes Dashboard mit Live-Streaming, Kostencharts, Request-Traces |
 | **Multi-Channel-Deployment** | Integrationen pro Kanal bauen | Webchat in der App |
-| **Browser-Automatisierung** | Playwright/Puppeteer konfigurieren, Chrome-Instanzen verwalten | Zum Start nicht angeboten — Agenten lesen das Live-Web stattdessen mit integrierter Suche und Abruf |
-| **Tool-Erweiterbarkeit** | Eigene Integrationen bauen oder LangChain-Tools nutzen | Integriert — Web-Suche und -Abruf, Dateien, Gedächtnis, Zeitpläne, gesandboxte Code-Ausführung, teilbare Ergebnisse |
+| **Browser-Automatisierung** | Playwright/Puppeteer konfigurieren, Chrome-Instanzen verwalten | Interaktive Browserwerkzeuge setzen eine unterstützte Bereitstellung und eine Freigabe für die Website voraus. |
+| **Tool-Erweiterbarkeit** | Eigene Integrationen bauen oder LangChain-Tools nutzen | Die Vorlage des Arbeitsbereichs bestimmt, welche Werkzeuge der Agent verwenden darf. |
 | **Agenten-Gedächtnis** | Eigenes RAG oder State-Management bauen | Persistentes Vektor-Gedächtnis pro Agent mit automatischer Kontextverwaltung |
-| **Modell-Failover** | Eigene Retry-Logik pro Provider | Von der Plattform übernommen — Preset wählen, das Routing erledigt sie |
+| **Modell-Failover** | Eigene Retry-Logik pro Provider | Die App bietet die Modi Fast und Thorough. |
 
 Die Zusammenfassung: Wenn Sie [KI-Agenten-Frameworks](/learn/ai-agent-frameworks) evaluieren und sich dabei ertappen, mehr Infrastruktur als Agentenlogik zu bauen, lösen Sie ein Plattformproblem mit Framework-Werkzeugen. OpenLegion übernimmt die Plattformschicht, damit Sie sich darauf konzentrieren können, was Ihre Agenten tatsächlich tun.
 
 ## Integrierte Tool-Erweiterbarkeit
 
-OpenLegion liefert seine Tools mit der Plattform, statt Sie Server verdrahten zu lassen. Jeder Agent hat ab dem Moment seiner Erstellung Web-Suche und -Abruf, Dateiverarbeitung, Langzeitgedächtnis, Zeitpläne, gesandboxte Code-Ausführung und teilbare Ergebnisse. Connectors zum Start sind Google Calendar und die von Ihnen ausgewählten Google-Drive-Dateien; das Model Context Protocol (MCP) wird zum Start nicht unterstützt.
+Die Vorlage des Arbeitsbereichs bestimmt, welche Werkzeuge der Agent verwenden darf. Stelle eine Funktion als Tool bereit. An der signierten Anfrage erkennt dein Handler, für welchen Kunden er sie verarbeitet.
 
-Integrierte Tools bedeuten, dass ein Agent ab dem Moment seiner Erstellung nützlich ist, ohne Installation und ohne Konfiguration. Jeder Tool-Aufruf ist eine Absicht, die eine einzige Policy-Engine prüft, bevor er geschieht, sodass Agenten in ihren Berechtigungsgrenzen bleiben und jeder Aufruf als Beleg festgehalten wird.
+Vor der Ausführung speichert die Plattform die Eingaben einer Aktion und prüft sie anhand der Richtlinie der Vorlage. Für abgeschlossene Aktionen gibt es einen Beleg.
 
 ## Persistentes Agenten-Gedächtnis
 
@@ -129,11 +128,11 @@ Das Gedächtnis ist pro Agent gescopt und von jedem anderen Agenten und jedem an
 
 OpenLegion trennt jeden Workspace in vier Vertrauensgrenzen plus eine Ebene für Eigentümer-Entscheidungen:
 
-**Ungeprüfte externe Eingaben.** Alles, was von Nutzern oder Drittparteien kommt: Web-Chat, Telegram, Slack, eingehende E-Mail und Webhook-Endpoints. Alle Eingaben werden validiert und über Prompt-Injection-Guards sanitisiert, bevor sie die Policy-Engine erreichen.
+**Ungeprüfte externe Eingaben.** Sobald ein Lauf nicht vertrauenswürdige Inhalte gelesen hat, kennzeichnet die Plattform weitere Toolaufrufe mit ctx.tainted. Dein Tool kann damit seine Aktionen einschränken.
 
-**Der Lauf des Agenten (untrusted).** Jede Aufgabe läuft bei Bedarf und endet dann, und Code, den der Agent schreibt, läuft in einer Sandbox ohne standardmäßigen Netzwerkzugriff. Selbst ein vollständig kompromittierter Lauf kann nicht auf Ihre Credentials, die Daten anderer Agenten oder einen anderen Workspace zugreifen.
+**Der Lauf des Agenten (untrusted).** OpenLegion führt Code in einer temporären Sandbox aus. Websuchen und Seitenabrufe laufen außerhalb dieser Sandbox auf den Servern von OpenLegion.
 
-**Die Policy-Engine (vertrauenswürdig).** Eine Schicht prüft jede Aktion als Absicht, bevor sie geschieht, und hält sie als Beleg fest, den der Eigentümer lesen kann: Tool-Aufruf, Delegation, Freigabe, Kosten. Sie hält das gemeinsame Verzeichnis aus Zielen und Aufgaben, den Credential-Vault, die Berechtigungsmatrix und das Credit-Budget jedes Agenten. Das ist das Gehirn — und die einzige Komponente, die Ihre Credentials berührt.
+**Die Policy-Engine (vertrauenswürdig).** Vor der Ausführung speichert die Plattform die Eingaben einer Aktion und prüft sie anhand der Richtlinie der Vorlage. Für abgeschlossene Aktionen gibt es einen Beleg. Geheimnisse sind im Ruhezustand verschlüsselt und werden außerhalb des Modells vermittelt und eingefügt, das nur ein Handle hält. Ein Leak-Scan prüft die Ausgabe von Tools auf dem Rückweg.
 
 Tools und Vorlagenrichtlinien legen fest, welche Aktionen eine Freigabe erfordern. Ein berechtigter Nutzer prüft die angehaltene Aktion im Workspace.
 
@@ -144,9 +143,9 @@ Diese Architektur bedeutet, dass [KI-Agenten-Orchestrierung](/learn/ai-agent-orc
 ## Loslegen
 
 ```text
-1. OpenLegion App ist auf Einladung zugänglich.
-2. Dem Assistenten sagen, was zu tun ist; er erstellt die nötigen Agenten.
-3. Die erste Aktion freigeben, die Dritte erreicht, dann die Belege lesen.
+1. Mit einer Einladung zu OpenLegion App öffnen Sie einen Arbeitsbereich mit einem Assistenten.
+2. Um dem Assistenten eine Aufgabe zu senden, benötigen Sie einen aktiven App-Tarif.
+3. Bei Bedarf fügen Sie selbst einen spezialisierten Agenten hinzu und legen seine Rolle fest.
 ```
 
 [OpenLegion App](/app) ist auf Einladung zugänglich. OpenLegion teilt die Preise für die [Platform](/pricing) interessierten Partnern direkt mit.
@@ -168,7 +167,7 @@ Eine KI-Agenten-Plattform ist verwaltete Infrastruktur, die die operativen Anlie
 
 ### Was ist die beste KI-Agenten-Plattform für die Produktion?
 
-Die beste KI-Agenten-Plattform für die Produktion hängt von Ihren Sicherheits- und Betriebsanforderungen ab. Wenn Sie integrierte Lauf-Isolation, Credentials im Vault und Pro-Agent-Budgets ohne eigene Infrastruktur brauchen, bietet OpenLegion das von Haus aus. Für Teams, die tief im Microsoft-Ökosystem stecken, ist Azure AI Agent Service einen Blick wert. Für maximale Flexibilität mit mehr DIY-Aufwand bietet Self-Hosting von LangGraph mit LangSmith starke Observability.
+Die beste KI-Agenten-Plattform für die Produktion hängt von Ihren Sicherheits- und Betriebsanforderungen ab. Halte Zugangsdaten vom Modell fern, lege für bestimmte Tools eine Freigabepflicht fest und setze für jeden Kunden ein Ausgabenlimit. Für Teams, die tief im Microsoft-Ökosystem stecken, ist Azure AI Agent Service einen Blick wert. Für maximale Flexibilität mit mehr DIY-Aufwand bietet Self-Hosting von LangGraph mit LangSmith starke Observability.
 
 ### Was ist eine Enterprise-KI-Agenten-Plattform?
 
@@ -176,7 +175,7 @@ Eine Enterprise-KI-Agenten-Plattform ergänzt Governance-, Compliance- und Siche
 
 ### Kann ich KI-Agenten mit meinen eigenen API-Keys hosten?
 
-Nein, und Sie brauchen es auch nicht. Modellzugriff ist enthalten: Wählen Sie ein Preset — Smartest, Smart oder Normal — pro Agent oder pro Workspace, und OpenLegion kümmert sich um den Provider. Die Platform misst die Nutzung in Credits und unterstützt Ausgabenlimits pro Kunden-Workspace.
+Im Pro-Tarif der App können Sie Ihren eigenen Modellschlüssel von Anthropic oder OpenAI verwenden. Die App bietet die Modi Fast und Thorough.
 
 ### Verwaltete vs. selbst gehostete KI-Agenten: Was ist der Unterschied?
 
@@ -184,7 +183,7 @@ Verwaltete KI-Agenten-Plattformen übernehmen für Sie Provisionierung, Credenti
 
 ### Wie vergleicht sich OpenLegion mit anderen KI-Agenten-Plattformen?
 
-OpenLegion differenziert sich über die Security-First-Architektur. Laut öffentlicher Dokumentation zum Zeitpunkt des Schreibens bietet kein anderes großes [KI-Agenten-Framework](/learn/ai-agent-frameworks) integrierte Credentials im Vault, einen Sandbox-Lauf für jede Aufgabe oder native Pro-Agent-Budgetdurchsetzung. Siehe unseren [Frameworks-Vergleich](/learn/ai-agent-frameworks) für eine detaillierte Aufschlüsselung quer durch OpenClaw, LangGraph, CrewAI, AutoGen und Semantic Kernel.
+OpenLegion führt Code in einer temporären Sandbox aus. Halte Zugangsdaten vom Modell fern, lege für bestimmte Tools eine Freigabepflicht fest und setze für jeden Kunden ein Ausgabenlimit. [KI-Agenten-Framework](/learn/ai-agent-frameworks) · [Frameworks-Vergleich](/learn/ai-agent-frameworks)
 
 ### Welche Lizenz nutzt OpenLegion?
 
@@ -192,7 +191,7 @@ Der Quellcode der archivierten V1-Engine steht auf [GitHub](https://github.com/o
 
 ### Wie schnell kann ich meinen ersten Agenten ausspielen?
 
-[OpenLegion App](/app) ist auf Einladung zugänglich. Bitten Sie den Assistenten im Chat um einen Entwurf und prüfen Sie die gelieferte Datei.
+Mit einer Einladung zu OpenLegion App öffnen Sie einen Arbeitsbereich mit einem Assistenten. Um dem Assistenten eine Aufgabe zu senden, benötigen Sie einen aktiven App-Tarif. [OpenLegion App](/app)
 
 ---
 

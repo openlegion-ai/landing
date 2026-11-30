@@ -40,10 +40,10 @@ const TRANSLATION_LOCALES = new Set([
 //    a real bot has carried them.
 const PREAMBLE = `# OpenLegion
 
-> OpenLegion App is a hosted AI workforce for people who want AI employees to do research, prepare sales briefs and handle recurring work. In an invited workspace, people describe a job in chat and review what their agents deliver. OpenLegion Platform is the hosted runtime behind the App. SaaS developers use the Platform to run agents with their own tools in a separate workspace for each customer.
+> OpenLegion App is a hosted AI workforce for people who want AI employees to do research, prepare sales briefs and handle recurring work. Invited users open a workspace with one Assistant. An active App plan is required to send it a task. OpenLegion Platform is the hosted runtime behind the App. SaaS developers use the Platform to run agents with their own tools in a separate workspace for each customer.
 
 ## OpenLegion App
-- In an invited workspace, a person can ask the Assistant for a brief, preview the resulting file in chat and schedule the job to repeat. With an active plan they can add agents such as a Researcher.
+- The user can ask the Assistant for a brief, preview the delivered file in chat and schedule recurring work. If the job needs a specialist, the user adds the agent and sets its role.
 - The App's “Email you” tool requires approval before it sends the message. The person can review the proposed message in chat.
 - As of December 1, 2026, App access is by invitation. See the App walkthrough and the sign-in link for invited users at https://www.openlegion.ai/en/app.
 
@@ -192,16 +192,26 @@ function buildLlmsTxt(entries) {
 function buildLlmsFullTxt(entries) {
   const { hubs, learn, comparisons, more } = groupForLinks(entries);
 
+  const securityGuide = learn.find((entry) => entry.slug === "/learn/ai-agent-security");
   const fmtBody = (e) => {
     const url = `${BASE_URL}/en${e.slug}`;
     const meta = `<!-- ${url} | last_updated: ${e.frontmatter.last_updated ?? "unknown"} -->`;
-    return `${meta}\n\n${e.content.trim()}\n`;
+    // These two November comparisons retain descriptions from the earlier runtime.
+    const updated = String(e.frontmatter.last_updated ?? "");
+    const retainedNovemberCopy = updated.startsWith("2026-11")
+      && ["/comparison/flowise", "/comparison/litellm"].includes(e.slug);
+    const historical = retainedNovemberCopy || (updated && updated < "2026-11");
+    const context = historical
+      ? `**Historical editorial snapshot (${updated}).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at ${BASE_URL}/en/security.\n\n`
+      : "";
+    return `${meta}\n\n${context}${e.content.trim()}\n`;
   };
 
   const sections = [
     "# OpenLegion — Full Reference",
     "",
     PREAMBLE.replace(/^# OpenLegion\n/, "").trim(),
+    ...(securityGuide ? ["", "# Current hosted security guide", fmtBody(securityGuide)] : []),
     "",
     "---",
     "",
@@ -210,7 +220,7 @@ function buildLlmsFullTxt(entries) {
     "---",
     "",
     "# Learn",
-    ...learn.map(fmtBody),
+    ...learn.filter((entry) => entry !== securityGuide).map(fmtBody),
     "---",
     "",
     "# Comparisons",

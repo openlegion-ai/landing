@@ -1,4 +1,4 @@
-import { ArrowLeftRight, Braces, CircleDollarSign, Fingerprint, PanelsTopLeft, Terminal, Webhook } from "lucide-react";
+import { ArrowLeftRight, Braces, CircleDollarSign, Fingerprint, KeyRound, Layers, PanelsTopLeft, Webhook } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CtaLink } from "@/components/site/cta-link";
 import { IconArrow } from "@/components/site/icons";
@@ -28,22 +28,19 @@ function IntegrationMap() {
         </div>
       </li>
       <li className={styles.connection}>
-        <span className={styles.packetPath} aria-hidden="true" />
         <div className={styles.signal}><ArrowLeftRight size={20} aria-hidden="true" /></div>
         <strong>{t("trustPage.api.3.title")}</strong>
         <code dir="ltr">ctx.external_ref</code>
       </li>
       <li className={styles.workspace}>
-        <div className={styles.layers}>
-          <div className={styles.workspaceSheet}>
-            <span className={styles.workspaceId} dir="ltr">ws_…</span>
-            <strong>{t("trustPage.api.0.title")}</strong>
-            <ul className={styles.resources}>
-              {["agents", "memory", "receipts"].map((resource) => (
-                <li key={resource}>{t(`home.stack.vis.${resource}`)}</li>
-              ))}
-            </ul>
-          </div>
+        <div className={styles.workspaceSheet}>
+          <span className={styles.workspaceId} dir="ltr">ws_…</span>
+          <strong>{t("trustPage.api.0.title")}</strong>
+          <ul className={styles.resources}>
+            {["agents", "memory", "receipts"].map((resource) => (
+              <li key={resource}>{t(`home.stack.vis.${resource}`)}</li>
+            ))}
+          </ul>
         </div>
       </li>
     </ol>
@@ -90,10 +87,6 @@ function ToolSource() {
           const className = token.startsWith('"') ? styles.string : syntax[token];
           return className ? <span key={index} className={className}>{token}</span> : token;
         })}</code></pre>
-        <div className={styles.command} dir="ltr">
-          <Terminal size={16} aria-hidden="true" />
-          <code>npx openlegion init</code>
-        </div>
       </figure>
       <div id="api" className={styles.sourceLinks}>
         <a href={API_REFERENCE_URL} className="link-arrow">{t("entry.apiLink")} <Arrow /></a>
@@ -109,51 +102,58 @@ function ControlsLedger() {
   const t = useTranslations();
   const controls = [
     {
-      id: "money",
-      icon: CircleDollarSign,
-      title: t("billingPage.items.1.title"),
-      body: t("billingPage.items.2.body"),
-      field: "period_credit_cap · budget.run_credits",
-    },
-    {
       icon: Fingerprint,
       title: t("trustPage.now.1.title"),
       body: t("trustPage.now.1.body"),
-      field: 'effect: "egress" · requiresApproval: true',
+    },
+    {
+      icon: KeyRound,
+      title: t("home.stack.items.4.title"),
+      body: t("trustPage.now.2.body"),
+    },
+    {
+      icon: Layers,
+      title: t("trustPage.api.0.title"),
+      body: t("trustPage.now.4.body"),
     },
     {
       icon: Webhook,
       title: t("home.stack.items.5.title"),
       body: t("home.features.notes.5.body"),
-      field: "run.completed",
+    },
+    {
+      id: "money",
+      icon: CircleDollarSign,
+      title: t("home.stack.items.3.title"),
+      body: t("billingPage.items.1.body"),
     },
   ];
 
   return (
     <section id="controls" className={styles.controls} aria-labelledby="features">
-      <h3 id="features" className={styles.controlsHeading}>{t("entry.controlsHeading")}</h3>
-      <p id="security" className="t-body mb-4">{t("entry.controlsBody")}</p>
-      <dl>
-        {controls.map(({ id, icon: Icon, title, body, field }) => (
-          <div key={field} id={id} className={styles.controlRow}>
+      <div id="security" className={styles.controlIntro}>
+        <h3 id="features" className={styles.controlsHeading}>{t("entry.controlsHeading")}</h3>
+        <p className="t-body">{t("entry.controlsBody")}</p>
+        <div className={styles.moreLinks}>
+          <Link href="/security" className="link-arrow">{t("entry.securityLink")} <Arrow /></Link>
+          <Link href="/pricing" className="link-arrow">{t("entry.partnerPricing")} <Arrow /></Link>
+        </div>
+      </div>
+      <dl className={styles.ledger}>
+        {controls.map(({ id, icon: Icon, title, body }) => (
+          <div key={title} id={id} className={styles.controlRow}>
             <dt><Icon size={19} aria-hidden="true" />{title}</dt>
-            <dd>
-              <p>{body}</p>
-              <code dir="ltr">{field}</code>
-            </dd>
+            <dd>{body}</dd>
           </div>
         ))}
       </dl>
-      <div className={styles.moreLinks}>
-        <Link href="/security" className="link-arrow">{t("entry.securityLink")} <Arrow /></Link>
-        <Link href="/pricing" className="link-arrow">{t("entry.partnerPricing")} <Arrow /></Link>
-      </div>
     </section>
   );
 }
 
 export function PlatformStory() {
   const t = useTranslations("entry");
+  const platform = useTranslations("platformPage");
 
   return (
     <section id="platform" className={styles.platform} aria-labelledby="platform-title">
@@ -162,22 +162,19 @@ export function PlatformStory() {
           <div>
             <p className={styles.productName}><Braces size={16} aria-hidden="true" /> OpenLegion Platform</p>
             <h2 id="platform-title" className={styles.title}>{t("securePlatformHeading")}</h2>
-          </div>
-          <div className={styles.introText}>
-            <p>{t("platformBody")}</p>
+            <p className={styles.introText}>{t("platformBody")}</p>
             <div className={styles.introLinks}>
-              <Link href="/platform" className="btn btn-sm">{t("buildPlatform")} <Arrow /></Link>
-              <CtaLink href={QUICKSTART_URL} product="platform" destination="quickstart" location="home_platform" className="link-arrow">
+              <CtaLink href={QUICKSTART_URL} product="platform" destination="quickstart" location="home_platform" className="btn">
                 {t("quickstart")} <Arrow />
               </CtaLink>
+              <Link href="/platform" className="link-arrow">{t("buildPlatform")} <Arrow /></Link>
             </div>
+            <p className={styles.hostedAccess}>{platform("testAccess")}</p>
           </div>
+          <ToolSource />
         </div>
         <IntegrationMap />
-        <div className={styles.details}>
-          <ToolSource />
-          <ControlsLedger />
-        </div>
+        <ControlsLedger />
       </div>
     </section>
   );

@@ -4,12 +4,12 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Footer } from "@/components/footer";
 import { buildBreadcrumbSchema, JsonLd } from "@/components/json-ld";
 import { CtaLink } from "@/components/site/cta-link";
+import { CopyText } from "@/components/site/copy-text";
 import { IconArrow } from "@/components/site/icons";
 import { Link } from "@/i18n/navigation";
 import { API_REFERENCE_URL, QUICKSTART_URL, WAITLIST_URL } from "@/lib/constants";
-import { ogLocaleFor } from "@/lib/content-page-helpers";
+import { productSharePath } from "@/lib/content-page-helpers";
 import { navPageAlternates, OG_LOCALE_MAP, PRODUCT_COPY_UPDATED, SITE_URL } from "@/lib/seo";
-import { CopyIntegration } from "./copy-integration";
 import styles from "./page.module.css";
 
 type PageProps = { params: Promise<{ locale: string }> };
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = t("metaTitle");
   const description = t("metaDescription");
   const alternates = navPageAlternates(locale, "/platform");
-  const image = { url: `${SITE_URL}/og/${ogLocaleFor(locale)}/platform.png`, width: 1200, height: 630, alt: t("title") };
+  const image = { url: `${SITE_URL}${productSharePath(locale, "platform")}`, width: 1200, height: 630, alt: t("title") };
 
   return {
     title: { absolute: title },
@@ -48,13 +48,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function PlatformPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, tc, entry] = await Promise.all([
-    getTranslations("platformPage"), getTranslations("contentPage"), getTranslations("entry"),
+  const [t, tc, entry, common] = await Promise.all([
+    getTranslations("platformPage"), getTranslations("contentPage"), getTranslations("entry"), getTranslations("common"),
   ]);
   const { canonical } = navPageAlternates(locale, "/platform");
   const breadcrumb = buildBreadcrumbSchema(t("name"), "/platform", locale, { home: tc("breadcrumbHome") });
   const software = { "@id": `${SITE_URL}/#software` };
-  const prompt = `${t("prompt")}\n${AGENT_GUIDE}`;
 
   return (
     <>
@@ -88,18 +87,26 @@ export default async function PlatformPage({ params }: PageProps) {
                     {entry("apiLink")} <IconArrow />
                   </CtaLink>
                 </div>
+                <p className={styles.hostedAccess}>
+                  {t("testAccess")}{" "}
+                  <CtaLink href={WAITLIST_URL} product="platform" destination="access" location="platform_hero">
+                    {entry("platformAccess")}
+                  </CtaLink>
+                </p>
               </header>
-              <section id="coding-agent" aria-labelledby="agent-title" className={`code-panel ${styles.agent}`}>
-                <div className={styles.command} dir="ltr">
-                  <Terminal size={19} aria-hidden="true" />
-                  <code>npx <strong>openlegion</strong> setup</code>
-                </div>
+              <section id="coding-agent" aria-labelledby="agent-title" className={styles.agent}>
                 <div className={styles.agentIntro}>
                   <h2 id="agent-title">{t("agentHeading")}</h2>
                   <p>{t("agentBody")}</p>
                 </div>
-                <div className={styles.promptBox}>
-                  <CopyIntegration prompt={prompt} locale={locale} copy={t("copy")} copied={t("copied")} copyFailed={t("copyFailed")} />
+                <div className={`code-panel ${styles.promptBox}`}>
+                  <div className={styles.command} dir="ltr">
+                    <Terminal size={18} aria-hidden="true" />
+                    <code>npx <strong>openlegion</strong> setup</code>
+                  </div>
+                  <CopyText targetId="integration-prompt" label={t("copy")} copied={t("copied")} copyFailed={common("copyManually")}
+                    analytics={{ product: "platform", destination: "integration_prompt_copy", location: "platform_agent", locale }}
+                    className={styles.copyTools} buttonClassName={styles.copy} feedbackClassName={styles.feedback} />
                   <pre className={styles.prompt} id="integration-prompt" dir="auto">{t("prompt")}{"\n"}<a href={AGENT_GUIDE} dir="ltr">{AGENT_GUIDE}</a></pre>
                 </div>
                 <a className={styles.docIndex} href={`${PLATFORM_ORIGIN}/llms.txt`}>
@@ -134,8 +141,8 @@ export default async function PlatformPage({ params }: PageProps) {
               <p className="t-body">{t("productionBody")}</p>
             </div>
             <div className={styles.productionLinks}>
-              <CtaLink href={WAITLIST_URL} product="platform" destination="access" location="platform_production" className="btn">
-                {entry("platformAccess")} <IconArrow />
+              <CtaLink href={`${PLATFORM_ORIGIN}/org`} product="platform" destination="console" location="platform_production" className="btn">
+                {t("consoleLink")} <IconArrow />
               </CtaLink>
               <Link href="/pricing" className="link-arrow">{entry("partnerPricing")} <IconArrow /></Link>
               <Link href="/security" className="link-arrow">{entry("securityLink")} <IconArrow /></Link>
