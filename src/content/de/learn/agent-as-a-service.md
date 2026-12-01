@@ -214,7 +214,7 @@ Drei konkrete Zahlen:
 | **WORM-Auditprotokoll pro Mandant (SOC 2 CC6.1)** | Nativ | CloudTrail | Cloud Audit Logs | Nicht zutreffend | Entwickler-Verantwortung |
 | **Agenten-Definition in Git** | Nicht in Git — in der App, jede Änderung auditiert | Konsole/API | Konsole/API | Nicht zutreffend | Entwickler-Verantwortung |
 
-[Jetzt mit OpenLegion starten](https://app.openlegion.ai) -- Agenten mit architektonischer Credential-Isolierung über Credential-Handles im Vault, Pro-Agent-Credit-Budgets in der Policy-Engine und ACLs pro Workspace bereitstellen.
+[Agenten in dein Produkt einbinden](/platform) -- Agenten mit architektonischer Credential-Isolierung über Credential-Handles im Vault, Pro-Agent-Credit-Budgets in der Policy-Engine und ACLs pro Workspace bereitstellen.
 
 <!-- SCHEMA: FAQPage -->
 

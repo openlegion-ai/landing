@@ -10,7 +10,7 @@ import { IconArrow, IconCheck } from "@/components/site/icons";
 import { DEMO_URL, WAITLIST_URL } from "@/lib/constants";
 import { linkLocaleFor } from "@/lib/markdown";
 import { navPageAlternates, OG_LOCALE_MAP, SITE_URL } from "@/lib/seo";
-import { ogLocaleFor } from "@/lib/content-page-helpers";
+import { ogImagePath } from "@/lib/content-page-helpers";
 
 type PageProps = { params: Promise<{ locale: string }> };
 
@@ -25,12 +25,12 @@ const SURFACES = [
   "POST /workspaces/{id}/suspend",
 ];
 
-/** Illustrate the App's email_me declaration and the resulting approval lifecycle. */
+/** A kit tool declaration followed by the events for a successful, approved call. */
 const FLOW: Array<[string, string, string]> = [
-  ["email_me", "effect", "egress"],
-  ["requiresApproval", "email_me", "true"],
-  ["approval.decided", "decision", "approve"],
-  ["receipt", "action.status", "completed"],
+  ["email_me", "requiresApproval", "true"],
+  ["action.requires_approval", "data.approval", "apr_…"],
+  ["approval.decided", "data.object.status", "approved"],
+  ["action.completed", "data.object.status", "completed"],
 ];
 
 const READING: Array<[string, string]> = [
@@ -58,12 +58,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       siteName: "OpenLegion",
       url: `${SITE_URL}/${locale}/security`,
       locale: OG_LOCALE_MAP[locale] || "en_US",
-      images: [{ url: `/og/${ogLocaleFor(locale)}/security.png`, width: 1200, height: 630, alt: t("securityTitle") }],
+      images: [{ url: ogImagePath("/security", locale), width: 1200, height: 630, alt: t("securityTitle") }],
     },
     twitter: {
       card: "summary_large_image",
       site: "@openlegion",
-      images: [`/og/${ogLocaleFor(locale)}/security.png`],
+      images: [ogImagePath("/security", locale)],
       title: t("securityTitle"),
       description: t("securityDescription"),
     },
@@ -133,7 +133,7 @@ export default async function SecurityPage({ params }: PageProps) {
                       {i === FLOW.length - 1 ? <IconCheck className="size-3" /> : <span className="t-mono text-[0.6875rem]">{i + 1}</span>}
                     </span>
                     <span className="min-w-0">
-                      <span className="t-mono block text-[0.8125rem] text-[var(--fg)]">{k}</span>
+                      <span className="t-mono block wrap-anywhere text-[0.8125rem] text-[var(--fg)]">{k}</span>
                       <span className="t-mono block truncate text-[0.6875rem] text-[var(--blue-ink)]">{id}</span>
                     </span>
                     <span className={`tag ${i === 1 ? "tag-hold" : i === 2 ? "tag-ok" : ""}`}>{v}</span>

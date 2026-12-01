@@ -344,7 +344,7 @@ Les tests d'agents sont la discipline qui sépare les produits agents des démos
 | Benchmark (AgentBench/WebArena) | Baseline de capacité de framework, régression lors des mises à jour de modèle | Oui | Le plus élevé |
 | Étape validateur (gate CI) | Violations de schéma, seuils de qualité, erreurs structurelles pré-production | Optionnel | Moyen |
 
-[Commencez à construire sur OpenLegion](https://app.openlegion.ai) — livrez des agents avec des étapes validateurs intégrées, des pistes d'audit natives en reçus pour le replay de tests, et des identifiants en coffre-fort qui éliminent structurellement la surface d'exfiltration de credentials avant même que votre premier test adversarial ne s'exécute.
+[Intégrer des agents à votre produit](/platform) — livrez des agents avec des étapes validateurs intégrées, des pistes d'audit natives en reçus pour le replay de tests, et des identifiants en coffre-fort qui éliminent structurellement la surface d'exfiltration de credentials avant même que votre premier test adversarial ne s'exécute.
 
 <!-- SCHEMA: FAQPage -->
 

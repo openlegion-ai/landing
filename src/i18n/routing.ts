@@ -4,9 +4,7 @@ import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from "@/lib/constants";
 export const routing = defineRouting({
   locales: SUPPORTED_LOCALES,
   defaultLocale: DEFAULT_LOCALE,
-  // Detect the user's browser language on bare `/` requests and 308-redirect
-  // them to the matching `/<locale>` path. Without this, a German visitor
-  // lands on the English homepage by default.
+  // Bare paths redirect temporarily to the locale selected by cookie or browser language.
   localeDetection: true,
   // No hreflang `Link` response header. next-intl's header lists every locale
   // for every path, including content pages that have no translation (those

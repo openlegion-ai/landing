@@ -341,7 +341,7 @@ async def test_agent_stops_at_iteration_budget(stub_web_search):
 | Benchmark (AgentBench/WebArena) | Framework capability baselines, regressions across model upgrades | ใช่ | สูงสุด |
 | Validator stage (CI gate) | Schema violations, quality thresholds, structural errors before production | ไม่จำเป็น | ปานกลาง |
 
-[เริ่ม build บน OpenLegion](https://app.openlegion.ai) ส่งมอบ agents ที่มี built-in validator stages, audit trail ที่เป็นใบเสร็จสำหรับ test replay และ credentials ที่เก็บใน vault ซึ่งกำจัด credential exfiltration surface โดยโครงสร้างก่อนการรัน adversarial test ครั้งแรกของคุณ
+[ฝังเอเจนต์ในแอปของคุณ](/platform) ส่งมอบ agents ที่มี built-in validator stages, audit trail ที่เป็นใบเสร็จสำหรับ test replay และ credentials ที่เก็บใน vault ซึ่งกำจัด credential exfiltration surface โดยโครงสร้างก่อนการรัน adversarial test ครั้งแรกของคุณ
 
 <!-- SCHEMA: FAQPage -->
 

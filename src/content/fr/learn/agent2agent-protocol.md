@@ -212,4 +212,4 @@ A2A fournit le format filaire pour l'interopérabilité des agents. Le modèle d
 
 Voir [sécurité des agents IA et modèle de menace](/learn/ai-agent-security) ou [architecture des systèmes multi-agents](/learn/multi-agent-systems).
 
-[Exécutez des systèmes multi-agents où chaque appel agent à agent est authentifié, journalisé et isolé par credentials par défaut - démarrez sur OpenLegion](https://app.openlegion.ai)
+[Intégrer des agents à votre produit](/platform)

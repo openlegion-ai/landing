@@ -140,7 +140,7 @@ Für einen tieferen Vergleich siehe unseren vollständigen [KI-Agenten-Framework
 ## CTA
 
 **Bereit, sichere Agenten-Flotten zu orchestrieren?**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai)
+[Agenten in dein Produkt einbinden](/platform) | [Dokumentation lesen](https://docs.openlegion.ai)
 
 ---
 

@@ -88,7 +88,7 @@ OpenLegion führt Code in einer temporären Sandbox aus. Websuchen und Seitenabr
 
 **Credential-Sicherheit muss cloud-unabhängig sein.** ADKs Credential-Verwaltung hängt von Google Secret Manager ab. OpenLegion hält Credentials in einem Vault und injiziert sie außerhalb des Modells.
 
-**Ein Limit pro Kunde, das deine Pläne abbildet** ADK hat keine integrierten Kostenkontrollen. Vertex rechnet pro vCPU-Stunde und pro Event ab. Gib jedem Workspace ein Monats- und ein Tageslimit, hart oder weich, erneuert an dem Tag, an dem der Plan deines Kunden sich erneuert. Neue Workspaces übernehmen das Standardlimit deiner Vorlage.
+**Ein Limit pro Kunde, das deine Pläne abbildet** ADK hat keine integrierten Kostenkontrollen. Vertex rechnet pro vCPU-Stunde und pro Event ab. Das Monatslimit eines Workspace lässt sich am Abrechnungstag des Kunden ausrichten. Ein optionales Tageslimit gilt pro UTC-Tag. Neue Workspaces übernehmen die Limits der Vorlage.
 
 **Codeausführung** ADKs dreistufiges Sandbox-Modell enthält eine Unsafe-Option. OpenLegion führt Code in einer temporären Sandbox aus. Websuchen und Seitenabrufe laufen außerhalb dieser Sandbox auf den Servern von OpenLegion.
 

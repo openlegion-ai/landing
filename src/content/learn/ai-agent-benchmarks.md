@@ -202,9 +202,9 @@ Private eval design principles:
 
 Many production workloads contain sensitive data (customer PII, proprietary code, internal documents) that cannot be sent to third-party evaluation platforms. Private eval must happen in your own infrastructure.
 
-In OpenLegion, every unit of work is a recorded, replayable wake, which enables private benchmarking without external data exposure. Each wake records the agent's tool calls, intermediate results, and final outputs as it runs. Replaying a recorded wake re-runs it with a different model preset or scaffold, substituting the new model's responses at each tool call while keeping the task context identical. This produces controlled model comparisons on real production tasks without re-exposing task data to external evaluation APIs.
+On the hosted OpenLegion Platform, use a test workspace for each benchmark configuration. Submit the same de-identified task and fixtures to each workspace, then score the output and inspect the recorded actions. A receipt shows what ran on that attempt. To compare a second template version, submit a new test run and use the same scoring rubric. [Workspace and run model](https://docs.openlegion.ai/platform/how-it-works)
 
-For teams on raw Kubernetes infrastructure, the equivalent is a reproducible eval harness: containerized agent with the task set mounted as a read-only volume, model API calls routed through your own proxy (which logs without forwarding data to third parties), and a scoring function that runs post-completion inside the container. The eval data never leaves your network perimeter.
+For teams running a private evaluation harness on Kubernetes, mount the task set read-only and run the scoring function inside the container. If the evaluation data must stay within your network, run inference there as well. Requests to a hosted model provider carry the input that provider needs to generate its response.
 
 ### Tracking Private Eval Results Over Time
 
@@ -228,8 +228,8 @@ The benchmark suites covered in this guide (SWE-bench, GAIA, AgentBench, tau-ben
 
 ## Get Started
 
-**Run private benchmarks on your own task distribution with full data isolation.**
-[Start Building on OpenLegion](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai) | [Explore AI Agent Evaluation](/learn/ai-agent-evaluation)
+**Compare two configurations using the same private benchmark tasks and scoring rubric.**
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [Explore AI Agent Evaluation](/learn/ai-agent-evaluation)
 
 ---
 

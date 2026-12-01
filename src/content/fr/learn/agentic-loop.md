@@ -194,6 +194,6 @@ La boucle agentique est là où la fiabilité de l'agent se gagne ou se perd. Le
 
 OpenLegion applique les plafonds de budget et les limites d'itération dans son moteur de politiques — hors bande du raisonnement LLM de l'agent, non remplaçable par injection de prompt.
 
-[Commencer avec OpenLegion](https://app.openlegion.ai) — limites de boucle strictes et application du budget par agent intégrées.
+[Intégrer des agents à votre produit](/platform) — limites de boucle strictes et application du budget par agent intégrées.
 
 Pour les patterns qui composent plusieurs boucles d'agents en systèmes de production, voir [comment les workflows agentiques composent plusieurs boucles en pipelines de production](/learn/agentic-workflows).

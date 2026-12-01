@@ -8,7 +8,7 @@ import { CopyText } from "@/components/site/copy-text";
 import { IconArrow } from "@/components/site/icons";
 import { Link } from "@/i18n/navigation";
 import { API_REFERENCE_URL, QUICKSTART_URL, WAITLIST_URL } from "@/lib/constants";
-import { productSharePath } from "@/lib/content-page-helpers";
+import { ogImagePath } from "@/lib/content-page-helpers";
 import { navPageAlternates, OG_LOCALE_MAP, PRODUCT_COPY_UPDATED, SITE_URL } from "@/lib/seo";
 import styles from "./page.module.css";
 
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = t("metaTitle");
   const description = t("metaDescription");
   const alternates = navPageAlternates(locale, "/platform");
-  const image = { url: `${SITE_URL}${productSharePath(locale, "platform")}`, width: 1200, height: 630, alt: t("title") };
+  const image = { url: `${SITE_URL}${ogImagePath("/platform", locale)}`, width: 1200, height: 630, alt: t("title") };
 
   return {
     title: { absolute: title },

@@ -254,4 +254,4 @@ Sandbox hardening left to developers produces inconsistent results. Some contain
 
 For a full picture of the agent threat model that sandboxing addresses, see [AI agent security and threat model](/learn/ai-agent-security). For tool access controls that work alongside sandboxing, see [AI agent tool use and least-privilege assignment](/learn/ai-agent-tool-use).
 
-[Deploy agents with sandboxed task runs, no network access by default, and per-agent credential vault isolation enforced by default -- get started on OpenLegion](https://app.openlegion.ai)
+[Embed agents in your product](/platform)

@@ -37,7 +37,7 @@ Vos clients restent dans votre application. Votre agent appelle vos fonctions. O
 - **Plateforme, pas framework** — OpenLegion gère les exécutions, les identifiants, les budgets et les approbations. Vous gérez la logique d'agent.
 - **Identifiants conservés en coffre-fort** — Les identifiants sont injectés hors du modèle, qui ne détient jamais qu'une référence. Les agents ne voient jamais les clés brutes.
 - **Exécution du code** OpenLegion exécute le code dans un bac à sable temporaire. La recherche sur le Web et la récupération de pages s’effectuent sur les serveurs d’OpenLegion, en dehors de ce bac à sable.
-- **Un plafond par client qui reflète vos forfaits** Donnez à chaque espace de travail un plafond mensuel et un plafond quotidien, stricts ou souples, qui se renouvellent le jour où le forfait de votre client se renouvelle. Les nouveaux espaces de travail reprennent le plafond par défaut de votre modèle.
+- **Un plafond par client qui reflète vos forfaits** Le plafond mensuel de l’espace de travail peut être aligné sur la date de facturation du client. Le plafond quotidien facultatif s’applique par jour UTC. Les nouveaux espaces héritent des plafonds du modèle.
 - **Préréglages de modèles** L’application propose les modes Fast et Thorough.
 - Vous pouvez ajouter un agent spécialisé et définir son rôle lorsque le travail le demande.
 - **Boîte à outils intégrée** Le modèle de configuration de l’espace de travail détermine les outils auxquels l’agent a accès.

@@ -101,7 +101,7 @@ OpenLegion का policy engine design के अनुसार हर एज�
 ## CTA
 
 **Production agents को production observability चाहिए — अंतर्निहित, bolted on नहीं।**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai)
+[अपने प्रोडक्ट में एजेंट जोड़ें](/platform) | [Docs पढ़ें](https://docs.openlegion.ai)
 
 ---
 

@@ -97,7 +97,7 @@ CVE-2025-64168 (Agno، CVSS 7.1، CWE-362 + CWE-668، أكتوبر 2025، رُق
 ## نداء للعمل
 
 **تنسيق متعدد الوكلاء مع ضمانات أمان معمارية.**
-[ابدأ الآن](https://app.openlegion.ai) | [اقرأ الوثائق](https://docs.openlegion.ai) | [شاهد المنصة](/learn/ai-agent-platform)
+[ادمج وكلاء في منتجك](/platform) | [اقرأ الوثائق](https://docs.openlegion.ai) | [شاهد المنصة](/learn/ai-agent-platform)
 
 ---
 

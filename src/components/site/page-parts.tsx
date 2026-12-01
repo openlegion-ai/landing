@@ -67,7 +67,7 @@ export function SpecList({
           <p className="t-body mt-2 max-w-[40rem]">{it.body}</p>
           {it.proof && (
             <p className="mt-4">
-              <code className="chip" dir="ltr">{it.proof}</code>
+              <code className="chip max-w-full !whitespace-normal" dir="ltr">{it.proof}</code>
             </p>
           )}
         </li>

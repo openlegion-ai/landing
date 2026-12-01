@@ -147,7 +147,7 @@ Les enregistrements OTLP par requête sont le minimum pour une observabilité de
 ## Démarrer
 
 **Déployez des équipes d'inférence multi-agents avec identité de charge de travail mTLS, application de quota à fenêtre glissante et télémétrie de dépenses OTLP par requête.**
-[Commencer sur OpenLegion](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai) | [Comparer LiteLLM vs OpenLegion](/comparison/litellm)
+[Intégrer des agents à votre produit](/platform) | [Lire la documentation](https://docs.openlegion.ai) | [Comparer LiteLLM vs OpenLegion](/comparison/litellm)
 
 ---
 

@@ -416,7 +416,7 @@ Three concrete numbers from OpenLegion's default HITL configuration:
 
 For the security layer that prevents prompt injection from reaching the approval gate's logic, see [AI agent security](/learn/ai-agent-security). For the evaluation framework that measures whether approval gates are triggering at the right rate, see [AI agent evaluation](/learn/ai-agent-evaluation).
 
-[Build agents with structural approval gates enforced at the orchestration layer on OpenLegion =>](https://app.openlegion.ai)
+[Embed agents in your product](/platform)
 
 <!-- SCHEMA: FAQPage -->
 ## Frequently Asked Questions

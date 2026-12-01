@@ -147,7 +147,7 @@ related:
 ## البدء
 
 **نشر مجموعات استدلال متعددة العملاء مع هوية حمل عمل mTLS، وتطبيق حصص النافذة المنزلقة، وقياسات إنفاق OTLP لكل طلب.**
-[ابدأ على OpenLegion](https://app.openlegion.ai) | [اقرأ التوثيق](https://docs.openlegion.ai) | [قارن LiteLLM مع OpenLegion](/comparison/litellm)
+[ادمج وكلاء في منتجك](/platform) | [اقرأ التوثيق](https://docs.openlegion.ai) | [قارن LiteLLM مع OpenLegion](/comparison/litellm)
 
 ---
 

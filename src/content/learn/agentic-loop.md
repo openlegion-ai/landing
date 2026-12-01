@@ -237,6 +237,6 @@ The agentic loop is where agent reliability is won or lost. Framework defaults �
 
 OpenLegion enforces budget caps and iteration limits in its policy engine — out-of-band from the agent's LLM reasoning, not overridable by prompt injection.
 
-[Start building on OpenLegion](https://app.openlegion.ai) — hard loop limits and per-agent budget enforcement built in.
+[Embed agents in your product](/platform) — hard loop limits and per-agent budget enforcement built in.
 
 For the patterns that compose multiple agent loops into production systems, see [how agentic workflows compose multiple loops into production pipelines](/learn/agentic-workflows).

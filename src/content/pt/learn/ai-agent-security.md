@@ -27,7 +27,7 @@ related:
 
 Todo framework de agentes de IA te dá ferramentas para construir agentes. Quase nenhum te dá ferramentas para contê-los. Quando um agente pode chamar APIs, navegar na web, executar código e acessar bancos de dados, a pergunta de segurança não é se algo pode dar errado — é qual o raio de impacto quando der.
 
-**Segurança de agentes de IA** é a prática de restringir agentes autônomos para que um agente comprometido, mal configurado ou se comportando mal não consiga vazar credenciais, exfiltrar dados, drenar orçamentos ou escalar privilégios. OpenLegion trata isso como uma preocupação central de arquitetura, não como um add-on. Cada ação é uma intenção verificada por um único motor de políticas antes de acontecer, as credenciais ficam num cofre fora do modelo e cada agente carrega seu próprio orçamento — tudo habilitado por padrão.
+**Segurança de agentes de IA** é a prática de restringir agentes autônomos para que um agente comprometido, mal configurado ou se comportando mal não consiga vazar credenciais, exfiltrar dados, drenar orçamentos ou escalar privilégios. OpenLegion trata isso como uma preocupação central de arquitetura, não como um add-on. Cada ação é uma intenção verificada por um único motor de políticas antes de acontecer, as credenciais ficam num cofre fora do modelo.
 
 Na versão hospedada da OpenLegion Platform, o parceiro pode habilitar o uso de uma [chave de modelo própria da Anthropic ou da OpenAI](https://platform.openlegion.ai/docs/guides/model-keys) por workspace. O provedor cobra do cliente diretamente pelas chamadas ao modelo que geram as respostas dos agentes. Outros recursos, como a manutenção da memória, ainda podem consumir créditos. No OpenLegion App, o plano Pro permite salvar a chave nas configurações.
 
@@ -70,7 +70,7 @@ Nenhum sistema pode garantir imunidade completa a injeção de prompt. A abordag
 
 **Quão comum.** Está listado como OWASP LLM10:2025 (Unbounded Consumption). A maioria dos sistemas de billing em nuvem não para cobranças automaticamente quando orçamentos são excedidos — alertas disparam, mas o medidor continua rodando. Relatos da comunidade de usuários do CrewAI e LangGraph descrevem loops queimadores de tokens que consumiram 10x os orçamentos esperados.
 
-**Como o OpenLegion mitiga.** Orçamentos por agente com corte rígido. Cada agente do time tem seu próprio orçamento, e a plataforma registra quantos créditos cada execução consome. Quando o limite é atingido, a [camada de orquestração](/learn/ai-agent-orchestration) encerra aquele agente específico. O resto do workflow continua ou pausa graciosamente. Não há "aviso soft" que é ignorado — o corte é imposto no nível da plataforma.
+**Como o OpenLegion mitiga.** Antes de começar, cada execução reserva todo o seu orçamento no espaço de trabalho do cliente. Se outras execuções tiverem reservado os créditos necessários, a nova execução pode aguardar. Os créditos não utilizados ficam disponíveis quando a execução termina.
 
 ### Ameaça 4: Exfiltração de dados
 
@@ -139,15 +139,11 @@ Quando um contêiner Docker é usado apenas para executar código, o processo do
 
 Controles de custo não são só governança financeira — são um mecanismo de segurança. Um agente descontrolado consumindo tokens ilimitados é um ataque de abuso de recursos, seja disparado por injeção maliciosa de prompt ou por um bug simples no loop de raciocínio do agente.
 
-A imposição de orçamento do OpenLegion funciona no nível do orquestrador:
+O limite mensal do espaço de trabalho pode acompanhar o ciclo de cobrança do cliente. O limite diário opcional se aplica a cada dia em UTC. Novos espaços herdam os limites do modelo.
 
-- Cada agente tem seu próprio orçamento configurável, medido em créditos
-- O uso é rastreado em tempo real, e é possível consultar quantos créditos cada tarefa consumiu na plataforma
-- Quando um agente atinge seu limite, o orquestrador emite um corte rígido — o agente é encerrado
-- O resto do pipeline de workflow continua ou pausa graciosamente
-- Dados de custo são visíveis no dashboard com decomposições por agente
+Uma execução que esgota o próprio orçamento termina com `run_budget_exhausted`. O limite do espaço de trabalho determina quais execuções podem começar.
 
-Nenhum outro framework grande de agentes de IA oferece essa capacidade embutida, com base na documentação pública no momento da escrita.
+[Créditos e limites de gastos](https://platform.openlegion.ai/docs/guides/money)
 
 ## Considerações de Conformidade e Auditoria
 
@@ -163,7 +159,7 @@ OpenLegion é **desenhado para ambientes que exigem** controles de conformidade,
 ## CTA
 
 **Implante agentes que são seguros por padrão.**
-[Começar Agora](https://app.openlegion.ai) | [Ler a Documentação](https://docs.openlegion.ai)
+[Integrar agentes ao seu produto](/platform) | [Ler a Documentação](https://docs.openlegion.ai)
 
 ---
 
@@ -185,7 +181,7 @@ O isolamento pode ocorrer em diferentes níveis. Agentes que compartilham um pro
 
 ### Por que agentes de IA precisam de controles de orçamento / custo?
 
-Agentes autônomos podem entrar em loops recursivos, fazer chamadas excessivas a APIs ou ser manipulados a consumir recursos muito além do necessário. Sem controles de orçamento, um único agente descontrolado pode drenar centenas de dólares em tokens em minutos. Em sistemas multiagente isso compõe — cada agente multiplica o risco. OpenLegion dá a cada agente seu próprio orçamento com corte rígido, medido em créditos, o que limita o consumo de créditos. Se o workspace usar uma chave de modelo própria, o provedor cobra diretamente pela inferência.
+Agentes autônomos podem entrar em loops recursivos, fazer chamadas excessivas a APIs ou ser manipulados a consumir recursos muito além do necessário. Sem controles de orçamento, um único agente descontrolado pode drenar centenas de dólares em tokens em minutos. Em sistemas multiagente isso compõe — cada agente multiplica o risco. Por exemplo, duas execuções com orçamento de dez créditos cada precisam de pelo menos vinte créditos disponíveis para começar ao mesmo tempo. Se o workspace usar uma chave de modelo própria, o provedor cobra diretamente pela inferência.
 
 ### Agentes de IA seguros são possíveis com chaves BYO?
 

@@ -104,7 +104,7 @@ AI 에이전트는 바로 그 모델을 가져와 이전에 없던 두 가지에
 ## CTA
 
 **데모가 아니라 진짜 에이전트를 실행할 준비가 되셨습니까?**
-[지금 시작하기](https://app.openlegion.ai) | [문서 보기](https://docs.openlegion.ai) | [프레임워크 비교](/comparison)
+[AI 팀 살펴보기](/app) | [문서 보기](https://docs.openlegion.ai) | [프레임워크 비교](/comparison)
 
 ---
 

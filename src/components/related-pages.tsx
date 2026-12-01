@@ -5,6 +5,7 @@ import {
   getComparisonSubPageEntries,
   getLearnEntries,
   getContentTitle,
+  linkLocaleFor,
 } from "@/lib/markdown";
 
 interface RelatedLink {
@@ -100,17 +101,25 @@ export function RelatedPages({
     learn: t("learnHub"),
   });
 
+  const englishName = new Intl.DisplayNames([locale], { type: "language" }).of("en");
+
   if (links.length === 0) return null;
 
   return (
     <nav aria-label={t("ariaLabel")} className="related-pages">
       <h2>{t("heading")}</h2>
       <ul>
-        {links.map((link) => (
-          <li key={link.href}>
-            <Link href={link.href}>{link.label}</Link>
-          </li>
-        ))}
+        {links.map((link) => {
+          const targetLocale = linkLocaleFor(link.href, locale);
+          return (
+            <li key={link.href}>
+              <Link href={link.href} locale={targetLocale} hrefLang={targetLocale}>
+                <bdi lang={targetLocale}>{link.label}</bdi>
+                {targetLocale !== locale && <small className="ms-2 text-muted">({englishName})</small>}
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

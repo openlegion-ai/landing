@@ -46,10 +46,14 @@
   .builder p { max-inline-size: 53ch; }
 }
 @media (max-width: 619px) {
-  .spread { padding-block-start: 1.9rem; }
+  .spread { padding-block-start: 1.5rem; }
   .title { font-size: clamp(2.55rem, 10vw, 3.6rem); }
   .teamIntro { margin-block-start: .7rem; }
-  .opening { gap: 1.25rem; }
+  .opening { gap: 1rem; margin-block-end: 1rem; }
+  .actions { display: grid; grid-template-columns: auto auto; inline-size: fit-content; max-inline-size: 100%; gap: .75rem; margin-block-start: .85rem; }
+  .actions a:first-child { padding-inline: .85rem; }
+  .builder { padding-block-start: .75rem; }
+  .command { margin-block-start: .5rem; }
   .builder p { font-size: .9rem; }
 }
 @media (scripting: none) { .copyTools { display: none; } .command { padding: .65rem .75rem; } }

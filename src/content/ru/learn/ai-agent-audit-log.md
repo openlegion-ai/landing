@@ -356,7 +356,7 @@ def build_forensic_timeline(
 ## Начало работы
 
 **Развёртывайте AI-агентов со встроенными аудиторскими трейлами только на добавление, структурированными записями OTLP и неизменяемостью S3 Object Lock.**
-[Начать сборку с OpenLegion](https://app.openlegion.ai) | [Читать документацию](https://docs.openlegion.ai) | [Изучить безопасность AI-агентов](/learn/ai-agent-security)
+[Встроить агентов в свой продукт](/platform) | [Читать документацию](https://docs.openlegion.ai) | [Изучить безопасность AI-агентов](/learn/ai-agent-security)
 
 ---
 

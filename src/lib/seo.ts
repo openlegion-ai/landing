@@ -3,6 +3,9 @@ import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from "@/lib/constants";
 export const SITE_URL = "https://www.openlegion.ai";
 export const PRODUCT_COPY_UPDATED = "2026-12-01";
 
+// These dates match the policy revisions displayed on the legal pages.
+export const POLICY_UPDATED = { "/privacy": "2026-09-17", "/terms": "2026-12-01" } as const;
+
 /**
  * Build the canonical URL + hreflang `languages` map for a nav-driven page
  * (home, pricing, faq, terms, privacy, learn).

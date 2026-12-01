@@ -111,7 +111,7 @@ OpenLegion은 출시 시점에 브라우저 자동화를 제공하지 않으며,
 ## OpenLegion에서 안전한 에이전트 액션 시작하기
 
 **볼트 보관 자격 증명, 작업별 샌드박스 실행, 행동 전 승인으로 에이전트를 운영하세요.**
-[시작하기](https://app.openlegion.ai) | [문서 읽기](https://docs.openlegion.ai) | [플랫폼 보기](/learn/ai-agent-platform)
+[내 제품에 에이전트 통합하기](/platform) | [문서 읽기](https://docs.openlegion.ai) | [플랫폼 보기](/learn/ai-agent-platform)
 
 ---
 

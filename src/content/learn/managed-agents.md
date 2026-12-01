@@ -103,7 +103,7 @@ Read the table by column. Isolation attaches to a session, a microVM or a thread
 
 ### Where OpenLegion fits
 
-OpenLegion is a hosted agent harness built around the customer. Your backend creates a workspace per customer with `POST /workspaces` and your own `external_ref`, and workspace data is isolated by row-level security. Credits are reserved before each step against monthly and daily caps that mirror your plans; a reached cap refuses the run and fires `workspace.cap_reached`, which you can turn into your own upgrade screen. Your tool declaration or template policy can hold an action for approval. An authorized user decides in your UI, and the decision is recorded as theirs. Every action leaves a receipt, and OpenLegion never contacts your customers.
+OpenLegion is a hosted agent harness built around the customer. Your backend creates a workspace per customer with `POST /platform/v1/workspaces` and your own `external_ref`. Row-level security isolates the workspace data. Before starting, a run reserves its full budget against that workspace’s monthly and optional daily limit. A run can wait if others are holding credits. A workspace cap that prevents admission returns `402 cap_reached`, which your app can use to show the customer their usage and reset date. Your tool declaration or template policy can hold an action for approval. An authorized user decides in your UI, and the decision is recorded as theirs. Every action leaves a receipt, and OpenLegion never contacts your customers. See [how the Platform admits runs and handles spending limits](https://platform.openlegion.ai/docs/guides/money).
 
 This campaign example uses the published TypeScript SDK.
 

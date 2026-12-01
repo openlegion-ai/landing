@@ -341,7 +341,7 @@ async def test_agent_stops_at_iteration_budget(stub_web_search):
 | Benchmark (AgentBench/WebArena) | Framework capability baselines, regressions across model upgrades | हाँ | Highest |
 | Validator stage (CI gate) | Schema violations, quality thresholds, structural errors before production | Optional | Medium |
 
-[OpenLegion पर build शुरू करें](https://app.openlegion.ai) — built-in validator stages, test replay के लिए receipt-native audit trails, और vault में रखे credentials के साथ एजेंट deliver करें जो पहले adversarial test run से पहले structurally credential exfiltration surface eliminate करता है।
+[अपने प्रोडक्ट में एजेंट जोड़ें](/platform) — built-in validator stages, test replay के लिए receipt-native audit trails, और vault में रखे credentials के साथ एजेंट deliver करें जो पहले adversarial test run से पहले structurally credential exfiltration surface eliminate करता है।
 
 <!-- SCHEMA: FAQPage -->
 

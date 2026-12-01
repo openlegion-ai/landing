@@ -37,7 +37,7 @@ Tus clientes siguen en tu app. Tu agente llama a tus funciones. OpenLegion ejecu
 - **Plataforma, no framework** — OpenLegion gestiona ejecuciones, credenciales, presupuestos y aprobaciones. Usted gestiona la lógica del agente.
 - **Credenciales guardadas en bóveda** — Las credenciales se inyectan fuera del modelo, que solo llega a retener un identificador. Los agentes nunca ven las claves en bruto.
 - **Ejecución de código** OpenLegion ejecuta el código en un entorno aislado temporal. Las búsquedas web y la recuperación de páginas se ejecutan en los servidores de OpenLegion fuera de ese entorno.
-- **Un límite por cliente que refleja tus planes** Dale a cada espacio de trabajo un límite mensual y uno diario, estrictos o flexibles, que se renuevan el día en que se renueva el plan de tu cliente. Los espacios nuevos toman el límite predeterminado de tu plantilla.
+- **Un límite por cliente que refleja tus planes** El límite mensual del espacio de trabajo puede renovarse el día de facturación del cliente. El límite diario opcional se aplica por día UTC. Los espacios nuevos heredan los límites de la plantilla.
 - **Presets de modelo** La aplicación ofrece los modos Fast y Thorough.
 - Puede añadir un agente especializado y definir su función cuando el trabajo lo requiera.
 - **Conjunto de herramientas integrado** La plantilla del espacio de trabajo determina qué herramientas puede usar el agente.

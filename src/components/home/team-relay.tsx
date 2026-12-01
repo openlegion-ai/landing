@@ -124,22 +124,12 @@ export function TeamRelay({ name, products: names, stages, playback }: RelayProp
           })}
         </fieldset>
         <span className={styles.example}>{name}</span>
-      </figcaption>
-      <div className={styles.steps} role="group" aria-label={names[product]}>
-        <div className={styles.stages}>
-          {stages[product].map((label, index) => (
-            <button type="button" key={label} aria-pressed={currentStage === index} data-past={index < currentStage}
-              onClick={() => selectStage(index)}>
-              <span className={styles.stepMark} aria-hidden="true">{index < currentStage && <Check size={10} />}</span>{label}
-            </button>
-          ))}
-        </div>
         <button type="button" className={styles.playback} onClick={togglePlayback}
           aria-label={ended ? playback.replay : playing ? playback.pause : playback.play}
           title={ended ? playback.replay : playing ? playback.pause : playback.play}>
           <PlaybackIcon aria-hidden="true" size={15} />
         </button>
-      </div>
+      </figcaption>
       <div className={styles.panels} ref={panels}>
         <div id={`${id}-app`} className={styles.appPanel}>
           <WorkspaceScene stage={product === "app" ? currentStage : last} running={product === "app" && running && motion}
@@ -148,6 +138,14 @@ export function TeamRelay({ name, products: names, stages, playback }: RelayProp
         <div id={`${id}-platform`} className={styles.platformPanel}>
           <EmbedScene stage={product === "platform" ? currentStage : last} running={product === "platform" && running && motion} />
         </div>
+      </div>
+      <div className={styles.steps} role="group" aria-label={names[product]}>
+        {stages[product].map((label, index) => (
+          <button type="button" key={label} aria-pressed={currentStage === index} data-past={index < currentStage}
+            onClick={() => selectStage(index)}>
+            <span className={styles.stepMark} aria-hidden="true">{index < currentStage && <Check size={10} />}</span>{label}
+          </button>
+        ))}
       </div>
     </figure>
   );

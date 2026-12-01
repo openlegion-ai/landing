@@ -97,7 +97,7 @@ OpenLegion จัดงานเป็นเป้าหมาย → งาน 
 ## CTA
 
 **การประสานงานหลายตัวแทนพร้อมการรับประกันความปลอดภัยทางสถาปัตยกรรม**
-[เริ่มต้น](https://app.openlegion.ai) | [อ่านเอกสาร](https://docs.openlegion.ai) | [ดูแพลตฟอร์ม](/learn/ai-agent-platform)
+[ฝังเอเจนต์ในแอปของคุณ](/platform) | [อ่านเอกสาร](https://docs.openlegion.ai) | [ดูแพลตฟอร์ม](/learn/ai-agent-platform)
 
 ---
 

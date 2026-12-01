@@ -441,8 +441,7 @@ function findOrphanTranslations(allFiles) {
   return orphans;
 }
 
-function loadCanonicalPages() {
-  const all = walkMarkdown(CONTENT_DIR);
+function loadCanonicalPages(all) {
   const pages = [];
   for (const relPath of all) {
     if (isTranslationPath(relPath)) continue;
@@ -566,12 +565,13 @@ function main() {
   const args = process.argv.slice(2);
   const calibrate = args.includes("--calibrate");
 
-  const pages = loadCanonicalPages();
+  const files = walkMarkdown(CONTENT_DIR);
+  const pages = loadCanonicalPages(files);
   const knownSlugs = new Set(pages.map((p) => p.slug));
 
   // Cross-corpus integrity checks. These run before per-page validation
   // because they describe structural problems no single page can fix.
-  const orphans = findOrphanTranslations(walkMarkdown(CONTENT_DIR));
+  const orphans = findOrphanTranslations(files);
 
   // Build TF-IDF on (H1 + lede + H2s) — what AI assistants actually sample.
   const docs = pages.map((p) => ({
@@ -624,6 +624,16 @@ function main() {
 
   let totalErrors = 0;
   let failedPages = 0;
+
+  for (const file of files.filter(isTranslationPath)) {
+    try {
+      matter(fs.readFileSync(path.join(CONTENT_DIR, file), "utf8"));
+    } catch (error) {
+      totalErrors++;
+      failedPages++;
+      console.error(`✗ invalid translated frontmatter in src/content/${file}: ${error.message}`);
+    }
+  }
 
   if (orphans.length) {
     failedPages += 1;

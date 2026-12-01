@@ -213,7 +213,7 @@ Without these controls, untrusted-URL browser agents are a reliable prompt injec
 ## Get Started with Secure Agent Actions on OpenLegion
 
 **Run agents with vault-held credentials, a sandboxed run per task, and approvals before they act.**
-[Start Building](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai) | [See the Platform](/learn/ai-agent-platform)
+[Embed agents in your product](/platform) | [Read the Docs](https://docs.openlegion.ai) | [See the Platform](/learn/ai-agent-platform)
 
 ---
 

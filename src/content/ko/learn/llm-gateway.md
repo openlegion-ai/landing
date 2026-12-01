@@ -147,7 +147,7 @@ mTLS(mutual TLS)는 HTTP 페이로드가 교환되기 전에 TLS 핸드셰이크
 ## 시작하기
 
 **mTLS 워크로드 ID, 슬라이딩 윈도우 할당량 적용, 요청별 OTLP 지출 텔레메트리로 멀티 에이전트 추론 팀을 배포하세요.**
-[OpenLegion에서 시작하기](https://app.openlegion.ai) | [문서 읽기](https://docs.openlegion.ai) | [LiteLLM vs OpenLegion 비교](/comparison/litellm)
+[내 제품에 에이전트 통합하기](/platform) | [문서 읽기](https://docs.openlegion.ai) | [LiteLLM vs OpenLegion 비교](/comparison/litellm)
 
 ---
 

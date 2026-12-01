@@ -146,7 +146,7 @@ L3 บรรลุได้แต่ต้องใช้งานเพิ่�
 ## เริ่มต้น
 
 **ปรับใช้ Agent อิสระ L2 พร้อมประตูความปลอดภัยเชิงโครงสร้าง การกำกับดูแลของ policy engine และสวิตช์หยุดฉุกเฉินภายใน 60 วินาที**
-[เริ่มต้นกับ OpenLegion](https://app.openlegion.ai) | [อ่านเอกสาร](https://docs.openlegion.ai) | [AI Agent คืออะไร?](/learn/what-is-an-ai-agent)
+[ฝังเอเจนต์ในแอปของคุณ](/platform) | [อ่านเอกสาร](https://docs.openlegion.ai) | [AI Agent คืออะไร?](/learn/what-is-an-ai-agent)
 
 ---
 

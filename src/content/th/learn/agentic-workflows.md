@@ -177,7 +177,7 @@ OpenLegion แก้ไขสามคุณสมบัติทางสถา
 ## CTA
 
 **สร้างเวิร์กโฟลว์แบบ Agentic ด้วยเงื่อนไขหยุดที่แน่วแน่ ไม่ใช่แค่หวังว่าจะหยุด**
-[เริ่มต้น](https://app.openlegion.ai) | [เอกสาร](https://docs.openlegion.ai) | [เรียนรู้: การประสานงาน AI เอเจนต์](/learn/ai-agent-orchestration)
+[ฝังเอเจนต์ในแอปของคุณ](/platform) | [เอกสาร](https://docs.openlegion.ai) | [เรียนรู้: การประสานงาน AI เอเจนต์](/learn/ai-agent-orchestration)
 
 ---
 

@@ -130,7 +130,7 @@ model_preset: smartest
 ## OpenLegionでClaude Opus 4.8を始める
 
 **OpusクラスのモデルをSmartestプリセットで実行。ボルト分離、予算制限付き、本番対応。**
-[構築を開始する](https://app.openlegion.ai) | [ドキュメントを読む](https://docs.openlegion.ai) | [プラットフォームを見る](/learn/ai-agent-platform)
+[自社製品にエージェントを組み込む](/platform) | [ドキュメントを読む](https://docs.openlegion.ai) | [プラットフォームを見る](/learn/ai-agent-platform)
 
 ---
 

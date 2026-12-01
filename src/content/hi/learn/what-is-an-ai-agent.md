@@ -105,7 +105,7 @@ five-line "build an agent" tutorial हमेशा fun part पर रुक �
 ## CTA
 
 **असली एजेंट्स चलाने के लिए तैयार हैं, केवल demos नहीं?**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai) | [Frameworks compare करें](/comparison)
+[AI टीमें देखें](/app) | [Docs पढ़ें](https://docs.openlegion.ai) | [Frameworks compare करें](/comparison)
 
 ---
 

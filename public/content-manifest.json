@@ -891,7 +891,7 @@
     {
       "slug": "/comparison/pydantic-ai",
       "title": "Pydantic AI Alternative — Security-First Execution Platform",
-      "description": "PydanticAI has 17,362 GitHub stars and strong type safety, but no credential vault, container isolation, or per-agent budget controls. Compare its library model with OpenLegion platform.",
+      "description": "Compare PydanticAI’s typed Python outputs and per-run usage limits with OpenLegion’s hosted customer workspaces, brokered credentials and spending caps.",
       "primaryKeyword": "pydantic ai alternative",
       "secondaryKeywords": [
         "pydantic ai vs openlegion",
@@ -3023,7 +3023,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-05-28",
+      "lastUpdated": "2026-12-01",
       "pageType": "learn",
       "related": [
         "/learn/ai-agent-orchestration",

@@ -177,7 +177,7 @@ Le compromis : OpenLegion est une jeune plateforme hébergée face à LangGraph,
 ## CTA
 
 **Construisez des workflows agentiques avec des conditions d'arrêt strictes, pas des conditions espérées.**
-[Commencer](https://app.openlegion.ai) | [Documentation](https://docs.openlegion.ai) | [Apprendre : Orchestration d'agents IA](/learn/ai-agent-orchestration)
+[Intégrer des agents à votre produit](/platform) | [Documentation](https://docs.openlegion.ai) | [Apprendre : Orchestration d'agents IA](/learn/ai-agent-orchestration)
 
 ---
 

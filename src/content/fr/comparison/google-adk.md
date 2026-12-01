@@ -89,7 +89,7 @@ OpenLegion exécute le code dans un bac à sable temporaire. La recherche sur le
 
 **La sécurité des identifiants doit être indépendante du cloud.** La gestion des identifiants d'ADK dépend de Google Secret Manager. OpenLegion conserve les identifiants dans un coffre-fort et les injecte hors du modèle.
 
-**Un plafond par client qui reflète vos forfaits** ADK n'a pas de contrôles de coûts intégrés. Vertex facture par vCPU-h et par événement. Donnez à chaque espace de travail un plafond mensuel et un plafond quotidien, stricts ou souples, qui se renouvellent le jour où le forfait de votre client se renouvelle. Les nouveaux espaces de travail reprennent le plafond par défaut de votre modèle.
+**Un plafond par client qui reflète vos forfaits** ADK n'a pas de contrôles de coûts intégrés. Vertex facture par vCPU-h et par événement. Le plafond mensuel de l’espace de travail peut être aligné sur la date de facturation du client. Le plafond quotidien facultatif s’applique par jour UTC. Les nouveaux espaces héritent des plafonds du modèle.
 
 **Exécution du code** Le modèle de bac à sable à trois paliers d'ADK inclut une option Unsafe. OpenLegion exécute le code dans un bac à sable temporaire. La recherche sur le Web et la récupération de pages s’effectuent sur les serveurs d’OpenLegion, en dehors de ce bac à sable.
 

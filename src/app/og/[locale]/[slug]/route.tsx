@@ -5,7 +5,7 @@ import {
   getAllContentEntries,
   getContentTitle,
 } from "@/lib/markdown";
-import { OG_RENDERABLE_LOCALES } from "@/lib/content-page-helpers";
+import { BRAND_SHARE_IMAGE, OG_RENDERABLE_LOCALES } from "@/lib/content-page-helpers";
 
 /**
  * Locale-aware OG image generator.
@@ -75,6 +75,10 @@ export async function GET(
   { params }: { params: Promise<{ locale: string; slug: string }> },
 ) {
   const { locale, slug: rawSlug } = await params;
+  // Some previously published Learn cards used these locale URLs directly.
+  if (!OG_RENDERABLE_LOCALES.has(locale)) {
+    return new Response(null, { status: 307, headers: { Location: BRAND_SHARE_IMAGE } });
+  }
   const slug = normalizeSlug(rawSlug);
 
   const t = await getTranslations({ locale });
@@ -219,11 +223,7 @@ export function generateStaticParams() {
   // prerendered cache instead of dropping to dynamic re-render. The handler
   // strips the suffix via `normalizeSlug` before doing the title lookup.
   //
-  // Only prerender for locales whose script Satori can render without
-  // bundled font assets — see OG_RENDERABLE_LOCALES doc in
-  // content-page-helpers.ts. ogImagePath clamps non-renderable locales to
-  // "en", so /ja/foo's metadata correctly points at /og/en/foo.png and
-  // never hits this generator with a CJK/RTL locale.
+  // Other writing systems use the brand image.
   return Array.from(OG_RENDERABLE_LOCALES).flatMap((locale) =>
     slugs.map((slug) => ({ locale, slug: `${slug}.png` })),
   );

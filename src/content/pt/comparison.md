@@ -105,7 +105,7 @@ Seus clientes continuam no seu app. O agente chama suas funções. O OpenLegion 
 
 **Execução de código** O OpenLegion executa o código em um ambiente isolado temporário. A pesquisa na web e a busca de páginas são executadas nos servidores do OpenLegion, fora desse ambiente.
 
-**Um limite por cliente que espelha os seus planos** Dê a cada espaço de trabalho um limite mensal e um diário, rígidos ou flexíveis, renovados no dia em que o plano do seu cliente renova. Novos espaços de trabalho recebem o limite padrão do seu template.
+**Um limite por cliente que espelha os seus planos** O limite mensal do espaço de trabalho pode acompanhar o ciclo de cobrança do cliente. O limite diário opcional se aplica a cada dia em UTC. Novos espaços herdam os limites do modelo.
 
 Um convite para o OpenLegion App abre um espaço de trabalho com um assistente. É necessário ter um plano ativo do App para enviar uma tarefa ao assistente. Quando o trabalho exige, você pode adicionar um agente especializado e definir a função dele.
 
@@ -116,7 +116,7 @@ Para detalhes técnicos, veja a página de [orquestração de agentes de IA](/le
 ## CTA
 
 **Pronto para ver a diferença?**
-[Começar Agora](https://app.openlegion.ai) | [Ler a Documentação](https://docs.openlegion.ai)
+[Integrar agentes ao seu produto](/platform) | [Ler a Documentação](https://docs.openlegion.ai)
 
 ---
 

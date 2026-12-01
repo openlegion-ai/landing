@@ -344,7 +344,7 @@ Las pruebas de agentes son la disciplina que separa los productos de agentes de 
 | Benchmark (AgentBench/WebArena) | Línea de base de capacidad del framework, regresión en actualizaciones de modelo | Sí | El más alto |
 | Etapa validador (gate CI) | Violaciones de esquema, umbrales de calidad, errores estructurales antes de producción | Opcional | Medio |
 
-[Empiece a construir con OpenLegion](https://app.openlegion.ai) — entregue agentes con etapas validadores integradas, pistas de auditoría nativas de recibos para replay de pruebas, y credenciales guardadas en bóveda que eliminan estructuralmente la superficie de exfiltración de credenciales antes de que su primera prueba adversarial se ejecute.
+[Integrar agentes en tu producto](/platform) — entregue agentes con etapas validadores integradas, pistas de auditoría nativas de recibos para replay de pruebas, y credenciales guardadas en bóveda que eliminan estructuralmente la superficie de exfiltración de credenciales antes de que su primera prueba adversarial se ejecute.
 
 <!-- SCHEMA: FAQPage -->
 

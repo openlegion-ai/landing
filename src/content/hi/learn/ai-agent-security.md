@@ -27,7 +27,7 @@ related:
 
 हर AI एजेंट framework आपको एजेंट्स build करने के लिए tools देता है। लगभग कोई भी आपको उन्हें contain करने के लिए tools नहीं देता। जब एक एजेंट APIs call कर सकता है, web browse कर सकता है, code execute कर सकता है, और databases access कर सकता है, सुरक्षा प्रश्न यह नहीं है कि क्या कुछ गलत हो सकता है — यह है कि blast radius कैसा दिखता है जब होता है।
 
-**AI एजेंट सुरक्षा** स्वायत्त एजेंट्स को constrain करने का practice है ताकि एक compromised, misconfigured, या misbehaving एजेंट credentials leak न करे, data exfiltrate न करे, budgets drain न करे, या privileges escalate न करे। OpenLegion इसे एक core architectural concern मानता है, add-on नहीं। हर action एक intent है जिसे होने से पहले एक ही policy engine check करता है, credentials model के बाहर एक vault में रहते हैं, और हर एजेंट का अपना बजट होता है — सभी default रूप से enabled।
+**AI एजेंट सुरक्षा** स्वायत्त एजेंट्स को constrain करने का practice है ताकि एक compromised, misconfigured, या misbehaving एजेंट credentials leak न करे, data exfiltrate न करे, budgets drain न करे, या privileges escalate न करे। OpenLegion इसे एक core architectural concern मानता है, add-on नहीं। हर action एक intent है जिसे होने से पहले एक ही policy engine check करता है, credentials model के बाहर एक vault में रहते हैं।
 
 OpenLegion ऐप के Pro प्लान में उपयोगकर्ता सेटिंग्स से अपनी मॉडल कुंजी जोड़ सकते हैं। होस्टेड प्लेटफ़ॉर्म पर, अगर पार्टनर यह विकल्प चालू करता है, तो ग्राहक अपने वर्कस्पेस के लिए [Anthropic या OpenAI की मॉडल कुंजी](https://platform.openlegion.ai/docs/guides/model-keys) जोड़ सकता है। उस कुंजी से मॉडल चलाने का शुल्क प्रदाता सीधे ग्राहक से लेता है। अन्य संसाधनों के इस्तेमाल पर प्लेटफ़ॉर्म के क्रेडिट खर्च हो सकते हैं।
 
@@ -70,7 +70,7 @@ OpenLegion ऐप के Pro प्लान में उपयोगकर्�
 
 **कितना common।** यह OWASP LLM10:2025 (Unbounded Consumption) के रूप में listed है। अधिकांश cloud billing systems automatically charges नहीं रोकते जब budgets exceeded होते हैं — alerts fire करते हैं, लेकिन meter चलता रहता है। CrewAI और LangGraph users की community reports token-burning loops का वर्णन करती हैं जिन्होंने 10x expected budgets consume किए।
 
-**OpenLegion इसे कैसे mitigate करता है।** Hard cutoff के साथ प्रति-एजेंट budgets। Team में प्रत्येक एजेंट का अपना बजट है, और काम की हर unit एक record किया गया wake है जो क्रेडिट में metered है। जब limit पहुँच जाती है, [orchestration layer](/learn/ai-agent-orchestration) उस specific एजेंट को halt करती है। बाकी workflow gracefully जारी रहता है या pause होता है। कोई "soft warning" नहीं जो ignore हो — cutoff प्लेटफ़ॉर्म level पर enforced है।
+**OpenLegion इसे कैसे mitigate करता है।** हर रन शुरू होने से पहले ग्राहक के वर्कस्पेस में उसके पूरे बजट के क्रेडिट आरक्षित होते हैं। अगर ज़रूरी क्रेडिट दूसरे रन में आरक्षित हैं, तो नया रन इंतज़ार कर सकता है। रन पूरा होने पर खर्च न हुए क्रेडिट फिर से उपलब्ध हो जाते हैं।
 
 ### Threat 4: Data exfiltration
 
@@ -139,15 +139,11 @@ OpenLegion का credential vault इस architecture को fundamentally ब�
 
 Cost controls केवल financial governance नहीं हैं — वे एक security mechanism हैं। Unlimited tokens consume करने वाला एक runaway एजेंट एक resource abuse attack है, चाहे malicious prompt injection या एजेंट के reasoning loop में एक simple bug द्वारा triggered।
 
-OpenLegion का बजट enforcement orchestrator level पर काम करता है:
+वर्कस्पेस की मासिक सीमा ग्राहक की बिलिंग तारीख के अनुसार तय की जा सकती है। वैकल्पिक दैनिक सीमा UTC के हर दिन पर लागू होती है। नए वर्कस्पेस को टेम्पलेट की सीमाएँ मिलती हैं।
 
-- प्रत्येक एजेंट का अपना configurable बजट है, क्रेडिट में metered
-- Usage real time में tracked है, और हर टास्क पर खर्च हुए प्लेटफ़ॉर्म क्रेडिट दिखते हैं
-- जब एक एजेंट अपनी limit hit करता है, orchestrator एक hard cutoff issue करता है — एजेंट halted है
-- बाकी workflow pipeline gracefully जारी रहता है या pause होता है
-- Cost data प्रति-एजेंट breakdowns के साथ dashboard में visible है
+अपना बजट खत्म होने पर रन `run_budget_exhausted` के साथ रुकता है। वर्कस्पेस की सीमा तय करती है कि कौन से नए रन शुरू हो सकते हैं।
 
-कोई अन्य बड़ा AI एजेंट framework इस capability को अंतर्निहित प्रदान नहीं करता, लिखने के समय public documentation के आधार पर।
+[क्रेडिट और खर्च की सीमाएँ](https://platform.openlegion.ai/docs/guides/money)
 
 ## Compliance और Audit Considerations
 
@@ -163,7 +159,7 @@ OpenLegion **उन environments के लिए designed है जिन्�
 ## CTA
 
 **Default रूप से secure एजेंट्स deploy करें।**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai)
+[अपने प्रोडक्ट में एजेंट जोड़ें](/platform) | [Docs पढ़ें](https://docs.openlegion.ai)
 
 ---
 
@@ -185,7 +181,7 @@ AI एजेंट सुरक्षा controls का set है जो स�
 
 ### AI एजेंट्स को बजट / cost controls क्यों चाहिए?
 
-स्वायत्त एजेंट्स recursive loops में प्रवेश कर सकते हैं, अत्यधिक API calls कर सकते हैं, या जितना आवश्यक है उससे कहीं अधिक resources consume करने के लिए manipulated हो सकते हैं। बजट controls के बिना, एक single runaway एजेंट minutes में सैकड़ों dollars tokens में drain कर सकता है। Multi-agent systems में यह compounds करता है — प्रत्येक एजेंट risk को गुणा करता है। OpenLegion हर एजेंट के लिए प्लेटफ़ॉर्म क्रेडिट का बजट तय करने देता है और सीमा पर पहुँचने पर एजेंट को रोक देता है।
+स्वायत्त एजेंट्स recursive loops में प्रवेश कर सकते हैं, अत्यधिक API calls कर सकते हैं, या जितना आवश्यक है उससे कहीं अधिक resources consume करने के लिए manipulated हो सकते हैं। बजट controls के बिना, एक single runaway एजेंट minutes में सैकड़ों dollars tokens में drain कर सकता है। Multi-agent systems में यह compounds करता है — प्रत्येक एजेंट risk को गुणा करता है। उदाहरण के लिए, अगर दो रन में से हर एक का बजट दस क्रेडिट है, तो दोनों को एक साथ शुरू करने के लिए कम से कम बीस क्रेडिट उपलब्ध होने चाहिए।
 
 ### क्या secure AI एजेंट्स BYO keys के साथ संभव हैं?
 

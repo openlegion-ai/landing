@@ -97,7 +97,7 @@ OpenLegion организует работу как цели → задачи �
 ## CTA
 
 **Мультиагентная координация с архитектурными гарантиями безопасности.**
-[Начать](https://app.openlegion.ai) | [Читать документацию](https://docs.openlegion.ai) | [Посмотреть платформу](/learn/ai-agent-platform)
+[Встроить агентов в свой продукт](/platform) | [Читать документацию](https://docs.openlegion.ai) | [Посмотреть платформу](/learn/ai-agent-platform)
 
 ---
 

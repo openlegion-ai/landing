@@ -116,8 +116,8 @@
   display: grid;
   place-items: center;
   min-inline-size: 0;
-  aspect-ratio: 1.5;
-  padding: clamp(.7rem, 2vw, 1.5rem);
+  aspect-ratio: 1.17;
+  padding: clamp(.65rem, 1.2vw, 1rem);
   border: 1px solid #353741;
   border-radius: var(--r);
   background: #08090c;
@@ -163,7 +163,8 @@
     hyphens: auto;
   }
   .choice svg { display: none; }
-  .capture { aspect-ratio: 1.17; padding: .5rem; }
+  .capture { padding: .5rem; }
+  .example[data-example="research"] .capture { aspect-ratio: 724 / 918; padding: 0; }
 }
 
 @media (forced-colors: active) {

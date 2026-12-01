@@ -344,7 +344,7 @@ Agent testing is the discipline that separates agent products from agent demos. 
 | Benchmark (AgentBench/WebArena) | Framework capability baseline, regression across model upgrades | Yes | Highest |
 | Validator stage (CI gate) | Schema violations, quality thresholds, structural errors pre-production | Optional | Medium |
 
-[Start building on OpenLegion](https://app.openlegion.ai) — ship agents with built-in validator stages, receipt-native audit trails for test replay, and vault-held credentials that structurally eliminate the credential exfiltration surface before your first adversarial test even runs.
+[Embed agents in your product](/platform) — ship agents with built-in validator stages, receipt-native audit trails for test replay, and vault-held credentials that structurally eliminate the credential exfiltration surface before your first adversarial test even runs.
 
 <!-- SCHEMA: FAQPage -->
 

@@ -158,7 +158,7 @@ Mixture-of-Agents（MoA），來自Together AI的Wang等人（arXiv 2024年6月�
 | **獨立上下文的獨立Critic模型** | 原生智能體隔離 | 手動設定 | 手動設定 | 手動設定 | 手動設定 |
 | **每工作者的政策引擎工具權限執行** | 基礎設施強制 | 開發者慣例 | 開發者慣例 | 開發者慣例 | 開發者慣例 |
 
-[在OpenLegion上開始構建](https://app.openlegion.ai)
+[將 AI 代理嵌入自家產品](/platform)
 
 <!-- SCHEMA: FAQPage -->
 

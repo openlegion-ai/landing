@@ -111,7 +111,7 @@ OpenLegion在推出時不提供任何瀏覽器自動化，而智能體所寫的�
 ## 在OpenLegion上開始使用安全的智能體動作
 
 **以金庫保管的憑證、每項任務一次沙箱執行，以及行動前的核可來運行智能體。**
-[開始使用](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai) | [檢視平台](/learn/ai-agent-platform)
+[將 AI 代理嵌入自家產品](/platform) | [閱讀文件](https://docs.openlegion.ai) | [檢視平台](/learn/ai-agent-platform)
 
 ---
 

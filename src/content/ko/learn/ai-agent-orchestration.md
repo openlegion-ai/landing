@@ -140,7 +140,7 @@ PM: 작은 크레딧 예산 (대부분 계획, 낮은 토큰 사용). Engineer: 
 ## CTA
 
 **안전한 에이전트 팀을 오케스트레이션할 준비가 되셨습니까?**
-[지금 시작하기](https://app.openlegion.ai) | [문서 보기](https://docs.openlegion.ai)
+[내 제품에 에이전트 통합하기](/platform) | [문서 보기](https://docs.openlegion.ai)
 
 ---
 

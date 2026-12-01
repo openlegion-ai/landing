@@ -105,7 +105,7 @@ Deine Kunden bleiben in deiner App. Dein Agent ruft deine Funktionen auf. OpenLe
 
 **Codeausführung** OpenLegion führt Code in einer temporären Sandbox aus. Websuchen und Seitenabrufe laufen außerhalb dieser Sandbox auf den Servern von OpenLegion.
 
-**Ein Limit pro Kunde, das deine Pläne abbildet** Gib jedem Workspace ein Monats- und ein Tageslimit, hart oder weich, erneuert an dem Tag, an dem der Plan deines Kunden sich erneuert. Neue Workspaces übernehmen das Standardlimit deiner Vorlage.
+**Ein Limit pro Kunde, das deine Pläne abbildet** Das Monatslimit eines Workspace lässt sich am Abrechnungstag des Kunden ausrichten. Ein optionales Tageslimit gilt pro UTC-Tag. Neue Workspaces übernehmen die Limits der Vorlage.
 
 Mit einer Einladung zu OpenLegion App öffnen Sie einen Arbeitsbereich mit einem Assistenten. Um dem Assistenten eine Aufgabe zu senden, benötigen Sie einen aktiven App-Tarif. Bei Bedarf fügen Sie selbst einen spezialisierten Agenten hinzu und legen seine Rolle fest.
 
@@ -116,7 +116,7 @@ Technische Details finden Sie auf der Seite zur [KI-Agenten-Orchestrierung](/lea
 ## CTA
 
 **Bereit, den Unterschied zu sehen?**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai)
+[Agenten in dein Produkt einbinden](/platform) | [Dokumentation lesen](https://docs.openlegion.ai)
 
 ---
 

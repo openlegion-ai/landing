@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllContentEntries, getContentLastUpdated } from "@/lib/markdown";
 import { normalizeDate } from "@/lib/content-page-helpers";
-import { PRODUCT_COPY_UPDATED } from "@/lib/seo";
+import { POLICY_UPDATED, PRODUCT_COPY_UPDATED } from "@/lib/seo";
 import { SUPPORTED_LOCALES } from "@/lib/constants";
 
 const BASE = "https://www.openlegion.ai";
@@ -100,10 +100,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Product and machine-readable copy can change independently of the article corpus.
   const productMod = new Date(PRODUCT_COPY_UPDATED);
   const derivativeMod = navMod > productMod ? navMod : productMod;
-  const updatedProductPaths = new Set(["/", "/app", "/platform", "/pricing", "/faq", "/security"]);
-  const navEntries = NAV_PAGES.flatMap(({ path, changeFrequency, priority }) =>
-    perLanguage(alternatesForNavPath(path), { changeFrequency, priority }, () => updatedProductPaths.has(path) ? productMod : navMod),
-  );
+  const navEntries = NAV_PAGES.flatMap(({ path, changeFrequency, priority }) => {
+    const lastUpdated = path === "/terms" || path === "/privacy" ? new Date(POLICY_UPDATED[path])
+      : path === "/learn" ? navMod : productMod;
+    return perLanguage(alternatesForNavPath(path), { changeFrequency, priority }, () => lastUpdated);
+  });
 
   const contentEntries = entries.flatMap((entry) => {
     const isHub = entry.slug === "/comparison";

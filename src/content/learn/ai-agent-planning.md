@@ -199,7 +199,7 @@ For the architectural context that determines which planning pattern fits your a
 ## Get Started
 
 **Deploy planning-capable agents with built-in pre-execution inspection and HITL approval gates.**
-[Start Building on OpenLegion](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai) | [Explore Agentic Workflows](/learn/agentic-workflows)
+[Embed agents in your product](/platform) | [Read the Docs](https://docs.openlegion.ai) | [Explore Agentic Workflows](/learn/agentic-workflows)
 
 ---
 

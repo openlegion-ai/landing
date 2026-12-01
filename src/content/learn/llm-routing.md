@@ -285,6 +285,6 @@ LLM routing is a cost optimization technique: it works when the cheaper model pr
 
 The structural routing pattern — per-agent model assignment in committed configuration, zero classifier overhead, zero adversarial attack surface — captures role-based complexity savings without dynamic routing's operational overhead. A reasoning agent assigned Claude 3.7 Sonnet and a routing agent assigned GPT-4o-mini is LLM routing without a classifier.
 
-[Start building on OpenLegion](https://app.openlegion.ai) — a model preset per agent, vault-held credentials injected outside the model, per-agent budget enforcement.
+[Embed agents in your product](/platform) — a model preset per agent, vault-held credentials injected outside the model, per-agent budget enforcement.
 
 For the proxy/authentication layer that complements routing — API key consolidation, rate limiting, and request logging — see [LLM gateway authentication, rate limiting, and spend enforcement](/learn/llm-gateway).

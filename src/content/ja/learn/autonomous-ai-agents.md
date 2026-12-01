@@ -146,7 +146,7 @@ L3は達成可能ですが追加作業が必要です。OpenLegionは、L2エー
 ## 始める
 
 **構造的安全ゲート、ポリシーエンジンの監督、60秒以内のキルスイッチを備えたL2自律エージェントをデプロイする。**
-[OpenLegionで始める](https://app.openlegion.ai) | [ドキュメントを読む](https://docs.openlegion.ai) | [AIエージェントとは？](/learn/what-is-an-ai-agent)
+[自社製品にエージェントを組み込む](/platform) | [ドキュメントを読む](https://docs.openlegion.ai) | [AIエージェントとは？](/learn/what-is-an-ai-agent)
 
 ---
 

@@ -13,11 +13,19 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import { getArticleProductNote, resolveV1ManualLinks } from "../src/lib/article-product-context.mjs";
 
 const ROOT = process.cwd();
 const CONTENT_DIR = path.join(ROOT, "src", "content");
 const PUBLIC_DIR = path.join(ROOT, "public");
 const BASE_URL = "https://www.openlegion.ai";
+const messages = JSON.parse(fs.readFileSync(path.join(ROOT, "messages", "en.json"), "utf8"));
+function formatArticleProductNote(key) {
+  return messages.contentPage[key].replace(
+    /<(app|platform|security|pricing)>(.*?)<\/\1>/g,
+    (_, page, label) => `[${label}](${BASE_URL}/en/${page})`,
+  );
+}
 
 // Mirror of SUPPORTED_LOCALES from src/lib/constants.ts (en excluded — it's
 // the canonical, all other entries indicate locale-prefixed translation dirs).
@@ -68,7 +76,7 @@ OpenLegion Platform checks each proposed tool call against the template policy. 
 - [AI agent security guide covering prompt injection, credential leakage and runaway spend](https://www.openlegion.ai/en/learn/ai-agent-security)
 
 ## Previous-generation engine
-Some articles describe OpenLegion V1, an archived Python runtime with one Docker container per agent, a shared blackboard and self-hosting. Its source is available under the PolyForm Perimeter License 1.0.1 at https://github.com/openlegion-ai/openlegion. Its historical documentation is at https://docs.openlegion.ai. The current App and Platform are hosted.
+Some articles describe OpenLegion V1, an archived Python runtime with one Docker container per agent, a shared blackboard and self-hosting. Its source is available under the PolyForm Perimeter License 1.0.1 at https://github.com/openlegion-ai/openlegion. The archived manual is linked from https://docs.openlegion.ai/previous-system. The current App and Platform are hosted.
 `;
 
 // ── Discovery (mirrors src/lib/markdown.ts) ─────────────────────────────────
@@ -114,7 +122,7 @@ function discover() {
     .map((relPath) => {
       const filePath = path.join(CONTENT_DIR, relPath);
       const raw = fs.readFileSync(filePath, "utf-8");
-      const { data, content } = matter(raw);
+      const { data, content } = matter(resolveV1ManualLinks(raw));
       const slug = relPathToSlug(relPath);
       return {
         slug,
@@ -157,7 +165,10 @@ function buildLlmsTxt(entries) {
 
   // Use /en-prefixed URLs so AI crawlers fetch canonicals directly without
   // following the next-intl 308 redirect from `/foo` → `/en/foo`.
-  const fmt = (e) => `- ${e.frontmatter.title}: ${BASE_URL}/en${e.slug}`;
+  const fmt = (e) => {
+    const history = getArticleProductNote(e.slug, "en") ? " (historical product examples)" : "";
+    return `- ${e.frontmatter.title}${history}: ${BASE_URL}/en${e.slug}`;
+  };
 
   const sections = [
     PREAMBLE,
@@ -170,7 +181,7 @@ function buildLlmsTxt(entries) {
     "- Security: https://www.openlegion.ai/en/security",
     "- FAQ: https://www.openlegion.ai/en/faq",
     "- Previous-generation engine (archived, source-available): https://github.com/openlegion-ai/openlegion",
-    "- Previous-generation engine documentation (archived): https://docs.openlegion.ai",
+    "- Previous-generation engine documentation: https://docs.openlegion.ai/previous-system",
     ...hubs.map(fmt),
     "",
     "### Learn",
@@ -196,14 +207,8 @@ function buildLlmsFullTxt(entries) {
   const fmtBody = (e) => {
     const url = `${BASE_URL}/en${e.slug}`;
     const meta = `<!-- ${url} | last_updated: ${e.frontmatter.last_updated ?? "unknown"} -->`;
-    // These two November comparisons retain descriptions from the earlier runtime.
-    const updated = String(e.frontmatter.last_updated ?? "");
-    const retainedNovemberCopy = updated.startsWith("2026-11")
-      && ["/comparison/flowise", "/comparison/litellm"].includes(e.slug);
-    const historical = retainedNovemberCopy || (updated && updated < "2026-11");
-    const context = historical
-      ? `**Historical editorial snapshot (${updated}).** OpenLegion product descriptions here are archived. Current hosted execution boundaries, access rules and spending limits are documented in the product overview above and at ${BASE_URL}/en/security.\n\n`
-      : "";
+    const key = getArticleProductNote(e.slug, "en");
+    const context = key ? `> ${formatArticleProductNote(key)}\n\n` : "";
     return `${meta}\n\n${context}${e.content.trim()}\n`;
   };
 

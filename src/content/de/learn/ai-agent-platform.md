@@ -37,7 +37,7 @@ Deine Kunden bleiben in deiner App. Dein Agent ruft deine Funktionen auf. OpenLe
 - **Plattform, nicht Framework** — OpenLegion verwaltet Läufe, Credentials, Budgets und Freigaben. Sie verwalten Agentenlogik.
 - **Credentials im Vault** — Credentials werden außerhalb des Modells injiziert, das immer nur ein Handle hält. Agenten sehen nie rohe Keys.
 - **Codeausführung** OpenLegion führt Code in einer temporären Sandbox aus. Websuchen und Seitenabrufe laufen außerhalb dieser Sandbox auf den Servern von OpenLegion.
-- **Ein Limit pro Kunde, das deine Pläne abbildet** Gib jedem Workspace ein Monats- und ein Tageslimit, hart oder weich, erneuert an dem Tag, an dem der Plan deines Kunden sich erneuert. Neue Workspaces übernehmen das Standardlimit deiner Vorlage.
+- **Ein Limit pro Kunde, das deine Pläne abbildet** Das Monatslimit eines Workspace lässt sich am Abrechnungstag des Kunden ausrichten. Ein optionales Tageslimit gilt pro UTC-Tag. Neue Workspaces übernehmen die Limits der Vorlage.
 - **Modell-Presets** Die App bietet die Modi Fast und Thorough.
 - Bei Bedarf fügen Sie selbst einen spezialisierten Agenten hinzu und legen seine Rolle fest.
 - **Integriertes Tool-Set** Die Vorlage des Arbeitsbereichs bestimmt, welche Werkzeuge der Agent verwenden darf.

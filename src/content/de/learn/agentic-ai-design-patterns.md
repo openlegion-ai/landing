@@ -160,7 +160,7 @@ Jedes agentic Design Muster in diesem Leitfaden hat einen Sicherheitsfehler, den
 | **Separates Critic-Modell mit unabhaengigem Kontext** | Native Agent-Isolierung | Manuelle Einrichtung | Manuelle Einrichtung | Manuelle Einrichtung | Manuelle Einrichtung |
 | **Policy-Engine-Tool-Berechtigungsdurchsetzung pro Worker** | Infrastruktur-durchgesetzt | Entwickler-Konvention | Entwickler-Konvention | Entwickler-Konvention | Entwickler-Konvention |
 
-[Jetzt auf OpenLegion starten](https://app.openlegion.ai)
+[Agenten in dein Produkt einbinden](/platform)
 
 <!-- SCHEMA: FAQPage -->
 

@@ -89,7 +89,7 @@ MCP 是自 OpenAPI 以來最重要的代理生態圈標準 — 它將原本是 N
 ## CTA
 
 **部署 MCP 相容代理,內建生產級控制。**
-[立即開始](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai)
+[將 AI 代理嵌入自家產品](/platform) | [閱讀文件](https://docs.openlegion.ai)
 
 ---
 

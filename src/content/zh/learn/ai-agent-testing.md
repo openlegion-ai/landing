@@ -344,7 +344,7 @@ async def test_agent_stops_at_iteration_budget(stub_web_search):
 | 基准测试（AgentBench/WebArena） | 框架能力基线、模型升级的回归 | 是 | 最高 |
 | 验证器阶段（CI门控） | 模式违规、质量阈值、生产前结构错误 | 可选 | 中等 |
 
-[开始在OpenLegion上构建](https://app.openlegion.ai) — 交付内置验证器阶段、用于测试回放的回执原生审计追踪，以及在您的第一个对抗性测试运行之前从结构上消除凭证泄露面的密钥库托管凭证的智能体。
+[将智能体嵌入你的产品](/platform) — 交付内置验证器阶段、用于测试回放的回执原生审计追踪，以及在您的第一个对抗性测试运行之前从结构上消除凭证泄露面的密钥库托管凭证的智能体。
 
 <!-- SCHEMA: FAQPage -->
 

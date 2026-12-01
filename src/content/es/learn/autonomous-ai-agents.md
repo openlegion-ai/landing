@@ -146,7 +146,7 @@ Para el marco de gobernanza que cubre la política de agentes autónomos en una 
 ## Empezar
 
 **Desplegar agentes autónomos L2 con puertas de seguridad estructurales, supervisión del motor de políticas y kill switch en menos de 60 segundos.**
-[Empezar con OpenLegion](https://app.openlegion.ai) | [Leer la documentación](https://docs.openlegion.ai) | [¿Qué es un agente IA?](/learn/what-is-an-ai-agent)
+[Integrar agentes en tu producto](/platform) | [Leer la documentación](https://docs.openlegion.ai) | [¿Qué es un agente IA?](/learn/what-is-an-ai-agent)
 
 ---
 

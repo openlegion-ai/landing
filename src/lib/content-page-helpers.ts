@@ -4,7 +4,8 @@ import { SITE_URL } from "@/lib/seo";
 
 const BASE_URL = SITE_URL;
 
-export function normalizeDate(dateStr: string): string {
+export function normalizeDate(dateStr: string | Date): string {
+  if (dateStr instanceof Date) return dateStr.toISOString().slice(0, 10);
   if (/^\d{4}-\d{2}$/.test(dateStr)) return `${dateStr}-01`;
   return dateStr;
 }
@@ -46,9 +47,7 @@ export function resolvePageType(
  * (GSUB lookup type 5, substFormat 3) that Satori's default fallback font
  * does not implement.
  *
- * Other locales' pages still emit a translated `og:title` and
- * `og:description` — social platforms overlay that text on the (English)
- * card image, so the visible share language is still correct.
+ * The other locales use a language-neutral brand image with localized social metadata.
  */
 export const OG_RENDERABLE_LOCALES = new Set([
   "en",
@@ -58,20 +57,13 @@ export const OG_RENDERABLE_LOCALES = new Set([
   "pt",
 ]);
 
-/** Clamp a requested locale to one whose script the OG renderer supports. */
-export function ogLocaleFor(locale: string): string {
-  return OG_RENDERABLE_LOCALES.has(locale) ? locale : "en";
-}
+export const BRAND_SHARE_IMAGE = "/product-share.png";
 
-/** Use a brand card when the bundled image font cannot render the page's writing system. */
-export function productSharePath(locale: string, product: "home" | "app" | "platform"): string {
-  return OG_RENDERABLE_LOCALES.has(locale) ? `/og/${locale}/${product}.png` : "/product-share.png";
-}
-
-/** OG image path for a given content slug under a locale (locale-clamped). */
+/** Choose an image whose lettering can be rendered in the visitor's language. */
 export function ogImagePath(slug: string, locale: string = "en"): string {
-  const slugForOg = slug.replace(/^\//, "").replace(/\//g, "-");
-  return `/og/${ogLocaleFor(locale)}/${slugForOg}.png`;
+  if (!OG_RENDERABLE_LOCALES.has(locale)) return BRAND_SHARE_IMAGE;
+  const key = slug.replace(/^\//, "").replace(/\//g, "-");
+  return `/og/${locale}/${key}.png`;
 }
 
 export function buildMetadata(frontmatter: ContentFrontmatter): Metadata {

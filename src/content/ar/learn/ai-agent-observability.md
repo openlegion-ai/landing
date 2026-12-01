@@ -101,7 +101,7 @@ Datadog، Honeycomb، New Relic — بُنيت كل أداة APM تقليدية 
 ## دعوة لاتخاذ إجراء
 
 **وكلاء الإنتاج يحتاجون إلى رصد إنتاجي — مدمج، لا مُركَّب.**
-[ابدأ الآن](https://app.openlegion.ai) | [اقرأ التوثيق](https://docs.openlegion.ai)
+[ادمج وكلاء في منتجك](/platform) | [اقرأ التوثيق](https://docs.openlegion.ai)
 
 ---
 

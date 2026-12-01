@@ -333,7 +333,7 @@ OpenLegion's structural guardrail primitives — all enforced by one policy engi
 | **Guardrail trigger audit log (raw content + sanitized diff, WORM)** | Native | Not available | CloudWatch | Not built-in | Not built-in |
 | **Credential vault (no credentials in context — CVE-2024-5184 mitigated)** | Handle resolved outside the model | Not available | IAM roles | Not available | Not built-in |
 
-[Start building on OpenLegion](https://app.openlegion.ai) — structural guardrails enforced by one policy engine, not in system prompts.
+[Embed agents in your product](/platform) — structural guardrails enforced by one policy engine, not in system prompts.
 
 <!-- SCHEMA: FAQPage -->
 

@@ -8,7 +8,7 @@ import styles from "./team-work.module.css";
 const examples = [
   {
     id: "research", label: "teamWork.researchFile", icon: FileText,
-    image: "research-chat.webp", width: 780, height: 674,
+    image: "research-preview.webp", width: 724, height: 918,
   },
   {
     id: "schedule", label: "home.demo.scheduled", icon: CalendarClock,
@@ -24,7 +24,6 @@ export function TeamWork() {
   const t = useTranslations();
   const app = useTranslations("teamApp");
   const locale = useLocale();
-  const chatAlt = `${t("entry.prompt")} ${t("entry.delivered")} · notes.md`;
 
   return (
     <section id="use-cases" aria-labelledby="app-proof-label" className={styles.section}>
@@ -60,7 +59,7 @@ export function TeamWork() {
             </div>
             <div className={styles.capture}>
               <Image src={`/team-app/${image}`} width={width} height={height}
-                alt={id === "research" ? chatAlt : app(`${id}Alt`)} unoptimized className={styles.image} />
+                alt={app(`${id}Alt`)} unoptimized className={styles.image} />
             </div>
           </article>
         ))}

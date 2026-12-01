@@ -356,7 +356,7 @@ def build_forensic_timeline(
 ## เริ่มต้น
 
 **ใช้งาน AI Agents ด้วยเส้นทางการตรวจสอบแบบ append-only ที่ฝังอยู่ บันทึกที่มีโครงสร้าง OTLP และความไม่เปลี่ยนแปลงของ S3 Object Lock**
-[เริ่มสร้างบน OpenLegion](https://app.openlegion.ai) | [อ่านเอกสาร](https://docs.openlegion.ai) | [สำรวจความปลอดภัย AI Agent](/learn/ai-agent-security)
+[ฝังเอเจนต์ในแอปของคุณ](/platform) | [อ่านเอกสาร](https://docs.openlegion.ai) | [สำรวจความปลอดภัย AI Agent](/learn/ai-agent-security)
 
 ---
 

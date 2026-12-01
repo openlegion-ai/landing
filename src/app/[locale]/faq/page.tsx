@@ -8,7 +8,7 @@ import { IconArrow } from "@/components/site/icons";
 import { AppDemoAction, HOME_FAQ_KEYS } from "@/components/home/sections";
 import { DEMO_URL, WAITLIST_URL } from "@/lib/constants";
 import { navPageAlternates, OG_LOCALE_MAP, SITE_URL } from "@/lib/seo";
-import { ogLocaleFor } from "@/lib/content-page-helpers";
+import { ogImagePath } from "@/lib/content-page-helpers";
 
 type PageProps = { params: Promise<{ locale: string }> };
 
@@ -28,12 +28,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       siteName: "OpenLegion",
       url: `${SITE_URL}/${locale}/faq`,
       locale: OG_LOCALE_MAP[locale] || "en_US",
-      images: [{ url: `/og/${ogLocaleFor(locale)}/faq.png`, width: 1200, height: 630, alt: t("faqTitle") }],
+      images: [{ url: ogImagePath("/faq", locale), width: 1200, height: 630, alt: t("faqTitle") }],
     },
     twitter: {
       card: "summary_large_image",
       site: "@openlegion",
-      images: [`/og/${ogLocaleFor(locale)}/faq.png`],
+      images: [ogImagePath("/faq", locale)],
       title: t("faqTitle"),
       description: t("faqDescription"),
     },

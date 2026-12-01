@@ -177,7 +177,7 @@ OpenLegion 从架构上解决了三个属性：硬步骤预算（编排器强制
 ## CTA
 
 **用硬性停止条件构建智能体工作流，而非寄希望于停止。**
-[开始使用](https://app.openlegion.ai) | [文档](https://docs.openlegion.ai) | [学习：AI 智能体编排](/learn/ai-agent-orchestration)
+[将智能体嵌入你的产品](/platform) | [文档](https://docs.openlegion.ai) | [学习：AI 智能体编排](/learn/ai-agent-orchestration)
 
 ---
 

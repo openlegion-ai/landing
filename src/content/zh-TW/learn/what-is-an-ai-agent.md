@@ -104,7 +104,7 @@ AI 代理取用同一個模型,並將它接上兩樣先前所沒有的東西:工
 ## CTA
 
 **準備好運行真正的代理,而不只是 Demo 了嗎?**
-[立即開始](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai) | [比較框架](/comparison)
+[認識 AI 團隊](/app) | [閱讀文件](https://docs.openlegion.ai) | [比較框架](/comparison)
 
 ---
 

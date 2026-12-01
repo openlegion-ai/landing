@@ -105,7 +105,7 @@ By 2026 the abstract question, "what is an AI agent," is mostly settled. The que
 ## CTA
 
 **Ready to run real agents, not just demos?**
-[Get Started](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai) | [Compare frameworks](/comparison)
+[Explore AI teams](/app) | [Read the Docs](https://docs.openlegion.ai) | [Compare frameworks](/comparison)
 
 ---
 

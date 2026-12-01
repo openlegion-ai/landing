@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import { resolveV1ManualLinks } from "./article-product-context.mjs";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
@@ -170,7 +171,7 @@ export async function getContentPage(slug: string, locale?: string): Promise<Con
 
   const filePath = resolveContentPath(entry, locale);
   const raw = fs.readFileSync(filePath, "utf-8");
-  const { data, content } = matter(raw);
+  const { data, content } = matter(resolveV1ManualLinks(raw));
   // Translation files may legitimately omit the slug; pull it from the canonical entry.
   const frontmatter = { ...entry.frontmatter, ...(data as ContentFrontmatter), slug: entry.slug };
 
@@ -192,14 +193,7 @@ export function getContentEntry(slug: string): ContentEntry | undefined {
  */
 export function getContentLastUpdated(slug: string, locale: string): unknown {
   const entry = CONTENT_MAP.get(slug);
-  if (!entry) return undefined;
-  if (locale === "en" || !entry.availableLocales.includes(locale)) return entry.frontmatter.last_updated;
-  try {
-    const { data } = matter(fs.readFileSync(resolveContentPath(entry, locale), "utf-8"));
-    return (data as Partial<ContentFrontmatter>).last_updated ?? entry.frontmatter.last_updated;
-  } catch {
-    return entry.frontmatter.last_updated;
-  }
+  return entry && getArticleListing(entry, locale).last_updated;
 }
 
 /**
@@ -243,7 +237,9 @@ const LOCALE_SET = new Set<string>(SUPPORTED_LOCALES);
  * segment has a file extension such as `/llms.txt` or `/sitemap.xml`).
  */
 export function localizeHref(href: string, locale: string): string {
-  if (!href.startsWith("/") || href.startsWith("//") || href.startsWith("/#")) return href;
+  // Older article calls to action link to the bare brand domain. Keep readers in their language.
+  if (/^https?:\/\/(?:www\.)?openlegion\.ai\/?$/i.test(href)) return `/${locale}`;
+  if (!href.startsWith("/") || href.startsWith("//")) return href;
   const pathPart = href.split(/[?#]/)[0];
   const first = pathPart.split("/")[1] ?? "";
   if (LOCALE_SET.has(first)) return href;
@@ -316,53 +312,31 @@ export function getRootContentEntries(): ContentEntry[] {
   });
 }
 
-// ── Locale-aware title lookup ───────────────────────────────────────────────
-//
-// RelatedPages and other locale-aware UI surfaces need each page's title in
-// the current locale, not the canonical English. Parsing every translation
-// file's full markdown body on every render is wasteful — instead we
-// pre-build a Map<slug, Map<locale, title>> at module load by reading only
-// the YAML frontmatter of every locale file.
-//
-// Cost: ~338 small YAML parses on cold start (~50–100ms). Subsequent lookups
-// are O(1) and don't touch disk.
+type ArticleListing = Pick<ContentFrontmatter, "title" | "description" | "last_updated">;
 
-const TITLE_MAP: Map<string, Map<string, string>> = (() => {
-  const map = new Map<string, Map<string, string>>();
-  if (!fs.existsSync(CONTENT_DIR)) return map;
-  for (const entry of CONTENT_MAP.values()) {
-    const inner = new Map<string, string>();
-    // Canonical English title
-    inner.set("en", entry.frontmatter.title);
-    // Every locale that has a translation
-    for (const locale of entry.availableLocales) {
-      const filePath = path.join(CONTENT_DIR, locale, entry.relPath);
-      try {
-        const raw = fs.readFileSync(filePath, "utf-8");
-        const { data } = matter(raw);
-        const fm = data as Partial<ContentFrontmatter>;
-        if (typeof fm.title === "string" && fm.title.length > 0) {
-          inner.set(locale, fm.title);
-        }
-      } catch {
-        // Missing/unreadable translation — fall through to English fallback below.
-      }
-    }
-    map.set(entry.slug, inner);
+// The directories, related links, share cards and sitemap read the same translated frontmatter.
+const translatedListings = new Map<string, Map<string, ArticleListing>>();
+for (const entry of CONTENT_MAP.values()) {
+  const locales = new Map<string, ArticleListing>();
+  for (const locale of entry.availableLocales) {
+    const raw = fs.readFileSync(resolveContentPath(entry, locale), "utf-8");
+    const { data } = matter(raw);
+    locales.set(locale, {
+      title: data.title || entry.frontmatter.title,
+      description: data.description || entry.frontmatter.description,
+      last_updated: data.last_updated ?? entry.frontmatter.last_updated,
+    });
   }
-  return map;
-})();
+  translatedListings.set(entry.slug, locales);
+}
 
-/**
- * Locale-aware page title. Returns the translation when one exists for the
- * given locale, otherwise falls back to the canonical English title. Used by
- * RelatedPages and other UI surfaces that need to render link labels in the
- * visitor's language.
- */
+export function getArticleListing(entry: ContentEntry, locale: string): ArticleListing {
+  return translatedListings.get(entry.slug)?.get(locale) ?? entry.frontmatter;
+}
+
 export function getContentTitle(slug: string, locale: string): string | undefined {
-  const inner = TITLE_MAP.get(slug);
-  if (!inner) return undefined;
-  return inner.get(locale) ?? inner.get("en");
+  const entry = CONTENT_MAP.get(slug);
+  return entry && getArticleListing(entry, locale).title;
 }
 
 // ── FAQ extraction (for JSON-LD) ────────────────────────────────────────────
@@ -477,7 +451,7 @@ async function renderMarkdown(content: string, locale: string): Promise<string> 
 
   html = html.replace(
     /<table>/g,
-    '<figure class="table-wrapper"><div class="table-scroll"><table>'
+    '<figure class="table-wrapper"><div class="table-scroll" tabindex="0"><table>'
   );
   html = html.replace(/<\/table>/g, "</table></div></figure>");
 

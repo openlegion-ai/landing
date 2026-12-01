@@ -334,7 +334,7 @@ async def test_agent_stops_at_iteration_budget(stub_web_search):
 | 基準測試（AgentBench/WebArena） | 框架能力基線、模型升級的回歸 | 是 | 最高 |
 | 驗證器階段（CI閘控） | 模式違規、品質閾值、生產前結構錯誤 | 可選 | 中等 |
 
-[開始在OpenLegion上建構](https://app.openlegion.ai) — 交付內建驗證器階段、用於測試回放的收據原生稽核追蹤，以及在您的第一個對抗性測試執行之前從結構上消除憑證洩露面的金庫保管憑證的智能體。
+[將 AI 代理嵌入自家產品](/platform) — 交付內建驗證器階段、用於測試回放的收據原生稽核追蹤，以及在您的第一個對抗性測試執行之前從結構上消除憑證洩露面的金庫保管憑證的智能體。
 
 <!-- SCHEMA: FAQPage -->
 

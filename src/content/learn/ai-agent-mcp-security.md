@@ -320,4 +320,4 @@ Infrastructure-layer controls are the only defenses that hold under adversarial 
 
 For the general AI agent threat model that complements MCP-specific hardening, see [AI agent security and threat model](/learn/ai-agent-security). For the container isolation primitives that implement execution context separation, see [AI agent sandboxing](/learn/ai-agent-sandboxing).
 
-[Harden your tool deployment with owner-approved grants, integrity verification, and per-task sandboxing on OpenLegion →](https://app.openlegion.ai)
+[Embed agents in your product](/platform)

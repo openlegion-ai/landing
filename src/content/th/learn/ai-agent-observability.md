@@ -101,7 +101,7 @@ Agent observability คือ APM ใหม่ — และระบบนิ�
 ## CTA
 
 **เอเจนต์โปรดักชันต้องการ observability ระดับโปรดักชัน — ในตัว ไม่ใช่ต่อเสริม**
-[เริ่มต้นใช้งาน](https://app.openlegion.ai) | [อ่านเอกสาร](https://docs.openlegion.ai)
+[ฝังเอเจนต์ในแอปของคุณ](/platform) | [อ่านเอกสาร](https://docs.openlegion.ai)
 
 ---
 

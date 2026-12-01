@@ -158,7 +158,7 @@ Cada padrao de design agentico neste guia tem um modo de falha de seguranca que 
 | **Modelo Critico separado com contexto independente** | Isolamento de agente nativo | Configuracao manual | Configuracao manual | Configuracao manual | Configuracao manual |
 | **Aplicacao de permissoes de ferramentas por Worker no motor de politicas** | Imposto por infraestrutura | Convencao de desenvolvedor | Convencao de desenvolvedor | Convencao de desenvolvedor | Convencao de desenvolvedor |
 
-[Comece a construir na OpenLegion](https://app.openlegion.ai)
+[Integrar agentes ao seu produto](/platform)
 
 <!-- SCHEMA: FAQPage -->
 

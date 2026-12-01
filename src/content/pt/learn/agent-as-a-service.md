@@ -208,7 +208,7 @@ Três números concretos:
 | **Registro de auditoria WORM por inquilino (SOC 2 CC6.1)** | Nativo | CloudTrail | Cloud Audit Logs | N/A | Responsabilidade do desenvolvedor |
 | **Definição de agente no git** | Não no git — no app, com cada mudança auditada | Console/API | Console/API | N/A | Responsabilidade do desenvolvedor |
 
-[Comece a construir no OpenLegion](https://app.openlegion.ai) -- implante agentes com isolamento arquitetural de credenciais, orçamentos de créditos por agente aplicados pelo motor de políticas e ACLs por workspace que tornam o acesso entre inquilinos arquiteturalmente impossível.
+[Integrar agentes ao seu produto](/platform) -- implante agentes com isolamento arquitetural de credenciais, orçamentos de créditos por agente aplicados pelo motor de políticas e ACLs por workspace que tornam o acesso entre inquilinos arquiteturalmente impossível.
 
 <!-- SCHEMA: FAQPage -->
 

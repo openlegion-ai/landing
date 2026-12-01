@@ -132,7 +132,7 @@ Para comparaciones de múltiples agentes, vea [OpenLegion vs LangGraph al desple
 ## Comenzar con Claude Opus 4.8 en OpenLegion
 
 **Ejecute modelos de clase Opus en el preset Smartest. Aislado por bóveda, con límite de presupuesto, listo para producción.**
-[Comenzar a construir](https://app.openlegion.ai) | [Leer la documentación](https://docs.openlegion.ai) | [Ver la plataforma](/learn/ai-agent-platform)
+[Integrar agentes en tu producto](/platform) | [Leer la documentación](https://docs.openlegion.ai) | [Ver la plataforma](/learn/ai-agent-platform)
 
 ---
 

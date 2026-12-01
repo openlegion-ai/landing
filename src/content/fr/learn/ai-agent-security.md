@@ -28,7 +28,7 @@ related:
 
 Chaque framework d'agents IA vous donne des outils pour construire des agents. Presque aucun ne vous donne des outils pour les contenir. Lorsqu'un agent peut appeler des API, naviguer sur le web, exécuter du code et accéder à des bases de données, la question de sécurité n'est pas de savoir si quelque chose peut mal tourner — c'est à quoi ressemble le rayon d'impact quand cela arrive.
 
-La **sécurité des agents IA** est la pratique consistant à contraindre les agents autonomes afin qu'un agent compromis, mal configuré ou malveillant ne puisse pas faire fuiter des identifiants, exfiltrer des données, vider des budgets ou escalader des privilèges. OpenLegion traite cela comme une préoccupation architecturale fondamentale, pas un module additionnel. Chaque action est une intention vérifiée par un moteur de politiques unique avant qu'elle n'ait lieu, les identifiants vivent dans un coffre-fort hors du modèle, et chaque agent porte son propre budget — tous activés par défaut.
+La **sécurité des agents IA** est la pratique consistant à contraindre les agents autonomes afin qu'un agent compromis, mal configuré ou malveillant ne puisse pas faire fuiter des identifiants, exfiltrer des données, vider des budgets ou escalader des privilèges. OpenLegion traite cela comme une préoccupation architecturale fondamentale, pas un module additionnel. Chaque action est une intention vérifiée par un moteur de politiques unique avant qu'elle n'ait lieu, les identifiants vivent dans un coffre-fort hors du modèle.
 
 Sur la version hébergée d’OpenLegion Platform, le partenaire peut autoriser un espace de travail à utiliser sa [propre clé de modèle Anthropic ou OpenAI](https://platform.openlegion.ai/docs/guides/model-keys). Le fournisseur facture directement au client les appels au modèle qui produisent les réponses des agents. D’autres ressources, comme l’entretien de la mémoire, peuvent toujours consommer des crédits. Dans OpenLegion App, le forfait Pro permet d’enregistrer la clé dans les paramètres.
 
@@ -71,7 +71,7 @@ Aucun système ne peut garantir une immunité complète à l'injection de prompt
 
 **Quelle fréquence.** Ceci est listé comme OWASP LLM10:2025 (consommation non bornée). La plupart des systèmes de facturation cloud n'arrêtent pas automatiquement les frais lorsque les budgets sont dépassés — les alertes se déclenchent, mais le compteur continue. Les rapports communautaires de CrewAI et LangGraph décrivent des boucles de combustion de jetons qui ont consommé 10 fois les budgets attendus.
 
-**Comment OpenLegion l'atténue.** Budgets par agent avec coupure stricte. Chaque agent de l'équipe a son propre budget, et la plateforme enregistre les crédits consommés à chaque exécution. Lorsque la limite est atteinte, la [couche d'orchestration](/learn/ai-agent-orchestration) arrête cet agent spécifique. Le reste du workflow continue ou se met en pause gracieusement. Il n'y a pas d'« avertissement doux » qui se fait ignorer — la coupure est appliquée au niveau de la plateforme.
+**Comment OpenLegion l'atténue.** Avant de démarrer, chaque exécution réserve la totalité de son budget dans l’espace de travail du client. Si des exécutions en cours retiennent les crédits nécessaires, la suivante peut attendre. Les crédits inutilisés sont libérés à la fin de chaque exécution.
 
 ### Menace 4 : Exfiltration de données
 
@@ -140,15 +140,11 @@ Si un conteneur Docker ne sert qu’à exécuter du code, le processus de l’ag
 
 Les contrôles de coûts ne sont pas juste de la gouvernance financière — ce sont un mécanisme de sécurité. Un agent incontrôlé consommant des jetons illimités est une attaque d'abus de ressources, qu'elle soit déclenchée par une injection de prompt malveillante ou un simple bug dans la boucle de raisonnement de l'agent.
 
-L'application des budgets d'OpenLegion fonctionne au niveau de l'orchestrateur :
+Le plafond mensuel de l’espace de travail peut être aligné sur la date de facturation du client. Le plafond quotidien facultatif s’applique par jour UTC. Les nouveaux espaces héritent des plafonds du modèle.
 
-- Chaque agent a son propre budget configurable, mesuré en crédits
-- L'usage est suivi en temps réel, et la consommation de crédits de chaque tâche est consultable sur la plateforme
-- Lorsqu'un agent atteint sa limite, l'orchestrateur émet une coupure stricte — l'agent est arrêté
-- Le reste du pipeline de workflow continue ou se met en pause gracieusement
-- Les données de coût sont visibles dans le tableau de bord avec des décompositions par agent
+Une exécution qui épuise son propre budget se termine avec le code `run_budget_exhausted`. Le plafond de l’espace de travail détermine quelles exécutions peuvent démarrer.
 
-Aucun autre framework majeur d'agents IA ne fournit cette capacité intégrée, selon la documentation publique au moment de la rédaction.
+[Crédits et plafonds de dépenses](https://platform.openlegion.ai/docs/guides/money)
 
 ## Considérations de conformité et d'audit
 
@@ -164,7 +160,7 @@ OpenLegion est **conçu pour les environnements qui nécessitent** des contrôle
 ## CTA
 
 **Déployez des agents sécurisés par défaut.**
-[Commencer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai)
+[Intégrer des agents à votre produit](/platform) | [Lire la documentation](https://docs.openlegion.ai)
 
 ---
 
@@ -186,7 +182,7 @@ L’isolation peut intervenir à plusieurs niveaux. Des agents qui partagent un 
 
 ### Pourquoi les agents IA ont-ils besoin de contrôles de budget / coûts ?
 
-Les agents autonomes peuvent entrer dans des boucles récursives, faire des appels API excessifs ou être manipulés pour consommer des ressources bien au-delà de ce qui est nécessaire. Sans contrôles de budget, un seul agent incontrôlé peut drainer des centaines de dollars en jetons en minutes. Dans les systèmes multi-agents, cela se compose — chaque agent multiplie le risque. OpenLegion donne à chaque agent son propre budget avec coupure stricte, mesuré en crédits, ce qui limite sa consommation de crédits. Avec une clé de modèle propre à l’espace de travail, le fournisseur facture directement l’inférence au client.
+Les agents autonomes peuvent entrer dans des boucles récursives, faire des appels API excessifs ou être manipulés pour consommer des ressources bien au-delà de ce qui est nécessaire. Sans contrôles de budget, un seul agent incontrôlé peut drainer des centaines de dollars en jetons en minutes. Dans les systèmes multi-agents, cela se compose — chaque agent multiplie le risque. Par exemple, deux exécutions dotées chacune d’un budget de dix crédits ont besoin d’au moins vingt crédits disponibles pour démarrer ensemble. Avec une clé de modèle propre à l’espace de travail, le fournisseur facture directement l’inférence au client.
 
 ### Les agents IA sécurisés sont-ils possibles avec des clés BYO ?
 

@@ -356,7 +356,7 @@ PII स्यूडोनिमाइजेशन पैटर्न कम ज�
 ## शुरू करें
 
 **ऐसे AI एजेंट तैनात करें जहाँ हर tool call, delegation और approval एक receipt के रूप में दर्ज हो जिसे owner पढ़ सके।**
-[OpenLegion पर निर्माण शुरू करें](https://app.openlegion.ai) | [दस्तावेज़ पढ़ें](https://docs.openlegion.ai) | [AI एजेंट सुरक्षा एक्सप्लोर करें](/learn/ai-agent-security)
+[अपने प्रोडक्ट में एजेंट जोड़ें](/platform) | [दस्तावेज़ पढ़ें](https://docs.openlegion.ai) | [AI एजेंट सुरक्षा एक्सप्लोर करें](/learn/ai-agent-security)
 
 ---
 

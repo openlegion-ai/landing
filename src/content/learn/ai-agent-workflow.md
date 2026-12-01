@@ -736,4 +736,4 @@ Use Temporal when workflows are long-running (hours to days), require strict act
 
 Agent workflow security is an architecture decision, not a runtime feature. The choice to validate handoffs between stages, scope credentials per stage, enforce budget gates before each stage runs, and use persistent checkpointing for crash recovery must be made at design time, retrofitting these properties into an existing workflow requires rewriting the handoff interfaces. The four canonical patterns, OpenAI Agents SDK typed handoffs, and LangGraph StateGraph checkpointing give you the vocabulary to make those decisions explicitly.
 
-[Start building on OpenLegion](https://app.openlegion.ai), typed handoffs with injection-pattern guardrails, vault-held per-stage credential scoping, pre-stage budget gates, persistent checkpointing, and human-in-the-loop approval at any workflow stage.
+[Embed agents in your product](/platform), typed handoffs with injection-pattern guardrails, vault-held per-stage credential scoping, pre-stage budget gates, persistent checkpointing, and human-in-the-loop approval at any workflow stage.

@@ -150,7 +150,7 @@ Zum Governance-Rahmen fur autonome Agenten in einer Organisation siehe [KI-Agent
 ## Jetzt starten
 
 **L2-autonome Agenten mit strukturellen Sicherheitsgates, Policy-Engine-Aufsicht und Kill-Switch in unter 60 Sekunden einsetzen.**
-[Mit OpenLegion starten](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai) | [Was ist ein KI-Agent?](/learn/what-is-an-ai-agent)
+[Agenten in dein Produkt einbinden](/platform) | [Dokumentation lesen](https://docs.openlegion.ai) | [Was ist ein KI-Agent?](/learn/what-is-an-ai-agent)
 
 ---
 

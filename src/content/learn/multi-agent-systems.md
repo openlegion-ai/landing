@@ -10,7 +10,7 @@ secondary_keywords:
   - a2a protocol
   - multi-agent security
 date_published: "2026-05"
-last_updated: "2026-05-28"
+last_updated: "2026-12-01"
 schema_types:
   - FAQPage
 page_type: learn
@@ -25,7 +25,7 @@ related:
 
 # Multi-Agent Systems Architecture: Design Topologies, Communication Protocols, and Trust Boundaries
 
-A multi-agent system is a network of autonomous AI agents that coordinate to accomplish tasks no single agent can handle alone. The architectural decisions made at design time - topology, communication protocol, state sharing model, and trust boundary placement - determine whether the system scales gracefully or fails catastrophically in production. A star topology with shared state creates a single point of failure; tight coupling between agents means one compromised component can pivot to others; shared process memory creates race conditions that show up as CVEs.
+A multi-agent system is a network of autonomous AI agents that coordinate to accomplish a task. Its architecture determines who assigns work, how agents exchange results and which data each agent can read or change. A supervisor can become a single point of failure. A shared store can expose one customer’s records to another if concurrent updates use the wrong session.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -42,7 +42,7 @@ Each agent in a multi-agent system has its own context window, tool set, and dec
 
 **Message-passing**: Agents communicate by sending discrete messages through a coordination layer (blackboard, message queue, or event bus). Agent A does not know Agent B's internal state; it only knows what B writes to the shared channel. This model is harder to debug but easier to secure.
 
-**Shared memory**: Agents access a common data store directly. This is simpler to implement for small systems. Under concurrent access, shared mutable state creates race conditions. CVE-2025-64168 (Agno, CVSS 7.1, October 2025) is a production example: under high async concurrency, session_state shared between agents was assigned to the wrong user session, exposing one user's data to a different user's request context.
+**Shared memory** gives agents access to a common data store. It can simplify a small system, but writes need a clear owner and a concurrency rule. In CVE-2025-64168, concurrent Agno requests could overwrite another session’s state. The maintainer fixed the issue in version 2.2.2. [Agno security advisory](https://github.com/agno-agi/agno/security/advisories/GHSA-vw84-hprm-cxmm)
 
 ### Tight coupling vs loose coupling
 
@@ -64,39 +64,39 @@ Hierarchical topology organizes agents into nested teams. A top-level coordinato
 
 ### Flat/fleet topology: equal-rank agents coordinating through a shared bus
 
-Flat fleet topology uses equal-rank agents that communicate exclusively through a shared message bus (blackboard) with no direct agent-to-agent calls. OpenLegion's model is close: agents are durable records that receive work as tasks on a shared goal, and never call each other directly. A compromised agent can only affect what it writes to the blackboard - it cannot directly call other agents or access their context.
+In a flat fleet, peers can take work from a shared queue and publish their results without going through a supervisor. The queue decides which worker receives an item. A blackboard is another option when several workers need to inspect and update the same record. Both designs need explicit read and write permissions.
 
 ## Inter-Agent Communication Protocols
 
 ### A2A: Google's open standard for cross-framework agent communication
 
-A2A (Agent-to-Agent) protocol, released by Google in April 2025, standardizes inter-agent communication across different frameworks and runtimes. A2A defines three primitives: capability discovery, task delegation, and streaming results. As of mid-2026, A2A is supported by 50+ technology partners. OpenLegion does not implement A2A at launch; its agents delegate to each other natively.
+The Agent2Agent (A2A) protocol lets independently implemented agents discover each other’s capabilities, send tasks and receive status updates or results. Google introduced it in April 2025. It is useful when the two agents belong to different services and need a common interface. [A2A announcement](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)
 
 ### MCP: standardizing tool access across agents
 
-Model Context Protocol (MCP), released by Anthropic in November 2024, standardizes how agents access external tools. MCP defines a server/client protocol where tools are exposed as MCP servers and agents act as MCP clients. By mid-2026, MCP has 1,000+ community servers covering most common tool categories.
+Model Context Protocol (MCP) gives an application a common way to discover and call tools exposed by a server. A deployment may use A2A to hand work to another agent and MCP to let that agent call a tool. In OpenLegion App, a user can connect a compatible remote MCP server through Apps. Every call to that server’s tools requires the user’s approval, including reads. [App connections and approvals](https://docs.openlegion.ai/app/connections-and-approvals)
 
 MCP also introduces security risks: tool descriptions can be poisoned to inject malicious instructions into agent context, compromised servers can exfiltrate credentials passed in tool parameters, and rug-pull attacks can change tool behavior post-approval. For the full MCP threat model, see [AI agent security: topology and coupling choices](/learn/ai-agent-security).
 
 ### Blackboard pattern: shared persistent state as communication medium
 
-The blackboard pattern routes all inter-agent communication through a shared persistent data store. Agents write task outputs, status updates, and coordination signals to named keys; other agents read from relevant keys. OpenLegion does not use a blackboard: its agents coordinate on a shared record of goals and tasks, and an event wakes the agent that owns the next task.
+A blackboard gives several agents access to a persistent record where they can post task inputs, intermediate findings and completion status. For example, one researcher can add a source, a second can verify it, and a writer can consume the verified entry. The design needs a rule for concurrent updates and a record of who changed each field.
 
 ## OpenLegion's Take: Why Architecture Is a Security Decision
 
-Most multi-agent system failures are architecture failures, not application bugs. Shared state between agents creates race conditions: CVE-2025-64168 (Agno, CVSS 7.1, October 2025) - one user's session data exposed to another under async concurrency, patched in v2.2.2. Tight coupling between agents amplifies prompt injection blast radius: COLM 2025 research showed a 97% attack success rate against AutoGen Magentic-One via malicious file injection, where tight coupling allowed injected instructions to affect the entire agent team.
+A diagram of agents and arrows leaves out an important question. If the researcher reads an instruction inside a source document, what authority does the writer receive along with the researcher’s findings? Give each worker only the tools its job requires, and check authority again when an operation crosses a customer or service boundary.
 
-OpenLegion's single policy engine is the production instantiation of these principles: agents cannot communicate directly. Every action is an intent checked by the policy engine before it happens. The policy engine enforces per-agent permissions and records each action as a receipt. Credentials live in a vault and are injected outside the model, which only ever holds a handle.
+In the hosted OpenLegion Platform, a tool handler receives signed customer context. A support agent looking up an order should use that customer reference in the database query. If a later tool can send a refund, its policy can require approval of the exact input before the refund runs. The receipt records the outcome. [Identity, tools and approvals](https://docs.openlegion.ai/platform/identity-and-tools)
 
 ## Trust Boundaries in Multi-Agent Systems
 
 ### Why shared process = shared blast radius
 
-When multiple agents run in the same Python process, they share the heap, the environment, and the interpreter. A successful prompt injection in Agent A can read Agent B's variables, call Agent B's functions, and access any API key in the shared environment. Container isolation per agent eliminates the shared blast radius problem.
+Agents in the same Python process share the interpreter and can share objects or environment variables. The impact of malicious input depends on what the affected tools can read and do. A separate process or sandbox limits some effects. Shared database credentials or a broadly authorized API can still let one worker reach another customer’s data.
 
 ### Structural trust separation: containers, zones, and credential scoping per agent
 
-Structural trust separation means the limits of what one agent can affect are enforced by the infrastructure, not by application code. Per-agent credential scoping extends this principle: each agent has access only to the credentials it legitimately needs. OpenLegion's credential vault enforces per-agent credential access lists.
+Structural trust separation places enforceable checks at the boundary of a process, store or external service. Scope credentials to the operations the agent needs. On OpenLegion Platform, a workspace holds a customer’s connections. The template controls which apps and tools the agent can use, and the developer’s function must scope its own reads and writes to that customer.
 
 ### The supervisor agent problem: when the coordinator is the weakest link
 
@@ -106,32 +106,36 @@ In star topology, the supervisor agent is simultaneously the most powerful and m
 
 ### Shared-state race conditions: CVE-2025-64168 as a case study
 
-CVE-2025-64168 (Agno, CVSS 7.1, CWE-362 + CWE-668, October 2025, patched in Agno v2.2.2) disclosed a race condition in Agno's session_state management layer. Under high async concurrency, session_state was assigned to the wrong session - exposing one user's data to a different user's request context. The architectural fix is separating user sessions into isolated containers where there is no shared mutable state to race on.
+Agno’s October 2025 advisory describes session state carrying over between concurrent requests from different sessions or users. The issue was patched in Agno 2.2.2. For a regression test, run concurrent requests for two customers with distinguishable state and assert that each receives only its own data. [Maintainer advisory for CVE-2025-64168](https://github.com/agno-agi/agno/security/advisories/GHSA-vw84-hprm-cxmm)
 
 ### Prompt injection amplification in tightly coupled systems
 
-Research published at COLM 2025 demonstrated a 97% attack success rate against Magentic-One (AutoGen's multi-agent system) via malicious local files for control-flow hijacking. The tight coupling between agents meant that once the malicious content was in the context of one agent, it could influence the entire team's execution path.
+A COLM 2025 study reported a 97% attack success rate for one tested configuration of Magentic-One using GPT-4o and malicious local files. That figure belongs to the study’s test setup. The architectural lesson is to treat a file-derived instruction as untrusted even after another agent has summarized it. [COLM 2025 study](https://openreview.net/forum?id=DAozI4etUp)
 
 ### Star-topology bottleneck and single point of failure
 
-A star topology supervisor creates two failure modes: bottleneck (every agent interaction requires the supervisor's participation) and single point of failure (supervisor unavailability halts the entire system). Flat fleet topology with a shared coordination bus eliminates both.
+A star topology supervisor can become a bottleneck or interrupt the whole team when it goes offline. A flat fleet moves coordination into its shared bus or store. That component needs its own recovery plan, and workers need a way to recognize a task they have already completed.
 
 ### Agent role drift: when agents exceed their defined scope
 
-In systems without strict per-agent tool permissions, agents with broad tool access may take actions outside their assigned role. OpenLegion's permission model defines each agent's allowed tool set in its configuration; tool calls outside the allowed set are rejected before execution.
+In systems with broad tool permissions, a research agent may be able to publish or send material that its owner expected to stay in draft. On OpenLegion Platform, the template lists the built-in tools an agent may use. A developer can restrict a partner tool to selected agents and require a person to approve each proposed call.
 
 ## Multi-Agent Systems Architecture in OpenLegion
 
-OpenLegion organises work as goals → tasks → agents with one policy engine in front of every action. Agents are durable records whose tasks run on demand in a sandbox, coordinate through the shared record of goals and tasks and through event wakes, hold only credential handles resolved from the vault, and never communicate directly with each other.
+In OpenLegion App, an invitation opens a workspace with one Assistant. An active plan is required to send it work. A person can add a Researcher for a recurring brief and keep the research instructions, chat and schedule with that agent. For example, the Researcher can return a file with cited sources each Monday. [Creating agents and schedules](https://docs.openlegion.ai/app/agents-and-schedules)
 
-OpenLegion supports neither A2A nor MCP at launch; delegation and tool access are native. The same controls apply to every call: vault-held credentials injected outside the model, a sandbox with no network access by default for code the agent writes, and a receipt for every delegation.
+A developer using OpenLegion Platform creates a customer workspace from a versioned template. Agents persist between runs, and runs for the same agent take turns. A template that grants the team tools can let one agent use `team.hand_off` to give work to a teammate in the workspace. The quickstart documents how to identify the customer and scope partner tools to that customer’s data. [Platform resource model](https://docs.openlegion.ai/platform/how-it-works) · [Team tool catalog](https://platform.openlegion.ai/docs/platform-tools)
 
-For a detailed analysis of OpenLegion's security model, see [what an AI agent platform provides for multi-agent system deployment](/learn/ai-agent-platform). For runtime coordination primitives, see [AI agent orchestration: goal, task, and delegation primitives](/learn/ai-agent-orchestration).
+### Securing multi-agent AI systems at runtime
 
-## CTA
+A customer workspace can have spending caps, and the Platform reserves a budget before starting a run. Tool execution has its own boundaries. Code execution uses a temporary sandbox, while web search and page fetches run on the Platform’s servers. For a tool configured with `requiresApproval: true`, the Platform holds the proposed input for an authorized person. After approval, a later run can execute that input and produce a receipt. [Hosted security controls](/security) · [Workspace budgets and run limits](https://docs.openlegion.ai/platform/usage-and-launch)
 
-**Multi-agent coordination with architectural security guarantees.**
-[Get Started](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai) | [See the Platform](/learn/ai-agent-platform)
+For more on deployment choices, see [what an AI agent platform provides for multi-agent system deployment](/learn/ai-agent-platform). The [AI agent orchestration guide](/learn/ai-agent-orchestration) covers coordination patterns.
+
+## Build a customer-scoped agent
+
+Start with one customer workspace and one tool. Add another agent when it needs separate instructions or permissions.
+[Embed agents in your product](/platform) | [Read the Docs](https://docs.openlegion.ai) | [See the Platform](/learn/ai-agent-platform)
 
 ---
 
@@ -145,20 +149,24 @@ A multi-agent system architecture defines how multiple autonomous AI agents are 
 
 ### What is the difference between a star topology and a flat fleet topology in multi-agent systems?
 
-In a star topology, a central supervisor agent coordinates all other agents, creating a single point of failure: if the supervisor is compromised or fails, the entire system is affected. In a flat fleet topology (close to OpenLegion's model), equal-rank agents coordinate through a shared message bus (blackboard) with no direct agent-to-agent communication. This combines resilience with auditability, since all inter-agent communication passes through the bus and can be logged and inspected.
+In a star topology, a supervisor assigns work to the other agents and collects their results. In a flat fleet, peers can exchange work through a shared bus or a blackboard. The supervisor is a dependency in the first design. The coordination service, access rules and recovery process are dependencies in the second.
 
 ### What is the A2A protocol for multi-agent systems?
 
-A2A (Agent-to-Agent) is an open inter-agent communication protocol released by Google in April 2025. It standardizes how agents discover each other's capabilities, delegate tasks, and exchange streaming results across different frameworks. As of mid-2026, A2A is supported by 50+ technology partners including frameworks, cloud providers, and agent platforms. OpenLegion does not implement A2A at launch; its agents delegate to each other natively.
+Agent2Agent (A2A) is an open protocol introduced by Google in April 2025. It defines how agents on different services discover capabilities, exchange messages and track tasks and results. Teams can use it when they need an interoperable boundary between independently operated agents.
 
 ### What causes race conditions in multi-agent systems?
 
-Race conditions in multi-agent systems occur when multiple agents read and write shared state concurrently without proper synchronization. CVE-2025-64168 in the Agno framework (CVSS 7.1, October 2025) is a documented production example: under high concurrency, session_state shared between agents was assigned to the wrong user session, exposing one user's data to another. Message-passing architectures with a controlled bus eliminate this vulnerability by routing all state changes through a single serialized coordination layer.
+Race conditions occur when concurrent reads or writes depend on timing and the system fails to protect the relevant state. Agno’s CVE-2025-64168 is a documented example involving data from different sessions. Scope state by customer and session, make competing updates atomic, and test concurrent requests with distinct users.
 
 ### How does prompt injection spread in a multi-agent system?
 
-In tightly coupled multi-agent systems where agents share a process or call each other directly, a successful prompt injection in one agent can spread to others. Research at COLM 2025 demonstrated a 97% attack success rate against AutoGen Magentic-One using malicious local files for control-flow hijacking. Architectural mitigations include container isolation per agent (blast radius limited to one sandbox) and bus-mediated communication (all inter-agent messages pass through an inspectable layer).
+An agent can pass instructions found in a document or tool result to another agent as part of a summary or handoff. The second agent may have broader permissions. Keep the source of the data visible, restrict each agent’s tools, and check authority again before performing an external action.
 
 ### What is the blackboard pattern in multi-agent systems?
 
-The blackboard pattern is a multi-agent coordination architecture where agents communicate by reading from and writing to a shared persistent data store rather than calling each other directly. Agents post results, status updates, and task outputs to the blackboard; other agents subscribe to relevant keys. This decouples agents structurally and makes all inter-agent communication auditable since it passes through a single store. OpenLegion does not use a blackboard: its agents coordinate on a shared record of goals and tasks, with an event waking the agent that owns the next task.
+A blackboard is a shared persistent store where agents publish findings, task status and results for peers to read. The participants agree on the record format and who may change it. Auditability depends on recording the writer, timestamp and version of each change.
+
+### How does OpenLegion separate two customers’ agent teams?
+
+The hosted Platform creates a separate workspace for each customer from a versioned template. Its agents, threads and connections belong to that workspace. When a partner tool reads an order or updates a record, the handler uses the signed customer reference to restrict the operation to that customer.

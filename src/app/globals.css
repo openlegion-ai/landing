@@ -326,13 +326,6 @@ code, kbd, pre, samp { font-family: var(--font-mono); }
 }
 .link-arrow:hover { color: var(--blue-ink); }
 
-/* Inline code inside running copy */
-.ic {
-  font-family: var(--font-mono); font-size: 0.86em; color: var(--fg);
-  background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px;
-  padding: 1px 6px; white-space: nowrap;
-}
-
 /* ── Buttons ───────────────────────────────────────────────────────────── */
 
 .btn {
@@ -482,7 +475,6 @@ code, kbd, pre, samp { font-family: var(--font-mono); }
   font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.7; tab-size: 2;
 }
 .code-panel pre code { font: inherit; }
-.tok-key { color: #93c5fd; }
 
 /* ── Nav ───────────────────────────────────────────────────────────────── */
 
@@ -557,6 +549,7 @@ code, kbd, pre, samp { font-family: var(--font-mono); }
 
 .prose .table-wrapper { margin: 28px 0; position: relative; border: 1px solid var(--line-2); border-radius: var(--r); overflow: hidden; background: var(--surface); }
 .prose .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.prose .table-scroll:focus-visible { outline-offset: -2px; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 0.875rem; line-height: 1.5; }
 .prose thead { background: var(--surface-2); border-bottom: 1px solid var(--line-2); }
 .prose th { text-align: start; padding: 11px 14px; font-weight: 600; color: var(--fg); white-space: nowrap; font-size: 0.8125rem; }

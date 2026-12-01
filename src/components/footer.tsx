@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { PageLink } from "@/components/site/page-link";
 import { useTranslations, useLocale } from "next-intl";
-import { API_REFERENCE_URL, QUICKSTART_URL, DEMO_URL, DISCORD_URL, DOCS_URL, FOOTER_COLUMNS, GITHUB_URL, TWITTER_URL } from "@/lib/constants";
+import { API_REFERENCE_URL, QUICKSTART_URL, DEMO_URL, DISCORD_URL, V1_DOCS_URL, GITHUB_URL, TWITTER_URL } from "@/lib/constants";
 import { linkLocaleFor } from "@/lib/markdown";
 import { PreferredSourceButton } from "@/components/preferred-source-button";
 import { CookieSettingsButton } from "@/components/consent-manager";
@@ -18,12 +18,12 @@ export function Footer() {
 
   // Learn, Comparisons and Legal keep their translated labels: they are the
   // site's internal links to its ranking pages.
-  const legacy = (idx: 1 | 2 | 5): Col => ({
+  const translatedColumn = (idx: 1 | 2 | 5, hrefs: string[]): Col => ({
     title: t(`columns.${idx}.title`),
-    links: FOOTER_COLUMNS[idx].links.map((l, i) => ({
-      href: l.href,
+    links: hrefs.map((href, i) => ({
+      href,
       label: t(`columns.${idx}.links.${i}`),
-      external: l.href.startsWith("http"),
+      external: href.startsWith("http"),
     })),
   });
 
@@ -38,21 +38,27 @@ export function Footer() {
         { href: "/faq", label: s("productLinks.faq") },
       ],
     },
-    legacy(1),
-    legacy(2),
+    translatedColumn(1, [
+      "/learn/ai-agent-platform", "/learn/ai-agent-orchestration", "/learn/ai-agent-frameworks",
+      "/learn/ai-agent-security", "/deepseek-v4-agents",
+    ]),
+    translatedColumn(2, [
+      "/comparison", "/openclaw-alternative", "/comparison/openclaw", "/comparison/langgraph",
+      "/comparison/crewai", "/comparison/autogen",
+    ]),
     {
       title: s("developers"),
       links: [
         { href: QUICKSTART_URL, label: entry("quickstart"), external: true },
         { href: API_REFERENCE_URL, label: entry("apiLink"), external: true },
         { href: GITHUB_URL, label: s("developerLinks.v1"), external: true },
-        { href: DOCS_URL, label: s("developerLinks.v1docs"), external: true },
+        { href: V1_DOCS_URL, label: s("developerLinks.v1docs"), external: true },
         { href: DISCORD_URL, label: s("developerLinks.discord"), external: true },
         { href: TWITTER_URL, label: s("developerLinks.x"), external: true },
         { href: DEMO_URL, label: s("contactLinks.call"), external: true },
       ],
     },
-    legacy(5),
+    translatedColumn(5, ["/terms", "/privacy", `${GITHUB_URL}/blob/main/LICENSE`]),
   ];
 
   const linkCls = "inline-block py-1 text-[0.875rem] text-[var(--fg-2)] transition-colors hover:text-[var(--fg)]";

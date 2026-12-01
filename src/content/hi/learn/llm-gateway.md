@@ -147,7 +147,7 @@ mTLS (mutual TLS) किसी भी HTTP पेलोड का आदान-�
 ## शुरुआत करें
 
 **mTLS वर्कलोड आइडेंटिटी, स्लाइडिंग-विंडो कोटा प्रवर्तन, और प्रति-अनुरोध OTLP खर्च टेलीमेट्री के साथ मल्टी-एजेंट इन्फेरेंस teams तैनात करें।**
-[OpenLegion पर शुरू करें](https://app.openlegion.ai) | [दस्तावेज़ीकरण पढ़ें](https://docs.openlegion.ai) | [LiteLLM बनाम OpenLegion की तुलना करें](/comparison/litellm)
+[अपने प्रोडक्ट में एजेंट जोड़ें](/platform) | [दस्तावेज़ीकरण पढ़ें](https://docs.openlegion.ai) | [LiteLLM बनाम OpenLegion की तुलना करें](/comparison/litellm)
 
 ---
 

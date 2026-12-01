@@ -163,3 +163,37 @@ for (const target of [
     expect(await page.evaluate(() => window.getSelection()?.toString())).toBe(content);
   });
 }
+
+test("the Arabic guide directory links to the actual article language", async ({ page, request }) => {
+  await page.goto("/ar/learn");
+  const cards = page.locator("main li a[hreflang]");
+  const arabicGuide = page.locator('main li a[href="/ar/learn/ai-agent-platform"]');
+  await expect(arabicGuide).toHaveAttribute("hreflang", "ar");
+  await expect(arabicGuide.getByRole("heading")).toContainText(/[\u0600-\u06ff]/);
+  await expect(arabicGuide.locator("p")).toContainText(/[\u0600-\u06ff]/);
+
+  const englishGuide = page.locator('main a[href="/en/learn/agent-harness"]');
+  await expect(englishGuide).toHaveAttribute("hreflang", "en");
+  await expect(englishGuide.getByRole("heading")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("heading", { name: new Intl.DisplayNames(["ar"], { type: "language" }).of("en"), exact: true })).toBeVisible();
+  await expect(cards.first()).toHaveAttribute("hreflang", "ar");
+  await expect(page.locator('main a[href="/ar/learn/agent-harness"]')).toHaveCount(0);
+
+  const listing = await cards.evaluateAll((anchors) => anchors.map((a) => ({
+    name: a.querySelector("h2, h3")!.textContent,
+    url: "https://www.openlegion.ai" + a.getAttribute("href"),
+  })));
+  const schema = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) => {
+    const nodes = scripts.flatMap((script) => {
+      const data = JSON.parse(script.textContent!);
+      return data["@graph"] ?? [data];
+    });
+    return nodes.find((node) => node["@type"] === "ItemList").itemListElement
+      .map((item: { name: string; url: string }) => ({ name: item.name, url: item.url }));
+  });
+  expect(schema).toEqual(listing);
+  const image = await page.locator('meta[property="og:image"]').getAttribute("content");
+  const response = await request.get(new URL(image!).pathname);
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toMatch(/^image\//);
+});

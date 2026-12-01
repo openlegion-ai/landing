@@ -38,7 +38,7 @@ All competitor claims below are based on public documentation and GitHub reposit
 ## TL;DR
 
 - **Six frameworks compared**: OpenLegion, OpenClaw, LangGraph, CrewAI, AutoGen, Semantic Kernel
-- **Key differentiator**: Security. No major framework provides built-in credential isolation, sandboxed task execution, and per-agent budget enforcement. OpenLegion does.
+- **Execution controls.** OpenLegion gives each customer a workspace, keeps credentials outside the model and checks tool policy before execution.
 - **LangGraph** has the highest adoption (~6M monthly PyPI downloads) and most flexible programmatic control
 - **CrewAI** is the easiest to learn with its role-based agent design
 - **OpenClaw** has the largest community (~67K GitHub stars) but documented security concerns
@@ -49,14 +49,14 @@ All competitor claims below are based on public documentation and GitHub reposit
 
 | | OpenLegion | OpenClaw | LangGraph | CrewAI | AutoGen | Semantic Kernel |
 |---|---|---|---|---|---|---|
-| **Type** | Archived V1 engine (PolyForm Perimeter 1.0.1) | Agent OS (open source) | Framework + Platform | Framework + Platform | Framework | Enterprise SDK |
+| **Type** | Hosted App and Platform | Agent OS (open source) | Framework + Platform | Framework + Platform | Framework | Enterprise SDK |
 | **Hosting** | Hosted web app — nothing to install | Self-hosted or cloud | Self-hosted or LangSmith | Self-hosted or CrewAI AMP | Self-hosted | Self-hosted (Azure-integrated) |
-| **Agent isolation** | Sandboxed run for every task (always on) | Docker container (optional, requires Docker socket) | None built-in | Docker for CodeInterpreter only | Docker for code execution | None (embedded SDK) |
+| **Agent isolation** | Customer-scoped workspaces and sandboxed code execution | Docker container (optional, requires Docker socket) | None built-in | Docker for CodeInterpreter only | Docker for code execution | None (embedded SDK) |
 | **Credential management** | Credential vault — injected outside the model | Secret Registry with masking | Environment variables | Environment variables | Environment variables | Azure Key Vault integration |
-| **Multi-agent support** | goal-and-task coordination (goals → tasks → agents) with delegation and event wakes | Single-agent primary (SDK supports multi) | StateGraph with conditional edges, swarm | Crews (autonomous) + Flows (event-driven) | Group chat (RoundRobin, Selector, Swarm, GraphFlow) | ChatCompletionAgent, group chat, agent-as-plugin |
-| **Budget / cost controls** | Per-agent credit budget with hard cutoff | None | None | None | None | None |
-| **Primary language** | None — you configure agents in the web app | Python | Python, JavaScript | Python | Python, .NET | .NET, Python, Java |
-| **LLM support** | Smartest, Smart and Normal presets | 100+ via LiteLLM | Any via LangChain | Any via LiteLLM | Any via config | Azure OpenAI + others |
+| **Multi-agent support** | Users add agents and assign their roles | Single-agent primary (SDK supports multi) | StateGraph with conditional edges, swarm | Crews (autonomous) + Flows (event-driven) | Group chat (RoundRobin, Selector, Swarm, GraphFlow) | ChatCompletionAgent, group chat, agent-as-plugin |
+| **Budget / cost controls** | Workspace spending caps and a per-run budget | None | None | None | None | None |
+| **Primary language** | TypeScript SDK or HTTP API for integrations | Python | Python, JavaScript | Python | Python, .NET | .NET, Python, Java |
+| **LLM support** | Fast and Thorough in the App | 100+ via LiteLLM | Any via LangChain | Any via LiteLLM | Any via config | Azure OpenAI + others |
 | **GitHub stars** | ~40 | ~67,300 | ~25,200 | ~33,400 | ~54,400 | ~26,900 |
 | **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | MIT (core) | MIT | MIT (core) | MIT | MIT |
 | **Best for** | Production with security-first requirements | AI-driven software development | Complex stateful workflows | Rapid prototyping, role-based teams | Research, Microsoft ecosystem | .NET enterprise, Azure shops |
@@ -65,11 +65,11 @@ All competitor claims below are based on public documentation and GitHub reposit
 
 ### When to choose OpenLegion
 
-Choose OpenLegion when your primary concern is production security and governance. OpenLegion is the right fit if you need agents that never see raw API keys (credentials live in a vault and are injected outside the model), a sandboxed run for every task, per-agent budget enforcement with hard cutoffs, or goal-and-task coordination (goals → tasks → agents) that's auditable before execution.
+Choose OpenLegion when embedding agents in a SaaS product. Create a workspace for the customer, expose your own function as a tool and decide whether it requires approval. The action receipt records the result.
 
 OpenLegion is a younger project with a smaller community than the alternatives. If you need a massive ecosystem of community-contributed integrations, or you're building a quick prototype where security isn't a priority, other frameworks may be faster to start with.
 
-Models are chosen by preset - Smartest, Smart or Normal - per agent or per workspace.
+OpenLegion App offers Fast and Thorough modes. App Pro supports a personal Anthropic or OpenAI key. For a Platform integration, the agent configuration comes from a versioned template.
 
 ### When to choose OpenClaw
 
@@ -111,11 +111,11 @@ The distinction between a framework and a platform is increasingly important as 
 
 | Operational concern | Frameworks (DIY) | OpenLegion | LangSmith | CrewAI AMP |
 |---|---|---|---|---|
-| Container isolation | You build it | Built-in sandboxed runs | Not included | CodeInterpreter only |
+| Container isolation | You build it | Code execution only | Not included | CodeInterpreter only |
 | Credential vaulting | You build it | Built-in (credential vault) | Not included | Enterprise tier |
-| Budget enforcement | You build it | Built-in (per-agent) | Not included | Not included |
-| Observability | You integrate | Built-in dashboard | Built-in (tracing, evaluation) | Built-in (enterprise) |
-| Multi-channel deploy | You build it | Built-in (4 channels + webhooks) | Not included | Not included |
+| Budget enforcement | You build it | Workspace and run limits | Not included | Not included |
+| Observability | You integrate | Action receipts and signed events | Built-in (tracing, evaluation) | Built-in (enterprise) |
+| Multi-channel deploy | You build it | Signed webhooks for integrations | Not included | Not included |
 | Pricing | Free (+ infra costs) | Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners. | Free–$39/seat/mo + usage | Free–$25/mo + enterprise |
 
 For teams evaluating the top AI agent frameworks, the honest answer is: if security and governance are your top priorities, OpenLegion is purpose-built for that. If ecosystem maturity and community size matter most, LangGraph and CrewAI have significant advantages. If you're in the Microsoft ecosystem, Semantic Kernel (or the new Microsoft Agent Framework) is the natural choice.
@@ -161,7 +161,7 @@ Open-source AI agent frameworks (LangGraph core, CrewAI open source, AutoGen) pr
 
 ### Where does OpenLegion fit vs OpenClaw/LangGraph/CrewAI/AutoGen?
 
-OpenLegion occupies a specific niche: the security-first [AI agent platform](/learn/ai-agent-platform). Based on public documentation, it's the only framework that provides built-in vault-held credentials, a sandboxed run for every task, and native per-agent budget enforcement. OpenClaw has the largest community and strongest AI coding capabilities. LangGraph has the highest adoption and most flexible orchestration. CrewAI has the gentlest learning curve. AutoGen is transitioning to the Microsoft Agent Framework.
+OpenLegion is a hosted [AI agent platform](/learn/ai-agent-platform). It scopes data to a customer workspace, runs code in a sandbox, brokers credentials and supports workspace spending limits. The framework columns compare orchestration approaches at the time of the original review.
 
 ### How do I choose between AI agent frameworks?
 
@@ -173,7 +173,7 @@ Most frameworks are production-capable with significant additional engineering. 
 
 ### What is the most secure AI agent framework?
 
-Based on public documentation at the time of writing, OpenLegion provides the most comprehensive built-in security: vault-held credentials (agents never see raw API keys), a sandboxed run for every task, per-agent budget enforcement with hard cutoffs, permission matrices per agent, unicode sanitization at multiple choke points, and goal-and-task coordination for auditability. Other frameworks can achieve similar security with custom engineering, but none provide these features out of the box.
+Compare the boundary for each operation. In OpenLegion, code runs in a sandbox, while web search and page fetches use the Platform servers. The developer can require approval for a tool and inspect the receipt after it executes.
 
 ---
 

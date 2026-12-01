@@ -89,7 +89,7 @@ OpenLegion ejecuta el código en un entorno aislado temporal. Las búsquedas web
 
 **La seguridad de credenciales necesita ser independiente de la nube.** La gestión de credenciales de ADK depende de Google Secret Manager. OpenLegion guarda las credenciales en una bóveda y las inyecta fuera del modelo.
 
-**Un límite por cliente que refleja tus planes** ADK no tiene controles de coste integrados. Vertex factura por vCPU-hr y por evento. Dale a cada espacio de trabajo un límite mensual y uno diario, estrictos o flexibles, que se renuevan el día en que se renueva el plan de tu cliente. Los espacios nuevos toman el límite predeterminado de tu plantilla.
+**Un límite por cliente que refleja tus planes** ADK no tiene controles de coste integrados. Vertex factura por vCPU-hr y por evento. El límite mensual del espacio de trabajo puede renovarse el día de facturación del cliente. El límite diario opcional se aplica por día UTC. Los espacios nuevos heredan los límites de la plantilla.
 
 **Ejecución de código** El modelo de sandbox de tres niveles de ADK incluye una opción Unsafe. OpenLegion ejecuta el código en un entorno aislado temporal. Las búsquedas web y la recuperación de páginas se ejecutan en los servidores de OpenLegion fuera de ese entorno.
 

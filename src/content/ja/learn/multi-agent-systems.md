@@ -97,7 +97,7 @@ OpenLegionは作業をゴール → タスク → エージェントの順に構
 ## CTA
 
 **アーキテクチャ的セキュリティ保証を持つマルチエージェント調整。**
-[開始する](https://app.openlegion.ai) | [ドキュメントを読む](https://docs.openlegion.ai) | [プラットフォームを見る](/learn/ai-agent-platform)
+[自社製品にエージェントを組み込む](/platform) | [ドキュメントを読む](https://docs.openlegion.ai) | [プラットフォームを見る](/learn/ai-agent-platform)
 
 ---
 

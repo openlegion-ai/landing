@@ -328,7 +328,7 @@ OpenLegion's record-based circuit breaker pattern writes circuit state to `circu
 ## Get Started
 
 **Production-grade agent reliability with persisted circuit breakers, budget guardrails, and DLQ alerting.**
-[Start Building on OpenLegion](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai) | [Explore AI Agent Monitoring](/learn/ai-agent-monitoring)
+[Embed agents in your product](/platform) | [Read the Docs](https://docs.openlegion.ai) | [Explore AI Agent Monitoring](/learn/ai-agent-monitoring)
 
 ---
 

@@ -140,7 +140,7 @@ Agentic AI orchestration frameworks का मूल्यांकन करन
 ## CTA
 
 **Secure एजेंट fleets को orchestrate करने के लिए तैयार हैं?**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai)
+[अपने प्रोडक्ट में एजेंट जोड़ें](/platform) | [Docs पढ़ें](https://docs.openlegion.ai)
 
 ---
 

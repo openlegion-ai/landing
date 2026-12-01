@@ -103,7 +103,7 @@ AIエージェントは、その同じモデルに、これまで持っていな
 ## CTA
 
 **デモだけでなく、本物のエージェントを動かす準備はできましたか？**
-[今すぐ始める](https://app.openlegion.ai) | [ドキュメントを読む](https://docs.openlegion.ai) | [フレームワークを比較する](/comparison)
+[AIチームを見る](/app) | [ドキュメントを読む](https://docs.openlegion.ai) | [フレームワークを比較する](/comparison)
 
 ---
 

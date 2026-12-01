@@ -6,7 +6,7 @@ import { PlatformStory } from "@/components/home/platform-story";
 import { TeamWork } from "@/components/home/team-work";
 import { HomeFaq, ReadingAndClose } from "@/components/home/sections";
 import { JsonLd } from "@/components/json-ld";
-import { productSharePath } from "@/lib/content-page-helpers";
+import { ogImagePath } from "@/lib/content-page-helpers";
 import { navPageAlternates, OG_LOCALE_MAP, PRODUCT_COPY_UPDATED, SITE_URL } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ locale: string }> };
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   ]);
   const title = meta("homeOgTitle");
   const description = entry("lede");
-  const image = productSharePath(locale, "home");
+  const image = ogImagePath("/home", locale);
 
   return {
     title: { absolute: meta("homeTitle") },
@@ -79,7 +79,7 @@ export default async function Home({ params }: PageProps) {
     hasPart: { "@id": faqId },
     primaryImageOfPage: {
       "@type": "ImageObject",
-      url: `${SITE_URL}${productSharePath(locale, "home")}`,
+      url: `${SITE_URL}${ogImagePath("/home", locale)}`,
       width: 1200,
       height: 630,
     },

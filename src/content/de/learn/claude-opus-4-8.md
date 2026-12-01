@@ -132,7 +132,7 @@ Für Mehrагenten-Vergleiche, siehe [OpenLegion vs. LangGraph bei der Bereitste
 ## Mit Claude Opus 4.8 auf OpenLegion beginnen
 
 **Setzen Sie `claude-opus-4-8-20260528` als Ihren Fleet-Standard. Tresor-isoliert, budgetbegrenzt, produktionsbereit.**
-[Jetzt starten](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai) | [Plattform ansehen](/learn/ai-agent-platform)
+[Agenten in dein Produkt einbinden](/platform) | [Dokumentation lesen](https://docs.openlegion.ai) | [Plattform ansehen](/learn/ai-agent-platform)
 
 ---
 

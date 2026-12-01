@@ -185,6 +185,6 @@ El bucle agéntico es donde se gana o pierde la fiabilidad del agente. Los valor
 
 OpenLegion aplica límites de presupuesto y límites de iteración en su motor de políticas — fuera de banda del razonamiento LLM del agente, no anulable por inyección de prompt.
 
-[Comenzar a construir en OpenLegion](https://app.openlegion.ai) — límites de bucle estrictos y aplicación de presupuesto por agente integrados.
+[Integrar agentes en tu producto](/platform) — límites de bucle estrictos y aplicación de presupuesto por agente integrados.
 
 Para los patrones que componen múltiples bucles de agentes en sistemas de producción, ver [cómo los flujos de trabajo agénticos componen múltiples bucles en pipelines de producción](/learn/agentic-workflows).

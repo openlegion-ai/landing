@@ -104,7 +104,7 @@ LLM agent ที่ดีพลอยส่วนใหญ่เป็นแบ�
 ## CTA
 
 **พร้อมรันเอเจนต์จริง ไม่ใช่แค่ demo หรือยัง**
-[เริ่มต้นใช้งาน](https://app.openlegion.ai) | [อ่านเอกสาร](https://docs.openlegion.ai) | [เปรียบเทียบ framework](/comparison)
+[ทำความรู้จักทีม AI](/app) | [อ่านเอกสาร](https://docs.openlegion.ai) | [เปรียบเทียบ framework](/comparison)
 
 ---
 

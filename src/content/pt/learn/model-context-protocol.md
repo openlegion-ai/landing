@@ -90,7 +90,7 @@ MCP é o padrão de ecossistema de agente mais importante desde o OpenAPI — el
 ## CTA
 
 **Implante agentes com controles grau de produção embutidos.**
-[Começar Agora](https://app.openlegion.ai) | [Ler a Documentação](https://docs.openlegion.ai)
+[Integrar agentes ao seu produto](/platform) | [Ler a Documentação](https://docs.openlegion.ai)
 
 ---
 

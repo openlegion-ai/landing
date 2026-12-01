@@ -208,7 +208,7 @@ Trois chiffres concrets :
 | **Journal d'audit WORM par locataire (SOC 2 CC6.1)** | Natif | CloudTrail | Cloud Audit Logs | S.O. | Responsabilité développeur |
 | **Définition d'agent dans git** | Pas dans git — dans l'app, chaque changement audité | Console/API | Console/API | S.O. | Responsabilité développeur |
 
-[Commencer à construire sur OpenLegion](https://app.openlegion.ai) -- déployez des agents avec une isolation architecturale des identifiants par références de coffre-fort, des budgets en crédits par agent appliqués par le moteur de politiques et des ACL par espace de travail rendant l'accès cross-locataire architecturalement impossible.
+[Intégrer des agents à votre produit](/platform) -- déployez des agents avec une isolation architecturale des identifiants par références de coffre-fort, des budgets en crédits par agent appliqués par le moteur de politiques et des ACL par espace de travail rendant l'accès cross-locataire architecturalement impossible.
 
 <!-- SCHEMA: FAQPage -->
 

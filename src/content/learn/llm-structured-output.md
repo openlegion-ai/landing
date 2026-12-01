@@ -344,7 +344,7 @@ For testing structured output compliance at scale — generating adversarial sch
 
 Three concrete problems define the structured output failure mode in production:
 
-**The JSON mode trap has a named CVE pattern.** CVE-2024-5184 (Synopsys/Unit 42, May 2024) demonstrates prompt injection via tool response content. The attack vector is an LLM that processes external content and produces structured output without schema enforcement — the injected instruction causes the model to return output that the downstream agent treats as a legitimate directive. Schema enforcement with `additionalProperties: false` is not a complete defense (the model may still be manipulated within allowed fields), but it is a necessary condition: any agent pipeline that passes unvalidated LLM JSON to downstream stages is vulnerable to injection propagation through the data layer.
+**A valid schema can still carry untrusted instructions.** The CVE record for EmailGPT describes prompt injection through user input. In a structured-output pipeline, `additionalProperties: false` limits the keys that a response can contain. An allowed string field can still hold adversarial text. Before a tool acts on that field, check its value and whether the caller is authorized to request the action. [EmailGPT vulnerability record](https://www.cve.org/CVERecord?id=CVE-2024-5184)
 
 **OpenAI Structured Outputs (GA August 6, 2024) closed a reliability gap that JSON mode left open since November 2023.** The 9-month window when JSON mode was the only available pattern produced an entire generation of agent pipelines with latent schema violation bugs. Many of these pipelines are still running in production, surfacing as intermittent `KeyError` exceptions with no obvious root cause. The fix — migrating from `json_object` to `json_schema` strict mode — is a one-line change for supported models. The schema design requirements (`additionalProperties: false`, all fields in `required`) are the correct security defaults for a production schema regardless.
 
@@ -352,12 +352,12 @@ Three concrete problems define the structured output failure mode in production:
 
 | **Schema enforcement property** | **OpenLegion** | **LangChain output parsers** | **CrewAI** | **AutoGen** | **OpenAI Agents SDK** |
 |---|---|---|---|---|---|
-| **Validator stage between every pipeline step** | Schema enforcement before next agent receives input | PydanticOutputParser per chain step | Not built-in | Not built-in | Not built-in |
-| **Validation failure → retry with error feedback → reject after max_retries** | Never passes malformed data downstream | Configurable per parser | Not built-in | Not built-in | Partial (parsing error handling) |
-| **Per-agent output schema declared per agent** | Declared in the app — schema changes are versioned | Not applicable | In YAML config | In code | In code |
-| **`additionalProperties: false` enforced on all agent output schemas** | Platform-level default | Per-parser configuration | Not enforced | Not enforced | Not enforced |
-| **Validation error audit log** | Every violation logged with agent_id, schema version, error | LangSmith (optional) | Not built-in | Not built-in | OpenAI dashboard |
-| **Schema version pinning** | Agent output schema versioned; consumers declare consumed version | Not built-in | Not built-in | Not built-in | Not built-in |
+| **Validator stage between every pipeline step** | Validate each handoff in your integration | PydanticOutputParser per chain step | Not built-in | Not built-in | Not built-in |
+| **Validation failure → retry with error feedback → reject after max_retries** | Set retry and rejection rules in the caller | Configurable per parser | Not built-in | Not built-in | Partial (parsing error handling) |
+| **Per-agent output schema declared per agent** | Declare a tool’s input schema in its TypeScript definition | Not applicable | In YAML config | In code | In code |
+| **`additionalProperties: false` enforced on all agent output schemas** | Set the output constraints in your own validation code | Per-parser configuration | Not enforced | Not enforced | Not enforced |
+| **Validation error audit log** | Record schema failures in the handler that performs validation | LangSmith (optional) | Not built-in | Not built-in | OpenAI dashboard |
+| **Schema version pinning** | Keep the output contract and its version in the consuming application | Not built-in | Not built-in | Not built-in | Not built-in |
 
 <!-- SCHEMA: FAQPage -->
 
@@ -403,6 +403,6 @@ Client-side: Instructor + Pydantic v2 gives you validation-and-retry with specif
 
 Schema design security: `additionalProperties: false` everywhere, `Literal` enums for action fields, and never `eval()` on LLM-generated strings.
 
-[Start building on OpenLegion](https://app.openlegion.ai) — per-agent output schema enforcement, validation-and-retry at the pipeline level, and structured error logging on every schema violation.
+For an OpenLegion integration, define the tool’s input schema and scope its handler to the signed customer identity. Validate any structured model output your application consumes before using it in the next step. [Platform tools and identity](https://docs.openlegion.ai/platform/identity-and-tools)
 
 For fine-tuning as an alternative when prompt-based schema enforcement is insufficient, see [LLM fine tuning and teaching schema compliance through weight adaptation](/learn/llm-fine-tuning).

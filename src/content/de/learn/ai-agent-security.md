@@ -27,7 +27,7 @@ related:
 
 Jedes KI-Agenten-Framework gibt Ihnen Werkzeuge, um Agenten zu bauen. Fast keines gibt Ihnen Werkzeuge, um sie einzudämmen. Wenn ein Agent APIs aufrufen, das Web durchsuchen, Code ausführen und auf Datenbanken zugreifen kann, lautet die Sicherheitsfrage nicht, ob etwas schiefgehen kann — sondern wie groß der Blast Radius dann aussieht.
 
-**KI-Agenten-Sicherheit** ist die Praxis, autonome Agenten so zu beschränken, dass ein kompromittierter, fehlkonfigurierter oder fehlverhaltender Agent keine Credentials leakt, keine Daten exfiltriert, keine Budgets leert und keine Berechtigungen eskaliert. OpenLegion behandelt dies als zentrales architektonisches Anliegen, nicht als Add-on. Jede Aktion ist eine Absicht, die eine einzige Policy-Engine prüft, bevor sie geschieht, Credentials liegen in einem Vault außerhalb des Modells, und jeder Agent trägt sein eigenes Budget — alles standardmäßig aktiviert.
+**KI-Agenten-Sicherheit** ist die Praxis, autonome Agenten so zu beschränken, dass ein kompromittierter, fehlkonfigurierter oder fehlverhaltender Agent keine Credentials leakt, keine Daten exfiltriert, keine Budgets leert und keine Berechtigungen eskaliert. OpenLegion behandelt dies als zentrales architektonisches Anliegen, nicht als Add-on. Jede Aktion ist eine Absicht, die eine einzige Policy-Engine prüft, bevor sie geschieht, Credentials liegen in einem Vault außerhalb des Modells.
 
 Auf der gehosteten OpenLegion Platform kann der Partner für einen Workspace einen [eigenen Modellschlüssel von Anthropic oder OpenAI](https://platform.openlegion.ai/docs/guides/model-keys) zulassen. Der Anbieter rechnet die Modellaufrufe für die Antworten der Agenten direkt ab. Andere Ressourcen wie die Speicherpflege können weiterhin Credits verbrauchen. In der OpenLegion App lässt sich der Schlüssel im Pro-Tarif in den Einstellungen hinterlegen.
 
@@ -70,7 +70,7 @@ Kein System kann vollständige Immunität gegen Prompt Injection garantieren. Op
 
 **Wie häufig.** Dies ist als OWASP LLM10:2025 (Unbounded Consumption) gelistet. Die meisten Cloud-Billing-Systeme stoppen Belastungen nicht automatisch bei Budgetüberschreitung — Alerts feuern, aber der Zähler läuft weiter. Community-Berichte von CrewAI- und LangGraph-Nutzern beschreiben Token-verbrennende Schleifen, die das 10-fache der erwarteten Budgets verbrauchten.
 
-**Wie OpenLegion das entschärft.** Pro-Agent-Budgets mit Hartabschaltung. Jeder Agent im Team hat ein eigenes Budget, und für jeden Lauf wird der Credit-Verbrauch erfasst. Wird das Limit erreicht, hält die [Orchestrierungsebene](/learn/ai-agent-orchestration) diesen spezifischen Agenten an. Der Rest des Workflows läuft weiter oder pausiert kontrolliert. Es gibt keine "weiche Warnung", die ignoriert wird — die Abschaltung erfolgt auf Plattform-Ebene.
+**Wie OpenLegion das entschärft.** Vor dem Start reserviert jeder Lauf sein gesamtes Budget im Workspace des Kunden. Sind die benötigten Credits durch laufende Aufträge gebunden, kann der neue Lauf warten. Am Ende eines Laufs werden ungenutzte Credits wieder frei.
 
 ### Bedrohung 4: Datenexfiltration
 
@@ -139,15 +139,11 @@ Wer nur die Codeausführung in einen Docker-Container verlagert, lässt den Agen
 
 Kostenkontrollen sind nicht nur finanzielle Governance — sie sind ein Sicherheitsmechanismus. Ein außer Kontrolle geratener Agent, der unbegrenzt Tokens verbraucht, ist ein Ressourcenmissbrauchsangriff, ob durch bösartige Prompt Injection ausgelöst oder durch einen einfachen Bug in der Reasoning-Schleife des Agenten.
 
-OpenLegions Budgetdurchsetzung funktioniert auf Orchestrator-Ebene:
+Das Monatslimit eines Workspace lässt sich am Abrechnungstag des Kunden ausrichten. Ein optionales Tageslimit gilt pro UTC-Tag. Neue Workspaces übernehmen die Limits der Vorlage.
 
-- Jeder Agent hat ein eigenes konfigurierbares Budget, abgerechnet in Credits
-- Der Verbrauch wird in Echtzeit erfasst. Für jede Aufgabe ist der Credit-Verbrauch auf der Plattform einsehbar
-- Erreicht ein Agent sein Limit, gibt der Orchestrator eine Hartabschaltung aus — der Agent wird angehalten
-- Der Rest der Workflow-Pipeline läuft weiter oder pausiert kontrolliert
-- Kostendaten sind im Dashboard mit Aufschlüsselung pro Agent sichtbar
+Erreicht ein laufender Auftrag sein eigenes Budget, endet er mit `run_budget_exhausted`. Das Workspace-Limit entscheidet, welche neuen Läufe starten können.
 
-Kein anderes großes KI-Agenten-Framework bietet diese Fähigkeit integriert, laut öffentlicher Dokumentation zum Zeitpunkt des Schreibens.
+[Credits und Ausgabenlimits](https://platform.openlegion.ai/docs/guides/money)
 
 ## Compliance und Audit-Erwägungen
 
@@ -163,7 +159,7 @@ OpenLegion ist **für Umgebungen ausgelegt**, die Compliance-Kontrollen verlange
 ## CTA
 
 **Spielen Sie Agenten aus, die standardmäßig sicher sind.**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai)
+[Agenten in dein Produkt einbinden](/platform) | [Dokumentation lesen](https://docs.openlegion.ai)
 
 ---
 
@@ -185,7 +181,7 @@ Isolation kann auf verschiedenen Ebenen greifen. In einem gemeinsamen Python-Pro
 
 ### Warum brauchen KI-Agenten Budget-/Kostenkontrollen?
 
-Autonome Agenten können in rekursive Schleifen geraten, exzessive API-Aufrufe machen oder dazu manipuliert werden, Ressourcen weit über das Notwendige hinaus zu verbrauchen. Ohne Budget-Kontrollen kann ein einzelner außer Kontrolle geratener Agent in Minuten hunderte Dollar in Tokens leeren. In Multi-Agenten-Systemen verstärkt sich das — jeder Agent multipliziert das Risiko. OpenLegion gibt jedem Agenten ein eigenes Budget mit harter Abschaltung, abgerechnet in Credits, und begrenzt so den Credit-Verbrauch. Bei einem eigenen Modellschlüssel rechnet der Anbieter die Inferenz direkt ab.
+Autonome Agenten können in rekursive Schleifen geraten, exzessive API-Aufrufe machen oder dazu manipuliert werden, Ressourcen weit über das Notwendige hinaus zu verbrauchen. Ohne Budget-Kontrollen kann ein einzelner außer Kontrolle geratener Agent in Minuten hunderte Dollar in Tokens leeren. In Multi-Agenten-Systemen verstärkt sich das — jeder Agent multipliziert das Risiko. Benötigen zwei Läufe jeweils zehn Credits, müssen mindestens zwanzig Credits verfügbar sein, damit beide gleichzeitig starten können. Bei einem eigenen Modellschlüssel rechnet der Anbieter die Inferenz direkt ab.
 
 ### Sind sichere KI-Agenten mit BYO-Keys möglich?
 

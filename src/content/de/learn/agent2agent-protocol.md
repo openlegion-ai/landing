@@ -216,4 +216,4 @@ A2A stellt das Wire-Format für Agenten-Interoperabilität bereit. Das Sicherhei
 
 Für Systeme, bei denen Agenten-zu-Agenten-Aufrufe echte Anmeldedaten tragen, auf sensible Daten zugreifen oder irreversible Aktionen auslösen, ist die Durchsetzung auf Infrastrukturebene die einzige zuverlässige Garantie. Siehe [KI-Agentensicherheit und Bedrohungsmodell](/learn/ai-agent-security) oder [Multi-Agenten-Systemarchitektur](/learn/multi-agent-systems).
 
-[Führen Sie Multi-Agenten-Systeme aus, bei denen jeder Agenten-zu-Agenten-Aufruf standardmäßig authentifiziert, protokolliert und anmeldedaten-isoliert ist - starten Sie auf OpenLegion](https://app.openlegion.ai)
+[Agenten in dein Produkt einbinden](/platform)

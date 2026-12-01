@@ -372,7 +372,7 @@ For the framework selection decision that precedes this guide, see [AI agent fra
 ## Get Started
 
 **Build your first production-safe agent in under an hour.**
-[Start Building on OpenLegion](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai) | [What Is an AI Agent?](/learn/what-is-an-ai-agent)
+[Embed agents in your product](/platform) | [Read the Docs](https://docs.openlegion.ai) | [What Is an AI Agent?](/learn/what-is-an-ai-agent)
 
 ---
 

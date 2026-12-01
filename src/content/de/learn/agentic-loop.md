@@ -198,6 +198,6 @@ Der Agentic Loop ist der Ort, an dem die Zuverlässigkeit des Agenten gewonnen o
 
 OpenLegion erzwingt Budget-Obergrenzen und Iterationslimits in der Policy-Engine — außerhalb des LLM-Denkens des Agenten, nicht durch Prompt-Injection überschreibbar.
 
-[Beginnen Sie mit OpenLegion](https://app.openlegion.ai) — harte Loop-Limits und agentenbezogene Budget-Durchsetzung integriert.
+[Agenten in dein Produkt einbinden](/platform) — harte Loop-Limits und agentenbezogene Budget-Durchsetzung integriert.
 
 Für die Muster, die mehrere Agenten-Loops zu Produktionssystemen zusammensetzen, siehe [wie Agentic Workflows mehrere Loops zu Produktionspipelines zusammensetzen](/learn/agentic-workflows).

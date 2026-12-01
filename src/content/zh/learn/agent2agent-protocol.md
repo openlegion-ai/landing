@@ -212,4 +212,4 @@ A2A提供了跨框架和供应商智能体互操作性的线格式。安全模�
 
 有关完整威胁分类，请参阅[AI智能体安全与威胁模型](/learn/ai-agent-security)，有关协调模式，请参阅[多智能体系统架构](/learn/multi-agent-systems)。
 
-[在OpenLegion上运行每次智能体间调用都默认进行身份验证、日志记录和凭证隔离的多智能体系统](https://app.openlegion.ai)
+[将智能体嵌入你的产品](/platform)

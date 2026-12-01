@@ -256,11 +256,12 @@
   .roles { justify-content: space-between; gap: 3px 8px; }
   .role span { min-block-size: 38px; flex-direction: row; align-items: center; gap: 5px; font-size: .78rem; }
   .role img { inline-size: 24px; block-size: 24px; }
-  .assignment { gap: 16px; padding-block: 15px 19px; }
+  .assignment { grid-area: 3 / 1; gap: 16px; padding-block: 17px 19px; }
   .prompt h3 { max-inline-size: 30ch; }
   .tasks ol { gap: 3px; }
-  .desk { grid-area: 3 / 1; padding: 20px var(--inset) 24px; border-inline-start: 0; border-block-start: 1px solid var(--line-2); }
+  .desk { grid-area: 2 / 1; padding: 15px var(--inset) 19px; border-inline-start: 0; border-block: 1px solid var(--line-2); }
   .paper { min-block-size: 246px; padding: 15px 19px 7px; }
+  .briefCard { justify-content: start; }
   .fileTitle { margin-block: 12px; }
   .sheets { max-inline-size: 390px; }
 }

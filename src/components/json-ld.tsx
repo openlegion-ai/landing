@@ -1,4 +1,4 @@
-import { ogLocaleFor } from "@/lib/content-page-helpers";
+import { ogImagePath } from "@/lib/content-page-helpers";
 
 export interface JsonLdProps {
   data: Record<string, unknown> | Record<string, unknown>[];
@@ -258,21 +258,19 @@ const ENTITY_MENTIONS = [
   { "@type": "Thing", name: "Multitenancy",           sameAs: "https://en.wikipedia.org/wiki/Multitenancy" },
 ];
 
+function speakable(sections?: string[]) {
+  return sections?.length ? { "@type": "SpeakableSpecification", cssSelector: sections } : undefined;
+}
+
 export interface EntityMention {
   "@type": string;
   name: string;
   sameAs?: string;
 }
 
-/**
- * Image URL for an Article / WebPage / CollectionPage: the same
- * /og/<locale>/<slug>.png the page's own metadata points at, with locales
- * Satori can't render clamped to English by ogLocaleFor. (The old
- * locale-less /og/<slug>.png path 404s.)
- */
+/** Keep the structured-data image identical to the page's share image. */
 function ogImageUrl(slug: string, locale: string) {
-  const slugForOg = slug.replace(/^\//, "").replace(/\//g, "-");
-  return `${SITE_BASE}/og/${ogLocaleFor(locale)}/${slugForOg}.png`;
+  return SITE_BASE + ogImagePath(slug, locale);
 }
 
 /**
@@ -288,6 +286,7 @@ export function buildWebPageSchema(
   slug: string,
   datePublished?: string,
   locale: string = "en",
+  readAloudSections?: string[],
 ) {
   const ids = pageIds(slug, locale);
   return {
@@ -310,10 +309,7 @@ export function buildWebPageSchema(
       height: 630,
     },
     publisher: { "@id": ORG_ID },
-    speakable: {
-      "@type": "SpeakableSpecification",
-      cssSelector: [".definition-block", ".faq-section"],
-    },
+    speakable: speakable(readAloudSections),
   };
 }
 
@@ -325,6 +321,7 @@ export function buildArticleSchema(
   datePublished?: string,
   extraMentions: EntityMention[] = [],
   locale: string = "en",
+  readAloudSections?: string[],
 ) {
   const ids = pageIds(slug, locale);
 
@@ -351,10 +348,7 @@ export function buildArticleSchema(
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     inLanguage: locale,
-    speakable: {
-      "@type": "SpeakableSpecification",
-      cssSelector: [".definition-block", ".faq-section"],
-    },
+    speakable: speakable(readAloudSections),
     // Shared canonical entity mentions plus page-specific topical mentions
     // — comparison/<x> pages should mention the competitor, learn/<x> pages
     // should mention the technologies they describe, etc.
@@ -374,6 +368,7 @@ export function buildCollectionPageSchema(
   slug: string,
   datePublished?: string,
   locale: string = "en",
+  readAloudSections?: string[],
 ) {
   const ids = pageIds(slug, locale);
 
@@ -397,10 +392,7 @@ export function buildCollectionPageSchema(
       height: 630,
     },
     publisher: { "@id": ORG_ID },
-    speakable: {
-      "@type": "SpeakableSpecification",
-      cssSelector: [".definition-block", ".faq-section"],
-    },
+    speakable: speakable(readAloudSections),
     mentions: ENTITY_MENTIONS,
   };
 }

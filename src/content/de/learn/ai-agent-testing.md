@@ -344,7 +344,7 @@ Agent-Tests ist die Disziplin, die Agent-Produkte von Agent-Demos trennt. Die Fe
 | Benchmark (AgentBench/WebArena) | Framework-Fähigkeits-Baseline, Regression über Model-Upgrades | Ja | Am höchsten |
 | Validator-Stage (CI-Gate) | Schema-Verletzungen, Qualitätsgrenzen, Strukturfehler vor der Produktion | Optional | Mittel |
 
-[Beginnen Sie mit OpenLegion zu bauen](https://app.openlegion.ai) — liefern Sie Agenten mit eingebauten Validator-Stages, beleg-nativen Audit-Trails für Test-Replay, und Credentials im Vault, die die Credential-Exfiltrations-Oberfläche strukturell eliminieren, bevor Ihr erster adversarialer Test überhaupt läuft.
+[Agenten in dein Produkt einbinden](/platform) — liefern Sie Agenten mit eingebauten Validator-Stages, beleg-nativen Audit-Trails für Test-Replay, und Credentials im Vault, die die Credential-Exfiltrations-Oberfläche strukturell eliminieren, bevor Ihr erster adversarialer Test überhaupt läuft.
 
 <!-- SCHEMA: FAQPage -->
 

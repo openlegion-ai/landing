@@ -27,7 +27,7 @@ related:
 
 Cada framework de agentes de IA le da herramientas para construir agentes. Casi ninguno le da herramientas para contenerlos. Cuando un agente puede llamar APIs, navegar la web, ejecutar código y acceder a bases de datos, la pregunta de seguridad no es si algo puede salir mal — es cómo se ve el radio de explosión cuando ocurre.
 
-La **seguridad de agentes de IA** es la práctica de restringir agentes autónomos para que un agente comprometido, mal configurado o con comportamiento errático no pueda filtrar credenciales, exfiltrar datos, vaciar presupuestos o escalar privilegios. OpenLegion trata esto como una preocupación arquitectónica central, no un complemento. Cada acción es una intención verificada por un único motor de políticas antes de ocurrir, las credenciales viven en una bóveda fuera del modelo y cada agente lleva su propio presupuesto — todo habilitado por defecto.
+La **seguridad de agentes de IA** es la práctica de restringir agentes autónomos para que un agente comprometido, mal configurado o con comportamiento errático no pueda filtrar credenciales, exfiltrar datos, vaciar presupuestos o escalar privilegios. OpenLegion trata esto como una preocupación arquitectónica central, no un complemento. Cada acción es una intención verificada por un único motor de políticas antes de ocurrir, las credenciales viven en una bóveda fuera del modelo.
 
 En la versión alojada de OpenLegion Platform, el socio que integra la plataforma puede habilitar una [clave de modelo propia de Anthropic u OpenAI](https://platform.openlegion.ai/docs/guides/model-keys) para un espacio de trabajo. El proveedor factura directamente las llamadas al modelo que generan las respuestas de los agentes. Otros recursos, como el mantenimiento de la memoria, pueden seguir consumiendo créditos. En OpenLegion App, el plan Pro permite guardar la clave en la configuración.
 
@@ -70,7 +70,7 @@ Ningún sistema puede garantizar inmunidad completa a la inyección de prompt. E
 
 **Cuán común.** Esto está listado como OWASP LLM10:2025 (Consumo Ilimitado). La mayoría de los sistemas de facturación cloud no detienen automáticamente los cargos cuando se exceden los presupuestos — las alertas se disparan, pero el medidor sigue corriendo. Los reportes comunitarios de usuarios de CrewAI y LangGraph describen bucles que queman tokens, consumiendo 10 veces los presupuestos esperados.
 
-**Cómo lo mitiga OpenLegion.** Presupuestos por agente con corte estricto. Cada agente del equipo tiene su propio presupuesto, y la plataforma registra cuántos créditos consume cada ejecución. Cuando se alcanza el límite, la [capa de orquestación](/learn/ai-agent-orchestration) detiene a ese agente específico. El resto del flujo continúa o pausa con gracia. No hay una "advertencia suave" que se ignore — el corte se aplica a nivel de plataforma.
+**Cómo lo mitiga OpenLegion.** Antes de empezar, cada ejecución reserva todo su presupuesto en el espacio de trabajo del cliente. Si otras ejecuciones tienen reservados los créditos necesarios, la nueva puede esperar. Al terminar una ejecución, los créditos que no se hayan usado vuelven a estar disponibles.
 
 ### Amenaza 4: Exfiltración de datos
 
@@ -139,15 +139,11 @@ Si se usa un contenedor Docker solo para ejecutar código, el proceso del agente
 
 Los controles de coste no son solo gobernanza financiera — son un mecanismo de seguridad. Un agente descontrolado consumiendo tokens ilimitados es un ataque de abuso de recursos, ya sea activado por inyección maliciosa de prompt o por un simple bug en el bucle de razonamiento del agente.
 
-La aplicación de presupuesto de OpenLegion funciona a nivel del orquestador:
+El límite mensual del espacio de trabajo puede renovarse el día de facturación del cliente. El límite diario opcional se aplica por día UTC. Los espacios nuevos heredan los límites de la plantilla.
 
-- Cada agente tiene su propio presupuesto configurable, medido en créditos
-- El uso se rastrea en tiempo real y se pueden consultar los créditos que consume cada tarea en la plataforma
-- Cuando un agente alcanza su límite, el orquestador emite un corte estricto — el agente se detiene
-- El resto del pipeline del flujo continúa o pausa con gracia
-- Los datos de coste son visibles en el panel con desgloses por agente
+Si una ejecución agota su propio presupuesto, termina con `run_budget_exhausted`. El límite del espacio de trabajo determina qué ejecuciones pueden empezar.
 
-Ningún otro framework importante de agentes de IA proporciona esta capacidad integrada, basado en documentación pública al momento de escribir.
+[Créditos y límites de gasto](https://platform.openlegion.ai/docs/guides/money)
 
 ## Consideraciones de Cumplimiento y Auditoría
 
@@ -163,7 +159,7 @@ OpenLegion está **diseñado para entornos que requieren** controles de cumplimi
 ## CTA
 
 **Despliegue agentes que son seguros por defecto.**
-[Empezar](https://app.openlegion.ai) | [Leer la documentación](https://docs.openlegion.ai)
+[Integrar agentes en tu producto](/platform) | [Leer la documentación](https://docs.openlegion.ai)
 
 ---
 
@@ -185,7 +181,7 @@ El aislamiento puede aplicarse a distintos niveles. Si varios agentes comparten 
 
 ### ¿Por qué los agentes de IA necesitan controles de presupuesto / coste?
 
-Los agentes autónomos pueden entrar en bucles recursivos, hacer llamadas API excesivas o ser manipulados para consumir recursos mucho más allá de lo necesario. Sin controles de presupuesto, un único agente descontrolado puede vaciar cientos de dólares en tokens en minutos. En sistemas multi-agente esto se compone — cada agente multiplica el riesgo. OpenLegion detiene al agente cuando alcanza su presupuesto en créditos. Si se usa una clave de modelo propia, el proveedor factura la inferencia directamente.
+Los agentes autónomos pueden entrar en bucles recursivos, hacer llamadas API excesivas o ser manipulados para consumir recursos mucho más allá de lo necesario. Sin controles de presupuesto, un único agente descontrolado puede vaciar cientos de dólares en tokens en minutos. En sistemas multi-agente esto se compone — cada agente multiplica el riesgo. Por ejemplo, para que dos ejecuciones con un presupuesto de diez créditos cada una empiecen a la vez, hacen falta al menos veinte créditos disponibles. Si se usa una clave de modelo propia, el proveedor factura la inferencia directamente.
 
 ### ¿Son posibles los agentes de IA seguros con claves BYO?
 

@@ -111,7 +111,7 @@ OpenLegionはローンチ時にブラウザ自動化を出荷せず、エージ�
 ## OpenLegionで安全なエージェントアクションを始める
 
 **ボルト保管のクレデンシャル、タスクごとのサンドボックス実行、行動前の承認でエージェントを実行する。**
-[始める](https://app.openlegion.ai) | [ドキュメントを読む](https://docs.openlegion.ai) | [プラットフォームを見る](/learn/ai-agent-platform)
+[自社製品にエージェントを組み込む](/platform) | [ドキュメントを読む](https://docs.openlegion.ai) | [プラットフォームを見る](/learn/ai-agent-platform)
 
 ---
 

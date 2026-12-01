@@ -140,7 +140,7 @@ PM:較小的點數預算(主要規劃,用量低)。Engineer:較大的點數預�
 ## CTA
 
 **準備編排安全的代理團隊?**
-[立即開始](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai)
+[將 AI 代理嵌入自家產品](/platform) | [閱讀文件](https://docs.openlegion.ai)
 
 ---
 

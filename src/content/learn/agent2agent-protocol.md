@@ -280,4 +280,4 @@ A2A provides the wire format for agent interoperability across frameworks and ve
 
 For systems where agent-to-agent calls carry real credentials, access sensitive data, or trigger irreversible actions, infrastructure-layer enforcement is the only reliable guarantee. See [AI agent security and threat model](/learn/ai-agent-security) for the full threat taxonomy, or [multi-agent systems architecture](/learn/multi-agent-systems) for coordination patterns.
 
-[Run multi-agent systems where every agent-to-agent call is authenticated, logged, and credential-isolated by default — get started on OpenLegion](https://app.openlegion.ai)
+[Embed agents in your product](/platform)

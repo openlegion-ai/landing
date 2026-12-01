@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CalendarClock, FileText, ShieldCheck } from "lucide-react";
-import { productSharePath } from "@/lib/content-page-helpers";
+import { ogImagePath } from "@/lib/content-page-helpers";
 import { Footer } from "@/components/footer";
 import { buildBreadcrumbSchema, JsonLd } from "@/components/json-ld";
 import { CtaLink } from "@/components/site/cta-link";
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const alternates = navPageAlternates(locale, "/app");
   const image = locale === "en"
     ? { url: `${SITE_URL}${assetPath}/research-share.webp`, width: 892, height: 468, alt: t("researchAlt") }
-    : { url: `${SITE_URL}${productSharePath(locale, "app")}`, width: 1200, height: 630, alt: t("title") };
+    : { url: `${SITE_URL}${ogImagePath("/app", locale)}`, width: 1200, height: 630, alt: t("title") };
 
   return {
     title: { absolute: title },

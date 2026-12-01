@@ -101,7 +101,7 @@ Agenten-Observability ist das neue APM — und das KI-Ökosystem wiederholt jede
 ## CTA
 
 **Produktions-Agenten brauchen Produktions-Observability — eingebaut, nicht angeschraubt.**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai)
+[Agenten in dein Produkt einbinden](/platform) | [Dokumentation lesen](https://docs.openlegion.ai)
 
 ---
 

@@ -161,6 +161,6 @@ O loop agêntico é onde a confiabilidade do agente é ganha ou perdida. Padrõe
 
 OpenLegion impõe limites de orçamento e limites de iteração no seu motor de políticas — fora de banda do raciocínio LLM do agente, não substituível por injeção de prompt.
 
-[Comece a construir no OpenLegion](https://app.openlegion.ai) — limites rígidos de loop e aplicação de orçamento por agente integrados.
+[Integrar agentes ao seu produto](/platform) — limites rígidos de loop e aplicação de orçamento por agente integrados.
 
 Para os padrões que compõem múltiplos loops de agentes em sistemas de produção, ver [como os fluxos de trabalho agênticos compõem múltiplos loops em pipelines de produção](/learn/agentic-workflows).

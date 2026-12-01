@@ -90,7 +90,7 @@ MCP is the most important agent-ecosystem standard since OpenAPI — it collapse
 ## CTA
 
 **Deploy agents with production-grade controls built in.**
-[Get Started](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai)
+[Embed agents in your product](/platform) | [Read the Docs](https://docs.openlegion.ai)
 
 ---
 

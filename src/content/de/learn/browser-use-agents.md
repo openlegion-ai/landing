@@ -111,7 +111,7 @@ Drei Ansätze: Verhaltensbasierter Browser (Fingerprint-Resistenz), Solver-Servi
 ## Sicher mit Agenten-Aktionen in OpenLegion starten
 
 **Agenten mit Credentials im Vault, einem Sandbox-Lauf pro Aufgabe und Freigaben vor dem Handeln betreiben.**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai) | [Plattform ansehen](/learn/ai-agent-platform)
+[Agenten in dein Produkt einbinden](/platform) | [Dokumentation lesen](https://docs.openlegion.ai) | [Plattform ansehen](/learn/ai-agent-platform)
 
 ---
 

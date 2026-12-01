@@ -359,7 +359,7 @@ Three concrete failure modes that turn a cost-saving feature into a cost-increas
 | **Per-project API key isolation (per-tenant cache entries — no cross-tenant bleed)** | Credential handles per workspace | Manual | Manual | Manual | Manual |
 | **Cache hit rate monitoring (cache_read_input_tokens in observability pipeline)** | Policy-engine tagged, observable | Manual (LangSmith) | Manual | Manual | Manual |
 
-[Start building on OpenLegion](https://app.openlegion.ai) — stable agent definitions, cache-first architecture by default.
+[Embed agents in your product](/platform) — stable agent definitions, cache-first architecture by default.
 
 For broader LLM cost controls beyond caching — model selection, prompt compression, quantized models, and batch inference — see [LLM cost optimization at the model and infrastructure layer](/learn/llm-cost-optimization).
 

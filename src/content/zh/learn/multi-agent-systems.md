@@ -97,7 +97,7 @@ OpenLegion 把工作组织为目标 → 任务 → 智能体，并让统一的�
 ## CTA
 
 **具有架构安全保证的多智能体协调。**
-[开始使用](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai) | [查看平台](/learn/ai-agent-platform)
+[将智能体嵌入你的产品](/platform) | [阅读文档](https://docs.openlegion.ai) | [查看平台](/learn/ai-agent-platform)
 
 ---
 

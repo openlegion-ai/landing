@@ -274,7 +274,7 @@ Three concrete numbers that frame the AaaS security decision:
 | **WORM audit log per tenant (SOC 2 CC6.1)** | Native | CloudTrail | Cloud Audit Logs | N/A | Developer responsibility |
 | **Agent definition in git (full permission change audit trail)** | Not in git — in-app, every change audited | Console/API | Console/API | N/A | Developer responsibility |
 
-[Start building on OpenLegion](https://app.openlegion.ai), deploy agents with architectural credential isolation via vault-held credential handles, per-agent credit budgets enforced by the policy engine, and per-workspace ACLs that make cross-tenant state access architecturally impossible, not just policy-prohibited.
+[Embed agents in your product](/platform), deploy agents with architectural credential isolation via vault-held credential handles, per-agent credit budgets enforced by the policy engine, and per-workspace ACLs that make cross-tenant state access architecturally impossible, not just policy-prohibited.
 
 <!-- SCHEMA: FAQPage -->
 

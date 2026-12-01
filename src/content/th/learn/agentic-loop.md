@@ -154,6 +154,6 @@ Agentic Loop คือที่ที่ความน่าเชื่อถ�
 
 OpenLegion บังคับใช้ข้อจำกัดงบประมาณและข้อจำกัดการวนซ้ำใน policy engine — นอกขอบเขตการใช้เหตุผล LLM ของ agent ไม่สามารถถูก override โดย prompt injection
 
-[เริ่มสร้างบน OpenLegion](https://app.openlegion.ai) — ข้อจำกัดลูปที่เข้มงวดและการบังคับใช้งบประมาณต่อ agent ในตัว
+[ฝังเอเจนต์ในแอปของคุณ](/platform) — ข้อจำกัดลูปที่เข้มงวดและการบังคับใช้งบประมาณต่อ agent ในตัว
 
 สำหรับรูปแบบที่รวม agent loop หลายตัวเป็นระบบ production ดู [วิธีที่ agentic workflow รวมลูปหลายตัวเป็น production pipeline](/learn/agentic-workflows)

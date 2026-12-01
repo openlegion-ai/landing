@@ -6,7 +6,8 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { GITHUB_URL, DISCORD_URL, TWITTER_URL, RTL_LOCALES, SUPPORTED_LOCALES } from "@/lib/constants";
-import { productSharePath } from "@/lib/content-page-helpers";
+import { ogImagePath } from "@/lib/content-page-helpers";
+import { OG_LOCALE_MAP, SITE_URL, navPageAlternates } from "@/lib/seo";
 import { Navbar } from "@/components/navbar";
 import { ConsentManager } from "@/components/consent-manager";
 import { gaBootstrapScript } from "@/lib/consent";
@@ -30,27 +31,11 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-/** Map locale codes to OG locale format */
-const OG_LOCALE_MAP: Record<string, string> = {
-  en: "en_US", zh: "zh_CN", "zh-TW": "zh_TW", ja: "ja_JP", ko: "ko_KR",
-  es: "es_ES", fr: "fr_FR", de: "de_DE", pt: "pt_BR", ar: "ar_SA",
-  hi: "hi_IN", ru: "ru_RU", th: "th_TH",
-};
-
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations("platformMeta");
-  const base = "https://www.openlegion.ai";
-
-  // Build hreflang alternates for <link rel="alternate" hreflang="..." />
-  const languages: Record<string, string> = {};
-  for (const loc of SUPPORTED_LOCALES) {
-    languages[loc] = `${base}/${loc}`;
-  }
-  languages["x-default"] = `${base}/en`;
-
   return {
-    metadataBase: new URL(base),
+    metadataBase: new URL(SITE_URL),
     title: {
       default: t("homeTitle"),
       template: "%s | OpenLegion",
@@ -80,25 +65,22 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       apple: "/apple-touch-icon.png",
     },
     manifest: "/site.webmanifest",
-    alternates: {
-      canonical: `${base}/${locale}`,
-      languages,
-    },
+    alternates: navPageAlternates(locale, "/"),
     openGraph: {
       title: t("homeOgTitle"),
       description: t("homeOgDescription"),
       type: "website",
       siteName: "OpenLegion",
-      url: `${base}/${locale}`,
+      url: `${SITE_URL}/${locale}`,
       locale: OG_LOCALE_MAP[locale] || "en_US",
-      images: [{ url: productSharePath(locale, "home"), width: 1200, height: 630, alt: t("homeOgTitle") }],
+      images: [{ url: ogImagePath("/home", locale), width: 1200, height: 630, alt: t("homeOgTitle") }],
     },
     twitter: {
       card: "summary_large_image",
       site: "@openlegion",
       title: t("homeOgTitle"),
       description: t("homeOgDescription"),
-      images: [productSharePath(locale, "home")],
+      images: [ogImagePath("/home", locale)],
     },
     robots: {
       index: true,
@@ -171,7 +153,7 @@ export default async function LocaleLayout({
           "Multi-agent systems",
           "Large language model deployment",
         ],
-        sameAs: [GITHUB_URL, TWITTER_URL, DISCORD_URL],
+        sameAs: ["https://github.com/openlegion-ai", TWITTER_URL, DISCORD_URL],
       },
       {
         "@type": "WebSite",

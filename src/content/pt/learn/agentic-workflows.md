@@ -177,7 +177,7 @@ A troca: OpenLegion é uma plataforma hospedada jovem ao lado do LangGraph com a
 ## CTA
 
 **Construa fluxos de trabalho agênticos com condições de parada rígidas, não esperadas.**
-[Começar](https://app.openlegion.ai) | [Documentação](https://docs.openlegion.ai) | [Aprender: Orquestração de agentes de IA](/learn/ai-agent-orchestration)
+[Integrar agentes ao seu produto](/platform) | [Documentação](https://docs.openlegion.ai) | [Aprender: Orquestração de agentes de IA](/learn/ai-agent-orchestration)
 
 ---
 

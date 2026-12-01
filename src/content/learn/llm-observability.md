@@ -461,4 +461,4 @@ The security constraint is non-negotiable: raw prompt logging to third-party Saa
 
 OTel Gen AI v1.29 (November 2024) is the first stable standard. Build your instrumentation and dashboards on v1.29-stable attribute names, not draft conventions from pre-November 2024 libraries.
 
-[Start building on OpenLegion](https://app.openlegion.ai) — the policy engine captures TTFT and token counts without content inspection; raw prompts never leave the platform; every agent carries its own credit budget, checked before each call.
+[Embed agents in your product](/platform) — the policy engine captures TTFT and token counts without content inspection; raw prompts never leave the platform; every agent carries its own credit budget, checked before each call.

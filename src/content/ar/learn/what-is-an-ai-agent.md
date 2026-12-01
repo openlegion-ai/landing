@@ -104,7 +104,7 @@ related:
 ## دعوة لاتخاذ إجراء
 
 **جاهز لتشغيل وكلاء حقيقيين، لا مجرد عروض توضيحية؟**
-[ابدأ الآن](https://app.openlegion.ai) | [اقرأ التوثيق](https://docs.openlegion.ai) | [قارن الأطر](/comparison)
+[استكشف فرق الذكاء الاصطناعي](/app) | [اقرأ التوثيق](https://docs.openlegion.ai) | [قارن الأطر](/comparison)
 
 ---
 

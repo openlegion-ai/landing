@@ -88,7 +88,7 @@ MCPはOpenAPI以来、最も重要なエージェントエコシステム標準�
 ## CTA
 
 **本番グレードの制御を組み込んだエージェントを展開しましょう。**
-[今すぐ始める](https://app.openlegion.ai) | [ドキュメントを読む](https://docs.openlegion.ai)
+[自社製品にエージェントを組み込む](/platform) | [ドキュメントを読む](https://docs.openlegion.ai)
 
 ---
 

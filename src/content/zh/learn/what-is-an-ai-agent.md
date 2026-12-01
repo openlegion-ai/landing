@@ -103,7 +103,7 @@ AI 智能体把同一个模型连接到它此前没有的两样东西上：工�
 ## CTA
 
 **准备好运行真正的智能体，而不只是演示了吗？**
-[立即开始](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai) | [对比框架](/comparison)
+[了解 AI 团队](/app) | [阅读文档](https://docs.openlegion.ai) | [对比框架](/comparison)
 
 ---
 
