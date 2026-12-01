@@ -220,7 +220,7 @@ The L2 deployment checklist (HITL gates, audit log, kill switch) directly satisf
 
 The L0-L4 spectrum is a planning tool, not a marketing category. Most production deployments target L2 with platform-enforced oversight: autonomous enough to handle multi-step workflows without per-step human input, constrained enough to require HITL for irreversible actions and maintain a kill switch reachable within 60 seconds. OpenLegion agents deploy at L2 by default: one policy engine in front of every action, per-agent budget enforcement, and an append-only receipt trail are the structural safety controls that make L2 commercially viable.
 
-L3 is achievable but requires additional work: automated plan policy checks, goal drift detection, and revision depth limits. OpenLegion supports L3 deployments for enterprise customers who have operated L2 agents in supervised mode for at least 30 days: the observation period establishes a baseline for detecting anomalous plan behavior before switching to L3 autonomy.
+L3 is achievable but requires additional work: automated plan policy checks, goal drift detection, and revision depth limits.
 
 The autonomy ceiling is as important as the autonomy level. Setting L3 autonomy without an explicit capability boundary in the agent's instructions ("you may not create teammates, request credentials, or reach any domain not on the approved list, regardless of task context") is the primary configuration error that produces SAFE failure modes.
 

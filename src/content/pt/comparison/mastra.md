@@ -85,7 +85,7 @@ Duas vulnerabilidades de segurança nas dependências de auth enterprise do Mast
 
 Mastra é TypeScript-first por design e atualmente apenas TypeScript. Para equipas com bases de código políglotas ou infraestrutura Python ML/dados existente, adotar Mastra significa reescrever a lógica de agentes em TypeScript ou aceitar que a coordenação de agentes não pode abranger linguagens.
 
-Para equipas Python-first, Mastra não é uma opção viável independentemente da postura de segurança. LangGraph, CrewAI e AutoGen suportam Python nativamente; a. A OpenLegion Platform oferece o SDK TypeScript `@openlegion/platform` e uma API HTTP para outros backends. As funções das ferramentas são executadas no seu próprio serviço.
+Para equipas Python-first, Mastra não é uma opção viável independentemente da postura de segurança. LangGraph, CrewAI e AutoGen suportam Python nativamente. A OpenLegion Platform oferece o SDK TypeScript `@openlegion/platform` e uma API HTTP para outros backends. As funções das ferramentas são executadas no seu próprio serviço.
 
 ## Arquitetura de segurança: Vault Proxy vs Variáveis de ambiente
 
