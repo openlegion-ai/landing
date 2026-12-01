@@ -141,7 +141,7 @@ Das EU-KI-Gesetz (wirksam ab August 2024) klassifiziert autonome Agenten in Hoch
 
 Das L0-L4-Spektrum ist ein Planungswerkzeug, keine Marketingkategorie. Die meisten Produktiveinsatze zielen auf L2 mit plattformseitiger Aufsicht ab. OpenLegion-Agenten werden standardmasig auf L2 eingesetzt: eine Policy-Engine vor jeder Aktion, Budget-Durchsetzung pro Agent und ein Append-only-Beleg-Protokoll sind die strukturellen Sicherheitskontrollen, die L2 kommerziell lebensfahi machen.
 
-L3 ist erreichbar, erfordert aber zusatzliche Arbeit. OpenLegion unterstutzt L3-Einsatze fur Unternehmenskunden, die L2-Agenten mindestens 30 Tage im uberwachten Modus betrieben haben.
+L3 ist erreichbar, erfordert aber zusatzliche Arbeit.
 
 Die Autonomieobergrenze ist genauso wichtig wie die Autonomiestufe. L3-Autonomie ohne explizite Fahigkeitsgrenze in den Anweisungen des Agenten ist der primarste Konfigurationsfehler, der SAFE-Fehlermodi erzeugt.
 

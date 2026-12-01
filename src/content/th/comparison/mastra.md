@@ -82,7 +82,9 @@ Mastra agents รับ LLM API keys ผ่าน `process.env` CVE-2025-61685 �
 
 การประสานงาน multi-agent ผ่านเป้าหมาย งาน และ agent พร้อมการปลุกด้วย event และการมอบหมาย ข้อมูลรับรองที่เก็บใน vault และฉีดเข้าไปนอกโมเดล การรันในแซนด์บ็อกซ์สำหรับทุกงาน งบประมาณเครดิตต่อ agent โมเดลเลือกด้วยพรีเซ็ต — Smartest, Smart หรือ Normal
 
-OpenLegion Platform มี TypeScript SDK ชื่อ `@openlegion/platform` และ HTTP API สำหรับแบ็กเอนด์อื่น ฟังก์ชันของเครื่องมือทำงานในบริการของคุณเอง **Trade-offs ที่ซื่อสัตย์:** ไม่มี SDK ให้ import — OpenLegion เป็นเว็บแอปที่โฮสต์ให้ ไม่ใช่ไลบรารีที่ฝังในบริการของคุณ ชุมชนเล็กกว่า 24,329 Stars ของ Mastra ไม่มี workflow visualization ในตัว
+### Trade-offs ที่ซื่อสัตย์
+
+OpenLegion Platform มี TypeScript SDK ชื่อ `@openlegion/platform` และ HTTP API สำหรับแบ็กเอนด์อื่น ฟังก์ชันของเครื่องมือทำงานในบริการของคุณเอง ชุมชนเล็กกว่า 24,329 Stars ของ Mastra ไม่มี workflow visualization ในตัว
 
 ดูสิ่งที่ [แพลตฟอร์ม AI agent ให้มากกว่าเฟรมเวิร์ค](/learn/ai-agent-platform) เปรียบเทียบ [OpenLegion กับ LangGraph](/comparison/langgraph), [OpenLegion กับ CrewAI](/comparison/crewai) และ [เฟรมเวิร์ค AI agent 2026](/learn/ai-agent-frameworks)
 

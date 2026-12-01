@@ -94,7 +94,7 @@ A scheduler with a "generate" button gives you a draft when you ask for one. An 
 
 ### What is AI social media management?
 
-It means using AI agents to plan, research and draft social posts on a schedule, while a person approves what's published. In OpenLegion the agent keeps the calendar, drafts in your voice using memory you can see and edit, and delivers drafts for you to review.
+It means using AI agents to plan, research and draft social posts on a schedule, while a person approves what's published. In OpenLegion the agent keeps the calendar, drafts in your voice using memory you can see and tell it to forget, and delivers drafts for you to review.
 
 ### Can OpenLegion post directly to X, LinkedIn, Instagram or TikTok?
 

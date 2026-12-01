@@ -139,7 +139,7 @@ A Lei de IA da UE (em vigor desde agosto de 2024) classifica os agentes autónom
 
 O espectro L0-L4 é uma ferramenta de planeamento, não uma categoria de marketing. A maioria das implantações em produção visam L2 com supervisão aplicada pela plataforma. Os agentes OpenLegion são implantados por defeito em L2: um único motor de políticas na frente de cada ação, orçamentos de créditos por agente e uma trilha de recibos append-only.
 
-L3 é alcançável mas requer trabalho adicional. O OpenLegion suporta implantações L3 para clientes empresariais que operaram agentes L2 em modo supervisionado durante pelo menos 30 dias.
+L3 é alcançável mas requer trabalho adicional.
 
 Para o quadro de governação que cobre a política de agentes autónomos numa organização, ver [governação de agentes IA](/learn/ai-agent-governance). Para os padrões HITL que implementam os portões de aprovação L2 e L3, ver [agentes IA human-in-the-loop](/learn/human-in-the-loop-ai-agents).
 

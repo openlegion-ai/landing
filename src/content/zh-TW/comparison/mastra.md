@@ -89,7 +89,7 @@ OpenLegion 的凭据金库位于模型之外、智能体与其呼叫的服务之
 
 通过目标、任务与智能体进行多智能体协同，并具备事件唤醒与委派。金库在模型之外注入凭据。每项任务一次沙箱执行。每个智能体的点数預算。模型以預設組合挑选 — Smartest、Smart 或 Normal。
 
-OpenLegion Platform 提供 TypeScript SDK `@openlegion/platform` 和供其他後端使用的 HTTP API。工具函式在您自己的服務中執行。社区规模小于 Mastra 的 24,329 star。
+OpenLegion Platform 提供 TypeScript SDK `@openlegion/platform` 和供其他後端使用的 HTTP API。工具函式在您自己的服務中執行。社群規模小於 Mastra 的 24,329 顆星。
 
 [了解 AI 智能体平台超越框架的价值](/learn/ai-agent-platform)。另请参阅 [OpenLegion vs LangGraph](/comparison/langgraph)、[OpenLegion vs CrewAI](/comparison/crewai)、[OpenLegion vs AutoGen](/comparison/autogen)。[2026 年 AI 智能体框架对比](/learn/ai-agent-frameworks)提供全景视图。
 <!-- SCHEMA: FAQPage -->
