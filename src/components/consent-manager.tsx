@@ -10,6 +10,7 @@ import {
   inConsentRegion,
   type ConsentChoice,
 } from "@/lib/consent";
+import { MARKETING_READY_EVENT } from "@/lib/analytics";
 
 const CLARITY_ID = "voko6al3fo";
 const META_PIXEL_ID = "2386274771877282";
@@ -73,6 +74,7 @@ function loadMarketingTags(): void {
       fbq("init", META_PIXEL_ID);
       fbq("track", "PageView");
     }
+    w.dispatchEvent(new Event(MARKETING_READY_EVENT));
 
     // Tawk.to chat widget — the standard embed, written out.
     w.Tawk_API = w.Tawk_API || {};

@@ -4,6 +4,7 @@ import { Footer } from "@/components/footer";
 import { JsonLd, buildFAQSchema } from "@/components/json-ld";
 import { PageHead, SpecList, FaqList, CtaBand } from "@/components/site/page-parts";
 import { CtaLink } from "@/components/site/cta-link";
+import { PricingViewed } from "@/components/site/pricing-viewed";
 import { IconArrow } from "@/components/site/icons";
 import { DEMO_URL, WAITLIST_URL } from "@/lib/constants";
 import { navPageAlternates, OG_LOCALE_MAP, SITE_URL } from "@/lib/seo";
@@ -70,6 +71,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
   return (
     <>
       <JsonLd data={[breadcrumbJsonLd, buildFAQSchema(faq.map((f) => ({ question: f.q, answer: f.a })), "/pricing", locale)]} />
+      <PricingViewed />
       <main id="main">
         <PageHead
           crumbLabel={tc("breadcrumbAriaLabel")}
