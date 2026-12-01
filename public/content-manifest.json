@@ -1111,7 +1111,7 @@
     {
       "slug": "/learn/agent-as-a-service",
       "title": "Agent as a Service: Pricing, Tenant Isolation, and AaaS vs Self-Hosted",
-      "description": "Agent as a service (AaaS): AI agents on managed infrastructure with consumption pricing. Covers AWS Bedrock Agents, OpenAI Operator, CVE-2024-5184 isolation, and AaaS vs self-hosted TCO.",
+      "description": "Agent as a service (AaaS): AI agents on managed infrastructure with consumption pricing. Covers AWS Bedrock Agents, OpenAI Operator, credential isolation, and AaaS vs self-hosted TCO.",
       "primaryKeyword": "agent as a service",
       "secondaryKeywords": [],
       "schemaTypes": [
@@ -1711,7 +1711,7 @@
     {
       "slug": "/learn/ai-agent-guardrails",
       "title": "AI Guardrails: Input/Output Controls, Platform Enforcement, and LLM Safety",
-      "description": "AI guardrails: input, output, behavioral, and budget validation layers for LLM agents. OWASP LLM01 and LLM06, NeMo, AWS Bedrock, Guardrails AI, CVE-2024-5184, structural vs prompt-level enforcement.",
+      "description": "AI guardrails: input, output, behavioral, and budget validation layers for LLM agents. OWASP LLM01 and LLM06, NeMo, AWS Bedrock, Guardrails AI, structural vs prompt-level enforcement.",
       "primaryKeyword": "ai guardrails",
       "secondaryKeywords": [],
       "schemaTypes": [

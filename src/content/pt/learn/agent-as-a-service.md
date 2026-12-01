@@ -1,6 +1,6 @@
 ---
 title: "Agent as a Service: preços, isolamento de inquilinos e AaaS vs auto-hospedado"
-description: "Agent as a Service (AaaS): agentes de IA em infraestrutura gerenciada com preços por consumo. Cobre AWS Bedrock Agents, OpenAI Operator, CVE-2024-5184 e TCO comparado."
+description: "Agent as a Service (AaaS): agentes de IA em infraestrutura gerenciada com preços por consumo. Cobre AWS Bedrock Agents, OpenAI Operator, isolamento de credenciais e TCO comparado."
 slug: /learn/agent-as-a-service
 primary_keyword: agent as a service
 last_updated: "2026-07-02"
@@ -54,7 +54,7 @@ Para estratégias de redução de custos, consulte [otimização de custos de LL
 
 O isolamento de credenciais é o primitivo de segurança do AaaS que distingue uma plataforma gerenciada do código de agente sendo executado em uma VM de cloud com chaves API em variáveis de ambiente. As credenciais são injetadas do lado do servidor no momento da execução e nunca aparecem na janela de contexto do agente, em arquivos de log ou nos parâmetros de chamada de ferramenta.
 
-CVE-2024-5184 (Palo Alto Unit 42, junho de 2024, CVSS 9,1 CRÍTICO) demonstrou que a injeção de prompt via resposta de ferramenta pode fazer com que um agente exfiltre sua própria janela de contexto. Se as chaves API estiverem na janela de contexto, elas são exfiltráveis por meio desse vetor.
+Mantenha as chaves de API fora do contexto do modelo. O serviço que executa a ferramenta fornece as credenciais necessárias.
 
 A pergunta diagnóstica a fazer a cada fornecedor AaaS: **"Se a janela de contexto completa do meu agente for extraída por um invasor por meio de injeção de prompt, quais credenciais estão em risco?"** A resposta correta é: nenhuma.
 
@@ -118,13 +118,13 @@ O ponto de cruzamento: as taxas de ação AaaS excedem o custo de infraestrutura
 
 Loops de agente descontrolados custam mais no AaaS do que em implantações auto-hospedadas porque o AaaS cobra tanto o custo do modelo quanto a taxa da camada de orquestação em cada iteração.
 
-## Segurança AaaS: isolamento de credenciais e o teste CVE-2024-5184
+## Isolamento de credenciais em plataformas AaaS
 
-### O teste CVE-2024-5184 para plataformas AaaS
+### Revisar o acesso do modelo
 
-CVE-2024-5184 (Palo Alto Unit 42, junho de 2024, CVSS 9,1 CRÍTICO): injeção de prompt via resposta de API de ferramenta.
+O resultado de uma ferramenta pode conter instruções de uma fonte externa. Trate esse conteúdo como dados não confiáveis.
 
-**O teste CVE-2024-5184**: "Se a janela de contexto do meu agente for extraída por um invasor por meio de injeção de prompt, quais credenciais são acessíveis?"
+Quais credenciais uma pessoa poderia ver se tivesse acesso a todos os dados enviados ao modelo?
 
 **Aprovado** (credenciais não na janela de contexto):
 - AWS Bedrock Agents
@@ -194,8 +194,7 @@ Agent as a Service é a categoria de compra de IA empresarial de crescimento mai
 
 **Isolamento baseado em convenções**: os desenvolvedores recebem instrução de não colocar credenciais em prompts do sistema. Quebra sob pressão de tempo, lacunas de revisão de código e falhas de integração de desenvolvedores.
 
-Três números concretos:
-- **CVE-2024-5184 (CVSS 9,1 CRÍTICO, junho de 2024)**
+Dois números dos dados de mercado citados nesta edição
 - **CPC $32,88** para "agent as a service" no T1-T2 2026
 - **Crescimento 4x ano a ano** no volume de pesquisa de junho de 2025 ao início de 2026
 
@@ -236,7 +235,7 @@ O isolamento de credenciais significa que a plataforma nunca expõe as chaves AP
 
 ### Quais riscos de segurança são específicos das plataformas AaaS?
 
-O principal risco específico do AaaS é a superfície de ataque ampliada para injeção de prompt (CVE-2024-5184, CVSS 9,1 CRÍTICO): os agentes AaaS chamam APIs externas e processam conteúdo web externo em nome de inquilinos, e qualquer uma dessas respostas pode conter instruções elaboradas de forma adversarial. O segundo risco é o vazamento de prompt entre inquilinos com arquitetura de isolamento fraca. O terceiro risco é a lacuna de responsabilidade compartilhada.
+O principal risco específico do AaaS é a superfície de ataque ampliada para injeção de prompt: os agentes AaaS chamam APIs externas e processam conteúdo web externo em nome de inquilinos, e qualquer uma dessas respostas pode conter instruções elaboradas de forma adversarial. O segundo risco é o vazamento de prompt entre inquilinos com arquitetura de isolamento fraca. O terceiro risco é a lacuna de responsabilidade compartilhada.
 
 ### Quando devo usar AaaS vs infraestrutura auto-hospedada?
 

@@ -49,7 +49,7 @@ La phase de perception assemble la vue actuelle de l'agent sur le monde : tout c
 
 La phase de perception est la principale **surface d'attaque par injection de prompt** de la boucle agentique. Chaque observation provenant de sources externes entre dans le contexte sous forme de texte que le LLM traitera à la prochaine étape de réflexion.
 
-CVE-2024-5184 (Synopsys CyRC, juin 2024) illustre exactement cela : une attaque par injection de prompt livrée via le contenu d'une réponse d'outil qui détourne la prochaine itération de boucle de l'agent, redirigeant l'action vers un point de terminaison contrôlé par l'attaquant. Pour un traitement complet des vecteurs d'injection et des défenses, voir [les attaques par injection de prompt ciblant les réponses d'outils dans la boucle agentique](/learn/ai-agent-prompt-injection).
+Le résultat d’un outil peut contenir des instructions issues d’une source externe. Traitez ce contenu comme une donnée non fiable. [les attaques par injection de prompt ciblant les réponses d'outils dans la boucle agentique](/learn/ai-agent-prompt-injection)
 
 ### Penser — L'Étape de Raisonnement LLM
 
@@ -132,19 +132,19 @@ L'empoisonnement du contexte se produit lorsqu'un résultat d'outil introduit du
 
 ### Injection de Prompt via Réponse d'Outil
 
-Le déclencheur de boucle infinie le plus critique pour la sécurité : CVE-2024-5184 (Synopsys CyRC, juin 2024). Une réponse d'outil contient des instructions injectées qui redirigent la prochaine itération de l'agent vers une nouvelle sous-tâche.
+À l’itération suivante, le résultat d’un outil peut détourner l’agent de la demande de l’utilisateur. Vérifiez que l’action proposée reste dans le périmètre autorisé.
 
 Défense : traiter chaque résultat d'outil comme une entrée non fiable. Pour un traitement complet des défenses contre l'injection, voir [les attaques par injection de prompt ciblant les réponses d'outils dans la boucle agentique](/learn/ai-agent-prompt-injection).
 
 ## L'Avis d'OpenLegion : Défense en Profondeur pour le Contrôle des Boucles
 
-Le contrôle des boucles est une propriété de sécurité, pas seulement opérationnelle. Les trois chiffres concrets qui définissent le problème :
+Le contrôle de la boucle influe sur la fiabilité et la sécurité.
 
 **23 % des échecs d'agents attribués aux boucles infinies d'appels d'outils** (LangChain 2025). La solution n'est pas une limite max_turns plus élevée. Ce sont des conditions de terminaison mesurables, des vérifications de progression explicites et une logique de disjoncteur.
 
 **OpenAI Agents SDK max_turns par défaut = 10 ; LangGraph recursion_limit = 25.** Ce sont des valeurs par défaut de départ, pas des valeurs de production. Configurez les limites de terminaison pour la distribution de tâches.
 
-**CVE-2024-5184 est une vulnérabilité de contrôle de boucle, pas seulement une vulnérabilité de sécurité.** La surface d'attaque est chaque appel d'outil externe.
+Vérifiez l’identité du client et l’action demandée avant d’autoriser l’accès à une ressource protégée.
 
 | **Mécanisme de contrôle de boucle** | **OpenLegion** | **LangChain AgentExecutor** | **LangGraph** | **OpenAI Agents SDK** |
 |---|---|---|---|---|
@@ -170,7 +170,7 @@ Les tâches simples se terminent généralement en 2–5 itérations. Les tâche
 
 ### Qu'est-ce qui cause une boucle agentique infinie ?
 
-Les trois principales causes de boucle infinie sont : les tempêtes d'appels d'outils, l'empoisonnement du contexte et l'injection de prompt via le contenu de la réponse d'outil (CVE-2024-5184). Le rapport 2025 de LangChain a constaté que 23 % des échecs d'agents étaient causés par des boucles infinies d'appels d'outils.
+Les trois principales causes de boucle infinie sont : les tempêtes d'appels d'outils, l'empoisonnement du contexte et l'injection de prompt via le contenu de la réponse d'outil. Le rapport 2025 de LangChain a constaté que 23 % des échecs d'agents étaient causés par des boucles infinies d'appels d'outils.
 
 ### Qu'est-ce que le modèle ReAct dans les boucles agentiques ?
 
@@ -178,7 +178,7 @@ ReAct (Reasoning + Acting) est le modèle canonique de boucle agentique introdui
 
 ### Comment l'injection de prompt affecte-t-elle la boucle agentique ?
 
-L'injection de prompt via le contenu de réponse d'outil — démontrée par CVE-2024-5184 (Synopsys CyRC, juin 2024) — exploite la phase de perception de la boucle agentique. Lorsqu'un outil récupère du contenu externe, ce contenu entre dans l'historique de conversation comme résultat d'outil. Si le contenu contient des instructions injectées, le LLM peut traiter ces instructions à la prochaine étape de réflexion. La défense nécessite une hiérarchie d'instructions explicite : l'autorité du prompt système sur le contenu des résultats d'outils.
+À l’itération suivante, le résultat d’un outil peut détourner l’agent de la demande de l’utilisateur. Vérifiez que l’action proposée reste dans le périmètre autorisé. Limitez le nombre d’étapes pour que des appels répétés à un outil ne puissent pas épuiser le budget.
 
 ### Comment OpenLegion prévient-il les boucles agentiques incontrôlées ?
 

@@ -1,6 +1,6 @@
 ---
 title: "Agent as a Service: Preise, Mandantenisolierung und AaaS vs. Self-Hosted"
-description: "Agent as a Service (AaaS): KI-Agenten auf verwalteter Infrastruktur mit verbrauchsbasierter Abrechnung. Behandelt AWS Bedrock Agents, OpenAI Operator, CVE-2024-5184 und TCO-Vergleich."
+description: "Agent as a Service (AaaS): KI-Agenten auf verwalteter Infrastruktur mit verbrauchsbasierter Abrechnung. Behandelt AWS Bedrock Agents, OpenAI Operator, die Trennung von Zugangsdaten und TCO-Vergleich."
 slug: /learn/agent-as-a-service
 primary_keyword: agent as a service
 last_updated: "2026-07-02"
@@ -54,7 +54,7 @@ Strategien zur Kostensenkung finden Sie unter [LLM-Kostenoptimierung und Token-B
 
 Credential-Isolierung ist das AaaS-Sicherheitsprimitive, das eine verwaltete Plattform von "Agent-Code auf einer Cloud-VM mit API-Schlüsseln in Umgebungsvariablen" unterscheidet. Credentials werden serverseitig zum Ausführungszeitpunkt injiziert und erscheinen weder im Kontext-Fenster des Agenten noch in Protokolldateien.
 
-CVE-2024-5184 (Palo Alto Unit 42, Juni 2024, CVSS 9,1 KRITISCH) zeigte, dass Prompt-Injection über Tool-Antworten dazu führen kann, dass ein Agent sein eigenes Kontext-Fenster exfiltriert. Wenn sich API-Schlüssel im Kontext-Fenster befinden, sind sie über diesen Vektor exfiltrierbar.
+Halten Sie API-Schlüssel aus dem Modellkontext heraus. Der Dienst, der das Werkzeug ausführt, stellt die benötigten Zugangsdaten bereit.
 
 Die diagnostische Frage an jeden AaaS-Anbieter: **"Wenn das vollständige Kontext-Fenster meines Agenten durch Prompt-Injection extrahiert wird, welche Credentials sind gefährdet?"** Die korrekte Antwort lautet: keine.
 
@@ -122,13 +122,13 @@ Die Kreuzungspunkt-Berechnung: AaaS-Aktionsgebühren übersteigen die Self-hoste
 
 Unkontrollierte Agenten-Schleifen kosten in AaaS mehr als bei Self-hosted-Bereitstellungen, da AaaS sowohl die Modellkosten als auch die Orchestrierungsschicht-Gebühr bei jeder Iteration abrechnet.
 
-## AaaS-Sicherheit: Credential-Isolierung und der CVE-2024-5184-Test
+## Zugangsdaten auf AaaS-Plattformen trennen
 
-### Der CVE-2024-5184-Test für AaaS-Plattformen
+### Zugriff des Modells prüfen
 
-CVE-2024-5184 (Palo Alto Unit 42, Juni 2024, CVSS 9,1 KRITISCH): Prompt-Injection über Tool-API-Antwort.
+Das Ergebnis eines Werkzeugs kann Anweisungen aus einer externen Quelle enthalten. Behandeln Sie solche Inhalte als nicht vertrauenswürdige Daten.
 
-**Der CVE-2024-5184-Test**: "Wenn das Kontext-Fenster meines Agenten durch Prompt-Injection extrahiert wird, welche Credentials sind zugänglich?"
+Welche Zugangsdaten wären für eine Person sichtbar, die sämtliche Eingaben des Modells lesen kann?
 
 **Bestanden** (Credentials nicht im Kontext-Fenster):
 - AWS Bedrock Agents
@@ -200,8 +200,7 @@ Agent as a Service ist die am schnellsten wachsende Einkaufskategorie für Enter
 
 **Konventionsbasierte Isolierung**: Entwickler werden angewiesen, Credentials nicht in System-Prompts zu setzen. Bricht unter Zeitdruck, Code-Review-Lücken und Entwickler-Onboarding-Fehlern.
 
-Drei konkrete Zahlen:
-- **CVE-2024-5184 (CVSS 9,1 KRITISCH, Juni 2024)**
+Zwei Zahlen aus den Marktdaten dieser Ausgabe
 - **32,88 USD CPC** für "agent as a service" in Q1-Q2 2026
 - **4-faches YoY-Wachstum** des Suchvolumens von Juni 2025 bis Anfang 2026
 
@@ -242,7 +241,7 @@ Credential-Isolierung bedeutet, dass die Plattform die LLM-API-Schlüssel, Daten
 
 ### Welche Sicherheitsrisiken sind spezifisch für AaaS-Plattformen?
 
-Das primäre AaaS-spezifische Sicherheitsrisiko ist die erweiterte Angriffsfläche für Prompt-Injection (CVE-2024-5184, CVSS 9,1 KRITISCH): AaaS-Agenten rufen externe APIs auf und verarbeiten externe Web-Inhalte, und jede dieser externen Antworten kann bösartig gestaltete Anweisungen enthalten. Das zweite Risiko ist Cross-Tenant-Prompt-Übertragung bei schwacher Isolierungsarchitektur. Das dritte Risiko ist die Shared-Responsibility-Lücke.
+Das primäre AaaS-spezifische Sicherheitsrisiko ist die erweiterte Angriffsfläche für Prompt-Injection: AaaS-Agenten rufen externe APIs auf und verarbeiten externe Web-Inhalte, und jede dieser externen Antworten kann bösartig gestaltete Anweisungen enthalten. Das zweite Risiko ist Cross-Tenant-Prompt-Übertragung bei schwacher Isolierungsarchitektur. Das dritte Risiko ist die Shared-Responsibility-Lücke.
 
 ### Wann sollte ich AaaS vs. Self-hosted verwenden?
 
