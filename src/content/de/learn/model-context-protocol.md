@@ -90,7 +90,7 @@ MCP ist der wichtigste Agenten-Ökosystem-Standard seit OpenAPI — er kollabier
 ## CTA
 
 **Spielen Sie MCP-kompatible Agenten mit integrierten Produktions-grade-Kontrollen aus.**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai)
+[Agenten in dein Produkt einbinden](/platform) | [Dokumentation lesen](https://docs.openlegion.ai)
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Agent as a Service: precios, aislamiento de inquilinos y AaaS vs autoalojado"
-description: "Agent as a Service (AaaS): agentes de IA en infraestructura gestionada con precios por consumo. Cubre AWS Bedrock Agents, OpenAI Operator, CVE-2024-5184 y TCO comparado."
+description: "Agent as a Service (AaaS): agentes de IA en infraestructura gestionada con precios por consumo. Cubre AWS Bedrock Agents, OpenAI Operator, el aislamiento de credenciales y TCO comparado."
 slug: /learn/agent-as-a-service
 primary_keyword: agent as a service
 last_updated: "2026-07-02"
@@ -54,7 +54,7 @@ Para estrategias de reducción de costos, consulte [optimización de costos LLM 
 
 El aislamiento de credenciales es el primitivo de seguridad de AaaS que distingue una plataforma gestionada del código de agente ejecutándose en una VM cloud con claves API en variables de entorno. Las credenciales se inyectan del lado del servidor en el momento de la ejecución y nunca aparecen en la ventana de contexto del agente, en archivos de registro o en parámetros de llamada de herramienta.
 
-CVE-2024-5184 (Palo Alto Unit 42, junio 2024, CVSS 9,1 CRÍTICO) demostró que la inyección de prompts a través de la respuesta de herramientas puede hacer que un agente exfiltre su propia ventana de contexto. Si las claves API están en la ventana de contexto, son exfiltrables a través de este vector.
+Mantenga las claves API fuera del contexto del modelo. El servicio que ejecuta la herramienta proporciona las credenciales necesarias.
 
 La pregunta diagnóstica a hacer a cada proveedor AaaS: **"Si la ventana de contexto completa de mi agente es extraída por un atacante mediante inyección de prompts, ¿qué credenciales están en riesgo?"** La respuesta correcta es: ninguna.
 
@@ -118,13 +118,13 @@ El punto de cruce: las tarifas de acción AaaS superan el costo de infraestructu
 
 Los bucles de agente descontrolados cuestan más en AaaS que en despliegues autoalojados porque AaaS factura tanto el costo del modelo como la tarifa de capa de orquestación en cada iteración.
 
-## Seguridad AaaS: aislamiento de credenciales y la prueba CVE-2024-5184
+## Aislamiento de credenciales en plataformas AaaS
 
-### La prueba CVE-2024-5184 para plataformas AaaS
+### Revisar el acceso del modelo
 
-CVE-2024-5184 (Palo Alto Unit 42, junio 2024, CVSS 9,1 CRÍTICO): inyección de prompts a través de la respuesta de API de herramienta.
+El resultado de una herramienta puede contener instrucciones de una fuente externa. Trate su contenido como datos no confiables.
 
-**La prueba CVE-2024-5184**: "Si la ventana de contexto de mi agente es extraída por un atacante mediante inyección de prompts, ¿qué credenciales son accesibles?"
+¿Qué credenciales podría ver una persona con acceso a todos los datos de entrada del modelo?
 
 **Superado** (credenciales no en la ventana de contexto):
 - AWS Bedrock Agents
@@ -194,8 +194,7 @@ Agent as a Service es la categoría de compra de IA empresarial de crecimiento m
 
 **Aislamiento basado en convenciones**: los desarrolladores reciben instrucciones de no poner credenciales en los prompts del sistema. Se rompe bajo presión de tiempo, brechas de revisión de código y fallos de incorporación de desarrolladores.
 
-Tres cifras concretas:
-- **CVE-2024-5184 (CVSS 9,1 CRÍTICO, junio 2024)**
+Dos cifras del mercado citadas en esta edición
 - **CPC $32,88** para "agent as a service" en T1-T2 2026
 - **Crecimiento 4x interanual** en volumen de búsqueda de junio 2025 a principios de 2026
 
@@ -208,7 +207,7 @@ Tres cifras concretas:
 | **Registro de auditoría WORM por inquilino (SOC 2 CC6.1)** | Nativo | CloudTrail | Cloud Audit Logs | N/A | Responsabilidad del desarrollador |
 | **Definición de agente en git** | No en git — en la app, con cada cambio auditado | Consola/API | Consola/API | N/A | Responsabilidad del desarrollador |
 
-[Empieza a construir en OpenLegion](https://app.openlegion.ai): despliega agentes con aislamiento arquitectónico de credenciales mediante identificadores de bóveda, presupuestos de créditos por agente aplicados por el motor de políticas y ACL por espacio de trabajo que hacen que el acceso entre inquilinos sea arquitectónicamente imposible.
+[Integrar agentes en tu producto](/platform): despliega agentes con aislamiento arquitectónico de credenciales mediante identificadores de bóveda, presupuestos de créditos por agente aplicados por el motor de políticas y ACL por espacio de trabajo que hacen que el acceso entre inquilinos sea arquitectónicamente imposible.
 
 <!-- SCHEMA: FAQPage -->
 
@@ -236,7 +235,7 @@ El aislamiento de credenciales significa que la plataforma nunca expone las clav
 
 ### ¿Qué riesgos de seguridad son específicos de las plataformas AaaS?
 
-El principal riesgo específico de AaaS es la superficie de ataque ampliada para la inyección de prompts (CVE-2024-5184, CVSS 9,1 CRÍTICO): los agentes AaaS llaman a APIs externas y procesan contenido web externo en nombre de los inquilinos, y cualquiera de esas respuestas puede contener instrucciones elaboradas maliciosamente. El segundo riesgo es la fuga de prompts entre inquilinos con arquitectura de aislamiento débil. El tercer riesgo es la brecha de responsabilidad compartida.
+El principal riesgo específico de AaaS es la superficie de ataque ampliada para la inyección de prompts: los agentes AaaS llaman a APIs externas y procesan contenido web externo en nombre de los inquilinos, y cualquiera de esas respuestas puede contener instrucciones elaboradas maliciosamente. El segundo riesgo es la fuga de prompts entre inquilinos con arquitectura de aislamiento débil. El tercer riesgo es la brecha de responsabilidad compartida.
 
 ### ¿Cuándo debo usar AaaS vs infraestructura autoalojada?
 

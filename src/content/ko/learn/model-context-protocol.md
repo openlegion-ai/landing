@@ -89,7 +89,7 @@ MCP는 OpenAPI 이후 가장 중요한 에이전트 생태계 표준입니다 �
 ## CTA
 
 **프로덕션급 통제가 내장된 에이전트를 배포하십시오.**
-[지금 시작하기](https://app.openlegion.ai) | [문서 보기](https://docs.openlegion.ai)
+[내 제품에 에이전트 통합하기](/platform) | [문서 보기](https://docs.openlegion.ai)
 
 ---
 

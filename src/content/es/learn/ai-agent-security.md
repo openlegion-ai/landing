@@ -2,7 +2,7 @@
 title: "Seguridad de Agentes de IA — Amenazas, Aislamiento, Bóvedas"
 description: >-
  Guía de seguridad de agentes de IA: fuga de credenciales, inyección de prompt,
- escape de sandbox, y cómo el aislamiento de la ejecución, las credenciales
+ escape de sandbox y cómo la ejecución aislada de código, las credenciales
  guardadas en bóveda y los controles de presupuesto mitigan cada amenaza.
 slug: /learn/ai-agent-security
 primary_keyword: seguridad de agentes de ia
@@ -13,7 +13,7 @@ secondary_keywords:
  - secure ai agent deployment
  - ai agent threat model
 date_published: 2026-03
-last_updated: 2026-03
+last_updated: 2026-12
 schema_types:
  - FAQPage
 related:
@@ -27,9 +27,9 @@ related:
 
 Cada framework de agentes de IA le da herramientas para construir agentes. Casi ninguno le da herramientas para contenerlos. Cuando un agente puede llamar APIs, navegar la web, ejecutar código y acceder a bases de datos, la pregunta de seguridad no es si algo puede salir mal — es cómo se ve el radio de explosión cuando ocurre.
 
-La **seguridad de agentes de IA** es la práctica de restringir agentes autónomos para que un agente comprometido, mal configurado o con comportamiento errático no pueda filtrar credenciales, exfiltrar datos, vaciar presupuestos o escalar privilegios. OpenLegion trata esto como una preocupación arquitectónica central, no un complemento. Cada acción es una intención verificada por un único motor de políticas antes de ocurrir, las credenciales viven en una bóveda fuera del modelo y cada agente lleva su propio presupuesto — todo habilitado por defecto.
+La **seguridad de agentes de IA** es la práctica de restringir agentes autónomos para que un agente comprometido, mal configurado o con comportamiento errático no pueda filtrar credenciales, exfiltrar datos, vaciar presupuestos o escalar privilegios. OpenLegion trata esto como una preocupación arquitectónica central, no un complemento. Cada acción es una intención verificada por un único motor de políticas antes de ocurrir, las credenciales viven en una bóveda fuera del modelo.
 
-Los modelos se eligen por preset — Smartest, Smart o Normal — por agente o por espacio de trabajo.
+En la versión alojada de OpenLegion Platform, el socio que integra la plataforma puede habilitar una [clave de modelo propia de Anthropic u OpenAI](https://platform.openlegion.ai/docs/guides/model-keys) para un espacio de trabajo. El proveedor factura directamente las llamadas al modelo que generan las respuestas de los agentes. Otros recursos, como el mantenimiento de la memoria, pueden seguir consumiendo créditos. En OpenLegion App, el plan Pro permite guardar la clave en la configuración.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -41,7 +41,7 @@ Los modelos se eligen por preset — Smartest, Smart o Normal — por agente o p
 - **La amenaza es real.** La investigación muestra que el 77% de las organizaciones con despliegues de IA experimentaron incidentes de seguridad en 2024. Solo el 5% expresa confianza en sus medidas de seguridad de IA.
 - **Cuatro amenazas principales**: fuga de credenciales, inyección de prompt, abuso de recursos (denegación de cartera) y exfiltración de datos. Cada una requiere una mitigación diferente.
 - **Ningún framework importante proporciona seguridad integrada.** Basado en documentación pública, LangGraph, CrewAI, AutoGen y OpenClaw dependen todos de variables de entorno para credenciales sin aislamiento nativo ni aplicación de presupuesto.
-- **Defensa en capas de OpenLegion**: un único motor de políticas delante de cada acción, ejecuciones de tarea en sandbox, separación de credenciales (una bóveda fuera del modelo), aplicación de permisos, validación de entrada y saneamiento Unicode — todo habilitado por defecto.
+- **Defensa en capas de OpenLegion**: un único motor de políticas delante de cada acción, ejecución de código en un sandbox aislado, separación de credenciales (una bóveda fuera del modelo), aplicación de permisos, validación de entrada y saneamiento Unicode — todo habilitado por defecto.
 - **Las credenciales de sus servicios permanecen a salvo** — viven en una bóveda y se inyectan fuera del modelo, que solo llega a retener un identificador y nunca ve un secreto en bruto.
 
 ## El Modelo de Amenazas para Agentes de IA
@@ -60,7 +60,7 @@ Los modelos se eligen por preset — Smartest, Smart o Normal — por agente o p
 
 **Cuán común.** La inyección de prompt aparece en más del 73% de los despliegues de IA en producción evaluados durante auditorías de seguridad. OpenAI declaró en diciembre de 2025 que la inyección de prompt "probablemente nunca se resolverá por completo". OWASP la clasifica como la vulnerabilidad #1 para aplicaciones LLM. Los incidentes del mundo real incluyen un agente de navegador que fue engañado para robar credenciales en 150 segundos vía instrucciones ocultas en una página web, y sistemas RAG empresariales donde contenido malicioso en documentos públicos causó que los agentes filtraran datos propietarios.
 
-**Cómo lo mitiga OpenLegion.** OpenLegion aplica defensa en profundidad en múltiples capas. El saneamiento Unicode despoja caracteres invisibles (overrides bidi, caracteres tag, caracteres de ancho cero) antes de que el contenido llegue al contexto del LLM — estos caracteres se usan comúnmente para ocultar instrucciones inyectadas. La validación de entrada previene path traversal y aplica evaluación segura de condiciones. Las herramientas y las políticas de la plantilla determinan qué acciones requieren aprobación. No puede alcanzar datos de otros agentes, la bóveda de credenciales ni el sistema anfitrión.
+**Cómo lo mitiga OpenLegion.** OpenLegion aplica defensa en profundidad en múltiples capas. El saneamiento Unicode despoja caracteres invisibles (overrides bidi, caracteres tag, caracteres de ancho cero) antes de que el contenido llegue al contexto del LLM — estos caracteres se usan comúnmente para ocultar instrucciones inyectadas. La validación de entrada previene path traversal y aplica evaluación segura de condiciones. Las herramientas y las políticas de la plantilla determinan qué acciones requieren aprobación. Si un agente sigue una instrucción maliciosa, sus permisos siguen limitando las herramientas y los datos a los que puede acceder en el espacio de trabajo.
 
 Ningún sistema puede garantizar inmunidad completa a la inyección de prompt. El enfoque de OpenLegion es minimizar la superficie de ataque y contener el daño.
 
@@ -70,7 +70,7 @@ Ningún sistema puede garantizar inmunidad completa a la inyección de prompt. E
 
 **Cuán común.** Esto está listado como OWASP LLM10:2025 (Consumo Ilimitado). La mayoría de los sistemas de facturación cloud no detienen automáticamente los cargos cuando se exceden los presupuestos — las alertas se disparan, pero el medidor sigue corriendo. Los reportes comunitarios de usuarios de CrewAI y LangGraph describen bucles que queman tokens, consumiendo 10 veces los presupuestos esperados.
 
-**Cómo lo mitiga OpenLegion.** Presupuestos por agente con corte estricto. Cada agente del equipo tiene su propio presupuesto, y cada unidad de trabajo es un despertar registrado medido en créditos. Cuando se alcanza el límite, la [capa de orquestación](/learn/ai-agent-orchestration) detiene a ese agente específico. El resto del flujo continúa o pausa con gracia. No hay una "advertencia suave" que se ignore — el corte se aplica a nivel de plataforma.
+**Cómo lo mitiga OpenLegion.** Antes de empezar, cada ejecución reserva todo su presupuesto en el espacio de trabajo del cliente. Si otras ejecuciones tienen reservados los créditos necesarios, la nueva puede esperar. Al terminar una ejecución, los créditos que no se hayan usado vuelven a estar disponibles.
 
 ### Amenaza 4: Exfiltración de datos
 
@@ -78,35 +78,35 @@ Ningún sistema puede garantizar inmunidad completa a la inyección de prompt. E
 
 **Cuán común.** Se han demostrado técnicas de exfiltración zero-click contra agentes operando en plataformas de mensajería (donde las previsualizaciones de enlaces buscan URLs automáticamente), herramientas de colaboración empresarial y repositorios de código. La investigación sobre agentes bancarios mostró aproximadamente 20% de tasas de éxito para ataques de exfiltración de datos.
 
-**Cómo lo mitiga OpenLegion.** El código que el agente escribe corre en un sandbox sin acceso a red por defecto, y alcanzar a un tercero en su nombre se detiene para la aprobación del propietario. La matriz de permisos define herramientas, archivos y operaciones permitidas por agente. Las peticiones salientes se enrutan a través de canales controlados. Combinado con aislamiento de credenciales (el agente no tiene credenciales que exfiltrar) y recibos que registran cada acción, la superficie de ataque para exfiltración se reduce significativamente en comparación con agentes corriendo en espacios de proceso compartidos con acceso de red sin restricciones.
+**Cómo lo mitiga OpenLegion.** El sandbox de ejecución de código restringe las conexiones de red salientes. Si una herramienta contacta con terceros o elimina datos, la política de la plantilla puede permitir la llamada, denegarla o dejarla pendiente de aprobación. Con `requiresApproval: true`, cada llamada a esa herramienta requiere aprobación. La matriz de permisos define herramientas, archivos y operaciones permitidas por agente. Estos controles, junto con el aislamiento de las credenciales y el registro de cada acción, reducen las vías de exfiltración frente a los agentes que comparten un proceso con acceso irrestricto a la red.
 
 ### Amenaza 5: Escape de sandbox
 
 **Qué pasa.** Un agente o su código ejecutado escapa de su contenedor y obtiene acceso al sistema anfitrión, otros contenedores o la capa de orquestación. Las vulnerabilidades de escape de contenedor se descubren regularmente — múltiples CVEs de alta severidad de runC se divulgaron en noviembre de 2025 afectando Docker y Kubernetes en proveedores cloud principales.
 
-**Cómo lo mitiga OpenLegion.** El código que el agente escribe corre en un sandbox sin acceso a red por defecto, y cada tarea corre bajo demanda y luego se detiene — no hay proceso de agente de larga vida que comprometer. Cada agente obtiene su propio almacenamiento, nunca uno compartido. Un único motor de políticas delante de cada acción significa que, incluso si una ejecución fuera subvertida, no tiene ruta directa a la bóveda de credenciales ni a los datos de otro agente. Las credenciales se inyectan fuera del modelo, así que una ejecución subvertida no tiene nada que robar.
+**Cómo lo mitiga OpenLegion.** La plataforma alojada ejecuta el código en un sandbox aislado con conexiones de red salientes restringidas. Las llamadas al modelo, la orquestación y las funciones que el socio ofrece como herramientas se ejecutan fuera de ese sandbox. La plataforma comprueba las llamadas a herramientas e incorpora las credenciales fuera del modelo.
 
 ### Amenaza 6: Ataques de cadena de suministro
 
 **Qué pasa.** Se introduce código malicioso a través de skills de agente, servidores de herramientas MCP, configuraciones compartidas o dependencias de framework. Se han encontrado servidores MCP maliciosos en npm suplantando servicios legítimos. Archivos de configuración crowdsourced han sido armados con prompts ocultos activados por LLM.
 
-**Cómo lo mitiga OpenLegion.** Cada herramienta que un agente puede alcanzar la concede explícitamente un propietario, no se descubre en runtime, y no hay superficie de plugins de terceros en el lanzamiento. Las concesiones de herramienta las verifica el motor de políticas en cada llamada, y cada concesión queda registrada como un recibo que el propietario puede leer. La coordinación por objetivos y tareas significa que las llamadas a herramientas son explícitas en la definición de la tarea, no se resuelven dinámicamente — reduciendo la superficie para inyección inesperada de herramientas.
+**Cómo lo mitiga OpenLegion.** En la plataforma alojada, el agente solo puede llamar a las herramientas que le asigna su plantilla. Entre ellas puede haber funciones del socio. El motor de políticas comprueba los permisos en cada llamada y deja constancia de cada permiso concedido en un registro que puede consultar el propietario. La coordinación por objetivos y tareas utiliza ese conjunto de herramientas, lo que limita la posibilidad de introducir herramientas no autorizadas.
 
 ## Cómo Funciona el Aislamiento de Agentes de IA en OpenLegion
 
 OpenLegion pone un único motor de políticas delante de cada acción y separa un espacio de trabajo en límites de seguridad distintos:
 
-**Entrada no confiable.** Cualquier cosa que llegue de usuarios o terceros: chat web, Telegram, Slack, email entrante y endpoints webhook. Las entradas se validan y sanean vía guardas de inyección de prompt, y actuar sobre contenido no confiable se detiene para la aprobación del propietario.
+**Entrada no confiable.** La plataforma valida el contenido procedente de chats, correos entrantes y webhooks y lo examina en busca de inyecciones de prompt. Si el agente ha leído contenido no confiable durante la ejecución, las herramientas del socio reciben la señal `ctx.tainted` cuando se las invoca. Cada herramienta puede rechazar la llamada, dejarla pendiente de revisión en la interfaz del socio o marcar sus resultados como no confiables. Consulte la [guía de herramientas para socios](https://platform.openlegion.ai/docs/guides/tools).
 
-**La ejecución del agente.** Cada tarea corre bajo demanda y luego se detiene. El código que el agente escribe corre en un sandbox sin acceso a red por defecto, y la ejecución no retiene credenciales, solo un identificador. Los agentes son registros duraderos, no servidores, así que no hay proceso de larga vida que comprometer, crear uno es instantáneo, un agente inactivo no cuesta nada y un espacio de trabajo puede ejecutar cientos.
+**La ejecución del agente.** Cada tarea corre bajo demanda y luego se detiene. Cuando el agente ejecuta código, lo hace en un sandbox con conexiones de red salientes restringidas. El modelo solo recibe un identificador de las credenciales. Los agentes son registros duraderos, no servidores, así que no hay proceso de larga vida que comprometer, crear uno es instantáneo, un agente inactivo no cuesta nada y un espacio de trabajo puede ejecutar cientos.
 
 **El motor de políticas.** Cada acción es una intención verificada antes de ocurrir: llamada a herramienta, delegación, aprobación, coste. Es el único componente con acceso a la bóveda, inyecta credenciales fuera del modelo y registra cada acción como un recibo que el propietario puede leer.
 
-Las herramientas y las políticas de la plantilla determinan qué acciones requieren aprobación. Las aprobaciones las decide en la app un propietario o administrador, nunca el propio agente.
+En OpenLegion App, la herramienta «Email you» pide aprobación en el chat antes de enviar el correo. La aprobación a través de canales vinculados de Slack o Telegram es una función del motor. En la plataforma, los miembros pueden aprobar o rechazar solicitudes que se hayan originado en un hilo que ellos iniciaron, salvo que la herramienta reserve la decisión a los administradores. Los propietarios y administradores pueden decidir sobre todas las solicitudes del espacio de trabajo. Consulte la [guía de aprobaciones y roles](https://platform.openlegion.ai/docs/guides/approvals).
 
-**Aislamiento del espacio de trabajo.** Los agentes, tareas, memoria y recibos de un espacio de trabajo están delimitados a ese espacio, y las concesiones de permisos por agente lo estrechan aún más. Nada de lo que hace un agente alcanza fuera de las concesiones que le dio su propietario.
+**Aislamiento del espacio de trabajo.** La plataforma alojada separa los datos de cada cliente por espacio de trabajo. Los agentes, las tareas, la memoria y los registros de actividad pertenecen al espacio correspondiente. Dentro de él, los agentes pueden trabajar con datos compartidos si sus permisos lo permiten.
 
-Esta arquitectura significa que un agente comprometido no puede alcanzar la bóveda ni los datos de otro agente. El radio de explosión de cualquier compromiso de un único agente está contenido a la ejecución de ese agente y a sus propias concesiones.
+Un agente comprometido carece de acceso directo a la bóveda. El alcance del daño depende de las herramientas y los datos a los que tenga acceso, incluidos los datos compartidos.
 
 ## Gestión de Credenciales de Agentes de IA: Bóveda de Credenciales vs Variables de Entorno
 
@@ -127,43 +127,39 @@ Varios frameworks ofrecen alguna forma de aislamiento, pero los detalles de impl
 
 | Framework | Enfoque de aislamiento | Qué está realmente aislado | Qué se comparte |
 |---|---|---|---|
-| **OpenLegion** | Ejecución en sandbox por tarea (siempre activa) | Proceso, sistema de archivos, red, memoria, credenciales | Nada — los agentes están totalmente aislados |
+| **OpenLegion Platform** (alojada) | Separación de los datos de cada cliente por espacio de trabajo | Ejecución de código en un sandbox aislado con conexiones de red salientes restringidas | Datos del mismo espacio de trabajo según los permisos de cada agente |
 | **OpenClaw** | Contenedor Docker (opcional) | Proceso, sistema de archivos | Socket Docker montado por defecto; red del anfitrión accesible |
 | **LangGraph** | Ninguno integrado | N/D | Todo — los agentes comparten proceso Python |
 | **CrewAI** | Docker para CodeInterpreter | Salida de ejecución de código | Los procesos de agente comparten runtime Python |
 | **AutoGen** | Docker para ejecución de código | Salida de ejecución de código | Los procesos de agente comparten runtime Python |
 
-La distinción crítica: OpenLegion aísla la **propia ejecución de la tarea**. Otros frameworks que ofrecen aislamiento Docker típicamente aíslan solo la **salida de ejecución de código** — el proceso del agente, su memoria y su acceso a credenciales permanecen compartidos. Esto significa que una inyección de prompt que compromete un agente en LangGraph o CrewAI tiene acceso a todas las credenciales y estado en el proceso compartido. En OpenLegion, el mismo compromiso está contenido a una única ejecución en sandbox sin acceso a credenciales.
+Si se usa un contenedor Docker solo para ejecutar código, el proceso del agente sigue fuera de ese contenedor. Cuando varios agentes comparten un proceso Python, como puede ocurrir con LangGraph o CrewAI, comprometer uno de ellos puede exponer el estado y las credenciales accesibles desde ese proceso. En la plataforma alojada de OpenLegion, el sandbox aísla la **ejecución de código**. Los **permisos del espacio de trabajo** regulan el acceso a los datos compartidos y la bóveda mantiene las credenciales fuera del modelo.
 
 ## Controles de Coste de Agentes de IA: La Aplicación de Presupuesto como Seguridad
 
 Los controles de coste no son solo gobernanza financiera — son un mecanismo de seguridad. Un agente descontrolado consumiendo tokens ilimitados es un ataque de abuso de recursos, ya sea activado por inyección maliciosa de prompt o por un simple bug en el bucle de razonamiento del agente.
 
-La aplicación de presupuesto de OpenLegion funciona a nivel del orquestador:
+El límite mensual del espacio de trabajo puede renovarse el día de facturación del cliente. El límite diario opcional se aplica por día UTC. Los espacios nuevos heredan los límites de la plantilla.
 
-- Cada agente tiene su propio presupuesto configurable, medido en créditos
-- El uso se rastrea en tiempo real y el coste exacto de cada tarea es visible
-- Cuando un agente alcanza su límite, el orquestador emite un corte estricto — el agente se detiene
-- El resto del pipeline del flujo continúa o pausa con gracia
-- Los datos de coste son visibles en el panel con desgloses por agente
+Si una ejecución agota su propio presupuesto, termina con `run_budget_exhausted`. El límite del espacio de trabajo determina qué ejecuciones pueden empezar.
 
-Ningún otro framework importante de agentes de IA proporciona esta capacidad integrada, basado en documentación pública al momento de escribir.
+[Créditos y límites de gasto](https://platform.openlegion.ai/docs/guides/money)
 
 ## Consideraciones de Cumplimiento y Auditoría
 
 OpenLegion está **diseñado para entornos que requieren** controles de cumplimiento, incluyendo:
 
-- **Traza de peticiones**: La coordinación auditable por objetivos y tareas significa que cada paso del flujo es explícito y trazable. Cada llamada a herramienta, delegación y aprobación queda registrada con la identidad del agente, una marca de tiempo y el coste exacto de la tarea. El registro compartido de objetivos y tareas proporciona contexto de coordinación entre agentes.
+- **Traza de peticiones**: La coordinación auditable por objetivos y tareas significa que cada paso del flujo es explícito y trazable. Cada llamada a herramienta, delegación y aprobación queda registrada con la identidad del agente, una marca de tiempo y el consumo de créditos de la tarea. El registro compartido de objetivos y tareas proporciona contexto de coordinación entre agentes.
 - **Coordinación auditable por objetivos y tareas**: la coordinación por objetivos y tareas (objetivos → tareas → agentes) puede ser auditada antes de la ejecución — puede verificar el flujo completo de datos, permisos e interacciones de agente sin ejecutar el sistema.
-- **Aislamiento de datos**: El almacenamiento por agente y las concesiones de permisos por agente aseguran que los datos sensibles procesados por un agente no sean accesibles a otros agentes.
-- **Mínimo privilegio**: Las herramientas, archivos y operaciones de cada agente los concede explícitamente un propietario, y cada concesión queda registrada como un recibo.
+- **Aislamiento de datos**: Los datos de cada cliente se mantienen en su espacio de trabajo. Los permisos de cada agente determinan a qué datos compartidos puede acceder dentro de ese espacio.
+- **Mínimo privilegio**: Los permisos determinan qué herramientas, archivos y operaciones puede utilizar cada agente. La plataforma deja constancia de cada permiso concedido.
 
 **Importante**: OpenLegion no posee actualmente certificaciones SOC 2, ISO 27001, HIPAA u otras certificaciones de cumplimiento. La arquitectura está construida para soportar entornos con estos requisitos, pero la certificación es función de su despliegue, configuración y controles organizacionales — no solo del framework.
 
 ## CTA
 
 **Despliegue agentes que son seguros por defecto.**
-[Empezar](https://app.openlegion.ai) | [Leer la documentación](https://docs.openlegion.ai)
+[Integrar agentes en tu producto](/platform) | [Leer la documentación](https://docs.openlegion.ai)
 
 ---
 
@@ -173,7 +169,7 @@ OpenLegion está **diseñado para entornos que requieren** controles de cumplimi
 
 ### ¿Qué significa seguridad de agentes de IA?
 
-La seguridad de agentes de IA es el conjunto de controles que previenen que los agentes de IA autónomos causen daño mediante fuga de credenciales, inyección de prompt, abuso de recursos, exfiltración de datos, escape de sandbox o agencia excesiva. Abarca aislamiento de runtime (sandboxing de agentes), gestión de credenciales (previniendo exposición de claves), aplicación de coste (deteniendo gasto descontrolado), controles de permisos (limitando lo que los agentes pueden hacer) y validación de entrada (filtrando entradas maliciosas).
+La seguridad de agentes de IA es el conjunto de controles que previenen que los agentes de IA autónomos causen daño mediante fuga de credenciales, inyección de prompt, abuso de recursos, exfiltración de datos, escape de sandbox o agencia excesiva. Abarca aislamiento en tiempo de ejecución (por ejemplo, ejecutar código en un sandbox), gestión de credenciales (previniendo exposición de claves), aplicación de coste (deteniendo gasto descontrolado), controles de permisos (limitando lo que los agentes pueden hacer) y validación de entrada (filtrando entradas maliciosas).
 
 ### ¿Cómo se aseguran los agentes de IA con claves API?
 
@@ -181,23 +177,23 @@ El enfoque más seguro son las credenciales guardadas en bóveda: almacene clave
 
 ### ¿Cómo funciona el aislamiento de agentes de IA?
 
-El aislamiento de agente significa ejecutar cada agente en su propio entorno sandboxed — proceso, sistema de archivos, namespace de red y espacio de memoria separados. En OpenLegion, cada tarea corre bajo demanda y luego se detiene, el código que el agente escribe corre en un sandbox sin acceso a red por defecto, y los agentes no comparten almacenamiento. Esto significa que un agente comprometido no puede acceder a datos de otros agentes, la bóveda de credenciales o el sistema anfitrión. Esto difiere de frameworks donde los agentes comparten un proceso Python y pueden acceder a la memoria de otros.
+El aislamiento puede aplicarse a distintos niveles. Si varios agentes comparten un proceso Python, pueden acceder a la misma memoria. En la plataforma alojada de OpenLegion, los datos de cada cliente se mantienen en su espacio de trabajo y los agentes de ese espacio pueden colaborar con datos compartidos según sus permisos. El sandbox aísla la ejecución de código y restringe las conexiones de red salientes. Las llamadas al modelo, la orquestación y las funciones del socio se ejecutan fuera de ese sandbox.
 
 ### ¿Por qué los agentes de IA necesitan controles de presupuesto / coste?
 
-Los agentes autónomos pueden entrar en bucles recursivos, hacer llamadas API excesivas o ser manipulados para consumir recursos mucho más allá de lo necesario. Sin controles de presupuesto, un único agente descontrolado puede vaciar cientos de dólares en tokens en minutos. En sistemas multi-agente esto se compone — cada agente multiplica el riesgo. OpenLegion da a cada agente su propio presupuesto con corte estricto, medido en créditos, previniendo que cualquier agente individual cause coste ilimitado.
+Los agentes autónomos pueden entrar en bucles recursivos, hacer llamadas API excesivas o ser manipulados para consumir recursos mucho más allá de lo necesario. Sin controles de presupuesto, un único agente descontrolado puede vaciar cientos de dólares en tokens en minutos. En sistemas multi-agente esto se compone — cada agente multiplica el riesgo. Por ejemplo, para que dos ejecuciones con un presupuesto de diez créditos cada una empiecen a la vez, hacen falta al menos veinte créditos disponibles. Si se usa una clave de modelo propia, el proveedor factura la inferencia directamente.
 
 ### ¿Son posibles los agentes de IA seguros con claves BYO?
 
-OpenLegion no usa un modelo BYO (Bring Your Own) de claves para LLMs: los modelos se eligen por preset, Smartest, Smart o Normal, por agente o por espacio de trabajo. Las credenciales de servicio que sí aporta, como tokens OAuth y claves API de terceros, se guardan en una bóveda y se inyectan fuera del modelo, que solo llega a retener un identificador. Sigue teniendo total transparencia de coste: cada unidad de trabajo es un despertar registrado medido en créditos, y el coste exacto de cada tarea es visible.
+Sí. Si el socio habilita esta opción para su espacio de trabajo en la plataforma alojada, puede usar su propia clave API de Anthropic u OpenAI. El proveedor le factura directamente las llamadas al modelo que generan las respuestas de los agentes. Otros recursos pueden seguir consumiendo créditos. Las credenciales de servicio, como los tokens OAuth y las claves API de terceros, se guardan en una bóveda y se incorporan fuera del modelo, que solo recibe un identificador.
 
 ### ¿Qué es el OWASP Top 10 para agentes de IA?
 
-OWASP publicó el Top 10 para Aplicaciones Agénticas en diciembre de 2025. El riesgo #1 es el Secuestro de Objetivo del Agente — donde un atacante manipula a un agente para perseguir objetivos diferentes a los que el usuario pretendía. Otros riesgos principales incluyen fuga de credenciales, agencia excesiva (agentes realizando acciones más allá de su alcance) y vulnerabilidades de cadena de suministro (herramientas o plugins maliciosos). OpenLegion aborda esto a través de credenciales guardadas en bóveda, ejecuciones de tarea en sandbox, matrices de permisos y coordinación por objetivos y tareas (objetivos → tareas → agentes).
+OWASP publicó el Top 10 para Aplicaciones Agénticas en diciembre de 2025. El riesgo #1 es el Secuestro de Objetivo del Agente — donde un atacante manipula a un agente para perseguir objetivos diferentes a los que el usuario pretendía. Otros riesgos principales incluyen fuga de credenciales, agencia excesiva (agentes realizando acciones más allá de su alcance) y vulnerabilidades de cadena de suministro (herramientas o plugins maliciosos). OpenLegion aborda esto a través de credenciales guardadas en bóveda, ejecución de código en un sandbox, matrices de permisos y coordinación por objetivos y tareas (objetivos → tareas → agentes).
 
 ### ¿Cómo se compara OpenLegion con OpenClaw en seguridad?
 
-Basado en documentación pública, OpenLegion proporciona configuraciones de seguridad más estrictas. El despliegue local por defecto de OpenClaw requiere el montaje del socket Docker (concediendo amplio acceso al anfitrión), su analizador de seguridad ha reportado problemas con activación consistente y almacena credenciales en configuración accesible al proceso del agente. OpenLegion ejecuta cada tarea en una ejecución en sandbox, guarda las credenciales en una bóveda inyectada fuera del modelo, aplica presupuestos por agente y aplica saneamiento Unicode en múltiples puntos de control. Para una comparativa detallada, consulte [OpenLegion vs OpenClaw](/comparison/openclaw).
+Basado en documentación pública, OpenLegion proporciona configuraciones de seguridad más estrictas. El despliegue local por defecto de OpenClaw requiere el montaje del socket Docker (concediendo amplio acceso al anfitrión), su analizador de seguridad ha reportado problemas con activación consistente y almacena credenciales en configuración accesible al proceso del agente. OpenLegion ejecuta el código en un sandbox aislado con conexiones de red salientes restringidas, guarda las credenciales en una bóveda y las incorpora fuera del modelo, aplica presupuestos por agente y aplica saneamiento Unicode en múltiples puntos de control. Para una comparativa detallada, consulte [OpenLegion vs OpenClaw](/comparison/openclaw).
 
 ### ¿Qué frameworks de cumplimiento aplican a los agentes de IA?
 

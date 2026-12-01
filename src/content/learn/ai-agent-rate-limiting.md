@@ -376,6 +376,6 @@ Rate limiting is a solved problem at the infrastructure layer — token bucket a
 
 The design pattern that works: enforce aggregate limits at the infrastructure layer before requests reach the LLM provider, with per-agent budget isolation so one runaway agent cannot tank the fleet, circuit breakers that stop retries when the provider is throttling, and a dead-letter queue that preserves agent work across rate limit windows.
 
-[Start building on OpenLegion](https://app.openlegion.ai) — per-agent credit budgets enforced by the policy engine, circuit breakers and backoff built in.
+[Embed agents in your product](/platform) — per-agent credit budgets enforced by the policy engine, circuit breakers and backoff built in.
 
 For the cost architecture that complements rate limiting — loop amplification, per-agent cost attribution, and spend cap configuration — see [per-agent cost architecture and budget cap configuration](/learn/ai-agent-cost).

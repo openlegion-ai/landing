@@ -7,7 +7,7 @@ description: >-
 slug: /comparison/google-adk
 primary_keyword: openlegion vs google adk
 date_published: 2026-03
-last_updated: 2026-03
+last_updated: 2026-12
 schema_types:
  - FAQPage
 related:
@@ -21,23 +21,23 @@ related:
 
 L'Agent Development Kit (ADK) de Google est l'entrée la plus architecturalement ambitieuse du paysage des frameworks d'agents. Avec ~17 600 étoiles GitHub, trois types d'agents (LLM, Workflow, Custom) et le protocole A2A (Agent-to-Agent) donné à la Linux Foundation avec 150+ partenaires, ADK se positionne comme la norme d'interopérabilité pour les systèmes multi-agents. Il se déploie nativement vers Vertex AI Agent Engine Runtime et s'intègre profondément avec les services Google Cloud.
 
-OpenLegion est une [plateforme d'agents IA](/learn/ai-agent-platform) axée sécurité qui priorise les exécutions de tâches en bac à sable, les identifiants conservés dans un coffre-fort et les contrôles de budget par agent plutôt que l'étendue de l'écosystème cloud.
+OpenLegion exécute le code dans un bac à sable temporaire. Gardez les identifiants hors du modèle, exigez une approbation pour certains outils et fixez un plafond de dépenses par client. [plateforme d'agents IA](/learn/ai-agent-platform)
 
-C'est une comparaison directe **OpenLegion vs Google ADK** basée sur la documentation publique au moment de la rédaction.
+C'est une comparaison directe **OpenLegion vs Google ADK** basée sur la documentation publique au moment de la rédaction. Les informations sur les autres fournisseurs datent de la revue de mars 2026.
 
 <!-- SCHEMA: DefinitionBlock -->
 
 > **Quelle est la différence entre OpenLegion et Google ADK ?**
-> Google ADK est un framework d'agents async event-driven avec trois types d'agents et le protocole d'interopérabilité A2A, optimisé pour le déploiement Google Cloud. OpenLegion est une plateforme d'agents axée sécurité avec une exécution en bac à sable pour chaque tâche, des identifiants conservés dans un coffre-fort, des budgets en crédits par agent et une coordination par objectifs et tâches (des objectifs aux tâches aux agents). ADK offre l'interopérabilité d'agents la plus large ; OpenLegion offre les défauts de sécurité de production les plus solides.
+> Google ADK est un framework d'agents async event-driven avec trois types d'agents et le protocole d'interopérabilité A2A, optimisé pour le déploiement Google Cloud. OpenLegion exécute le code dans un bac à sable temporaire. Les secrets sont chiffrés au repos, relayés et injectés en dehors du modèle, qui ne détient qu'un handle. Une analyse de fuite contrôle la sortie des outils au retour.
 
 ## En bref
 
 - **Google ADK** est le bon choix lorsque vous avez besoin d'interopérabilité avec le protocole A2A, d'intégration Google Cloud et de mise en bac à sable à plusieurs niveaux avec déploiement Vertex AI.
-- **OpenLegion** est le bon choix lorsque l'isolation des identifiants, les exécutions de tâches en bac à sable, les contrôles de coûts par agent et un reçu enregistré pour chaque action sont des exigences strictes.
+- **OpenLegion** — Gardez les identifiants hors du modèle, exigez une approbation pour certains outils et fixez un plafond de dépenses par client.
 - **Protocole A2A** : ADK a été le pionnier de la communication Agent-to-Agent, maintenant un projet Linux Foundation avec 150+ partenaires, dont Salesforce, SAP, Deloitte.
 - **Verrouillage à l'écosystème Google** : ADK s'exécute sur Vertex AI Agent Engine Runtime (0,0864 $/vCPU-h + 0,25 $/1K événements). L'auto-hébergement perd le bac à sable managé.
 - **Modèle d'identifiants** : ADK utilise Google Secret Manager. OpenLegion conserve les identifiants dans un coffre-fort et les injecte hors du modèle.
-- **Paliers de bac à sable** : ADK offre trois niveaux (Vertex, Docker, Unsafe). OpenLegion met chaque exécution de tâche en bac à sable, sans repli non sécurisé.
+- **Paliers de bac à sable** : ADK offre trois niveaux (Vertex, Docker, Unsafe). OpenLegion exécute le code dans un bac à sable temporaire.
 
 ## Comparaison côte à côte
 
@@ -45,14 +45,14 @@ C'est une comparaison directe **OpenLegion vs Google ADK** basée sur la documen
 |---|---|---|
 | **Focus principal** | Orchestration multi-agent sécurisée | Framework d'agents event-driven avec interopérabilité A2A |
 | **Architecture** | Un moteur de politiques unique devant chaque action | Runner/Events avec trois types d'agents (LLM, Workflow, Custom) |
-| **Isolation d'agent** | Une exécution en bac à sable pour chaque tâche, aucun réseau par défaut | À paliers : bac à sable Vertex (managé), Docker, Unsafe (pas d'isolation) |
+| **Isolation d'agent** | OpenLegion exécute le code dans un bac à sable temporaire. | À paliers : bac à sable Vertex (managé), Docker, Unsafe (pas d'isolation) |
 | **Gestion des identifiants** | Coffre-fort, injection hors du modèle, les agents ne voient jamais les clés | Intégration Google Secret Manager |
-| **Contrôles budget / coûts** | Budget en crédits par agent avec coupure stricte | Aucun intégré ; facturation Vertex par vCPU-h et événements |
-| **Orchestration** | Coordination par objectifs et tâches (des objectifs aux tâches aux agents) | Async event-driven avec workflows Sequential, Parallel et Loop |
-| **Interopérabilité** | Webhooks, Slack, Telegram, connecteurs Google | Protocole A2A (Linux Foundation, 150+ partenaires) + MCP |
-| **Support LLM** | Préréglages Smartest, Smart et Normal | Gemini natif + LiteLLM pour 100+ modèles |
+| **Contrôles budget / coûts** | Un plafond par client qui reflète vos forfaits | Aucun intégré ; facturation Vertex par vCPU-h et événements |
+| **Orchestration** | Avant d’exécuter une action, la plateforme enregistre ses paramètres et les vérifie selon la politique du modèle d’agent. Les actions terminées ont un reçu. | Async event-driven avec workflows Sequential, Parallel et Loop |
+| **Interopérabilité** | Les événements sont signés avec un HMAC horodaté et livrés au moins une fois, avec un identifiant d'événement stable. | Protocole A2A (Linux Foundation, 150+ partenaires) + MCP |
+| **Support LLM** | L’application propose les modes Fast et Thorough. | Gemini natif + LiteLLM pour 100+ modèles |
 | **Déploiement** | Application web hébergée, rien à installer | Vertex AI Agent Engine Runtime ou auto-hébergé |
-| **Dépendances** | Aucune, connectez-vous avec un compte Google invité dans un navigateur | Google Cloud SDK + packages ADK |
+| **Dépendances** | Une invitation à OpenLegion App donne accès à un espace de travail avec un seul assistant. Un abonnement actif à l’application est nécessaire pour envoyer une tâche à l’assistant. | Google Cloud SDK + packages ADK |
 | **Étoiles GitHub** | s/o | ~17 600 |
 | **Licence** | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **Idéal pour** | Équipes de production nécessitant une gouvernance axée sécurité | Équipes Google Cloud ayant besoin d'interopérabilité A2A |
@@ -71,7 +71,7 @@ Aucune CVE directe n'existe pour ADK. Un patch de sécurité au niveau dépendan
 
 ### Architecture d'OpenLegion
 
-OpenLegion place un moteur de politiques unique devant chaque action : chaque tâche s'exécute à la demande dans un bac à sable sans accès réseau par défaut, puis s'arrête. Les identifiants vivent dans un coffre-fort et sont injectés hors du modèle. La coordination par objectifs et tâches définit l'accès aux outils, les autorisations et les budgets exacts par agent avant l'exécution.
+OpenLegion exécute le code dans un bac à sable temporaire. La recherche sur le Web et la récupération de pages s’effectuent sur les serveurs d’OpenLegion, en dehors de ce bac à sable. Avant d’exécuter une action, la plateforme enregistre ses paramètres et les vérifie selon la politique du modèle d’agent. Les actions terminées ont un reçu.
 
 ## Quand choisir Google ADK
 
@@ -85,21 +85,21 @@ OpenLegion place un moteur de politiques unique devant chaque action : chaque t�
 
 ## Quand choisir OpenLegion
 
-**Vous ne voulez aucune infrastructure.** ADK est optimisé pour Google Cloud. L'exécuter hors GCP signifie perdre le bac à sable managé, Secret Manager et Agent Engine. OpenLegion est une application web hébergée : connectez-vous avec un compte Google invité et démarrez, il n'y a rien à installer.
+**Vous ne voulez aucune infrastructure.** ADK est optimisé pour Google Cloud. L'exécuter hors GCP signifie perdre le bac à sable managé, Secret Manager et Agent Engine. Une invitation à OpenLegion App donne accès à un espace de travail avec un seul assistant. Un abonnement actif à l’application est nécessaire pour envoyer une tâche à l’assistant.
 
 **La sécurité des identifiants doit être indépendante du cloud.** La gestion des identifiants d'ADK dépend de Google Secret Manager. OpenLegion conserve les identifiants dans un coffre-fort et les injecte hors du modèle.
 
-**Vous avez besoin d'application des budgets par agent.** ADK n'a pas de contrôles de coûts intégrés. Vertex facture par vCPU-h et par événement. OpenLegion donne à chaque agent son propre budget en crédits avec coupure stricte.
+**Un plafond par client qui reflète vos forfaits** ADK n'a pas de contrôles de coûts intégrés. Vertex facture par vCPU-h et par événement. Le plafond mensuel de l’espace de travail peut être aligné sur la date de facturation du client. Le plafond quotidien facultatif s’applique par jour UTC. Les nouveaux espaces héritent des plafonds du modèle.
 
-**Vous avez besoin d'isolation obligatoire sans repli non sécurisé.** Le modèle de bac à sable à trois paliers d'ADK inclut une option Unsafe. OpenLegion met chaque exécution de tâche en bac à sable, sans moyen de la sauter.
+**Exécution du code** Le modèle de bac à sable à trois paliers d'ADK inclut une option Unsafe. OpenLegion exécute le code dans un bac à sable temporaire. La recherche sur le Web et la récupération de pages s’effectuent sur les serveurs d’OpenLegion, en dehors de ce bac à sable.
 
-**Vous ne voulez rien installer.** OpenLegion s'exécute dans le navigateur : connectez-vous avec un compte Google invité et démarrez. ADK nécessite Google Cloud SDK et des packages.
+**Vous ne voulez rien installer.** Une invitation à OpenLegion App donne accès à un espace de travail avec un seul assistant. ADK nécessite Google Cloud SDK et des packages.
 
-Les modèles sont choisis par préréglage : Smartest, Smart ou Normal. Le travail est mesuré en crédits.
+L’application propose les modes Fast et Thorough. Avec la formule Pro de l’application, vous pouvez utiliser votre propre clé de modèle Anthropic ou OpenAI.
 
 ## Le compromis honnête
 
-Google ADK a le protocole A2A, l'intégration Google Cloud et un historique de sécurité propre. OpenLegion a l'architecture hébergée, une exécution en bac à sable pour chaque tâche et l'indépendance des identifiants.
+Google ADK a le protocole A2A, l'intégration Google Cloud et un historique de sécurité propre. OpenLegion exécute le code dans un bac à sable temporaire. Les données de chaque espace de travail sont isolées dans la base de données elle-même, et des tests inter-locataires s'exécutent contre elle.
 
 Si vous avez besoin d'interopérabilité d'agents et de déploiement Google Cloud, la réponse est ADK. Si vous avez besoin d'une sécurité de production sans rien à exploiter de votre côté, la réponse est OpenLegion.
 
@@ -118,7 +118,7 @@ Pour le paysage complet, consultez notre [comparaison des frameworks d'agents IA
 
 ### Quelle est la différence entre OpenLegion et Google ADK ?
 
-Google ADK (~17 600 étoiles) est un framework d'agents event-driven avec interopérabilité A2A et intégration Google Cloud. OpenLegion est un [framework d'agents IA](/learn/ai-agent-platform) axé sécurité avec une exécution en bac à sable pour chaque tâche, des identifiants conservés dans un coffre-fort et des budgets en crédits par agent. ADK excelle à l'interopérabilité inter-frameworks ; OpenLegion excelle à la sécurité de production hébergée.
+Google ADK (~17 600 étoiles) est un framework d'agents event-driven avec interopérabilité A2A et intégration Google Cloud. OpenLegion exécute le code dans un bac à sable temporaire. Les secrets sont chiffrés au repos, relayés et injectés en dehors du modèle, qui ne détient qu'un handle. Une analyse de fuite contrôle la sortie des outils au retour. [framework d'agents IA](/learn/ai-agent-platform)
 
 ### Qu'est-ce que le protocole A2A ?
 
@@ -130,7 +130,7 @@ ADK prend en charge le déploiement auto-hébergé mais perd le bac à sable man
 
 ### Comment le bac à sable d'ADK se compare-t-il à OpenLegion ?
 
-ADK offre trois paliers : Vertex (managé par Google), Docker et Unsafe (pas d'isolation). OpenLegion met chaque exécution de tâche en bac à sable pour chaque agent, sans option non sécurisée. Consultez notre page [Sécurité des agents IA](/learn/ai-agent-security) pour la comparaison complète.
+ADK offre trois paliers : Vertex (managé par Google), Docker et Unsafe (pas d'isolation). OpenLegion exécute le code dans un bac à sable temporaire. La recherche sur le Web et la récupération de pages s’effectuent sur les serveurs d’OpenLegion, en dehors de ce bac à sable. [Sécurité des agents IA](/learn/ai-agent-security)
 
 ### Comment la tarification d'ADK se compare-t-elle à OpenLegion ?
 

@@ -49,7 +49,7 @@ Die Wahrnehmungsphase stellt die aktuelle Weltansicht des Agenten zusammen: alle
 
 Die Wahrnehmungsphase ist die primäre **Prompt-Injection-Angriffsfläche** des Agentic Loops. Jede Beobachtung aus externen Quellen — eine Webseite, die von einem Such-Tool gecrawlt wurde, eine Datei aus dem Speicher, eine API-Antwort eines Drittanbieterdienstes — gelangt als Text in den Kontext, den das LLM im nächsten Denkschritt verarbeiten wird.
 
-CVE-2024-5184 (Synopsys CyRC, Juni 2024) zeigt genau dies: ein Prompt-Injection-Angriff über den Inhalt der Tool-Antwort, der die nächste Loop-Iteration des Agenten entführt und die Aktion zu einem vom Angreifer kontrollierten Endpunkt umleitet. Für eine vollständige Behandlung von Injection-Vektoren und Abwehrmaßnahmen, siehe [Prompt-Injection-Angriffe auf Tool-Antworten im Agentic Loop](/learn/ai-agent-prompt-injection).
+Das Ergebnis eines Werkzeugs kann Anweisungen aus einer externen Quelle enthalten. Behandeln Sie solche Inhalte als nicht vertrauenswürdige Daten. [Prompt-Injection-Angriffe auf Tool-Antworten im Agentic Loop](/learn/ai-agent-prompt-injection)
 
 ### Denken — Der LLM-Reasoning-Schritt
 
@@ -136,19 +136,19 @@ Kontext-Vergiftung tritt auf, wenn ein Tool-Ergebnis Inhalte in den Konversation
 
 ### Prompt-Injection über Tool-Antwort
 
-Der sicherheitskritischste Endlosschleifenauslöser: CVE-2024-5184 (Synopsys CyRC, Juni 2024). Eine Tool-Antwort enthält injizierte Anweisungen, die die nächste Iteration des Agenten zu einer neuen Unteraufgabe umleiten.
+Ein Werkzeugergebnis kann den Agenten im nächsten Durchlauf vom Auftrag des Nutzers ablenken. Prüfen Sie, ob die vorgeschlagene Aktion noch im erlaubten Rahmen liegt.
 
 Abwehr: Behandeln Sie jedes Tool-Ergebnis als nicht vertrauenswürdige Eingabe. Für eine vollständige Behandlung der Injection-Abwehr, siehe [Prompt-Injection-Angriffe auf Tool-Antworten im Agentic Loop](/learn/ai-agent-prompt-injection).
 
 ## OpenLegions Einschätzung: Defense in Depth für Loop-Kontrolle
 
-Loop-Kontrolle ist eine Sicherheitseigenschaft, nicht nur eine betriebliche. Die drei konkreten Zahlen, die das Problem definieren:
+Die Schleifensteuerung beeinflusst sowohl die Zuverlässigkeit als auch die Sicherheit.
 
 **23 % der Agentenfehler werden auf Endlos-Tool-Aufruf-Schleifen zurückgeführt** (LangChain 2025). Die Lösung ist nicht ein höheres max_turns-Limit. Es sind messbare Terminierungsbedingungen, explizite Fortschrittsüberprüfungen und Circuit-Breaker-Logik.
 
 **OpenAI Agents SDK Standard max_turns = 10; LangGraph recursion_limit = 25.** Dies sind Ausgangspunkt-Standardwerte, keine Produktionswerte. Konfigurieren Sie Terminierungslimits basierend auf der Aufgabenverteilung.
 
-**CVE-2024-5184 ist eine Loop-Kontroll-Sicherheitslücke, keine reine Sicherheitslücke.** Die Angriffsfläche ist jeder externe Tool-Aufruf.
+Prüfen Sie die Identität des Kunden und die angeforderte Aktion, bevor Sie Zugriff auf eine geschützte Ressource gewähren.
 
 | **Loop-Kontrollmechanismus** | **OpenLegion** | **LangChain AgentExecutor** | **LangGraph** | **OpenAI Agents SDK** |
 |---|---|---|---|---|
@@ -174,7 +174,7 @@ Einfache Aufgaben werden in 2–5 Iterationen abgeschlossen. Komplexe Aufgaben b
 
 ### Was verursacht einen Endlosen Agentic Loop?
 
-Die drei primären Ursachen für Endlosschleifen sind: Tool-Call-Storms (der Agent wiederholt denselben Tool-Aufruf ohne Konvergenz); Kontext-Vergiftung (Tool-Ergebnisse führen verrauschte Inhalte ein, die die Denkqualität beeinträchtigen); und Prompt-Injection über Tool-Antwortinhalte (CVE-2024-5184 — injizierte Anweisungen leiten den Agenten zu einer neuen Unteraufgabe um). LangChains Bericht 2025 ergab, dass 23 % der Agentenfehler durch Endlos-Tool-Aufruf-Schleifen verursacht wurden.
+Die drei primären Ursachen für Endlosschleifen sind: Tool-Call-Storms (der Agent wiederholt denselben Tool-Aufruf ohne Konvergenz); Kontext-Vergiftung (Tool-Ergebnisse führen verrauschte Inhalte ein, die die Denkqualität beeinträchtigen); und Prompt-Injection über Tool-Antwortinhalte. LangChains Bericht 2025 ergab, dass 23 % der Agentenfehler durch Endlos-Tool-Aufruf-Schleifen verursacht wurden.
 
 ### Was ist das ReAct-Muster in Agentic Loops?
 
@@ -182,7 +182,7 @@ ReAct (Reasoning + Acting) ist das kanonische Agentic-Loop-Modell, eingeführt v
 
 ### Wie beeinflusst Prompt-Injection den Agentic Loop?
 
-Prompt-Injection über Tool-Antwortinhalte — demonstriert durch CVE-2024-5184 (Synopsys CyRC, Juni 2024) — nutzt die Wahrnehmungsphase des Agentic Loops aus. Wenn ein Tool externen Inhalt abruft, gelangt dieser Inhalt als Tool-Ergebnis in den Konversationsverlauf. Wenn der Inhalt injizierte Anweisungen enthält, kann das LLM diese im nächsten Denkschritt verarbeiten und vom Angreifer gesteuerte Aktionen ausführen. Die Abwehr erfordert eine explizite Anweisungshierarchie: System-Prompt-Autorität über Tool-Ergebnisinhalte.
+Ein Werkzeugergebnis kann den Agenten im nächsten Durchlauf vom Auftrag des Nutzers ablenken. Prüfen Sie, ob die vorgeschlagene Aktion noch im erlaubten Rahmen liegt. Begrenzen Sie die Anzahl der Schritte, damit wiederholte Werkzeugaufrufe das Budget nicht aufbrauchen.
 
 ### Wie verhindert OpenLegion unkontrollierte Agentic Loops?
 
@@ -198,6 +198,6 @@ Der Agentic Loop ist der Ort, an dem die Zuverlässigkeit des Agenten gewonnen o
 
 OpenLegion erzwingt Budget-Obergrenzen und Iterationslimits in der Policy-Engine — außerhalb des LLM-Denkens des Agenten, nicht durch Prompt-Injection überschreibbar.
 
-[Beginnen Sie mit OpenLegion](https://app.openlegion.ai) — harte Loop-Limits und agentenbezogene Budget-Durchsetzung integriert.
+[Agenten in dein Produkt einbinden](/platform) — harte Loop-Limits und agentenbezogene Budget-Durchsetzung integriert.
 
 Für die Muster, die mehrere Agenten-Loops zu Produktionssystemen zusammensetzen, siehe [wie Agentic Workflows mehrere Loops zu Produktionspipelines zusammensetzen](/learn/agentic-workflows).

@@ -146,7 +146,7 @@ Para o quadro de governação que cobre a política de agentes autónomos numa o
 ## Começar
 
 **Implantar agentes autónomos L2 com portões de segurança estruturais, supervisão do motor de políticas e kill switch em menos de 60 segundos.**
-[Começar com OpenLegion](https://app.openlegion.ai) | [Ler a documentação](https://docs.openlegion.ai) | [O que é um agente IA?](/learn/what-is-an-ai-agent)
+[Integrar agentes ao seu produto](/platform) | [Ler a documentação](https://docs.openlegion.ai) | [O que é um agente IA?](/learn/what-is-an-ai-agent)
 
 ---
 

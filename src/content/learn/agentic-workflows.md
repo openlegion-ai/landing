@@ -177,7 +177,7 @@ The tradeoff: OpenLegion is a young hosted platform next to LangGraph at ~25,200
 ## CTA
 
 **Build agentic workflows with hard stop conditions, not hoped-for ones.**
-[Get Started](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai) | [Learn: AI Agent Orchestration](/learn/ai-agent-orchestration)
+[Embed agents in your product](/platform) | [Read the Docs](https://docs.openlegion.ai) | [Learn: AI Agent Orchestration](/learn/ai-agent-orchestration)
 
 ---
 

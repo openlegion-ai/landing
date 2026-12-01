@@ -177,7 +177,7 @@ Der Kompromiss: OpenLegion ist eine junge gehostete Plattform neben LangGraph mi
 ## CTA
 
 **Bauen Sie agentische Workflows mit harten Abbruchbedingungen, nicht mit erhofften.**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation](https://docs.openlegion.ai) | [Lernen: KI-Agenten-Orchestrierung](/learn/ai-agent-orchestration)
+[Agenten in dein Produkt einbinden](/platform) | [Dokumentation](https://docs.openlegion.ai) | [Lernen: KI-Agenten-Orchestrierung](/learn/ai-agent-orchestration)
 
 ---
 

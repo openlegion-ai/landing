@@ -146,7 +146,7 @@ L3可實現但需要額外工作。OpenLegion支援已在監督模式下運行L2
 ## 開始使用
 
 **部署具備結構性安全閘門、政策引擎監督和60秒內可達緊急停止開關的L2自主智能體。**
-[在OpenLegion上開始](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai) | [什麼是AI智能體？](/learn/what-is-an-ai-agent)
+[將 AI 代理嵌入自家產品](/platform) | [閱讀文件](https://docs.openlegion.ai) | [什麼是AI智能體？](/learn/what-is-an-ai-agent)
 
 ---
 

@@ -99,7 +99,7 @@ OpenLegionのポリシーエンジンは、設計上、すべてのエージェ�
 ## CTA
 
 **本番のエージェントには本番の可観測性が必要 — 後付けではなく組み込みで。**
-[今すぐ始める](https://app.openlegion.ai) | [ドキュメントを読む](https://docs.openlegion.ai)
+[自社製品にエージェントを組み込む](/platform) | [ドキュメントを読む](https://docs.openlegion.ai)
 
 ---
 

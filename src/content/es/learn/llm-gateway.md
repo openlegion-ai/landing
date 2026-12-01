@@ -147,7 +147,7 @@ Los registros OTLP por solicitud son el mínimo para una observabilidad de flota
 ## Comenzar
 
 **Despliega equipos de inferencia multi-agente con identidad de carga de trabajo mTLS, aplicación de cuota de ventana deslizante y telemetría de gasto OTLP por solicitud.**
-[Comenzar en OpenLegion](https://app.openlegion.ai) | [Leer la documentación](https://docs.openlegion.ai) | [Comparar LiteLLM vs OpenLegion](/comparison/litellm)
+[Integrar agentes en tu producto](/platform) | [Leer la documentación](https://docs.openlegion.ai) | [Comparar LiteLLM vs OpenLegion](/comparison/litellm)
 
 ---
 

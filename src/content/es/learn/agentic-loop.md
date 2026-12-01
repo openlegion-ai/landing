@@ -49,7 +49,7 @@ La fase de percepción ensambla la vista actual del agente del mundo: todo lo qu
 
 La fase de percepción es la principal **superficie de ataque de inyección de prompt** del bucle agéntico. Cada observación extraída de fuentes externas entra en el contexto como texto que el LLM procesará en el siguiente paso de pensar.
 
-CVE-2024-5184 (Synopsys CyRC, junio 2024) demuestra exactamente esto: un ataque de inyección de prompt entregado a través del contenido de respuesta de herramienta que secuestra la siguiente iteración de bucle del agente. Para un tratamiento completo de vectores de inyección y defensas, ver [ataques de inyección de prompt que apuntan a respuestas de herramientas en el bucle agéntico](/learn/ai-agent-prompt-injection).
+El resultado de una herramienta puede contener instrucciones de una fuente externa. Trate su contenido como datos no confiables. [ataques de inyección de prompt que apuntan a respuestas de herramientas en el bucle agéntico](/learn/ai-agent-prompt-injection)
 
 ### Pensar — El Paso de Razonamiento LLM
 
@@ -123,19 +123,19 @@ El envenenamiento de contexto ocurre cuando un resultado de herramienta introduc
 
 ### Inyección de Prompt via Respuesta de Herramienta
 
-El desencadenante de bucle infinito más crítico para la seguridad: CVE-2024-5184 (Synopsys CyRC, junio 2024). Una respuesta de herramienta contiene instrucciones inyectadas que redirigen la siguiente iteración del agente a una nueva subtarea.
+En la siguiente iteración, el resultado de una herramienta puede desviar al agente de la solicitud del usuario. Compruebe que la acción propuesta sigue dentro del alcance autorizado.
 
 Defensa: tratar cada resultado de herramienta como entrada no confiable. Para un tratamiento completo de defensas contra la inyección, ver [ataques de inyección de prompt que apuntan a respuestas de herramientas en el bucle agéntico](/learn/ai-agent-prompt-injection).
 
 ## La Perspectiva de OpenLegion: Defensa en Profundidad para el Control de Bucles
 
-El control de bucles es una propiedad de seguridad, no solo operativa. Los tres números concretos que definen el problema:
+El control del bucle afecta tanto a la fiabilidad como a la seguridad.
 
 **23% de los fallos de agentes rastreados a bucles infinitos de llamadas a herramientas** (LangChain 2025). La solución no es un límite max_turns más alto. Son condiciones de terminación medibles, verificaciones de progreso explícitas y lógica de disyuntor.
 
 **OpenAI Agents SDK max_turns predeterminado = 10; LangGraph recursion_limit = 25.** Estos son valores predeterminados de punto de partida, no valores de producción. Configure límites de terminación para la distribución de tareas.
 
-**CVE-2024-5184 es una vulnerabilidad de control de bucle, no solo una vulnerabilidad de seguridad.** La superficie de ataque es cada llamada a herramienta externa.
+Compruebe la identidad del cliente y la acción solicitada antes de permitir el acceso a un recurso protegido.
 
 | **Mecanismo de control de bucle** | **OpenLegion** | **LangChain AgentExecutor** | **LangGraph** | **OpenAI Agents SDK** |
 |---|---|---|---|---|
@@ -161,7 +161,7 @@ Las tareas simples típicamente se completan en 2–5 iteraciones. Las tareas co
 
 ### ¿Qué causa un bucle agéntico infinito?
 
-Las tres causas principales de bucle infinito son: tormentas de llamadas a herramientas, envenenamiento de contexto e inyección de prompt via contenido de respuesta de herramienta (CVE-2024-5184). El informe 2025 de LangChain encontró que el 23% de los fallos de agentes fueron causados por bucles infinitos de llamadas a herramientas.
+Las tres causas principales de bucle infinito son: tormentas de llamadas a herramientas, envenenamiento de contexto e inyección de prompt via contenido de respuesta de herramienta. El informe 2025 de LangChain encontró que el 23% de los fallos de agentes fueron causados por bucles infinitos de llamadas a herramientas.
 
 ### ¿Qué es el patrón ReAct en bucles agénticos?
 
@@ -169,7 +169,7 @@ ReAct (Reasoning + Acting) es el modelo canónico de bucle agéntico introducido
 
 ### ¿Cómo afecta la inyección de prompt al bucle agéntico?
 
-La inyección de prompt via contenido de respuesta de herramienta — demostrada por CVE-2024-5184 (Synopsys CyRC, junio 2024) — explota la fase de percepción del bucle agéntico. Cuando una herramienta recupera contenido externo, ese contenido entra en el historial de conversación como resultado de herramienta. Si el contenido contiene instrucciones inyectadas, el LLM puede procesar esas instrucciones en el siguiente paso de pensar. La defensa requiere una jerarquía de instrucciones explícita que aplique la autoridad del prompt del sistema sobre el contenido de resultados de herramientas.
+En la siguiente iteración, el resultado de una herramienta puede desviar al agente de la solicitud del usuario. Compruebe que la acción propuesta sigue dentro del alcance autorizado. Limite el número de pasos para que las llamadas repetidas a herramientas no agoten el presupuesto.
 
 ### ¿Cómo previene OpenLegion los bucles agénticos descontrolados?
 
@@ -185,6 +185,6 @@ El bucle agéntico es donde se gana o pierde la fiabilidad del agente. Los valor
 
 OpenLegion aplica límites de presupuesto y límites de iteración en su motor de políticas — fuera de banda del razonamiento LLM del agente, no anulable por inyección de prompt.
 
-[Comenzar a construir en OpenLegion](https://app.openlegion.ai) — límites de bucle estrictos y aplicación de presupuesto por agente integrados.
+[Integrar agentes en tu producto](/platform) — límites de bucle estrictos y aplicación de presupuesto por agente integrados.
 
 Para los patrones que componen múltiples bucles de agentes en sistemas de producción, ver [cómo los flujos de trabajo agénticos componen múltiples bucles en pipelines de producción](/learn/agentic-workflows).

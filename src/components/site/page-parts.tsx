@@ -67,7 +67,7 @@ export function SpecList({
           <p className="t-body mt-2 max-w-[40rem]">{it.body}</p>
           {it.proof && (
             <p className="mt-4">
-              <code className="chip" dir="ltr">{it.proof}</code>
+              <code className="chip max-w-full !whitespace-normal" dir="ltr">{it.proof}</code>
             </p>
           )}
         </li>
@@ -77,7 +77,7 @@ export function SpecList({
 }
 
 /** Native-details FAQ list. */
-export function FaqList({ items, name }: { items: Array<{ q: string; a: string }>; name: string }) {
+export function FaqList({ items, name }: { items: Array<{ q: string; a: string; action?: ReactNode }>; name: string }) {
   return (
     <div className="border-t border-[var(--line-2)]">
       {items.map((it, i) => (
@@ -88,7 +88,10 @@ export function FaqList({ items, name }: { items: Array<{ q: string; a: string }
               <IconPlus className="faq-plus size-3.5" />
             </span>
           </summary>
-          <p className="t-body max-w-[42rem] pb-6">{it.a}</p>
+          <div className="max-w-[42rem] pb-6">
+            <p className="t-body">{it.a}</p>
+            {it.action}
+          </div>
         </details>
       ))}
     </div>

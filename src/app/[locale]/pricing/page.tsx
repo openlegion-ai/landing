@@ -7,7 +7,7 @@ import { CtaLink } from "@/components/site/cta-link";
 import { IconArrow } from "@/components/site/icons";
 import { DEMO_URL, WAITLIST_URL } from "@/lib/constants";
 import { navPageAlternates, OG_LOCALE_MAP, SITE_URL } from "@/lib/seo";
-import { ogLocaleFor } from "@/lib/content-page-helpers";
+import { ogImagePath } from "@/lib/content-page-helpers";
 
 export async function generateMetadata({
   params,
@@ -27,12 +27,12 @@ export async function generateMetadata({
       siteName: "OpenLegion",
       url: `${SITE_URL}/${locale}/pricing`,
       locale: OG_LOCALE_MAP[locale] || "en_US",
-      images: [{ url: `/og/${ogLocaleFor(locale)}/pricing.png`, width: 1200, height: 630, alt: t("pricingTitle") }],
+      images: [{ url: ogImagePath("/pricing", locale), width: 1200, height: 630, alt: t("pricingTitle") }],
     },
     twitter: {
       card: "summary_large_image",
       site: "@openlegion",
-      images: [`/og/${ogLocaleFor(locale)}/pricing.png`],
+      images: [ogImagePath("/pricing", locale)],
       title: t("pricingTitle"),
       description: t("pricingDescription"),
     },
@@ -43,7 +43,7 @@ const ITEMS = 7;
 const LEDGER = 4;
 const FAQ = 4;
 /** Where each stage shows up in the API (identifiers, not prose). */
-const STAGE_IDS = ["org.credits", "ws_", "run_", "act_"];
+const STAGE_IDS = ["GET /balance", "ws_", "run_", "act_"];
 
 export default async function PricingPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

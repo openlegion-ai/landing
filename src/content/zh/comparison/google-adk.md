@@ -5,7 +5,7 @@ description: >-
 slug: /comparison/google-adk
 primary_keyword: openlegion vs google adk
 date_published: 2026-03
-last_updated: 2026-03
+last_updated: 2026-12
 schema_types:
  - FAQPage
 related:
@@ -19,23 +19,23 @@ related:
 
 Google 的 Agent Development Kit（ADK）是智能体框架领域中架构野心最大的产品。凭借约 17,600 个 GitHub 星标、三种智能体类型（LLM、Workflow、Custom），以及捐赠给 Linux 基金会、拥有 150+ 合作伙伴的 A2A（Agent-to-Agent）协议，ADK 把自己定位为多智能体系统的互操作标准。它原生部署到 Vertex AI Agent Engine Runtime，并深度集成 Google Cloud 服务。
 
-OpenLegion 是一个安全优先的 [AI 智能体平台](/learn/ai-agent-platform)，把沙箱化的任务运行、密钥库托管的凭证和单智能体预算控制置于云生态广度之上。
+OpenLegion 在临时沙箱中运行代码。将凭据保存在模型之外，为指定工具启用审批，并为每位客户设置支出上限。 [AI 智能体平台](/learn/ai-agent-platform)
 
-这是基于撰写时公开文档的直接 **OpenLegion vs Google ADK** 对比。
+这是基于撰写时公开文档的直接 **OpenLegion vs Google ADK** 对比。其他产品的对比数据来自 2026 年 3 月的评估。
 
 <!-- SCHEMA: DefinitionBlock -->
 
 > **OpenLegion 与 Google ADK 有什么区别？**
-> Google ADK 是一个事件驱动的异步智能体框架，提供三种智能体类型和 A2A 互操作协议，针对 Google Cloud 部署进行了优化。OpenLegion 是一个安全优先的智能体平台，每个任务都在沙箱中运行，凭证由密钥库托管，具备单智能体积分预算，以及目标与任务协调（目标 → 任务 → 智能体）。ADK 提供最广的智能体互操作；OpenLegion 提供最强的生产安全默认值。
+> Google ADK 是一个事件驱动的异步智能体框架，提供三种智能体类型和 A2A 互操作协议，针对 Google Cloud 部署进行了优化。 OpenLegion 在临时沙箱中运行代码。密钥静态加密，由代理在模型之外代为管理和注入，模型只持有句柄。泄露扫描会在工具输出返回的途中进行检查。
 
 ## 摘要
 
 - **Google ADK** 适合需要 A2A 协议互操作、Google Cloud 集成，以及带 Vertex AI 部署的分级沙箱化的场景。
-- **OpenLegion** 适合凭证隔离、沙箱化的任务运行、单智能体成本控制，以及"每个动作都有回执记录"为硬性要求的场景。
+- **OpenLegion** — 将凭据保存在模型之外，为指定工具启用审批，并为每位客户设置支出上限。
 - **A2A 协议**：ADK 开创了 Agent-to-Agent 通信，现已成为 Linux 基金会项目，合作伙伴超过 150 家，包括 Salesforce、SAP、Deloitte。
 - **Google 生态锁定**：ADK 在 Vertex AI Agent Engine Runtime 上运行（$0.0864/vCPU 小时 + 每 1K 事件 $0.25）。自托管会失去托管沙箱。
 - **凭证模型**：ADK 使用 Google Secret Manager。OpenLegion 把凭证保存在密钥库中，并在模型之外注入。
-- **沙箱分级**：ADK 提供三级（Vertex、Docker、Unsafe）。OpenLegion 对每一次任务运行都做沙箱化，没有 unsafe 回退。
+- **沙箱分级**：ADK 提供三级（Vertex、Docker、Unsafe）。 OpenLegion 在临时沙箱中运行代码。
 
 ## 并排对比
 
@@ -43,14 +43,14 @@ OpenLegion 是一个安全优先的 [AI 智能体平台](/learn/ai-agent-platfor
 |---|---|---|
 | **主要聚焦** | 安全的多智能体编排 | 带 A2A 互操作的事件驱动智能体框架 |
 | **架构** | 统一的策略引擎守在每个动作之前 | Runner/Events 含三种智能体类型（LLM、Workflow、Custom） |
-| **智能体隔离** | 每个任务一次沙箱化运行，默认无网络 | 分级：Vertex 沙箱（托管）、Docker、Unsafe（无隔离） |
+| **智能体隔离** | OpenLegion 在临时沙箱中运行代码。 | 分级：Vertex 沙箱（托管）、Docker、Unsafe（无隔离） |
 | **凭证管理** | 密钥库托管、在模型之外注入、智能体永远看不到密钥 | Google Secret Manager 集成 |
-| **预算/成本控制** | 单智能体积分预算，带硬性截止 | 无内置；Vertex 按 vCPU 小时和事件计费 |
-| **编排** | 目标与任务协调（目标 → 任务 → 智能体） | 事件驱动异步，含 Sequential、Parallel、Loop 工作流 |
-| **互操作** | webhook、Slack、Telegram、Google 连接器 | A2A 协议（Linux 基金会，150+ 合作伙伴）+ MCP |
-| **LLM 支持** | 最智能、智能与普通三档预设 | Gemini 原生 + LiteLLM 接入 100+ 模型 |
+| **预算/成本控制** | 每位客户一个上限，与你的套餐对应 | 无内置；Vertex 按 vCPU 小时和事件计费 |
+| **编排** | 执行操作前，平台会记录输入参数并按模板策略检查。操作完成后会生成回执。 | 事件驱动异步，含 Sequential、Parallel、Loop 工作流 |
+| **互操作** | 事件使用带时间戳的 HMAC 签名，至少送达一次，并附带稳定的事件 ID。 | A2A 协议（Linux 基金会，150+ 合作伙伴）+ MCP |
+| **LLM 支持** | App 提供 Fast 和 Thorough 两种模式。 | Gemini 原生 + LiteLLM 接入 100+ 模型 |
 | **部署** | 托管 Web 应用，无需安装 | Vertex AI Agent Engine Runtime 或自托管 |
-| **依赖** | 无，在浏览器里用 已获邀请的 Google 账号 登录即可 | Google Cloud SDK + ADK 包 |
+| **依赖** | 接受 OpenLegion App 邀请后，打开的工作区中最初只有一位助手。向助手发送任务需要有效的 App 套餐。 | Google Cloud SDK + ADK 包 |
 | **GitHub 星标** | 不适用 | ~17,600 |
 | **许可证** | 已归档的 V1 引擎 (PolyForm Perimeter 1.0.1) | Apache 2.0 |
 | **最适合** | 需要安全优先治理的生产团队 | 需要 A2A 互操作的 Google Cloud 团队 |
@@ -69,7 +69,7 @@ ADK 没有直接 CVE。曾发布一次依赖级安全补丁。对 ADK 的批评�
 
 ### OpenLegion 的架构
 
-OpenLegion 把统一的策略引擎放在每个动作之前：每个任务按需在默认无网络访问的沙箱中运行，然后停止。凭证保存在密钥库中，并在模型之外注入。目标与任务协调在执行前按智能体定义精确的工具访问、权限和预算。
+OpenLegion 在临时沙箱中运行代码。网页搜索和页面抓取在沙箱外的 OpenLegion 服务器上运行。执行操作前，平台会记录输入参数并按模板策略检查。操作完成后会生成回执。
 
 ## 何时选择 Google ADK
 
@@ -83,21 +83,21 @@ OpenLegion 把统一的策略引擎放在每个动作之前：每个任务按需
 
 ## 何时选择 OpenLegion
 
-**你完全不想要基础设施。** ADK 针对 Google Cloud 进行了优化。在 GCP 之外运行意味着失去托管沙箱、Secret Manager 和 Agent Engine。OpenLegion 是一个托管 Web 应用：用 已获邀请的 Google 账号 登录即可开始，没有任何东西需要安装。
+**你完全不想要基础设施。** ADK 针对 Google Cloud 进行了优化。在 GCP 之外运行意味着失去托管沙箱、Secret Manager 和 Agent Engine。接受 OpenLegion App 邀请后，打开的工作区中最初只有一位助手。向助手发送任务需要有效的 App 套餐。
 
 **凭证安全需要云独立。** ADK 的凭证管理依赖 Google Secret Manager。OpenLegion 把凭证保存在密钥库中，并在模型之外注入。
 
-**你需要单智能体预算执行。** ADK 没有内置成本控制。Vertex 按 vCPU 小时和每事件计费。OpenLegion 为每个智能体分配自己的积分预算并硬性截止。
+**每位客户一个上限，与你的套餐对应** ADK 没有内置成本控制。Vertex 按 vCPU 小时和每事件计费。工作区的月度上限可按客户的账单日重置。可选的每日上限按 UTC 日期计算。新工作区继承模板的默认上限。
 
-**你需要无 unsafe 回退的强制隔离。** ADK 的三级沙箱模型包含 Unsafe 选项。OpenLegion 对每一次任务运行都做沙箱化，没有跳过方式。
+**代码执行** ADK 的三级沙箱模型包含 Unsafe 选项。 OpenLegion 在临时沙箱中运行代码。网页搜索和页面抓取在沙箱外的 OpenLegion 服务器上运行。
 
-**你不想安装任何东西。** OpenLegion 在浏览器里运行：用 已获邀请的 Google 账号 登录即可开始。ADK 需要 Google Cloud SDK 和相关包。
+**你不想安装任何东西。** 接受 OpenLegion App 邀请后，打开的工作区中最初只有一位助手。 ADK 需要 Google Cloud SDK 和相关包。
 
-模型通过预设选择：最智能、智能或普通。工作按积分计量。
+App 提供 Fast 和 Thorough 两种模式。使用 App 的 Pro 套餐时，你可以使用自己的 Anthropic 或 OpenAI 模型密钥。
 
 ## 诚实的取舍
 
-Google ADK 拥有 A2A 协议、Google Cloud 集成和干净的安全记录。OpenLegion 拥有托管架构、每个任务一次沙箱化运行，以及凭证独立。
+Google ADK 拥有 A2A 协议、Google Cloud 集成和干净的安全记录。 OpenLegion 在临时沙箱中运行代码。每个工作区的数据在数据库本身中隔离，并对其运行跨租户测试。
 
 如果你需要智能体互操作和 Google Cloud 部署，答案是 ADK。如果你需要生产级安全而且不必自己跑任何东西，答案是 OpenLegion。
 
@@ -116,7 +116,7 @@ Google ADK 拥有 A2A 协议、Google Cloud 集成和干净的安全记录。Ope
 
 ### OpenLegion 与 Google ADK 有什么区别？
 
-Google ADK（约 17,600 星）是一个带 A2A 互操作和 Google Cloud 集成的事件驱动智能体框架。OpenLegion 是一个安全优先的 [AI 智能体框架](/learn/ai-agent-platform)，每个任务都在沙箱中运行，凭证由密钥库托管，并具备单智能体积分预算。ADK 擅长跨框架互操作；OpenLegion 擅长托管形态的生产安全。
+Google ADK（约 17,600 星）是一个带 A2A 互操作和 Google Cloud 集成的事件驱动智能体框架。 OpenLegion 在临时沙箱中运行代码。密钥静态加密，由代理在模型之外代为管理和注入，模型只持有句柄。泄露扫描会在工具输出返回的途中进行检查。 [AI 智能体框架](/learn/ai-agent-platform)
 
 ### 什么是 A2A 协议？
 
@@ -128,7 +128,7 @@ ADK 支持自托管部署，但在 GCP 之外会失去托管沙箱、Secret Mana
 
 ### ADK 的沙箱化与 OpenLegion 相比如何？
 
-ADK 提供三级：Vertex（Google 托管）、Docker 和 Unsafe（无隔离）。OpenLegion 为每个智能体的每一次任务运行都做沙箱化，没有 unsafe 选项。详见我们的 [AI 智能体安全](/learn/ai-agent-security) 页面获取完整对比。
+ADK 提供三级：Vertex（Google 托管）、Docker 和 Unsafe（无隔离）。 OpenLegion 在临时沙箱中运行代码。网页搜索和页面抓取在沙箱外的 OpenLegion 服务器上运行。 [AI 智能体安全](/learn/ai-agent-security)
 
 ### ADK 与 OpenLegion 的定价相比如何？
 

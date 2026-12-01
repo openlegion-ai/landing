@@ -177,7 +177,7 @@ OpenLegion منصة وكلاء ذكاء اصطناعي تُعطي الأولوي
 ## CTA
 
 **ابنِ مسارات عمل وكيل ذكي بشروط إيقاف صارمة، لا مُؤمَّلة.**
-[ابدأ الآن](https://app.openlegion.ai) | [التوثيق](https://docs.openlegion.ai) | [تعلم: تنسيق وكلاء الذكاء الاصطناعي](/learn/ai-agent-orchestration)
+[ادمج وكلاء في منتجك](/platform) | [التوثيق](https://docs.openlegion.ai) | [تعلم: تنسيق وكلاء الذكاء الاصطناعي](/learn/ai-agent-orchestration)
 
 ---
 

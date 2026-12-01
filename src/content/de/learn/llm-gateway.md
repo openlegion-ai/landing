@@ -151,7 +151,7 @@ Per-Anfrage-OTLP-Datensätze sind das Minimum für nützliche Flotten-Observierb
 ## Loslegen
 
 **Deployen Sie Multi-Agenten-Inferenzteams mit mTLS-Workload-Identität, Sliding-Window-Kontingentdurchsetzung und per-Anfrage-OTLP-Ausgabentelemetrie.**
-[Auf OpenLegion starten](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai) | [LiteLLM vs. OpenLegion vergleichen](/comparison/litellm)
+[Agenten in dein Produkt einbinden](/platform) | [Dokumentation lesen](https://docs.openlegion.ai) | [LiteLLM vs. OpenLegion vergleichen](/comparison/litellm)
 
 ---
 

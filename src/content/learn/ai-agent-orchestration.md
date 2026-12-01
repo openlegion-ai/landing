@@ -140,7 +140,7 @@ For a deeper comparison, see our full [AI agent frameworks comparison](/learn/ai
 ## CTA
 
 **Ready to orchestrate secure agent fleets?**
-[Get Started](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai)
+[Embed agents in your product](/platform) | [Read the Docs](https://docs.openlegion.ai)
 
 ---
 

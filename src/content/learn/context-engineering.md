@@ -475,4 +475,4 @@ The four slots — system prompt, tool result, conversation history, scratchpad 
 
 Security is not separable from context engineering: OWASP LLM02 and LLM06 both trace to what information was placed in context and for how long. Credentials belong in a credential vault, not a system prompt.
 
-[Start building context-managed agents on OpenLegion](https://app.openlegion.ai) — vault-held credentials never written to context, goals and tasks kept in a shared record instead of the context window, pre-flight token counting, and full context hash logging per turn.
+[Embed agents in your product](/platform) — vault-held credentials never written to context, goals and tasks kept in a shared record instead of the context window, pre-flight token counting, and full context hash logging per turn.

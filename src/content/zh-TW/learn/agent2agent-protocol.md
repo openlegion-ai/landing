@@ -212,4 +212,4 @@ A2A提供了跨框架和供應商智能體互通性的線格式。安全模型�
 
 請參閱[AI智能體安全與威脅模型](/learn/ai-agent-security)或[多智能體系統架構](/learn/multi-agent-systems)。
 
-[在OpenLegion上執行每次智能體間呼叫都預設進行身分驗證、記錄和憑證隔離的多智能體系統](https://app.openlegion.ai)
+[將 AI 代理嵌入自家產品](/platform)

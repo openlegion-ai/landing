@@ -73,7 +73,7 @@ Session history, durable state that survives a crash, and long-term memory. Anth
 
 ### 7. Budgets and limits
 
-Steps, tokens, time and money, per run and per period. Reserve before a step runs and refuse when the budget is gone. A bill afterward only reports the runaway loop. See [AI agent cost controls](/learn/ai-agent-cost).
+Set limits on steps, tokens, time and money per run. A shared spending cap also has to account for concurrent runs, each of which can be within its own limit. See [AI agent cost controls](/learn/ai-agent-cost).
 
 ### 8. Observability and receipts
 
@@ -127,7 +127,7 @@ Claude Code is the canonical single-developer harness: one person is user, opera
 | Records | Session logs for debugging | Receipts your customer and support team can read |
 | Untrusted input | Your files, plus pages the agent fetches | Other people's emails, pages and documents in every workspace |
 
-That is the job of a multi-tenant agent harness, and the category OpenLegion is in: a hosted agent harness for SaaS products and AI apps. It runs one isolated workspace per end customer, separated by row-level security. Every tool call is an intent checked by one policy engine before it runs, and every action leaves a receipt. A tool can require approval for every call, and the template policy can hold additional actions. Credits are reserved before each step, so a customer at their cap is refused before the run, not billed after. Secrets stay in a vault, and the model holds only a handle. More in [AI agent multi-tenancy](/learn/ai-agent-multi-tenancy), and step by step in [how to add AI agents to your app](/learn/add-ai-agents-to-your-app).
+That is the job of a multi-tenant agent harness, and the category OpenLegion is in: a hosted agent harness for SaaS products and AI apps. It runs one isolated workspace per end customer, separated by row-level security. Every tool call is an intent checked by one policy engine before it runs, and every action leaves a receipt. A tool can require approval for every call, and the template policy can hold additional actions. The Platform checks the customer’s workspace cap and reserves the full run budget before starting. The run releases any unused credits when it finishes. Secrets stay in a vault, and the model holds only a handle. See the [Platform guide to credits and limits](https://platform.openlegion.ai/docs/guides/money), [AI agent multi-tenancy](/learn/ai-agent-multi-tenancy) and [how to add AI agents to your app](/learn/add-ai-agents-to-your-app).
 
 Tools are your own functions or MCP server, called with a signed request that names the customer, and each declares its effect. The published TypeScript SDK exposes this tool through `defineTool`.
 

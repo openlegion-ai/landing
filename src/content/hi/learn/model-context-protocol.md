@@ -90,7 +90,7 @@ MCP OpenAPI के बाद सबसे महत्वपूर्ण agent-e
 ## CTA
 
 **अंतर्निहित production-grade controls के साथ एजेंट्स deploy करें।**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai)
+[अपने प्रोडक्ट में एजेंट जोड़ें](/platform) | [Docs पढ़ें](https://docs.openlegion.ai)
 
 ---
 

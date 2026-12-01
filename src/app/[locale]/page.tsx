@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/home/hero";
-import { Controls, HomeFaq, ProductPaths, ReadingAndClose } from "@/components/home/sections";
+import { PlatformStory } from "@/components/home/platform-story";
+import { TeamWork } from "@/components/home/team-work";
+import { HomeFaq, ReadingAndClose } from "@/components/home/sections";
 import { JsonLd } from "@/components/json-ld";
-import { ogLocaleFor } from "@/lib/content-page-helpers";
+import { ogImagePath } from "@/lib/content-page-helpers";
 import { navPageAlternates, OG_LOCALE_MAP, PRODUCT_COPY_UPDATED, SITE_URL } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ locale: string }> };
@@ -15,9 +17,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     getTranslations({ locale, namespace: "platformMeta" }),
     getTranslations({ locale, namespace: "entry" }),
   ]);
-  const title = entry("title");
+  const title = meta("homeOgTitle");
   const description = entry("lede");
-  const image = `/og/${ogLocaleFor(locale)}/home.png`;
+  const image = ogImagePath("/home", locale);
 
   return {
     title: { absolute: meta("homeTitle") },
@@ -46,14 +48,16 @@ export default async function Home({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const [meta, entry] = await Promise.all([
+  const [meta, entry, production] = await Promise.all([
     getTranslations("platformMeta"),
     getTranslations("entry"),
+    getTranslations("homeFaq.production"),
   ]);
-  const faqItems = ["app", "platform", "approval", "access"].map((topic) => ({
-    q: entry(`${topic}Question`),
-    a: entry(`${topic}Answer`),
-  }));
+  const faqItems = ["app", "salesPrep", "platform", "production", "approval", "access"].map((topic) =>
+    topic === "production"
+      ? { topic, q: production("q"), a: production("a") }
+      : { topic, q: entry(`${topic}Question`), a: entry(`${topic}Answer`) },
+  );
   const url = `${SITE_URL}/${locale}`;
   const webPageId = `${url}#webpage`;
   const faqId = `${url}#faq`;
@@ -75,13 +79,13 @@ export default async function Home({ params }: PageProps) {
     hasPart: { "@id": faqId },
     primaryImageOfPage: {
       "@type": "ImageObject",
-      url: `${SITE_URL}/og/${ogLocaleFor(locale)}/home.png`,
+      url: `${SITE_URL}${ogImagePath("/home", locale)}`,
       width: 1200,
       height: 630,
     },
     speakable: {
       "@type": "SpeakableSpecification",
-      cssSelector: ["#hero-title", ".definition-block", "#faq"],
+      cssSelector: ["#hero-title", "#team-intro", "#builder-intro"],
     },
   };
   const faq = {
@@ -101,8 +105,8 @@ export default async function Home({ params }: PageProps) {
       <JsonLd data={[webPage, faq]} />
       <main id="main">
         <Hero />
-        <ProductPaths />
-        <Controls />
+        <TeamWork />
+        <PlatformStory />
         <HomeFaq items={faqItems} />
         <ReadingAndClose />
       </main>

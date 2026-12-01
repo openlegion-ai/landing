@@ -147,7 +147,7 @@ mTLS (mutual TLS) аутентифицирует как клиента (аген
 ## Начало работы
 
 **Разверните мультиагентные инференс-команды с удостоверением рабочей нагрузки mTLS, применением квот скользящего окна и телеметрией затрат OTLP для каждого запроса.**
-[Начать работу с OpenLegion](https://app.openlegion.ai) | [Читать документацию](https://docs.openlegion.ai) | [Сравнить LiteLLM и OpenLegion](/comparison/litellm)
+[Встроить агентов в свой продукт](/platform) | [Читать документацию](https://docs.openlegion.ai) | [Сравнить LiteLLM и OpenLegion](/comparison/litellm)
 
 ---
 

@@ -101,7 +101,7 @@ Datadog, Honeycomb, New Relic — каждый традиционный APM-ин
 ## CTA
 
 **Production-агенты нуждаются в production-наблюдаемости — встроенной, а не прикрученной.**
-[Начать](https://app.openlegion.ai) | [Документация](https://docs.openlegion.ai)
+[Встроить агентов в свой продукт](/platform) | [Документация](https://docs.openlegion.ai)
 
 ---
 

@@ -160,7 +160,7 @@ Chaque pattern de conception agentique dans ce guide a un mode d'echec de securi
 | **Modele Critique separe avec contexte independant** | Isolation d'agent native | Configuration manuelle | Configuration manuelle | Configuration manuelle | Configuration manuelle |
 | **Application des permissions d'outils par Worker** | Impose par le moteur de politiques | Convention developpeur | Convention developpeur | Convention developpeur | Convention developpeur |
 
-[Commencer sur OpenLegion](https://app.openlegion.ai)
+[Intégrer des agents à votre produit](/platform)
 
 <!-- SCHEMA: FAQPage -->
 

@@ -212,4 +212,4 @@ A2A proporciona el formato de cable para la interoperabilidad de agentes. El mod
 
 Consulta [seguridad de agentes de IA y modelo de amenaza](/learn/ai-agent-security) o [arquitectura de sistemas multi-agente](/learn/multi-agent-systems).
 
-[Ejecuta sistemas multi-agente donde cada llamada agente a agente esté autenticada, registrada y con credenciales aisladas por defecto - empieza en OpenLegion](https://app.openlegion.ai)
+[Integrar agentes en tu producto](/platform)

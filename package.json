@@ -10,10 +10,10 @@
     "lint": "eslint",
     "generate:content": "node scripts/generate-content-derivatives.mjs",
     "translation:status": "node scripts/translation-status.mjs",
-    "indexnow:submit": "node scripts/indexnow-submit.mjs"
+    "indexnow:submit": "node scripts/indexnow-submit.mjs",
+    "test:landing": "playwright test"
   },
   "dependencies": {
-    "framer-motion": "^12.34.3",
     "gray-matter": "^4.0.3",
     "lucide-react": "^0.575.0",
     "next": "16.4.6",
@@ -25,10 +25,10 @@
     "remark-gfm": "^4.0.1",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
-    "shiki": "^3.22.0",
     "unified": "^11.0.5"
   },
   "devDependencies": {
+    "@playwright/test": "1.62.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

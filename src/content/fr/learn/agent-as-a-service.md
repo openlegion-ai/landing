@@ -1,6 +1,6 @@
 ---
 title: "Agent as a Service : tarification, isolation des locataires et AaaS vs auto-hébergé"
-description: "Agent as a Service (AaaS) : agents IA sur infrastructure gérée avec tarification à la consommation. Couvre AWS Bedrock Agents, OpenAI Operator, CVE-2024-5184 et le TCO comparé."
+description: "Agent as a Service (AaaS) : agents IA sur infrastructure gérée avec tarification à la consommation. Couvre AWS Bedrock Agents, OpenAI Operator, l’isolation des identifiants et le TCO comparé."
 slug: /learn/agent-as-a-service
 primary_keyword: agent as a service
 last_updated: "2026-07-02"
@@ -54,7 +54,7 @@ Pour les stratégies de réduction des coûts, voir [optimisation des coûts LLM
 
 L'isolation des identifiants est le primitive de sécurité AaaS qui distingue une plateforme gérée du code d'agent s'exécutant sur une VM cloud avec des clés API dans des variables d'environnement. Les identifiants sont injectés côté serveur au moment de l'exécution et n'apparaissent jamais dans la fenêtre de contexte de l'agent, dans les fichiers journaux ou dans les paramètres d'appel d'outil.
 
-CVE-2024-5184 (Palo Alto Unit 42, juin 2024, CVSS 9,1 CRITIQUE) a démontré que l'injection de prompt via la réponse d'un outil peut amener un agent à exfiltrer sa propre fenêtre de contexte. Si des clés API se trouvent dans la fenêtre de contexte, elles sont exfiltrables via ce vecteur.
+Conservez les clés API hors du contexte du modèle. Le service qui exécute l’outil lui fournit les identifiants nécessaires.
 
 La question diagnostique à poser à tout fournisseur AaaS : **"Si la fenêtre de contexte complète de mon agent est extraite par un attaquant via injection de prompt, quels identifiants sont exposés ?"** La bonne réponse est : aucun.
 
@@ -118,13 +118,13 @@ Le point de croisement : les frais d'action AaaS dépassent le coût d'infrastru
 
 Les boucles d'agent incontrôlées coûtent plus cher en AaaS qu'en auto-hébergement car AaaS facture à la fois le coût du modèle et les frais de couche d'orchestration à chaque itération.
 
-## Sécurité AaaS : isolation des identifiants et le test CVE-2024-5184
+## Isolation des identifiants dans une plateforme AaaS
 
-### Le test CVE-2024-5184 pour les plateformes AaaS
+### Vérifier les accès du modèle
 
-CVE-2024-5184 (Palo Alto Unit 42, juin 2024, CVSS 9,1 CRITIQUE) : injection de prompt via réponse d'API d'outil.
+Le résultat d’un outil peut contenir des instructions issues d’une source externe. Traitez ce contenu comme une donnée non fiable.
 
-**Le test CVE-2024-5184** : "Si la fenêtre de contexte de mon agent est extraite par un attaquant via injection de prompt, quels identifiants sont accessibles ?"
+Quels identifiants pourrait voir une personne ayant accès à l’intégralité des données envoyées au modèle ?
 
 **Réussi** (identifiants non dans la fenêtre de contexte) :
 - AWS Bedrock Agents
@@ -194,8 +194,7 @@ Agent as a Service est la catégorie d'achat d'IA enterprise à la croissance la
 
 **Isolation basée sur les conventions** : les développeurs reçoivent l'instruction de ne pas mettre les identifiants dans les prompts système. Se brise sous la pression du temps, les lacunes de révision du code et les échecs d'intégration des développeurs.
 
-Trois chiffres concrets :
-- **CVE-2024-5184 (CVSS 9,1 CRITIQUE, juin 2024)**
+Deux chiffres du marché cités dans cette édition
 - **32,88 USD CPC** pour "agent as a service" au T1-T2 2026
 - **Croissance 4x en glissement annuel** du volume de recherche de juin 2025 au début 2026
 
@@ -208,7 +207,7 @@ Trois chiffres concrets :
 | **Journal d'audit WORM par locataire (SOC 2 CC6.1)** | Natif | CloudTrail | Cloud Audit Logs | S.O. | Responsabilité développeur |
 | **Définition d'agent dans git** | Pas dans git — dans l'app, chaque changement audité | Console/API | Console/API | S.O. | Responsabilité développeur |
 
-[Commencer à construire sur OpenLegion](https://app.openlegion.ai) -- déployez des agents avec une isolation architecturale des identifiants par références de coffre-fort, des budgets en crédits par agent appliqués par le moteur de politiques et des ACL par espace de travail rendant l'accès cross-locataire architecturalement impossible.
+[Intégrer des agents à votre produit](/platform) -- déployez des agents avec une isolation architecturale des identifiants par références de coffre-fort, des budgets en crédits par agent appliqués par le moteur de politiques et des ACL par espace de travail rendant l'accès cross-locataire architecturalement impossible.
 
 <!-- SCHEMA: FAQPage -->
 
@@ -236,7 +235,7 @@ L'isolation des identifiants signifie que la plateforme n'expose jamais les clé
 
 ### Quels risques de sécurité sont spécifiques aux plateformes AaaS ?
 
-Le risque AaaS-spécifique principal est la surface d'attaque élargie pour l'injection de prompt (CVE-2024-5184, CVSS 9,1 CRITIQUE) : les agents AaaS appellent des APIs externes et traitent du contenu web externe, et n'importe laquelle de ces réponses peut contenir des instructions malveillantes. Le deuxième risque est la fuite de prompt inter-locataires avec une architecture d'isolation faible. Le troisième risque est la lacune de responsabilité partagée.
+Le risque AaaS-spécifique principal est la surface d'attaque élargie pour l'injection de prompt : les agents AaaS appellent des APIs externes et traitent du contenu web externe, et n'importe laquelle de ces réponses peut contenir des instructions malveillantes. Le deuxième risque est la fuite de prompt inter-locataires avec une architecture d'isolation faible. Le troisième risque est la lacune de responsabilité partagée.
 
 ### Quand utiliser AaaS vs infrastructure auto-hébergée ?
 

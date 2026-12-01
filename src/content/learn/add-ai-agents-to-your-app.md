@@ -106,7 +106,7 @@ An agent holds more tenant data than your web tier: chat history, memory, files,
 
 Database isolation is easy to switch off by accident. In Postgres, superusers and roles with `BYPASSRLS` always bypass row-level security, and table owners normally do too unless the table uses `FORCE ROW LEVEL SECURITY`. Supabase secret keys authorize through `service_role`, which bypasses RLS when no user token is attached, and agent backends often hold exactly that kind of credential. Scope every tool query from the verified customer identity as well, and keep a test that reads another tenant's data and must fail. More in the [AI agent multi-tenancy guide](/learn/ai-agent-multi-tenancy).
 
-On OpenLegion, `POST /workspaces` with your own `external_ref` creates a customer's workspace, and repeating the call returns the same one. Workspaces are isolated by row-level security with cross-tenant tests, and a test key gets a 404 for a live workspace.
+On OpenLegion, call `ol.workspaces.create({ external_ref, name, template })` from your backend. It sends `POST /platform/v1/workspaces`. The same customer reference resolves to the same workspace in that organization and mode. Workspaces are isolated by row-level security with cross-tenant tests, and a test key gets a 404 for a live workspace.
 
 ### Step 4: Decide what needs approval, and design the approval in your product
 
@@ -125,14 +125,14 @@ On OpenLegion, `requiresApproval: true` holds each call to the scheduling tool. 
 
 ### Step 5: Set a spending cap per customer that matches your plans
 
-Agent cost is per run and unknown up front. A loop retrying a failing tool can burn a free-plan customer's budget in an afternoon, and metering afterwards only shows it on the invoice. Reserve credits before each step and refuse when the reservation fails. See the [AI agent cost guide](/learn/ai-agent-cost).
+Agent cost is per run and unknown up front. A loop retrying a failing tool can burn a free-plan customer's budget in an afternoon, and metering afterwards only shows it on the invoice. Set a budget for each run and reserve it before the run starts. Concurrent runs then have separate amounts available to spend. See the [AI agent cost guide](/learn/ai-agent-cost).
 
 Decide with whoever owns pricing:
 
 - Monthly caps per plan, renewing on the customer's billing day, plus a daily cap.
 - Hard or soft: refuse at the cap, or allow a set overage.
 - The cap-reached screen: usage, reset date and an upgrade, not an error toast.
-- Mid-run: stop at the next step and keep the partial result.
+- Decide what the customer sees if a run exhausts its own budget.
 
 On OpenLegion, the template declares the tools, model tier and credits each run reserves.
 
@@ -155,7 +155,9 @@ export const template = defineTemplate({
 });
 ```
 
-Each workspace can have its own monthly and daily cap. A hard cap refuses work that would exceed it and fires `workspace.cap_reached` for your upgrade screen. Top-ups are credit grants, and every workspace draws from one prepaid pool for your org. Partner prices aren't published yet.
+Set the monthly cap and optional daily cap with `ol.workspaces.limits.update`. A run needs its full `budget.run_credits` available at the start. If other runs hold the credits it needs, it can wait. Once it starts, it can use its reservation and releases unused credits when it finishes. If the run exhausts its own budget, it stops with `run_budget_exhausted`.
+
+When a run returns `402 cap_reached`, the error’s `partner_message` identifies the workspace or agent limit that prevented it from starting. Use that detail to show the relevant usage and reset time. The `workspace.cap_reached` event is emitted at most once per workspace for the monthly limit in that period, or for the daily limit on that UTC day. An exhausted organization pool returns `402 credits_exhausted`. See the [Platform guide to credits and limits](https://platform.openlegion.ai/docs/guides/money).
 
 ### Step 6: Use receipts and webhooks so your app knows what the agent did
 
@@ -203,7 +205,7 @@ On OpenLegion, test and live keys are separate, and a scripted model gives deter
 |---|---|---|---|
 | Approval pause | Built in; you store the paused state | Approval parts in messages; you store them | Tool and template policies, decided in your UI |
 | Workspace per customer | You build it | You build it | Built in, row-level security |
-| Per-customer spending caps | You build them | You build them | Reserved before each step |
+| Per-customer spending caps | You build them | You build them | Run budget reserved before starting |
 | Receipts and webhooks | You build them | You build them | Built in, signed |
 | Chat UI | Varies | `useChat` hook | `<AgentChat>`, published on npm |
 | Runs on | Your infrastructure | Your infrastructure | Hosted only |
@@ -249,7 +251,7 @@ Hold actions that reach people or systems outside your app, delete data, or were
 
 ### How do I stop an AI agent from running up costs for one customer?
 
-Reserve credits before each step and refuse the step when the reservation fails, rather than metering afterwards. Set monthly and daily caps per customer that mirror your plans. When a cap is reached, show an upgrade screen instead of an error.
+Set a monthly workspace cap for each customer, add a daily cap if needed, and reserve each run’s full budget before it starts. For example, two runs with a 10-credit budget each need 20 available credits to start together. When a run finishes, unused credits become available again.
 
 ### Should I use the Vercel AI SDK, an agent framework or a hosted harness?
 

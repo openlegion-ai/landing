@@ -177,7 +177,7 @@ Gateways that aggregate telemetry (hourly totals rather than per-request records
 ## Get Started
 
 **Deploy multi-agent inference teams with mTLS workload identity, sliding-window quota enforcement, and per-request OTLP spend telemetry.**
-[Start Building on OpenLegion](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai) | [Compare LiteLLM vs OpenLegion](/comparison/litellm)
+[Embed agents in your product](/platform) | [Read the Docs](https://docs.openlegion.ai) | [Compare LiteLLM vs OpenLegion](/comparison/litellm)
 
 ---
 

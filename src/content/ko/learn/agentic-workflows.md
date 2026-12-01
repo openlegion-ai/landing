@@ -177,7 +177,7 @@ OpenLegion은 세 가지 속성을 아키텍처적으로 다룹니다: 하드 �
 ## CTA
 
 **희망하는 스톱 조건이 아닌 하드 스톱 조건으로 에이전트 워크플로우를 구축하세요.**
-[시작하기](https://app.openlegion.ai) | [문서](https://docs.openlegion.ai) | [학습: AI 에이전트 오케스트레이션](/learn/ai-agent-orchestration)
+[내 제품에 에이전트 통합하기](/platform) | [문서](https://docs.openlegion.ai) | [학습: AI 에이전트 오케스트레이션](/learn/ai-agent-orchestration)
 
 ---
 

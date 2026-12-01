@@ -13,11 +13,19 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import { getArticleProductNote, resolveV1ManualLinks } from "../src/lib/article-product-context.mjs";
 
 const ROOT = process.cwd();
 const CONTENT_DIR = path.join(ROOT, "src", "content");
 const PUBLIC_DIR = path.join(ROOT, "public");
 const BASE_URL = "https://www.openlegion.ai";
+const messages = JSON.parse(fs.readFileSync(path.join(ROOT, "messages", "en.json"), "utf8"));
+function formatArticleProductNote(key) {
+  return messages.contentPage[key].replace(
+    /<(app|platform|security|pricing)>(.*?)<\/\1>/g,
+    (_, page, label) => `[${label}](${BASE_URL}/en/${page})`,
+  );
+}
 
 // Mirror of SUPPORTED_LOCALES from src/lib/constants.ts (en excluded — it's
 // the canonical, all other entries indicate locale-prefixed translation dirs).
@@ -40,10 +48,10 @@ const TRANSLATION_LOCALES = new Set([
 //    a real bot has carried them.
 const PREAMBLE = `# OpenLegion
 
-> OpenLegion App lets people assign work to AI agents in chat, review the files their agents deliver and schedule recurring tasks. OpenLegion Platform is the hosted runtime behind the App. SaaS developers use the Platform to run agents with their own tools in a separate workspace for each customer.
+> OpenLegion App is a hosted AI workforce for people who want AI employees to do research, prepare sales briefs and handle recurring work. Invited users open a workspace with one Assistant. An active App plan is required to send it a task. OpenLegion Platform is the hosted runtime behind the App. SaaS developers use the Platform to run agents with their own tools in a separate workspace for each customer.
 
 ## OpenLegion App
-- In an invited workspace, a person can ask the Assistant for a brief, preview the resulting file in chat and schedule the job to repeat. With an active plan they can add agents such as a Researcher.
+- The user can ask the Assistant for a brief, preview the delivered file in chat and schedule recurring work. If the job needs a specialist, the user adds the agent and sets its role.
 - The App's “Email you” tool requires approval before it sends the message. The person can review the proposed message in chat.
 - As of December 1, 2026, App access is by invitation. See the App walkthrough and the sign-in link for invited users at https://www.openlegion.ai/en/app.
 
@@ -54,13 +62,21 @@ const PREAMBLE = `# OpenLegion
 - Partners prepay for usage and can set workspace caps. Partner rates are available directly from OpenLegion. See https://www.openlegion.ai/en/pricing.
 - The TypeScript SDK (@openlegion/platform) and CLI (openlegion) are published on npm. The public quickstart uses npx openlegion dev for a test project. Compatible backends can integrate over HTTP.
 - As of December 1, 2026, anyone can read the quickstart and API reference. Creating a hosted project requires Platform access, and live use has a separate review.
+- Platform integration overview for SaaS teams: https://www.openlegion.ai/en/platform
+- Coding-agent setup guide: https://platform.openlegion.ai/docs/add-to-your-app
 - Developer quickstart: https://platform.openlegion.ai/docs/quickstart
 - Platform API reference: https://platform.openlegion.ai/docs/api
 - Approval policies and roles: https://platform.openlegion.ai/docs/guides/approvals
 - Platform documentation index: https://platform.openlegion.ai/llms.txt
 
+## AI agent security
+OpenLegion Platform checks each proposed tool call against the template policy. In OpenLegion App, the “Email you” tool holds the message for the user's approval before sending. The Platform records receipts for completed actions, brokers credentials outside the model, and isolates customer workspaces with database row-level security. Code execution uses a sandbox. Web search and page fetches run on OpenLegion’s servers outside that sandbox.
+
+- [Security controls and limits for the hosted Platform](https://www.openlegion.ai/en/security)
+- [AI agent security guide covering prompt injection, credential leakage and runaway spend](https://www.openlegion.ai/en/learn/ai-agent-security)
+
 ## Previous-generation engine
-Some articles describe OpenLegion V1, an archived Python runtime with one Docker container per agent, a shared blackboard and self-hosting. Its source is available under the PolyForm Perimeter License 1.0.1 at https://github.com/openlegion-ai/openlegion. Its historical documentation is at https://docs.openlegion.ai. The current App and Platform are hosted.
+Some articles describe OpenLegion V1, an archived Python runtime with one Docker container per agent, a shared blackboard and self-hosting. Its source is available under the PolyForm Perimeter License 1.0.1 at https://github.com/openlegion-ai/openlegion. The archived manual is linked from https://docs.openlegion.ai/previous-system. The current App and Platform are hosted.
 `;
 
 // ── Discovery (mirrors src/lib/markdown.ts) ─────────────────────────────────
@@ -106,7 +122,7 @@ function discover() {
     .map((relPath) => {
       const filePath = path.join(CONTENT_DIR, relPath);
       const raw = fs.readFileSync(filePath, "utf-8");
-      const { data, content } = matter(raw);
+      const { data, content } = matter(resolveV1ManualLinks(raw));
       const slug = relPathToSlug(relPath);
       return {
         slug,
@@ -149,19 +165,23 @@ function buildLlmsTxt(entries) {
 
   // Use /en-prefixed URLs so AI crawlers fetch canonicals directly without
   // following the next-intl 308 redirect from `/foo` → `/en/foo`.
-  const fmt = (e) => `- ${e.frontmatter.title}: ${BASE_URL}/en${e.slug}`;
+  const fmt = (e) => {
+    const history = getArticleProductNote(e.slug, "en") ? " (historical product examples)" : "";
+    return `- ${e.frontmatter.title}${history}: ${BASE_URL}/en${e.slug}`;
+  };
 
   const sections = [
     PREAMBLE,
     "## Links",
     "- Website: https://www.openlegion.ai/en",
+    "- Platform integration and coding-agent setup: https://www.openlegion.ai/en/platform",
     "- App walkthrough and invitation status: https://www.openlegion.ai/en/app",
     "- Platform quickstart: https://platform.openlegion.ai/docs/quickstart",
     "- Partner billing: https://www.openlegion.ai/en/pricing",
     "- Security: https://www.openlegion.ai/en/security",
     "- FAQ: https://www.openlegion.ai/en/faq",
     "- Previous-generation engine (archived, source-available): https://github.com/openlegion-ai/openlegion",
-    "- Previous-generation engine documentation (archived): https://docs.openlegion.ai",
+    "- Previous-generation engine documentation: https://docs.openlegion.ai/previous-system",
     ...hubs.map(fmt),
     "",
     "### Learn",
@@ -183,16 +203,20 @@ function buildLlmsTxt(entries) {
 function buildLlmsFullTxt(entries) {
   const { hubs, learn, comparisons, more } = groupForLinks(entries);
 
+  const securityGuide = learn.find((entry) => entry.slug === "/learn/ai-agent-security");
   const fmtBody = (e) => {
     const url = `${BASE_URL}/en${e.slug}`;
     const meta = `<!-- ${url} | last_updated: ${e.frontmatter.last_updated ?? "unknown"} -->`;
-    return `${meta}\n\n${e.content.trim()}\n`;
+    const key = getArticleProductNote(e.slug, "en");
+    const context = key ? `> ${formatArticleProductNote(key)}\n\n` : "";
+    return `${meta}\n\n${context}${e.content.trim()}\n`;
   };
 
   const sections = [
     "# OpenLegion — Full Reference",
     "",
     PREAMBLE.replace(/^# OpenLegion\n/, "").trim(),
+    ...(securityGuide ? ["", "# Current hosted security guide", fmtBody(securityGuide)] : []),
     "",
     "---",
     "",
@@ -201,7 +225,7 @@ function buildLlmsFullTxt(entries) {
     "---",
     "",
     "# Learn",
-    ...learn.map(fmtBody),
+    ...learn.filter((entry) => entry !== securityGuide).map(fmtBody),
     "---",
     "",
     "# Comparisons",

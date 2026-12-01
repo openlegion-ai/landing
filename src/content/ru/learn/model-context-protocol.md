@@ -90,7 +90,7 @@ MCP — самый важный стандарт агентной экосист
 ## CTA
 
 **Разворачивайте агентов со встроенными production-grade контролями.**
-[Начать](https://app.openlegion.ai) | [Документация](https://docs.openlegion.ai)
+[Встроить агентов в свой продукт](/platform) | [Документация](https://docs.openlegion.ai)
 
 ---
 

@@ -125,7 +125,7 @@ What is not built: publishing those roots anywhere outside our database. Someone
 
 **Erasure.** An immutable log and a right-to-erasure request conflict unless personal data is kept out of the fields you hash. OpenLegion's erase path has one way into `audit_events`: an update that empties `detail` and nulls `ip` and changes nothing else. Because the daily Merkle root covers only the columns that survive this redaction, an honoured erasure does not look like tampering. The Merkle roots are kept, since they hold hashes and counts, not content. Workspace erasure also removes the workspace's files from storage, with the exceptions listed in the erase job.
 
-**Reading and export.** Workspace owners and admins can read the audit log under Settings → Ops on every plan. The owner can export the workspace, also on every plan, as a newline-delimited JSON file. Whether that export includes the activity log section depends on the plan: it does on Team and Enterprise. The export writes its own audit row before the first byte is sent, so a cancelled export is still on record.
+**Reading and export.** A Platform integration can inspect the action receipt and reconcile activity through the events API. In OpenLegion App, when account data controls are enabled, open Settings → Your data and choose Export my data. The App prepares a workspace download. [Platform events and recovery](https://docs.openlegion.ai/platform/events-and-recovery) · [App workspace data](https://docs.openlegion.ai/app/settings-and-data)
 
 ## Rebuilding a Timeline After an Incident
 
@@ -190,4 +190,4 @@ Keep personal data in fields excluded from the hash and erase by redacting them,
 
 ### Can I export OpenLegion's audit log?
 
-The workspace owner can export the workspace on every plan. The activity log section of the export is included on the Team and Enterprise plans. Owners and admins can read the audit log in Settings → Ops on every plan.
+The hosted Platform exposes events and action receipts that your integration can collect for an audit trail. OpenLegion App offers a workspace data download under Settings → Your data when account data controls are enabled. To keep an independent log, record the events and receipts your integration needs in your own store.

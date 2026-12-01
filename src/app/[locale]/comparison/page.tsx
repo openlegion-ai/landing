@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import {
+  getArticleListing,
   getContentEntry,
+  linkLocaleFor,
   getContentPage,
   getComparisonSubPageEntries,
 } from "@/lib/markdown";
@@ -34,11 +36,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   // Each item links to the current locale's variant when a translation exists;
   // otherwise it falls back to the English authority page.
   const items = getComparisonSubPageEntries().map((entry, i) => {
-    const hasTranslation =
-      locale === "en" || entry.availableLocales.includes(locale);
-    const urlLocale = hasTranslation ? locale : "en";
+    const urlLocale = linkLocaleFor(entry.slug, hubLocale);
     return {
-      name: entry.frontmatter.title,
+      name: getArticleListing(entry, urlLocale).title,
       url: `${BASE_URL}/${urlLocale}${entry.slug}`,
       position: i + 1,
     };

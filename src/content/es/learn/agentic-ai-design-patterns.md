@@ -158,7 +158,7 @@ Cada patron de diseno agentico en esta guia tiene un modo de fallo de seguridad 
 | **Modelo Critico separado con contexto independiente** | Aislamiento de agente nativo | Configuracion manual | Configuracion manual | Configuracion manual | Configuracion manual |
 | **Aplicacion de permisos de herramientas del motor de politicas por Worker** | Aplicado por infraestructura | Convencion de desarrollador | Convencion de desarrollador | Convencion de desarrollador | Convencion de desarrollador |
 
-[Comienza a construir en OpenLegion](https://app.openlegion.ai)
+[Integrar agentes en tu producto](/platform)
 
 <!-- SCHEMA: FAQPage -->
 

@@ -105,7 +105,7 @@ Para 2026 la pregunta abstracta, "qué es un agente de IA", está mayormente res
 ## CTA
 
 **¿Listo para ejecutar agentes reales, no solo demos?**
-[Empezar](https://app.openlegion.ai) | [Leer la documentación](https://docs.openlegion.ai) | [Comparar frameworks](/comparison)
+[Explorar equipos de IA](/app) | [Leer la documentación](https://docs.openlegion.ai) | [Comparar frameworks](/comparison)
 
 ---
 

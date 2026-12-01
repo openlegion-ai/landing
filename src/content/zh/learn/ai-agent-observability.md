@@ -99,7 +99,7 @@ OpenLegion 的策略引擎在设计上位于每次智能体操作的调用路径
 ## CTA
 
 **生产级智能体需要生产级可观测性——内置，而非外挂。**
-[立即开始](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai)
+[将智能体嵌入你的产品](/platform) | [阅读文档](https://docs.openlegion.ai)
 
 ---
 

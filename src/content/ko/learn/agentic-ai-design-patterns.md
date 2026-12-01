@@ -158,7 +158,7 @@ Mixture-of-Agents(MoA), Together AI의 Wang 외(arXiv 2024년 6월)는 반복적
 | **독립 컨텍스트를 가진 별도 크리틱 모델** | 네이티브 에이전트 격리 | 수동 설정 | 수동 설정 | 수동 설정 | 수동 설정 |
 | **워커별 정책 엔진 도구 권한 강제** | 인프라 강제 | 개발자 관례 | 개발자 관례 | 개발자 관례 | 개발자 관례 |
 
-[OpenLegion에서 구축 시작](https://app.openlegion.ai)
+[내 제품에 에이전트 통합하기](/platform)
 
 <!-- SCHEMA: FAQPage -->
 

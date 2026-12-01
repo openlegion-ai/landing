@@ -58,7 +58,7 @@ Pausing for a person is a durable-execution problem: state must survive a deploy
 
 ### Metering and spending caps tied to billing
 
-Counting tokens afterwards is easy. Enforcing a plan means reserving credits before each step, refusing at the cap, anchoring monthly windows to each customer's billing day, and reconciling with your billing system. A cap enforced after the run is just a bill. See [AI agent cost controls](/learn/ai-agent-cost).
+Counting tokens afterwards is easy. To enforce a plan, account for credits already spent and credits held by runs in progress before starting another run. Align the monthly cap with the customer’s billing day and reconcile actual usage with your billing system. See [AI agent cost controls](/learn/ai-agent-cost).
 
 ### Receipts and audit
 
@@ -124,7 +124,7 @@ These solve the runtime. Their core objects are agents, sessions and environment
 
 ### Buy a multi-tenant agent harness
 
-OpenLegion is our product, so weigh this accordingly. You define the agent and its tools as code. OpenLegion runs one isolated workspace per end customer, checks every tool call against policy, keeps a receipt for each action, holds three kinds of action for a person's approval (reaching a third party, deleting data, acting on untrusted content), and reserves credits against per-customer caps before each step. Keys stay in a vault the model never sees.
+OpenLegion is our product, so weigh this accordingly. You define the agent and its tools as code. OpenLegion runs one isolated workspace per end customer and checks each tool call against policy. A tool’s declaration or the template policy can require a person’s approval. Completed actions leave receipts. Before a run starts, its entire credit budget must fit within the customer’s workspace caps. Unused credits become available when the run finishes. Keys stay in a vault the model never sees. The [Platform money guide](https://platform.openlegion.ai/docs/guides/money) describes the run reservation and workspace limits.
 
 Today it is in private beta and hosted only, with no published partner prices, a TypeScript SDK and CLI published on npm, and no SOC 2, ISO 27001 or HIPAA certification. For a buyer, that means joining as an early partner, not signing up and testing alone this afternoon.
 

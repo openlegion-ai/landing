@@ -1,6 +1,6 @@
 ---
 title: "Alternative Pydantic AI — Plateforme d'exécution axée sécurité"
-description: "PydanticAI compte 17 362 étoiles GitHub et offre une solide sécurité de types, mais sans vault de credentials, isolation de conteneurs ni contrôles de budget par agent. Comparaison modèle bibliothèque vs plateforme."
+description: "Comparez PydanticAI, ses sorties Python typées et ses limites par exécution avec les espaces clients hébergés, les contrôles d’accès et les budgets d’OpenLegion."
 slug: /comparison/pydantic-ai
 primary_keyword: pydantic ai alternative
 secondary_keywords:
@@ -24,7 +24,7 @@ related:
 
 # Alternative Pydantic AI: De la bibliothèque type-safe à la plateforme de production
 
-PydanticAI est un framework d'agents Python avec 17 362 étoiles GitHub construit autour de la validation Pydantic v2. Il fournit d'excellentes sorties structurées type-safe et l'injection de dépendances pour le contexte agent, mais est livré sans vault de credentials, sans isolation de processus entre agents et sans application de budget à l'exécution, laissant entièrement au développeur la responsabilité de la sécurité en production. OpenLegion est une plateforme d'agents IA hébergée et axée sécurité, avec une exécution en bac à sable pour chaque tâche, des credentials conservés dans un coffre-fort que le modèle ne voit jamais, et des budgets en crédits par agent avec coupure stricte.
+PydanticAI est un framework Python qui utilise Pydantic pour valider les sorties d’un modèle et RunContext pour fournir les dépendances d’un agent. Pour choisir une alternative Pydantic AI, distinguez ces fonctions de l’exploitation du service. OpenLegion héberge un espace de travail par client, conserve les identifiants hors du modèle et permet de plafonner les dépenses de cet espace.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -35,7 +35,7 @@ PydanticAI est un framework d'agents Python avec 17 362 étoiles GitHub construi
 
 PydanticAI résout un problème exceptionnellement bien: obtenir des sorties structurées, validées et type-safe des LLMs. Le pattern d'injection de dépendances RunContext est propre et testable. Son API model-agnostic couvre OpenAI, Anthropic, Gemini, Groq, Mistral et AWS Bedrock avec une interface cohérente. Pour un développeur Python qui veut appliquer les patterns de développement FastAPI aux agents LLM, PydanticAI est la meilleure bibliothèque pour cette tâche.
 
-Les recherches d'alternatives à PydanticAI se regroupent autour de trois problèmes de production. Premier: les credentials. PydanticAI passe les clés API via RunContext — les clés vivent en mémoire de processus Python comme attributs d'une dataclass définie par l'utilisateur. Deuxième: l'isolation. Tous les agents s'exécutent dans le même processus Python avec une mémoire partagée — aucune frontière de conteneur ou de blast-radius par agent pour un agent compromis. Troisième: le contrôle des coûts. PydanticAI n'a pas d'application de budget à l'exécution — un agent en boucle tourne jusqu'à ce qu'il soit arrêté manuellement ou que le fournisseur API le coupe.
+Pour une mise en production, trois questions se posent. Qui détient les identifiants utilisés par les outils ? Où sont stockées les données de chaque client ? Comment répartir un budget entre plusieurs exécutions ? PydanticAI permet de limiter une exécution. La gestion d’un plafond commun à plusieurs agents ou utilisateurs dépend de l’application.
 
 Ces lacunes ne sont pas corrigeables avec une seule bibliothèque. Elles nécessitent une plateforme d'exécution avec une architecture différente.
 
@@ -43,14 +43,14 @@ Ces lacunes ne sont pas corrigeables avec une seule bibliothèque. Elles nécess
 
 | Dimension | OpenLegion | PydanticAI |
 |---|---|---|
-| **Type** | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | Bibliothèque d'agents (MIT) |
+| **Type** | Plateforme hébergée | Bibliothèque d'agents (MIT) |
 | **Modèle de credentials** | Coffre-fort — le modèle ne détient jamais qu'une référence | Injection de dépendances via RunContext — clés en mémoire de processus |
-| **Isolation des agents** | Une exécution en bac à sable pour chaque tâche, aucun réseau par défaut | Processus Python partagé; pas d'isolation de conteneur |
-| **Contrôles budget** | Budget en crédits par agent avec coupure stricte | Aucun — reporting post-hoc result.usage() uniquement |
-| **Coordination multi-agents** | Objectifs et tâches — objectifs → tâches → agents | Délégation agent-comme-outil; mémoire partagée |
+| **Isolation des agents** | Espace distinct par client, bac à sable pour le code | Processus Python partagé; pas d'isolation de conteneur |
+| **Contrôles budget** | Plafond par espace client et budget par exécution | Limites de requêtes et de tokens par exécution |
+| **Coordination multi-agents** | Agents configurés dans un espace de travail | Délégation agent-comme-outil; mémoire partagée |
 | **Sorties structurées** | Validation de schéma d'appel d'outil | Modèles de réponse typés Pydantic v2 (différenciateur majeur) |
 | **Evals hors ligne** | Non intégré | pydantic_evals (expérimental) |
-| **Graphe/workflow** | Coordination par objectifs et tâches | pydantic_graph (réécriture v2 en cours, PR #5465) |
+| **Graphe/workflow** | Outils et politiques définis dans un modèle versionné | pydantic_graph (réécriture v2 en cours, PR #5465) |
 | **Risque migration v2** | N/A | Changement API cassant du graph builder en cours (mai 2026) |
 | **CVEs connus** | Aucun publié | 0 (aucun CVE lié à la sécurité signalé) |
 | **Étoiles GitHub** | Moteur en source-available | ~17 362 |
@@ -62,7 +62,7 @@ PydanticAI est réellement excellent dans ce qu'il fait. La validation Pydantic 
 
 La lacune de production est architecturale, pas un bug. Les clés API passées comme RunContext[MyDeps] vivent comme attributs d'une dataclass Python en mémoire de processus. Tout code s'exécutant dans le même processus — y compris le contenu injecté via une injection de prompt depuis un résultat d'outil malveillant (OWASP LLM02, Top 10 2025) — a le même accès au niveau processus à ces valeurs de credentials que le code agent. pydantic_graph (l'épine dorsale de workflow) est en cours de réécriture: PR #5465 introduit un changement cassant à l'API du graph builder sans date de stabilisation fixée (mai 2026).
 
-OpenLegion fournit la couche d'exécution que les développeurs PydanticAI assemblent de zéro: un coffre-fort pour les credentials (jamais dans le contexte du modèle), une exécution en bac à sable par tâche (pas d'état partagé entre agents), des budgets en crédits stricts (pas de suivi post-hoc) et une coordination par objectifs et tâches pour des workflows multi-agents observables.
+PydanticAI fournit des modèles de sortie Python typés et une suite d’évaluation. OpenLegion fournit un environnement hébergé pour appeler les outils d’un client, vérifier les autorisations et enregistrer le résultat des actions. Le choix dépend de la partie de l’application que l’équipe souhaite opérer elle-même.
 
 ## PydanticAI vs OpenLegion: comparatif
 
@@ -76,13 +76,13 @@ OpenLegion fournit la couche d'exécution que les développeurs PydanticAI assem
 
 **PydanticAI** exécute tous les agents dans le même processus Python. Un appel agent-comme-outil signifie que l'agent A invoque l'agent B comme appel de fonction dans le même runtime. Ils partagent le tas, l'environnement et l'interpréteur.
 
-**OpenLegion** exécute chaque tâche à la demande puis l'arrête, et le code que l'agent écrit tourne dans un bac à sable sans accès réseau par défaut.
+**OpenLegion** sépare les données de chaque client dans son espace de travail. Le code s’exécute dans un bac à sable. La recherche sur le Web et le chargement de pages s’effectuent en dehors de ce bac à sable sur les serveurs d’OpenLegion.
 
 ### Contrôles de budget
 
-**PydanticAI** fournit result.usage() qui retourne les comptages de tokens et de requêtes après la fin d'un run. Reporting post-hoc. Aucun mécanisme pour arrêter automatiquement un agent qui dépasse un seuil de coût.
+**PydanticAI** accepte un objet `UsageLimits` lors du lancement d’un agent. Un plafond de requêtes peut bloquer le prochain appel au modèle. Les limites de tokens sont évaluées sur la consommation indiquée par le fournisseur. [Limites par exécution](https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
 
-**OpenLegion** donne à chaque agent son propre budget en crédits, mesuré en crédits, avec coupure automatique stricte.
+**OpenLegion** réserve le budget d’une exécution avant son démarrage. L’espace du client peut avoir un plafond quotidien ou mensuel. La part réservée qui n’a pas été consommée redevient disponible à la fin de l’exécution.
 
 ## Ce que PydanticAI fait bien
 
@@ -112,13 +112,13 @@ En production, toute clé API passée comme ctx.deps.api_key existe comme objet 
 
 Les agents PydanticAI-comme-outils s'exécutent comme appels de fonction dans le même interpréteur Python. Il n'y a pas de frontière de processus, séparation de namespace ou isolation de système de fichiers entre agents.
 
-### Application du budget: pas de plafond de dépenses natif par agent
+### Budget d’une exécution et plafond partagé entre agents
 
-PydanticAI suit l'utilisation via result.usage() (comptages de tokens et de requêtes, post-hoc). Aucun mécanisme d'exécution pour arrêter un agent qui dépasse un seuil de coût en cours de run.
+PydanticAI fournit la consommation via `result.usage()` et applique les limites définies pour une exécution. Si plusieurs agents partagent un budget client, l’application doit comptabiliser leurs dépenses et décider si l’exécution suivante peut démarrer.
 
 ## OpenLegion comme alternative Pydantic AI
 
-OpenLegion fournit la couche d'exécution que les développeurs PydanticAI assemblent de zéro. Les credentials en coffre-fort, injectés hors du modèle, remplacent l'injection par RunContext. Une exécution en bac à sable par tâche remplace l'exécution en processus partagé. Les budgets en crédits stricts remplacent le reporting post-hoc result.usage(). La coordination par objectifs et tâches remplace la délégation agent-comme-outil.
+Sur OpenLegion Platform, le serveur de votre application rattache l’utilisateur à un espace client et y lance l’agent. Un outil reçoit l’identité signée du client. Le développeur peut demander une approbation avant l’exécution d’une action et en consulter la trace. [Identité et outils de la plateforme](https://docs.openlegion.ai/platform/identity-and-tools)
 
 Compromis honnête: vous perdez les modèles de réponse typés Pydantic v2 et pydantic_evals. Ce sont des pertes réelles pour les équipes qui en dépendent.
 
@@ -146,7 +146,7 @@ Explorez la [comparaison complète des frameworks d'agents IA](/learn/ai-agent-f
 
 ### Quelle est la meilleure alternative PydanticAI en 2026?
 
-Pour les équipes ayant besoin d'une plateforme d'exécution complète avec isolation des credentials, exécution des tâches en bac à sable et limites de budget strictes, OpenLegion est conçu pour cela. Pour les équipes construisant principalement des pipelines de sortie LLM typés avec de solides evals hors ligne, PydanticAI reste la meilleure bibliothèque Python pour cette tâche spécifique.
+Pour des sorties Python typées et des tests avec pydantic_evals, commencez par PydanticAI. Pour intégrer un agent à un SaaS avec un espace et un plafond de dépenses par client, évaluez OpenLegion Platform. Comparez les deux approches sur une tâche représentative.
 
 ### PydanticAI a-t-il un vault de credentials?
 
@@ -166,7 +166,7 @@ pydantic_evals est le harnais d'évaluation hors ligne de PydanticAI — vous d�
 
 ### PydanticAI peut-il appliquer des limites de budget par agent?
 
-Non. PydanticAI n'a pas de mécanisme intégré pour plafonner les dépenses API d'un agent ou arrêter un agent qui dépasse un seuil de coût. Le suivi d'utilisation est disponible via result.usage() — reporting post-hoc, pas d'application préventive. OpenLegion applique un budget en crédits strict par agent avec coupure automatique au niveau de la plateforme.
+Oui. PydanticAI permet de passer `UsageLimits` à une exécution pour en limiter les requêtes et les tokens. Pour suivre un budget partagé entre les exécutions de plusieurs agents, l’application doit agréger leur consommation. OpenLegion propose des plafonds à l’échelle de l’espace client et un budget par exécution.
 
 ### Que signifie la réécriture v2 de pydantic_graph pour les utilisateurs PydanticAI?
 

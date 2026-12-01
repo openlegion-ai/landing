@@ -258,7 +258,7 @@ For the technical security layer that defends against external threats (as disti
 ## Get Started
 
 **Governance-ready agent deployment with policy-engine ACL enforcement, immutable audit trails, and per-agent credit budgets.**
-[Start Building on OpenLegion](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai) | [Explore AI Agent Security](/learn/ai-agent-security)
+[Embed agents in your product](/platform) | [Read the Docs](https://docs.openlegion.ai) | [Explore AI Agent Security](/learn/ai-agent-security)
 
 ---
 

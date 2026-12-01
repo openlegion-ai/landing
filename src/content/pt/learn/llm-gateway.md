@@ -147,7 +147,7 @@ Registros OTLP por requisição são o mínimo para observabilidade útil da fro
 ## Começar
 
 **Implante times de inferência multi-agente com identidade de carga de trabalho mTLS, aplicação de cota de janela deslizante e telemetria de gastos OTLP por requisição.**
-[Começar no OpenLegion](https://app.openlegion.ai) | [Ler a documentação](https://docs.openlegion.ai) | [Comparar LiteLLM vs OpenLegion](/comparison/litellm)
+[Integrar agentes ao seu produto](/platform) | [Ler a documentação](https://docs.openlegion.ai) | [Comparar LiteLLM vs OpenLegion](/comparison/litellm)
 
 ---
 

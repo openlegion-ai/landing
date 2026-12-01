@@ -256,4 +256,4 @@ Agentic RAG closes the quality gap on complex questions that single-pass RAG can
 
 For the broader agentic workflow context that retrieval fits into, see [agentic workflow execution patterns](/learn/agentic-workflows). For how retrieval integrates with agent long-term memory, see [AI agent memory and retrieval patterns](/learn/ai-agent-memory).
 
-[Build agentic RAG pipelines with vault-isolated embedding credentials, per-retrieval access control, and receipt-logged retrieval audit trails on OpenLegion →](https://app.openlegion.ai)
+[Embed agents in your product](/platform)

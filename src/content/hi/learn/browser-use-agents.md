@@ -111,7 +111,7 @@ OpenLegion launch पर कोई ब्राउज़र ऑटोमेश�
 ## OpenLegion पर सुरक्षित एजेंट क्रियाएं शुरू करें
 
 **वॉल्ट में रखे क्रेडेंशियल, प्रति task एक sandboxed run, और act करने से पहले approvals के साथ एजेंट चलाएं।**
-[शुरू करें](https://app.openlegion.ai) | [दस्तावेज़ पढ़ें](https://docs.openlegion.ai) | [प्लेटफॉर्म देखें](/learn/ai-agent-platform)
+[अपने प्रोडक्ट में एजेंट जोड़ें](/platform) | [दस्तावेज़ पढ़ें](https://docs.openlegion.ai) | [प्लेटफॉर्म देखें](/learn/ai-agent-platform)
 
 ---
 

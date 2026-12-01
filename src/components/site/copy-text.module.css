@@ -1,0 +1,3 @@
+@media (scripting: none) {
+  .tools[class] { display: none; }
+}

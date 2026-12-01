@@ -100,7 +100,7 @@ OpenLegion의 정책 엔진은 설계상 모든 에이전트 동작의 호출 �
 ## CTA
 
 **프로덕션 에이전트에는 프로덕션 관측 가능성이 필요합니다 — 덧붙인 것이 아니라 내장된 것.**
-[지금 시작하기](https://app.openlegion.ai) | [문서 보기](https://docs.openlegion.ai)
+[내 제품에 에이전트 통합하기](/platform) | [문서 보기](https://docs.openlegion.ai)
 
 ---
 

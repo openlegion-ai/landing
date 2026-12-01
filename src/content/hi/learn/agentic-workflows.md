@@ -177,7 +177,7 @@ OpenLegion तीन गुणों को आर्किटेक्चरल
 ## CTA
 
 **आशा की गई स्टॉप स्थितियों के साथ नहीं, हार्ड स्टॉप स्थितियों के साथ एजेंटिक वर्कफ़्लो बनाएं।**
-[शुरू करें](https://app.openlegion.ai) | [दस्तावेज़](https://docs.openlegion.ai) | [सीखें: AI एजेंट ऑर्केस्ट्रेशन](/learn/ai-agent-orchestration)
+[अपने प्रोडक्ट में एजेंट जोड़ें](/platform) | [दस्तावेज़](https://docs.openlegion.ai) | [सीखें: AI एजेंट ऑर्केस्ट्रेशन](/learn/ai-agent-orchestration)
 
 ---
 

@@ -177,7 +177,7 @@ OpenLegion 從架構上解決了三個屬性：硬步驟預算（協調器強制
 ## CTA
 
 **用硬性停止條件構建智能體工作流程，而非寄望於停止。**
-[開始使用](https://app.openlegion.ai) | [文件](https://docs.openlegion.ai) | [學習：AI 智能體協調](/learn/ai-agent-orchestration)
+[將 AI 代理嵌入自家產品](/platform) | [文件](https://docs.openlegion.ai) | [學習：AI 智能體協調](/learn/ai-agent-orchestration)
 
 ---
 

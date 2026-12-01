@@ -100,7 +100,7 @@ OpenLegion 的政策引擎在設計上位於每個代理操作的呼叫路徑中
 ## CTA
 
 **生產代理需要生產級可觀測性 — 內建,而非外掛。**
-[立即開始](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai)
+[將 AI 代理嵌入自家產品](/platform) | [閱讀文件](https://docs.openlegion.ai)
 
 ---
 

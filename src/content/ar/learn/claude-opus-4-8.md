@@ -110,7 +110,7 @@ model_preset: smartest
 ## ابدأ مع كلود أوبوس 4.8 على OpenLegion
 
 **شغّل نماذج من فئة Opus على الإعداد المسبق "الأذكى". معزول بالخزنة ومحدود الميزانية وجاهز للإنتاج.**
-[ابدأ البناء](https://app.openlegion.ai) | [اقرأ الوثائق](https://docs.openlegion.ai) | [شاهد المنصة](/learn/ai-agent-platform)
+[ادمج وكلاء في منتجك](/platform) | [اقرأ الوثائق](https://docs.openlegion.ai) | [شاهد المنصة](/learn/ai-agent-platform)
 
 ---
 

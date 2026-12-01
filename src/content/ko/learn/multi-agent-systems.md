@@ -97,7 +97,7 @@ OpenLegion은 모든 행동 앞에 단일 정책 엔진을 두고 작업을 목�
 ## CTA
 
 **아키텍처적 보안 보장을 갖춘 멀티 에이전트 조정.**
-[시작하기](https://app.openlegion.ai) | [문서 읽기](https://docs.openlegion.ai) | [플랫폼 보기](/learn/ai-agent-platform)
+[내 제품에 에이전트 통합하기](/platform) | [문서 읽기](https://docs.openlegion.ai) | [플랫폼 보기](/learn/ai-agent-platform)
 
 ---
 

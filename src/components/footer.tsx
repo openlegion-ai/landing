@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { Link } from "@/i18n/navigation";
+import { PageLink } from "@/components/site/page-link";
 import { useTranslations, useLocale } from "next-intl";
-import { API_REFERENCE_URL, QUICKSTART_URL, DEMO_URL, DISCORD_URL, DOCS_URL, FOOTER_COLUMNS, GITHUB_URL, TWITTER_URL } from "@/lib/constants";
+import { API_REFERENCE_URL, QUICKSTART_URL, DEMO_URL, DISCORD_URL, V1_DOCS_URL, GITHUB_URL, V1_LICENSE_URL, TWITTER_URL } from "@/lib/constants";
 import { linkLocaleFor } from "@/lib/markdown";
 import { PreferredSourceButton } from "@/components/preferred-source-button";
 import { CookieSettingsButton } from "@/components/consent-manager";
@@ -18,12 +18,12 @@ export function Footer() {
 
   // Learn, Comparisons and Legal keep their translated labels: they are the
   // site's internal links to its ranking pages.
-  const legacy = (idx: 1 | 2 | 5): Col => ({
+  const translatedColumn = (idx: 1 | 2 | 5, hrefs: string[]): Col => ({
     title: t(`columns.${idx}.title`),
-    links: FOOTER_COLUMNS[idx].links.map((l, i) => ({
-      href: l.href,
+    links: hrefs.map((href, i) => ({
+      href,
       label: t(`columns.${idx}.links.${i}`),
-      external: l.href.startsWith("http"),
+      external: href.startsWith("http"),
     })),
   });
 
@@ -32,29 +32,33 @@ export function Footer() {
       title: s("product"),
       links: [
         { href: "/app", label: entry("navApp") },
-        { href: "/#platform", label: s("productLinks.platform") },
-        { href: "/#quickstart", label: s("productLinks.quickstart") },
-        { href: "/#controls", label: s("productLinks.controls") },
+        { href: "/platform", label: entry("navPlatform") },
         { href: "/pricing", label: entry("partnerPricing") },
         { href: "/security", label: s("productLinks.security") },
         { href: "/faq", label: s("productLinks.faq") },
       ],
     },
-    legacy(1),
-    legacy(2),
+    translatedColumn(1, [
+      "/learn/ai-agent-platform", "/learn/ai-agent-orchestration", "/learn/ai-agent-frameworks",
+      "/learn/ai-agent-security", "/deepseek-v4-agents",
+    ]),
+    translatedColumn(2, [
+      "/comparison", "/openclaw-alternative", "/comparison/openclaw", "/comparison/langgraph",
+      "/comparison/crewai", "/comparison/autogen",
+    ]),
     {
       title: s("developers"),
       links: [
         { href: QUICKSTART_URL, label: entry("quickstart"), external: true },
         { href: API_REFERENCE_URL, label: entry("apiLink"), external: true },
         { href: GITHUB_URL, label: s("developerLinks.v1"), external: true },
-        { href: DOCS_URL, label: s("developerLinks.v1docs"), external: true },
+        { href: V1_DOCS_URL, label: s("developerLinks.v1docs"), external: true },
         { href: DISCORD_URL, label: s("developerLinks.discord"), external: true },
         { href: TWITTER_URL, label: s("developerLinks.x"), external: true },
         { href: DEMO_URL, label: s("contactLinks.call"), external: true },
       ],
     },
-    legacy(5),
+    translatedColumn(5, ["/terms", "/privacy", V1_LICENSE_URL]),
   ];
 
   const linkCls = "inline-block py-1 text-[0.875rem] text-[var(--fg-2)] transition-colors hover:text-[var(--fg)]";
@@ -64,14 +68,14 @@ export function Footer() {
       <div className="wrap pb-10 pt-16 md:pt-20">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_2fr] lg:gap-16">
           <div className="max-w-sm">
-            <Link href="/" className="inline-flex items-center gap-2.5" aria-label="OpenLegion">
-              <Image src="/logo.png" alt="" width={28} height={28} sizes="28px" className="rounded-full" />
+            <PageLink href="/" className="inline-flex items-center gap-2.5" aria-label="OpenLegion">
+              <Image src="/logo.png" alt="" width={32} height={32} sizes="32px" className="rounded-full" />
               <span className="text-[1.0625rem] font-semibold tracking-[-0.02em] text-[var(--fg)]">OpenLegion</span>
-            </Link>
+            </PageLink>
             <p className="t-small mt-5">{s("brandDescription")}</p>
             <p className="t-fine mt-5">{s("aiDisclosure")}</p>
           </div>
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 xl:grid-cols-5">
+          <div className="grid min-w-0 grid-cols-2 gap-x-6 gap-y-10 [overflow-wrap:anywhere] sm:grid-cols-3 xl:grid-cols-5">
             {columns.map((col) => (
               <div key={col.title}>
                 <p className="text-[0.8125rem] font-semibold text-[var(--fg)]">{col.title}</p>
@@ -83,9 +87,9 @@ export function Footer() {
                           {l.label}
                         </a>
                       ) : (
-                        <Link href={l.href} locale={linkLocaleFor(l.href, locale)} className={linkCls}>
+                        <PageLink href={l.href} locale={linkLocaleFor(l.href, locale)} className={linkCls}>
                           {l.label}
-                        </Link>
+                        </PageLink>
                       )}
                     </li>
                   ))}

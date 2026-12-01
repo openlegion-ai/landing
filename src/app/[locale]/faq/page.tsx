@@ -5,10 +5,10 @@ import { JsonLd, buildFAQSchema } from "@/components/json-ld";
 import { PageHead, FaqList, CtaBand } from "@/components/site/page-parts";
 import { CtaLink } from "@/components/site/cta-link";
 import { IconArrow } from "@/components/site/icons";
-import { HOME_FAQ_KEYS } from "@/components/home/sections";
+import { AppDemoAction, HOME_FAQ_KEYS } from "@/components/home/sections";
 import { DEMO_URL, WAITLIST_URL } from "@/lib/constants";
 import { navPageAlternates, OG_LOCALE_MAP, SITE_URL } from "@/lib/seo";
-import { ogLocaleFor } from "@/lib/content-page-helpers";
+import { ogImagePath } from "@/lib/content-page-helpers";
 
 type PageProps = { params: Promise<{ locale: string }> };
 
@@ -28,12 +28,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       siteName: "OpenLegion",
       url: `${SITE_URL}/${locale}/faq`,
       locale: OG_LOCALE_MAP[locale] || "en_US",
-      images: [{ url: `/og/${ogLocaleFor(locale)}/faq.png`, width: 1200, height: 630, alt: t("faqTitle") }],
+      images: [{ url: ogImagePath("/faq", locale), width: 1200, height: 630, alt: t("faqTitle") }],
     },
     twitter: {
       card: "summary_large_image",
       site: "@openlegion",
-      images: [`/og/${ogLocaleFor(locale)}/faq.png`],
+      images: [ogImagePath("/faq", locale)],
       title: t("faqTitle"),
       description: t("faqDescription"),
     },
@@ -53,7 +53,10 @@ export default async function FAQPage({ params }: PageProps) {
 
   const platform = HOME_FAQ_KEYS.map((k) => ({ q: th(`${k}.q`), a: th(`${k}.a`) }));
   const billing = Array.from({ length: BILLING_FAQ }, (_, i) => ({ q: tb(`faq.${i}.q`), a: tb(`faq.${i}.a`) }));
-  const app = ["app", "access"].map((k) => ({ q: entry(`${k}Question`), a: entry(`${k}Answer`) }));
+  const app = ["app", "access"].map((k) => ({
+    q: entry(`${k}Question`), a: entry(`${k}Answer`),
+    action: k === "access" ? <AppDemoAction location="faq_app" /> : undefined,
+  }));
   const all = [...app, ...platform, ...billing].map((f) => ({ question: f.q, answer: f.a }));
 
   const breadcrumbJsonLd = {

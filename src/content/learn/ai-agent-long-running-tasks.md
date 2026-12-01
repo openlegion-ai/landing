@@ -555,4 +555,4 @@ Long-running agent tasks expose three failure modes that short tasks never encou
 
 The production stack: Celery 5.3 with `task_acks_late=True` for timeout-free execution and crash-safe requeue; LangGraph PostgresSaver for crash-resume without full restart; progressive summarization every 25 steps for context budget control; per-call vault injection for credential freshness independent of task duration.
 
-[Start building on OpenLegion](https://app.openlegion.ai): vault per-call credential injection, schedules that wake an agent for each unit of work, durable task state persisting across restarts, and `task_id` propagated to every tool call and LLM span.
+[Embed agents in your product](/platform): vault per-call credential injection, schedules that wake an agent for each unit of work, durable task state persisting across restarts, and `task_id` propagated to every tool call and LLM span.

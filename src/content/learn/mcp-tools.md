@@ -567,7 +567,7 @@ When a tool invocation triggers a security anomaly (an authorization denial, an 
 
 MCP tool security requires controls at four distinct points: the connection layer (host allowlisting before discovery), the authorization layer (OAuth 2.1 per-tool scope claims with PKCE), the execution layer (vault proxy injection, strict schema validation, sandbox isolation), and the observability layer (immutable audit logging with tamper detection). Securing only one layer while leaving others open is not defense-in-depth: it is a single control with three bypasses.
 
-[Start building on OpenLegion](https://app.openlegion.ai): every tool call checked by one policy engine before it happens, vault-held credentials injected outside the model, sandboxed runs with no network access by default, human approval gates before anything destructive, and an immutable receipt for every call — MCP tool hosts are not connected at launch.
+[Embed agents in your product](/platform): every tool call checked by one policy engine before it happens, vault-held credentials injected outside the model, sandboxed runs with no network access by default, human approval gates before anything destructive, and an immutable receipt for every call — MCP tool hosts are not connected at launch.
 
 ## Sources
 

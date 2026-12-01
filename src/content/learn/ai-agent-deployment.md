@@ -263,7 +263,7 @@ For deeper coverage of the observability layer that surfaces circuit breaker tri
 ## Get Started
 
 **Deploy agents with enforced budget caps, auto-terminating TTLs, and air-gapped credentials from day one.**
-[Start Building on OpenLegion](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai) | [Explore AI Agent Architecture](/learn/ai-agent-architecture)
+[Embed agents in your product](/platform) | [Read the Docs](https://docs.openlegion.ai) | [Explore AI Agent Architecture](/learn/ai-agent-architecture)
 
 ---
 

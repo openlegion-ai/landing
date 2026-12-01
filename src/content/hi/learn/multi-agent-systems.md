@@ -97,7 +97,7 @@ OpenLegion काम को goals → tasks → एजेंट्स के र
 ## CTA
 
 **आर्किटेक्चरल सुरक्षा गारंटी के साथ मल्टी-एजेंट समन्वय।**
-[शुरू करें](https://app.openlegion.ai) | [दस्तावेज़ीकरण पढ़ें](https://docs.openlegion.ai) | [प्लेटफॉर्म देखें](/learn/ai-agent-platform)
+[अपने प्रोडक्ट में एजेंट जोड़ें](/platform) | [दस्तावेज़ीकरण पढ़ें](https://docs.openlegion.ai) | [प्लेटफॉर्म देखें](/learn/ai-agent-platform)
 
 ---
 

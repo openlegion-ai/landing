@@ -108,7 +108,7 @@ model_preset: smartest
 ## เริ่มต้นกับ Claude Opus 4.8 บน OpenLegion
 
 **รันโมเดลระดับ Opus บนพรีเซ็ต Smartest แยกวอลต์ จำกัดงบประมาณ พร้อมสำหรับการผลิต**
-[เริ่มสร้าง](https://app.openlegion.ai) | [อ่านเอกสาร](https://docs.openlegion.ai) | [ดูแพลตฟอร์ม](/learn/ai-agent-platform)
+[ฝังเอเจนต์ในแอปของคุณ](/platform) | [อ่านเอกสาร](https://docs.openlegion.ai) | [ดูแพลตฟอร์ม](/learn/ai-agent-platform)
 
 ---
 

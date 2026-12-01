@@ -133,7 +133,7 @@ PM：一份较小的积分预算（主要是规划，token 使用量低）。工
 ## CTA
 
 **准备好编排安全的智能体集群了吗？**
-[立即开始](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai)
+[将智能体嵌入你的产品](/platform) | [阅读文档](https://docs.openlegion.ai)
 
 ---
 

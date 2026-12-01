@@ -2,6 +2,7 @@ import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import type { ContentPage as ContentPageData } from "@/lib/markdown";
 import { getContentEntry } from "@/lib/markdown";
+import { getArticleProductNote } from "@/lib/article-product-context.mjs";
 import { normalizeDate, resolvePageType } from "@/lib/content-page-helpers";
 import {
   JsonLd,
@@ -22,7 +23,9 @@ import { PreferredSourceButton } from "@/components/preferred-source-button";
 // Only these articles directly answer an implementation or end-user buying question.
 const BUILDER_GUIDES = new Set([
   "/learn/add-ai-agents-to-your-app", "/learn/agent-harness", "/learn/ai-agent-multi-tenancy",
-  "/learn/ai-agent-audit-log", "/learn/ai-agent-frameworks",
+  "/learn/ai-agent-audit-log", "/learn/ai-agent-frameworks", "/learn/ai-agent-security",
+  "/learn/build-vs-buy-ai-agents", "/learn/managed-agents",
+  "/comparison/pydantic-ai", "/comparison/google-adk", "/comparison/autogen",
 ]);
 const APP_COMPARISONS = new Set(["/comparison/openclaw", "/openclaw-alternative"]);
 
@@ -40,14 +43,15 @@ const sectionForSlug = (slug: string): { hub: string; labelKey: "breadcrumbCompa
   return null;
 };
 
-function formatDate(iso: string): string {
-  const date = new Date(`${iso}T00:00:00`);
-  return date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+function formatDate(iso: string, locale: string): string {
+  const date = new Date(`${iso}T00:00:00Z`);
+  return date.toLocaleDateString(locale, { month: "long", year: "numeric", timeZone: "UTC" });
 }
 
 export function ContentPage({ page, locale }: ContentPageProps) {
   const t = useTranslations("contentPage");
   const entryCopy = useTranslations("entry");
+  const tApp = useTranslations("teamApp");
   const { frontmatter, html, faqs, howTo } = page;
   const lastUpdated = normalizeDate(frontmatter.last_updated);
   const slug = frontmatter.slug;
@@ -61,6 +65,11 @@ export function ContentPage({ page, locale }: ContentPageProps) {
   const hasTranslation =
     locale === "en" || (entry?.availableLocales.includes(locale) ?? false);
   const effectiveLocale = hasTranslation ? locale : "en";
+  const productNote = getArticleProductNote(slug, effectiveLocale);
+  const platformHref = `/${effectiveLocale}/platform`;
+  const salesPrepHref = `/${effectiveLocale}/app#sales-prep`;
+  const offerPlatform = BUILDER_GUIDES.has(slug) && !html.includes(`href="${platformHref}"`);
+  const offerSalesExample = slug === "/learn/build-vs-buy-ai-agents" && !html.includes(`href="${salesPrepHref}"`);
 
   // Translated breadcrumb labels match the on-page breadcrumb the user sees
   // and keep BreadcrumbList JSON-LD localized for SERP rich results.
@@ -81,6 +90,10 @@ export function ContentPage({ page, locale }: ContentPageProps) {
   // `resolvePageType` falls back to slug-shape inference so future hubs that
   // forget the frontmatter still emit the right schema.
   const isHub = resolvePageType(slug, frontmatter.page_type) === "hub";
+  const readAloudSections = ["definition-block", "faq-section"]
+    .filter((name) => html.includes(`class="${name}"`))
+    .map((name) => "." + name);
+  if (productNote) readAloudSections.unshift("#product-context");
   const extraMentions: EntityMention[] = PAGE_MENTIONS[slug] ?? [];
 
   // Every page emits a single consolidated @graph (JsonLd auto-wraps an
@@ -93,20 +106,32 @@ export function ContentPage({ page, locale }: ContentPageProps) {
 
   if (isHub) {
     schemas.push(
-      buildCollectionPageSchema(frontmatter.title, frontmatter.description, lastUpdated, slug, published, effectiveLocale),
+      buildCollectionPageSchema(frontmatter.title, frontmatter.description, lastUpdated, slug, published, effectiveLocale, readAloudSections),
     );
   } else {
     schemas.push(
-      buildWebPageSchema(frontmatter.title, frontmatter.description, lastUpdated, slug, published, effectiveLocale),
-      buildArticleSchema(frontmatter.title, frontmatter.description, lastUpdated, slug, published, extraMentions, effectiveLocale),
+      buildWebPageSchema(frontmatter.title, frontmatter.description, lastUpdated, slug, published, effectiveLocale, readAloudSections),
+      buildArticleSchema(frontmatter.title, frontmatter.description, lastUpdated, slug, published, extraMentions, effectiveLocale, readAloudSections),
     );
   }
 
   if (frontmatter.schema_types.includes("FAQPage") && faqs.length > 0) {
-    schemas.push(buildFAQSchema(faqs, slug, effectiveLocale));
+    const faq = buildFAQSchema(faqs, slug, effectiveLocale);
+    schemas.push(productNote ? {
+      ...faq,
+      temporalCoverage: lastUpdated,
+      description: t.markup(productNote, {
+        app: (text) => text,
+        platform: (text) => text,
+        pricing: (text) => text,
+        security: (text) => text,
+      }),
+    } : faq);
   }
 
-  if (frontmatter.schema_types.includes("HowTo") && howTo) {
+  // The retained DeepSeek walkthrough describes retired App setup steps.
+  const historicalHowTo = slug === "/deepseek-v4-agents" && productNote !== undefined;
+  if (!historicalHowTo && frontmatter.schema_types.includes("HowTo") && howTo) {
     schemas.push(buildHowToSchema(
       howTo.sectionName,
       frontmatter.description,
@@ -143,26 +168,42 @@ export function ContentPage({ page, locale }: ContentPageProps) {
           <div className="content-date">
             {published && published !== lastUpdated && (
               <time dateTime={published}>
-                {t("publishedPrefix")}{formatDate(published)}
+                {t("publishedPrefix")}{formatDate(published, locale)}
               </time>
             )}
             {published && published !== lastUpdated && (
               <span aria-hidden="true"> · </span>
             )}
             <time dateTime={lastUpdated}>
-              {t("updatedPrefix")}{formatDate(lastUpdated)}
+              {t("updatedPrefix")}{formatDate(lastUpdated, locale)}
             </time>
           </div>
+          {productNote && (
+            <p role="note" id="product-context" className="t-small mt-4 border-s-2 border-[var(--line-2)] ps-4">
+              {t.rich(productNote, {
+                app: (label) => <Link href="/app" className="link">{label}</Link>,
+                platform: (label) => <Link href="/platform" className="link">{label}</Link>,
+                pricing: (label) => <Link href="/pricing" className="link">{label}</Link>,
+                security: (label) => <Link href="/security" className="link">{label}</Link>,
+              })}
+            </p>
+          )}
         </div>
 
-        <article className="prose">
+        <article className="prose" aria-describedby={productNote ? "product-context" : undefined}>
           <div dangerouslySetInnerHTML={{ __html: html }} />
         </article>
 
-        {BUILDER_GUIDES.has(slug) && !html.includes(QUICKSTART_URL) && (
+        {(offerPlatform || offerSalesExample) && (
           <aside className="mt-8 border-s-2 border-[var(--blue-ink)] ps-5">
-            <p className="t-h3">{entryCopy("platformHeading")}</p>
-            <CtaLink href={QUICKSTART_URL} location="article_end" product="platform" destination="quickstart" className="link-arrow mt-2">{entryCopy("quickstart")}</CtaLink>
+            {!offerSalesExample && <p className="t-h3">{entryCopy("platformHeading")}</p>}
+            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+              {offerSalesExample && (
+                <CtaLink href={salesPrepHref} location="article_end" product="app" destination="walkthrough" className="link-arrow">{tApp("salesPrepTitle")}</CtaLink>
+              )}
+              {offerPlatform && <CtaLink href={platformHref} location="article_end" product="platform" destination="overview" className="link-arrow">{entryCopy("buildPlatform")}</CtaLink>}
+              {!html.includes(QUICKSTART_URL) && <CtaLink href={QUICKSTART_URL} location="article_end" product="platform" destination="quickstart" className="link-arrow">{entryCopy("quickstart")}</CtaLink>}
+            </div>
           </aside>
         )}
         {APP_COMPARISONS.has(slug) && !html.includes(`href="/${effectiveLocale}/app"`) && (

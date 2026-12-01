@@ -141,7 +141,7 @@ Para uma comparação mais profunda, veja nossa [comparação completa de framew
 ## CTA
 
 **Pronto para orquestrar times seguros de agentes?**
-[Começar Agora](https://app.openlegion.ai) | [Ler a Documentação](https://docs.openlegion.ai)
+[Integrar agentes ao seu produto](/platform) | [Ler a Documentação](https://docs.openlegion.ai)
 
 ---
 

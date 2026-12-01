@@ -130,7 +130,7 @@ model_preset: smartest
 ## OpenLegion에서 Claude Opus 4.8 시작하기
 
 **Opus급 모델을 Smartest 프리셋으로 실행하세요. 볼트 격리, 예산 상한, 프로덕션 준비 완료.**
-[구축 시작](https://app.openlegion.ai) | [문서 읽기](https://docs.openlegion.ai) | [플랫폼 보기](/learn/ai-agent-platform)
+[내 제품에 에이전트 통합하기](/platform) | [문서 읽기](https://docs.openlegion.ai) | [플랫폼 보기](/learn/ai-agent-platform)
 
 ---
 

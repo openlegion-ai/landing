@@ -302,6 +302,6 @@ Fine-tuning is a narrow tool: it changes how a model writes, not what it knows. 
 
 The three constraints before any fine-tuning run: ≥100 labeled examples, no personal data in the training set, and a post-training evaluation gate on MMLU + tool call accuracy before production deployment.
 
-[Start building on OpenLegion](https://app.openlegion.ai) — isolated adapter serving per agent type, per-workspace sandboxed runs, and credential vault for adapter weight access control.
+[Embed agents in your product](/platform) — isolated adapter serving per agent type, per-workspace sandboxed runs, and credential vault for adapter weight access control.
 
 For the full LLM cost stack including routing, prompt caching, and inference optimization beyond fine-tuning, see [LLM cost optimization and model selection tradeoffs](/learn/llm-cost-optimization).

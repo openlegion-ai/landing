@@ -231,7 +231,7 @@ For the governance framework that covers autonomous agent policy across an organ
 ## Get Started
 
 **Deploy L2 autonomous agents with structural safety gates, policy-engine supervision, and sub-60-second kill switch.**
-[Start Building on OpenLegion](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai) | [What Is an AI Agent?](/learn/what-is-an-ai-agent)
+[Embed agents in your product](/platform) | [Read the Docs](https://docs.openlegion.ai) | [What Is an AI Agent?](/learn/what-is-an-ai-agent)
 
 ---
 

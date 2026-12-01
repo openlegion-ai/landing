@@ -146,7 +146,7 @@ L3는 달성 가능하지만 추가 작업이 필요합니다. OpenLegion은 감
 ## 시작하기
 
 **구조적 안전 게이트, 정책 엔진 감독, 60초 이내 킬 스위치를 갖춘 L2 자율 에이전트를 배포하세요.**
-[OpenLegion으로 시작](https://app.openlegion.ai) | [문서 읽기](https://docs.openlegion.ai) | [AI 에이전트란?](/learn/what-is-an-ai-agent)
+[내 제품에 에이전트 통합하기](/platform) | [문서 읽기](https://docs.openlegion.ai) | [AI 에이전트란?](/learn/what-is-an-ai-agent)
 
 ---
 

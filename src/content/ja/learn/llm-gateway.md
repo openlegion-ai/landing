@@ -147,7 +147,7 @@ mTLS（mutual TLS）は、HTTPペイロードが交換される前に、TLSハ�
 ## 始める
 
 **mTLSワークロードID、スライディングウィンドウクォータ適用、リクエストごとのOTLP支出テレメトリでマルチエージェント推論フリートをデプロイ。**
-[OpenLegionで始める](https://app.openlegion.ai) | [ドキュメントを読む](https://docs.openlegion.ai) | [LiteLLMとOpenLegionを比較](/comparison/litellm)
+[自社製品にエージェントを組み込む](/platform) | [ドキュメントを読む](https://docs.openlegion.ai) | [LiteLLMとOpenLegionを比較](/comparison/litellm)
 
 ---
 

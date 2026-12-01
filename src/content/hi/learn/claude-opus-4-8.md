@@ -110,7 +110,7 @@ model_preset: smartest
 ## OpenLegion पर Claude Opus 4.8 के साथ शुरू करें
 
 **Opus-श्रेणी के मॉडल Smartest preset पर चलाएँ। वॉल्ट-आइसोलेटेड, बजट-कैप्ड, प्रोडक्शन-रेडी।**
-[बनाना शुरू करें](https://app.openlegion.ai) | [दस्तावेज़ीकरण पढ़ें](https://docs.openlegion.ai) | [प्लेटफ़ॉर्म देखें](/learn/ai-agent-platform)
+[अपने प्रोडक्ट में एजेंट जोड़ें](/platform) | [दस्तावेज़ीकरण पढ़ें](https://docs.openlegion.ai) | [प्लेटफ़ॉर्म देखें](/learn/ai-agent-platform)
 
 ---
 

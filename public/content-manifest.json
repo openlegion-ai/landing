@@ -57,7 +57,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-03",
+      "lastUpdated": "2026-12",
       "pageType": "hub",
       "related": [
         "/learn/ai-agent-frameworks",
@@ -354,7 +354,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-03",
+      "lastUpdated": "2026-12",
       "pageType": "comparison",
       "related": [
         "/comparison/langgraph",
@@ -891,7 +891,7 @@
     {
       "slug": "/comparison/pydantic-ai",
       "title": "Pydantic AI Alternative — Security-First Execution Platform",
-      "description": "PydanticAI has 17,362 GitHub stars and strong type safety, but no credential vault, container isolation, or per-agent budget controls. Compare its library model with OpenLegion platform.",
+      "description": "Compare PydanticAI’s typed Python outputs and per-run usage limits with OpenLegion’s hosted customer workspaces, brokered credentials and spending caps.",
       "primaryKeyword": "pydantic ai alternative",
       "secondaryKeywords": [
         "pydantic ai vs openlegion",
@@ -1111,7 +1111,7 @@
     {
       "slug": "/learn/agent-as-a-service",
       "title": "Agent as a Service: Pricing, Tenant Isolation, and AaaS vs Self-Hosted",
-      "description": "Agent as a service (AaaS): AI agents on managed infrastructure with consumption pricing. Covers AWS Bedrock Agents, OpenAI Operator, CVE-2024-5184 isolation, and AaaS vs self-hosted TCO.",
+      "description": "Agent as a service (AaaS): AI agents on managed infrastructure with consumption pricing. Covers AWS Bedrock Agents, OpenAI Operator, credential isolation, and AaaS vs self-hosted TCO.",
       "primaryKeyword": "agent as a service",
       "secondaryKeywords": [],
       "schemaTypes": [
@@ -1711,7 +1711,7 @@
     {
       "slug": "/learn/ai-agent-guardrails",
       "title": "AI Guardrails: Input/Output Controls, Platform Enforcement, and LLM Safety",
-      "description": "AI guardrails: input, output, behavioral, and budget validation layers for LLM agents. OWASP LLM01 and LLM06, NeMo, AWS Bedrock, Guardrails AI, CVE-2024-5184, structural vs prompt-level enforcement.",
+      "description": "AI guardrails: input, output, behavioral, and budget validation layers for LLM agents. OWASP LLM01 and LLM06, NeMo, AWS Bedrock, Guardrails AI, structural vs prompt-level enforcement.",
       "primaryKeyword": "ai guardrails",
       "secondaryKeywords": [],
       "schemaTypes": [
@@ -2015,7 +2015,7 @@
     {
       "slug": "/learn/ai-agent-platform",
       "title": "AI Agent Platform — Deploy Secure Agents",
-      "description": "OpenLegion is a managed AI agent platform with sandboxed task runs, credential vaulting, and per-agent budgets. Nothing to install.",
+      "description": "Compare managed and self-hosted AI agents. Learn how OpenLegion scopes customer workspaces, sandboxes code, handles credentials and enforces spending limits.",
       "primaryKeyword": "ai agent platform",
       "secondaryKeywords": [
         "managed ai agent platform",
@@ -2027,7 +2027,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-03",
+      "lastUpdated": "2026-12",
       "pageType": "learn",
       "related": [
         "/learn/ai-agent-orchestration",
@@ -2151,7 +2151,7 @@
     {
       "slug": "/learn/ai-agent-security",
       "title": "AI Agent Security — Threats, Isolation, Vaults",
-      "description": "AI agent security guide: credential leakage, prompt injection, sandbox escape, and how run isolation, vault-held credentials, and budget controls mitigate each threat.",
+      "description": "AI agent security guide: credential leakage, prompt injection, sandbox escape, and how sandboxed code execution, vault-held credentials, and budget controls mitigate each threat.",
       "primaryKeyword": "ai agent security",
       "secondaryKeywords": [
         "ai agent credential leakage",
@@ -2163,7 +2163,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-11",
+      "lastUpdated": "2026-12",
       "pageType": "learn",
       "related": [
         "/learn/ai-agent-platform",
@@ -3023,7 +3023,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-05-28",
+      "lastUpdated": "2026-12-01",
       "pageType": "learn",
       "related": [
         "/learn/ai-agent-orchestration",

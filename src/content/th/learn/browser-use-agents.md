@@ -111,7 +111,7 @@ OpenLegion ไม่มี browser automation ตอนเปิดตัว แ
 ## เริ่มต้นกับการกระทำของ Agent ที่ปลอดภัยบน OpenLegion
 
 **รัน agent ด้วย credentials ที่เก็บใน vault, การรันในแซนด์บ็อกซ์ต่องาน และการอนุมัติก่อนพวกมันลงมือ**
-[เริ่มต้น](https://app.openlegion.ai) | [อ่านเอกสาร](https://docs.openlegion.ai) | [ดูแพลตฟอร์ม](/learn/ai-agent-platform)
+[ฝังเอเจนต์ในแอปของคุณ](/platform) | [อ่านเอกสาร](https://docs.openlegion.ai) | [ดูแพลตฟอร์ม](/learn/ai-agent-platform)
 
 ---
 

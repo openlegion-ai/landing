@@ -81,4 +81,4 @@ Direct answer that points to a real CTA, not a vague "contact us".
 ## CTA
 
 **Try OpenLegion today.**
-[Get Started](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai)
+[Embed agents in your product](/platform) | [Read the Docs](https://docs.openlegion.ai)

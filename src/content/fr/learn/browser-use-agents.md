@@ -115,7 +115,7 @@ Trois approches : navigateurs comportementaux (résistance aux empreintes), serv
 ## Démarrer avec des actions d'agents sécurisées sur OpenLegion
 
 **Exécuter des agents avec des credentials en coffre-fort, une exécution en bac à sable par tâche et des approbations avant d'agir.**
-[Commencer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai) | [Voir la plateforme](/learn/ai-agent-platform)
+[Intégrer des agents à votre produit](/platform) | [Lire la documentation](https://docs.openlegion.ai) | [Voir la plateforme](/learn/ai-agent-platform)
 
 ---
 

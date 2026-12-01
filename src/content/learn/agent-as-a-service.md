@@ -1,6 +1,6 @@
 ---
 title: "Agent as a Service: Pricing, Tenant Isolation, and AaaS vs Self-Hosted"
-description: "Agent as a service (AaaS): AI agents on managed infrastructure with consumption pricing. Covers AWS Bedrock Agents, OpenAI Operator, CVE-2024-5184 isolation, and AaaS vs self-hosted TCO."
+description: "Agent as a service (AaaS): AI agents on managed infrastructure with consumption pricing. Covers AWS Bedrock Agents, OpenAI Operator, credential isolation, and AaaS vs self-hosted TCO."
 slug: /learn/agent-as-a-service
 primary_keyword: agent as a service
 last_updated: "2026-07-02"
@@ -54,7 +54,7 @@ For the full range of cost reduction strategies, including prompt caching, model
 
 Credential isolation is the AaaS security primitive that distinguishes a managed platform from "agent code running on a cloud VM with API keys in environment variables." Credential isolation means the platform never exposes the customer's LLM API keys, database credentials, or tool secrets to agent code or to other tenants, with credentials injected server-side at execution time and never appearing in the agent's context window, in log files, or in tool call parameters that agent code constructs.
 
-This matters because CVE-2024-5184 (Palo Alto Unit 42, June 2024, CVSS 9.1 CRITICAL) demonstrated that prompt injection via tool response can cause an agent to exfiltrate its own context window. If API keys are in the context window, as system prompt strings, environment variable references, or tool configuration values, they are exfiltrable through this vector.
+Keep API keys outside the model’s context. Let the service that executes the tool supply the credentials it needs.
 
 The diagnostic question to ask every AaaS vendor: **"If my agent's full context window is extracted by an attacker through prompt injection, what credentials are at risk?"** The correct answer is: none, credentials are not in the agent's context window.
 
@@ -150,13 +150,13 @@ At 1,000 concurrent agents each in a 20-iteration storm: approximately $875 in A
 
 OpenLegion's per-agent credit budget, enforced by the policy engine before each action, applies to the total cost of all LLM calls and tool invocations, not just the model cost line item, capping the complete AaaS billing exposure, not a subset of it.
 
-## AaaS Security: Credential Isolation and the CVE-2024-5184 Test
+## AaaS credential isolation
 
-### The CVE-2024-5184 Test for AaaS Platforms
+### Review the model’s access
 
-CVE-2024-5184 (Palo Alto Unit 42, June 2024, CVSS 9.1 CRITICAL): prompt injection via tool API response. An adversarially crafted external API response causes the agent to execute attacker-controlled instructions during the next loop iteration. In an AaaS context, the attack surface expands beyond what a single self-hosted agent faces: the AaaS agent calls external APIs and processes external web content on behalf of the tenant, and any of those external responses can contain injected instructions.
+A tool result can contain instructions from an external source. Treat its contents as untrusted data.
 
-The **CVE-2024-5184 test** for AaaS platforms: "If my agent's system prompt and full context window are extracted by an attacker through prompt injection, what credentials are accessible?"
+Which credentials could a person see if they could read the model’s entire input?
 
 **Pass**, credentials are not in the agent's context window:
 - AWS Bedrock Agents: IAM role tokens used for action execution; raw credentials not in context
@@ -182,7 +182,7 @@ AaaS platforms serving multiple tenants must enforce prompt isolation: TenantA's
 Infrastructure-level isolation makes cross-tenant access architecturally impossible without explicit configuration changes, it is not policy-prohibited, it is technically blocked.
 
 **System-prompt-level isolation (weakest):**
-Injecting `"You are serving TenantA. Never access TenantB data."` into the agent's system prompt as the sole isolation mechanism. This fails when prompt injection (CVE-2024-5184) overwrites or ignores the tenant instruction, allowing the agent to access another tenant's data in subsequent loop iterations. This is OWASP LLM06:2023 (Sensitive Information Disclosure, v1.1 list), the tenant boundary is enforced by an instruction that an adversary can override.
+A tenant ID written in a prompt does not enforce isolation. The service that reads or updates the resource must check the caller’s customer identity and permissions.
 
 For the full architecture of per-tenant credential scoping, namespace ACLs, and SOC 2 controls, see [AI agent multi-tenancy and cross-tenant isolation architecture](/learn/ai-agent-multi-tenancy).
 
@@ -259,9 +259,8 @@ Agent as a service is 2026's fastest-growing purchasing category for enterprise 
 
 **Convention-based isolation**: the developer is instructed not to put credentials in system prompts. The documentation says "don't do this." The CI/CD pipeline doesn't check for it. The runtime doesn't prevent it. Convention-based isolation breaks under time pressure, code review gaps, and developer onboarding failures, the exact conditions under which most production security incidents occur.
 
-Three concrete numbers that frame the AaaS security decision:
+Two figures from the market data cited in this edition
 
-- **CVE-2024-5184 (CVSS 9.1 CRITICAL, June 2024)**: the prompt injection via tool response attack demonstrated at production severity that agent context windows are exfiltrable attack targets. If credentials are in the context window, they are at risk.
 - **$32.88 CPC** for "agent as a service" in Q1-Q2 2026, the buyers searching this keyword are making infrastructure budget decisions. The security posture they inherit from the AaaS vendor they choose will persist for years.
 - **4x YoY growth** in search volume from June 2025 to early 2026, the AaaS market is expanding faster than the security baseline is maturing. Vendors are competing on features and pricing; credential isolation architecture is a differentiator precisely because it is not yet a baseline requirement.
 
@@ -274,7 +273,7 @@ Three concrete numbers that frame the AaaS security decision:
 | **WORM audit log per tenant (SOC 2 CC6.1)** | Native | CloudTrail | Cloud Audit Logs | N/A | Developer responsibility |
 | **Agent definition in git (full permission change audit trail)** | Not in git — in-app, every change audited | Console/API | Console/API | N/A | Developer responsibility |
 
-[Start building on OpenLegion](https://app.openlegion.ai), deploy agents with architectural credential isolation via vault-held credential handles, per-agent credit budgets enforced by the policy engine, and per-workspace ACLs that make cross-tenant state access architecturally impossible, not just policy-prohibited.
+[Embed agents in your product](/platform), deploy agents with architectural credential isolation via vault-held credential handles, per-agent credit budgets enforced by the policy engine, and per-workspace ACLs that make cross-tenant state access architecturally impossible, not just policy-prohibited.
 
 <!-- SCHEMA: FAQPage -->
 
@@ -298,11 +297,11 @@ OpenAI Operator, launched January 2025, is the first mainstream consumer-facing 
 
 ### How does credential isolation work in AaaS platforms?
 
-Credential isolation in AaaS means the platform never exposes the customer's LLM API keys, database credentials, or tool secrets to agent code or to other tenants, with credentials injected server-side at execution time and never appearing in the agent's context window, in log files, or in tool call parameters. AWS Bedrock Agents achieves this through IAM role assumption, the agent executes under a temporary scoped IAM role token, not a raw API key, so the agent code never receives or stores underlying credentials. OpenLegion uses vault-held credential handles: an agent references a credential by name, and the policy engine resolves the actual value at execution time without returning it to the model; if the agent's context window is extracted through prompt injection (CVE-2024-5184), no credentials are present to steal. The diagnostic question for any AaaS platform is: "If my agent's full context window is extracted by an attacker, what credentials are at risk?", the correct answer is none.
+Credential isolation in AaaS means the platform never exposes the customer's LLM API keys, database credentials, or tool secrets to agent code or to other tenants, with credentials injected server-side at execution time and never appearing in the agent's context window, in log files, or in tool call parameters. AWS Bedrock Agents achieves this through IAM role assumption, the agent executes under a temporary scoped IAM role token, not a raw API key, so the agent code never receives or stores underlying credentials. OpenLegion uses vault-held credential handles: an agent references a credential by name, and the policy engine resolves the actual value at execution time without returning it to the model; if the agent's context window is extracted through prompt injection, no credentials are present to steal. The diagnostic question for any AaaS platform is: "If my agent's full context window is extracted by an attacker, what credentials are at risk?", the correct answer is none.
 
 ### What security risks are specific to AaaS platforms?
 
-The primary AaaS-specific security risk is the expanded attack surface for prompt injection (CVE-2024-5184, Palo Alto Unit 42, June 2024, CVSS 9.1 CRITICAL): AaaS agents call external APIs and process external web content on behalf of tenants, and any of those external responses can contain adversarially crafted instructions. If credentials are in the agent's context window, they are exfiltrable through this vector. The second AaaS-specific risk is cross-tenant prompt bleed: platforms using system-prompt-level tenant isolation (injecting "You are serving TenantA" as the sole boundary) are vulnerable when prompt injection overwrites that instruction, allowing the agent to access another tenant's data (OWASP LLM06:2023 Sensitive Information Disclosure, v1.1 list). A third risk is the shared responsibility gap: customers who assume the AaaS platform handles all security and therefore put API keys in system prompts, grant over-broad tool permissions, or skip HITL controls for irreversible actions, creating exploitable gaps within an otherwise secure platform.
+The primary AaaS-specific security risk is the expanded attack surface for prompt injection: AaaS agents call external APIs and process external web content on behalf of tenants, and any of those external responses can contain adversarially crafted instructions. If credentials are in the agent's context window, they are exfiltrable through this vector. The second AaaS-specific risk is cross-tenant prompt bleed: platforms using system-prompt-level tenant isolation (injecting "You are serving TenantA" as the sole boundary) are vulnerable when prompt injection overwrites that instruction, allowing the agent to access another tenant's data (OWASP LLM06:2023 Sensitive Information Disclosure, v1.1 list). A third risk is the shared responsibility gap: customers who assume the AaaS platform handles all security and therefore put API keys in system prompts, grant over-broad tool permissions, or skip HITL controls for irreversible actions, creating exploitable gaps within an otherwise secure platform.
 
 ### When should I use AaaS vs self-hosted agent infrastructure?
 

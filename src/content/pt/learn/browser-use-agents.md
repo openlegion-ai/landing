@@ -111,7 +111,7 @@ Três abordagens: navegadores comportamentais (resistência a fingerprints), ser
 ## Comece com ações de agente seguras na OpenLegion
 
 **Execute agentes com credenciais guardadas em cofre, uma execução em sandbox por tarefa e aprovações antes de agirem.**
-[Começar](https://app.openlegion.ai) | [Ler a documentação](https://docs.openlegion.ai) | [Ver a plataforma](/learn/ai-agent-platform)
+[Integrar agentes ao seu produto](/platform) | [Ler a documentação](https://docs.openlegion.ai) | [Ver a plataforma](/learn/ai-agent-platform)
 
 ---
 

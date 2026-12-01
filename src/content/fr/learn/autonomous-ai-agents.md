@@ -146,7 +146,7 @@ Pour le cadre de gouvernance couvrant la politique des agents autonomes dans une
 ## Commencer
 
 **Déployer des agents autonomes L2 avec barrières de sécurité structurelles, supervision par le moteur de politiques et kill switch en moins de 60 secondes.**
-[Commencer sur OpenLegion](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai) | [Qu'est-ce qu'un agent IA?](/learn/what-is-an-ai-agent)
+[Intégrer des agents à votre produit](/platform) | [Lire la documentation](https://docs.openlegion.ai) | [Qu'est-ce qu'un agent IA?](/learn/what-is-an-ai-agent)
 
 ---
 

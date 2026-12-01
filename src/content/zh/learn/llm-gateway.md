@@ -147,7 +147,7 @@ mTLS（mutual TLS）在任何HTTP有效载荷交换之前，在TLS握手层同�
 ## 开始使用
 
 **使用mTLS工作负载身份、滑动窗口配额执行和每请求OTLP支出遥测部署多智能体推理机群。**
-[在OpenLegion上开始](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai) | [比较LiteLLM与OpenLegion](/comparison/litellm)
+[将智能体嵌入你的产品](/platform) | [阅读文档](https://docs.openlegion.ai) | [比较LiteLLM与OpenLegion](/comparison/litellm)
 
 ---
 

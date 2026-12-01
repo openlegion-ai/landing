@@ -212,4 +212,4 @@ O A2A fornece o formato de fio para interoperabilidade de agentes. O modelo de s
 
 Veja [segurança de agentes de IA e modelo de ameaça](/learn/ai-agent-security) ou [arquitetura de sistemas multi-agente](/learn/multi-agent-systems).
 
-[Execute sistemas multi-agente onde cada chamada agente a agente seja autenticada, registrada e com credenciais isoladas por padrão - comece na OpenLegion](https://app.openlegion.ai)
+[Integrar agentes ao seu produto](/platform)

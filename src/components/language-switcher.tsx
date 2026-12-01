@@ -14,9 +14,12 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
     <div className={`relative inline-flex items-center ${className}`}>
       <select
         value={locale}
-        onChange={(e) => router.replace(pathname, { locale: e.target.value })}
+        onChange={(event) => {
+          const { search, hash } = window.location;
+          router.replace(pathname + search + hash, { locale: event.target.value });
+        }}
         aria-label={t("selectLanguage")}
-        className="min-h-9 appearance-none rounded-[8px] border border-[var(--line-2)] bg-transparent py-1.5 ps-3 pe-8 text-[0.8125rem] text-[var(--fg-2)] transition-colors hover:border-[var(--line-3)] hover:text-[var(--fg)] focus:border-[var(--blue-2)] focus:outline-none"
+        className="min-h-11 appearance-none rounded-[8px] border border-[var(--line-2)] bg-transparent py-1.5 ps-3 pe-8 text-[0.8125rem] text-[var(--fg-2)] transition-colors hover:border-[var(--line-3)] hover:text-[var(--fg)] focus:border-[var(--blue-2)]"
       >
         {SUPPORTED_LOCALES.map((code) => (
           <option key={code} value={code} className="bg-[var(--surface)] text-[var(--fg)]">

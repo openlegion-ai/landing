@@ -90,7 +90,7 @@ MCP est la norme d'écosystème d'agents la plus importante depuis OpenAPI — e
 ## CTA
 
 **Déployez des agents avec des contrôles de niveau production intégrés.**
-[Commencer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai)
+[Intégrer des agents à votre produit](/platform) | [Lire la documentation](https://docs.openlegion.ai)
 
 ---
 

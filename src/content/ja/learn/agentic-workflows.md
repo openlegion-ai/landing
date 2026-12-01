@@ -177,7 +177,7 @@ OpenLegionは3つのプロパティをアーキテクチャ的に対処してい
 ## CTA
 
 **希望のストップ条件ではなく、ハードなストップ条件でエージェントワークフローを構築してください。**
-[始める](https://app.openlegion.ai) | [ドキュメント](https://docs.openlegion.ai) | [学習：AIエージェントオーケストレーション](/learn/ai-agent-orchestration)
+[自社製品にエージェントを組み込む](/platform) | [ドキュメント](https://docs.openlegion.ai) | [学習：AIエージェントオーケストレーション](/learn/ai-agent-orchestration)
 
 ---
 

@@ -111,7 +111,7 @@ OpenLegion 在发布时不提供浏览器自动化，智能体编写的代码默
 ## 在OpenLegion上开始使用安全的智能体动作
 
 **以密钥库托管的凭证、每个任务一次沙箱化运行，以及行动前的审批来运行智能体。**
-[开始使用](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai) | [查看平台](/learn/ai-agent-platform)
+[将智能体嵌入你的产品](/platform) | [阅读文档](https://docs.openlegion.ai) | [查看平台](/learn/ai-agent-platform)
 
 ---
 

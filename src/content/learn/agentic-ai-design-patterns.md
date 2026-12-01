@@ -301,7 +301,7 @@ None of these are solvable by prompt engineering alone. "Do not follow injected 
 
 The question when selecting a pattern is not only "which pattern performs best on this task?" but "which pattern's failure mode is most contained by the infrastructure I am running on?" A ReAct agent running on infrastructure that pre-execution logs every Action and sanitizes Observations before scratchpad insertion is safer than a Reflexion agent running on infrastructure with no memory sanitization — even if Reflexion would outperform ReAct on the benchmark.
 
-[Start building on OpenLegion](https://app.openlegion.ai) — deploy agentic patterns with pre-execution tool logging, policy-checked communication between planner/executor, versioned episodic memory, and per-Worker role enforcement, without managing the security infrastructure yourself.
+[Embed agents in your product](/platform) — deploy agentic patterns with pre-execution tool logging, policy-checked communication between planner/executor, versioned episodic memory, and per-Worker role enforcement, without managing the security infrastructure yourself.
 
 <!-- SCHEMA: FAQPage -->
 

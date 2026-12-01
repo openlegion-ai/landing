@@ -247,7 +247,7 @@ These conditions indicate a potential attack or major infrastructure failure:
 
 The escalation tiers map to PagerDuty urgency levels, Slack channel routing, or whatever on-call system the team uses. The key implementation requirement: each alert must carry enough context (agent ID, task ID, threshold breached, current value, last N action signatures) that the on-call responder can make a containment decision without needing to open a separate debugging interface.
 
-[Run your agent team with platform-layer enforcement — hard credit budgets, loop detection, and liveness monitoring built in on OpenLegion →](https://app.openlegion.ai)
+[Embed agents in your product](/platform)
 
 <!-- SCHEMA: FAQPage -->
 ## Frequently Asked Questions

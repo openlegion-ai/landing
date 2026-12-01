@@ -2,7 +2,7 @@
 title: 'AI एजेंट सुरक्षा — Threats, Isolation, Vaults'
 description: >-
  AI एजेंट सुरक्षा guide: credential leakage, prompt injection, sandbox escape,
- और कैसे run isolation, vault में रखे credentials, और budget controls
+ और कैसे कोड के निष्पादन को अलग रखने की व्यवस्था, vault में रखे credentials, और budget controls
  प्रत्येक threat को mitigate करते हैं।
 slug: /learn/ai-agent-security
 primary_keyword: ai agent security
@@ -13,7 +13,7 @@ secondary_keywords:
  - secure ai agent deployment
  - ai agent threat model
 date_published: 2026-03
-last_updated: 2026-03
+last_updated: 2026-12
 schema_types:
  - FAQPage
 related:
@@ -27,9 +27,9 @@ related:
 
 हर AI एजेंट framework आपको एजेंट्स build करने के लिए tools देता है। लगभग कोई भी आपको उन्हें contain करने के लिए tools नहीं देता। जब एक एजेंट APIs call कर सकता है, web browse कर सकता है, code execute कर सकता है, और databases access कर सकता है, सुरक्षा प्रश्न यह नहीं है कि क्या कुछ गलत हो सकता है — यह है कि blast radius कैसा दिखता है जब होता है।
 
-**AI एजेंट सुरक्षा** स्वायत्त एजेंट्स को constrain करने का practice है ताकि एक compromised, misconfigured, या misbehaving एजेंट credentials leak न करे, data exfiltrate न करे, budgets drain न करे, या privileges escalate न करे। OpenLegion इसे एक core architectural concern मानता है, add-on नहीं। हर action एक intent है जिसे होने से पहले एक ही policy engine check करता है, credentials model के बाहर एक vault में रहते हैं, और हर एजेंट का अपना बजट होता है — सभी default रूप से enabled।
+**AI एजेंट सुरक्षा** स्वायत्त एजेंट्स को constrain करने का practice है ताकि एक compromised, misconfigured, या misbehaving एजेंट credentials leak न करे, data exfiltrate न करे, budgets drain न करे, या privileges escalate न करे। OpenLegion इसे एक core architectural concern मानता है, add-on नहीं। हर action एक intent है जिसे होने से पहले एक ही policy engine check करता है, credentials model के बाहर एक vault में रहते हैं।
 
-Models preset से चुने जाते हैं — Smartest, Smart या Normal — प्रति एजेंट या प्रति workspace।
+OpenLegion ऐप के Pro प्लान में उपयोगकर्ता सेटिंग्स से अपनी मॉडल कुंजी जोड़ सकते हैं। होस्टेड प्लेटफ़ॉर्म पर, अगर पार्टनर यह विकल्प चालू करता है, तो ग्राहक अपने वर्कस्पेस के लिए [Anthropic या OpenAI की मॉडल कुंजी](https://platform.openlegion.ai/docs/guides/model-keys) जोड़ सकता है। उस कुंजी से मॉडल चलाने का शुल्क प्रदाता सीधे ग्राहक से लेता है। अन्य संसाधनों के इस्तेमाल पर प्लेटफ़ॉर्म के क्रेडिट खर्च हो सकते हैं।
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -41,7 +41,7 @@ Models preset से चुने जाते हैं — Smartest, Smart य
 - **Threat real है।** Research दिखाता है कि AI deployments वाले 77% organizations ने 2024 में security incidents का अनुभव किया। केवल 5% अपने AI सुरक्षा measures में विश्वास व्यक्त करते हैं।
 - **चार primary threats**: Credential leakage, prompt injection, resource abuse (denial of wallet), और data exfiltration। प्रत्येक को एक भिन्न mitigation चाहिए।
 - **कोई बड़ा framework अंतर्निहित सुरक्षा प्रदान नहीं करता।** Public documentation के आधार पर, LangGraph, CrewAI, AutoGen, और OpenClaw सभी credentials के लिए environment variables पर rely करते हैं बिना native isolation या बजट enforcement के।
-- **OpenLegion का layered defense**: हर action के आगे एक policy engine, sandboxed task runs, credential separation (model के बाहर एक vault), permission enforcement, input validation, और unicode sanitization — सभी default रूप से enabled।
+- **OpenLegion का layered defense**: हर action के आगे एक policy engine, अलग सैंडबॉक्स में कोड का निष्पादन और उससे बाहर जाने वाले नेटवर्क ट्रैफ़िक पर पाबंदी, credential separation (model के बाहर एक vault), permission enforcement, input validation, और unicode sanitization — सभी default रूप से enabled।
 - **आपके अपने service credentials सुरक्षित रहते हैं** — credentials एक vault में रहते हैं और model के बाहर inject होते हैं, जिसके पास सिर्फ़ एक handle रहता है और जो कभी कोई कच्चा secret नहीं देखता।
 
 ## AI एजेंट्स के लिए Threat Model
@@ -60,7 +60,7 @@ Models preset से चुने जाते हैं — Smartest, Smart य
 
 **कितना common।** Prompt injection security audits के दौरान assessed 73% से अधिक production AI deployments में दिखाई देता है। OpenAI ने December 2025 में कहा कि prompt injection "is unlikely to ever be fully solved।" OWASP इसे LLM applications के लिए #1 vulnerability rank करता है। Real-world incidents में शामिल हैं एक browser एजेंट जिसे hidden instructions के माध्यम से 150 seconds में credentials चुराने के लिए tricked किया गया, और enterprise RAG systems जहाँ public documents में malicious content ने एजेंट्स को proprietary data leak करने का कारण बनाया।
 
-**OpenLegion इसे कैसे mitigate करता है। ** OpenLegion multiple layers में defense in depth apply करता है। Unicode sanitization invisible characters (bidi overrides, tag characters, zero-width characters) को content के LLM context तक पहुँचने से पहले strip करता है — इन characters का सामान्यतः injected instructions hide करने के लिए उपयोग किया जाता है। Input validation path traversal को रोकता है और safe condition evaluation enforce करता है। टूल की सेटिंग और टेम्पलेट की नीतियाँ तय करती हैं कि किन कार्रवाइयों के लिए मंज़ूरी चाहिए। यह अन्य एजेंट्स के data, credential vault, या host system तक नहीं पहुँच सकता।
+**OpenLegion इसे कैसे mitigate करता है।** OpenLegion multiple layers में defense in depth apply करता है। Unicode sanitization invisible characters (bidi overrides, tag characters, zero-width characters) को content के LLM context तक पहुँचने से पहले strip करता है — इन characters का सामान्यतः injected instructions hide करने के लिए उपयोग किया जाता है। Input validation path traversal को रोकता है और safe condition evaluation enforce करता है। अगर एजेंट ने किसी रन में अविश्वसनीय स्रोत की सामग्री पढ़ी है, तो पार्टनर के टूल को `ctx.tainted` संकेत मिलता है। टूल उस कॉल को अस्वीकार कर सकता है, अपने इंटरफ़ेस में मंज़ूरी मिलने तक रोक सकता है या अपने आउटपुट को चिह्नित कर सकता है। एजेंट वर्कस्पेस में उतना ही डेटा देख सकता है जितने की उसे अनुमति है।
 
 कोई system prompt injection से पूर्ण immunity guarantee नहीं कर सकता। OpenLegion का approach attack surface को minimize करना और damage को contain करना है।
 
@@ -70,7 +70,7 @@ Models preset से चुने जाते हैं — Smartest, Smart य
 
 **कितना common।** यह OWASP LLM10:2025 (Unbounded Consumption) के रूप में listed है। अधिकांश cloud billing systems automatically charges नहीं रोकते जब budgets exceeded होते हैं — alerts fire करते हैं, लेकिन meter चलता रहता है। CrewAI और LangGraph users की community reports token-burning loops का वर्णन करती हैं जिन्होंने 10x expected budgets consume किए।
 
-**OpenLegion इसे कैसे mitigate करता है।** Hard cutoff के साथ प्रति-एजेंट budgets। Team में प्रत्येक एजेंट का अपना बजट है, और काम की हर unit एक record किया गया wake है जो क्रेडिट में metered है। जब limit पहुँच जाती है, [orchestration layer](/learn/ai-agent-orchestration) उस specific एजेंट को halt करती है। बाकी workflow gracefully जारी रहता है या pause होता है। कोई "soft warning" नहीं जो ignore हो — cutoff प्लेटफ़ॉर्म level पर enforced है।
+**OpenLegion इसे कैसे mitigate करता है।** हर रन शुरू होने से पहले ग्राहक के वर्कस्पेस में उसके पूरे बजट के क्रेडिट आरक्षित होते हैं। अगर ज़रूरी क्रेडिट दूसरे रन में आरक्षित हैं, तो नया रन इंतज़ार कर सकता है। रन पूरा होने पर खर्च न हुए क्रेडिट फिर से उपलब्ध हो जाते हैं।
 
 ### Threat 4: Data exfiltration
 
@@ -78,35 +78,35 @@ Models preset से चुने जाते हैं — Smartest, Smart य
 
 **कितना common।** Zero-click exfiltration techniques messaging platforms में operating एजेंट्स के विरुद्ध demonstrate किए गए हैं (जहाँ link previews automatically URLs fetch करते हैं), enterprise collaboration tools, और code repositories। Banking एजेंट्स पर research ने data exfiltration attacks के लिए लगभग 20% success rates दिखाए।
 
-**OpenLegion इसे कैसे mitigate करता है।** एजेंट जो code लिखता है वह default पर बिना network access के एक sandbox में चलता है, और आपकी ओर से किसी third party तक पहुँचना owner की approval के लिए रुक जाता है। Permission matrix प्रति एजेंट allowed tools, files, और operations define करता है। Outbound requests controlled channels के माध्यम से route करते हैं। Credential isolation (एजेंट के पास exfiltrate करने के लिए कोई credentials नहीं) और हर action record करने वाली receipts के साथ combined, exfiltration के लिए attack surface unrestricted network access के साथ shared process spaces में चलने वाले एजेंट्स की तुलना में significantly कम है।
+**OpenLegion इसे कैसे mitigate करता है।** होस्टेड प्लेटफ़ॉर्म पर कोड एक अलग सैंडबॉक्स में चलता है, जिससे बाहर जाने वाला नेटवर्क ट्रैफ़िक सीमित रहता है। एजेंट को केवल चुने हुए टूल इस्तेमाल करने की अनुमति मिलती है। किसी तीसरे पक्ष से संपर्क करने या डेटा मिटाने वाली टूल कॉल को टेम्पलेट की नीति अनुमति दे सकती है, अस्वीकार कर सकती है या मंज़ूरी मिलने तक रोक सकती है। [टूल के लिए मार्गदर्शिका](https://platform.openlegion.ai/docs/guides/tools) के अनुसार, जिस टूल पर `requiresApproval: true` सेट है, उसकी हर कॉल मंज़ूरी मिलने तक रुकी रहती है। Permission matrix प्रति एजेंट allowed tools, files, और operations define करता है। Outbound requests controlled channels के माध्यम से route करते हैं। Credential isolation (एजेंट के पास exfiltrate करने के लिए कोई credentials नहीं) और हर action record करने वाली receipts के साथ combined, exfiltration के लिए attack surface unrestricted network access के साथ shared process spaces में चलने वाले एजेंट्स की तुलना में significantly कम है।
 
 ### Threat 5: Sandbox escape
 
 **क्या होता है।** एक एजेंट या इसका executed code अपने कंटेनर से बाहर निकलता है और host system, अन्य containers, या orchestration layer तक access प्राप्त करता है। Container escape vulnerabilities regularly discover होती हैं — November 2025 में कई high-severity runC CVEs disclosed किए गए जो बड़े cloud providers में Docker और Kubernetes को affect करते हैं।
 
-**OpenLegion इसे कैसे mitigate करता है।** एजेंट जो code लिखता है वह default पर बिना network access के एक sandbox में चलता है, और हर task on demand चलकर रुक जाता है — compromise करने के लिए कोई long-lived एजेंट process नहीं है। प्रत्येक एजेंट को अपना storage मिलता है, कभी shared नहीं। हर action के आगे एक policy engine का अर्थ है कि यदि एक run subvert भी हो जाए, तो उसके पास credential vault या किसी अन्य एजेंट के data तक कोई direct path नहीं है। Credentials model के बाहर inject होते हैं, इसलिए एक subverted run के पास चुराने को कुछ नहीं है।
+**OpenLegion इसे कैसे mitigate करता है।** होस्टेड प्लेटफ़ॉर्म कोड को एक अलग सैंडबॉक्स में चलाता है और उससे बाहर जाने वाले नेटवर्क ट्रैफ़िक को सीमित करता है। मॉडल कॉल, कार्यों का समन्वय और पार्टनर के फ़ंक्शन इस सैंडबॉक्स के बाहर चलते हैं। हर ग्राहक का डेटा उसके वर्कस्पेस तक सीमित है। एक ही वर्कस्पेस में एजेंट अपनी अनुमतियों के अनुसार साझा डेटा पर काम कर सकते हैं। सेवाओं की कुंजियाँ वॉल्ट में रहती हैं और मॉडल के बाहर इस्तेमाल होती हैं।
 
 ### Threat 6: Supply chain attacks
 
 **क्या होता है।** Malicious code एजेंट skills, MCP tool servers, shared configurations, या framework dependencies के माध्यम से introduce किया जाता है। Malicious MCP servers npm पर legitimate services को impersonate करते हुए पाए गए हैं। Crowdsourced configuration files hidden LLM-triggered prompts के साथ weaponize किए गए हैं।
 
-**OpenLegion इसे कैसे mitigate करता है।** एजेंट जिस भी tool तक पहुँच सकता है वह owner द्वारा explicitly grant किया जाता है, runtime पर discover नहीं होता, और launch पर कोई third-party plugin surface है ही नहीं। Tool grants हर call पर policy engine द्वारा check होते हैं, और हर grant एक receipt के रूप में record होता है जिसे owner पढ़ सके। Goal-and-task coordination का अर्थ है कि tool calls task definition में explicit हैं, dynamically resolve नहीं होते — unexpected tool injection के लिए surface को कम करता है।
+**OpenLegion इसे कैसे mitigate करता है।** एजेंट को पहले से चुने हुए टूल इस्तेमाल करने की अनुमति मिलती है। इनमें पार्टनर के टूल भी शामिल हो सकते हैं। Tool grants हर call पर policy engine द्वारा check होते हैं, और हर grant एक receipt के रूप में record होता है जिसे owner पढ़ सके। Goal-and-task coordination का अर्थ है कि tool calls task definition में explicit हैं, dynamically resolve नहीं होते — unexpected tool injection के लिए surface को कम करता है।
 
 ## OpenLegion में AI एजेंट Isolation कैसे काम करता है
 
 OpenLegion हर action के आगे एक ही policy engine रखता है, और एक workspace को distinct security boundaries में separate करता है:
 
-**Untrusted input।** Users या third parties से आने वाली कोई भी चीज़: web chat, Telegram, Slack, inbound email, और webhook endpoints। Inputs prompt-injection guards के माध्यम से validated और sanitized होते हैं, और untrusted content पर act करना owner की approval के लिए रुक जाता है।
+**अविश्वसनीय स्रोतों से इनपुट।** वेब चैट, ईमेल और वेबहुक के ज़रिए उपयोगकर्ताओं या तीसरे पक्षों की सामग्री आ सकती है। प्रॉम्प्ट इंजेक्शन से बचाव के लिए इस इनपुट की जाँच और सफ़ाई होती है। एजेंट के ऐसी सामग्री पढ़ने पर पार्टनर के टूल को इसकी सूचना मिलती है, ताकि वे अपनी नीति के अनुसार कॉल संभाल सकें।
 
-**एजेंट का run।** प्रत्येक task on demand चलता है और फिर रुक जाता है। एजेंट जो code लिखता है वह default पर बिना network access के एक sandbox में चलता है, और run कोई credentials नहीं रखता — सिर्फ़ एक handle। एजेंट्स durable records हैं, servers नहीं, इसलिए compromise करने के लिए कोई long-lived process नहीं है, एक बनाना instant है, एक idle एजेंट कुछ खर्च नहीं करता, और एक workspace सैकड़ों चला सकता है।
+**एजेंट का run।** प्रत्येक task on demand चलता है और फिर रुक जाता है। एजेंट का लिखा कोड एक अलग सैंडबॉक्स में चलता है, जिससे बाहर जाने वाला नेटवर्क ट्रैफ़िक सीमित रहता है। रन के पास कुंजी का सिर्फ़ एक संदर्भ होता है। एजेंट्स durable records हैं, servers नहीं, इसलिए compromise करने के लिए कोई long-lived process नहीं है, एक बनाना instant है, एक idle एजेंट कुछ खर्च नहीं करता, और एक workspace सैकड़ों चला सकता है।
 
 **Policy engine।** हर action को होने से पहले एक intent के रूप में check किया जाता है: tool call, delegation, approval, cost। यह vault तक access वाला एकमात्र component है, यह credentials को model के बाहर inject करता है, और हर action को एक receipt के रूप में record करता है जिसे owner पढ़ सके।
 
-**Owner और admin decisions। टूल की सेटिंग और टेम्पलेट की नीतियाँ तय करती हैं कि किन कार्रवाइयों के लिए मंज़ूरी चाहिए। Approvals app में एक owner या admin तय करता है, कभी एजेंट खुद नहीं।
+**मंज़ूरी कौन दे सकता है।** ऐप में “Email you” टूल ईमेल भेजने से पहले चैट में मंज़ूरी माँगता है। होस्टेड प्लेटफ़ॉर्म पर मालिक और एडमिन वर्कस्पेस के सभी अनुरोधों पर निर्णय ले सकते हैं। सदस्य अपने शुरू किए हुए थ्रेड से आए पात्र अनुरोधों पर निर्णय ले सकते हैं, बशर्ते यह अधिकार एडमिन तक सीमित न हो। इंजन Slack और Telegram को जोड़ने की सुविधा देता है। मौजूदा ऐप में मंज़ूरी चैट के भीतर दी जाती है। [मंज़ूरी से जुड़ी मार्गदर्शिका](https://platform.openlegion.ai/docs/guides/approvals) में इन अधिकारों का विवरण है।
 
 **Workspace isolation।** एक workspace के एजेंट्स, tasks, memory और receipts उसी workspace तक scoped हैं, और प्रति-एजेंट permission grants इसे और संकीर्ण करते हैं। एजेंट जो कुछ करता है वह owner द्वारा दिए गए grants से बाहर नहीं जाता।
 
-इस architecture का अर्थ है कि एक compromised एजेंट vault या किसी अन्य एजेंट के data तक नहीं पहुँच सकता। किसी भी single एजेंट compromise का blast radius उस एजेंट के run और उसके अपने grants तक contained है।
+अगर कोई एजेंट हमलावर के नियंत्रण में आ जाए, तो भी उसे वॉल्ट तक सीधी पहुँच नहीं मिलती। लेकिन वह उस साझा डेटा को प्रभावित कर सकता है जिसे इस्तेमाल करने की उसे अनुमति है।
 
 ## AI एजेंट Credential Management: Credential Vault बनाम Environment Variables
 
@@ -127,35 +127,31 @@ OpenLegion का credential vault इस architecture को fundamentally ब�
 
 | Framework | Isolation approach | वास्तव में क्या isolated है | क्या shared है |
 |---|---|---|---|
-| **OpenLegion** | प्रति task sandboxed run (हमेशा on) | Process, filesystem, network, memory, credentials | कुछ नहीं — एजेंट्स पूरी तरह isolated हैं |
+| **OpenLegion** | हर ग्राहक का अलग वर्कस्पेस और कोड चलाने के लिए सैंडबॉक्स | ग्राहक का डेटा और कोड चलाने का वातावरण, जिससे बाहर जाने वाला नेटवर्क ट्रैफ़िक सीमित है | वर्कस्पेस का वह डेटा जिसे इस्तेमाल करने की अनुमति एजेंटों को मिली है |
 | **OpenClaw** | Docker कंटेनर (optional) | Process, filesystem | Docker socket default रूप से mounted; host network accessible |
 | **LangGraph** | अंतर्निहित नहीं | N/A | सब कुछ — एजेंट्स Python process share करते हैं |
 | **CrewAI** | CodeInterpreter के लिए Docker | Code execution output | Agent processes Python runtime share करते हैं |
 | **AutoGen** | Code execution के लिए Docker | Code execution output | Agent processes Python runtime share करते हैं |
 
-Critical distinction: OpenLegion **task run को ही** isolate करता है। अन्य frameworks जो Docker isolation प्रदान करते हैं typically केवल **code execution output** को isolate करते हैं — एजेंट process, इसकी memory, और इसकी credential access shared रहती है। इसका अर्थ है कि एक prompt injection जो LangGraph या CrewAI में एक एजेंट को compromise करता है, shared process में सभी credentials और state तक access रखता है। OpenLegion में, समान compromise credential access के बिना एक single sandboxed run तक contained है।
+तुलना करते समय **कोड के निष्पादन** और **एजेंट की पहुँच** को अलग-अलग देखना चाहिए। मिसाल के लिए, CrewAI और AutoGen में कोड Docker कंटेनर में चल सकता है, जबकि एजेंट एक ही Python रनटाइम में काम कर सकते हैं। अगर कई एजेंट एक ही Python प्रोसेस का इस्तेमाल करते हैं, तो प्रॉम्प्ट इंजेक्शन से प्रभावित एजेंट उस प्रोसेस की मेमोरी में मौजूद डेटा और कुंजियों तक पहुँच सकता है। होस्टेड OpenLegion में सैंडबॉक्स कोड के निष्पादन को सीमित करता है। मॉडल कॉल, कार्यों का समन्वय और पार्टनर के फ़ंक्शन इसके बाहर चलते हैं। वर्कस्पेस के साझा डेटा तक पहुँच एजेंट की अनुमतियों पर निर्भर करती है और सेवाओं की कुंजियाँ वॉल्ट में रहती हैं।
 
 ## AI एजेंट Cost Controls: सुरक्षा के रूप में Budget Enforcement
 
 Cost controls केवल financial governance नहीं हैं — वे एक security mechanism हैं। Unlimited tokens consume करने वाला एक runaway एजेंट एक resource abuse attack है, चाहे malicious prompt injection या एजेंट के reasoning loop में एक simple bug द्वारा triggered।
 
-OpenLegion का बजट enforcement orchestrator level पर काम करता है:
+वर्कस्पेस की मासिक सीमा ग्राहक की बिलिंग तारीख के अनुसार तय की जा सकती है। वैकल्पिक दैनिक सीमा UTC के हर दिन पर लागू होती है। नए वर्कस्पेस को टेम्पलेट की सीमाएँ मिलती हैं।
 
-- प्रत्येक एजेंट का अपना configurable बजट है, क्रेडिट में metered
-- Usage real time में tracked है, और हर task की exact cost दिखती है
-- जब एक एजेंट अपनी limit hit करता है, orchestrator एक hard cutoff issue करता है — एजेंट halted है
-- बाकी workflow pipeline gracefully जारी रहता है या pause होता है
-- Cost data प्रति-एजेंट breakdowns के साथ dashboard में visible है
+अपना बजट खत्म होने पर रन `run_budget_exhausted` के साथ रुकता है। वर्कस्पेस की सीमा तय करती है कि कौन से नए रन शुरू हो सकते हैं।
 
-कोई अन्य बड़ा AI एजेंट framework इस capability को अंतर्निहित प्रदान नहीं करता, लिखने के समय public documentation के आधार पर।
+[क्रेडिट और खर्च की सीमाएँ](https://platform.openlegion.ai/docs/guides/money)
 
 ## Compliance और Audit Considerations
 
 OpenLegion **उन environments के लिए designed है जिन्हें** compliance controls चाहिए, including:
 
-- **Request tracing**: Auditable goal-and-task coordination का अर्थ है कि हर workflow step explicit और traceable है। हर tool call, delegation और approval एजेंट की identity, एक timestamp और task की exact cost के साथ record होता है। Goals और tasks का साझा record एजेंट्स के बीच coordination context प्रदान करता है।
+- **Request tracing**: Auditable goal-and-task coordination का अर्थ है कि हर workflow step explicit और traceable है। हर tool call, delegation और approval एजेंट की identity, एक timestamp और टास्क पर खर्च हुए प्लेटफ़ॉर्म क्रेडिट के साथ record होता है। Goals और tasks का साझा record एजेंट्स के बीच coordination context प्रदान करता है।
 - **Auditable goal-and-task coordination**: goal-and-task coordination (goals → tasks → एजेंट्स) execution से पहले audit किया जा सकता है — आप system चलाए बिना data, permissions, और एजेंट interactions के complete flow को verify कर सकते हैं।
-- **Data isolation**: प्रति-एजेंट storage और प्रति-एजेंट permission grants ensure करते हैं कि एक एजेंट द्वारा processed sensitive data अन्य एजेंट्स के लिए accessible नहीं है।
+- **डेटा का पृथक्करण**: हर ग्राहक का डेटा उसके वर्कस्पेस तक सीमित रहता है। वर्कस्पेस के भीतर हर एजेंट की अनुमतियाँ तय करती हैं कि वह कौन-सा साझा डेटा देख सकता है।
 - **Least privilege**: हर एजेंट के tools, files, और operations owner द्वारा explicitly grant किए जाते हैं, और हर grant एक receipt के रूप में record होता है।
 
 **Important**: OpenLegion वर्तमान में SOC 2, ISO 27001, HIPAA, या अन्य compliance certifications नहीं रखता। Architecture इन आवश्यकताओं वाले environments को support करने के लिए built है, लेकिन certification आपके deployment, configuration, और organizational controls का function है — केवल framework का नहीं।
@@ -163,7 +159,7 @@ OpenLegion **उन environments के लिए designed है जिन्�
 ## CTA
 
 **Default रूप से secure एजेंट्स deploy करें।**
-[शुरू करें](https://app.openlegion.ai) | [Docs पढ़ें](https://docs.openlegion.ai)
+[अपने प्रोडक्ट में एजेंट जोड़ें](/platform) | [Docs पढ़ें](https://docs.openlegion.ai)
 
 ---
 
@@ -173,7 +169,7 @@ OpenLegion **उन environments के लिए designed है जिन्�
 
 ### AI एजेंट सुरक्षा का क्या अर्थ है?
 
-AI एजेंट सुरक्षा controls का set है जो स्वायत्त AI एजेंट्स को credential leakage, prompt injection, resource abuse, data exfiltration, sandbox escape, या excessive agency के माध्यम से नुकसान पहुँचाने से रोकता है। यह runtime isolation (sandboxing एजेंट्स), credential management (key exposure रोकना), cost enforcement (runaway spending रोकना), permission controls (एजेंट्स क्या कर सकते हैं इसे सीमित करना), और input validation (malicious inputs filter करना) में फैला है।
+AI एजेंट सुरक्षा controls का set है जो स्वायत्त AI एजेंट्स को credential leakage, prompt injection, resource abuse, data exfiltration, sandbox escape, या excessive agency के माध्यम से नुकसान पहुँचाने से रोकता है। यह runtime isolation (जैसे सैंडबॉक्स में कोड चलाना), credential management (key exposure रोकना), cost enforcement (runaway spending रोकना), permission controls (एजेंट्स क्या कर सकते हैं इसे सीमित करना), और input validation (malicious inputs filter करना) में फैला है।
 
 ### आप API keys के साथ AI एजेंट्स को कैसे secure करते हैं?
 
@@ -181,23 +177,23 @@ AI एजेंट सुरक्षा controls का set है जो स�
 
 ### AI एजेंट isolation कैसे काम करता है?
 
-एजेंट isolation का अर्थ है प्रत्येक एजेंट को अपने sandboxed environment में चलाना — separate process, filesystem, network namespace, और memory space। OpenLegion में, प्रत्येक task on demand चलकर रुक जाता है, एजेंट जो code लिखता है वह default पर बिना network access के एक sandbox में चलता है, और एजेंट्स कोई storage share नहीं करते। इसका अर्थ है कि एक compromised एजेंट अन्य एजेंट्स के data, credential vault, या host system को access नहीं कर सकता। यह उन frameworks से भिन्न है जहाँ एजेंट्स एक Python process share करते हैं और एक-दूसरे की memory को access कर सकते हैं।
+अलग-अलग प्रणालियाँ प्रोसेस, फ़ाइल सिस्टम, नेटवर्क और मेमोरी को अलग-अलग स्तर पर पृथक रख सकती हैं। होस्टेड OpenLegion में हर ग्राहक का डेटा उसके वर्कस्पेस तक सीमित है। उसी वर्कस्पेस के एजेंट अपनी अनुमतियों के अनुसार साझा डेटा पर मिलकर काम कर सकते हैं। कोड एक अलग सैंडबॉक्स में चलता है, जिससे बाहर जाने वाला नेटवर्क ट्रैफ़िक सीमित रहता है। मॉडल कॉल, कार्यों का समन्वय और पार्टनर के फ़ंक्शन सैंडबॉक्स के बाहर चलते हैं।
 
 ### AI एजेंट्स को बजट / cost controls क्यों चाहिए?
 
-स्वायत्त एजेंट्स recursive loops में प्रवेश कर सकते हैं, अत्यधिक API calls कर सकते हैं, या जितना आवश्यक है उससे कहीं अधिक resources consume करने के लिए manipulated हो सकते हैं। बजट controls के बिना, एक single runaway एजेंट minutes में सैकड़ों dollars tokens में drain कर सकता है। Multi-agent systems में यह compounds करता है — प्रत्येक एजेंट risk को गुणा करता है। OpenLegion हर एजेंट को उसका अपना बजट एक hard cutoff के साथ देता है, क्रेडिट में metered, किसी भी single एजेंट को unbounded cost का कारण बनने से रोकता है।
+स्वायत्त एजेंट्स recursive loops में प्रवेश कर सकते हैं, अत्यधिक API calls कर सकते हैं, या जितना आवश्यक है उससे कहीं अधिक resources consume करने के लिए manipulated हो सकते हैं। बजट controls के बिना, एक single runaway एजेंट minutes में सैकड़ों dollars tokens में drain कर सकता है। Multi-agent systems में यह compounds करता है — प्रत्येक एजेंट risk को गुणा करता है। उदाहरण के लिए, अगर दो रन में से हर एक का बजट दस क्रेडिट है, तो दोनों को एक साथ शुरू करने के लिए कम से कम बीस क्रेडिट उपलब्ध होने चाहिए।
 
 ### क्या secure AI एजेंट्स BYO keys के साथ संभव हैं?
 
-OpenLegion LLMs के लिए BYO (bring your own) key model का उपयोग नहीं करता — models preset से चुने जाते हैं, Smartest, Smart या Normal, प्रति एजेंट या प्रति workspace। जो service credentials आप लाते हैं, जैसे OAuth tokens और third-party API keys, एक vault में रखे जाते हैं और model के बाहर inject होते हैं, जिसके पास सिर्फ़ एक handle रहता है। आपको फिर भी full cost transparency मिलती है: काम की हर unit एक record किया गया wake है जो क्रेडिट में metered है, और हर task की exact cost दिखती है।
+हाँ। होस्टेड प्लेटफ़ॉर्म पर पार्टनर यह सुविधा चालू कर सकता है। तब ग्राहक अपने वर्कस्पेस के लिए Anthropic या OpenAI की मॉडल कुंजी इस्तेमाल कर सकता है। मॉडल प्रदाता उस कुंजी से किए गए इन्फ़रेंस का शुल्क सीधे ग्राहक से लेता है। अन्य संसाधनों पर प्लेटफ़ॉर्म क्रेडिट खर्च हो सकते हैं। सेवाओं के लिए इस्तेमाल होने वाले OAuth टोकन और तीसरे पक्ष की API कुंजियाँ वॉल्ट में रहती हैं। प्लेटफ़ॉर्म उन्हें मॉडल के बाहर इस्तेमाल करता है और मॉडल को सिर्फ़ उनका संदर्भ मिलता है।
 
 ### AI एजेंट्स के लिए OWASP Top 10 क्या है?
 
-OWASP ने December 2025 में Agentic Applications के लिए Top 10 publish किया। #1 risk Agent Goal Hijacking है — जहाँ एक attacker एक एजेंट को user के intended goals से भिन्न goals का पीछा करने के लिए manipulate करता है। अन्य top risks में शामिल हैं credential leakage, excessive agency (एजेंट्स अपने scope से परे actions ले रहे हैं), और supply chain vulnerabilities (malicious tools या plugins)। OpenLegion इन्हें vault में रखे credentials, sandboxed task runs, permission matrices, और goal-and-task coordination (goals → tasks → एजेंट्स) के माध्यम से address करता है।
+OWASP ने December 2025 में Agentic Applications के लिए Top 10 publish किया। #1 risk Agent Goal Hijacking है — जहाँ एक attacker एक एजेंट को user के intended goals से भिन्न goals का पीछा करने के लिए manipulate करता है। अन्य top risks में शामिल हैं credential leakage, excessive agency (एजेंट्स अपने scope से परे actions ले रहे हैं), और supply chain vulnerabilities (malicious tools या plugins)। OpenLegion इन्हें vault में रखे credentials, सैंडबॉक्स में कोड का निष्पादन, permission matrices, और goal-and-task coordination (goals → tasks → एजेंट्स) के माध्यम से address करता है।
 
 ### OpenLegion सुरक्षा पर OpenClaw से कैसे तुलना करता है?
 
-Public documentation के आधार पर, OpenLegion कठोर security defaults प्रदान करता है। OpenClaw के default local deployment को Docker socket mounting (broad host access प्रदान करता है) की आवश्यकता है, इसके security analyzer में consistent activation के साथ reported issues हुए हैं, और यह एजेंट process के लिए accessible configuration में credentials store करता है। OpenLegion हर task को एक sandboxed run में चलाता है, credentials को एक vault में रखता है जो model के बाहर inject होते हैं, प्रति-एजेंट budgets enforce करता है, और कई choke points पर unicode sanitization apply करता है। विस्तृत comparison के लिए, [OpenLegion बनाम OpenClaw](/comparison/openclaw) देखें।
+Public documentation के आधार पर, OpenLegion कठोर security defaults प्रदान करता है। OpenClaw के default local deployment को Docker socket mounting (broad host access प्रदान करता है) की आवश्यकता है, इसके security analyzer में consistent activation के साथ reported issues हुए हैं, और यह एजेंट process के लिए accessible configuration में credentials store करता है। OpenLegion कोड को एक अलग सैंडबॉक्स में चलाता है और उससे बाहर जाने वाला नेटवर्क ट्रैफ़िक सीमित करता है, credentials को एक vault में रखता है जो model के बाहर inject होते हैं, प्रति-एजेंट budgets enforce करता है, और कई choke points पर unicode sanitization apply करता है। विस्तृत comparison के लिए, [OpenLegion बनाम OpenClaw](/comparison/openclaw) देखें।
 
 ### AI एजेंट्स पर कौन से compliance frameworks apply होते हैं?
 

@@ -510,4 +510,4 @@ Agent debugging is state reconstruction. The tools that matter are not error mon
 
 Set `max_iterations` on every loop. Log `input_tokens` at every LLM call. Put exact tool name strings in every system prompt. Validate the tool registry at startup. Write the regression test before closing the incident ticket.
 
-[Start building on OpenLegion](https://app.openlegion.ai) — `task_id` propagated to every delegation and recorded wake, OTel GenAI spans at every LLM call, vault audit logs for credential access, and `max_iterations` circuit breakers enforced by the platform.
+[Embed agents in your product](/platform) — `task_id` propagated to every delegation and recorded wake, OTel GenAI spans at every LLM call, vault audit logs for credential access, and `max_iterations` circuit breakers enforced by the platform.

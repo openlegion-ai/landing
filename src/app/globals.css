@@ -7,11 +7,88 @@
    signal, crisp hairlines, real product UI. Code panels stay dark in both themes.
    ═══════════════════════════════════════════════════════════════════════ */
 
-/* Ink: the dark palette. It is the page in dark mode. Code panels and
-   article code blocks carry it in both themes. */
-:root,
-.code-panel,
-.prose pre {
+/* Start on paper. The dark preference changes the page palette before paint. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-2: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f3f5f8;
+  --surface-3: #eaedf2;
+
+  --fg: #0b0d12;
+  --fg-2: #4a5163;
+  --fg-3: #636a7c;
+  --fg-hover: #2a2f3b;
+
+  --line: rgb(12 16 28 / 0.08);
+  --line-2: rgb(12 16 28 / 0.12);
+  --line-3: rgb(12 16 28 / 0.22);
+  --tint-1: rgb(12 16 28 / 0.035);
+  --tint-2: rgb(12 16 28 / 0.06);
+
+  --blue: #2563eb;
+  --blue-2: #2563eb;
+  --blue-3: #1d4ed8;
+  --blue-ink: #1d4ed8;
+  --ok: #047857;
+  --hold: #a14a07;
+  --danger: #c81e1e;
+  --scrollbar: #cdd2dc;
+
+  --app-bg: #ffffff;
+  --app-bar: #fbfbfc;
+  --edge-top: rgb(12 16 28 / 0.12);
+  --selection: #214ea6;
+  --selection-fg: #ffffff;
+  --btn-2: #ffffff;
+  --btn-2-hover: #f6f7f9;
+
+  --aurora-blue: 37 99 235;
+  --aurora-k: 0.6;
+  --arc: 96 165 250;
+  --arc-2: 147 197 253;
+  --arc-deep: 191 219 254;
+  --arc-a1: 0.55;
+  --arc-a2: 0.45;
+  --arc-a3: 0.9;
+  --arc-base: #f3f7ff;
+  --arc-base-quiet: #f7faff;
+
+  --shadow-1: 0 1px 2px rgb(16 24 40 / 0.1);
+  --shadow-2: 0 1px 2px rgb(16 24 40 / 0.04), 0 12px 28px -14px rgb(16 24 40 / 0.14);
+  --shadow-3: 0 1px 3px rgb(16 24 40 / 0.05), 0 24px 56px -22px rgb(16 24 40 / 0.2), 0 64px 120px -56px rgb(16 24 40 / 0.2);
+  --lift: 0 1px 2px rgb(16 24 40 / 0.06);
+
+  --border: #e6e9ef;
+
+  --code-bg: #0a0c11;
+  --code-head: #0d1016;
+  --code-fg: #d7dbe5;
+
+  --r-sm: 8px;
+  --r: 12px;
+  --r-lg: 16px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --arrow-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E");
+
+  /* Names the shared article templates and hub pages already use. */
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --muted: var(--fg-2);
+  --card: var(--surface);
+  --card-hover: var(--surface-2);
+  --accent: var(--blue);
+  --accent-light: var(--blue-2);
+  --accent-bright: var(--blue-ink);
+  --success: var(--ok);
+}
+
+/* Shared dark palette for a dark device preference and code samples in either mode. */
+@utility ink-palette {
+  color-scheme: dark;
   --bg: #07080b;
   --bg-2: #0d0f15;
   --surface: #0f1218;
@@ -20,7 +97,7 @@
 
   --fg: #f4f5f8;
   --fg-2: #a6acbb;
-  --fg-3: #7a8193;
+  --fg-3: #858da0;
   --fg-hover: #ffffff;
 
   --line: rgb(255 255 255 / 0.075);
@@ -37,116 +114,40 @@
   --hold: #fbbf24;
   --danger: #f87171;
 
-  --code-bg: #0a0c11;
-  --code-head: #0d1016;
-  --code-fg: #d7dbe5;
+  --selection: #b4d3ff;
+  --selection-fg: #0b1b32;
   --scrollbar: #2a2f3d;
 }
-.code-panel, .prose pre { color-scheme: dark; }
+.code-panel, .prose pre { @apply ink-palette; }
 
-:root {
-  /* The App preview in the hero */
-  --app-bg: #0d1016;
-  --app-bar: #10131a;
-  --edge-top: rgb(255 255 255 / 0.2);
-  --selection: rgb(59 130 246 / 0.35);
-  --btn-2: rgb(255 255 255 / 0.04);
-  --btn-2-hover: rgb(255 255 255 / 0.08);
-
-  /* Atmosphere only: the hero stage light. Never on UI. --aurora-k scales
-     every stage light at once, so each theme sets its strength in one place. */
-  --aurora-blue: 59 130 246;
-  --aurora-k: 1;
-  /* The arc of light that opens and closes each page */
-  --arc: 59 130 246;
-  --arc-2: 96 165 250;
-  --arc-deep: 30 58 138;
-  --arc-a1: 0.6;
-  --arc-a2: 0.34;
-  --arc-a3: 0.7;
-  --arc-base: #0a1124;
-  --arc-base-quiet: #090d1a;
-
-  --r-sm: 8px;
-  --r: 12px;
-  --r-lg: 16px;
-
-  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-2: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 16px 32px -16px rgb(0 0 0 / 0.7);
-  --shadow-3: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 40px 80px -24px rgb(0 0 0 / 0.75), 0 16px 32px -16px rgb(0 0 0 / 0.6);
-  --lift: 0 0 #0000;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-
-  --arrow-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E");
-
-  /* Names the shared article templates and hub pages already use. */
-  --background: var(--bg);
-  --foreground: var(--fg);
-  --muted: var(--fg-2);
-  --border: #1b1e29;
-  --card: var(--surface);
-  --card-hover: var(--surface-2);
-  --accent: var(--blue);
-  --accent-light: var(--blue-2);
-  --accent-bright: var(--blue-ink);
-  --success: var(--ok);
-}
-
-/* Paper: the light palette. Elevation is white plus a soft shadow, not a
-   lighter grey; text and signal colours are the darker steps of the same
-   hues so every one clears 4.5:1 on white and on --bg-2. */
-@media (prefers-color-scheme: light) {
+@media (prefers-color-scheme: dark) {
   :root {
-    --bg: #ffffff;
-    --bg-2: #f7f8fa;
-    --surface: #ffffff;
-    --surface-2: #f3f5f8;
-    --surface-3: #eaedf2;
+    @apply ink-palette;
+    --app-bg: #0d1016;
+    --app-bar: #10131a;
+    --edge-top: rgb(255 255 255 / 0.2);
+    --btn-2: rgb(255 255 255 / 0.04);
+    --btn-2-hover: rgb(255 255 255 / 0.08);
 
-    --fg: #0b0d12;
-    --fg-2: #4a5163;
-    --fg-3: #636a7c;
-    --fg-hover: #2a2f3b;
+    /* Atmosphere only: the hero stage light. Never on UI. --aurora-k scales
+       every stage light at once, so each theme sets its strength in one place. */
+    --aurora-blue: 59 130 246;
+    --aurora-k: 1;
+    /* The arc of light that opens and closes each page */
+    --arc: 59 130 246;
+    --arc-2: 96 165 250;
+    --arc-deep: 30 58 138;
+    --arc-a1: 0.6;
+    --arc-a2: 0.34;
+    --arc-a3: 0.7;
+    --arc-base: #0a1124;
+    --arc-base-quiet: #090d1a;
 
-    --line: rgb(12 16 28 / 0.08);
-    --line-2: rgb(12 16 28 / 0.12);
-    --line-3: rgb(12 16 28 / 0.22);
-    --tint-1: rgb(12 16 28 / 0.035);
-    --tint-2: rgb(12 16 28 / 0.06);
-
-    --blue: #2563eb;
-    --blue-2: #2563eb;
-    --blue-3: #1d4ed8;
-    --blue-ink: #1d4ed8;
-    --ok: #047857;
-    --hold: #a14a07;
-    --danger: #c81e1e;
-    --scrollbar: #cdd2dc;
-
-    --app-bg: #ffffff;
-    --app-bar: #fbfbfc;
-    --edge-top: rgb(12 16 28 / 0.12);
-    --selection: rgb(37 99 235 / 0.16);
-    --btn-2: #ffffff;
-    --btn-2-hover: #f6f7f9;
-
-    --aurora-blue: 37 99 235;
-    --aurora-k: 0.6;
-    --arc: 96 165 250;
-    --arc-2: 147 197 253;
-    --arc-deep: 191 219 254;
-    --arc-a1: 0.55;
-    --arc-a2: 0.45;
-    --arc-a3: 0.9;
-    --arc-base: #f3f7ff;
-    --arc-base-quiet: #f7faff;
-
-    --shadow-1: 0 1px 2px rgb(16 24 40 / 0.1);
-    --shadow-2: 0 1px 2px rgb(16 24 40 / 0.04), 0 12px 28px -14px rgb(16 24 40 / 0.14);
-    --shadow-3: 0 1px 3px rgb(16 24 40 / 0.05), 0 24px 56px -22px rgb(16 24 40 / 0.2), 0 64px 120px -56px rgb(16 24 40 / 0.2);
-    --lift: 0 1px 2px rgb(16 24 40 / 0.06);
-
-    --border: #e6e9ef;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-2: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 16px 32px -16px rgb(0 0 0 / 0.7);
+    --shadow-3: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 40px 80px -24px rgb(0 0 0 / 0.75), 0 16px 32px -16px rgb(0 0 0 / 0.6);
+    --lift: 0 0 #0000;
+    --border: #1b1e29;
   }
 }
 
@@ -179,14 +180,13 @@
 @property --app-bg { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --app-bar { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --edge-top { syntax: "<color>"; inherits: true; initial-value: transparent; }
-@property --selection { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --btn-2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --btn-2-hover { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --border { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --scrollbar { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @media (prefers-reduced-motion: no-preference) {
   :root {
-    transition-property: --bg, --bg-2, --surface, --surface-2, --surface-3, --fg, --fg-2, --fg-3, --fg-hover, --line, --line-2, --line-3, --tint-1, --tint-2, --blue, --blue-2, --blue-3, --blue-ink, --ok, --hold, --danger, --app-bg, --app-bar, --edge-top, --selection, --btn-2, --btn-2-hover, --border, --scrollbar;
+    transition-property: --bg, --bg-2, --surface, --surface-2, --surface-3, --fg, --fg-2, --fg-3, --fg-hover, --line, --line-2, --line-3, --tint-1, --tint-2, --blue, --blue-2, --blue-3, --blue-ink, --ok, --hold, --danger, --app-bg, --app-bar, --edge-top, --btn-2, --btn-2-hover, --border, --scrollbar;
     transition-duration: 0.5s;
     transition-timing-function: var(--ease-out);
   }
@@ -215,7 +215,6 @@
 
 html {
   background: var(--bg);
-  color-scheme: light dark;
   scroll-padding-top: 96px;
   -webkit-text-size-adjust: 100%;
 }
@@ -233,7 +232,10 @@ body {
   text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
-::selection { background: var(--selection); color: var(--fg); }
+::selection { background: var(--selection); color: var(--selection-fg); }
+@media (forced-colors: active) {
+  ::selection { background: Highlight; color: HighlightText; }
+}
 :focus-visible { outline: 2px solid var(--blue-2); outline-offset: 3px; border-radius: 6px; }
 code, kbd, pre, samp { font-family: var(--font-mono); }
 
@@ -244,7 +246,6 @@ code, kbd, pre, samp { font-family: var(--font-mono); }
   background: var(--fg); color: var(--bg); font-weight: 600; font-size: 14px;
 }
 .skip-nav:focus-visible { transform: translate(-50%, 0); }
-[dir="rtl"] .skip-nav:focus-visible { transform: translate(50%, 0); }
 
 /* ── Layout ────────────────────────────────────────────────────────────── */
 
@@ -325,19 +326,13 @@ code, kbd, pre, samp { font-family: var(--font-mono); }
 }
 .link-arrow:hover { color: var(--blue-ink); }
 
-/* Inline code inside running copy */
-.ic {
-  font-family: var(--font-mono); font-size: 0.86em; color: var(--fg);
-  background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px;
-  padding: 1px 6px; white-space: nowrap;
-}
-
 /* ── Buttons ───────────────────────────────────────────────────────────── */
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 46px; padding: 0 20px; border-radius: 10px;
-  font-weight: 560; font-size: 0.9375rem; letter-spacing: -0.01em; white-space: nowrap;
+  min-height: 46px; max-inline-size: 100%; padding: .55rem 20px; border-radius: 10px;
+  font-weight: 560; font-size: 0.9375rem; letter-spacing: -0.01em;
+  white-space: normal; overflow-wrap: anywhere; text-align: center;
   background: var(--fg); color: var(--bg);
   box-shadow: var(--shadow-1);
   transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
@@ -408,7 +403,7 @@ code, kbd, pre, samp { font-family: var(--font-mono); }
    AgentField; the awake ones glow). It sits behind product UI and below
    text, never on it: the copy column is kept clear. */
 .stage { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(180deg, var(--arc-base) 0%, var(--bg) 96%); }
-/* The first stage on a page runs up under the transparent navbar. */
+/* Keep the stage artwork anchored at the top of the page behind the header. */
 .stage-top { margin-top: -65px; padding-top: 65px; }
 .stage::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
@@ -480,15 +475,27 @@ code, kbd, pre, samp { font-family: var(--font-mono); }
   font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.7; tab-size: 2;
 }
 .code-panel pre code { font: inherit; }
-.tok-key { color: #93c5fd; }
 
 /* ── Nav ───────────────────────────────────────────────────────────────── */
 
+.site-nav {
+  position: relative; border-bottom: 1px solid var(--line); background: var(--bg); color: var(--fg);
+}
+.nav-accounts, .nav-mobile {
+  background: var(--surface); border: 1px solid var(--line-2); box-shadow: var(--shadow-2);
+}
+.nav-mobile {
+  position: absolute; inset-inline: 0; top: 100%; max-block-size: calc(100dvh - 4rem);
+  border-inline: 0; overflow-y: auto; overscroll-behavior: contain;
+}
+.site-nav a[aria-current] {
+  color: var(--fg); text-decoration: underline; text-decoration-color: var(--blue-2);
+  text-underline-offset: .4em; text-decoration-thickness: 2px;
+}
 .nav-link {
   display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px;
   font-size: 0.875rem; color: var(--fg-2); border-radius: 8px; transition: color 0.2s, background-color 0.2s;
 }
-.nav-top { background-color: transparent; }
 .nav-link:hover { color: var(--fg); background: var(--tint-1); }
 
 /* ── FAQ details ───────────────────────────────────────────────────────── */
@@ -501,7 +508,9 @@ code, kbd, pre, samp { font-family: var(--font-mono); }
 .faq-details { interpolate-size: allow-keywords; }
 .faq-details::details-content { block-size: 0; overflow: hidden; transition: block-size 0.35s var(--ease-out), content-visibility 0.35s allow-discrete; }
 .faq-details[open]::details-content { block-size: auto; }
-@media (prefers-reduced-motion: reduce) { .faq-details::details-content { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .faq-details::details-content, .faq-details .faq-plus { transition: none; }
+}
 
 /* ── Content pages (learn / comparison / hubs) ─────────────────────────── */
 
@@ -540,6 +549,7 @@ code, kbd, pre, samp { font-family: var(--font-mono); }
 
 .prose .table-wrapper { margin: 28px 0; position: relative; border: 1px solid var(--line-2); border-radius: var(--r); overflow: hidden; background: var(--surface); }
 .prose .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.prose .table-scroll:focus-visible { outline-offset: -2px; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 0.875rem; line-height: 1.5; }
 .prose thead { background: var(--surface-2); border-bottom: 1px solid var(--line-2); }
 .prose th { text-align: start; padding: 11px 14px; font-weight: 600; color: var(--fg); white-space: nowrap; font-size: 0.8125rem; }

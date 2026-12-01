@@ -139,7 +139,7 @@ PM：小さめのクレジット予算（主に計画、低トークン使用）
 ## CTA
 
 **安全なエージェントフリートをオーケストレーションする準備はできましたか？**
-[今すぐ始める](https://app.openlegion.ai) | [ドキュメントを読む](https://docs.openlegion.ai)
+[自社製品にエージェントを組み込む](/platform) | [ドキュメントを読む](https://docs.openlegion.ai)
 
 ---
 

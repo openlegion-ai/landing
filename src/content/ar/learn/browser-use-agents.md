@@ -111,7 +111,7 @@ browser-use غير مرتبط بنموذج لغة كبير محدد على طب�
 ## البدء مع إجراءات عملاء آمنة على OpenLegion
 
 **شغّل العملاء ببيانات اعتماد محفوظة في خزنة، وتشغيل في صندوق رمل لكل مهمة، وموافقات قبل أن يتصرّفوا.**
-[ابدأ الآن](https://app.openlegion.ai) | [اقرأ التوثيق](https://docs.openlegion.ai) | [استعرض المنصة](/learn/ai-agent-platform)
+[ادمج وكلاء في منتجك](/platform) | [اقرأ التوثيق](https://docs.openlegion.ai) | [استعرض المنصة](/learn/ai-agent-platform)
 
 ---
 

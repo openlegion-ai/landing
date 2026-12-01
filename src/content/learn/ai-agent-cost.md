@@ -257,7 +257,7 @@ OpenLegion's per-agent budget: every agent carries its own, enforced by the poli
 | **Per-agent cap change audit trail (who changed it, when, to what)** | Native | Not available | Not available | Not available | Not available |
 | **Fleet-level daily cap (prevents collective cost incidents)** | Native — workspace credit balance | Not available | Not available | Not available | Not available |
 
-[Start building on OpenLegion](https://app.openlegion.ai) — per-agent budgets enforced by the policy engine, not in application code.
+[Embed agents in your product](/platform) — per-agent budgets enforced by the policy engine, not in application code.
 
 <!-- SCHEMA: FAQPage -->
 

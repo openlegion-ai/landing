@@ -177,7 +177,7 @@ La compensación: OpenLegion es una plataforma alojada joven frente a LangGraph 
 ## CTA
 
 **Construya flujos de trabajo agentivos con condiciones de parada estrictas, no esperadas.**
-[Comenzar](https://app.openlegion.ai) | [Documentación](https://docs.openlegion.ai) | [Aprender: Orquestación de agentes de IA](/learn/ai-agent-orchestration)
+[Integrar agentes en tu producto](/platform) | [Documentación](https://docs.openlegion.ai) | [Aprender: Orquestación de agentes de IA](/learn/ai-agent-orchestration)
 
 ---
 

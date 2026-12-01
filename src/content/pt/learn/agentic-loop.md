@@ -43,7 +43,7 @@ A acumulação de contexto é o principal motor de custos do loop. A 2.000 token
 
 A fase de percepção monta a visão atual do agente do mundo: tudo o que o LLM lerá antes de decidir o que fazer a seguir. Isso inclui o prompt do sistema, o histórico de conversa e a nova observação (resultado da ferramenta da iteração anterior).
 
-A fase de percepção é a principal **superfície de ataque de injeção de prompt** do loop agêntico. CVE-2024-5184 (Synopsys CyRC, junho 2024) demonstra exatamente isso: um ataque de injeção de prompt entregue via conteúdo de resposta de ferramenta que sequestra a próxima iteração de loop do agente. Para um tratamento completo de vetores de injeção e defesas, ver [ataques de injeção de prompt que visam respostas de ferramentas no loop agêntico](/learn/ai-agent-prompt-injection).
+O resultado de uma ferramenta pode conter instruções de uma fonte externa. Trate esse conteúdo como dados não confiáveis. [ataques de injeção de prompt que visam respostas de ferramentas no loop agêntico](/learn/ai-agent-prompt-injection)
 
 ### Pensar — A Etapa de Raciocínio LLM
 
@@ -101,17 +101,17 @@ Ocorre quando um resultado de ferramenta introduz conteúdo no histórico de con
 
 ### Injeção de Prompt via Resposta de Ferramenta
 
-O gatilho de loop infinito mais crítico para a segurança: CVE-2024-5184 (Synopsys CyRC, junho 2024). Defesa: tratar cada resultado de ferramenta como entrada não confiável. Para um tratamento completo das defesas contra injeção, ver [ataques de injeção de prompt que visam respostas de ferramentas no loop agêntico](/learn/ai-agent-prompt-injection).
+Na iteração seguinte, o resultado de uma ferramenta pode desviar o agente do pedido do usuário. Verifique se a ação proposta continua dentro do escopo permitido. [ataques de injeção de prompt que visam respostas de ferramentas no loop agêntico](/learn/ai-agent-prompt-injection)
 
 ## A Perspectiva do OpenLegion: Defesa em Profundidade para Controle de Loops
 
-O controle de loops é uma propriedade de segurança, não apenas operacional. Os três números concretos que definem o problema:
+O controle do ciclo afeta a confiabilidade e a segurança.
 
 **23% das falhas de agentes rastreadas a loops infinitos de chamadas de ferramentas** (LangChain 2025). A solução não é um limite max_turns mais alto. São condições de terminação mensuráveis, verificações de progresso explícitas e lógica de circuit-breaker.
 
 **OpenAI Agents SDK max_turns padrão = 10; LangGraph recursion_limit = 25.** Estes são valores padrão de ponto de partida, não valores de produção. Configure limites de terminação para a distribuição de tarefas.
 
-**CVE-2024-5184 é uma vulnerabilidade de controle de loop, não apenas uma vulnerabilidade de segurança.** A superfície de ataque é cada chamada de ferramenta externa.
+Verifique a identidade do cliente e a ação solicitada antes de permitir o acesso a um recurso protegido.
 
 | **Mecanismo de controle de loop** | **OpenLegion** | **LangChain AgentExecutor** | **LangGraph** | **OpenAI Agents SDK** |
 |---|---|---|---|---|
@@ -137,7 +137,7 @@ Tarefas simples geralmente se completam em 2–5 iterações. Tarefas complexas 
 
 ### O que causa um loop agêntico infinito?
 
-As três principais causas de loop infinito são: tempestades de chamadas de ferramentas, envenenamento de contexto e injeção de prompt via conteúdo de resposta de ferramenta (CVE-2024-5184). O relatório LangChain 2025 descobriu que 23% das falhas de agentes foram causadas por loops infinitos de chamadas de ferramentas.
+As três principais causas de loop infinito são: tempestades de chamadas de ferramentas, envenenamento de contexto e injeção de prompt via conteúdo de resposta de ferramenta. O relatório LangChain 2025 descobriu que 23% das falhas de agentes foram causadas por loops infinitos de chamadas de ferramentas.
 
 ### O que é o padrão ReAct em loops agênticos?
 
@@ -145,7 +145,7 @@ ReAct (Reasoning + Acting) é o modelo canônico de loop agêntico introduzido p
 
 ### Como a injeção de prompt afeta o loop agêntico?
 
-A injeção de prompt via conteúdo de resposta de ferramenta — demonstrada por CVE-2024-5184 (Synopsys CyRC, junho 2024) — explora a fase de percepção do loop agêntico. Quando uma ferramenta recupera conteúdo externo, esse conteúdo entra no histórico de conversa como resultado de ferramenta. Se o conteúdo contiver instruções injetadas, o LLM pode processar essas instruções na próxima etapa de pensar. A defesa requer uma hierarquia de instruções explícita que aplique a autoridade do prompt do sistema sobre o conteúdo dos resultados de ferramentas.
+Na iteração seguinte, o resultado de uma ferramenta pode desviar o agente do pedido do usuário. Verifique se a ação proposta continua dentro do escopo permitido. Limite o número de etapas para que chamadas repetidas a ferramentas não esgotem o orçamento.
 
 ### Como o OpenLegion previne loops agênticos descontrolados?
 
@@ -161,6 +161,6 @@ O loop agêntico é onde a confiabilidade do agente é ganha ou perdida. Padrõe
 
 OpenLegion impõe limites de orçamento e limites de iteração no seu motor de políticas — fora de banda do raciocínio LLM do agente, não substituível por injeção de prompt.
 
-[Comece a construir no OpenLegion](https://app.openlegion.ai) — limites rígidos de loop e aplicação de orçamento por agente integrados.
+[Integrar agentes ao seu produto](/platform) — limites rígidos de loop e aplicação de orçamento por agente integrados.
 
 Para os padrões que compõem múltiplos loops de agentes em sistemas de produção, ver [como os fluxos de trabalho agênticos compõem múltiplos loops em pipelines de produção](/learn/agentic-workflows).

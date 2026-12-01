@@ -1,0 +1,106 @@
+.relay {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: var(--shadow-2);
+}
+
+.header, .steps {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-inline: clamp(13px, 2.1cqi, 25px);
+  background: var(--app-bar);
+}
+.header { min-block-size: 58px; padding-block: 7px; border-block-end: 1px solid var(--line-2); }
+.products {
+  display: flex;
+  align-items: stretch;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--line-2);
+  border-radius: 9px;
+  background: var(--tint-1);
+}
+.products label { display: flex; position: relative; min-inline-size: 0; cursor: pointer; }
+.products input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.products span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-block-size: 32px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  color: var(--fg-2);
+  font-size: .82rem;
+  font-weight: 570;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.products input:checked + span { background: var(--bg); color: var(--fg); box-shadow: 0 0 0 1px var(--line-2), var(--shadow-1); }
+.products label:hover span { color: var(--fg); }
+.products svg { flex: none; }
+.products input:focus-visible + span, .relay button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.example { margin-inline-start: auto; color: var(--fg-2); font-size: .74rem; text-align: end; }
+
+.panels { min-inline-size: 0; }
+.platformPanel { display: none; }
+/* Native radios expose either example, even before React is hydrated. */
+.relay:has(.products input[value="platform"]:checked) .platformPanel { display: block; }
+.relay:has(.products input[value="platform"]:checked) .appPanel { display: none; }
+
+.steps { gap: 0; min-block-size: 46px; border-block-start: 1px solid var(--line-2); }
+.steps button, .playback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 34px;
+  padding: 4px 7px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--fg-2);
+  cursor: pointer;
+}
+.steps button { position: relative; justify-content: flex-start; gap: 7px; min-inline-size: 0; font-weight: 560; font-size: .78rem; line-height: 1.25; text-align: start; overflow-wrap: anywhere; }
+.steps button + button { margin-inline-start: 15px; }
+.steps button + button::before { content: ""; position: absolute; inset-inline-start: -13px; inline-size: 11px; block-size: 1px; background: var(--line-3); }
+.steps button:hover, .playback:hover { color: var(--fg); background: var(--tint-1); }
+.steps button[aria-pressed="true"] { color: var(--fg); }
+.stepMark { display: grid; flex: none; place-items: center; inline-size: 13px; block-size: 13px; border: 1px solid var(--fg-3); border-radius: 50%; }
+.steps button[aria-pressed="true"] .stepMark { border-color: var(--blue-ink); background: radial-gradient(circle, var(--blue-ink) 0 2.6px, transparent 3px); }
+.steps button[data-past="true"] .stepMark { border-color: transparent; color: var(--blue-ink); background: color-mix(in srgb, var(--blue) 15%, transparent); }
+.playback { flex: none; inline-size: 34px; border: 1px solid var(--line-2); border-radius: 50%; }
+
+@container (max-width: 570px) {
+  .header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 8px; padding-block: 9px; }
+  .products { grid-area: 1 / 1; max-inline-size: 100%; }
+  .header .playback { grid-area: 1 / 2; }
+  .products span { padding-inline: 8px; font-size: .78rem; }
+  .example { grid-column: 1 / -1; margin: 0; text-align: start; }
+  .steps { padding: 4px 8px; }
+  .steps button { gap: 5px; padding-inline: 4px; min-block-size: 40px; }
+  .steps button + button { margin-inline-start: 7px; }
+  .steps button + button::before { inset-inline-start: -6px; inline-size: 5px; }
+  .playback { inline-size: 32px; min-block-size: 32px; }
+}
+@container (max-width: 450px) {
+  .example { font-size: .69rem; }
+  .header { min-block-size: auto; padding: 8px 10px; }
+  .products label { flex: 1 1 auto; }
+  .products span { flex: 1 1 auto; gap: 5px; }
+}
+@media (scripting: none) {
+  .steps, .header .playback { display: none; }
+  .header .products { grid-column: 1 / -1; }
+}

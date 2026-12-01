@@ -111,7 +111,7 @@ Tres enfoques: navegadores de comportamiento (resistencia a huellas), servicios 
 ## Empieza con acciones de agente seguras en OpenLegion
 
 **Ejecuta agentes con credenciales guardadas en bóveda, una ejecución en sandbox por tarea y aprobaciones antes de actuar.**
-[Empezar](https://app.openlegion.ai) | [Leer la documentación](https://docs.openlegion.ai) | [Ver la plataforma](/learn/ai-agent-platform)
+[Integrar agentes en tu producto](/platform) | [Leer la documentación](https://docs.openlegion.ai) | [Ver la plataforma](/learn/ai-agent-platform)
 
 ---
 

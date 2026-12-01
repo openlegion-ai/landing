@@ -105,7 +105,7 @@ Bis 2026 ist die abstrakte Frage „was ist ein KI-Agent" weitgehend geklärt. D
 ## CTA
 
 **Bereit, echte Agenten zu betreiben, nicht nur Demos?**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai) | [Frameworks vergleichen](/comparison)
+[KI-Teams entdecken](/app) | [Dokumentation lesen](https://docs.openlegion.ai) | [Frameworks vergleichen](/comparison)
 
 ---
 

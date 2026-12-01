@@ -105,7 +105,7 @@ Production-grade [AI-агентная платформа](/learn/ai-agent-platfo
 ## CTA
 
 **Готовы запускать настоящих агентов, а не просто демо?**
-[Начать](https://app.openlegion.ai) | [Документация](https://docs.openlegion.ai) | [Сравнить фреймворки](/comparison)
+[Узнать о командах ИИ-агентов](/app) | [Документация](https://docs.openlegion.ai) | [Сравнить фреймворки](/comparison)
 
 ---
 

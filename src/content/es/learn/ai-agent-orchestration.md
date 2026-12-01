@@ -141,7 +141,7 @@ Para una comparativa más profunda, consulte nuestra [comparativa completa de fr
 ## CTA
 
 **¿Listo para orquestar flotas de agentes seguros?**
-[Empezar](https://app.openlegion.ai) | [Leer la documentación](https://docs.openlegion.ai)
+[Integrar agentes en tu producto](/platform) | [Leer la documentación](https://docs.openlegion.ai)
 
 ---
 

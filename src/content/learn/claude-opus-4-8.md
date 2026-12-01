@@ -132,7 +132,7 @@ For multi-agent comparisons, see [OpenLegion vs LangGraph - deploying Opus 4.8 i
 ## Get Started with Claude Opus 4.8 on OpenLegion
 
 **Run Opus-class models on the Smartest preset. Vault-isolated, budget-capped, production-ready.**
-[Start Building](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai) | [See the Platform](/learn/ai-agent-platform)
+[Embed agents in your product](/platform) | [Read the Docs](https://docs.openlegion.ai) | [See the Platform](/learn/ai-agent-platform)
 
 ---
 

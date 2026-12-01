@@ -351,4 +351,4 @@ Architectural security in AI agents is not a feature added after the system work
 
 For how agent communication patterns work at runtime, see [agentic workflow execution patterns](/learn/agentic-workflows). For the full threat model that architecture decisions defend against, see [AI agent security and threat model](/learn/ai-agent-security).
 
-[Build agents with out-of-process credential isolation, typed delegation, and minimum-action-surface enforcement on OpenLegion →](https://app.openlegion.ai)
+[Embed agents in your product](/platform)

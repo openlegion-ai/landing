@@ -7,7 +7,7 @@ description: >-
 slug: /comparison
 primary_keyword: comparação de frameworks de agentes de IA 2026
 date_published: 2026-03
-last_updated: 2026-03
+last_updated: 2026-12
 page_type: hub
 schema_types:
   - FAQPage
@@ -25,9 +25,9 @@ related:
 
 # Comparação de Frameworks de Agentes de IA em 2026: Onde o OpenLegion se Encaixa
 
-Segundo analistas do setor, o mercado de IA agêntica chegou a uma estimativa de US$ 7,6 bilhões em 2025 e deve atingir entre US$ 47 e US$ 52 bilhões até 2030. Casas de análise preveem que uma fatia significativa das aplicações corporativas terá agentes de IA embutidos até o fim de 2026. Com mais de uma dúzia de frameworks competindo por adoção, escolher o certo depende do que você realmente precisa: prototipagem rápida, deploy cloud-native, construção visual ou segurança em produção.
+Segundo analistas do setor, o mercado de IA agêntica chegou a uma estimativa de US$ 7,6 bilhões em 2025 e deve atingir entre US$ 47 e US$ 52 bilhões até 2030. Casas de análise preveem que uma fatia significativa das aplicações corporativas terá agentes de IA embutidos até o fim de 2026. Com mais de uma dúzia de frameworks competindo por adoção, escolher o certo depende do que você realmente precisa: prototipagem rápida, deploy cloud-native, construção visual ou segurança em produção. Os dados sobre terceiros refletem a análise de março de 2026.
 
-OpenLegion é um [framework de agentes de IA](/learn/ai-agent-platform) security-first construído em torno de execuções de tarefa em sandbox, credenciais guardadas em cofre e imposição de orçamento por agente. Esta página o compara com cada grande alternativa — incluindo a explosão de projetos do ecossistema OpenClaw — para você decidir qual framework atende aos seus requisitos.
+O OpenLegion executa o código em um ambiente isolado temporário. Mantenha as credenciais fora do modelo, exija aprovação para determinadas ferramentas e defina um limite de gastos por cliente. [framework de agentes de IA](/learn/ai-agent-platform)
 
 ## Tabela Mestre de Comparação
 
@@ -43,7 +43,7 @@ OpenLegion é um [framework de agentes de IA](/learn/ai-agent-platform) security
 | [**Semantic Kernel**](/comparison/semantic-kernel) | 27.300 | MIT | Nenhum embutido | DefaultAzureCredential | Gratuito (código aberto) | RCE crítico (CVSS 9,9) | Frequência reduzida de updates |
 | [**OpenAI Agents SDK**](/comparison/openai-agents-sdk) | 19.200 | MIT | Nenhum (mesmo processo) | Chave de API via variável de ambiente | SDK gratuito; uso da API cobrado | 0 | Ativo |
 | [**Dify**](/comparison/dify) | 131.000 | Apache 2.0 modificado | Sandbox de plugin | Chaves compartilhadas no workspace | Cloud US$ 59-159/mês | CVE-2025-3466 (CVSS 9,8) | Ativo |
-| **OpenLegion** | novo | Motor V1 arquivado (PolyForm Perimeter 1.0.1) | Execução em sandbox por tarefa (padrão e único modo) | Guardadas em cofre (o modelo só tem um handle) | Orçamento de créditos por agente, corte rígido | n/d — plataforma hospedada | Ativo |
+| **OpenLegion** | novo | Motor V1 arquivado (PolyForm Perimeter 1.0.1) | O OpenLegion executa o código em um ambiente isolado temporário. | Guardadas em cofre (o modelo só tem um handle) | Um limite por cliente que espelha os seus planos | n/d — plataforma hospedada | Ativo |
 
 ## A Lacuna de Segurança
 
@@ -51,7 +51,7 @@ Pesquisas do setor citam consistentemente segurança como o principal requisito 
 
 Pesquisas públicas de segurança documentaram vulnerabilidades sérias no cenário de frameworks de agente — cadeias de RCE no ecossistema LangChain, escapes de sandbox que expuseram chaves secretas, vazamentos de credenciais, ataques de injeção de prompt e comportamento de loop sem limite. Os CVEs específicos e as notas de severidade variam; veja os avisos de cada fornecedor e os relatórios primários para os detalhes atuais.
 
-OpenLegion faz da segurança uma proposta de valor primária: defesa em profundidade com uma execução em sandbox para cada tarefa, credenciais guardadas em cofre que o modelo nunca vê em claro, um único motor de políticas na frente de cada ação e orçamentos por agente.
+Antes de executar uma ação, a plataforma registra os parâmetros e verifica se seguem a política do modelo de agente. As ações concluídas têm um comprovante. Os segredos são criptografados em repouso, intermediados e injetados fora do modelo, que só guarda uma referência. Uma varredura de vazamentos checa a saída das ferramentas na volta.
 
 Para um aprofundamento, veja nossa análise de [segurança de agentes de IA](/learn/ai-agent-security).
 
@@ -77,7 +77,7 @@ Depois que o criador original do OpenClaw deixou o projeto no início de 2026, a
 
 Essas oferecem hospedagem gerenciada com integração profunda à nuvem: [OpenClaw](/comparison/openclaw), [Manus AI](/comparison/manus-ai) e Dify Cloud.
 
-OpenLegion fica na categoria developer-first com um foco único em segurança de produção e controles operacionais que nenhum outro framework, em qualquer categoria, oferece por padrão.
+Seus clientes continuam no seu app. O agente chama suas funções. O OpenLegion executa o agente, isola o espaço de trabalho de cada cliente e devolve um recibo quando a tarefa termina.
 
 ## Intenção de Mudança: Por Que Times Migram
 
@@ -101,13 +101,13 @@ OpenLegion fica na categoria developer-first com um foco único em segurança de
 
 ## O Que o OpenLegion Faz de Diferente
 
-**Cofre de credenciais**: Os agentes nunca veem chaves de API cruas. As credenciais ficam num cofre e são injetadas fora do modelo, que só recebe um handle — se um agente é comprometido, ele não pode exfiltrar segredos. Poucos outros frameworks oferecem isso.
+**Cofre de credenciais** Os segredos são criptografados em repouso, intermediados e injetados fora do modelo, que só guarda uma referência. Uma varredura de vazamentos checa a saída das ferramentas na volta.
 
-**Execução de tarefas em sandbox**: Cada tarefa roda sob demanda e depois para, então não existe processo de agente de longa duração para comprometer, e o código que o agente escreve roda num sandbox sem acesso à rede por padrão. Esse é o modo padrão e único.
+**Execução de código** O OpenLegion executa o código em um ambiente isolado temporário. A pesquisa na web e a busca de páginas são executadas nos servidores do OpenLegion, fora desse ambiente.
 
-**Imposição de orçamento por agente**: Cada agente carrega seu próprio orçamento de créditos, medido em créditos, com corte rígido automático. Resolve os problemas documentados de loop infinito, iteração descontrolada e drenagem imprevisível de créditos que outros frameworks já mostraram.
+**Um limite por cliente que espelha os seus planos** O limite mensal do espaço de trabalho pode acompanhar o ciclo de cobrança do cliente. O limite diário opcional se aplica a cada dia em UTC. Novos espaços herdam os limites do modelo.
 
-**Coordenação por metas e tarefas (sem agente CEO)**: O trabalho é organizado em metas → tarefas → agentes, com um assistente que cria os colegas de equipe necessários e delega a eles, mais despertares por evento para tudo que precisa reagir a algo. Orçamentos por agente e despertares gravados e reproduzíveis limitam loops descontrolados. Cada chamada de ferramenta, delegação e aprovação é registrada com a identidade do agente, um timestamp e o custo exato.
+Um convite para o OpenLegion App abre um espaço de trabalho com um assistente. É necessário ter um plano ativo do App para enviar uma tarefa ao assistente. Quando o trabalho exige, você pode adicionar um agente especializado e definir a função dele.
 
 A Platform mede o uso em créditos e permite definir limites de gastos por espaço de trabalho de cada cliente.
 
@@ -116,7 +116,7 @@ Para detalhes técnicos, veja a página de [orquestração de agentes de IA](/le
 ## CTA
 
 **Pronto para ver a diferença?**
-[Começar Agora](https://app.openlegion.ai) | [Ler a Documentação](https://docs.openlegion.ai)
+[Integrar agentes ao seu produto](/platform) | [Ler a Documentação](https://docs.openlegion.ai)
 
 ---
 
@@ -126,7 +126,7 @@ Para detalhes técnicos, veja a página de [orquestração de agentes de IA](/le
 
 ### Qual é o melhor framework de agentes de IA em 2026?
 
-Depende dos seus requisitos. Para prototipagem rápida, CrewAI e OpenAI Agents SDK oferecem a menor barreira de entrada. Para ecossistemas Google ou AWS, ADK e Strands integram nativamente. Para construção visual, Dify lidera. Para segurança em produção com isolamento de credenciais e controles de custo, OpenLegion é o único framework que faz da segurança seu alicerce. Veja nossas [páginas de comparação](/comparison) individuais para análise detalhada cabeça a cabeça.
+Depende dos seus requisitos. Para prototipagem rápida, CrewAI e OpenAI Agents SDK oferecem a menor barreira de entrada. Para ecossistemas Google ou AWS, ADK e Strands integram nativamente. Para construção visual, Dify lidera. Mantenha as credenciais fora do modelo, exija aprovação para determinadas ferramentas e defina um limite de gastos por cliente. [páginas de comparação](/comparison)
 
 ### Quais frameworks de agentes de IA têm vulnerabilidades de segurança?
 
@@ -134,7 +134,7 @@ Avisos públicos e registros de CVE documentam vulnerabilidades no ecossistema L
 
 ### O OpenLegion é melhor que o LangGraph?
 
-OpenLegion e LangGraph atendem necessidades diferentes. LangGraph oferece workflows stateful baseados em grafo com execução durável, checkpoint/replay e integração profunda com o ecossistema LangChain. OpenLegion oferece isolamento de segurança embutido, proteção de credenciais e controles de custo por agente sem complexidade de grafo. Escolha com base em se você precisa de sofisticação de workflow (LangGraph) ou governança security-first (OpenLegion). [Comparação completa](/comparison/langgraph).
+OpenLegion e LangGraph atendem necessidades diferentes. LangGraph oferece workflows stateful baseados em grafo com execução durável, checkpoint/replay e integração profunda com o ecossistema LangChain. Mantenha as credenciais fora do modelo, exija aprovação para determinadas ferramentas e defina um limite de gastos por cliente. [Comparação completa](/comparison/langgraph)
 
 ### Qual é o framework de agentes de IA mais seguro?
 

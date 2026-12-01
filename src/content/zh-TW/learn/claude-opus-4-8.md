@@ -126,7 +126,7 @@ model_preset: smartest
 ## 在OpenLegion上開始使用Claude Opus 4.8
 
 **在Smartest預設上執行Opus等級的模型。保險庫隔離、預算限制、生產就緒。**
-[開始構建](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai) | [查看平台](/learn/ai-agent-platform)
+[將 AI 代理嵌入自家產品](/platform) | [閱讀文件](https://docs.openlegion.ai) | [查看平台](/learn/ai-agent-platform)
 
 ---
 

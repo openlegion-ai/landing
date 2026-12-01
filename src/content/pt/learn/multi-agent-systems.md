@@ -99,7 +99,7 @@ A OpenLegion organiza o trabalho em metas → tarefas → agentes com um único 
 ## CTA
 
 **Coordenação multi-agente com garantias de segurança arquiteturais.**
-[Começar](https://app.openlegion.ai) | [Ler a documentação](https://docs.openlegion.ai) | [Ver a plataforma](/learn/ai-agent-platform)
+[Integrar agentes ao seu produto](/platform) | [Ler a documentação](https://docs.openlegion.ai) | [Ver a plataforma](/learn/ai-agent-platform)
 
 ---
 

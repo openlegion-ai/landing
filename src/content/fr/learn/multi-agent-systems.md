@@ -121,7 +121,7 @@ OpenLegion organise le travail en objectifs → tâches → agents avec un moteu
 ## Appel à l'action
 
 **Coordination multi-agent avec des garanties de sécurité architecturales.**
-[Démarrer](https://app.openlegion.ai) | [Lire la documentation](https://docs.openlegion.ai) | [Voir la plateforme](/learn/ai-agent-platform)
+[Intégrer des agents à votre produit](/platform) | [Lire la documentation](https://docs.openlegion.ai) | [Voir la plateforme](/learn/ai-agent-platform)
 
 ---
 

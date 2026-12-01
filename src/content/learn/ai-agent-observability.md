@@ -101,7 +101,7 @@ Agent observability is the new APM — and the AI ecosystem is repeating every m
 ## CTA
 
 **Production agents need production observability — built in, not bolted on.**
-[Get Started](https://app.openlegion.ai) | [Read the Docs](https://docs.openlegion.ai)
+[Embed agents in your product](/platform) | [Read the Docs](https://docs.openlegion.ai)
 
 ---
 

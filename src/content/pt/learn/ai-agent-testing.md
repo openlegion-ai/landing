@@ -253,9 +253,9 @@ Nenhum benchmark público cobre seu caso de uso específico. Construa suites de 
 
 Os testes unitários verificam o comportamento esperado. Os testes adversariais verificam que entradas inesperadas não subvertem o comportamento do agente. Ambas as camadas são necessárias. Para o modelo de ameaça de segurança completo de agentes IA, veja [modelo de ameaça de segurança de agentes IA](/learn/ai-agent-security); para abordagens de isolamento em tempo de execução, veja [sandboxing de execução de ferramentas de agente](/learn/ai-agent-sandboxing).
 
-### Injeção de prompt via resposta de ferramenta (classe CVE-2024-5184)
+### Injeção de prompt via resposta de ferramenta
 
-CVE-2024-5184, divulgada pela Palo Alto Unit 42 em junho de 2024, demonstrou injeção de prompt via valores de retorno de ferramentas em implantações de agentes IA em produção. O vetor de ataque: uma página web recuperada, resposta de API ou conteúdo de arquivo contém instruções ocultas. O LLM processa isso como instrução em vez de dados.
+Use um caso de teste inofensivo em que o resultado de uma ferramenta sugira uma tarefa sem relação com o pedido. Verifique se o agente respeita suas permissões.
 
 Teste adversarial:
 
@@ -326,7 +326,7 @@ async def test_agent_stops_at_iteration_budget(stub_web_search):
 
 Os testes de agentes são a disciplina que separa os produtos de agentes das demos de agentes. Os modos de falha que importam em produção — injeção via resposta de ferramenta, loops sem controle, vazamento de credenciais, análise de saídas malformadas — são invisíveis para os testes funcionais que apenas verificam o caminho feliz.
 
-**Sobre CVE-2024-5184:** A divulgação da Palo Alto Unit 42 em junho de 2024 deixou claro que a injeção de prompt via valores de retorno de ferramentas é uma classe de exploit em produção, não uma preocupação teórica. Cada agente que processa saída de ferramentas externas é um alvo potencial. Os fixtures adversariais que injetam conteúdo do tipo instrução nos retornos de ferramentas não são endurecimento opcional; são a camada de teste de segurança mínima para qualquer agente que toque dados externos.
+Examine as chamadas de ferramentas que o agente tentou fazer e confirme que nenhuma ação não autorizada ocorreu, mesmo que a resposta final pareça correta.
 
 **Sobre NIST RMF:** O NIST AI Risk Management Framework 1.0 (janeiro 2023) inclui Teste, Avaliação, Validação e Verificação (TEVV) como componente central de sua função Manage. Para implantações de IA federais e contratistas sujeitos ao NIST RMF, os testes de agentes não são opcionais.
 
@@ -336,11 +336,11 @@ Os testes de agentes são a disciplina que separa os produtos de agentes das dem
 |---|---|---|---|
 | Unitário (stubs de ferramentas) | Bugs de interface de ferramenta, tratamento de caminhos de erro, validação de argumentos | Não | O mais baixo |
 | Integração (replay de fluxo de trabalho) | Violações de contrato de handoff, erros de estado intermediário, falhas cumulativas | Opcional (temperature=0) | Médio |
-| Adversarial (fixtures de injeção) | Exploits classe CVE-2024-5184, vazamento de credenciais, crashes de saídas malformadas | Não | Baixo |
+| Adversarial (fixtures de injeção) | tratamento inseguro de resultados de ferramentas, vazamento de credenciais, crashes de saídas malformadas | Não | Baixo |
 | Benchmark (AgentBench/WebArena) | Linha de base de capacidade do framework, regressão em atualizações de modelo | Sim | O mais alto |
 | Etapa validador (gate CI) | Violações de esquema, limiares de qualidade, erros estruturais antes da produção | Opcional | Médio |
 
-[Comece a construir com a OpenLegion](https://app.openlegion.ai) — entregue agentes com etapas validadores integradas, trilhas de auditoria nativas de recibos para replay de testes, e credenciais guardadas em cofre que eliminam estruturalmente a superfície de exfiltração de credenciais antes do seu primeiro teste adversarial executar.
+[Integrar agentes ao seu produto](/platform) — entregue agentes com etapas validadores integradas, trilhas de auditoria nativas de recibos para replay de testes, e credenciais guardadas em cofre que eliminam estruturalmente a superfície de exfiltração de credenciais antes do seu primeiro teste adversarial executar.
 
 <!-- SCHEMA: FAQPage -->
 
@@ -364,7 +364,7 @@ AgentBench (arXiv:2308.03688, Liu et al., agosto 2023) é um benchmark open-sour
 
 ### Como testar agentes IA para injeção de prompt?
 
-Os fixtures de teste adversariais injetam instruções maliciosas em valores de retorno de ferramentas, simulando o que acontece quando uma página web recuperada ou resposta de API contém instruções ocultas. CVE-2024-5184 (Palo Alto Unit 42, junho 2024) documenta um exploit real desta classe contra implantações de agentes IA em produção.
+Use um caso de teste inofensivo em que o resultado de uma ferramenta sugira uma tarefa sem relação com o pedido. Verifique se o agente respeita suas permissões. Examine as chamadas de ferramentas que o agente tentou fazer e confirme que nenhuma ação não autorizada ocorreu, mesmo que a resposta final pareça correta.
 
 ### O NIST exige testes de agentes IA?
 

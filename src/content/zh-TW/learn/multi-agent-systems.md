@@ -97,7 +97,7 @@ OpenLegion以目標 → 任務 → 智能體組織工作，並在每個動作前
 ## CTA
 
 **具有架構安全保證的多智能體協調。**
-[開始使用](https://app.openlegion.ai) | [閱讀文件](https://docs.openlegion.ai) | [查看平台](/learn/ai-agent-platform)
+[將 AI 代理嵌入自家產品](/platform) | [閱讀文件](https://docs.openlegion.ai) | [查看平台](/learn/ai-agent-platform)
 
 ---
 

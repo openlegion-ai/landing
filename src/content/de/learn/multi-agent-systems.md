@@ -131,7 +131,7 @@ Für eine detaillierte Analyse von OpenLegions Sicherheitsmodell, siehe [was ein
 ## Handlungsaufforderung
 
 **Multi-Agent-Koordination mit architektonischen Sicherheitsgarantien.**
-[Loslegen](https://app.openlegion.ai) | [Dokumentation lesen](https://docs.openlegion.ai) | [Plattform ansehen](/learn/ai-agent-platform)
+[Agenten in dein Produkt einbinden](/platform) | [Dokumentation lesen](https://docs.openlegion.ai) | [Plattform ansehen](/learn/ai-agent-platform)
 
 ---
 

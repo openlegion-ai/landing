@@ -110,7 +110,7 @@ model_preset: smartest
 ## Начните работу с Claude Opus 4.8 на OpenLegion
 
 **Запускайте модели класса Opus на пресете Smartest. Изоляция хранилища, бюджетный лимит, готовность к продакшену.**
-[Начать разработку](https://app.openlegion.ai) | [Читать документацию](https://docs.openlegion.ai) | [Посмотреть платформу](/learn/ai-agent-platform)
+[Встроить агентов в свой продукт](/platform) | [Читать документацию](https://docs.openlegion.ai) | [Посмотреть платформу](/learn/ai-agent-platform)
 
 ---
 

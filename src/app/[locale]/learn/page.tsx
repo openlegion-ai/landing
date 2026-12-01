@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { getLearnEntries } from "@/lib/markdown";
+import { getArticleListing, getLearnEntries, linkLocaleFor } from "@/lib/markdown";
 import {
   JsonLd,
   buildBreadcrumbSchema,
@@ -11,23 +11,10 @@ import {
 import { Footer } from "@/components/footer";
 import { SUPPORTED_LOCALES } from "@/lib/constants";
 import { navPageAlternates, OG_LOCALE_MAP, SITE_URL } from "@/lib/seo";
-import { normalizeDate } from "@/lib/content-page-helpers";
+import { normalizeDate, ogImagePath } from "@/lib/content-page-helpers";
 
 const SLUG = "/learn";
 const BASE_URL = SITE_URL;
-
-// Use the newest learn entry's last_updated as the hub's dateModified — a
-// hub's freshness is bounded by its newest member. Normalized to YYYY-MM-DD
-// (Google's structured-data tools prefer the full form over YYYY-MM).
-function hubLastModified(): string {
-  const entries = getLearnEntries();
-  let newest = "";
-  for (const e of entries) {
-    const d = normalizeDate(e.frontmatter.last_updated);
-    if (d > newest) newest = d;
-  }
-  return newest || new Date().toISOString().slice(0, 10);
-}
 
 export function generateStaticParams() {
   return SUPPORTED_LOCALES.map((locale) => ({ locale }));
@@ -55,7 +42,7 @@ export async function generateMetadata({
       locale: OG_LOCALE_MAP[locale] || "en_US",
       images: [
         {
-          url: `/og/${locale}/learn.png`,
+          url: ogImagePath("/learn", locale),
           width: 1200,
           height: 630,
           alt: title,
@@ -67,7 +54,7 @@ export async function generateMetadata({
       site: "@openlegion",
       title: t("learnTwitterTitle"),
       description: t("learnTwitterDescription"),
-      images: [`/og/${locale}/learn.png`],
+      images: [ogImagePath("/learn", locale)],
     },
     robots: {
       index: true,
@@ -84,26 +71,26 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const tCommon = await getTranslations("contentPage");
   const tMeta = await getTranslations("metadata");
-  const entries = getLearnEntries();
-
+  const entries = getLearnEntries().map((entry) => {
+    const lang = linkLocaleFor(entry.slug, locale);
+    return { slug: entry.slug, lang, ...getArticleListing(entry, lang) };
+  });
+  const languages = new Intl.DisplayNames([locale], { type: "language" });
+  const groups = [...new Set([locale, "en"])]
+    .map((lang) => ({ lang, articles: entries.filter((entry) => entry.lang === lang) }))
+    .filter((group) => group.articles.length > 0);
+  const CardTitle = groups.length > 1 ? "h3" : "h2";
   const title = tMeta("learnTitle");
   const description = tMeta("learnDescription");
-
-  const itemListItems = entries.map((entry, i) => {
-    const hasTranslation =
-      locale === "en" || entry.availableLocales.includes(locale);
-    const urlLocale = hasTranslation ? locale : "en";
-    return {
-      name: entry.frontmatter.title,
-      url: `${BASE_URL}/${urlLocale}${entry.slug}`,
-      position: i + 1,
-    };
-  });
-
-  // /learn is a Next.js page driven by next-intl messages — translated for
-  // every supported locale via `navPageAlternates`. The effective locale is
-  // therefore always the current locale (no English fallback case).
-  const lastUpdated = hubLastModified();
+  const itemListItems = groups.flatMap((group) => group.articles).map((entry, index) => ({
+    name: entry.title,
+    url: `${BASE_URL}/${entry.lang}${entry.slug}`,
+    position: index + 1,
+  }));
+  const lastUpdated = entries.reduce((newest, entry) => {
+    const date = normalizeDate(entry.last_updated);
+    return date > newest ? date : newest;
+  }, "");
   const breadcrumbLabels = {
     home: tCommon("breadcrumbHome"),
     learn: tCommon("breadcrumbLearn"),
@@ -114,7 +101,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <JsonLd
         data={[
           buildBreadcrumbSchema(title, SLUG, locale, breadcrumbLabels),
-          buildCollectionPageSchema(title, description, lastUpdated, SLUG, undefined, locale),
+          buildCollectionPageSchema(title, description, lastUpdated, SLUG, undefined, locale, ["#learn-intro"]),
           buildItemListSchema(itemListItems, SLUG, locale),
         ]}
       />
@@ -129,26 +116,30 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
             {tCommon("breadcrumbLearn")}
           </h1>
-          <p className="mt-3 max-w-2xl text-muted">{description}</p>
+          <p id="learn-intro" className="mt-3 max-w-2xl text-muted">{description}</p>
         </header>
 
-        <ul className="mt-10 grid gap-4 md:grid-cols-2">
-          {entries.map((entry) => (
-            <li key={entry.slug}>
-              <Link
-                href={entry.slug}
-                className="block rounded-lg border border-border/60 bg-card/50 p-5 transition-colors hover:border-accent/60 hover:bg-card"
-              >
-                <h2 className="text-lg font-semibold text-foreground">
-                  {entry.frontmatter.title}
-                </h2>
-                <p className="mt-2 text-sm text-muted">
-                  {entry.frontmatter.description}
-                </p>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {groups.map(({ lang, articles }) => (
+          <div key={lang} className="mt-10">
+            {groups.length > 1 && <h2 className="t-h3 mb-4">{languages.of(lang)}</h2>}
+            <ul className="grid gap-x-8 md:grid-cols-2">
+              {articles.map((entry) => (
+                <li key={entry.slug} className="min-w-0 border-t border-[var(--line-2)]">
+                  <Link href={entry.slug} locale={lang} hrefLang={lang}
+                    className="group block py-5 text-[var(--fg)]">
+                    <CardTitle lang={lang} dir="auto"
+                      className="text-lg font-semibold leading-snug group-hover:text-[var(--blue-ink)]">
+                      {entry.title}
+                    </CardTitle>
+                    <p lang={lang} dir="auto" className="mt-2 text-sm leading-relaxed text-muted">
+                      {entry.description}
+                    </p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </main>
       <Footer />
     </>

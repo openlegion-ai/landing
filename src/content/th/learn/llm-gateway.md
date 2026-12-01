@@ -147,7 +147,7 @@ OTLP record ต่อคำขอคือขั้นต่ำสำหรั�
 ## เริ่มต้น
 
 **ปรับใช้ทีม multi-agent inference ด้วย mTLS workload identity, การบังคับใช้โควตา sliding window และ OTLP expense telemetry ต่อคำขอ**
-[เริ่มต้นบน OpenLegion](https://app.openlegion.ai) | [อ่านเอกสาร](https://docs.openlegion.ai) | [เปรียบเทียบ LiteLLM กับ OpenLegion](/comparison/litellm)
+[ฝังเอเจนต์ในแอปของคุณ](/platform) | [อ่านเอกสาร](https://docs.openlegion.ai) | [เปรียบเทียบ LiteLLM กับ OpenLegion](/comparison/litellm)
 
 ---
 

@@ -88,7 +88,7 @@ MCP 是自 OpenAPI 以来最重要的智能体生态标准——它把原本是 
 ## CTA
 
 **部署内置生产级控制的智能体。**
-[立即开始](https://app.openlegion.ai) | [阅读文档](https://docs.openlegion.ai)
+[将智能体嵌入你的产品](/platform) | [阅读文档](https://docs.openlegion.ai)
 
 ---
 
