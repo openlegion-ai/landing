@@ -5,7 +5,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import { GITHUB_URL, DISCORD_URL, TWITTER_URL, RTL_LOCALES, SUPPORTED_LOCALES } from "@/lib/constants";
+import { GITHUB_URL, V1_LICENSE_URL, DISCORD_URL, TWITTER_URL, RTL_LOCALES, SUPPORTED_LOCALES } from "@/lib/constants";
 import { ogImagePath } from "@/lib/content-page-helpers";
 import { OG_LOCALE_MAP, SITE_URL, navPageAlternates } from "@/lib/seo";
 import { Navbar } from "@/components/navbar";
@@ -202,7 +202,7 @@ export default async function LocaleLayout({
         codeRepository: GITHUB_URL,
         programmingLanguage: "Python",
         runtimePlatform: "Docker",
-        license: `${GITHUB_URL}/blob/main/LICENSE`,
+        license: V1_LICENSE_URL,
         codeSampleType: "full",
         author: { "@id": ORG_ID },
       },

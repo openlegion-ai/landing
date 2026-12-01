@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { PageLink } from "@/components/site/page-link";
 import { useTranslations, useLocale } from "next-intl";
-import { API_REFERENCE_URL, QUICKSTART_URL, DEMO_URL, DISCORD_URL, V1_DOCS_URL, GITHUB_URL, TWITTER_URL } from "@/lib/constants";
+import { API_REFERENCE_URL, QUICKSTART_URL, DEMO_URL, DISCORD_URL, V1_DOCS_URL, GITHUB_URL, V1_LICENSE_URL, TWITTER_URL } from "@/lib/constants";
 import { linkLocaleFor } from "@/lib/markdown";
 import { PreferredSourceButton } from "@/components/preferred-source-button";
 import { CookieSettingsButton } from "@/components/consent-manager";
@@ -58,7 +58,7 @@ export function Footer() {
         { href: DEMO_URL, label: s("contactLinks.call"), external: true },
       ],
     },
-    translatedColumn(5, ["/terms", "/privacy", `${GITHUB_URL}/blob/main/LICENSE`]),
+    translatedColumn(5, ["/terms", "/privacy", V1_LICENSE_URL]),
   ];
 
   const linkCls = "inline-block py-1 text-[0.875rem] text-[var(--fg-2)] transition-colors hover:text-[var(--fg)]";

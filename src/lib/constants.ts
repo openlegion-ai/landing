@@ -47,6 +47,7 @@ export const API_REFERENCE_URL = "https://platform.openlegion.ai/docs/api";
 // charged) and existing customers can still manage their account.
 export const WAITLIST_URL = "https://app.openlegion.ai/signin";
 export const GITHUB_URL = "https://github.com/openlegion-ai/openlegion";
+export const V1_LICENSE_URL = "https://raw.githubusercontent.com/openlegion-ai/openlegion/main/LICENSE";
 export const V1_DOCS_URL = "https://docs.openlegion.ai/previous-system";
 export const DISCORD_URL = "https://discord.gg/mXNkjpDvvr";
 export const TWITTER_URL = "https://x.com/openlegion";
