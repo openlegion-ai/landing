@@ -20,7 +20,7 @@ OpenLegion App gives an invited user a workspace with one Assistant. With an act
 
 - Builders can read the public quickstart and API reference, inspect the published SDK and CLI, and request partner access. Running the quickstart requires a hosted test project. An organization owner or admin can request live access once the test integration passes the launch checks. [Developer quickstart](https://platform.openlegion.ai/docs/quickstart) · [API reference](https://platform.openlegion.ai/docs/api) · [Go-live requirements](https://docs.openlegion.ai/platform/usage-and-launch)
 - Per-customer workspaces, credit caps, signed tool requests and action receipts explain what the Platform does for a partner. Show the actual tool declaration to explain approval behavior. The configuration determines which actions require approval.
-- Visitors can explore the App walkthrough without an account. It shows a delivered research file, a weekly schedule and an email held for approval. Invited users can sign in with their invited address. Other visitors can book a demo. [App walkthrough](https://www.openlegion.ai/en/app) · [App sign-in](https://openlegion-app.vercel.app/sign-in) · [Book a demo](https://calendly.com/admin-openlegion/30min)
+- Visitors can explore the App walkthrough without an account. It shows a delivered research file, a weekly schedule and an email held for approval. Invited users can sign in with their invited address. Other visitors can book a demo. [App walkthrough](https://www.openlegion.ai/en/app) · [App sign-in](https://app.openlegion.ai/sign-in) · [Book a demo](https://calendly.com/admin-openlegion/30min)
 - Partner pricing is shared directly. Use the current product access terms and avoid publishing planning figures or retired subscription prices.
 
 ## Operating Context
@@ -31,7 +31,7 @@ Offer a useful first click to each audience on desktop and mobile. The public qu
 
 - Ship localized product copy in en, de, es, fr, pt, ru, hi, th, ja, ko, zh, zh-TW and ar. Arabic uses RTL. Technical identifiers and filenames retain their writing direction.
 - Preserve existing URLs, article slugs, titles, H1s, target keywords, canonical URLs, hreflang and entity identifiers. Keep earning guides linked. Assess material changes to ranking articles against production and preserve the surrounding editorial material when correcting obsolete claims.
-- The Platform and App have distinct sign-ins. Send existing developers to the console and prospective partners to the Platform waitlist. Offer an App invitation form only when the destination can accept and acknowledge a request. [Platform sign-in](https://platform.openlegion.ai/sign-in?for=developers) · [Platform waitlist](https://app.openlegion.ai/signin)
+- The Platform and App have distinct sign-ins. Send existing developers to the console and prospective partners to the Platform waitlist. Offer an App invitation form only when the destination can accept and acknowledge a request. [Platform sign-in](https://platform.openlegion.ai/sign-in?for=developers) · [Platform access request](https://app.openlegion.ai/sign-in?for=platform)
 - Stack: Next.js App Router, Tailwind, next-intl and authored Markdown.
 
 ## Brand Commitments

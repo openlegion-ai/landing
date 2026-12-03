@@ -3,7 +3,7 @@ title: "AI 에이전트 평가: 벤치마크, 메트릭, 테스트"
 description: "AI 에이전트 평가는 에이전트가 작업을 안정적으로 완료하고, 도구를 안전하게 사용하며, 비용 예산 내에 머무는지 측정합니다. 벤치마크, LLM-as-judge, 추적 분석을 활용합니다."
 slug: /learn/ai-agent-evaluation
 primary_keyword: "ai agent evaluation"
-last_updated: "2026-06-04"
+last_updated: "2026-12"
 date_published: "2026-06"
 page_type: learn
 schema_types:
@@ -44,7 +44,7 @@ MMLU는 사실적 회상을 테스트합니다. HumanEval은 고립된 함수 �
 
 **OWASP LLM08:2025(과도한 에이전시)**는 에이전트 동작에 대한 불충분한 테스트를 에이전트 시스템에서 의도하지 않은 부작용의 근본 원인으로 식별합니다.
 
-**openai/evals(GitHub 18,604스타, MIT 준수)**는 가장 큰 오픈소스 LLM 평가 레지스트리입니다. 모델 수준 평가를 다루며, 에이전트 수준 궤적 점수는 다루지 않습니다.
+**openai/evals(GitHub 19,828스타, MIT 준수)**는 가장 큰 오픈소스 LLM 평가 레지스트리입니다. 모델 수준 평가를 다루며, 에이전트 수준 궤적 점수는 다루지 않습니다.
 
 **LLM-as-judge**(MT-Bench 2023에서 대중화)는 판사 모델과 주제 모델이 동일한 기본 가중치를 공유할 때 최대 20%의 긍정성 편향을 도입합니다. 신뢰할 수 있는 평가 결과를 위해 다른 모델 패밀리를 판사로 사용하세요.
 
@@ -62,21 +62,21 @@ MMLU는 사실적 회상을 테스트합니다. HumanEval은 고립된 함수 �
 
 ## AI 에이전트를 위한 벤치마크 스위트
 
-### openai/evals: 모델 수준 기준선(18,604스타)
+### openai/evals: 모델 수준 기준선(19,828스타)
 
-openai/evals(GitHub 18,604스타, MIT 준수)는 LLM 평가를 위한 가장 큰 오픈 벤치마크 레지스트리입니다. 모델 품질 기준선으로 유용하지만, 다단계 도구 사용이나 에이전트 작업 완료는 테스트하지 않습니다.
+openai/evals(GitHub 19,828스타, MIT 준수)는 LLM 평가를 위한 가장 큰 오픈 벤치마크 레지스트리입니다. 모델 품질 기준선으로 유용하지만, 다단계 도구 사용이나 에이전트 작업 완료는 테스트하지 않습니다.
 
-### trycua/cua: 컴퓨터 사용 에이전트 벤치마크(17,633스타)
+### trycua/cua: 컴퓨터 사용 에이전트 벤치마크(33,998스타)
 
-trycua/cua(GitHub 17,633스타, MIT)는 macOS, Linux, Windows 데스크톱을 제어하는 컴퓨터 사용 에이전트를 평가하기 위한 샌드박스 환경을 제공합니다.
+trycua/cua(GitHub 33,998스타, MIT)는 macOS, Linux, Windows 데스크톱을 제어하는 컴퓨터 사용 에이전트를 평가하기 위한 샌드박스 환경을 제공합니다.
 
-### microsoft/promptflow: LLM 앱 품질 평가 노드(11,142스타)
+### microsoft/promptflow: LLM 앱 품질 평가 노드(11,280스타)
 
-microsoft/promptflow(GitHub 11,142스타, MIT)는 LLM 애플리케이션 출력을 채점하기 위한 내장 평가 노드를 포함합니다. 근거성, 관련성, 유창성을 평가합니다.
+microsoft/promptflow(GitHub 11,280스타, MIT)는 LLM 애플리케이션 출력을 채점하기 위한 내장 평가 노드를 포함합니다. 근거성, 관련성, 유창성을 평가합니다.
 
-### IBM/AssetOpsBench: 460개 이상의 산업 시나리오 MCP 평가(1,704스타)
+### IBM/AssetOpsBench: 460개 이상의 산업 시나리오 MCP 평가(2,558스타)
 
-IBM/AssetOpsBench(GitHub 1,704스타, Apache-2.0)는 Model Context Protocol에서 작동하는 에이전트를 위한 460개 이상의 산업 시나리오 평가 케이스를 제공합니다.
+IBM/AssetOpsBench(GitHub 2,558스타, Apache-2.0)는 Model Context Protocol에서 작동하는 에이전트를 위한 460개 이상의 산업 시나리오 평가 케이스를 제공합니다.
 
 ## 평가 방법
 
@@ -118,11 +118,11 @@ LLM-as-judge는 언어 모델을 사용하여 에이전트 출력을 루브릭�
 |---|---|---|---|---|
 | **평가 범위** | 단일 턴 LLM | 컴퓨터 사용 데스크톱 | LLM 앱 품질 | 멀티 역할 MCP 에이전트 |
 | **채점 방법** | 정확 일치, LLM 판사 | 환경 실행 | LLM 판사 노드 | 프로그래매틱 + LLM 판사 |
-| **에이전트 궤적 지원** | 없음 | 있음(전체 데스크톱 세션) | 부분(플로우 수준) | 있음(4역할 워크플로우) |
+| **에이전트 궤적 지원** | 없음 | 있음(전체 데스크톱 세션) | 부분(플로우 수준) | 있음(5에이전트 워크플로우) |
 | **보안 테스트** | 없음 | 없음 | 없음 | 부분 |
 | **CI 통합** | CLI 사용 | SDK 사용 | PromptFlow에 네이티브 | 수동 |
 | **라이선스** | MIT 준수 | MIT | MIT | Apache-2.0 |
-| **GitHub 스타** | 18,604 | 17,633 | 11,142 | 1,704 |
+| **GitHub 스타** | 19,828 | 33,998 | 11,280 | 2,558 |
 
 <!-- SCHEMA: FAQPage -->
 ## 자주 묻는 질문
@@ -133,7 +133,7 @@ AI 에이전트 평가는 에이전트가 다단계 작업을 올바르게 완�
 
 ### AI 에이전트 평가에는 어떤 벤치마크가 사용되나요?
 
-일반적인 프레임워크에는 openai/evals(GitHub 18,604스타, 모델 수준), trycua/cua(GitHub 17,633스타, MIT, 컴퓨터 사용 데스크톱 작업), microsoft/promptflow eval 노드(GitHub 11,142스타, MIT, LLM 앱 품질), IBM/AssetOpsBench(GitHub 1,704스타, Apache-2.0, 460개 이상의 산업 MCP 시나리오)가 있습니다.
+일반적인 프레임워크에는 openai/evals(GitHub 19,828스타, 모델 수준), trycua/cua(GitHub 33,998스타, MIT, 컴퓨터 사용 데스크톱 작업), microsoft/promptflow eval 노드(GitHub 11,280스타, MIT, LLM 앱 품질), IBM/AssetOpsBench(GitHub 2,558스타, Apache-2.0, 460개 이상의 산업 MCP 시나리오)가 있습니다.
 
 ### LLM-as-judge 평가란 무엇이며 어떤 위험이 있나요?
 
@@ -153,10 +153,10 @@ Pass@k는 k번의 독립적인 에이전트 실행 중 적어도 하나가 작�
 
 ### OpenLegion은 에이전트 평가를 어떻게 지원하나요?
 
-OpenLegion은 모든 도구 호출을 영수증으로 기록하며, 이 구조화된 추적은 평가 하네스에 대해 재생할 수 있습니다. 자격 증명 볼트는 평가 실행이 격리된 자격 증명을 사용하도록 보장합니다. 예약된 평가 에이전트는 정해진 일정에 따라 회귀 스위트를 실행할 수 있습니다.
+OpenLegion Platform은 평가 하네스에 채점기가 아니라 원재료를 제공합니다. 각 행동은 요청된 도구, 그 입력, 정책 결정, 결과를 기록하고, `run.completed` 같은 서명된 웹훅이 실행이 끝나면 서버에 알려 줍니다. 테스트 모드는 라이브와 분리되어 있으므로, 평가 실행은 고객의 것 대신 테스트 워크스페이스와 테스트 키를 사용할 수 있습니다. 실행당 크레딧 예산은 초과 지출하는 실행을 `run_budget_exhausted`로 중단시키므로, 작업당 비용 한도를 실패할 수 있는 테스트로 바꿀 수 있습니다.
 
 ## 안전한 플랫폼에서 에이전트 평가하기
 
 신뢰할 수 있는 에이전트에는 전체 실행 궤적을 테스트하는 평가 인프라가 필요합니다. 누적 오류 문제는 현실입니다. 단계별 신뢰성율 90%는 5단계 에이전트가 41%의 실행에서 실패한다는 것을 의미합니다.
 
-[OpenLegion에서 평가된 에이전트 구축 시작하기](https://openlegion.ai)
+[OpenLegion Platform 빠른 시작 가이드 읽기 →](https://platform.openlegion.ai/docs/quickstart)
