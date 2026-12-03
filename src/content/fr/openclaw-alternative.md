@@ -1,89 +1,123 @@
 ---
-title: Alternative à OpenClaw — OpenLegion
+title: "Alternatives à OpenClaw (2026) : auto-hébergées et hébergées"
 description: >-
-  Vous cherchez une alternative à OpenClaw ? OpenLegion offre des exécutions de
-  tâches en bac à sable, des identifiants en coffre-fort, des budgets par agent
-  et une coordination par objectifs et tâches (objectifs → tâches → agents).
+  Alternatives à OpenClaw en trois groupes : agents open source (Hermes Agent, nanobot, NanoClaw, ZeroClaw, PicoClaw), hébergeurs gérés et agents hébergés.
 slug: /openclaw-alternative
-primary_keyword: alternative à openclaw
+primary_keyword: alternatives à openclaw
 secondary_keywords:
-  - openclaw replacement
-  - openclaw security issues
-  - openclaw vs openlegion
-  - best openclaw alternative 2026
-  - secure openclaw alternative
+  - alternative à openclaw
+  - alternatives open source à openclaw
+  - alternative auto-hébergée à openclaw
+  - openclaw hébergé
+  - openclaw vs hermes agent
+  - openclaw vs nanobot
+  - openclaw vs nanoclaw
+  - hébergement openclaw géré
 date_published: 2026-03
-last_updated: 2026-03
+last_updated: 2026-12
 schema_types:
   - FAQPage
 related:
   - /comparison/openclaw
-  - /comparison/langgraph-vs-openlegion
-  - /learn/ai-agent-frameworks
-  - /learn/ai-agent-security
+  - /comparison/nanobot
+  - /comparison/nanoclaw
+  - /comparison/zeroclaw
+  - /comparison/picoclaw
+  - /comparison/manus-ai
 ---
 
-# Alternative à OpenClaw : agents IA sécurisés avec OpenLegion
+# Alternatives à OpenClaw : agents open source, hébergeurs gérés et agents hébergés
 
-Si vous recherchez une **alternative à OpenClaw**, vous avez probablement rencontré l'un de ces points de friction : l'exigence du socket Docker accorde un accès hôte trop large pour votre posture de sécurité, vous avez besoin d'une isolation des identifiants qui va au-delà du masquage de secrets en-processus, vous voulez des contrôles de coûts par agent pour prévenir les dépenses incontrôlées, ou vous avez besoin d'une orchestration de flotte multi-agent plutôt que d'un seul agent de codage.
-
-OpenLegion est un [framework d'agents IA](/learn/ai-agent-platform) hébergé conçu pour les équipes nécessitant une sécurité et une gouvernance de niveau production. Connectez-vous avec un compte Google invité — il n'y a rien à installer. Les modèles sont choisis par préréglage : Smartest, Smart ou Normal.
+Les alternatives à OpenClaw se répartissent en trois groupes : des agents open source que vous faites tourner vous-même, comme Hermes Agent et nanobot ; des entreprises qui hébergent l'original pour vous ; et des agents hébergés auxquels il suffit de vous connecter. Cette page en présente huit, chacune vérifiée le 4 décembre 2026, avec une phrase honnête sur le profil auquel elle convient. Pour une comparaison ligne par ligne avec OpenLegion App, consultez notre [page comparative](/comparison/openclaw).
 
 <!-- SCHEMA: DefinitionBlock -->
 
-> **Pourquoi chercher une alternative à OpenClaw ?**
-> Les équipes cherchent des alternatives à OpenClaw lorsqu'elles ont besoin de défauts de sécurité plus stricts (une exécution en bac à sable pour chaque tâche, sans rien sur une machine à vous), d'une gestion des identifiants où les agents ne voient jamais les clés API brutes, d'application des budgets par agent, ou d'un modèle de coordination par objectifs et tâches structuré pour des opérations multi-agents auditables.
+> **Qu'est-ce qui compte comme alternative à OpenClaw ?**
+> OpenClaw est un assistant IA personnel gratuit, sous licence MIT, que vous faites tourner sur votre propre ordinateur ou serveur et auquel vous parlez depuis des messageries comme WhatsApp et Telegram. Il compte environ 396 000 étoiles GitHub. Une alternative, c'est tout ce qui fait le même travail : un agent qui se souvient de vous, utilise des outils, s'exécute selon une planification et agit pour vous. Certaines sont des projets open source plus modestes, d'autres des services d'hébergement, d'autres encore des produits auxquels il suffit de se connecter.
 
-## En bref
+## Pourquoi chercher ailleurs
 
-- **Exécutions de tâches en bac à sable** — Chaque tâche s'exécute à la demande dans son propre bac à sable. Aucun accès réseau par défaut, et rien qui continue de tourner ensuite.
-- **Identifiants conservés en coffre-fort** — Les identifiants vivent dans un coffre-fort et le modèle ne détient jamais qu'une référence. Les agents ne voient jamais les clés brutes ; l'identifiant est injecté hors du modèle.
-- **Contrôles de budget par agent** — Chaque agent porte son propre budget en crédits avec coupure stricte. Pas de factures-surprises.
-- **Coordination par objectifs et tâches** — Objectifs → tâches → agents, avec un assistant qui crée les coéquipiers dont il a besoin et leur délègue.
-- **Chat web dans l’App** — Les personnes invitées peuvent confier une tâche à l’assistant et consulter les fichiers dans le chat.
-- **Rien à exploiter** — Une application web hébergée. Pas de Redis, pas de Kubernetes, aucun serveur à vous.
+**C'est beaucoup de code auquel faire confiance.** OpenClaw exécute des commandes shell et détient l'accès à vos comptes. L'auteur de NanoClaw explique avoir lancé un projet plus petit parce qu'OpenClaw « compte près d'un demi-million de lignes de code, 53 fichiers de configuration et plus de 70 dépendances » ([README de NanoClaw](https://github.com/nanocoai/nanoclaw)).
 
-## Comparaison rapide
+**Son historique de sécurité.** Une faille d'exécution de code à distance en un clic a été corrigée dans la version 2026.1.29 ([avis GHSA-g8p2-7wf7-98mq](https://github.com/openclaw/openclaw/security/advisories/GHSA-g8p2-7wf7-98mq), 31 janvier 2026), et des chercheurs ont signalé des instances exposées et des skills malveillants. Notre [comparaison avec OpenClaw](/comparison/openclaw) détaille cet historique et ses sources.
 
-| Capacité | OpenClaw | OpenLegion |
-|---|---|---|
-| **Isolation d'agent** | Niveau processus | Exécution en bac à sable par tâche, aucun réseau par défaut, rien sur votre hôte |
-| **Gestion des identifiants** | Registre de secrets — secrets accessibles au processus de l'agent | Coffre-fort d'identifiants — les agents ne voient jamais les clés brutes |
-| **Contrôles de coûts** | Aucun | Budgets en crédits par agent avec coupure stricte |
-| **Coordination** | Event-sourced, basé SDK | Objectifs → tâches → agents, avec un assistant qui délègue |
-| **Multi-agent** | Mono-agent principal, SDK supporte le multi | Équipes natives avec un registre partagé d'objectifs et de tâches, réveils sur événement et délégation structurée |
-| **Canaux de déploiement** | GUI web, CLI | Chat web, Telegram, webhooks, Slack, e-mail entrant |
-| **Dépendances** | Python, Docker (+ écosystème) | Aucune — une application web hébergée, rien à installer |
-| **Support LLM** | Compatible LiteLLM | Préréglages Smartest, Smart et Normal |
-| **Communauté** | 200K+ étoiles GitHub | Nouveau projet, petite équipe |
-| **Idéal pour** | Développement logiciel piloté par IA | Opérations d'équipe multi-agents sécurisées |
+**Le matériel.** Certains veulent un agent qui tienne sur une petite carte ou un vieil ordinateur portable.
 
-Pour une analyse plus approfondie des différences architecturales, consultez notre [comparaison complète OpenLegion vs OpenClaw](/comparison/openclaw).
+**Ne pas vouloir gérer de serveur du tout.** Mises à jour, disponibilité, sauvegardes, maintien hors de l'Internet public : avec n'importe quel agent auto-hébergé, tout cela vous revient.
 
-## Pourquoi les équipes changent
+## Huit options en un coup d'œil
 
-**Les équipes de sécurité** signalent l'exigence du socket Docker. Monter `/var/run/docker.sock` dans le conteneur de l'agent équivaut effectivement à un accès root à l'hôte. OpenLegion s'exécute dans la plateforme hébergée et ne touche jamais votre machine — aucun socket à monter, aucun hôte à vous à atteindre.
+Étoiles GitHub et licences relevées le 4 décembre 2026.
 
-**Les équipes traitant des identifiants de production** ont besoin de plus qu'un masquage de secrets. Le registre de secrets d'OpenClaw masque les secrets en sortie, mais ceux-ci existent toujours dans la mémoire du processus de l'agent. Le coffre-fort d'identifiants d'OpenLegion garde les secrets entièrement hors du modèle — l'agent envoie une requête par référence, la plateforme injecte l'identifiant et l'agent reçoit le résultat. Même un agent totalement compromis ne peut pas extraire les identifiants.
+| Option | Groupe | Licence | Tourne sur | Coût |
+|---|---|---|---|---|
+| **Hermes Agent** | Open source, auto-hébergé (ou cloud de Nous) | MIT | Votre ordinateur, un VPS ou du serverless ; Hermes Cloud sur Nous Portal | Gratuit ; Nous Portal Plus à 20 $ par mois inclut un agent cloud |
+| **nanobot** | Open source, auto-hébergé | MIT | Votre portable ou un petit VPS | Gratuit, plus votre modèle |
+| **NanoClaw** | Open source, auto-hébergé | MIT | Votre machine, un conteneur par agent | Gratuit, plus votre modèle |
+| **ZeroClaw** | Open source, auto-hébergé | Apache 2.0 | Un seul binaire Rust, tout système d'exploitation | Gratuit, plus votre modèle |
+| **PicoClaw** | Open source, auto-hébergé | MIT | Petites cartes et vieux matériel | Gratuit, plus votre modèle |
+| **OpenClaw géré** | OpenClaw exploité par un hébergeur | MIT (OpenClaw) | Les serveurs de l'hébergeur | Hostinger à partir de 4,99 $ par mois sur un engagement de 24 mois ; Agent 37 à la minute |
+| **Manus** | Agent hébergé | Propriétaire | Les serveurs de Manus | Forfait gratuit avec crédits limités ; forfaits payants Pro et Team |
+| **OpenLegion App** | Équipe d'IA hébergée | Propriétaire | Les serveurs d'OpenLegion | Plus 20 $ par mois, Pro 50 $ ; sur invitation |
 
-**Les équipes brûlant du budget sur des boucles d'agents** ont besoin de limites strictes. Sans contrôles de coûts intégrés, une boucle récursive ou un agent mal configuré peut consommer des centaines de dollars avant intervention manuelle. Les contrôles de budget par agent d'OpenLegion appliquent les limites à la [couche d'orchestration](/learn/ai-agent-orchestration) avec coupure automatique.
+## Auto-hébergées : Hermes Agent, nanobot, NanoClaw, ZeroClaw et PicoClaw
 
-Les personnes invitées peuvent confier une tâche à l’assistant et consulter les fichiers dans le chat.
+### Hermes Agent : le plus gros projet dans le style d'OpenClaw, après OpenClaw
 
-## Démarrer
+Développé par Nous Research, sous licence MIT, environ 268 000 étoiles. Il rédige des skills réutilisables à partir de son propre travail passé (« les skills s'améliorent à l'usage »), tourne sous Linux, macOS, Windows ou sur un VPS à 5 $, communique via Telegram, Discord, Slack, WhatsApp, Signal ou e-mail, et fonctionne avec « le modèle de votre choix » ([GitHub](https://github.com/NousResearch/hermes-agent)). Si vous ne voulez pas de serveur, le forfait Plus à 20 $ de Nous Portal inclut l'usage de Hermes dans des limites quotidiennes, hebdomadaires et mensuelles, ainsi qu'« un agent cloud avec jusqu'à 4 Go de RAM et 25 Go de disque » ([portal.nousresearch.com](https://portal.nousresearch.com/)). Choisissez-le si vous voulez la portée d'OpenClaw avec un agent qui apprend.
 
-```text
-1. Ouvrez l'application et connectez-vous avec un compte Google invité.
-2. Indiquez à l’assistant ce dont vous avez besoin.
-3. Consultez le fichier qu’il vous remet dans le chat.
-```
+### nanobot : un petit agent Python avec une interface web
 
-Les personnes invitées peuvent confier une tâche à l’assistant et consulter les fichiers dans le chat.
+Développé par HKUDS, sous licence MIT, environ 50 500 étoiles. Un « agent IA personnel léger, open source et auto-hébergé, écrit en Python », avec un espace de travail dans le navigateur et une interface en terminal, plus de 15 messageries, la prise en charge de MCP, des tâches planifiées et des modèles cloud ou locaux via Ollama, vLLM ou LM Studio ([GitHub](https://github.com/HKUDS/nanobot)). Choisissez-le si vous voulez un outil que vous pouvez lire de bout en bout. Voir [nanobot vs OpenLegion](/comparison/nanobot).
+
+### NanoClaw : chaque agent dans son propre conteneur
+
+Sous licence MIT, environ 31 200 étoiles. Un seul processus hôte, et chaque agent dans son propre conteneur Linux, « avec une isolation du système de fichiers, et pas simplement derrière des contrôles d'autorisation ». Il s'appuie sur l'environnement d'agent de code de votre choix (Claude Code par défaut, ou Codex, Cursor ou OpenCode) et communique via Slack, WhatsApp, Telegram et Discord ([GitHub](https://github.com/nanocoai/nanoclaw)). Choisissez-le si l'isolation sur votre propre machine est la priorité. Voir [NanoClaw vs OpenLegion](/comparison/nanoclaw).
+
+### ZeroClaw : un seul binaire Rust
+
+Apache 2.0, environ 33 700 étoiles. « Un seul binaire Rust que vous configurez et lancez », avec une vingtaine de fournisseurs de modèles dont Ollama, plus de 30 canaux et des outils pour le shell, un navigateur et HTTP ([GitHub](https://github.com/zeroclaw-labs/zeroclaw)). Choisissez-le pour une installation légère et rapide sur n'importe quel système d'exploitation. Voir [ZeroClaw vs OpenLegion](/comparison/zeroclaw).
+
+### PicoClaw : pour du matériel à 10 $
+
+Développé par Sipeed, sous licence MIT, environ 30 200 étoiles. Écrit en Go, il vise du « matériel à 10 $ » doté de très peu de mémoire. Son README avertit qu'il « est en développement rapide, à un stade précoce » et demande de ne pas le déployer en production avant la v1.0 ([GitHub](https://github.com/sipeed/picoclaw)). Choisissez-le pour une carte de bricolage, pas encore pour vos comptes professionnels. Voir [PicoClaw vs OpenLegion](/comparison/picoclaw).
+
+IronClaw, de NEAR AI (Apache 2.0, environ 12 700 étoiles), est une autre option auto-hébergée, conçue autour de la confidentialité et de la sécurité ([GitHub](https://github.com/nearai/ironclaw)).
+
+## Hébergement géré : Hostinger et Agent 37
+
+Il n'existe pas d'OpenClaw hébergé officiel. Des tiers le vendent :
+
+- **Hostinger** propose une offre OpenClaw gérée, installable en un clic, à partir de 4,99 $ par mois sur un engagement de 24 mois payé d'avance (119,76 $), renouvelée à 9,99 $ par mois ([hostinger.com/openclaw](https://www.hostinger.com/openclaw)).
+- **Agent 37** fait tourner OpenClaw, Hermes et d'autres agents dans des bacs à sable facturés à la minute. Les nouveaux comptes reçoivent 5 $ de crédit, et un bac à sable de 2 vCPU et 4 Go qui tourne tout le mois coûte 4,76 $ ([agent37.com](https://www.agent37.com/)).
+
+Vous choisissez toujours le modèle, que vous payez généralement, et vous configurez toujours les approbations et le bac à sable d'OpenClaw. Ce que l'hébergeur corrige pour vous dépend de l'hébergeur. C'est la façon la moins chère de garder OpenClaw lui-même sans posséder de serveur.
+
+## Agents hébergés : Manus et OpenLegion App
+
+### Manus : un agent généraliste dans le navigateur
+
+Manus exécute les tâches sur ses propres serveurs. Il propose un forfait gratuit avec des « crédits mensuels limités » et des forfaits payants Pro et Team ([forfaits Manus](https://manus.im/docs/introduction/plans)). Choisissez-le si vous voulez un agent hébergé généraliste avec un forfait gratuit pour l'essayer d'abord. Voir [Manus vs OpenLegion](/comparison/manus-ai).
+
+### OpenLegion App : une équipe d'IA hébergée qui demande avant d'agir
+
+Vous vous connectez sur app.openlegion.ai et confiez des tâches à un Assistant, ainsi qu'aux agents spécialisés que vous ajoutez. Ils font des recherches sur le web, lisent les pièces jointes, livrent des fichiers, travaillent dans 83 applications connectables ou sur votre propre serveur MCP, utilisent un navigateur hébergé sur les sites que vous autorisez et s'exécutent selon des planifications pendant que l'App est fermée. Par défaut, un agent demande avant d'envoyer quelque chose en votre nom, de payer, de supprimer ou de remplacer quelque chose, d'effectuer la plupart des modifications dans une application connectée ou d'utiliser un nouveau site web ([connexions et approbations](https://docs.openlegion.ai/app/connections-and-approvals)). Il n'y a pas de shell. Plus coûte 20 $ par mois pour 10 000 crédits, Pro 50 $ pour 30 000 crédits et votre propre clé Anthropic ou OpenAI, et vous fixez une limite quotidienne ([forfaits et limites](https://docs.openlegion.ai/app/plans-and-limits)). Il n'y a ni forfait gratuit, ni édition auto-hébergée, ni canal de messagerie comme WhatsApp, et l'accès se fait sur invitation.
+
+## Comment choisir
+
+- **Vous voulez du gratuit et de l'ouvert, sur votre matériel :** Hermes Agent pour les fonctionnalités, nanobot ou NanoClaw pour un code que vous pouvez lire, ZeroClaw ou PicoClaw pour les petites machines.
+- **Vous voulez OpenClaw lui-même, sans serveur :** un hébergeur géré comme Hostinger ou Agent 37.
+- **Vous voulez un agent dans vos messageries :** restez sur l'auto-hébergement ; la plupart des agents hébergés, OpenLegion App comprise, ne répondent pas dans WhatsApp ni dans Telegram.
+- **Vous ne voulez rien configurer et voulez des approbations activées par défaut :** un agent hébergé. OpenLegion App est conçue pour cela, moyennant un prix.
+
+## Notre avis
+
+La plupart des personnes qui cherchent des alternatives à OpenClaw veulent l'une de deux choses : la même idée avec moins de code auquel faire confiance, ou la même idée sans serveur à faire tourner. Les projets open source ci-dessus répondent bien à la première, et Hermes Agent et nanobot ont de vraies communautés derrière eux. Les hébergeurs gérés répondent à la seconde pour pas cher, mais vous restez sur les réglages par défaut d'OpenClaw. OpenLegion App répond à la seconde autrement : un service hébergé où les actions risquées demandent d'abord et où les dépenses s'arrêtent à une limite que vous fixez. Elle coûte plus cher qu'un hébergeur à 5 $, n'est accessible que sur invitation et vous joint par moins de canaux : ce n'est donc le bon choix que si ne pas être l'administrateur est justement le but.
 
 ## CTA
 
-**Prêt pour une alternative sécurisée à OpenClaw ?**
-[Découvrir le fonctionnement de l’App](/app) | [Documentation du moteur V1 (archivée)](https://docs.openlegion.ai)
+**Envie d'une équipe d'IA sans rien à héberger ?**
+[Voir la présentation de l'App](/app) | [Demander une invitation](https://app.openlegion.ai/sign-in) | [OpenLegion vs OpenClaw](/comparison/openclaw)
 
 ---
 
@@ -93,39 +127,33 @@ Les personnes invitées peuvent confier une tâche à l’assistant et consulter
 
 ### Quelle est la meilleure alternative à OpenClaw ?
 
-Pour les équipes dont la préoccupation principale est la sécurité et la gouvernance, OpenLegion est l'alternative à OpenClaw la plus directe. Elle fournit des capacités qu'OpenClaw n'a pas : une exécution en bac à sable pour chaque tâche sans rien sur une machine à vous, des identifiants conservés en coffre-fort, l'application des budgets par agent et un modèle de coordination par objectifs et tâches (objectifs → tâches → agents). Pour les équipes axées sur la flexibilité des workflows stateful, LangGraph est une autre alternative solide. Consultez notre [comparaison complète des frameworks d'agents IA](/learn/ai-agent-frameworks).
+Tout dépend de la raison pour laquelle vous partez. Hermes Agent est l'équivalent open source le plus proche, avec la plus grande communauté après OpenClaw. nanobot et NanoClaw ont des bases de code plus petites, et NanoClaw place chaque agent dans son propre conteneur. ZeroClaw et PicoClaw conviennent aux petites machines. Un hébergeur géré vous permet de garder OpenClaw sans serveur. Un agent hébergé comme Manus ou OpenLegion App supprime entièrement la mise en place.
 
-### Pourquoi choisir une alternative à OpenClaw managée ?
+### Existe-t-il une alternative gratuite à OpenClaw ?
 
-Une alternative à OpenClaw managée gère la couche de sécurité opérationnelle que les déploiements OpenClaw auto-hébergés vous obligent à construire : isolation des exécutions, coffre-fort d'identifiants, suivi des coûts et déploiement multi-canal. OpenLegion fournit cela comme fonctionnalités intégrées à la plateforme. Cela supprime l'investissement DevOps nécessaire pour passer du prototype à la production tout en améliorant la posture de sécurité de votre équipe d'agents.
+Oui. Hermes Agent, nanobot, NanoClaw, ZeroClaw et PicoClaw sont tous gratuits et open source, sous licence MIT ou Apache 2.0. Vous payez l'ordinateur et le modèle d'IA, sauf si vous utilisez un modèle local. Nous Portal propose aussi un forfait gratuit limité aux modèles gratuits.
 
-### OpenClaw vs OpenLegion : que devrais-je utiliser ?
+### Quelle est la différence entre OpenClaw et Hermes Agent ?
 
-Utilisez OpenClaw si vous avez besoin d'un agent de codage IA spécialisé, voulez la plus grande communauté open-source ou priorisez une flexibilité maximale en auto-hébergement. Utilisez OpenLegion si vous avez besoin d'isolation des identifiants (les agents ne voient jamais les clés), de contrôles de budget par agent, d'un modèle de coordination par objectifs et tâches structuré, ou si vous déployez des équipes d'agents sur des canaux orientés client. Pour une comparaison détaillée, consultez [OpenLegion vs OpenClaw](/comparison/openclaw).
+Ce sont deux agents personnels open source que vous faites tourner vous-même et auxquels vous accédez via des messageries. Hermes Agent, de Nous Research, crée et améliore des skills réutilisables à partir de son propre travail, et Nous vend un agent hébergé dans le cloud avec son forfait Plus à 20 $. OpenClaw a la plus grande communauté (environ 396 000 étoiles contre 268 000 au 4 décembre 2026) et le plus vaste écosystème de skills et d'hébergeurs.
 
-### OpenLegion exige-t-il mes clés API LLM ?
+### Puis-je faire héberger OpenClaw pour moi ?
 
-Non. Les modèles viennent avec la plateforme et sont choisis par préréglage — Smartest, Smart ou Normal — par agent ou par espace de travail : il n'y a donc aucune clé de fournisseur à apporter. Le travail est mesuré en crédits et le coût exact de chaque tâche est visible. Les identifiants que vous connectez vivent dans un coffre-fort et sont injectés hors du modèle, qui ne détient jamais qu'une référence. Les agents ne voient jamais les clés brutes.
+Pas par le projet OpenClaw. Hostinger vend OpenClaw en version gérée à partir de 4,99 $ par mois sur un engagement de 24 mois, renouvelé à 9,99 $, et Agent 37 facture ses bacs à sable à la minute, environ 4,76 $ par mois pour un bac à sable qui tourne tout le mois (vérifié le 4 décembre 2026). Le modèle est généralement facturé en plus, et bien régler OpenClaw reste à votre charge.
 
-### Puis-je auto-héberger plutôt qu'utiliser OpenLegion hébergé ?
+### OpenLegion App est-elle une alternative à OpenClaw ?
 
-Le moteur V1 est archivé et son code reste disponible sous licence PolyForm Perimeter License 1.0.1. OpenLegion héberge l’App et la Platform actuelles. L’accès à OpenLegion App se fait sur invitation.
+Pour les personnes qui veulent un agent IA personnel sans avoir à l'héberger ni à le sécuriser. C'est une application web hébergée, avec des approbations activées par défaut, 83 applications, un navigateur sur les sites que vous autorisez et des planifications. Elle n'est pas open source, n'a ni shell ni canaux de messagerie, coûte 20 $ ou 50 $ par mois et est accessible sur invitation. Notre [comparaison avec OpenClaw](/comparison/openclaw) détaille les compromis ligne par ligne.
 
-### Quelle est la difficulté de migrer d'OpenClaw vers OpenLegion ?
+### Quelle alternative à OpenClaw est la plus sûre ?
 
-Il n'y a rien à installer : la migration est une configuration, pas un déploiement. Le routage des modèles ne se transfère pas : OpenLegion choisit les modèles par préréglage — Smartest, Smart ou Normal. Les intégrations d'outils nécessitent une adaptation à la matrice d'autorisations d'OpenLegion, et vous décrirez les équipes d'agents à l'assistant dans l'application. La migration des identifiants est une configuration unique du coffre-fort. Le principal compromis : vous gagnez les exécutions en bac à sable, les identifiants conservés en coffre-fort et les contrôles de budget ; vous perdez les capacités de codage spécialisées d'OpenClaw et son grand écosystème communautaire.
+Aucune n'est sûre par défaut dans toutes les configurations, et la réponse dépend de ce à quoi vous faites confiance. NanoClaw isole chaque agent dans un conteneur sur votre machine, et IronClaw est conçu autour de la confidentialité et de la sécurité. Un agent hébergé comme OpenLegion App supprime le serveur que vous auriez sinon à corriger et à exposer, mais il lit toujours des pages web et des fichiers : ne connectez donc que les comptes dont une tâche a besoin.
 
----
+## Related Pages
 
-## Liens internes à inclure
-
-| Texte d'ancre | Destination |
-|---|---|
-| Plateforme d'agents IA | /learn/ai-agent-platform |
-| Orchestration d'agents IA | /learn/ai-agent-orchestration |
-| Comparaison des frameworks d'agents IA | /learn/ai-agent-frameworks |
-| Sécurité des agents IA | /learn/ai-agent-security |
-| Alternative à OpenClaw | /openclaw-alternative |
-| OpenLegion vs OpenClaw | /comparison/openclaw |
-| Documentation | /docs |
-| GitHub | https://github.com/openlegion-ai/openlegion |
+- [OpenLegion vs OpenClaw : une alternative à OpenClaw sans rien à héberger](/comparison/openclaw)
+- [nanobot vs OpenLegion](/comparison/nanobot)
+- [NanoClaw vs OpenLegion](/comparison/nanoclaw)
+- [ZeroClaw vs OpenLegion](/comparison/zeroclaw)
+- [PicoClaw vs OpenLegion](/comparison/picoclaw)
+- [Manus vs OpenLegion](/comparison/manus-ai)

@@ -17217,163 +17217,161 @@ Potentially. MemU's REST API could serve as an external memory backend for OpenL
 | AI agent frameworks comparison 2026 | /learn/ai-agent-frameworks |
 | AI agent security analysis | /learn/ai-agent-security |
 
-<!-- https://www.openlegion.ai/en/comparison/n8n | last_updated: 2026-06-14 -->
+<!-- https://www.openlegion.ai/en/comparison/n8n | last_updated: 2026-12 -->
 
-> This article preserves an earlier description of OpenLegion. On the [hosted Platform](https://www.openlegion.ai/en/platform), each customer has a workspace with spending limits. Code runs in a sandbox. Web search and page fetches run on OpenLegion servers outside it. See the [current security controls](https://www.openlegion.ai/en/security) and [App and Platform access and pricing](https://www.openlegion.ai/en/pricing).
+# n8n Alternatives: Workflow Builders, Agent Builders and a Hosted AI Team
 
-# n8n Alternative: OpenLegion Agent Platform vs Workflow Automation
-
-n8n is a visual workflow automation platform with 192,443 GitHub stars, a fair-code Sustainable Use License that prohibits commercial hosting by third parties, and credential storage in a database any workflow with DB access can read. OpenLegion is a security-first multi-agent platform with vault-held credentials, a sandboxed run for every task, and native coordination that runs goals → tasks → agents. The two products diverge on licensing freedom, credential security architecture, and whether multi-agent coordination is a built-in primitive or a workaround.
+n8n is a fair-code workflow automation tool that you can self-host for free or rent as n8n Cloud from €20 a month. People look for n8n alternatives for four reasons: the licence, the price per execution, the work of running a server, or wanting an AI agent rather than a workflow. This list covers seven, checked December 4, 2026, with one honest line each and the cases where n8n is still the better pick.
 
 <!-- SCHEMA: DefinitionBlock -->
-**n8n** is a fair-code-licensed visual workflow automation platform that connects APIs, services, and AI models through a drag-and-drop node editor; it stores workflow credentials in a central database and uses a single-workflow execution model that requires custom workarounds to coordinate multiple independent agents.
 
-## TL;DR
+> **What is n8n?**
+> n8n is a workflow automation platform. You build workflows from nodes on a canvas, add JavaScript or Python where you need it, and run them on your own server or on n8n Cloud. Its code is public under the Sustainable Use License, which n8n calls "fair-code": free for internal business, personal and non-commercial use, but not an open-source licence. It includes an AI Agent node and has about 213,000 GitHub stars.
 
-| **Dimension** | **OpenLegion** | **n8n** |
+## Why People Look for an n8n Alternative
+
+**The licence.** The Sustainable Use License says: "You may use or modify the software only for your own internal business purposes or for non-commercial or personal use. You may distribute the software or provide it to others only if you do so free of charge for non-commercial purposes." Files marked `.ee` need a separate n8n Enterprise License ([LICENSE.md](https://github.com/n8n-io/n8n/blob/master/LICENSE.md), read December 4, 2026). n8n's [License FAQ](https://docs.n8n.io/n8n-community-license/community-license/license-faq) is more generous than that sentence sounds: you may run your business on it, build automations for clients as long as they can't create or edit them, and charge for setup and consulting. You may not host n8n as a service, let your own users build or configure workflows through your product, fork it into an automation product, or white-label it. If your product needs any of those, you need an Enterprise licence or another tool.
+
+**The price on n8n Cloud.** Cloud plans are priced by workflow executions. Starter is €20 a month billed annually for 2,500 executions, Pro is €50 for 10,000, and Business is €667 for 40,000 (self-hosted only for now). n8n counts "a single run of your entire workflow" as one execution, however many steps it has ([n8n.io/pricing](https://n8n.io/pricing/), read December 4, 2026). That is generous for long workflows, but a workflow that fires every few minutes uses an allowance quickly.
+
+**Running the server.** The self-hosted Community Edition is free, and you own its updates, backups, uptime and security.
+
+**Building versus delegating.** n8n's own AI page describes its AI Agent node as "one step inside of a workflow that runs to completion" ([n8n.io/ai-agents](https://n8n.io/ai-agents/), read December 4, 2026). You still design the workflow. Some people would rather describe a job in a sentence and have an agent do it.
+
+## n8n Alternatives at a Glance
+
+Prices and licences checked December 4, 2026. Star counts are from GitHub on the same day.
+
+| Tool | What it is | Self-host | Licence | Starting price | Best for |
+|---|---|---|---|---|---|
+| **Activepieces** | Visual workflow builder with agents | Yes | MIT core; enterprise folders under a separate licence | Free cloud plan (1,000 credits a month); Plus $20 a month for 10,000 credits | The closest open-source swap |
+| **Windmill** | Code-first workflows, scripts and internal apps | Yes | AGPLv3, plus proprietary enterprise code | Community Edition free to self-host | Developers who write scripts |
+| **Node-RED** | Low-code flows for events and devices | Yes | Apache 2.0 | Free | Devices, home automation, local event flows |
+| **Make** | Visual cloud automation | No | Proprietary | Free plan with 1,000 credits a month | Visual building without a server |
+| **Zapier** | Cloud automation with the most app integrations | No | Proprietary | Free (100 tasks); Pro from $19.99 a month billed annually | Non-technical teams, widest app coverage |
+| **Dify** | Builder for AI chat apps, agents and RAG | Yes | Modified Apache 2.0 (multi-tenant use needs a licence) | Community Edition free; Cloud Sandbox free | Building AI apps rather than automations |
+| **OpenLegion App** | Hosted AI team you give tasks to in chat | No | Proprietary | Plus $20 a month for 10,000 credits; by invitation | Delegating work in plain language |
+
+## Seven n8n Alternatives, One by One
+
+### Activepieces: the closest open-source swap
+
+A visual builder much like n8n, with flows, agents and tables. Code outside its enterprise folders is MIT-licensed, so you can self-host it with fewer licence questions ([LICENSE](https://github.com/activepieces/activepieces/blob/main/LICENSE)). On its cloud, a run costs 1 credit whatever the step count, each agent tool call costs 1 credit, and AI steps add the model's cost. Free includes 1,000 credits a month, Plus is $20 a month for 10,000, and Team is $200 for 50,000 ([activepieces.com/pricing](https://www.activepieces.com/pricing)). About 25,900 GitHub stars, and fewer ready-made integrations than n8n.
+
+### Windmill: for developers who would rather write code
+
+Windmill turns scripts in Python, TypeScript and other languages into workflows, schedules and internal apps. The self-hosted Community Edition is free with unlimited executions, up to 50 users and 3 workspaces. Enterprise starts at $120 a month ([windmill.dev/pricing](https://www.windmill.dev/pricing)). The licence is AGPLv3 with proprietary enterprise features. About 19,000 stars. It suits engineers more than people who want to drag boxes.
+
+### Node-RED: free, mature and good with devices
+
+Node-RED is "low-code programming for event-driven applications", under Apache 2.0 with about 23,900 stars ([GitHub](https://github.com/node-red/node-red)). It is widely used for home automation, industrial data and anything wired to hardware. You run it yourself, and it is not built around AI agents.
+
+### Make: visual automation without a server
+
+Make is a cloud-only visual builder that bills in credits. Its free plan has 1,000 credits a month, and paid plans are Core, Pro and Teams ([make.com/en/pricing](https://www.make.com/en/pricing)). Its AI Agents page says it connects "3,500+ apps" and that agents are "available on all plans" ([make.com/en/ai-agents](https://www.make.com/en/ai-agents)). Choose it if you like n8n's canvas but don't want to host anything.
+
+### Zapier: the most apps and the gentlest start
+
+Zapier connects "10,000+ apps" and needs no technical setup. It bills by task: most actions use 1 task, and triggers and built-in tools such as Filter and Paths don't count. Free has 100 tasks a month with two-step Zaps, and Pro starts at $19.99 a month billed annually for 750 tasks ([zapier.com/pricing](https://zapier.com/pricing)). Long workflows that run often cost more than on n8n. Our [Zapier alternatives guide](/comparison/zapier) covers it in detail.
+
+### Dify: if you are building an AI app, not an automation
+
+Dify is for chat assistants, agents and retrieval (RAG) apps, with a visual workflow editor. The Community Edition is free to self-host, but its licence adds conditions to Apache 2.0, including a commercial licence to run it as a multi-tenant service ([LICENSE](https://github.com/langgenius/dify/blob/main/LICENSE)). Dify Cloud has a free Sandbox with 200 message credits, and Professional costs $590 a year per workspace ([dify.ai/pricing](https://dify.ai/pricing)). About 162,000 stars. See our [Dify comparison](/comparison/dify).
+
+### OpenLegion App: a hosted AI team instead of a workflow
+
+You don't build a flow. You tell an agent what you want in chat, and it researches the web, works in the apps you connect, uses a browser on sites you allow, delivers files and runs on a schedule. It asks before it sends something as you, pays, deletes or replaces something, or makes most changes in a connected app. It is paid only and by invitation. Details below.
+
+## n8n vs OpenLegion App
+
+These two solve different problems. n8n runs a process you design, the same way every time. OpenLegion App takes a goal in plain language and decides the steps.
+
+| | n8n | OpenLegion App |
 |---|---|---|
-| **Primary purpose** | Multi-agent platform with security-first architecture | Visual workflow automation for API integration |
-| **GitHub stars** | ~59 | 192,443 |
-| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | Fair-code Sustainable Use License (non-OSI) |
-| **Commercial hosting** | Hosted by OpenLegion; the engine licence excludes competing use | Prohibited for third parties under fair-code terms |
-| **Credential model** | Credential vault — the model only ever holds a handle | Database-stored credentials, accessible to any workflow with DB access |
-| **Agent isolation** | Sandboxed run per task, no network access by default | Not enforced — workflows share process environment |
-| **Multi-agent coordination** | Native: goals → tasks → agents with delegation | Single-workflow model — multi-agent requires workarounds |
-| **Budget controls** | Per-agent credit budget, enforced before each action | None built-in |
-| **Open issues** | N/A | 196 security advisories (127 affecting v1.x) as of June 2026 |
-| **Deployment** | Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners. | Self-hosted or n8n Cloud (from €20/month on annual billing) |
+| **How you set up work** | Build a workflow from nodes, with code where needed | Describe the task in chat; the agent plans the steps |
+| **What starts work** | Webhooks, app events, schedules, chat, manual runs | A chat message or a schedule (at most once an hour) |
+| **Where it runs** | Your server, or n8n Cloud | OpenLegion's servers only |
+| **Licence** | Sustainable Use License (fair-code) | Hosted service; not open source |
+| **Price** | Self-hosted Community Edition free; Cloud from €20 a month billed annually | Plus $20 a month (10,000 credits), Pro $50 (30,000 credits and your own Anthropic or OpenAI key); no free plan |
+| **Apps** | Hundreds of built-in integrations ("600+" native, per n8n), HTTP requests, community nodes | 83 apps plus your own MCP server |
+| **Models** | Any provider you configure, including local models | Fast or Thorough; your own key on Pro |
+| **Human approval** | Optional: you choose which agent tools wait for a person, in Chat, Slack, Teams, Gmail and others | On by default for sending as you, paying, deleting and most changes in connected apps |
+| **Browser** | Through nodes or services you add | Hosted browser on sites you allow |
+| **Spending limit** | Execution allowance on Cloud; your model provider's billing | Monthly credits plus a daily limit from 250 to 5,000 credits |
 
-## OpenLegion's Take
+n8n facts from [n8n.io/pricing](https://n8n.io/pricing/), [n8n.io/ai-agents](https://n8n.io/ai-agents/) and the docs on [human review for AI tool calls](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/), read December 4, 2026. App facts from the [App docs](https://docs.openlegion.ai/app/quickstart).
 
-n8n has raised substantial Series C funding and is backed by major institutional investors. That scale of capital confirms n8n solves a real problem: connecting APIs through visual flows without writing boilerplate code. For teams wiring together Slack, Postgres, Stripe, and a handful of LLM calls, n8n delivers fast.
+### Where n8n is the better choice
 
-Three things matter when you move past that use case:
+**Fixed, high-volume processes.** Moving data between systems thousands of times a day, the same way each time, is what workflows are for. An agent that reasons at every step is slower and costs more for that work.
 
-**Licensing.** n8n's fair-code Sustainable Use License is not OSI-approved open source. Section 3 explicitly prohibits "Licensor Competing Use" — providing n8n as a hosted automation service to third parties. If your product *is* an automation platform, or you run agents-as-a-service for clients, the fair-code restriction lands directly on your business model. OpenLegion's engine is published source-available under the PolyForm Perimeter License 1.0.1; the hosted platform is proprietary. There is no licence to clear before you build on it — you sign in with an invited Google account and start.
+**Event triggers.** n8n reacts to webhooks and app events as they happen. OpenLegion App starts work when you ask in chat or on a schedule, and a schedule can repeat at most once an hour.
 
-**Credential security.** n8n stores workflow credentials in its internal database. Any n8n workflow that has database access — including every workflow on a self-hosted instance — can potentially read other workflows' stored credentials through misconfiguration or privilege escalation. n8n has 196 security advisories on its GitHub repository as of June 2026, with 127 affecting the v1.x branch including CVE-2025-68613 (Arbitrary Code Execution in the Code node, CISA KEV, fixed in 1.89.2) and CVE-2025-27406 (RCE via math expression nodes, Critical, fixed in 1.82.2). OpenLegion's vault injects credentials outside the model on every authenticated API call; an agent's run never holds an API key, a database URL, or a cloud credential in any form. Each task runs on demand and then stops, so a compromised run gains nothing useful.
+**Self-hosting and model choice.** n8n runs on your hardware with any model, including local ones. OpenLegion App is hosted only.
 
-**Multi-agent coordination.** n8n's single-workflow execution model was designed for linear integrations, not fleet-scale agent systems. Building a pipeline where Agent A publishes a research result that Agent B picks up and routes to Agent C for validation requires either chaining HTTP calls between workflows, using n8n's sub-workflow feature with manual correlation, or external state management that you build and operate yourself. OpenLegion ships a shared record of goals and tasks, event wakes, and delegation as core primitives. You describe coordination intent, not coordination infrastructure.
+**Price at scale.** The Community Edition costs nothing beyond your server, and the AI models you connect.
 
-For pure workflow automation — scheduled API integrations, webhook pipelines, simple LLM chains — n8n wins on ecosystem breadth (400+ integrations) and visual tooling. For production multi-agent systems where credentials, isolation, and fleet coordination are requirements, not afterthoughts, the architectural gap matters.
+### Where OpenLegion App is the better choice
 
-## Workflow Automation vs Native Agent Coordination
+**Tasks that need judgement.** "Research these five suppliers and write me a comparison" or "Every Monday, check my calendar and write a meeting brief" are a sentence in the App. In n8n they are a workflow you design, test and maintain.
 
-n8n's node-based visual editor excels at single-path workflows: trigger → transform → act. A webhook fires, n8n fetches data from an API, processes it, and pushes to a destination. Each step is a node on a canvas. Non-technical users can build these pipelines in hours.
+**Approvals you don't have to wire.** In n8n you choose which tools need human review and where requests go. The App asks before risky actions by default, and every tool on an MCP server you add yourself asks first.
 
-Multi-agent systems have a different shape: concurrent agents with individual memory, coordination protocols, durable task queues, and retry-safe handoffs. n8n can approximate this with sub-workflows and webhook triggers between workflows — but every coordination point becomes a custom HTTP call that the builder must route, authenticate, and monitor manually.
+**Nothing to run.** No server, no updates, no credential store to back up. Work continues after you close the tab.
 
-### n8n's Workflow Architecture
+**A known ceiling.** Each plan has a monthly credit allowance and you set a daily limit. When a limit is used up, work stops until it resets, and there are no top-ups. An everyday request on Fast uses about 3 credits, and a researched report on Thorough about 100 to 150 ([Plans and limits](https://docs.openlegion.ai/app/plans-and-limits)).
 
-Each n8n workflow runs as a single execution graph. Parallelism within a workflow is possible via split/merge nodes. Cross-workflow coordination requires:
+## Our Take
 
-- Webhook HTTP calls between workflow executions
-- Polling loops to check shared database state
-- Manual correlation IDs that you track externally
-- Sub-workflows that block parent execution until completion
+n8n is a strong tool with a fair price model. Counting a whole workflow run as one execution is kinder than per-step billing, and few products match its mix of a visual canvas, code and self-hosting. If the licence is your only problem, Activepieces or Windmill will feel familiar. If you don't want a server, Make or Zapier. If you are building an AI chat app, Dify. OpenLegion App is not a drop-in n8n replacement: it has no canvas, no webhooks and no self-hosted edition. It fits people whose real wish is to hand work to an assistant that asks before it acts, and who would rather not build the workflow at all.
 
-None of these are designed for resilient, retry-safe multi-agent pipelines. n8n works around the limitation rather than solving it architecturally. For production [multi-agent orchestration patterns](/learn/ai-agent-orchestration), coordination primitives need to be first-class, not assembled from webhook chains.
+## CTA
 
-### OpenLegion's Goal-and-Task Coordination
+**Want to hand over the task instead of building the workflow?**
+[See the App walkthrough](/app) | [Request an invitation](https://app.openlegion.ai/sign-in) | [Zapier alternatives](/comparison/zapier)
 
-OpenLegion ships three coordination primitives as first-class features:
-
-- **Goals and tasks**: a durable record shared across all agents on the goal — write once, read by any peer
-- **Event wakes**: an event wakes the agent that owns the next task, without polling
-- **Delegation**: structured task handover, with the teammate woken on delivery
-
-An agent records a research result against the goal. The teammate that owns the next task wakes immediately. No HTTP wiring, no correlation IDs, no manual retry logic.
-
-## License Freedom vs Fair-Code Restrictions
-
-n8n uses the Sustainable Use License — a fair-code license written by n8n GmbH. Key restriction from the license text: you may not use n8n to provide a commercial product or service whose primary value is automation or workflow features that compete with n8n's own commercial offering.
-
-For most internal-use teams, this restriction never triggers. For teams building:
-
-- Automation-as-a-service platforms
-- White-label agent products for multiple clients
-- SaaS tools where workflow automation is a core feature
-
-...the fair-code restriction requires legal review and potentially a commercial license from n8n GmbH.
-
-OpenLegion answers this differently: the platform is a hosted web app, so there is no deployment licence to read before you ship. The separately published engine is source-available under the PolyForm Perimeter License 1.0.1; the hosted platform itself is proprietary. You sign in with an invited Google account and start, and the licence question never reaches your product.
-
-## Credential Security: Vault vs Database Storage
-
-### How n8n Stores Credentials
-
-n8n encrypts credentials at rest in its SQLite or Postgres database using an encryption key (`N8N_ENCRYPTION_KEY`). The encryption key is typically stored in the same environment or `.env` file as the application. Any process with access to n8n's environment — or any user with database admin access — can extract the encryption key and decrypt stored credentials.
-
-n8n Cloud manages credential storage on the vendor side; self-hosted instances manage their own encryption key rotation, backup encryption, and access control.
-
-### How OpenLegion Stores Credentials
-
-OpenLegion's credential vault operates as a separate trusted service. Every call is an intent checked by one policy engine — it injects the credential outside the model, forwards the call, and returns the response. The agent's run never sees the API key, database password, or cloud credential.
-
-For teams managing production LLM API keys, database passwords, and cloud credentials across an agent fleet, the architectural difference between "encrypted in the same DB the app uses" and "never inside the agent process" is meaningful. See [agent framework security comparison](/learn/ai-agent-security) for the full threat model covering credential extraction, prompt injection, and container escape vectors.
-
-## Choose n8n If...
-
-- You need 400+ integrations with a visual node editor
-- Your workflows are primarily linear: trigger → transform → act
-- Non-technical users need to build and modify automations
-- You're self-hosting for internal use under the fair-code terms
-- Webhook-driven integration pipelines are your primary pattern
-
-## Choose OpenLegion If...
-
-- You're building multi-agent systems where agents coordinate, not just sequence
-- Credential isolation is a security requirement (regulated industry, multi-tenant)
-- You need license clarity for a SaaS or automation-as-a-service product
-- Per-agent budget enforcement and sandboxed task runs are required
-- Your pipeline has concurrent agents with durable state and retry-safe handoffs
-
-See [AI agent frameworks landscape](/learn/ai-agent-frameworks) for a broader comparison of visual builders vs code-based coordination. For how OpenLegion's agent coordination compares to other agent frameworks, see [OpenLegion vs CrewAI team coordination](/comparison/crewai) and [OpenLegion vs AutoGen multi-agent team architecture](/comparison/autogen).
-
-## Deployment and Hosting
-
-**n8n**: self-hosted (Docker, npm, or Kubernetes) or n8n Cloud starting at €20/month (Starter) and €50/month (Pro) on annual billing, with 5-workflow or 15-workflow limits respectively. Enterprise pricing requires negotiation. n8n Cloud is managed by n8n GmbH under the fair-code terms.
-
-Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners.
-
-For teams evaluating hosting models and security posture, n8n Cloud gives the vendor access to your credential store; OpenLegion's vault keeps credentials outside the model, which only ever holds a handle.
+---
 
 <!-- SCHEMA: FAQPage -->
+
 ## Frequently Asked Questions
 
-### What is n8n and how does it compare to OpenLegion?
+### What is the best n8n alternative?
 
-n8n is a visual workflow automation platform with 192,443 GitHub stars that connects APIs, databases, and AI models through a drag-and-drop node editor. OpenLegion is a multi-agent platform with a security-first architecture: a credential vault, a sandboxed run for every task, and native coordination that runs goals → tasks → agents. n8n targets API integration pipelines; OpenLegion targets production multi-agent systems where security and team coordination are first-class requirements.
+It depends on why you are leaving. For an open-source licence and a similar canvas, Activepieces. For code-first workflows, Windmill. For devices and local event flows, Node-RED. To avoid running a server, Make or Zapier. For building AI chat apps, Dify. To delegate tasks to a hosted agent in plain language, OpenLegion App. If none of these reasons applies, staying on n8n is usually the right call.
 
-### What are n8n's licensing restrictions?
+### Is there an open-source alternative to n8n?
 
-n8n uses the fair-code Sustainable Use License, which is not OSI-approved open source. The license prohibits using n8n to provide commercial automation products or services that compete with n8n's own offerings. For internal automation and non-commercial use, the restriction rarely applies. For SaaS products, automation-as-a-service platforms, or multi-client deployments, the fair-code terms require legal review or a commercial license from n8n GmbH.
+Yes. n8n's own code is public but under the Sustainable Use License, which is not an open-source licence. Activepieces is MIT outside its enterprise folders, Node-RED is Apache 2.0, and Windmill is AGPLv3 with proprietary enterprise features. Dify uses a modified Apache 2.0 licence with extra conditions. All were checked on GitHub on December 4, 2026.
 
-### How does n8n handle credential security compared to OpenLegion?
+### Is n8n free?
 
-n8n encrypts credentials in its internal database using an environment-level encryption key stored alongside the application. Any process with DB or environment access can extract and decrypt stored credentials. OpenLegion's vault injects credentials outside the model — an agent's run never holds API keys, database passwords, or cloud credentials. A compromised OpenLegion agent cannot extract credentials because they are never present inside its run.
+The self-hosted Community Edition is free under the Sustainable Use License for internal business, personal and non-commercial use. You pay for the server and any AI models you connect. n8n Cloud starts at €20 a month billed annually for 2,500 executions, and its trial needs no credit card (checked December 4, 2026).
 
-### Is n8n good for multi-agent AI systems?
+### Can I use n8n commercially?
 
-n8n's single-workflow execution model works well for linear API integration pipelines. Multi-agent coordination — where concurrent agents need durable shared state, event-driven wakeups, and structured task handoffs — requires custom HTTP wiring between workflows, polling loops, and manual correlation ID management that n8n does not provide natively. OpenLegion ships a shared record of goals and tasks, event wakes, and delegation as native coordination primitives. The difference becomes significant across a large team.
+Mostly, yes. n8n's License FAQ says you can run your business on the self-hosted Community Edition, build automations for clients on your instance as long as they can't create or edit them, and charge for setup, maintenance and consulting. You can't host n8n as a service, let your product's users build their own workflows on it, or white-label it without an Enterprise licence. For an unclear case, n8n asks you to contact its licensing team.
 
-### What are n8n's known security vulnerabilities?
+### Is n8n cheaper than Zapier?
 
-n8n has 196 security advisories on its GitHub repository as of June 2026, with 127 affecting the v1.x branch. Notable critical issues include CVE-2025-68613 (Arbitrary Code Execution in the Code node, added to CISA KEV on 2025-06-09, fixed in 1.89.2) and CVE-2025-27406 (RCE via math expression nodes, fixed in 1.82.2). The credential database model means encryption key management, database access controls, and environment secret handling all become operator security responsibilities. n8n Cloud shifts this responsibility to the vendor. OpenLegion's credential vault means agent-level credential exposure is architecturally prevented, not operationally managed.
+Often, for long workflows. n8n Cloud counts one execution per workflow run, however many steps it has. Zapier counts one task for most action steps, so a trigger with four actions that runs 1,000 times uses about 4,000 tasks. Zapier's Pro plan starts at $19.99 a month billed annually for 750 tasks, and n8n's Starter at €20 a month billed annually for 2,500 executions (both checked December 4, 2026).
 
-### Can I migrate from n8n to OpenLegion?
+### Does n8n have AI agents?
 
-Yes. n8n workflows map onto OpenLegion agent patterns: trigger nodes become scheduled or event-woken agents, transformation steps become agent tool calls, and destination actions become agent outputs. Multi-step n8n workflows using sub-workflows or webhook chaining simplify in OpenLegion's coordination model. The main migration effort is rewriting node-canvas logic as plain-language agent instructions and replacing n8n's credential store with vault handles.
+Yes. The AI Agent node connects a model, memory and tools inside a workflow, and you can make an agent wait for a person's approval before it runs a chosen tool, with the request sent to n8n Chat, Slack, Microsoft Teams, Gmail or another channel. You design the workflow around the agent.
 
-### How does n8n pricing compare to OpenLegion?
+### Can OpenLegion App replace n8n?
 
-n8n Cloud starts at €20/month (Starter, 5-workflow limit) and €50/month (Pro, 15-workflow limit) on annual billing. Enterprise pricing requires a sales conversation. Self-hosted n8n is free under the fair-code terms for internal use. Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners.
+For some jobs. Research, briefs, reports and scheduled tasks that need judgement move over well: describe each one to the Assistant in a sentence. High-volume data syncs, webhooks and anything that must react within seconds do not, and there is no import for n8n workflows. OpenLegion App costs $20 or $50 a month and access is by invitation.
 
-## Get Started with OpenLegion
+## Related Pages
 
-Workflow automation tools are the right choice for linear API integration pipelines. When your system needs concurrent agents, credential isolation, and coordination protocols built into the platform — not bolted on — OpenLegion is where production multi-agent systems ship.
-
-[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) — or [V1 engine documentation (archived)](https://docs.openlegion.ai/previous-system) to see how vault-held credentials and goal-and-task coordination work in practice.
+- [Zapier alternatives: seven options compared](/comparison/zapier)
+- [OpenLegion vs Dify](/comparison/dify)
+- [OpenClaw alternative with nothing to host](/comparison/openclaw)
+- [Agentic workflows vs trigger-action automation](/learn/agentic-workflows)
+- [Human-in-the-loop AI agents](/learn/human-in-the-loop-ai-agents)
+- [Managed AI agents](/learn/managed-agents)
 
 <!-- https://www.openlegion.ai/en/comparison/nanobot | last_updated: 2026-03 -->
 
@@ -18797,182 +18795,131 @@ Yes. OpenLegion picks models by preset — Smartest, Smart or Normal — so ther
 
 Semantic Kernel's Handlebars prompt template format was deprecated in the v1.x series. Liquid templates are the recommended replacement. Teams that invested in Handlebars-based prompt engineering face a template migration in addition to the SK to Agent Framework API migration. OpenLegion has no prompt template format to migrate: models are chosen by preset.
 
-<!-- https://www.openlegion.ai/en/comparison/zapier | last_updated: 2026-06-30 -->
+<!-- https://www.openlegion.ai/en/comparison/zapier | last_updated: 2026-12 -->
 
-> This article preserves an earlier description of OpenLegion. On the [hosted Platform](https://www.openlegion.ai/en/platform), each customer has a workspace with spending limits. Code runs in a sandbox. Web search and page fetches run on OpenLegion servers outside it. See the [current security controls](https://www.openlegion.ai/en/security) and [App and Platform access and pricing](https://www.openlegion.ai/en/pricing).
+# Zapier Alternatives: Cheaper, Open-Source and AI-Agent Options
 
-# OpenLegion vs Zapier: The AI Agent Alternative to Workflow Automation
-
-Zapier is a cloud-based trigger-action automation platform that connects 7,000+ apps via pre-built 'Zaps' and introduced AI-powered 'Zap AI' in October 2023 — but it was designed for event-driven task routing, not autonomous multi-agent execution. Teams that need agents to reason across tools, maintain memory between runs, handle branching logic without manual step-building, and keep API credentials isolated per workflow are increasingly looking beyond Zapier's per-task pricing model and walled-garden connector library toward code-native agent platforms.
+Zapier connects more than 10,000 apps and is the easiest automation tool to start with, but it bills by task, and a busy multi-step Zap uses tasks fast. People look for Zapier alternatives to pay less, to self-host, or to hand work to an AI agent instead of building Zaps. This list covers seven, with Zapier's own prices and AI features checked December 4, 2026, and says when Zapier is still the right choice.
 
 <!-- SCHEMA: DefinitionBlock -->
 
-> **Zapier** is a cloud-based integration platform that connects software applications via 'Zaps' — trigger-action rules that fire when a specified event occurs in a source app and perform one or more actions in connected destination apps, supporting over 7,000 app integrations as of 2026.
+> **What is Zapier?**
+> Zapier is a cloud automation service. A Zap is a trigger in one app followed by actions in others, such as "when a form is submitted, add a row to a sheet and post in Slack." It also offers Tables, AI steps inside Zaps, Zapier Agents, and Zapier MCP, which lets AI tools call Zapier's app actions. It runs only in Zapier's cloud, and its paid plans are priced by tasks.
 
-## What Zapier Is (and Isn't)
+## What Zapier Costs in December 2026
 
-### Trigger-Action Model: How Zaps Work
+Price is the first thing to compare, so here is what Zapier charges. From [zapier.com/pricing](https://zapier.com/pricing) and [its rates page](https://zapier.com/pricing/rates), read December 4, 2026:
 
-A Zap has two parts: a Trigger (something that happens in App A) and one or more Actions (things that happen in App B, C, D as a result). When you connect Slack to a CRM and set up "when a new Slack message in #deals fires → create a HubSpot contact → send a Gmail confirmation," that's a three-step Zap consuming three tasks against your monthly quota.
+| Plan | Tasks a month | Billed annually | Billed monthly |
+|---|---|---|---|
+| Free | 100 | $0 | $0 |
+| Pro | 750 | $19.99 a month | $29.99 a month |
+| Pro | 2,000 | $49 a month | $73.50 a month |
+| Pro | 10,000 | $129 a month | $193.50 a month |
+| Team | 2,000 | $69 a month | $103.50 a month |
+| Enterprise | Custom | Contact sales | Contact sales |
 
-This model excels at predictable, event-driven routing between SaaS applications. The configuration is declarative — built at design time, executed the same way every time. That determinism is both the product's strength and its structural ceiling: the Zap cannot inspect a tool result mid-execution and decide to take a different path based on what it finds.
+**What counts as a task.** Most actions use 1 task. Triggers, failed steps and built-in tools such as Filter, Formatter, Paths, Delay and Looping don't count. AI by Zapier steps use 1 task each on standard models, 3 on advanced models and 5 on premium models, and each tool the model calls costs the same again (standard models can't call tools).
 
-### Zapier AI and Zap Step Generation (2023–2026)
+**The free plan** allows two-step Zaps only (one trigger, one action) and checks for new data every 15 minutes.
 
-Zapier launched Zap AI in October 2023, allowing users to describe an automation in natural language and have Zapier generate the Zap step sequence. This is a configuration assistant, not an agent runtime: Zap AI outputs a Zap definition that then executes in the standard trigger-action model.
+**Overage.** With pay-per-task on, extra tasks cost 1.25 times the base rate on annual plans and 2.5 times on monthly plans, and work stops at 3 times your allowance. With it off, Zaps stop at the limit until the next month.
 
-Zapier also supports embedding LLM calls as Zap steps — connecting to ChatGPT or Claude via dedicated app integrations to run a prompt and use the response as data flowing to the next step. These are stateless, single-pass calls. The LLM has no access to the workflow's execution history, cannot inspect prior step outputs unless explicitly passed as prompt context, and cannot branch to different tool sequences based on reasoning about the current state.
+## Where Zapier Is Still the Better Choice
 
-The $49/month Tables + AI add-on extends Zapier with record-level AI automation — again, single-pass per record. No persistent agent memory, no sub-task spawning, no mid-execution replanning.
+**The widest app catalogue.** Zapier says it connects "10,000+ apps". If an obscure tool your team depends on has an integration anywhere, it is probably on Zapier.
 
-### Where Zapier's Architecture Hits Limits with Agentic Workloads
+**The gentlest start.** Non-technical people build working Zaps in minutes, and Zapier lists SOC 2 Type II and SOC 3 reports on its home page.
 
-Agentic workloads require a different execution primitive than trigger-action chains. When an agent is researching a competitor's pricing, it might:
+**AI inside the same account.** Zapier Agents, AI steps and Zapier MCP all work with the apps Zapier connects. In AI by Zapier steps you can turn on "Require approval before running" for any tool, so the run pauses until you approve. That setting is off by default ([help article](https://help.zapier.com/hc/en-us/articles/45863491098893-Add-tools-to-your-AI-by-Zapier-step), updated October 28, 2026).
 
-1. Search the web and find incomplete results.
-2. Decide to query the company's own database for supplemental context.
-3. Find a discrepancy and decide to cross-reference a third source before writing the summary.
-4. Detect an anomaly and flag the task for human review rather than proceeding autonomously.
+If your Zaps are short and run a few hundred times a month, the Free or entry Pro plan is hard to beat for convenience.
 
-None of steps 2, 3, or 4 were in the original "workflow." They're emergent decisions made by an agent at runtime based on what it found. Zapier's trigger-action model requires every branch to be pre-configured at design time. You cannot configure a Zap step that says "if the LLM decides another tool is needed, call it." That decision requires an agent runtime.
+## The Alternatives at a Glance
 
-For a complete treatment of how agentic workflows differ structurally from trigger-action automation, see [agentic workflows and how they differ from trigger-action automation](/learn/agentic-workflows).
+Prices checked December 4, 2026 on each vendor's pricing page.
 
-## Architecture: Connector Bus vs Agent Team
+| Tool | Best for | Self-host | Pricing unit | Starting price |
+|---|---|---|---|---|
+| **Make** | Visual scenarios with branches and more free credits | No | Credits | Free plan, 1,000 credits a month |
+| **n8n** | Long workflows, self-hosting | Yes (fair-code) | Executions (a whole run counts once) | Community Edition free; Cloud €20 a month billed annually |
+| **Activepieces** | Open-source, Zapier-style builder | Yes (MIT core) | Credits (a run counts once) | Free plan, 1,000 credits; Plus $20 a month for 10,000 |
+| **Microsoft Power Automate** | Teams on Microsoft 365 | No | Per user or per bot | Premium $15 per user a month, billed yearly; 30-day trial |
+| **Pipedream** | Developers who write code | No | Credits | Free for development; Startup $99 a month billed annually |
+| **Lindy** | Building AI agents for work | No | Credits | $50 of free credits for 7 days; Team from $29.99 a month |
+| **OpenLegion App** | Delegating tasks to a hosted AI team | No | Credits | Plus $20 a month for 10,000 credits; by invitation |
 
-### Zapier's Event-Driven Connector Bus
+## Seven Zapier Alternatives Worth a Look
 
-Zapier's infrastructure is a connector bus: it maintains authentication state for each connected app, polls for trigger events (or receives webhooks), and dispatches action payloads to destination endpoints according to the Zap's configuration. The orchestration logic lives in the Zap definition — a static DAG of steps.
+### Make: a visual canvas for branching scenarios
 
-Zapier's connector library is the product's primary moat: 7,000+ pre-built integrations mean an ops team can connect Salesforce, Jira, Stripe, and 6,997 other apps without writing a single line of code. For no-code teams routing structured data between known SaaS endpoints, this is the fastest path to production.
+Make builds "scenarios" on a visual canvas where you can see every branch. It bills in credits, with 1,000 a month on the free plan and paid Core, Pro and Teams plans ([make.com/en/pricing](https://www.make.com/en/pricing)). Its AI Agents are "available on all plans" and its site counts "3,500+ apps" ([make.com/en/ai-agents](https://www.make.com/en/ai-agents)). The canvas takes longer to learn than a Zap.
 
-### OpenLegion's Multi-Agent Coordination with Goals, Tasks and Event Wakes
+### n8n: when your workflows are long or you want to self-host
 
-OpenLegion's execution model is goal-and-task coordination: work is organised goals → tasks → agents, with an assistant that creates the teammates it needs and delegates to them. Each agent has a role, a tool set, and a memory profile. Agents decide at runtime which tools to call based on the current task state.
+n8n counts "a single run of your entire workflow" as one execution, however many steps it has. Cloud starts at €20 a month billed annually for 2,500 executions, and the self-hosted Community Edition is free under the Sustainable Use License, which is fair-code rather than open source ([n8n.io/pricing](https://n8n.io/pricing/)). Its AI Agent node supports optional human approval for chosen tools. See our [n8n alternatives guide](/comparison/n8n).
 
-The shared record of goals and tasks is the coordination primitive. When a researcher agent completes a task, its result is recorded against the goal. The writer agent that owns the next task wakes on that event and processes the output. If the writer encounters ambiguity, it raises a question that the assistant routes to a reviewer. No step sequence was pre-defined; the coordination emerges from agent decisions.
+### Activepieces: the open-source take on Zapier
 
-Credentials never reach the model. When a tool call requires an API key, the agent references a credential handle. The policy engine resolves the handle server-side at call time, injecting the credential into the outbound request outside the model. The model never holds a key. The vault scope is per-workspace — a credential provisioned for Workspace A is architecturally inaccessible to Workspace B.
+A Zapier-like builder whose core is MIT-licensed, so you can self-host it for free. On its cloud, a run costs 1 credit whatever the step count, and an agent tool call costs 1 credit. Free has 1,000 credits a month and Plus is $20 a month for 10,000 ([activepieces.com/pricing](https://www.activepieces.com/pricing)). It has fewer integrations than Zapier.
 
-For LLM routing and load balancing across AI providers within this architecture, see [LLM gateway for routing and load balancing across AI providers](/learn/llm-gateway).
+### Microsoft Power Automate: if your company runs on Microsoft
 
-### Why Reasoning Agents Can't Be Modeled as Trigger-Action Chains
+Cloud flows, desktop automation (RPA) and process mining from Microsoft. Premium is $15 per user a month billed yearly, and unattended bots are $150 per bot a month ([Power Automate pricing](https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing)). It makes most sense if your company already runs on Microsoft 365.
 
-The architectural incompatibility is fundamental. A trigger-action chain is a function from input event to output actions — the mapping is defined at configuration time. An agent is a loop: perceive current state → reason about what to do next → act → observe result → repeat. The "what to do next" step requires a runtime that supports conditional branching on LLM output, not a static step definition.
+### Pipedream: code-first integrations for developers
 
-Zapier's path branching (paid feature) gets closer — you can set "if field X contains value Y, go to path A, else path B." But the branching condition must be defined as a data rule at configuration time. An agent that says "I need to decide which path based on the semantic content of this document" requires LLM reasoning as the branching logic, not a data equality check. That's a different runtime.
+Write code steps against "3,000+" connectors with managed sign-in, or use Pipedream Connect to add integrations and MCP tools to your own agents. Free covers development only, and Startup is $99 a month billed annually with 10,000 credits ([pipedream.com/pricing](https://pipedream.com/pricing)). It suits engineers, not ops teams.
 
-For code-native teams building multi-agent systems with OpenLegion vs a TypeScript-first framework, see [OpenLegion vs Mastra — TypeScript agent framework for developer-built automation](/comparison/mastra).
+### Lindy: AI agents built for work
 
-## Pricing: Per-Task vs Per-Agent
+Lindy says it "connects to all your tools, knows everything about your company, and does real work for the whole team," with "3,000+" integrations. A free week comes with $50 of credits, and Team starts at $29.99 a month per active user for 3,000 credits ([lindy.ai/pricing](https://www.lindy.ai/pricing)). Choose it if you want an agent builder aimed at teams.
 
-### Zapier Task Counting Model and Cost at Scale
+### OpenLegion App: give the task, not the steps
 
-Zapier bills by "tasks" — each action step in a Zap counts as one task. A 3-step Zap that fires 1,000 times in a month consumes 3,000 tasks. The Professional plan allows 2,000 tasks/month at $29.99/month (June 2026 pricing). The Team plan allows 50,000 tasks/month at $103.50/month.
+A hosted AI team in your browser. You describe a job in chat, and the agent researches, works in the apps you connect, uses a browser on sites you allow, delivers files, and runs on a schedule. It asks before it sends something as you, pays, deletes or replaces something, or makes most changes in a connected app. Paid only, by invitation. More below.
 
-Task quotas make sense for the event-routing use case: a Slack-to-HubSpot Zap fires once per Slack message, consumes 2–3 tasks, and scales predictably with your message volume.
+## OpenLegion App vs Zapier, Side by Side
 
-### How LLM Agent Loops Multiply Task Counts
+Zapier runs the steps you set up. OpenLegion App takes a goal and works out the steps, which suits research and judgement more than moving the same data the same way every time.
 
-LLM-powered workflows break the per-task pricing assumption. A single agent loop resolving a complex task might:
-
-- Call a web search tool (1 task)
-- Parse the result and call a second search to clarify a finding (1 task)
-- Read an internal document (1 task)
-- Call the LLM to synthesize a draft (1 task)
-- Run a quality check against the draft (1 task)
-- Write the output to a CRM field (1 task)
-
-That's 6+ tasks for one logical "task" — finding and writing a competitive analysis entry. For a workflow that runs 100 times a month, 600 tasks. A more complex agent loop (research → draft → review → revise → publish) could consume 15–40 tasks per run. At 130 runs, that exhausts a Professional plan's 2,000-task quota entirely.
-
-The Professional plan is priced for simple event routing. At LLM-agent scale, per-task pricing grows non-linearly with task complexity. Teams discovering this often upgrade to Team or Business plans, where task pricing is higher in absolute dollars but the per-task unit cost drops — still a per-execution model that incentivizes simpler, shorter workflows.
-
-### OpenLegion's Pricing Model
-
-OpenLegion meters work in credits: every unit of work is a recorded wake with its exact cost visible. An agent that makes 40 tool calls to complete a research task is one recorded wake, not 40 items counted against a task quota. This aligns incentives: you are not penalized for building agents that reason carefully across many tool calls to produce a quality output.
-
-## Security: Centralized OAuth Storage vs Vault Isolation
-
-### Zapier's Credential Model and SOC 2 Scope
-
-Zapier holds SOC 2 Type II certification and offers HIPAA Business Associate Agreements on eligible plans. Within its security model, Zapier stores OAuth access tokens and API credentials for all connected apps in Zapier's own cloud infrastructure. When a Zap fires and calls the Slack API, Zapier injects the stored OAuth token. You authorized Zapier to hold and use your token on behalf of your account.
-
-This centralization is architecturally necessary for Zapier's SaaS model — the platform must be able to make API calls on your behalf without your presence at runtime. But it creates a single credential store that holds authentication material for every connected SaaS account across all customers.
-
-### Centralized Credential Storage: The Architectural Risk
-
-Storing OAuth tokens and API credentials for 7,000+ app integrations across all customers in a single cloud infrastructure creates a specific threat model: any vulnerability in Zapier's request-handling layer has potential reach to the credential store. SOC 2 Type II certification attests that controls were designed and operating — it does not prevent infrastructure vulnerabilities from exposing the credential store.
-
-This is the inherent blast-radius of centralizing credentials: a single infrastructure compromise affecting the credential store would affect authentication material for all connected apps across all customers. Teams in regulated industries or with contractual data-handling requirements should evaluate whether this architecture fits their risk model.
-
-For the full framework on credential isolation in agent systems, see [credential management for AI agents and vault isolation patterns](/learn/credential-management-ai-agents). For OWASP LLM threat context, see [AI agent security and OWASP LLM Top 10 controls](/learn/ai-agent-security).
-
-### OpenLegion's Per-Agent Credential Vault: Credentials Never in Agent Code
-
-OpenLegion's credential handle system inverts the credential model. An agent references an opaque handle — the credential's name — not a literal credential value. When the agent executes a tool call referencing the handle, the policy engine resolves it against the workspace's vault, injects the value into the outbound request outside the model, and the request is dispatched. The model, the receipts, and the shared record of goals and tasks never contain the plaintext credential.
-
-Per-workspace scope enforcement: a Stripe key handle provisioned in Workspace A resolves to Workspace A's Stripe key. If an agent in Workspace B attempts to resolve the same handle name, the policy engine uses Workspace B's credential scope — either returning Workspace B's Stripe key (if provisioned) or returning a permission error. Cross-workspace credential resolution is architecturally blocked, not just policy-prohibited.
-
-A compromised agent in Workspace A can exfiltrate data it has already processed. It cannot exfiltrate credentials from the vault. The vault is never in the model's context.
-
-## OpenLegion's Take
-
-Zapier solves a genuinely hard problem: connecting 7,000+ SaaS applications with no-code configuration, at a price point that scales for small teams. For ops teams routing structured data between known endpoints on predictable triggers, it is a mature and well-supported platform.
-
-The mismatch appears when teams try to bolt autonomous reasoning onto a trigger-action model. Zapier's architecture answers the question "when X happens, do Y." AI agents answer the question "given the current state of the world and my goal, what should I do next?" These are different questions requiring different runtimes.
-
-Three concrete reasons the mismatch matters at production scale:
-
-**Per-task pricing at agent scale**: Zapier's Professional plan caps at 2,000 tasks/month at $29.99/month. A single GPT-4o agent loop completing a complex task can consume 15–40 Zap tasks. At that rate, the Professional plan budget runs out in 50–130 agentic runs. This is not a pricing flaw — it's an architectural signal that the platform wasn't designed for agentic execution patterns.
-
-**Credential centralization**: Storing OAuth tokens for 7,000+ apps across all customers in centralized cloud infrastructure creates a threat model where any request-handling vulnerability has potential reach to the credential store. Zapier's SOC 2 Type II report addresses control design; it cannot prevent infrastructure vulnerabilities from exposing the credential store.
-
-**No agentic loop support**: Zap AI (launched October 2023) generates Zap definitions from natural language — a useful configuration assistant. It does not add agent loop capability. A Zapier workflow cannot retry with different reasoning on failure, spawn a sub-agent to handle a discovered edge case, or maintain state across sessions without external storage explicitly wired in as an action step.
-
-OpenLegion's credential vault (handles resolved outside the model), per-workspace ACL enforcement, and multi-agent goal-and-task coordination address each of these gaps structurally — not as add-on configuration, but as default behavior.
-
-## TL;DR: OpenLegion vs Zapier
-
-| **Dimension** | **Zapier** | **OpenLegion** |
+| | Zapier | OpenLegion App |
 |---|---|---|
-| **Architecture** | Trigger-action connector bus | Multi-agent coordination: goals → tasks → agents |
-| **AI capability** | Zap AI generates step sequences; no agentic loops | Native multi-agent orchestration with reasoning, memory, planning |
-| **Credential storage** | OAuth tokens stored in Zapier's centralized cloud | Per-agent credential vault — credentials never exposed to the model |
-| **Pricing model** | Per-task (each Zap action = 1 task); 2,000 tasks/month on Professional ($29.99/mo) | Per-task wakes metered in credits |
-| **Self-hosting** | SaaS only — no self-host option | Hosted web app — sign in with an invited Google account, nothing to install |
-| **Code extensibility** | Code steps (JS/Python) sandboxed, no package imports on free tier | Agent-written code runs in a sandbox with no network access by default |
-| **Multi-agent orchestration** | Not supported — single Zap chain only | First-class — an assistant creates teammates, delegates, and coordinates on goals |
-| **Agent memory** | No persistent state between Zap runs | Short-term, long-term, semantic, and episodic memory per agent |
-| **Security certifications** | SOC 2 Type II, HIPAA BAA available | Vault isolation, per-tenant credential scoping, no shared key surfaces |
-| **App integrations** | 7,000+ pre-built app connectors | Any HTTP/API tool via code; Google Calendar and Drive connectors |
+| **How you set up work** | Build a Zap: trigger, then actions; or set up an agent or AI step | Describe the task in chat; the agent plans the steps |
+| **What starts work** | App events, schedules, webhooks, chat with an agent | A chat message or a schedule (at most once an hour) |
+| **Apps** | 10,000+ | 83, plus your own MCP server |
+| **Price** | Free plan; Pro from $19.99 a month billed annually for 750 tasks | Plus $20 a month (10,000 credits) or Pro $50 (30,000 credits and your own Anthropic or OpenAI key); no free plan |
+| **What a step costs** | 1 task per action; AI steps and tool calls 1 to 5 tasks each | Credits for the whole task: about 3 for an everyday request on Fast, about 100 to 150 for a researched report on Thorough |
+| **Approvals** | Optional per tool in AI steps, off by default; Human in the Loop steps in Zaps | On by default for sending as you, paying, deleting and most changes in connected apps |
+| **Spending limit** | Task allowance; work stops at 3 times it with pay-per-task on | Monthly credits plus a daily limit from 250 to 5,000; no top-ups |
+| **Access** | Open sign-up | By invitation |
 
-## When to Choose Zapier
+App facts from the [App docs](https://docs.openlegion.ai/app/quickstart): [connections and approvals](https://docs.openlegion.ai/app/connections-and-approvals), [plans and limits](https://docs.openlegion.ai/app/plans-and-limits) and [the browser](https://docs.openlegion.ai/app/browser).
 
-Zapier is the right tool when:
+### When the App is the better fit
 
-**You need no-code integration, fast.** Connecting two or three SaaS apps with a trigger-action rule takes minutes in Zapier with no engineering support required. OpenLegion needs no install either — you sign in with an invited Google account — but it reasons about a goal rather than mapping one app's fields onto another's.
+**The task needs reading and judgement.** "Find three venues near our office that hold 40 people and compare prices" or "Every Friday at 4 pm, look at next week's calendar and write a prep list" are one sentence in the App. In Zapier they are an agent or a multi-step Zap with AI steps that you design.
 
-**Your connector is already in Zapier's library.** 7,000+ pre-built integrations mean the app you need is almost certainly already supported, with OAuth handled and field mapping tested. Building an equivalent integration from scratch in OpenLegion requires reading the target API's documentation.
+**You want approvals without configuring them.** The App asks first by default before risky actions, and every tool on an MCP server you add yourself asks first, even tools that only read.
 
-**Your workflows are predictable and event-driven.** "When a new deal reaches Stage 4 in Salesforce, create a Jira ticket and send a Slack notification" is exactly the use case Zapier was built for. It runs reliably at scale, with a mature Zapier support organization behind it.
+**You want a fixed monthly ceiling.** Credits cover the whole task, and when a monthly or daily limit is used up, work stops until it resets.
 
-**Your team is non-technical ops staff.** Zapier's UI is accessible to people who have never written code. OpenLegion's agents are described in plain language, and an owner reviews the judgement calls they make.
+### When Zapier is the better fit
 
-For teams that need self-hosted workflow automation with more flexibility than Zapier but still want a visual builder, see [OpenLegion vs n8n — the open-source self-hosted workflow builder comparison](/comparison/n8n).
+Instant reactions to events, high-volume syncs, an app outside the App's 83, a free plan, or open sign-up today. The App has none of these.
 
-## When to Choose OpenLegion
+## A Note on Zapier Agents
 
-OpenLegion is the right tool when:
+Zapier Agents has its own allowance of "activities", separate from tasks: 400 a month on Free and 1,500 on Pro, with at most 10 or 40 per run ([help article](https://help.zapier.com/hc/en-us/articles/26559132765325-How-is-Zapier-Agents-usage-measured), updated October 1, 2026). Zapier is moving agent work into AI by Zapier steps inside Zaps. It says it "has not set a date to turn off Agents yet" and will email users before any change ([migration guide](https://help.zapier.com/hc/en-us/articles/47402591569805-Migrating-from-Agents-to-AI-by-Zapier), updated October 1, 2026). If you build on Agents today, plan for that move.
 
-**Your task requires reasoning, not routing.** If the next step depends on the semantic content of the previous step's output — not a data field value — you need an agent runtime, not a connector bus.
+## Our Take
 
-**You need credentials isolated from the model.** Teams in regulated industries, or with contractual data-handling requirements, need credential isolation enforced by the platform, not by prompt discipline. OpenLegion's vault keeps credentials out of the model, the logs, and the shared platform surface.
+Zapier is still the default for good reasons: the biggest catalogue, the easiest builder and AI features in the same account. The case for leaving is usually cost on busy multi-step Zaps (n8n or Activepieces count a whole run once), a need to self-host (n8n, Activepieces), or a Microsoft-centred company (Power Automate). OpenLegion App is a different kind of tool. It won't replace a Zap that copies form entries into a CRM. It replaces the work you would otherwise do yourself between Zaps: the research, the brief, the weekly report, the follow-up you need to read before it goes out.
 
-**You're building multi-agent pipelines.** Supervisor-worker orchestration, parallel agent execution, delegated handoffs on a shared goal — none of these map to Zapier's single-Zap-chain model. OpenLegion's goals → tasks → agents model supports them natively.
+## CTA
 
-**Task complexity scales unpredictably.** When the number of tool calls an agent needs is determined at runtime by what it discovers, per-task pricing is the wrong model. OpenLegion meters each wake in credits, so a thorough agent costs what it uses.
-
-**You need agent memory across sessions.** Zapier Zaps start stateless every time. OpenLegion agents maintain short-term context, long-term fact memory, semantic memory (vector-indexed), and episodic memory (task history) across runs.
+**Want to hand over the task instead of building the Zap?**
+[See the App walkthrough](/app) | [Request an invitation](https://app.openlegion.ai/sign-in) | [n8n alternatives](/comparison/n8n)
 
 ---
 
@@ -18980,29 +18927,42 @@ OpenLegion is the right tool when:
 
 ## Frequently Asked Questions
 
-### Is Zapier good for AI agents?
+### What is the best alternative to Zapier?
 
-Zapier supports AI steps via built-in ChatGPT and Claude app integrations, and Zap AI (launched October 2023) generates Zap step sequences from natural language descriptions. However, these are stateless, single-pass LLM calls — not autonomous agents. A Zapier AI step calls an LLM once per Zap execution, passes the result forward, and the workflow ends. Zapier cannot run agentic loops that retry on failure with different reasoning, spawn sub-tasks when a task turns out to be more complex than expected, or maintain memory between Zap runs without explicitly routing state to an external storage step. Teams that need those capabilities require a dedicated agent platform.
+It depends on what you want to change. For a visual canvas that shows every branch, Make. For long workflows or self-hosting, n8n. For an open-source licence, Activepieces. For Microsoft 365, Power Automate. For developers, Pipedream. For AI agents, Lindy, or OpenLegion App if you want a hosted agent that asks before acting. If none of these applies, Zapier is probably still the easiest choice.
 
-### What is the main difference between Zapier and OpenLegion?
+### Is there a free Zapier alternative?
 
-Zapier is a connector bus: it routes events between SaaS apps using pre-configured trigger-action rules defined at design time. OpenLegion runs goals → tasks → agents: autonomous agents reason over tasks, call tools dynamically based on runtime decisions, delegate work to teammates, and maintain persistent state across sessions. The core architectural difference is that Zapier executes fixed workflows where every branch must be anticipated at configuration time, while OpenLegion agents determine their execution path at runtime based on the task, available context, and tool results observed during execution. One is a static pipeline; the other is a dynamic reasoning loop.
+Yes. n8n's self-hosted Community Edition and Activepieces' MIT-licensed core are free to run on your own server. Make and Activepieces also have free cloud plans with 1,000 credits a month. Zapier's own free plan has 100 tasks a month and two-step Zaps (all checked December 4, 2026).
 
-### How does Zapier pricing compare to an agent platform at scale?
+### Why is Zapier so expensive?
 
-Zapier charges per "task," where each action step in a Zap execution counts as one task. An LLM call, a Slack message, and a CRM write each count separately. A single AI agent loop completing a complex research-and-write task can fire 15–40 Zap tasks — meaning Zapier's Professional plan (2,000 tasks/month at $29.99/month as of June 2026) is exhausted in 50–130 such agent runs. Zapier's task model was designed for simple event-to-action routing where each Zap fires the same predictable number of steps; at LLM-agent scale, where step count is determined at runtime by reasoning depth, per-task pricing grows non-linearly with task complexity.
+It isn't on small volumes, but it bills almost every action step as a task. A trigger with four actions that runs 1,000 times a month uses about 4,000 tasks, which is beyond the 2,000-task Pro tier ($49 a month billed annually). n8n would count the same thing as 1,000 executions. AI steps on advanced or premium models use 3 or 5 tasks each, plus the same per tool call.
 
-### Is Zapier secure for storing API keys and OAuth tokens?
+### Is Zapier open source?
 
-Zapier holds SOC 2 Type II certification and offers HIPAA Business Associate Agreements for eligible plans. However, Zapier's architecture stores OAuth tokens and API credentials for all connected apps in Zapier's own cloud infrastructure — a centralized credential store covering 7,000+ app integrations across all customers. Storing all customer credentials in a single infrastructure creates a threat model where any request-handling vulnerability has potential reach to the credential store. SOC 2 Type II certification attests that controls were designed and operating; it does not eliminate this architectural risk. Teams requiring per-connection credential isolation or the ability to revoke individual app credentials without affecting others should evaluate alternatives that hold credentials in a vault and inject them outside the model.
+No. Zapier is a closed, cloud-only service. Open-source or source-available alternatives include Activepieces (MIT core), n8n (Sustainable Use License, which is fair-code rather than open source), Node-RED (Apache 2.0) and Windmill (AGPLv3).
 
-### Can Zapier run agentic loops that retry on failure?
+### Does Zapier have AI agents?
 
-Zapier Zaps execute linearly from trigger to final action. If a step fails, Zapier retries that specific step up to three times on paid plans, but does not support branching retry logic where the agent evaluates the failure reason and chooses a different approach. Zapier offers path branching (a paid feature) where conditional logic can route to different action sequences based on data field values — but branching conditions must be defined as data rules at configuration time. Agentic retry patterns — where a supervisor agent evaluates the failure mode and dynamically reassigns the task to a different agent with a different tool set — require a runtime that supports LLM-driven conditional execution, not a data-equality-rule branch.
+Yes. Zapier Agents is available on all plans, with its own monthly allowance of activities (400 on Free, 1,500 on Pro). Zapier is moving agent work into AI by Zapier steps inside Zaps, where you can make any tool wait for your approval. Zapier MCP lets other AI tools call Zapier actions; those calls use no tasks until January 5, 2027, then 1 task each.
 
-### What are the best open-source Zapier alternatives?
+### Can OpenLegion App replace Zapier?
 
-The most widely deployed open-source Zapier alternatives are n8n (self-hosted, TypeScript, 500+ connectors, AGPL-licensed with a commercial license for production use), Activepieces (open-source no-code automation builder), and Automatisch (MIT-licensed, Docker-first, smaller connector set). For teams that need agentic capabilities — autonomous reasoning, multi-agent coordination, vault-isolated credentials, persistent memory — rather than connector-based event routing, OpenLegion provides a hosted agent platform whose separately published engine is source-available under the PolyForm Perimeter License 1.0.1. The distinction is the same as between Zapier and OpenLegion: connector-bus automation versus agent reasoning over goals and tasks.
+For some work. Research, writing, briefs and scheduled reports that need judgement move over well. Instant event triggers, high-volume data syncs and apps outside its 83 do not, and there is no Zap import. OpenLegion App costs $20 or $50 a month, has no free plan, and is by invitation.
+
+### Is Make cheaper than Zapier?
+
+On the free plans, yes: Make gives 1,000 credits a month against Zapier's 100 tasks, and most Make actions use 1 credit, though some AI features use more. Paid plans on both depend on volume, so price your own monthly runs on both pricing pages before switching.
+
+## Related Pages
+
+- [n8n alternatives: seven options compared](/comparison/n8n)
+- [OpenClaw alternative with nothing to host](/comparison/openclaw)
+- [Agentic workflows vs trigger-action automation](/learn/agentic-workflows)
+- [Human-in-the-loop AI agents](/learn/human-in-the-loop-ai-agents)
+- [Browser-use agents](/learn/browser-use-agents)
+- [Managed AI agents](/learn/managed-agents)
 
 <!-- https://www.openlegion.ai/en/comparison/zeroclaw | last_updated: 2026-03 -->
 
@@ -19498,71 +19458,100 @@ A large context window enables agent workflows that process entire codebases, co
 | AI agent security analysis | /learn/ai-agent-security |
 | AI agent platform overview | /learn/ai-agent-platform |
 
-<!-- https://www.openlegion.ai/en/openclaw-alternative | last_updated: 2026-03 -->
+<!-- https://www.openlegion.ai/en/openclaw-alternative | last_updated: 2026-12 -->
 
-> The model settings in this article describe an earlier edition of OpenLegion. In today’s [hosted App](https://www.openlegion.ai/en/app), an active plan lets you run tasks in Fast or Thorough mode. App Pro supports your own Anthropic or OpenAI model key. See [App access and plans](https://www.openlegion.ai/en/pricing) or the [Platform integration guide](https://www.openlegion.ai/en/platform).
+# OpenClaw Alternatives: Open-Source Agents, Managed Hosts and Hosted Agents
 
-# OpenClaw Alternative: Secure AI Agents with OpenLegion
-
-If you're searching for an **OpenClaw alternative**, you've likely hit one of a few friction points: the Docker socket requirement grants too much host access for your security posture, you need credential isolation that goes beyond in-process secret masking, you want per-agent cost controls to prevent runaway spending, or you need multi-agent fleet orchestration rather than a single coding agent.
-
-OpenLegion is a hosted [AI agent framework](/learn/ai-agent-platform) built for teams that need production-grade security and governance. Sign in with an invited Google account — there is nothing to install. Models are chosen by preset: Smartest, Smart or Normal.
+OpenClaw alternatives fall into three groups: open-source agents you run yourself, such as Hermes Agent and nanobot; companies that host the original for you; and hosted agents you just sign in to. This page lists eight, each checked on December 4, 2026, with one honest line on who it suits. For a row-by-row head-to-head with OpenLegion App, see our [comparison page](/comparison/openclaw).
 
 <!-- SCHEMA: DefinitionBlock -->
 
-> **Why look for an OpenClaw alternative?**
-> Teams seek OpenClaw alternatives when they need stricter security defaults (a sandboxed run for every task, with nothing on a host of yours), credential management where agents never see raw API keys, per-agent budget enforcement, or a structured goal-and-task coordination model for auditable multi-agent operations.
+> **What counts as an OpenClaw alternative?**
+> OpenClaw is a free, MIT-licensed personal AI assistant that you run on your own computer or server and talk to from chat apps such as WhatsApp and Telegram. It has about 396,000 GitHub stars. An alternative is anything that does the same job: an agent that remembers you, uses tools, runs on a schedule and acts for you. Some are smaller open-source projects, some are hosting services, and some are products you simply sign in to.
 
-## TL;DR
+## Why People Look Elsewhere
 
-- **Sandboxed task runs** — Each task runs on demand in its own sandbox. No network access by default, and nothing left running afterwards.
-- **Vault-held credentials** — Credentials live in a vault and the model only ever holds a handle. Agents never see raw keys; the credential is injected outside the model.
-- **Per-agent budget controls** — Every agent carries its own credit budget with a hard cutoff. No surprise bills.
-- **Goal-and-task coordination** — Goals → tasks → agents, with an assistant that creates the teammates it needs and delegates to them.
-- **Web chat in the App** — An invited App user can assign work to the Assistant and review files in chat.
-- **Nothing to run** — A hosted web app. No Redis, no Kubernetes, no servers of your own.
+**It is a lot of software to trust.** OpenClaw runs shell commands and holds your accounts. The NanoClaw author's reason for starting a smaller project was that OpenClaw "has nearly half a million lines of code, 53 config files, and 70+ dependencies" ([NanoClaw README](https://github.com/nanocoai/nanoclaw)).
 
-## Quick Comparison
+**Its security record.** A one-click remote code execution flaw was fixed in version 2026.1.29 ([advisory GHSA-g8p2-7wf7-98mq](https://github.com/openclaw/openclaw/security/advisories/GHSA-g8p2-7wf7-98mq), January 31, 2026), and researchers have reported exposed instances and malicious skills. Our [OpenClaw comparison](/comparison/openclaw) has the record and its sources.
 
-| Capability | OpenClaw | OpenLegion |
-|---|---|---|
-| **Agent isolation** | Process-level | Sandboxed run per task, no network by default, nothing on your host |
-| **Credential handling** | Secret Registry — secrets accessible to agent process | Credential vault — agents never see raw keys |
-| **Cost controls** | None | Per-agent credit budgets with hard cutoff |
-| **Coordination** | Event-sourced, SDK-based | Goals → tasks → agents, with an assistant that delegates |
-| **Multi-agent** | Single-agent primary, SDK supports multi | Native teams with a shared record of goals and tasks, event wakes, and structured delegation |
-| **Deployment channels** | Web GUI, CLI | Web chat, Telegram, webhooks, Slack, inbound email |
-| **Dependencies** | Python, Docker (+ ecosystem) | None — a hosted web app, nothing to install |
-| **LLM support** | LiteLLM-compatible | Smartest, Smart and Normal presets |
-| **Community** | 200K+ GitHub stars | New project, small team |
-| **Best for** | AI-driven software development | Secure multi-agent team operations |
+**Hardware.** Some people want an agent that fits on a small board or an old laptop.
 
-For a deeper breakdown of architecture differences, see our full [OpenLegion vs OpenClaw comparison](/comparison/openclaw).
+**Not wanting to run a server at all.** Updates, uptime, backups and keeping it off the public internet are your job with any self-hosted agent.
 
-## Why Teams Switch
+## Eight Options at a Glance
 
-**Security teams** flag the Docker socket requirement. Mounting `/var/run/docker.sock` into the agent container is effectively root-equivalent access to the host. OpenLegion runs inside the hosted platform and never touches your machine — no socket to mount, no host of yours to reach.
+GitHub stars and licences read December 4, 2026.
 
-**Teams handling production credentials** need more than secret masking. OpenClaw's Secret Registry masks secrets in output, but the secrets still exist in the agent's process memory. OpenLegion's credential vault keeps secrets entirely outside the model — the agent sends a request by handle, the platform injects the credential, and the agent receives the result. Even a fully compromised agent cannot extract credentials.
+| Option | Group | Licence | Runs on | Cost |
+|---|---|---|---|---|
+| **Hermes Agent** | Open source, self-hosted (or Nous's cloud) | MIT | Your computer, a VPS or serverless; Hermes Cloud on Nous Portal | Free; Nous Portal Plus $20 a month includes a cloud agent |
+| **nanobot** | Open source, self-hosted | MIT | Your laptop or a small VPS | Free, plus your model |
+| **NanoClaw** | Open source, self-hosted | MIT | Your machine, one container per agent | Free, plus your model |
+| **ZeroClaw** | Open source, self-hosted | Apache 2.0 | A single Rust binary, any OS | Free, plus your model |
+| **PicoClaw** | Open source, self-hosted | MIT | Small boards and old hardware | Free, plus your model |
+| **Managed OpenClaw** | OpenClaw run by a host | MIT (OpenClaw) | The host's servers | Hostinger from $4.99 a month on a 24-month term; Agent 37 by the minute |
+| **Manus** | Hosted agent | Proprietary | Manus's servers | Free plan with limited credits; paid Pro and Team plans |
+| **OpenLegion App** | Hosted AI team | Proprietary | OpenLegion's servers | Plus $20 a month, Pro $50; by invitation |
 
-**Teams burning budget on agent loops** need hard limits. Without built-in cost controls, a recursive loop or misconfigured agent can consume hundreds of dollars before manual intervention. OpenLegion's per-agent budget controls enforce limits at the [orchestration layer](/learn/ai-agent-orchestration) with automatic cutoff.
+## Self-Hosted: Hermes Agent, nanobot, NanoClaw, ZeroClaw and PicoClaw
 
-An invited App user can assign work to the Assistant and review files in chat.
+### Hermes Agent: the biggest OpenClaw-style project after OpenClaw
 
-## Getting Started
+From Nous Research, MIT-licensed, about 268,000 stars. It writes reusable skills from its own past work ("Skills self-improve during use"), runs on Linux, macOS, Windows or a $5 VPS, talks through Telegram, Discord, Slack, WhatsApp, Signal or email, and works with "any model you want" ([GitHub](https://github.com/NousResearch/hermes-agent)). If you don't want a server, Nous Portal's $20 Plus plan includes Hermes usage within daily, weekly and monthly limits and "a Cloud agent with up to 4 GB RAM and 25 GB disk" ([portal.nousresearch.com](https://portal.nousresearch.com/)). Choose it if you want OpenClaw's reach with an agent that learns.
 
-```text
-1. Open the app and sign in with an invited Google account.
-2. Tell the Assistant what you need.
-3. Review the file it delivers in chat.
-```
+### nanobot: a small Python agent with a web UI
 
-An invited App user can assign work to the Assistant and review files in chat.
+From HKUDS, MIT-licensed, about 50,500 stars. A "lightweight, open-source, self-hosted personal AI agent written in Python" with a browser workbench and a terminal UI, 15+ chat apps, MCP support, scheduled tasks, and cloud or local models through Ollama, vLLM or LM Studio ([GitHub](https://github.com/HKUDS/nanobot)). Choose it if you want something you can read end to end. See [nanobot vs OpenLegion](/comparison/nanobot).
+
+### NanoClaw: each agent in its own container
+
+MIT-licensed, about 31,200 stars. One host process, with every agent in its own Linux container "with filesystem isolation, not merely behind permission checks." It runs on the coding-agent harness you pick (Claude Code by default, or Codex, Cursor or OpenCode) and talks through Slack, WhatsApp, Telegram and Discord ([GitHub](https://github.com/nanocoai/nanoclaw)). Choose it if isolation on your own machine is the priority. See [NanoClaw vs OpenLegion](/comparison/nanoclaw).
+
+### ZeroClaw: one Rust binary
+
+Apache 2.0, about 33,700 stars. "A single Rust binary you configure and run," with about 20 model providers including Ollama, 30+ channels, and tools for the shell, a browser and HTTP ([GitHub](https://github.com/zeroclaw-labs/zeroclaw)). Choose it for a small, fast install on any operating system. See [ZeroClaw vs OpenLegion](/comparison/zeroclaw).
+
+### PicoClaw: for $10 hardware
+
+From Sipeed, MIT-licensed, about 30,200 stars. Written in Go, it targets "$10 hardware" with very little memory. Its README warns that it "is in early rapid development" and says not to deploy it to production before v1.0 ([GitHub](https://github.com/sipeed/picoclaw)). Choose it for a hobby board, not for your work accounts yet. See [PicoClaw vs OpenLegion](/comparison/picoclaw).
+
+IronClaw from NEAR AI (Apache 2.0, about 12,700 stars) is another self-hosted option, built around privacy and security ([GitHub](https://github.com/nearai/ironclaw)).
+
+## Managed Hosting: Hostinger and Agent 37
+
+There is no official hosted OpenClaw. Third parties sell it:
+
+- **Hostinger** has a one-click managed OpenClaw plan from $4.99 a month on a 24-month term, paid up front ($119.76), renewing at $9.99 a month ([hostinger.com/openclaw](https://www.hostinger.com/openclaw)).
+- **Agent 37** runs OpenClaw, Hermes and other agents in sandboxes billed by the minute. New accounts get $5 of credit, and a 2 vCPU, 4 GB sandbox running all month costs $4.76 ([agent37.com](https://www.agent37.com/)).
+
+You still choose and usually pay for the model, and you still configure OpenClaw's approvals and sandbox. What the host patches for you depends on the host. This is the cheapest way to keep OpenClaw itself without owning a server.
+
+## Hosted Agents: Manus and OpenLegion App
+
+### Manus: a general-purpose agent in the browser
+
+Manus runs tasks on its own servers. It has a free plan with "limited monthly credits" and paid Pro and Team plans ([Manus plans](https://manus.im/docs/introduction/plans)). Choose it if you want a general hosted agent with a free plan to try first. See [Manus vs OpenLegion](/comparison/manus-ai).
+
+### OpenLegion App: a hosted AI team that asks before it acts
+
+You sign in at app.openlegion.ai and give tasks to an Assistant, plus specialist agents you add. They research the web, read attachments, deliver files, work in 83 connectable apps or your own MCP server, use a hosted browser on sites you allow, and run on schedules while the App is closed. Out of the box, an agent asks before it sends something as you, pays, deletes or replaces something, makes most changes in a connected app, or uses a new website ([connections and approvals](https://docs.openlegion.ai/app/connections-and-approvals)). There is no shell. Plus is $20 a month for 10,000 credits, Pro is $50 for 30,000 credits and your own Anthropic or OpenAI key, and you set a daily limit ([plans and limits](https://docs.openlegion.ai/app/plans-and-limits)). There is no free plan, no self-hosted edition and no chat-app channel such as WhatsApp, and access is by invitation.
+
+## How to Choose
+
+- **You want free and open, on your hardware:** Hermes Agent for features, nanobot or NanoClaw for a codebase you can read, ZeroClaw or PicoClaw for small machines.
+- **You want OpenClaw itself, without a server:** a managed host such as Hostinger or Agent 37.
+- **You want an agent in your chat apps:** stay self-hosted; most hosted agents, OpenLegion App included, don't answer in WhatsApp or Telegram.
+- **You want nothing to configure and approvals on by default:** a hosted agent. OpenLegion App is built for that, at a price.
+
+## Our Take
+
+Most people searching for OpenClaw alternatives want one of two things: the same idea with less code to trust, or the same idea with no server to run. The open-source projects above answer the first well, and Hermes Agent and nanobot have real communities behind them. Managed hosts answer the second cheaply, but you are still running OpenClaw's defaults. OpenLegion App answers the second differently: a hosted service where the risky actions ask first and the spending stops at a limit you set. It costs more than a $5 host, is invite-only and reaches you in fewer places, so it is the right pick only if not being the administrator is the point.
 
 ## CTA
 
-**Ready for a secure OpenClaw alternative?**
-[See the App walkthrough](/app) | [V1 engine documentation (archived)](https://docs.openlegion.ai/previous-system)
+**Want an AI team with nothing to host?**
+[See the App walkthrough](/app) | [Request an invitation](https://app.openlegion.ai/sign-in) | [OpenLegion vs OpenClaw](/comparison/openclaw)
 
 ---
 
@@ -19572,39 +19561,33 @@ An invited App user can assign work to the Assistant and review files in chat.
 
 ### What is the best OpenClaw alternative?
 
-For teams whose primary concern is security and governance, OpenLegion is the most direct OpenClaw alternative. It provides capabilities OpenClaw lacks: a sandboxed run for every task with nothing on a host of yours, vault-held credentials, per-agent budget enforcement, and a goal-and-task coordination model (goals → tasks → agents). For teams focused on stateful workflow flexibility, LangGraph is another strong alternative. See our full [AI agent frameworks comparison](/learn/ai-agent-frameworks).
+It depends on why you are leaving. Hermes Agent is the closest open-source match with the largest community after OpenClaw. nanobot and NanoClaw are smaller codebases, and NanoClaw puts each agent in its own container. ZeroClaw and PicoClaw suit small machines. A managed host keeps OpenClaw without a server. A hosted agent such as Manus or OpenLegion App removes the setup entirely.
 
-### Why choose a managed OpenClaw alternative?
+### Is there a free OpenClaw alternative?
 
-A managed OpenClaw alternative handles the operational security layer that self-hosted OpenClaw deployments require you to build: run isolation, credential vaulting, cost tracking, and multi-channel deployment. OpenLegion provides these as built-in platform features. This removes the DevOps investment needed to move from prototype to production while improving the security posture of your agent team.
+Yes. Hermes Agent, nanobot, NanoClaw, ZeroClaw and PicoClaw are all free and open source under MIT or Apache 2.0. You pay for the computer and the AI model, unless you run a local model. Nous Portal also has a free plan limited to free models.
 
-### OpenClaw vs OpenLegion: which should I use?
+### What is the difference between OpenClaw and Hermes Agent?
 
-Use OpenClaw if you need a specialized AI coding agent, want the largest open-source community, or prioritize maximum self-hosted flexibility. Use OpenLegion if you need credential isolation (agents never see keys), per-agent budget controls, a structured goal-and-task coordination model, or you're deploying agent teams across customer-facing channels. For a detailed comparison, see [OpenLegion vs OpenClaw](/comparison/openclaw).
+Both are open-source personal agents you run yourself, reached through chat apps. Hermes Agent, from Nous Research, creates and improves reusable skills from its own work, and Nous sells a hosted cloud agent in its $20 Plus plan. OpenClaw has the larger community (about 396,000 stars against 268,000 on December 4, 2026) and the bigger ecosystem of skills and hosts.
 
-### Does OpenLegion require my LLM API keys?
+### Can I get OpenClaw hosted for me?
 
-No. Models come with the platform and are chosen by preset — Smartest, Smart or Normal — per agent or per workspace, so there are no provider keys to bring. Work is metered in credits and the exact cost of each task is visible. Credentials you connect live in a vault and are injected outside the model, which only ever holds a handle. Agents never see raw keys.
+Not from the OpenClaw project. Hostinger sells managed OpenClaw from $4.99 a month on a 24-month term, renewing at $9.99, and Agent 37 bills sandboxes by the minute, about $4.76 a month for one running all month (checked December 4, 2026). The model usually costs extra, and OpenClaw's settings are still yours to get right.
 
-### Can I self-host instead of using hosted OpenLegion?
+### Is OpenLegion App an OpenClaw alternative?
 
-The archived V1 engine is available under the PolyForm Perimeter License 1.0.1. OpenLegion runs the current App and Platform as hosted services. Access to OpenLegion App is by invitation.
+For people who want a personal AI agent without hosting or securing one. It is a hosted web app with approvals on by default, 83 apps, a browser on sites you allow, and schedules. It is not open source, has no shell or chat-app channels, costs $20 or $50 a month, and is by invitation. Our [OpenClaw comparison](/comparison/openclaw) covers the trade-offs row by row.
 
-### How hard is it to migrate from OpenClaw to OpenLegion?
+### Which OpenClaw alternative is the most secure?
 
-There is nothing to install, so migration is configuration, not deployment. LLM routing does not transfer: OpenLegion chooses models by preset — Smartest, Smart or Normal. Tool integrations require adaptation to OpenLegion's permission matrix, and you'll describe agent teams to the assistant in the app. Credential migration is a one-time vault configuration. The main trade-off: you gain sandboxed runs, vault-held credentials, and budget controls; you lose OpenClaw's specialized coding capabilities and its large community ecosystem.
+None is secure by default in every setup, and the answer depends on what you trust. NanoClaw isolates each agent in a container on your machine, and IronClaw is built around privacy and security. A hosted agent such as OpenLegion App removes the server you would otherwise patch and expose, but it still reads web pages and files, so connect only the accounts a task needs.
 
----
+## Related Pages
 
-## Internal Links to Include
-
-| Anchor Text | Destination |
-|---|---|
-| AI agent platform | /learn/ai-agent-platform |
-| AI agent orchestration | /learn/ai-agent-orchestration |
-| AI agent frameworks comparison | /learn/ai-agent-frameworks |
-| AI agent security | /learn/ai-agent-security |
-| OpenClaw alternative | /openclaw-alternative |
-| OpenLegion vs OpenClaw | /comparison/openclaw |
-| Documentation | /docs |
-| GitHub | https://github.com/openlegion-ai/openlegion |
+- [OpenLegion vs OpenClaw: an OpenClaw alternative with nothing to host](/comparison/openclaw)
+- [nanobot vs OpenLegion](/comparison/nanobot)
+- [NanoClaw vs OpenLegion](/comparison/nanoclaw)
+- [ZeroClaw vs OpenLegion](/comparison/zeroclaw)
+- [PicoClaw vs OpenLegion](/comparison/picoclaw)
+- [Manus vs OpenLegion](/comparison/manus-ai)

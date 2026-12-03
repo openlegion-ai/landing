@@ -114,7 +114,7 @@ Some articles describe OpenLegion V1, an archived Python runtime with one Docker
 - OpenLegion vs Manus AI — Detailed Comparison (historical product examples): https://www.openlegion.ai/en/comparison/manus-ai
 - Mastra Alternative — Security-First AI Agent Platform (historical product examples): https://www.openlegion.ai/en/comparison/mastra
 - OpenLegion vs MemU — Detailed Comparison (2026) (historical product examples): https://www.openlegion.ai/en/comparison/memu
-- n8n Alternative — OpenLegion Agent Platform vs Workflow Automation (historical product examples): https://www.openlegion.ai/en/comparison/n8n
+- n8n Alternatives (2026): 7 Options Compared: https://www.openlegion.ai/en/comparison/n8n
 - OpenLegion vs nanobot — Detailed Comparison (2026) (historical product examples): https://www.openlegion.ai/en/comparison/nanobot
 - OpenLegion vs NanoClaw — Detailed Comparison (2026) (historical product examples): https://www.openlegion.ai/en/comparison/nanoclaw
 - OpenLegion vs OpenAI Agents SDK — Detailed Comparison (historical product examples): https://www.openlegion.ai/en/comparison/openai-agents-sdk
@@ -123,10 +123,10 @@ Some articles describe OpenLegion V1, an archived Python runtime with one Docker
 - OpenLegion vs PicoClaw — Detailed Comparison (2026) (historical product examples): https://www.openlegion.ai/en/comparison/picoclaw
 - Pydantic AI Alternatives (2026): Frameworks vs a Hosted Platform: https://www.openlegion.ai/en/comparison/pydantic-ai
 - Semantic Kernel Alternative — Security-First Agent Platform (historical product examples): https://www.openlegion.ai/en/comparison/semantic-kernel
-- OpenLegion vs Zapier: The AI Agent Alternative to Workflow Automation (historical product examples): https://www.openlegion.ai/en/comparison/zapier
+- Zapier Alternatives (2026): 7 Options Compared: https://www.openlegion.ai/en/comparison/zapier
 - OpenLegion vs ZeroClaw — Detailed Comparison (2026) (historical product examples): https://www.openlegion.ai/en/comparison/zeroclaw
 
 ### More
 - AI Social Media Management Software — Autonomous Agent Platform: https://www.openlegion.ai/en/ai-social-media-management
 - Run DeepSeek-Based Agents Securely with OpenLegion (2026) (historical product examples): https://www.openlegion.ai/en/deepseek-v4-agents
-- OpenClaw Alternative — OpenLegion (historical product examples): https://www.openlegion.ai/en/openclaw-alternative
+- OpenClaw Alternatives (2026): Self-Hosted and Hosted: https://www.openlegion.ai/en/openclaw-alternative

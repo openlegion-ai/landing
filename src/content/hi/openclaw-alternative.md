@@ -1,89 +1,124 @@
 ---
-title: OpenClaw विकल्प — OpenLegion
+title: "OpenClaw के विकल्प (2026): सेल्फ़-होस्टेड और होस्टेड"
 description: >-
-  OpenClaw विकल्प की तलाश में हैं? OpenLegion sandboxed task runs, vault में रखे
-  credentials, प्रति-एजेंट बजट controls, और goal-and-task coordination
-  (goals → tasks → एजेंट्स) प्रदान करता है।
+  OpenClaw के विकल्प तीन समूहों में: ख़ुद चलाने वाले ओपन-सोर्स एजेंट (Hermes
+  Agent, nanobot, NanoClaw, ZeroClaw, PicoClaw), मैनेज्ड होस्ट, होस्टेड एजेंट।
 slug: /openclaw-alternative
-primary_keyword: openclaw alternative
+primary_keyword: OpenClaw के विकल्प
 secondary_keywords:
-  - openclaw replacement
-  - openclaw security issues
-  - openclaw vs openlegion
-  - best openclaw alternative 2026
-  - secure openclaw alternative
+  - OpenClaw विकल्प
+  - ओपन सोर्स OpenClaw विकल्प
+  - सेल्फ़-होस्टेड OpenClaw विकल्प
+  - होस्टेड OpenClaw
+  - OpenClaw बनाम Hermes Agent
+  - OpenClaw बनाम nanobot
+  - OpenClaw बनाम NanoClaw
+  - मैनेज्ड OpenClaw होस्टिंग
 date_published: 2026-03
-last_updated: 2026-03
+last_updated: 2026-12
 schema_types:
   - FAQPage
 related:
   - /comparison/openclaw
-  - /comparison/langgraph-vs-openlegion
-  - /learn/ai-agent-frameworks
-  - /learn/ai-agent-security
+  - /comparison/nanobot
+  - /comparison/nanoclaw
+  - /comparison/zeroclaw
+  - /comparison/picoclaw
+  - /comparison/manus-ai
 ---
 
-# OpenClaw विकल्प: OpenLegion के साथ Secure AI एजेंट्स
+# OpenClaw के विकल्प: ओपन-सोर्स एजेंट, मैनेज्ड होस्ट और होस्टेड एजेंट
 
-यदि आप एक **OpenClaw विकल्प** की तलाश में हैं, तो आप संभवतः कुछ friction points में से एक पर पहुँचे हैं: Docker socket आवश्यकता आपकी सुरक्षा posture के लिए बहुत अधिक host access प्रदान करती है, आपको credential isolation चाहिए जो in-process secret masking से आगे जाती है, आप runaway spending को रोकने के लिए प्रति-एजेंट cost controls चाहते हैं, या आपको एक single coding एजेंट के बजाय multi-agent fleet orchestration चाहिए।
-
-OpenLegion एक hosted [AI एजेंट फ्रेमवर्क](/learn/ai-agent-platform) है जो production-grade सुरक्षा और governance की आवश्यकता वाली teams के लिए बनाया गया है। आमंत्रित Google खाते से sign in करें — install करने को कुछ नहीं है। Models preset से चुने जाते हैं: Smartest, Smart या Normal।
+OpenClaw के विकल्प तीन समूहों में आते हैं: ओपन-सोर्स एजेंट जिन्हें आप ख़ुद चलाते हैं, जैसे Hermes Agent और nanobot; कंपनियाँ जो मूल OpenClaw को आपके लिए होस्ट करती हैं; और होस्टेड एजेंट, जिनमें आपको बस साइन इन करना होता है। इस पेज पर आठ विकल्प हैं, हर एक 4 दिसंबर 2026 को जाँचा गया, और हर एक के साथ एक ईमानदार पंक्ति कि वह किसके लिए ठीक है। OpenLegion App के साथ पंक्ति-दर-पंक्ति सीधी तुलना के लिए हमारा [तुलना पेज](/comparison/openclaw) देखें।
 
 <!-- SCHEMA: DefinitionBlock -->
 
-> **OpenClaw विकल्प क्यों खोजें?**
-> Teams OpenClaw विकल्प तब खोजती हैं जब उन्हें कठोर सुरक्षा defaults चाहिए (हर task के लिए एक sandboxed run, आपके किसी host पर कुछ भी नहीं), credential management जहाँ एजेंट्स कच्ची API keys कभी नहीं देखते, प्रति-एजेंट बजट enforcement, या auditable multi-agent operations के लिए एक संरचित goal-and-task coordination model।
+> **OpenClaw विकल्प किसे माना जाए?**
+> OpenClaw एक मुफ़्त, MIT लाइसेंस वाला पर्सनल AI असिस्टेंट है, जिसे आप अपने कंप्यूटर या सर्वर पर चलाते हैं और WhatsApp व Telegram जैसे चैट ऐप्स से उससे बात करते हैं। उसके लगभग 396,000 GitHub स्टार हैं। विकल्प वह कुछ भी है जो यही काम करे: ऐसा एजेंट जो आपको याद रखे, टूल्स इस्तेमाल करे, शेड्यूल पर चले और आपकी ओर से काम करे। कुछ विकल्प छोटे ओपन-सोर्स प्रोजेक्ट हैं, कुछ होस्टिंग सेवाएँ हैं, और कुछ ऐसे प्रोडक्ट हैं जिनमें आप बस साइन इन करते हैं।
 
-## TL;DR
+## लोग दूसरे विकल्प क्यों ढूँढते हैं
 
-- **Sandboxed task runs** — प्रत्येक task on demand अपने sandbox में चलता है। Default पर कोई network access नहीं, और बाद में कुछ भी चलता हुआ नहीं छूटता।
-- **Vault में रखे credentials** — Credentials एक vault में रहते हैं और model के पास सिर्फ़ एक handle रहता है। एजेंट्स कच्ची keys कभी नहीं देखते; credential model के बाहर inject होता है।
-- **प्रति-एजेंट बजट controls** — हर एजेंट का अपना credit बजट होता है, hard cutoff के साथ। कोई surprise bills नहीं।
-- **Goal-and-task coordination** — Goals → tasks → एजेंट्स, एक assistant के साथ जो ज़रूरी teammates बनाता है और उन्हें delegate करता है।
-- **App में वेब चैट** — निमंत्रण मिलने पर आप असिस्टेंट को काम सौंप सकते हैं और चैट में फ़ाइलें देख सकते हैं।
-- **चलाने को कुछ नहीं** — एक hosted web app। कोई Redis नहीं, कोई Kubernetes नहीं, आपके अपने कोई servers नहीं।
+**इतने बड़े सॉफ़्टवेयर पर भरोसा करना पड़ता है।** OpenClaw शेल कमांड चलाता है और आपके अकाउंट्स अपने पास रखता है। NanoClaw के लेखक ने एक छोटा प्रोजेक्ट शुरू करने की वजह यह बताई कि OpenClaw में "लगभग पाँच लाख लाइनों का कोड, 53 कॉन्फ़िग फ़ाइलें और 70+ डिपेंडेंसी हैं" ([NanoClaw README](https://github.com/nanocoai/nanoclaw))।
 
-## त्वरित तुलना
+**उसका सुरक्षा रिकॉर्ड।** एक-क्लिक रिमोट कोड एक्ज़ीक्यूशन की एक खामी वर्ज़न 2026.1.29 में ठीक की गई ([एडवाइज़री GHSA-g8p2-7wf7-98mq](https://github.com/openclaw/openclaw/security/advisories/GHSA-g8p2-7wf7-98mq), 31 जनवरी 2026), और शोधकर्ताओं ने इंटरनेट पर खुले इंस्टेंस और दुर्भावनापूर्ण स्किल्स की रिपोर्ट की है। हमारी [OpenClaw तुलना](/comparison/openclaw) में यह रिकॉर्ड और उसके स्रोत हैं।
 
-| क्षमता | OpenClaw | OpenLegion |
-|---|---|---|
-| **एजेंट isolation** | Process-level | प्रति task sandboxed run, default पर कोई network नहीं, आपके host पर कुछ नहीं |
-| **Credential handling** | Secret Registry — secrets एजेंट process के लिए accessible | Credential vault — एजेंट्स कच्ची keys कभी नहीं देखते |
-| **Cost controls** | कोई नहीं | Hard cutoff के साथ प्रति-एजेंट credit budgets |
-| **Coordination** | Event-sourced, SDK-आधारित | Goals → tasks → एजेंट्स, एक assistant के साथ जो delegate करता है |
-| **Multi-agent** | Single-agent primary, SDK multi को support करता है | Goals और tasks के साझा record, event wakes, और संरचित delegation के साथ native teams |
-| **Deployment channels** | Web GUI, CLI | Web chat, Telegram, webhooks, Slack, inbound email |
-| **Dependencies** | Python, Docker (+ ecosystem) | कोई नहीं — एक hosted web app, install करने को कुछ नहीं |
-| **LLM support** | LiteLLM-compatible | Smartest, Smart और Normal presets |
-| **समुदाय** | 200K+ GitHub stars | नई परियोजना, छोटी team |
-| **Best for** | AI-driven software development | Secure multi-agent team operations |
+**हार्डवेयर।** कुछ लोग ऐसा एजेंट चाहते हैं जो किसी छोटे बोर्ड या पुराने लैपटॉप पर चल जाए।
 
-Architecture अंतरों के गहन breakdown के लिए, हमारा पूर्ण [OpenLegion बनाम OpenClaw comparison](/comparison/openclaw) देखें।
+**सर्वर चलाना ही न चाहना।** किसी भी सेल्फ़-होस्टेड एजेंट के साथ अपडेट, अपटाइम, बैकअप और उसे पब्लिक इंटरनेट से दूर रखना आपकी ज़िम्मेदारी है।
 
-## Teams क्यों Switch करती हैं
+## एक नज़र में आठ विकल्प
 
-**सुरक्षा teams** Docker socket आवश्यकता को flag करती हैं। एजेंट कंटेनर में `/var/run/docker.sock` mount करना effectively host पर root-equivalent access है। OpenLegion hosted प्लेटफ़ॉर्म के अंदर चलता है और आपकी machine को कभी नहीं छूता — mount करने के लिए कोई socket नहीं, पहुँचने के लिए आपका कोई host नहीं।
+GitHub स्टार और लाइसेंस 4 दिसंबर 2026 को पढ़े गए।
 
-**Production credentials handle करने वाली Teams** को secret masking से अधिक चाहिए। OpenClaw का Secret Registry output में secrets को mask करता है, लेकिन secrets अभी भी एजेंट के process memory में मौजूद हैं। OpenLegion का credential vault secrets को पूरी तरह से model के बाहर रखता है — एजेंट handle से एक request भेजता है, प्लेटफ़ॉर्म credential inject करता है, और एजेंट परिणाम प्राप्त करता है। पूरी तरह compromised एजेंट भी credentials extract नहीं कर सकता।
+| विकल्प | समूह | लाइसेंस | कहाँ चलता है | लागत |
+|---|---|---|---|---|
+| **Hermes Agent** | ओपन सोर्स, सेल्फ़-होस्टेड (या Nous का क्लाउड) | MIT | आपका कंप्यूटर, VPS या सर्वरलेस; Nous Portal पर Hermes Cloud | मुफ़्त; Nous Portal Plus ($20 प्रति माह) में एक क्लाउड एजेंट शामिल |
+| **nanobot** | ओपन सोर्स, सेल्फ़-होस्टेड | MIT | आपका लैपटॉप या छोटा VPS | मुफ़्त, साथ में आपके मॉडल का ख़र्च |
+| **NanoClaw** | ओपन सोर्स, सेल्फ़-होस्टेड | MIT | आपकी मशीन, हर एजेंट के लिए एक कंटेनर | मुफ़्त, साथ में आपके मॉडल का ख़र्च |
+| **ZeroClaw** | ओपन सोर्स, सेल्फ़-होस्टेड | Apache 2.0 | एक अकेली Rust बाइनरी, कोई भी OS | मुफ़्त, साथ में आपके मॉडल का ख़र्च |
+| **PicoClaw** | ओपन सोर्स, सेल्फ़-होस्टेड | MIT | छोटे बोर्ड और पुराना हार्डवेयर | मुफ़्त, साथ में आपके मॉडल का ख़र्च |
+| **मैनेज्ड OpenClaw** | किसी होस्ट द्वारा चलाया गया OpenClaw | MIT (OpenClaw) | होस्ट के सर्वर | Hostinger $4.99 प्रति माह से, 24 महीने की अवधि पर; Agent 37 प्रति मिनट |
+| **Manus** | होस्टेड एजेंट | प्रोप्राइटरी | Manus के सर्वर | सीमित क्रेडिट वाला फ़्री प्लान; पेड Pro और Team प्लान |
+| **OpenLegion App** | होस्टेड AI टीम | प्रोप्राइटरी | OpenLegion के सर्वर | Plus $20 प्रति माह, Pro $50; आमंत्रण से |
 
-**एजेंट loops पर बजट burn करने वाली Teams** को hard limits चाहिए। अंतर्निहित cost controls के बिना, एक recursive loop या misconfigured एजेंट manual intervention से पहले सैकड़ों dollars consume कर सकता है। OpenLegion का प्रति-एजेंट बजट controls स्वचालित cutoff के साथ [orchestration layer](/learn/ai-agent-orchestration) पर limits enforce करता है।
+## सेल्फ़-होस्टेड: Hermes Agent, nanobot, NanoClaw, ZeroClaw और PicoClaw
 
-निमंत्रण मिलने पर आप असिस्टेंट को काम सौंप सकते हैं और चैट में फ़ाइलें देख सकते हैं।
+### Hermes Agent: OpenClaw के बाद OpenClaw जैसा सबसे बड़ा प्रोजेक्ट
 
-## शुरुआत
+Nous Research का, MIT लाइसेंस, लगभग 268,000 स्टार। यह अपने ही पिछले काम से दोबारा इस्तेमाल होने वाली स्किल्स लिखता है ("इस्तेमाल के दौरान स्किल्स ख़ुद बेहतर होती जाती हैं"), Linux, macOS, Windows या $5 के VPS पर चलता है, Telegram, Discord, Slack, WhatsApp, Signal या ईमेल से बात करता है, और "आपकी पसंद के किसी भी मॉडल" के साथ काम करता है ([GitHub](https://github.com/NousResearch/hermes-agent))। अगर आप सर्वर नहीं चाहते, तो Nous Portal के $20 वाले Plus प्लान में दैनिक, साप्ताहिक और मासिक सीमाओं के भीतर Hermes का इस्तेमाल शामिल है, और "4 GB तक RAM और 25 GB डिस्क वाला एक क्लाउड एजेंट" भी ([portal.nousresearch.com](https://portal.nousresearch.com/))। इसे चुनें अगर आप OpenClaw जैसी पहुँच के साथ ऐसा एजेंट चाहते हैं जो सीखता है।
 
-```text
-1. App खोलें और आमंत्रित Google खाते से sign in करें।
-2. असिस्टेंट को बताएँ कि आपको क्या चाहिए।
-3. चैट में दी गई फ़ाइल की समीक्षा करें।
-```
+### nanobot: वेब UI वाला एक छोटा Python एजेंट
 
-निमंत्रण मिलने पर आप असिस्टेंट को काम सौंप सकते हैं और चैट में फ़ाइलें देख सकते हैं।
+HKUDS का, MIT लाइसेंस, लगभग 50,500 स्टार। "Python में लिखा एक हल्का, ओपन-सोर्स, सेल्फ़-होस्टेड पर्सनल AI एजेंट", जिसमें ब्राउज़र वर्कबेंच और टर्मिनल UI, 15+ चैट ऐप्स, MCP सपोर्ट, शेड्यूल किए गए टास्क, और Ollama, vLLM या LM Studio के ज़रिए क्लाउड या लोकल मॉडल हैं ([GitHub](https://github.com/HKUDS/nanobot))। इसे चुनें अगर आप ऐसा कुछ चाहते हैं जिसे शुरू से आख़िर तक पढ़ सकें। देखें [nanobot बनाम OpenLegion](/comparison/nanobot)।
+
+### NanoClaw: हर एजेंट अपने कंटेनर में
+
+MIT लाइसेंस, लगभग 31,200 स्टार। एक होस्ट प्रोसेस, और हर एजेंट अपने अलग Linux कंटेनर में, "फ़ाइलसिस्टम आइसोलेशन के साथ, सिर्फ़ परमिशन चेक के पीछे नहीं।" यह आपकी चुनी हुई कोडिंग-एजेंट हार्नेस पर चलता है (डिफ़ॉल्ट रूप से Claude Code, या Codex, Cursor या OpenCode) और Slack, WhatsApp, Telegram और Discord से बात करता है ([GitHub](https://github.com/nanocoai/nanoclaw))। इसे चुनें अगर आपकी अपनी मशीन पर आइसोलेशन सबसे ज़रूरी है। देखें [NanoClaw बनाम OpenLegion](/comparison/nanoclaw)।
+
+### ZeroClaw: एक अकेली Rust बाइनरी
+
+Apache 2.0, लगभग 33,700 स्टार। "एक अकेली Rust बाइनरी, जिसे आप कॉन्फ़िगर करते हैं और चलाते हैं", जिसमें Ollama समेत लगभग 20 मॉडल प्रोवाइडर, 30+ चैनल, और शेल, ब्राउज़र और HTTP के लिए टूल्स हैं ([GitHub](https://github.com/zeroclaw-labs/zeroclaw))। किसी भी ऑपरेटिंग सिस्टम पर छोटे, तेज़ इंस्टॉल के लिए इसे चुनें। देखें [ZeroClaw बनाम OpenLegion](/comparison/zeroclaw)।
+
+### PicoClaw: $10 के हार्डवेयर के लिए
+
+Sipeed का, MIT लाइसेंस, लगभग 30,200 स्टार। Go में लिखा गया यह प्रोजेक्ट बहुत कम मेमोरी वाले "$10 के हार्डवेयर" को लक्ष्य करता है। इसका README चेतावनी देता है कि यह "शुरुआती, तेज़ विकास के दौर में है" और कहता है कि v1.0 से पहले इसे प्रोडक्शन में डिप्लॉय न करें ([GitHub](https://github.com/sipeed/picoclaw))। इसे किसी हॉबी बोर्ड के लिए चुनें, अभी अपने काम के अकाउंट्स के लिए नहीं। देखें [PicoClaw बनाम OpenLegion](/comparison/picoclaw)।
+
+NEAR AI का IronClaw (Apache 2.0, लगभग 12,700 स्टार) एक और सेल्फ़-होस्टेड विकल्प है, जो प्राइवेसी और सुरक्षा को केंद्र में रखकर बनाया गया है ([GitHub](https://github.com/nearai/ironclaw))।
+
+## मैनेज्ड होस्टिंग: Hostinger और Agent 37
+
+OpenClaw का कोई आधिकारिक होस्टेड संस्करण नहीं है। थर्ड पार्टी इसे बेचते हैं:
+
+- **Hostinger** के पास एक-क्लिक मैनेज्ड OpenClaw प्लान है, $4.99 प्रति माह से, 24 महीने की अवधि पर, पूरा भुगतान पहले ($119.76), और रिन्यूअल $9.99 प्रति माह पर ([hostinger.com/openclaw](https://www.hostinger.com/openclaw))।
+- **Agent 37** OpenClaw, Hermes और दूसरे एजेंट्स को सैंडबॉक्स में चलाता है, जिनका बिल प्रति मिनट बनता है। नए अकाउंट्स को $5 का क्रेडिट मिलता है, और पूरे महीने चलने वाला 2 vCPU, 4 GB का सैंडबॉक्स $4.76 का पड़ता है ([agent37.com](https://www.agent37.com/))।
+
+मॉडल तब भी आप ही चुनते हैं और आमतौर पर उसका ख़र्च भी आप ही उठाते हैं, और OpenClaw की मंज़ूरियाँ (approvals) और सैंडबॉक्स भी आप ही कॉन्फ़िगर करते हैं। होस्ट आपके लिए क्या पैच करता है, यह होस्ट पर निर्भर है। अपना सर्वर रखे बिना OpenClaw को ही इस्तेमाल करते रहने का यह सबसे सस्ता तरीका है।
+
+## होस्टेड एजेंट: Manus और OpenLegion App
+
+### Manus: ब्राउज़र में एक जनरल-पर्पस एजेंट
+
+Manus टास्क अपने सर्वरों पर चलाता है। इसमें "सीमित मासिक क्रेडिट" वाला एक फ़्री प्लान है, और पेड Pro और Team प्लान हैं ([Manus प्लान](https://manus.im/docs/introduction/plans))। इसे चुनें अगर आप एक जनरल होस्टेड एजेंट चाहते हैं, जिसे पहले फ़्री प्लान पर आज़मा सकें। देखें [Manus बनाम OpenLegion](/comparison/manus-ai)।
+
+### OpenLegion App: एक होस्टेड AI टीम जो कुछ करने से पहले पूछती है
+
+आप app.openlegion.ai पर साइन इन करते हैं और एक असिस्टेंट को टास्क देते हैं, साथ ही उन विशेषज्ञ एजेंट्स को भी जिन्हें आप जोड़ते हैं। वे वेब पर रिसर्च करते हैं, अटैचमेंट पढ़ते हैं, फ़ाइलें तैयार करके देते हैं, 83 जोड़े जा सकने वाले ऐप्स में या आपके अपने MCP सर्वर में काम करते हैं, आपकी अनुमति वाली साइटों पर एक होस्टेड ब्राउज़र इस्तेमाल करते हैं, और App बंद होने पर भी शेड्यूल पर चलते हैं। डिफ़ॉल्ट रूप से, एजेंट आपकी ओर से कुछ भेजने, भुगतान करने, कुछ डिलीट या रिप्लेस करने, किसी जुड़े हुए ऐप में ज़्यादातर बदलाव करने, या कोई नई वेबसाइट इस्तेमाल करने से पहले पूछता है ([कनेक्शन और मंज़ूरियाँ](https://docs.openlegion.ai/app/connections-and-approvals))। कोई शेल नहीं है। Plus $20 प्रति माह है, 10,000 क्रेडिट के साथ; Pro $50 है, 30,000 क्रेडिट और आपकी अपनी Anthropic या OpenAI key के साथ; और दैनिक सीमा आप तय करते हैं ([प्लान और सीमाएँ](https://docs.openlegion.ai/app/plans-and-limits))। कोई फ़्री प्लान नहीं है, कोई सेल्फ़-होस्टेड संस्करण नहीं है, WhatsApp जैसा कोई चैट-ऐप चैनल नहीं है, और एक्सेस आमंत्रण से मिलता है।
+
+## कैसे चुनें
+
+- **आप अपने हार्डवेयर पर मुफ़्त और ओपन चाहते हैं:** फ़ीचर्स के लिए Hermes Agent, पढ़ने लायक कोडबेस के लिए nanobot या NanoClaw, छोटी मशीनों के लिए ZeroClaw या PicoClaw।
+- **आप सर्वर के बिना OpenClaw ही चाहते हैं:** Hostinger या Agent 37 जैसा कोई मैनेज्ड होस्ट।
+- **आप अपने चैट ऐप्स में एजेंट चाहते हैं:** सेल्फ़-होस्टेड पर ही रहें; ज़्यादातर होस्टेड एजेंट, OpenLegion App समेत, WhatsApp या Telegram में जवाब नहीं देते।
+- **आप कुछ भी कॉन्फ़िगर नहीं करना चाहते और मंज़ूरियाँ डिफ़ॉल्ट रूप से चालू चाहते हैं:** एक होस्टेड एजेंट। OpenLegion App इसी के लिए बना है, पर इसकी क़ीमत चुकानी पड़ती है।
+
+## हमारी राय
+
+OpenClaw के विकल्प ढूँढने वाले ज़्यादातर लोग दो में से एक चीज़ चाहते हैं: वही आइडिया, पर भरोसा करने के लिए कम कोड के साथ, या वही आइडिया, पर बिना कोई सर्वर चलाए। ऊपर दिए ओपन-सोर्स प्रोजेक्ट पहली ज़रूरत का अच्छा जवाब हैं, और Hermes Agent और nanobot के पीछे असली कम्युनिटी हैं। मैनेज्ड होस्ट दूसरी ज़रूरत का सस्ता जवाब हैं, पर तब भी आप OpenClaw की डिफ़ॉल्ट सेटिंग्स ही चला रहे होते हैं। OpenLegion App दूसरी ज़रूरत का जवाब अलग तरीके से देता है: एक होस्टेड सेवा, जिसमें जोखिम वाले काम पहले पूछते हैं और ख़र्च आपकी तय सीमा पर रुक जाता है। यह $5 वाले होस्ट से महँगा है, सिर्फ़ आमंत्रण पर मिलता है और कम जगहों पर आप तक पहुँचता है, इसलिए यह सही चुनाव तभी है जब आपका मक़सद ही एडमिनिस्ट्रेटर न बनना हो।
 
 ## CTA
 
-**एक secure OpenClaw विकल्प के लिए तैयार हैं?**
-[देखें कि App कैसे काम करता है](/app) | [V1 इंजन के दस्तावेज़ (आर्काइव)](https://docs.openlegion.ai)
+**ऐसी AI टीम चाहिए जिसमें होस्ट करने को कुछ न हो?**
+[App का वॉकथ्रू देखें](/app) | [आमंत्रण का अनुरोध करें](https://app.openlegion.ai/sign-in) | [OpenLegion बनाम OpenClaw](/comparison/openclaw)
 
 ---
 
@@ -91,41 +126,35 @@ Architecture अंतरों के गहन breakdown के लिए, ह
 
 ## अक्सर पूछे जाने वाले प्रश्न
 
-### सबसे अच्छा OpenClaw विकल्प क्या है?
+### OpenClaw का सबसे अच्छा विकल्प कौन-सा है?
 
-जिन teams की primary चिंता सुरक्षा और governance है, उनके लिए OpenLegion सबसे direct OpenClaw विकल्प है। यह वे क्षमताएँ प्रदान करता है जो OpenClaw में नहीं हैं: हर task के लिए एक sandboxed run जिसमें आपके किसी host पर कुछ नहीं चलता, vault में रखे credentials, प्रति-एजेंट बजट enforcement, और एक goal-and-task coordination model (goals → tasks → एजेंट्स)। Stateful workflow flexibility पर ध्यान केंद्रित करने वाली teams के लिए, LangGraph एक और मजबूत विकल्प है। हमारा पूर्ण [AI एजेंट frameworks comparison](/learn/ai-agent-frameworks) देखें।
+यह इस पर निर्भर है कि आप उसे क्यों छोड़ रहे हैं। Hermes Agent सबसे क़रीबी ओपन-सोर्स विकल्प है, और OpenClaw के बाद उसकी कम्युनिटी सबसे बड़ी है। nanobot और NanoClaw छोटे कोडबेस हैं, और NanoClaw हर एजेंट को उसके अपने कंटेनर में रखता है। ZeroClaw और PicoClaw छोटी मशीनों के लिए ठीक हैं। मैनेज्ड होस्ट के साथ आप बिना सर्वर के OpenClaw रख सकते हैं। Manus या OpenLegion App जैसा होस्टेड एजेंट सेटअप को पूरी तरह हटा देता है।
 
-### एक managed OpenClaw विकल्प क्यों चुनें?
+### क्या OpenClaw का कोई मुफ़्त विकल्प है?
 
-एक managed OpenClaw विकल्प उस operational security layer को handle करता है जिसे self-hosted OpenClaw deployments आपको build करने की आवश्यकता रखती हैं: run isolation, credential vaulting, cost tracking, और multi-channel deployment। OpenLegion इन्हें अंतर्निहित प्लेटफ़ॉर्म features के रूप में प्रदान करता है। यह prototype से production तक move करने के लिए आवश्यक DevOps investment को हटा देता है जबकि आपकी एजेंट team की security posture में सुधार करता है।
+हाँ। Hermes Agent, nanobot, NanoClaw, ZeroClaw और PicoClaw सभी MIT या Apache 2.0 के तहत मुफ़्त और ओपन सोर्स हैं। आप कंप्यूटर और AI मॉडल का ख़र्च उठाते हैं, जब तक कि आप लोकल मॉडल न चलाएँ। Nous Portal का एक फ़्री प्लान भी है, जो सिर्फ़ मुफ़्त मॉडलों तक सीमित है।
 
-### OpenClaw बनाम OpenLegion: मुझे कौन सा उपयोग करना चाहिए?
+### OpenClaw और Hermes Agent में क्या अंतर है?
 
-OpenClaw का उपयोग करें यदि आपको एक specialized AI coding एजेंट चाहिए, सबसे बड़े open-source community चाहिए, या maximum self-hosted flexibility को प्राथमिकता दें। OpenLegion का उपयोग करें यदि आपको credential isolation चाहिए (एजेंट्स keys कभी नहीं देखते), प्रति-एजेंट बजट controls, एक संरचित goal-and-task coordination model, या आप customer-facing channels के बीच एजेंट teams deploy कर रहे हैं। विस्तृत comparison के लिए, [OpenLegion बनाम OpenClaw](/comparison/openclaw) देखें।
+दोनों ओपन-सोर्स पर्सनल एजेंट हैं, जिन्हें आप ख़ुद चलाते हैं और चैट ऐप्स से उन तक पहुँचते हैं। Nous Research का Hermes Agent अपने ही काम से दोबारा इस्तेमाल होने वाली स्किल्स बनाता और बेहतर करता है, और Nous अपने $20 वाले Plus प्लान में एक होस्टेड क्लाउड एजेंट बेचता है। OpenClaw की कम्युनिटी बड़ी है (4 दिसंबर 2026 को लगभग 396,000 स्टार, बनाम 268,000) और स्किल्स व होस्ट्स का इकोसिस्टम भी बड़ा है।
 
-### क्या OpenLegion को मेरी LLM API keys चाहिए?
+### क्या मुझे OpenClaw होस्ट किया हुआ मिल सकता है?
 
-नहीं। Models प्लेटफ़ॉर्म के साथ आते हैं और preset से चुने जाते हैं — Smartest, Smart या Normal — प्रति एजेंट या प्रति workspace, इसलिए लाने के लिए कोई provider keys नहीं हैं। काम क्रेडिट में metered है और हर task की exact cost दिखती है। आप जो credentials connect करते हैं वे एक vault में रहते हैं और model के बाहर inject होते हैं, जिसके पास सिर्फ़ एक handle रहता है। एजेंट्स कच्ची keys कभी नहीं देखते।
+OpenClaw प्रोजेक्ट से नहीं। Hostinger मैनेज्ड OpenClaw $4.99 प्रति माह से बेचता है, 24 महीने की अवधि पर, रिन्यूअल $9.99 पर, और Agent 37 सैंडबॉक्स का बिल प्रति मिनट बनाता है, यानी पूरे महीने चलने वाले एक सैंडबॉक्स के लिए लगभग $4.76 प्रति माह (4 दिसंबर 2026 को जाँचा गया)। मॉडल का ख़र्च आमतौर पर अलग से होता है, और OpenClaw की सेटिंग्स सही रखना तब भी आपकी ज़िम्मेदारी है।
 
-### क्या मैं hosted OpenLegion का उपयोग करने के बजाय self-host कर सकता हूँ?
+### क्या OpenLegion App एक OpenClaw विकल्प है?
 
-V1 इंजन आर्काइव में है और इसका सोर्स कोड PolyForm Perimeter License 1.0.1 के तहत उपलब्ध है। मौजूदा App और Platform को OpenLegion होस्ट करता है। OpenLegion App का इस्तेमाल करने के लिए निमंत्रण चाहिए।
+यह उन लोगों के लिए विकल्प है जो एक पर्सनल AI एजेंट चाहते हैं, पर उसे होस्ट या सुरक्षित नहीं करना चाहते। यह एक होस्टेड वेब ऐप है, जिसमें मंज़ूरियाँ डिफ़ॉल्ट रूप से चालू हैं, 83 ऐप्स हैं, आपकी अनुमति वाली साइटों पर एक ब्राउज़र है, और शेड्यूल हैं। यह ओपन सोर्स नहीं है, इसमें शेल या चैट-ऐप चैनल नहीं हैं, इसकी क़ीमत $20 या $50 प्रति माह है, और यह आमंत्रण से मिलता है। हमारी [OpenClaw तुलना](/comparison/openclaw) में फ़ायदे-नुक़सान पंक्ति-दर-पंक्ति दिए गए हैं।
 
-### OpenClaw से OpenLegion में migrate करना कितना कठिन है?
+### कौन-सा OpenClaw विकल्प सबसे सुरक्षित है?
 
-Install करने को कुछ नहीं है, इसलिए migration configuration है, deployment नहीं। LLM routing transfer नहीं होती: OpenLegion models को preset से चुनता है — Smartest, Smart या Normal। Tool integrations को OpenLegion के permission matrix के लिए adaptation चाहिए, और आप एजेंट teams को app में assistant को बताएँगे। Credential migration एक one-time vault configuration है। मुख्य trade-off: आप sandboxed runs, vault में रखे credentials, और बजट controls प्राप्त करते हैं; आप OpenClaw की specialized coding क्षमताओं और इसके बड़े community ecosystem को खोते हैं।
+कोई भी हर सेटअप में डिफ़ॉल्ट रूप से सुरक्षित नहीं है, और जवाब इस पर निर्भर है कि आप किस पर भरोसा करते हैं। NanoClaw हर एजेंट को आपकी मशीन पर एक कंटेनर में अलग रखता है, और IronClaw प्राइवेसी और सुरक्षा को केंद्र में रखकर बना है। OpenLegion App जैसा होस्टेड एजेंट वह सर्वर हटा देता है जिसे आपको वरना पैच करना और इंटरनेट के सामने खोलना पड़ता, पर वह फिर भी वेब पेज और फ़ाइलें पढ़ता है, इसलिए सिर्फ़ वही अकाउंट्स जोड़ें जिनकी किसी टास्क को ज़रूरत हो।
 
----
+## Related Pages
 
-## Include करने के लिए आंतरिक Links
-
-| Anchor Text | Destination |
-|---|---|
-| AI एजेंट प्लेटफ़ॉर्म | /learn/ai-agent-platform |
-| AI एजेंट orchestration | /learn/ai-agent-orchestration |
-| AI एजेंट frameworks comparison | /learn/ai-agent-frameworks |
-| AI एजेंट सुरक्षा | /learn/ai-agent-security |
-| OpenClaw विकल्प | /openclaw-alternative |
-| OpenLegion बनाम OpenClaw | /comparison/openclaw |
-| Documentation | /docs |
-| GitHub | https://github.com/openlegion-ai/openlegion |
+- [OpenLegion बनाम OpenClaw: एक OpenClaw विकल्प, जिसमें होस्ट करने को कुछ नहीं](/comparison/openclaw)
+- [nanobot बनाम OpenLegion](/comparison/nanobot)
+- [NanoClaw बनाम OpenLegion](/comparison/nanoclaw)
+- [ZeroClaw बनाम OpenLegion](/comparison/zeroclaw)
+- [PicoClaw बनाम OpenLegion](/comparison/picoclaw)
+- [Manus बनाम OpenLegion](/comparison/manus-ai)
