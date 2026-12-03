@@ -91,7 +91,7 @@ This section compares LangChain with OpenLegion Platform for one job: adding an 
 | **What it is** | Open-source library (MIT) | Hosted agent runtime with a TypeScript SDK, CLI and Next.js kit |
 | **Languages** | Python, JavaScript/TypeScript | TypeScript SDK; your tools are HTTP endpoints your app serves |
 | **Where the agent runs** | Your process, or LangSmith Agent Server | OpenLegion's servers |
-| **Models** | Any provider with an integration | A preset (fast, reasoning, frontier) or an exact Claude, GPT or Gemini model from the Platform's list |
+| **Models** | Any provider with an integration | A preset (fast, reasoning, frontier or auto); OpenLegion picks the model and each run reports which one ran |
 | **Integrations** | More than 1,000 | Your own functions as tools, a catalog of apps your customers connect, and built-in web, file, memory and schedule tools |
 | **Your customers** | Your application's job | One workspace per customer, keyed by your customer ID |
 | **Approvals** | `HumanInTheLoopMiddleware` pauses the agent; you configure a checkpointer and build the review step | `requiresApproval` on a tool; the action is saved, and the customer's admins or the requesting member decide it in the chat |
