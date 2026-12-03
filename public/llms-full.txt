@@ -138,6 +138,20 @@ Every wake reserves its spend ceiling before it starts, and the loop stops at th
 
 Every table has row-level security keyed on workspace membership, and application code runs as a database role that **cannot bypass** it. Only one module may construct a privileged database client; a check fails any other import. Queries also bind the workspace ID explicitly, so row-level security is a second wall, not the only one, and a dedicated test suite attempts cross-tenant reads through sessions, the machine role and forged claims.
 
+## Guardrails vs platform controls
+
+"Guardrails" usually means checks around the model: a classifier that screens the prompt, a filter on the output, a system-prompt rule. They are worth having, and they are probabilistic. A filter that catches 99% of injected instructions still lets one in a hundred through, and an agent that runs a thousand tool calls a day will meet that one.
+
+Platform controls sit outside the model and don't depend on it behaving. A policy check before a tool runs, an approval that holds a send until a person agrees, a spend reservation the loop cannot exceed, a credential the model never sees. The model can be fooled; the check still runs. Use guardrails to reduce how often an agent tries something wrong, and platform controls to bound what happens when it does.
+
+## Access control: who and what may act
+
+Access control for an agent has two halves, and most incidents come from forgetting the second.
+
+**What the agent may do.** Give each tool the narrowest scope that works, and say what kind of effect it has. On the OpenLegion Platform a tool declares its effect, such as `read` or `egress`, and the source of its results (`trust`), and a tool that sends or changes something can be declared with `requiresApproval: true` so every proposed call waits for a person.
+
+**Who may approve or act on its behalf.** The agent should never inherit more authority than the person it works for. On the Platform, workspace owners and admins may decide any held action in their workspace, and a member may decide one requested in a thread they started. Your application still owns sign-in and the permissions on its own records: the agent's calls into your code carry the customer's ID, and your code decides what that customer is allowed to touch.
+
 ## What this doesn't solve
 
 An injected instruction can steer an agent into misusing an authorized tool. For example, a fetched page can taint a run, and a tool that ignores this signal may still send data. Scope each tool to the signed-in customer and check its inputs. When an action needs human review, show the proposed recipient, contents and effect so the reviewer can make an informed decision. OpenLegion does not hold SOC 2, ISO 27001, HIPAA or other compliance certifications.
@@ -336,7 +350,7 @@ Both frameworks have shifted into maintenance or reduced-update mode, and Micros
 ---
 
 # Learn
-<!-- https://www.openlegion.ai/en/learn/add-ai-agents-to-your-app | last_updated: 2026-11-04 -->
+<!-- https://www.openlegion.ai/en/learn/add-ai-agents-to-your-app | last_updated: 2026-12 -->
 
 # How to add AI agents to your SaaS app, step by step
 
@@ -507,6 +521,10 @@ With an approved hosted test project, run `npx openlegion dev` to connect your l
 Then roll out in rings: your own workspace, a few opt-in customers, one plan, everyone.
 
 On OpenLegion, test and live keys are separate, and a scripted model gives deterministic CI. A template version rolls out to every customer at once and rolls back the same way, so the gradual part is your feature flag on who gets a workspace. Suspending a workspace stops its runs at the next step boundary.
+
+## Building an AI agent from scratch vs adding one to your app
+
+Most "how to build an AI agent" guides stop at a loop on your laptop: a model, a few tools, a prompt. That part takes an afternoon. Putting the same agent in front of your customers is the rest of the work: each customer's data and limits kept apart, sign-in carried into every tool call, approvals for anything that sends or spends, runs that survive a closed tab, and a record of what the agent did. The steps above are about that second job.
 
 ## Framework, AI SDK or hosted harness: what you still build
 
@@ -2915,7 +2933,7 @@ For how agent communication patterns work at runtime, see [agentic workflow exec
 
 [Embed agents in your product](/platform)
 
-<!-- https://www.openlegion.ai/en/learn/ai-agent-audit-log | last_updated: 2026-11-03 -->
+<!-- https://www.openlegion.ai/en/learn/ai-agent-audit-log | last_updated: 2026-12 -->
 
 # AI Agent Audit Log: Immutable Trails, Compliance, and Forensic Investigation
 
@@ -3009,6 +3027,15 @@ The credential broker logs `credential.used` with an outcome, or `credential.den
 ### A trade-off we chose
 
 The receipt is the hard guarantee: success, failure and settlement all write the receipt first and change the intent's status second, so a crash in between still leaves evidence. The audit row is not held to that standard: if writing it fails, the gateway logs a warning and the run continues, because we decided an audit outage should not stop every agent. If your regime requires fail-closed auditing, build it yourself and expect it to cost availability.
+
+## Agent Governance: Who Owns the Rules
+
+An audit log answers "what happened". Governance answers "who decided it was allowed to happen". For agents that comes down to four owners, and each should leave a record.
+
+- **The rules themselves.** Instructions, tools, policies and limits should be versioned like code, so you can say which rules were in force when an action ran. On the OpenLegion Platform they live in a template: pushing it creates an immutable version, workspaces that track the template take the promoted version on their next run, and promoting an earlier version rolls back.
+- **The approvers.** Decide in advance who may approve which actions. On the Platform, workspace owners and admins may decide any held action in their workspace, and a member may decide one requested in a thread they started. The approval and the later execution are both recorded.
+- **The limits.** Spending caps per customer and per run are a governance decision, not only an engineering one. Record who set them.
+- **The evidence.** Each action's receipt records the tool, its input, the policy decision and the outcome. Keep those long enough to answer the questions your customers and auditors will actually ask.
 
 ## Tamper-Evidence Options
 

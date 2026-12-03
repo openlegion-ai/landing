@@ -13,7 +13,7 @@ secondary_keywords:
  - secure ai agent deployment
  - ai agent threat model
 date_published: 2026-03
-last_updated: 2026-12
+last_updated: "2026-12"
 schema_types:
  - FAQPage
 related:
@@ -127,6 +127,20 @@ Every wake reserves its spend ceiling before it starts, and the loop stops at th
 ### Tenant isolation in the database
 
 Every table has row-level security keyed on workspace membership, and application code runs as a database role that **cannot bypass** it. Only one module may construct a privileged database client; a check fails any other import. Queries also bind the workspace ID explicitly, so row-level security is a second wall, not the only one, and a dedicated test suite attempts cross-tenant reads through sessions, the machine role and forged claims.
+
+## Guardrails vs platform controls
+
+"Guardrails" usually means checks around the model: a classifier that screens the prompt, a filter on the output, a system-prompt rule. They are worth having, and they are probabilistic. A filter that catches 99% of injected instructions still lets one in a hundred through, and an agent that runs a thousand tool calls a day will meet that one.
+
+Platform controls sit outside the model and don't depend on it behaving. A policy check before a tool runs, an approval that holds a send until a person agrees, a spend reservation the loop cannot exceed, a credential the model never sees. The model can be fooled; the check still runs. Use guardrails to reduce how often an agent tries something wrong, and platform controls to bound what happens when it does.
+
+## Access control: who and what may act
+
+Access control for an agent has two halves, and most incidents come from forgetting the second.
+
+**What the agent may do.** Give each tool the narrowest scope that works, and say what kind of effect it has. On the OpenLegion Platform a tool declares its effect, such as `read` or `egress`, and the source of its results (`trust`), and a tool that sends or changes something can be declared with `requiresApproval: true` so every proposed call waits for a person.
+
+**Who may approve or act on its behalf.** The agent should never inherit more authority than the person it works for. On the Platform, workspace owners and admins may decide any held action in their workspace, and a member may decide one requested in a thread they started. Your application still owns sign-in and the permissions on its own records: the agent's calls into your code carry the customer's ID, and your code decides what that customer is allowed to touch.
 
 ## What this doesn't solve
 

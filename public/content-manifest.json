@@ -1052,7 +1052,7 @@
         "FAQPage",
         "DefinedTerm"
       ],
-      "lastUpdated": "2026-11-04",
+      "lastUpdated": "2026-12",
       "pageType": "learn",
       "related": [
         "/learn/agent-harness",
@@ -1380,7 +1380,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-11-03",
+      "lastUpdated": "2026-12",
       "pageType": "learn",
       "related": [
         "/learn/ai-agent-security",
