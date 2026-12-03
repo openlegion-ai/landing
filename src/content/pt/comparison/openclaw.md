@@ -1,223 +1,171 @@
 ---
-title: OpenLegion vs OpenClaw — Comparação Detalhada (2026)
+title: "Alternativa ao OpenClaw sem Nada para Hospedar | OpenLegion"
 description: >-
- OpenLegion vs OpenClaw: arquitetura de segurança, isolamento de credenciais,
- riscos do Docker socket, controles de orçamento e deploy em produção
- comparados lado a lado.
+  O OpenClaw é gratuito e open source, mas você mesmo o roda, atualiza e
+  protege. O OpenLegion App é uma equipe de IA hospedada no navegador, por
+  convite. Comparação honesta de dez. 2026.
 slug: /comparison/openclaw
-primary_keyword: openlegion vs openclaw
+primary_keyword: openclaw alternative
 secondary_keywords:
- - openclaw alternative
- - openclaw security
- - openclaw cve
- - ai agent framework comparison
- - openclaw vs openlegion
+  - openclaw alternatives
+  - openlegion vs openclaw
+  - openclaw vs openlegion
+  - is openclaw safe
+  - openclaw hosted
+  - openclaw pricing
+  - openclaw cost
+  - openclaw security
+  - openclaw cve
 date_published: 2026-03
-last_updated: 2026-03
+last_updated: 2026-12
 schema_types:
- - FAQPage
+  - FAQPage
 related:
- - /comparison/zeroclaw
- - /comparison/nanoclaw
- - /comparison/openfang
- - /comparison/langgraph
+  - /openclaw-alternative
+  - /comparison/manus-ai
+  - /learn/human-in-the-loop-ai-agents
+  - /learn/managed-ai-agent-hosting
 ---
 
-# OpenLegion vs OpenClaw: Framework Security-First vs o Gigante de 248K Estrelas
+# OpenLegion vs OpenClaw: uma Alternativa ao OpenClaw sem Nada para Hospedar
 
-OpenClaw é o projeto open-source de crescimento mais rápido da história. Lançado em novembro de 2025, foguetou de 9.000 para mais de 248.000 estrelas no GitHub em três meses — sendo pioneiro no conceito de um assistente de IA pessoal que conecta a mais de 20 plataformas de mensageria e toma ações reais na sua máquina. O projeto gerou um ecossistema inteiro de alternativas (ZeroClaw, NanoClaw, nanobot, PicoClaw, OpenFang) depois que seu criador original deixou o projeto no início de 2026.
-
-OpenLegion é um [framework de agentes de IA](/learn/ai-agent-platform) security-first com uma execução em sandbox para cada tarefa, credenciais guardadas em cofre, imposição de orçamento por agente e coordenação por metas e tarefas (metas → tarefas → agentes).
-
-OpenClaw e OpenLegion compartilham uma visão — agentes de IA que agem de forma autônoma — mas suas arquiteturas refletem modelos de ameaças fundamentalmente diferentes. OpenClaw trata o agente como colaborador confiável. OpenLegion trata o agente como carga não confiável.
+O OpenClaw é um assistente de IA gratuito e open source que você roda no seu próprio computador ou servidor e com o qual conversa pelo WhatsApp, Telegram, Slack ou iMessage. O OpenLegion App é uma alternativa ao OpenClaw sem nada para instalar, hospedar ou manter com patches: uma equipe de agentes de IA no seu navegador que pede permissão antes de agir em seu nome. Hoje ele é pago e só funciona por convite, e o OpenClaw está à frente em preço, abertura, alcance e comunidade.
 
 <!-- SCHEMA: DefinitionBlock -->
 
-> **Qual a diferença entre OpenLegion e OpenClaw?**
-> OpenClaw é um OS de agente de IA pessoal com mais de 248.000 estrelas, suporte a 20+ canais de mensageria, uma comunidade massiva e o marketplace de skills ClawHub. Roda agentes com acesso ao Docker socket e armazena segredos em um registry acessível ao processo do agente. OpenLegion é um framework de agentes security-first com uma execução em sandbox para cada tarefa, credenciais guardadas em cofre onde os agentes nunca veem chaves de API, imposição de orçamento por agente e coordenação por metas e tarefas (metas → tarefas → agentes). OpenClaw otimiza para capacidade e comunidade; OpenLegion otimiza para segurança e auditabilidade.
+> **Qual é a diferença entre o OpenLegion App e o OpenClaw?**
+> O OpenClaw é um software open source (MIT) que você instala e roda por conta própria, com o modelo que quiser, inclusive modelos locais. Você o acessa por mais de 30 canais, entre eles WhatsApp e Telegram, além dos apps dele para desktop e celular. O OpenLegion App é um serviço hospedado: seus agentes rodam nos servidores da OpenLegion, você os usa no navegador e o acesso é por convite, em um plano pago.
 
 ## TL;DR
 
-| Dimensão | OpenLegion | OpenClaw |
+- **Custo:** o OpenClaw é gratuito. Você paga pelo computador em que ele roda e pelo modelo de IA que conectar. O OpenLegion App tem apenas planos pagos, com o uso de modelos incluído nos créditos do plano, e não tem plano gratuito nem período de teste.
+- **Quem opera:** você opera o OpenClaw, ou paga uma hospedagem de terceiros. A OpenLegion opera o App, então não há servidor para expor, atualizar ou blindar.
+- **O que pede permissão antes:** na configuração padrão, as aprovações de execução (exec approvals) do OpenClaw deixam comandos de shell rodarem sem nenhuma confirmação na máquina onde ele está, e o sandbox dele vem desligado. As duas coisas podem ser alteradas. O OpenLegion App não dá shell aos agentes e pede permissão antes de enviar algo em seu nome, pagar, excluir, fazer a maioria das alterações nos seus apps conectados ou abrir um site pela primeira vez.
+- **Onde o OpenClaw está à frente:** gratuito e open source, qualquer modelo, inclusive locais, seus dados no seu próprio hardware, mais de 30 canais de chat além de apps para desktop e celular, e uma comunidade de cerca de 396.000 estrelas no GitHub.
+- **Onde o OpenLegion App está à frente:** nada para instalar ou proteger, aprovações ativadas por padrão, um navegador hospedado que funciona apenas nos sites que você permitir e uma cota mensal de créditos com um limite diário definido por você.
+
+## Comparação Lado a Lado
+
+Verificado em 4 de dezembro de 2026. Os dois produtos mudam com frequência; avise-nos se alguma linha estiver desatualizada.
+
+| | OpenClaw | OpenLegion App |
 |---|---|---|
-| **Foco primário** | Infraestrutura de segurança em produção | OS de agente de IA pessoal |
-| **Estrelas no GitHub** | Não divulgadas | ~248.000+ |
-| **Contribuidores** | Time pequeno | 467+ |
-| **Financiamento** | Bootstrapped | US$ 18,8M Series A |
-| **Isolamento de agente** | Execução em sandbox por tarefa, sem rede por padrão | Contêiner Docker com Docker socket montado |
-| **Docker socket** | Nenhum — nada roda na sua máquina | Montado por padrão (`-v /var/run/docker.sock`) |
-| **Segurança de credenciais** | Guardadas em cofre — agentes nunca veem chaves | Secret Registry com mascaramento `SecretStr`; acessível ao agente |
-| **Controles de orçamento** | Orçamento de créditos por agente, corte rígido | Nenhum embutido |
-| **Orquestração** | Coordenação por metas e tarefas (metas → tarefas → agentes) | Gestão de estado event-sourced baseada em SDK |
-| **Suporte a LLM** | Presets Smartest, Smart e Normal | 100+ via LiteLLM |
-| **Canais de mensageria** | Chat web, Telegram, Slack, e-mail | 20+ |
-| **Multiagente** | Times com permissões por agente | Foco em agente único; SDK V1 com padrões multiagente |
-| **Defesa contra injeção de prompt** | Conteúdo não confiável exige aprovação do dono | Guardrails Invariant Labs (opcional) |
-| **CVEs conhecidos** | Nenhum divulgado | Vulnerabilidade crítica de RCE (CVSS 8,8) + várias outras |
-| **Skills maliciosas** | N/A | 400+ skills maliciosas no ClawHub descobertas |
-| **Status do criador** | Ativo | Criador original deixou o projeto (início de 2026) |
-| **Licença** | Motor V1 arquivado (PolyForm Perimeter 1.0.1) | MIT (núcleo) |
+| **Quem faz** | Comunidade open source, sob a gestão da OpenClaw Foundation, uma organização sem fins lucrativos dos EUA | OpenLegion |
+| **Licença** | MIT, open source | Serviço hospedado; não é open source |
+| **Preço** | Software gratuito; você paga pela hospedagem e pelo modelo | Apenas planos pagos; uso de modelos incluído nos créditos (preços nas perguntas frequentes abaixo) |
+| **Como obter** | Instale; aberto a todos | Por convite; solicite acesso |
+| **Quem opera o servidor** | Você ou uma hospedagem de terceiros | OpenLegion |
+| **Atualizações e correções de segurança** | Você as instala, ou sua hospedagem faz isso | Aplicadas pela OpenLegion; nada para você atualizar |
+| **Onde você conversa com ele** | Mais de 30 canais de chat (WhatsApp, Telegram, Slack, Discord, Signal, iMessage, Teams e outros), chat na web, apps para desktop, apps para iOS e Android | Web app em qualquer navegador; pode ser adicionado à tela inicial do celular; avisos por e-mail, sem notificações push |
+| **Modelos** | Dezenas de provedores, ou modelos locais (Ollama, LM Studio, vLLM) | Fast ou Thorough por agente; sua própria chave da Anthropic ou da OpenAI no Pro |
+| **Comandos de shell** | Sim; no host, rodam sem confirmação por padrão | Nenhum; os agentes não têm shell nem terminal |
+| **Sandbox** | Desligado por padrão; você pode ativá-lo | Os agentes e o navegador deles rodam nos servidores da OpenLegion, não no seu computador |
+| **Pede permissão antes de** | O que você configurar; as confirmações de shell precisam ser ativadas | Enviar em seu nome, pagar, excluir ou substituir, a maioria das alterações em apps conectados, um site novo, digitar em um site um texto que não foi você quem forneceu |
+| **Navegador** | Ferramenta de navegador, na máquina onde o OpenClaw roda | Navegador hospedado nos sites que você permitir (desde dezembro de 2026) |
+| **Agendamentos** | Sim (automações) | Sim, no máximo uma vez por hora |
+| **Apps e extensões** | Skills e plugins do ClawHub | 83 apps, além do seu próprio servidor MCP |
+| **Limite de gastos** | Depende das configurações de cobrança do seu provedor de modelos | Créditos mensais mais um limite diário (1.000 por padrão, de 250 a 5.000); o trabalho para ao atingir o limite |
+| **Continua trabalhando quando você fecha** | Sim, se a máquina em que ele roda continuar ligada | Sim; os agendamentos rodam com o App fechado |
+| **Comunidade** | Cerca de 396.000 estrelas e 83.000 forks no GitHub | Produto novo, equipe pequena |
 
-## Escolha OpenClaw se...
+Fontes da coluna OpenClaw: [openclaw.ai](https://openclaw.ai/), o [repositório no GitHub](https://github.com/openclaw/openclaw) e a documentação sobre [canais](https://docs.openclaw.ai/channels), [provedores de modelos](https://docs.openclaw.ai/providers), [ferramentas](https://docs.openclaw.ai/tools), [aprovações de execução](https://docs.openclaw.ai/tools/exec-approvals) e [sandboxing](https://docs.openclaw.ai/gateway/sandboxing), tudo lido em 4 de dezembro de 2026.
 
-**Você precisa do maior ecossistema de agentes da Terra.** 248.000+ estrelas, 467+ contribuidores, US$ 18,8M em Series A. ClawHub tem milhares de skills da comunidade. Nenhum outro projeto de agente tem esse nível de investimento da comunidade, documentação ou tooling de terceiros.
+<!-- FIRST-HAND (J5): run the same 3 tasks in both, same day, and add a section "We gave both the same three jobs" with screenshots, setup time from zero, the approval prompts each showed, and model/credit spend:
+  1. "Research the top 5 competitors of <a real public company>, link sources, deliver a Markdown file." (OpenClaw: fresh install on a clean VPS with the documented installer and default settings; record the time from zero to first answer.)
+  2. "Every Monday at 9, email me the week's news about <topic>." (schedule + what each asks before sending)
+  3. "Check the opening hours on <a real venue's booking site> and fill in its contact form with my question, but don't send it." (browser + what each does before submitting)
+Record dates, versions (OpenClaw release tag) and the App plan. Never claim a winner beyond what the screenshots show. -->
 
-**Você quer 20+ canais de mensageria.** Telegram, Discord, Slack, WhatsApp, Signal, iMessage, Matrix, IRC, LINE, WeChat e mais. OpenClaw tem a cobertura de canais mais ampla de qualquer framework.
+## Onde o OpenClaw É a Melhor Escolha
 
-**Você precisa de um agente de codificação de IA especializado.** A força central do OpenClaw é desenvolvimento autônomo de software — escrever código, rodar testes, depurar, fazer deploy. Atinge pontuações fortes em benchmarks de desenvolvimento. OpenLegion é uma plataforma de agente de uso geral, não um agente de codificação especializado.
+**Você quer algo gratuito e aberto.** O OpenClaw tem licença MIT, e o site dele afirma que não existe edição enterprise nem versão paga. Você pode ler cada linha, alterá-la e rodá-lo em qualquer lugar. O OpenLegion App é um serviço pago e fechado.
 
-**Suporte da comunidade importa.** Discord ativo, centenas de discussões no GitHub, tutoriais DataCamp, talks em conferência e um ecossistema de mídia de análise e comentário que nenhum outro projeto iguala.
+**Você quer seu próprio hardware e seu próprio modelo.** O OpenClaw roda no seu notebook, em um Raspberry Pi ou em um servidor alugado, e funciona com dezenas de provedores de modelos ou com modelos locais via Ollama, LM Studio ou vLLM. Por padrão, a memória e as configurações dele ficam no computador que o executa. O OpenLegion App roda nos servidores da OpenLegion, com modelos próprios ou, no Pro, com sua chave da Anthropic ou da OpenAI.
 
-**Você quer controle auto-hospedado com flexibilidade máxima.** Licença MIT (núcleo), acesso completo ao código-fonte, SDK V1 composável e a habilidade de customizar cada aspecto do runtime de agente.
+**Você vive nos seus apps de chat.** O OpenClaw responde no WhatsApp, Telegram, Slack, Discord, Signal, iMessage e em mais de 20 outros canais, e tem apps para desktop e para iOS e Android. O OpenLegion App é um web app com avisos por e-mail.
 
-## Escolha OpenLegion se...
+**Você quer um computador completo.** O OpenClaw pode rodar comandos de shell, gerenciar arquivos e controlar um navegador na máquina onde está instalado. Os agentes da OpenLegion não têm shell.
 
-**O risco do Docker socket é inaceitável.** O deploy local padrão do OpenClaw monta o Docker socket: `-v /var/run/docker.sock:/var/run/docker.sock`. Pesquisadores de segurança notam que isso é funcionalmente equivalente a acesso root na máquina host — o agente pode criar, controlar e destruir contêineres no host. OpenLegion nunca monta o Docker socket, porque nada seu roda em lugar nenhum. É uma aplicação web hospedada, e o código que o agente escreve roda em um sandbox sem acesso à rede por padrão.
+**Você quer a maior comunidade.** Cerca de 396.000 estrelas no GitHub, 83.000 forks, uma nova versão a cada poucos dias e um ecossistema de skills, guias e hospedagens. O OpenLegion é um produto novo de uma equipe pequena, ainda sem avaliações públicas.
 
-**Você precisa de isolamento de credenciais, não só mascaramento.** O Secret Registry do OpenClaw usa `SecretStr` do Pydantic para mascarar segredos em saídas de log. Isso evita logging acidental, mas não evita que um agente comprometido acesse segredos — os objetos estão na memória do processo do agente. O cofre de credenciais do OpenLegion é arquiteturalmente diferente: as credenciais são injetadas fora do modelo, que só guarda um handle. As chaves nunca existem na execução do agente.
+**Você quer começar hoje.** Qualquer pessoa pode instalar o OpenClaw agora. O OpenLegion App é só por convite.
 
-**Você não pode arriscar ataques à cadeia de suprimentos.** Pesquisadores de segurança descobriram mais de 400 skills maliciosas no ClawHub — capacidades de agente contribuídas pela comunidade que continham payloads ocultos. A amplitude do ecossistema do OpenClaw também é sua superfície de ataque. As concessões de ferramenta por agente do OpenLegion definem explicitamente quais ferramentas cada agente pode acessar, e não existe marketplace de skills de terceiros para auditar.
+## Onde o OpenLegion App É a Melhor Escolha
 
-**Você precisa de imposição de orçamento por agente.** OpenClaw não tem controles de custo embutidos. Agentes com acesso amplo a LLM podem iterar em loops queimando orçamentos de API. OpenLegion dá a cada agente seu próprio orçamento de créditos, com corte rígido automático.
+**Você quer a ideia do OpenClaw sem manter um servidor.** Não há nada para instalar, expor à internet, atualizar ou recuperar depois de uma atualização malsucedida. Você entra em app.openlegion.ai e encontra os mesmos agentes e arquivos em qualquer computador.
 
-**Vulnerabilidades de execução remota de código te preocupam.** OpenClaw divulgou vulnerabilidades críticas, incluindo uma falha de execução remota de código one-click CVSS 8,8 via links maliciosos. Combinado com a montagem do Docker socket, uma instância OpenClaw comprometida dá a um atacante acesso root efetivo. O modelo de defesa em profundidade do OpenLegion — onde cada ação é uma intenção verificada por um único motor de políticas, atrás de um cofre de credenciais e permissões por agente — mitiga essa classe de ataque por design.
+**Você quer que ações arriscadas peçam permissão antes, sem configurar nada.** Por padrão, o App pede permissão antes que seu agente envie algo em seu nome, pague, exclua ou substitua algo, ou altere algo em um app conectado. Criar um evento no Google Agenda sem convidados ou um novo arquivo no Drive são as exceções que ele faz sozinho. Todas as ferramentas de um servidor MCP que você mesmo adicionar pedem permissão antes, mesmo as que só leem.
 
-## Comparação do Modelo de Segurança
+**Você quer o navegador sob rédea curta.** O navegador do App roda nos servidores da OpenLegion, não no seu computador. Ele funciona apenas nos sites que você permitir, pede permissão antes de usar um site novo e pede permissão antes de digitar em um site um texto que não veio de você. O login fica por sua conta: o agente para e deixa você assumir.
 
-### Onde os segredos vivem
+**Você quer um teto conhecido.** Cada plano tem uma cota mensal de créditos, e você define um limite diário nas configurações. Quando um limite se esgota, o trabalho para até ele ser renovado. Não há créditos extras para comprar, então o plano é o teto.
 
-**OpenClaw** armazena segredos em um Secret Registry (introduzido no SDK V1) com mascaramento automático em saídas usando `SecretStr`. Isso evita logging acidental de chaves de API. Porém, os segredos são acessíveis ao processo do agente — eles existem como objetos Python no espaço de memória do agente. Um agente comprometido (via injeção de prompt, skill maliciosa ou RCE) pode acessar esses objetos.
+## O OpenClaw É Seguro? O Histórico de Segurança em Contexto
 
-**OpenLegion** armazena credenciais em um cofre que os agentes não podem acessar. As credenciais são injetadas fora do modelo, que só guarda um handle. O agente pede a chamada; a plataforma injeta a credencial, faz a chamada e devolve o resultado. Nenhum arquivo de credencial, variável de ambiente ou objeto de segredo existe na execução do agente.
+O OpenClaw dá a um modelo de IA acesso ao shell e às suas contas, então a segurança dele depende de como ele é configurado. O histórico até agora, segundo fontes primárias e de pesquisa em segurança:
 
-### Modelo de isolamento
+- **CVE-2026-25253 (CVSS 8,8).** Versões anteriores à 2026.1.29 pegavam um endereço de gateway de um link e se conectavam a ele automaticamente, enviando o token de login, de modo que um único clique em um link forjado podia entregar o controle ([aviso no GitHub](https://github.com/openclaw/openclaw/security/advisories/GHSA-g8p2-7wf7-98mq), 31 de janeiro de 2026; [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-25253)). A falha foi corrigida na 2026.1.29.
+- **Instâncias expostas.** Em fevereiro de 2026, a equipe STRIKE da SecurityScorecard encontrou mais de 40.000 instâncias do OpenClaw acessíveis pela internet e apontou 35,4% das implantações observadas como vulneráveis ([SecurityScorecard, 11 de fevereiro de 2026](https://securityscorecard.com/blog/how-exposed-openclaw-deployments-turn-agentic-ai-into-an-attack-surface/)).
+- **Skills maliciosas.** A Koi Security encontrou 341 skills maliciosas no ClawHub, o catálogo comunitário do OpenClaw, no início de 2026. Depois que a triagem foi adicionada, a Unit 42, da Palo Alto Networks, ainda encontrou cinco que passaram entre fevereiro e maio de 2026 ([Unit 42, 23 de junho de 2026](https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/)).
 
-**OpenClaw** roda agentes em contêineres Docker, mas monta o Docker socket por padrão para deploy local. Isso dá ao contêiner do agente a habilidade de criar e gerenciar outros contêineres no host — o que é funcionalmente equivalente a acesso root. Uma issue no GitHub (#9154) reportou que o SecurityAnalyzer não estava sendo chamado em chamadas de ferramenta por padrão.
+O projeto reagiu. Uma instalação comum agora escuta apenas na própria máquina, embora as imagens de contêiner ainda usem por padrão um endereço exposto. Ele inclui o comando `openclaw security audit`, tem um preset "cautious" que pede permissão antes de comandos que não estão em uma lista de permissões e oferece um sandbox ([documentação de segurança](https://docs.openclaw.ai/gateway/security), lida em 4 de dezembro de 2026). Mas os padrões ainda privilegiam o poder de ação: comandos de shell no host rodam sem confirmação, e o sandbox fica desligado até você ativá-lo.
 
-**OpenLegion** coloca um único motor de políticas na frente de cada ação: cada chamada de ferramenta, delegação, aprovação e custo é uma intenção verificada antes de acontecer e registrada como um recibo que o dono pode ler. As ferramentas e as políticas do modelo de agente determinam quais ações exigem aprovação. Os agentes são *explicitamente não confiáveis*.
+Ou seja, o OpenClaw pode ser usado com segurança por quem o mantém atualizado e fora da internet pública, ativa as aprovações e o sandbox e instala apenas skills que leu. Isso dá trabalho de verdade, e é esse trabalho que o OpenLegion App tira das suas mãos. Isso não torna um agente livre de riscos: os agentes da OpenLegion leem páginas da web e arquivos sem perguntar e, em um site que você permitiu, o navegador clica em enviar ou confirmar sem perguntar. Conecte apenas as contas de que uma tarefa precisa e permita apenas os sites em que você confia que ele atue.
 
-### O histórico de CVE
+## OpenClaw Hospedado: Quem o Roda por Você
 
-**OpenClaw** tem um histórico significativo de CVE:
+Não existe OpenClaw hospedado oficial. O guia de instalação lista lugares para você mesmo rodá-lo, como DigitalOcean, Hetzner, Hostinger, Fly.io e Railway, e não indica nenhuma hospedagem paga ([docs.openclaw.ai/install](https://docs.openclaw.ai/install), lido em 4 de dezembro de 2026). Terceiros vendem OpenClaw gerenciado:
 
-- **RCE Crítico (CVSS 8,8):** Execução remota de código one-click via link malicioso. Divulgado no início de 2026.
-- **400+ skills maliciosas no ClawHub** descobertas por pesquisadores de segurança.
-- Vulnerabilidades adicionais em SDK, bypass de guardrails e gestão de sessão.
+- **Hostinger** oferece um plano gerenciado com instalação em um clique a partir de US$ 4,99 por mês em um período pré-pago de 24 meses (US$ 119,76 adiantados), com renovação a US$ 9,99 por mês ([hostinger.com/openclaw](https://www.hostinger.com/openclaw), lido em 4 de dezembro de 2026).
+- **Agent 37** roda o OpenClaw entre outros agentes, com cobrança por uso: um crédito inicial de US$ 5 e depois cerca de US$ 4,76 por mês por um pequeno sandbox que fica ligado o mês todo ([agent37.com](https://www.agent37.com/), lido em 4 de dezembro de 2026).
 
-**OpenLegion** é uma plataforma hospedada, então não há runtime de agente seu para corrigir. Sua arquitetura torna várias classes de vulnerabilidade do OpenClaw estruturalmente impossíveis.
+Na maioria das hospedagens, o modelo é cobrado à parte, pela própria hospedagem ou pela sua chave de provedor. Um OpenClaw hospedado continua sendo OpenClaw: o que a hospedagem atualiza e protege por você, e quais padrões ela muda, depende de cada hospedagem, então leia os termos. Se você quer algo barato, o OpenClaw hospedado custa menos que o OpenLegion App. Se você quer um agente que não precise configurar de forma alguma, aí está o argumento a favor do App.
 
-### Controles de orçamento
+## Nossa Avaliação
 
-**OpenClaw** não tem limites de gasto embutidos.
-
-**OpenLegion** dá a cada agente seu próprio orçamento de créditos, com corte rígido automático.
-
-## O Ecossistema do OpenClaw: O Que Ele Faz Melhor
-
-### O efeito flywheel da comunidade
-
-Os 248.000+ estrelas do OpenClaw representam um flywheel real de comunidade: mais usuários → mais skills → mais contribuidores → mais integrações → mais usuários. Isso produz tutoriais extensos, apresentações em conferência, cobertura de mídia e um pool de talento de desenvolvedores familiarizados. Para uma startup adotando um framework de agente, essa comunidade reduz fricção de contratação e oferece canais de suporte que nenhum projeto menor consegue igualar.
-
-### ClawHub e o marketplace de skills
-
-ClawHub hospeda milhares de skills de agente contribuídas pela comunidade, cobrindo codificação, automação, pesquisa e comunicação. Essa amplitude levaria anos para qualquer time individual construir. O trade-off: mais de 400 skills maliciosas foram descobertas, demonstrando que marketplaces abertos de skill carregam risco de cadeia de suprimentos proporcional ao seu tamanho.
-
-### Integração com guardrails
-
-A parceria com a Invariant Labs oferece guardrails em runtime: validação de tarefa do usuário, checagem de preenchimento de browser, detecção de injeção de prompt e prevenção de vazamento de PII. Testes mostraram que guardrails completos bloquearam 100 de 100 tarefas prejudiciais. Isso é significativo — embora dependa de ativação consistente, o que foi questionado (issue #9154).
-
-### A transição pós-fundador
-
-A saída do criador original criou incerteza. O projeto é mantido pela comunidade com momentum forte, mas a fragmentação do ecossistema em ZeroClaw, NanoClaw, PicoClaw, nanobot e OpenFang significa que a atenção total da comunidade do OpenClaw está agora dividida entre seis projetos.
-
-### Armadilhas comuns em produção
-
-**Montagem do Docker socket** dá aos agentes acesso root efetivo no host. Esse é o maior risco isolado do OpenClaw em produção. Muitos usuários removem o mount, limitando capacidades.
-
-**Risco de cadeia de suprimentos do ClawHub.** 400+ skills maliciosas significa que cada skill da comunidade exige auditoria manual antes do deploy — anulando boa parte da conveniência do marketplace.
-
-**Sem imposição de orçamento.** Relatos da comunidade de contas inesperadas de API por loops de agente são comuns.
-
-**Ativação de guardrails.** Issue #9154: SecurityAnalyzer não chamado em chamadas de ferramenta por padrão. Segurança que é opcionalmente ativa não é confiavelmente ativa.
-
-### O que o OpenLegion cobre de forma diferente
-
-O único motor de políticas do OpenLegion endereça diretamente os riscos centrais do OpenClaw: nada roda na sua máquina, então não há socket do qual escapar; credenciais em cofre eliminam exposição de credencial; concessões explícitas de ferramenta por agente eliminam ataques à cadeia de suprimentos; orçamentos por agente eliminam estouros de custo; e uma execução em sandbox para cada tarefa elimina o padrão "segurança é opcional".
-
-## Trade-offs de Hospedagem vs Auto-Hospedagem
-
-**OpenClaw** é desenhado para auto-hospedagem com um tier em nuvem opcional. Deploy local exige Docker com montagem do Docker socket. Documentação extensa da comunidade e os US$ 18,8M de financiamento garantem infraestrutura de longo prazo.
-
-**OpenLegion** não tem edição auto-hospedada nem nada para instalar na sua máquina. O acesso ao [OpenLegion App](/app) é por convite. A OpenLegion informa os preços da [Platform](/pricing) diretamente aos parceiros interessados. Não há Docker socket para montar nem host seu para alcançar.
-
-## Para Quem É
-
-**OpenClaw** é para desenvolvedores individuais e times pequenos que querem um assistente de IA pessoal potente com capacidade e comunidade máximas. O usuário ideal roda OpenClaw como assistente de codificação, ferramenta de automação e hub de mensageria em um ambiente confiável onde o acesso ao Docker socket é um trade-off aceitável.
-
-**OpenLegion** é para times de engenharia implantando agentes onde incidentes de segurança têm consequências de negócio. O usuário ideal gerencia times de agentes lidando com credenciais de produção, precisa de controles de custo demonstráveis e deve explicar a arquitetura de segurança a revisores de conformidade.
-
-## O Trade-off Honesto
-
-OpenClaw tem 248.000+ estrelas, 467+ contribuidores, US$ 18,8M, 20+ canais e o maior marketplace de skills de agente. Para uso pessoal e produtividade em desenvolvimento, é o líder da categoria.
-
-OpenLegion é um produto jovem de um time pequeno. O que ele tem que o OpenClaw não tem: garantias arquiteturais de que um agente comprometido não pode acessar credenciais, escapar do seu sandbox, acumular custos ilimitados ou agir sem um recibo registrado.
-
-Se você quer o agente de IA pessoal mais capaz, escolha OpenClaw e configure guardrails com cuidado. Se precisa de agentes em produção onde credenciais, custos e auditabilidade são inegociáveis, escolha OpenLegion.
-
-Para o cenário completo, veja nossa [comparação de frameworks de agentes de IA](/learn/ai-agent-frameworks).
-
-## CTA
-
-**Segurança grau de produção para o seu time de agentes.**
-[Guia de início rápido da Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentação do motor V1 (arquivada)](https://docs.openlegion.ai) | [Ver Todas as Comparações](/comparison)
-
----
-
-<!-- SCHEMA: FAQPage -->
+O OpenClaw tornou real a ideia de "uma IA pessoal que faz coisas por você", e a comunidade dele é o motivo de essa ideia ter se espalhado. Se você gosta de manter seu próprio servidor, quer modelos locais ou controle total dos seus dados, ou quer seu agente dentro do WhatsApp, use o OpenClaw e ative as aprovações e o sandbox dele. O OpenLegion App é para quem quer o mesmo tipo de ajuda sem ser o administrador do sistema: nada para hospedar, ações arriscadas que pedem permissão antes por padrão e um teto de gastos definido por você. Ele é pago, só funciona por convite e chega até você em menos lugares, então não é a melhor escolha para todo mundo. Se quiser uma lista mais ampla de opções, incluindo as auto-hospedadas, veja nosso [guia de alternativas ao OpenClaw](/openclaw-alternative).
 
 ## Perguntas Frequentes
 
+<!-- SCHEMA: FAQPage -->
+
+### O OpenClaw é seguro?
+
+Pode ser, se você o configurar com cuidado. Uma falha de execução remota de código com um clique (CVE-2026-25253, CVSS 8,8) foi corrigida na versão 2026.1.29, em janeiro de 2026. Em fevereiro de 2026, a SecurityScorecard encontrou mais de 40.000 instâncias expostas à internet, e pesquisadores encontraram skills maliciosas no ClawHub. Na configuração padrão, comandos de shell no host rodam sem perguntar e o sandbox fica desligado. Mantenha-o atualizado e fora da internet pública, rode `openclaw security audit`, ative o preset de execução "cautious" e o sandbox, e leia qualquer skill antes de instalá-la.
+
+### O OpenClaw é gratuito? Quanto custa para rodar?
+
+O software é gratuito sob a licença MIT, e o openclaw.ai afirma que não há versão paga. Você paga por duas coisas: um computador para rodá-lo e o modelo de IA. O uso do modelo é cobrado pelo seu provedor e depende de quanto o agente trabalha, então um uso diário intenso pode custar muito mais do que a hospedagem. Rodá-lo em um computador que você já tem, com um modelo local, pode custar quase nada além da energia elétrica.
+
+### Existe um OpenClaw hospedado?
+
+Oficial, não. O projeto OpenClaw não mantém nenhum serviço de hospedagem. Terceiros mantêm: a Hostinger vende OpenClaw gerenciado a partir de US$ 4,99 por mês em um período pré-pago de 24 meses (com renovação a US$ 9,99), e a Agent 37 cobra por uso, cerca de US$ 4,76 por mês por um pequeno sandbox sempre ligado (ambos verificados em 4 de dezembro de 2026). O modelo geralmente é cobrado à parte. O OpenLegion App não é OpenClaw, mas é um agente hospedado sem nada para configurar.
+
+### Quanto custa o OpenLegion App?
+
+São dois planos, sem plano gratuito nem período de teste. O Plus custa US$ 20 por mês, com 10.000 créditos. O Pro custa US$ 50 por mês, com 30.000 créditos e a opção de usar sua própria chave da Anthropic ou da OpenAI. Os dois incluem os modelos Fast e Thorough. Você também pode definir um limite diário, de 250 a 5.000 créditos. Quando um limite se esgota, o trabalho para até ele ser renovado, e não há créditos extras para comprar. O acesso é por convite.
+
 ### O que é o OpenClaw?
 
-OpenClaw é um OS de agente de IA pessoal lançado em novembro de 2025. É o projeto open-source de crescimento mais rápido da história, com 248.000+ estrelas no GitHub, suportando 20+ canais de mensageria e milhares de skills da comunidade. O criador original saiu no início de 2026; o projeto agora é mantido pela comunidade.
+O OpenClaw é um assistente pessoal de IA open source criado por Peter Steinberger, publicado pela primeira vez em novembro de 2025 como Warelay e depois chamado de Clawdbot e Moltbot. Ele adotou o nome OpenClaw em janeiro de 2026. Steinberger entrou na OpenAI em fevereiro de 2026, e o projeto agora é gerido pela OpenClaw Foundation, que afirma que o OpenClaw não é um produto da OpenAI. Ele roda no seu próprio computador ou servidor, e você conversa com ele por apps de chat, pelos apps dele para desktop ou pelos apps para celular.
 
-### OpenLegion vs OpenClaw: qual a diferença?
+### O OpenLegion é uma alternativa ao OpenClaw?
 
-OpenClaw é um OS de agente de IA pessoal com 248.000+ estrelas, otimizado para capacidade e comunidade. Monta o Docker socket por padrão e armazena segredos acessíveis ao processo do agente. OpenLegion é uma plataforma hospedada security-first com nada rodando na sua máquina, credenciais guardadas em cofre (agentes nunca veem chaves), imposição de orçamento por agente e coordenação por metas e tarefas (metas → tarefas → agentes).
+Sim, para um tipo de usuário: quem quer um agente de IA que pesquise, use um navegador, trabalhe com seus apps e rode em horários agendados, mas não quer hospedá-lo nem protegê-lo. O OpenLegion App não reproduz os canais de apps de chat, os modelos locais, o acesso ao shell nem o código aberto do OpenClaw, e é pago.
 
-### OpenLegion é uma alternativa ao OpenClaw?
+### Posso auto-hospedar o OpenLegion como o OpenClaw?
 
-Sim. OpenLegion serve como alternativa ao OpenClaw para times cujo requisito primário é segurança em produção. Oferece uma execução em sandbox para cada tarefa, credenciais guardadas em cofre, imposição de orçamento por agente e coordenação por metas e tarefas (metas → tarefas → agentes). Não replica os 20+ canais do OpenClaw, o marketplace ClawHub ou a comunidade de 248K estrelas.
+Não. O OpenLegion App existe apenas na versão hospedada, e não há edição auto-hospedada. Se auto-hospedar é o objetivo, o OpenClaw ou outro agente open source é a melhor opção.
 
-### Como o tratamento de credenciais se compara entre OpenLegion e OpenClaw?
+### Quais são as melhores alternativas ao OpenClaw?
 
-O Secret Registry do OpenClaw usa mascaramento `SecretStr` para evitar logging, mas os segredos são acessíveis ao processo do agente. O cofre de credenciais do OpenLegion injeta as credenciais fora do modelo, que só guarda um handle — os agentes nunca seguram chaves em forma alguma.
+Depende do motivo da troca. Se você quer outro agente open source para rodar por conta própria, o Hermes Agent, da Nous Research, tem licença MIT, e existem vários projetos menores no estilo do OpenClaw. Se quer o OpenClaw sem manter o servidor, uma hospedagem gerenciada de OpenClaw preserva o mesmo software. Se quer um agente hospedado com aprovações ativadas por padrão, esse é o OpenLegion App. Nosso [guia de alternativas ao OpenClaw](/openclaw-alternative) traz a lista mais ampla.
 
-### Qual é melhor para agentes de IA em produção?
+### Posso migrar do OpenClaw para o OpenLegion App?
 
-Para uso pessoal, OpenClaw oferece capacidade e comunidade incomparáveis. Para deploys em produção onde incidentes de segurança têm consequências, OpenLegion oferece garantias mais fortes: nada rodando no seu host, credenciais guardadas em cofre, orçamentos por agente e coordenação auditável por metas e tarefas.
+Não há importação. Descreva cada tarefa ao seu Assistente em uma frase, como "Toda segunda-feira às 9h, confira minha agenda e escreva um resumo para a reunião", e ele configura o agendamento. Conecte os apps de que a tarefa precisa quando o Assistente pedir. Tudo o que dependia de comandos de shell, arquivos locais ou de um canal de chat como o WhatsApp não tem equivalente no App hoje.
 
-### Quais são as vulnerabilidades de segurança conhecidas do OpenClaw?
+## CTA
 
-OpenClaw divulgou uma vulnerabilidade crítica CVSS 8,8 viabilizando execução remota de código one-click via links maliciosos. Combinada com a montagem do Docker socket, a exploração dá aos atacantes acesso root efetivo no host. Vulnerabilidades adicionais incluem 400+ skills maliciosas no ClawHub e issues em SDK, bypass de guardrails e gestão de sessão.
-
-### O que aconteceu com o criador do OpenClaw?
-
-O criador original do OpenClaw deixou o projeto no início de 2026. OpenClaw agora é mantido pela comunidade. A saída disparou a fragmentação do ecossistema em ZeroClaw, NanoClaw, nanobot, PicoClaw e OpenFang.
-
-### Posso auto-hospedar OpenLegion como o OpenClaw?
-
-Não. OpenClaw se auto-hospeda no Docker; OpenLegion é uma aplicação web hospedada, sem edição auto-hospedada. O acesso ao OpenLegion App é por convite. A OpenLegion informa os preços da Platform diretamente aos parceiros interessados.
-
----
-
-## Comparações Relacionadas
-
-| Texto Âncora | Destino |
-|---|---|
-| OpenLegion vs ZeroClaw | /comparison/zeroclaw |
-| OpenLegion vs NanoClaw | /comparison/nanoclaw |
-| OpenLegion vs nanobot | /comparison/nanobot |
-| OpenLegion vs OpenFang | /comparison/openfang |
-| OpenLegion vs LangGraph | /comparison/langgraph |
-| Comparação de frameworks de agentes de IA 2026 | /learn/ai-agent-frameworks |
+**Quer uma equipe de IA sem nada para hospedar?**
+[Conheça o App passo a passo](/app) | [Solicite um convite](https://app.openlegion.ai/sign-in) | [Alternativas ao OpenClaw](/openclaw-alternative)
