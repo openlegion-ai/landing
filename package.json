@@ -11,9 +11,11 @@
     "generate:content": "node scripts/generate-content-derivatives.mjs",
     "translation:status": "node scripts/translation-status.mjs",
     "indexnow:submit": "node scripts/indexnow-submit.mjs",
-    "test:landing": "playwright test"
+    "test:landing": "playwright test",
+    "test:tools": "node --experimental-strip-types --no-warnings --test scripts/test-agent-cost.mjs"
   },
   "dependencies": {
+    "gpt-tokenizer": "^4.1.2",
     "gray-matter": "^4.0.3",
     "lucide-react": "^0.575.0",
     "next": "16.4.6",
