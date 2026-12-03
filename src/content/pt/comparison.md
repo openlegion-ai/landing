@@ -146,7 +146,7 @@ Os dois frameworks entraram em modo de manutenção ou updates reduzidos, e a Mi
 
 ---
 
-## Links Internos
+## Internal Links
 
 | Texto Âncora | Destino |
 |---|---|

@@ -196,7 +196,7 @@ ZeroClaw 提供三個層級:ReadOnly、Supervised(預設)與 Full — 全部在 
 
 ---
 
-## 相關比較
+## Related Comparisons
 
 | 錨點文字 | 目的地 |
 |---|---|

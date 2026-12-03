@@ -140,7 +140,7 @@ O SDK usa handoffs LLM-driven — flexível, mas imprevisível. OpenLegion usa c
 
 ---
 
-## Links Internos
+## Internal Links
 
 | Texto Âncora | Destino |
 |---|---|

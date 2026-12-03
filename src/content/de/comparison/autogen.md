@@ -206,7 +206,7 @@ AutoGen-Agent-Klassen lassen sich auf OpenLegion-Agenten abbilden. LLM-Provider-
 
 ---
 
-## Verwandte Vergleiche
+## Related Comparisons
 
 | Anchor-Text | Ziel |
 |---|---|

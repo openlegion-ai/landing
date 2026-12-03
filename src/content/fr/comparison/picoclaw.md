@@ -208,7 +208,7 @@ PicoClaw a des lacunes documentées, dont : contournement d'allowlist Slack (tou
 
 ---
 
-## Comparaisons connexes
+## Related Comparisons
 
 | Texte d'ancre | Destination |
 |---|---|

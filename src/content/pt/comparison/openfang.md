@@ -199,7 +199,7 @@ Workflows e Hands do OpenFang precisariam ser reestruturados como metas e tarefa
 
 ---
 
-## Comparações Relacionadas
+## Related Comparisons
 
 | Texto Âncora | Destino |
 |---|---|

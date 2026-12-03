@@ -140,7 +140,7 @@ Le SDK utilise des handoffs pilotés par LLM — flexibles mais imprévisibles. 
 
 ---
 
-## Liens internes
+## Internal Links
 
 | Texte d'ancre | Destination |
 |---|---|

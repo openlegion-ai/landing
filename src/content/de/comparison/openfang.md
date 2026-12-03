@@ -199,7 +199,7 @@ OpenFang-Workflows und Hands müssten als Ziele und Aufgaben mit expliziten Agen
 
 ---
 
-## Verwandte Vergleiche
+## Related Comparisons
 
 | Anchor-Text | Ziel |
 |---|---|

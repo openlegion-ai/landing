@@ -222,7 +222,7 @@ Uma janela de contexto grande viabiliza workflows de agente que processam bases 
 
 ---
 
-## Páginas Relacionadas
+## Related Pages
 
 | Texto Âncora | Destino |
 |---|---|

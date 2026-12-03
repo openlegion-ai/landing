@@ -202,7 +202,7 @@ Pydantic Evals 依据你定义的数据集运行你的 Agent，并对最终输�
 
 我们在 5 月提到的重写已经完成。把图文档迁移到构建器 API 的变更（PR #5465）于 2026-05-15 合并，Pydantic AI V2 于 2026-06-23 进入稳定版。使用 V1 的团队应按照更新日志中的升级指南操作。新项目可以直接基于 V2 构建。
 
-## 相关页面
+## Related Pages
 
 - [OpenLegion vs LangGraph：基于图的工作流对比](/comparison/langgraph-vs-openlegion)
 - [OpenLegion vs OpenAI Agents SDK](/comparison/openai-agents-sdk)

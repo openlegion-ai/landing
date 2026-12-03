@@ -198,7 +198,7 @@ OpenFang 工作流程與 Hands 需重構為目標與任務,具明確的代理定
 
 ---
 
-## 相關比較
+## Related Comparisons
 
 | 錨點文字 | 目的地 |
 |---|---|

@@ -206,7 +206,7 @@ Les classes d'agents AutoGen se mappent aux agents OpenLegion. Les paramètres d
 
 ---
 
-## Comparaisons connexes
+## Related Comparisons
 
 | Texte d'ancre | Destination |
 |---|---|

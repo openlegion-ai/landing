@@ -143,7 +143,7 @@ Strands é gratuito (Apache 2.0). Custos de serviço AWS se aplicam: preço por 
 
 ---
 
-## Links Internos
+## Internal Links
 
 | Texto Âncora | Destino |
 |---|---|

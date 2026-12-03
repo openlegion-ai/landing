@@ -1,222 +1,163 @@
 ---
-title: OpenLegion vs OpenClaw — 詳細比較(2026)
+title: "免自架主機的 OpenClaw 替代方案 | OpenLegion"
 description: >-
- OpenLegion vs OpenClaw:安全架構、憑證隔離、Docker socket 風險、預算
- 控制與生產部署的並列比較。
+  OpenClaw 免費又開源,但執行、更新和安全防護都得你自己來。OpenLegion App 是在瀏覽器中使用的託管 AI 團隊,採邀請制。一份誠實的比較,於 2026 年 12 月查核。
 slug: /comparison/openclaw
-primary_keyword: openlegion vs openclaw
+primary_keyword: openclaw alternative
 secondary_keywords:
- - openclaw alternative
- - openclaw security
- - openclaw cve
- - ai agent framework comparison
- - openclaw vs openlegion
+  - openclaw alternatives
+  - openlegion vs openclaw
+  - openclaw vs openlegion
+  - is openclaw safe
+  - openclaw hosted
+  - openclaw pricing
+  - openclaw cost
+  - openclaw security
+  - openclaw cve
 date_published: 2026-03
-last_updated: 2026-03
+last_updated: 2026-12
 schema_types:
- - FAQPage
+  - FAQPage
 related:
- - /comparison/zeroclaw
- - /comparison/nanoclaw
- - /comparison/openfang
- - /comparison/langgraph-vs-openlegion
+  - /openclaw-alternative
+  - /comparison/manus-ai
+  - /learn/human-in-the-loop-ai-agents
+  - /learn/managed-agents
 ---
 
-# OpenLegion vs OpenClaw:安全優先框架 vs 24.8 萬星巨人
+# OpenLegion vs OpenClaw:免自架主機的 OpenClaw 替代方案
 
-OpenClaw 是歷史上成長最快的開源專案。2025 年 11 月推出,它在三個月內從 9,000 顆星飆升至 248,000+ — 開創了個人 AI 助理連接 20+ 訊息平台並在你的機器上採取實際動作的概念。在原始作者於 2026 年初離開專案後,該專案衍生出整個替代方案生態圈(ZeroClaw、NanoClaw、nanobot、PicoClaw、OpenFang)。
-
-OpenLegion 是一個安全優先的 [AI 代理框架](/learn/ai-agent-platform),每項任務都在沙箱中執行、憑證存放於金庫、每代理預算強制執行,以及目標與任務協調(目標 → 任務 → 代理)。
-
-OpenClaw 與 OpenLegion 共享願景 — 自主行動的 AI 代理 — 但它們的架構反映根本不同的威脅模型。OpenClaw 將代理視為可信協作者。OpenLegion 將代理視為不可信工作負載。
+OpenClaw 是一款免費、開源的 AI 助理,你把它裝在自己的電腦或伺服器上執行,再透過 WhatsApp、Telegram、Slack 或 iMessage 與它對話。OpenLegion App 是一個不必安裝、託管或修補任何東西的 OpenClaw 替代方案:它是在你的網頁瀏覽器中運作的一支 AI 代理團隊,會在以你的名義行動之前先詢問你。它目前需要付費,且僅限受邀使用;而在價格、開放程度、觸及管道和社群方面,OpenClaw 都領先。
 
 <!-- SCHEMA: DefinitionBlock -->
 
-> **OpenLegion 與 OpenClaw 的差別是什麼?**
-> OpenClaw 是一個 248,000+ 星的個人 AI 代理 OS,具 20+ 訊息通路支援、龐大社群,以及 ClawHub 技能市集。它以 Docker socket 存取執行代理,並將機密儲存於代理程序可存取的登錄中。OpenLegion 是一個安全優先的代理框架,每項任務都在沙箱中執行、憑證存放於金庫且代理永不見 API 金鑰、每代理預算強制執行,以及目標與任務協調(目標 → 任務 → 代理)。OpenClaw 為能力與社群最佳化;OpenLegion 為安全與可稽核性最佳化。
+> **OpenLegion App 和 OpenClaw 有什麼不同?**
+> OpenClaw 是開源軟體(MIT 授權),由你自己安裝和執行,可搭配任何你想用的模型,包括本機模型。你可以透過超過 30 個管道使用它,包括 WhatsApp 和 Telegram,另外還有它的桌面版和手機版 App。OpenLegion App 則是託管服務:你的代理在 OpenLegion 的伺服器上執行,你在網頁瀏覽器中使用它們,而且須受邀並訂閱付費方案才能使用。
 
 ## 重點摘要
 
-| 面向 | OpenLegion | OpenClaw |
+- **費用:** OpenClaw 免費。你要付的是執行它的電腦,以及你所連接的 AI 模型。OpenLegion App 只有付費方案,模型用量已包含在方案的點數中,沒有免費方案,也沒有試用。
+- **由誰執行:** OpenClaw 由你自己執行,或付費請第三方託管業者代勞。App 由 OpenLegion 執行,因此沒有需要你對外開放、更新或鎖緊防護的伺服器。
+- **什麼會先詢問:** 在預設設定下,OpenClaw 的執行核准(exec approvals)會讓 shell 指令在它所在的機器上直接執行、不跳出提示,而且它的沙盒是關閉的。這兩項都可以更改。OpenLegion App 不提供 shell 給代理,並且會在以你的名義傳送、付款、刪除、在你連接的應用程式中進行大多數變更,或首次開啟某個網站之前先詢問你。
+- **OpenClaw 領先之處:** 免費且開源、可用任何模型(包括本機模型)、資料留在你自己的硬體上、30 多個聊天管道外加桌面版和手機版 App,以及擁有約 396,000 顆 GitHub 星的社群。
+- **OpenLegion App 領先之處:** 沒有東西需要安裝或做安全防護、核准功能預設開啟、託管瀏覽器只在你允許的網站上運作,以及每月點數額度加上你自訂的每日上限。
+
+## 並列比較
+
+於 2026 年 12 月 4 日查核。兩款產品都經常變動;若有任何一列已經過時,請告訴我們。
+
+| | OpenClaw | OpenLegion App |
 |---|---|---|
-| **主要焦點** | 生產安全基礎設施 | 個人 AI 代理 OS |
-| **GitHub 星數** | 未公布 | ~248,000+ |
-| **貢獻者** | 小團隊 | 467+ |
-| **資金** | 自負盈虧 | 1,880 萬美元 Series A |
-| **代理隔離** | 每項任務一次沙箱執行,預設無網路 | 掛載 Docker socket 的 Docker 容器 |
-| **Docker socket** | 無 — 你的主機上什麼都不執行 | 預設掛載(`-v /var/run/docker.sock`) |
-| **憑證安全** | 金庫保管 — 代理永不見金鑰 | 具 `SecretStr` 遮罩的 Secret Registry;代理可存取 |
-| **預算控制** | 每代理點數預算,具硬性截止 | 無內建 |
-| **編排** | 目標與任務協調(目標 → 任務 → 代理) | 基於 SDK 的事件源狀態管理 |
-| **LLM 支援** | Smartest、Smart 與 Normal 預設 | 透過 LiteLLM 支援 100+ |
-| **訊息通路** | 網頁聊天、Telegram、Slack、Email | 20+ |
-| **多代理** | 團隊,具每代理權限 | 以單代理為主;SDK V1 多代理模式 |
-| **提示注入防禦** | 不受信任的內容需要擁有者核可 | Invariant Labs 護欄(可選) |
-| **已知 CVE** | 未揭露任何弱點 | 重大 RCE 弱點(CVSS 8.8)+ 多個其他 |
-| **惡意技能** | N/A | 發現 400+ 個惡意 ClawHub 技能 |
-| **創作者狀態** | 活躍 | 原作者離開(2026 年初) |
-| **授權** | 已封存的 V1 引擎 (PolyForm Perimeter 1.0.1) | MIT(核心) |
+| **開發者** | 開源社群,由美國非營利組織 OpenClaw Foundation 負責管理 | OpenLegion |
+| **授權** | MIT,開源 | 託管服務;非開源 |
+| **價格** | 軟體免費;你需支付託管與模型費用 | 僅有付費方案;模型用量包含在點數中(價格見下方常見問題) |
+| **取得方式** | 自行安裝;對所有人開放 | 採邀請制;需申請存取 |
+| **由誰執行伺服器** | 你自己,或第三方託管業者 | OpenLegion |
+| **更新與安全修補** | 由你或你的託管業者安裝 | 由 OpenLegion 套用;你不需要更新任何東西 |
+| **在哪裡與它對話** | 30 多個聊天管道(WhatsApp、Telegram、Slack、Discord、Signal、iMessage、Teams 等)、網頁聊天、桌面版 App、iOS 和 Android App | 任何瀏覽器中的網頁 App;可加入手機主畫面;有電子郵件通知,沒有推播通知 |
+| **模型** | 數十家供應商,或本機模型(Ollama、LM Studio、vLLM) | 每個代理可選 Fast 或 Thorough;Pro 方案可使用你自己的 Anthropic 或 OpenAI 金鑰 |
+| **Shell 指令** | 有;在主機上預設不經提示即執行 | 無;代理沒有 shell 或終端機 |
+| **沙盒** | 預設關閉;你可以自行開啟 | 代理及其瀏覽器在 OpenLegion 的伺服器上執行,不在你的電腦上 |
+| **會先詢問的情況** | 取決於你的設定;shell 提示需自行啟用 | 以你的名義傳送、付款、刪除或取代、在已連接的應用程式中進行大多數變更、使用新網站、在網站中輸入不是你提供給它的文字 |
+| **瀏覽器** | 瀏覽器工具,在執行 OpenClaw 的機器上運作 | 在你允許的網站上運作的託管瀏覽器(自 2026 年 12 月起) |
+| **排程** | 有(自動化) | 有,最多每小時一次 |
+| **應用程式與擴充功能** | ClawHub 技能與外掛 | 83 個應用程式,外加你自己的 MCP 伺服器 |
+| **花費上限** | 取決於你的模型供應商的帳單設定 | 每月點數加上每日上限(預設 1,000,可設 250 到 5,000);達到上限即停止工作 |
+| **關閉後是否繼續工作** | 會,只要執行它的機器保持開機 | 會;App 關閉時排程仍會執行 |
+| **社群** | 約 396,000 顆 GitHub 星和 83,000 個 fork | 新產品,小團隊 |
 
-## 何時選擇 OpenClaw
+OpenClaw 欄位的資料來源:[openclaw.ai](https://openclaw.ai/)、[GitHub 儲存庫](https://github.com/openclaw/openclaw),以及關於[管道](https://docs.openclaw.ai/channels)、[模型供應商](https://docs.openclaw.ai/providers)、[工具](https://docs.openclaw.ai/tools)、[執行核准](https://docs.openclaw.ai/tools/exec-approvals)和[沙盒](https://docs.openclaw.ai/gateway/sandboxing)的說明文件,皆於 2026 年 12 月 4 日查閱。
 
-**你需要地球上最大的代理生態圈。** 248,000+ 星、467+ 貢獻者、1,880 萬美元 Series A。ClawHub 有數千個社群技能。沒有其他代理專案具備此級別的社群投入、文件或第三方工具。
+## OpenClaw 較適合的情況
 
-**你想要 20+ 訊息通路。** Telegram、Discord、Slack、WhatsApp、Signal、iMessage、Matrix、IRC、LINE、WeChat 等。OpenClaw 具任何框架中最廣的通路覆蓋。
+**你想要免費又開放的工具。** OpenClaw 採用 MIT 授權,它的網站寫道:「There is no enterprise edition and no paid version.」(沒有企業版,也沒有付費版本。)你可以閱讀每一行程式碼、修改它,並在任何地方執行。OpenLegion App 則是付費的封閉式服務。
 
-**你需要專業的 AI 程式設計代理。** OpenClaw 的核心優勢是自主軟體開發 — 撰寫程式碼、執行測試、除錯、部署。它在開發基準上達成強分數。OpenLegion 是通用代理平台,非專業程式設計代理。
+**你想用自己的硬體和自己的模型。** OpenClaw 可以在你的筆電、Raspberry Pi 或租用的伺服器上執行,支援數十家模型供應商,也能透過 Ollama、LM Studio 或 vLLM 使用本機模型。預設情況下,它的記憶和設定都留在執行它的那台電腦上。OpenLegion App 在 OpenLegion 的伺服器上執行,使用自家的模型,或在 Pro 方案中使用你的 Anthropic 或 OpenAI 金鑰。
 
-**社群支援很重要。** 活躍 Discord、數百個 GitHub 討論、DataCamp 教學、會議演講,以及任何其他專案無可匹敵的分析與評論媒體生態。
+**你整天都待在聊天 App 裡。** OpenClaw 會在 WhatsApp、Telegram、Slack、Discord、Signal、iMessage 以及另外超過 20 個管道中回覆,也有桌面版 App,以及 iOS 和 Android App。OpenLegion App 是網頁 App,透過電子郵件通知你。
 
-**你想要具最大彈性的自我託管控制。** MIT 授權(核心)、完整原始碼存取、可組合的 SDK V1,以及客製化代理執行環境每個面向的能力。
+**你想要一台完整的電腦。** OpenClaw 可以在它所在的機器上執行 shell 指令、管理檔案並操作瀏覽器。OpenLegion 的代理沒有 shell。
 
-## 何時選擇 OpenLegion
+**你想要最大的社群。** 約 396,000 顆 GitHub 星、83,000 個 fork、每隔幾天就推出一次新版本,還有由技能、教學和託管業者組成的生態系。OpenLegion 是小團隊推出的新產品,目前還沒有公開評價。
 
-**Docker socket 風險不可接受。** OpenClaw 的預設本地部署掛載 Docker socket:`-v /var/run/docker.sock:/var/run/docker.sock`。安全研究員指出這在功能上等同主機上的 root 存取 — 代理可建立、控制與摧毀主機上的容器。OpenLegion 從不掛載 Docker socket,因為你這邊根本什麼都不執行。它是代管網頁應用,代理所寫的程式碼在預設無網路存取的沙箱中執行。
+**你想今天就開始用。** 任何人現在都能安裝 OpenClaw。OpenLegion App 採邀請制。
 
-**你需要憑證隔離,而不只是遮罩。** OpenClaw 的 Secret Registry 使用 Pydantic 的 `SecretStr` 來遮罩日誌輸出中的機密。這防止意外記錄,但不防止被入侵的代理存取機密 — 物件位於代理的程序記憶體中。OpenLegion 的憑證金庫在架構上不同:憑證在模型之外注入,模型只持有代號。金鑰絕不存在於代理的執行環境內。
+## OpenLegion App 較適合的情況
 
-**你無法承受供應鏈攻擊。** 安全研究員在 ClawHub 上發現了 400+ 個惡意技能 — 含隱藏 payload 的社群貢獻代理能力。OpenClaw 的生態圈廣度也是其攻擊面。OpenLegion 的每代理工具授權明確定義每個代理可存取哪些工具,而且沒有第三方技能市集需要稽核。
+**你想要 OpenClaw 的概念,但不想自己執行伺服器。** 沒有東西需要安裝、對網際網路開放、更新,或在更新出錯後修復。你在 app.openlegion.ai 登入,無論用哪台電腦,同樣的代理和檔案都在那裡。
 
-**你需要每代理預算強制執行。** OpenClaw 無內建成本控制。具廣泛 LLM 存取的代理可在迴圈中疊代燒掉 API 預算。OpenLegion 為每個代理提供自己的點數預算,具自動硬性截止。
+**你希望高風險動作先詢問你,而且不必做任何設定。** 預設情況下,當你的代理要以你的名義傳送內容、付款、刪除或取代某樣東西,或在已連接的應用程式中變更某些內容時,App 會先詢問你。建立沒有邀請對象的 Google 日曆活動,或建立新的 Drive 檔案,是它會自行完成的例外。你自行新增的 MCP 伺服器上,每一項工具都會先詢問,即使是只讀取資料的工具也一樣。
 
-**遠端程式碼執行弱點讓你擔憂。** OpenClaw 已揭露重大弱點,包括透過惡意連結的 CVSS 8.8 一鍵遠端程式碼執行瑕疵。結合 Docker socket 掛載,被入侵的 OpenClaw 實例給予攻擊者實際的 root 存取。OpenLegion 的縱深防禦模型 — 每個動作都是意圖,在發生前由單一政策引擎檢查,並位於憑證金庫與每代理權限之後 — 在設計上緩解此類攻擊。
+**你希望瀏覽器受到嚴格約束。** App 的瀏覽器在 OpenLegion 的伺服器上執行,不在你的電腦上。它只在你允許的網站上運作,使用新網站之前會先詢問,在網站中輸入並非來自你的文字之前也會先詢問。登入要由你自己來:代理會停下來,讓你接手操作。
 
-## 安全模型比較
+**你想要一個明確的上限。** 每個方案都有每月點數額度,你也可以在「設定」中自訂每日上限。額度用完時,工作就會停止,直到額度重置。沒有加購點數可買,所以方案本身就是上限。
 
-### 機密儲存位置
+## OpenClaw 安全嗎?從脈絡看它的安全紀錄
 
-**OpenClaw** 將機密儲存於 Secret Registry(於 SDK V1 導入),使用 `SecretStr` 在輸出中自動遮罩。這防止 API 金鑰被意外記錄。然而,機密可被代理程序存取 — 它們作為 Python 物件存在於代理的記憶體空間。被入侵的代理(透過提示注入、惡意技能或 RCE)可存取這些物件。
+OpenClaw 讓 AI 模型取得 shell 存取權和你的帳號,因此它的安全性取決於設定方式。以下是根據第一手資料和資安研究來源整理的目前紀錄:
 
-**OpenLegion** 將憑證儲存於代理無法存取的金庫中。憑證在模型之外注入,模型只持有代號。代理提出呼叫請求;平台注入憑證、發出呼叫,並回傳結果。代理的執行環境中不存在憑證檔、環境變數或機密物件。
+- **CVE-2026-25253(CVSS 8.8)。** 2026.1.29 之前的版本會從連結中取得 gateway 位址並自動連線,同時送出登入權杖,因此只要點一下特製的連結,就可能把控制權交給他人([GitHub 安全公告](https://github.com/openclaw/openclaw/security/advisories/GHSA-g8p2-7wf7-98mq),2026 年 1 月 31 日;[NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-25253))。此問題已在 2026.1.29 修正。
+- **曝露在網路上的執行個體。** 2026 年 2 月,SecurityScorecard 的 STRIKE 團隊發現超過 40,000 個可從網際網路連線的 OpenClaw 執行個體,並將所觀察到的部署中 35.4% 標記為有漏洞([SecurityScorecard,2026 年 2 月 11 日](https://securityscorecard.com/blog/how-exposed-openclaw-deployments-turn-agentic-ai-into-an-attack-surface/))。
+- **惡意技能。** Koi Security 在 2026 年初於 OpenClaw 的社群目錄 ClawHub 上發現 341 個惡意技能。加入審查機制後,Palo Alto Networks 的 Unit 42 仍發現 2026 年 2 月到 5 月間有五個惡意技能通過審查([Unit 42,2026 年 6 月 23 日](https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/))。
 
-### 隔離模型
+這個專案已有所回應。一般安裝現在只在本機上監聽,不過容器映像檔預設仍使用對外開放的位址。它提供 `openclaw security audit` 指令,有一個「cautious」預設組合,會在執行不在允許清單上的指令之前先詢問,並提供沙盒([安全性文件](https://docs.openclaw.ai/gateway/security),2026 年 12 月 4 日查閱)。但預設值仍以強大功能為優先:主機上的 shell 指令不經提示即執行,而沙盒在你開啟之前都是關閉的。
 
-**OpenClaw** 在 Docker 容器中執行代理,但本地部署預設掛載 Docker socket。這給予代理容器在主機上建立與管理其他容器的能力 — 功能上等同 root 存取。一個 GitHub issue(#9154)回報 SecurityAnalyzer 預設未在工具呼叫上被呼叫。
+所以,只要使用者持續更新 OpenClaw、不讓它曝露在公開網際網路上、開啟核准功能和沙盒,並且只安裝自己讀過的技能,OpenClaw 就能安全地執行。這是實實在在的工作,也正是 OpenLegion App 替你接手的工作。但這並不會讓代理毫無風險:OpenLegion 的代理會不經詢問就讀取網頁和檔案,而且在你允許的網站上,瀏覽器會不經詢問就點擊送出或確認。只連接任務需要的帳號,也只允許你信任它使用的網站。
 
-**OpenLegion** 在每個動作前都放上單一政策引擎:每次工具呼叫、委派、核可與成本都是意圖,在發生前被檢查,並記錄為擁有者可讀的收據。工具設定和範本政策決定哪些動作需要核准。代理 *明確被視為不可信*。
+## 託管版 OpenClaw:誰替你執行
 
-### CVE 紀錄
+OpenClaw 沒有官方的託管版本。它的安裝指南列出了一些你可以自行執行它的地方,例如 DigitalOcean、Hetzner、Hostinger、Fly.io 和 Railway,但沒有點名任何付費託管業者([docs.openclaw.ai/install](https://docs.openclaw.ai/install),2026 年 12 月 4 日查閱)。有第三方在販售代管的 OpenClaw:
 
-**OpenClaw** 具可觀的 CVE 歷史:
+- **Hostinger** 提供一鍵式代管方案,採 24 個月預付時每月 US$4.99 起(須先付 US$119.76),續約時為每月 US$9.99([hostinger.com/openclaw](https://www.hostinger.com/openclaw),2026 年 12 月 4 日查閱)。
+- **Agent 37** 以用量計費的方式執行 OpenClaw 和其他代理:先提供 US$5 的起始點數,之後一個整月持續運作的小型沙盒每月約 US$4.76([agent37.com](https://www.agent37.com/),2026 年 12 月 4 日查閱)。
 
-- **重大 RCE(CVSS 8.8):** 透過惡意連結的一鍵遠端程式碼執行。於 2026 年初揭露。
-- **400+ 個惡意 ClawHub 技能** 由安全研究員發現。
-- SDK、護欄繞過與會話管理的其他弱點。
+在大多數託管業者那裡,模型費用都要另外計算,由業者收取,或透過你自己的供應商金鑰計費。託管的 OpenClaw 仍然是 OpenClaw:業者替你更新和保護哪些部分、改了哪些預設值,都因業者而異,所以請詳讀其條款。如果你要的是便宜,託管的 OpenClaw 比 OpenLegion App 便宜。如果你想要一個完全不必設定的代理,這正是選擇 App 的理由。
 
-**OpenLegion** 是代管平台,因此沒有屬於你的代理執行環境需要修補。其架構讓 OpenClaw 多個弱點類別在結構上不可能。
+## 我們的看法
 
-### 預算控制
-
-**OpenClaw** 無內建支出上限。
-
-**OpenLegion** 為每個代理提供自己的點數預算,以點數計量,並具自動硬性截止。
-
-## OpenClaw 的生態圈:它做得最好的部分
-
-### 社群飛輪
-
-OpenClaw 的 248,000+ 星代表真實的社群飛輪:更多使用者 → 更多技能 → 更多貢獻者 → 更多整合 → 更多使用者。這產出廣泛的教學、會議發表、媒體報導,以及一群熟悉的開發者人才庫。對於採用代理框架的新創,此社群降低招聘摩擦,並提供小型專案無可匹敵的支援通路。
-
-### ClawHub 與技能市集
-
-ClawHub 託管數千個社群貢獻的代理技能,涵蓋程式設計、自動化、研究與通訊。此廣度對任何單一團隊建構需數年。取捨是:已發現 400+ 個惡意技能,證明開放技能市集帶有與其規模成正比的供應鏈風險。
-
-### 護欄整合
-
-Invariant Labs 合作提供執行時護欄:使用者任務驗證、瀏覽器填寫檢查、提示注入偵測,以及 PII 外洩防止。測試顯示完整護欄封鎖 100 個有害任務中的 100 個。這有意義 — 但取決於一致的觸發,這已受質疑(issue #9154)。
-
-### 創辦人後過渡
-
-原作者的離開造成不確定性。專案由社群維護且具強動能,但生態圈分裂為 ZeroClaw、NanoClaw、PicoClaw、nanobot 與 OpenFang,意味著 OpenClaw 的總社群注意力現分散於六個專案。
-
-### 常見的生產陷阱
-
-**Docker socket 掛載** 給予代理主機上的實際 root 存取。這是 OpenClaw 最大的生產風險。許多使用者移除掛載,從而限制能力。
-
-**ClawHub 供應鏈風險。** 400+ 個惡意技能意味著每個社群技能在部署前需要手動稽核 — 抵消了市集大部分的便利。
-
-**無預算強制執行。** 來自代理迴圈的意外 API 帳單社群回報常見。
-
-**護欄觸發。** Issue #9154:SecurityAnalyzer 預設未在工具呼叫上被呼叫。可選地啟用的安全並非可靠地啟用。
-
-### OpenLegion 的不同涵蓋方式
-
-OpenLegion 的單一政策引擎直接處理 OpenClaw 的核心風險:你的主機上什麼都不執行,因此沒有 socket 可逃逸;金庫保管的憑證消除憑證暴露;明確的每代理工具授權消除供應鏈攻擊;每代理點數預算消除成本超支;而每項任務一次沙箱執行消除「安全是可選」模式。
-
-## 託管 vs 自我託管的取捨
-
-**OpenClaw** 為自我託管而設計,具可選的雲端階層。本地部署需要具 Docker socket 掛載的 Docker。廣泛的社群文件與 1,880 萬美元資金確保長期基礎設施。
-
-**OpenLegion** 沒有自我託管版本,也沒有任何東西要裝在你的機器上。[OpenLegion App](/app) 採邀請制。OpenLegion 會向有意合作的夥伴個別提供 [Platform](/pricing) 報價。沒有 Docker socket 可掛載,也沒有屬於你的主機可被觸及。
-
-## 適合誰
-
-**OpenClaw** 適合想要具最大能力與社群之強大個人 AI 助理的個別開發者與小團隊。理想使用者在受信任環境中將 OpenClaw 作為程式設計助理、自動化工具與訊息樞紐使用,Docker socket 存取是可接受的取捨。
-
-**OpenLegion** 適合在安全事件具商業後果的環境中部署代理的工程團隊。理想使用者管理處理生產憑證的代理團隊、需要可展示的成本控制,並必須向合規審查者解釋安全架構。
-
-## 誠實的取捨
-
-OpenClaw 具備 248,000+ 星、467+ 貢獻者、1,880 萬美元、20+ 通路,以及最大的代理技能市集。對於個人使用與開發者生產力,它是類別領導者。
-
-OpenLegion 是小團隊打造的年輕產品。它具備而 OpenClaw 沒有的:架構保證 — 被入侵的代理無法存取憑證、逃出沙箱、累積無界限成本,或在沒有留下收據的情況下行動。
-
-若你想要最有能力的個人 AI 代理,選 OpenClaw 並小心設定護欄。若你需要憑證、成本與可稽核性不可妥協的生產代理,選 OpenLegion。
-
-完整版圖請參閱我們的 [AI 代理框架比較](/learn/ai-agent-frameworks)。
-
-## CTA
-
-**為你的代理團隊提供生產級安全。**
-[閱讀 Platform 快速入門指南](https://platform.openlegion.ai/docs/quickstart) | [V1 引擎文件（已封存）](https://docs.openlegion.ai) | [查看所有比較](/comparison)
-
----
-
-<!-- SCHEMA: FAQPage -->
+OpenClaw 讓「一個替你做事的個人 AI」成真,而它的社群正是這個概念得以傳開的原因。如果你喜歡自己架設伺服器、想用本機模型或完全掌控自己的資料,或希望代理就在 WhatsApp 裡,請使用 OpenClaw,並開啟它的核准功能和沙盒。OpenLegion App 適合想要同類型協助、卻不想當系統管理員的人:沒有東西需要託管、高風險動作預設會先詢問,還有你自訂的花費上限。它要付費、僅限受邀使用,能觸及你的管道也比較少,所以它並不是對每個人都更好的選擇。如果你想看更廣泛的選項清單(包括自行託管的方案),請參考我們的 [OpenClaw 替代方案指南](/openclaw-alternative)。
 
 ## 常見問題
 
-### 什麼是 OpenClaw?
+<!-- SCHEMA: FAQPage -->
 
-OpenClaw 是 2025 年 11 月推出的個人 AI 代理 OS。它是歷史上成長最快的開源專案,具 248,000+ GitHub 星,支援 20+ 訊息通路與數千個社群技能。原作者於 2026 年初離開;專案現由社群維護。
+### OpenClaw 安全嗎?
 
-### OpenLegion vs OpenClaw:差別是什麼?
+只要謹慎設定,它可以是安全的。一個一鍵式遠端程式碼執行漏洞(CVE-2026-25253,CVSS 8.8)已於 2026 年 1 月在 2026.1.29 版中修正。2026 年 2 月,SecurityScorecard 發現超過 40,000 個曝露在網際網路上的執行個體,研究人員也在 ClawHub 上發現了惡意技能。在預設設定下,主機上的 shell 指令會不經詢問就執行,沙盒也是關閉的。請保持更新、不要讓它曝露在公開網際網路上、執行 `openclaw security audit`、開啟「cautious」執行預設組合和沙盒,並在安裝任何技能之前先讀過它。
 
-OpenClaw 是一個 248,000+ 星的個人 AI 代理 OS,為能力與社群最佳化。它預設掛載 Docker socket,並儲存可被代理程序存取的機密。OpenLegion 是代管的安全優先平台,你的機器上什麼都不執行,並具金庫保管的憑證(代理永不見金鑰)、每代理預算強制執行,以及目標與任務協調(目標 → 任務 → 代理)。
+### OpenClaw 免費嗎?執行它要花多少錢?
+
+軟體本身以 MIT 授權免費提供,openclaw.ai 也寫明「no paid version」(沒有付費版本)。你要付費的有兩項:執行它的電腦,以及 AI 模型。模型用量由你的供應商計費,取決於代理的工作量,因此每天大量使用的花費可能遠高於託管費用。若在你已經擁有的電腦上搭配本機模型執行,除了電費之外可能幾乎不用花錢。
+
+### 有託管版的 OpenClaw 嗎?
+
+沒有官方的。OpenClaw 專案本身不經營任何託管服務。第三方則有:Hostinger 販售代管的 OpenClaw,採 24 個月預付時每月 US$4.99 起(續約為 US$9.99);Agent 37 則依用量計費,一個全天候運作的小型沙盒每月約 US$4.76(兩者皆於 2026 年 12 月 4 日查核)。模型通常需要另外付費。OpenLegion App 不是 OpenClaw,但它是一個不需任何設定的託管代理。
+
+### OpenLegion App 要多少錢?
+
+共有兩種方案,沒有免費方案或試用。Plus 每月 US$20,含 10,000 點。Pro 每月 US$50,含 30,000 點,並可選擇使用你自己的 Anthropic 或 OpenAI 金鑰。兩種方案都包含 Fast 和 Thorough 模型。你也可以設定每日上限,範圍為 250 到 5,000 點。額度用完時,工作會停止直到重置,而且無法加購點數。存取採邀請制。
+
+### OpenClaw 是什麼?
+
+OpenClaw 是 Peter Steinberger 開發的開源個人 AI 助理,2025 年 11 月首次以 Warelay 之名發布,之後曾改名為 Clawdbot 和 Moltbot,並於 2026 年 1 月改用 OpenClaw 這個名稱。Steinberger 於 2026 年 2 月加入 OpenAI,專案現在由 OpenClaw Foundation 負責管理,該基金會表示 OpenClaw「is not an OpenAI product」(不是 OpenAI 的產品)。它在你自己的電腦或伺服器上執行,你可以透過聊天 App、它的桌面版 App 或手機版 App 與它對話。
 
 ### OpenLegion 是 OpenClaw 替代方案嗎?
 
-是。對於主要需求是生產安全的團隊,OpenLegion 可作為 OpenClaw 替代方案。它提供每項任務一次沙箱執行、金庫保管的憑證、每代理預算強制執行,以及目標與任務協調(目標 → 任務 → 代理)。它不複製 OpenClaw 的 20+ 通路、ClawHub 市集或 248K 星社群。
+是的,但適合的是某一類使用者:想要一個會做研究、會使用瀏覽器、能搭配自己的應用程式運作並按排程執行的 AI 代理,卻不想自己託管或負責其安全的人。OpenLegion App 並沒有複製 OpenClaw 的聊天 App 管道、本機模型、shell 存取或開源程式碼,而且它要付費。
 
-### OpenLegion 與 OpenClaw 在憑證處理上如何比較?
+### 我能像 OpenClaw 那樣自行託管 OpenLegion 嗎?
 
-OpenClaw 的 Secret Registry 使用 `SecretStr` 遮罩防止記錄,但機密可被代理程序存取。OpenLegion 的憑證金庫在模型之外注入憑證,模型只持有代號 — 代理不以任何形式持有金鑰。
+不行。OpenLegion App 只有託管版本,沒有可自行託管的版本。如果自行託管才是重點,OpenClaw 或其他開源代理會更合適。
 
-### 哪個更適合生產 AI 代理?
+### 最好的 OpenClaw 替代方案有哪些?
 
-對於個人使用,OpenClaw 提供無可匹敵的能力與社群。對於安全事件具後果的生產部署,OpenLegion 提供更強保證:你的主機上什麼都不執行、金庫保管的憑證、每代理點數預算,以及可稽核的目標與任務協調(目標 → 任務 → 代理)。
+這取決於你離開的原因。如果你想要另一個由自己執行的開源代理,Nous Research 的 Hermes Agent 採 MIT 授權,另外還有幾個規模較小、類似 OpenClaw 的專案。如果你想繼續用 OpenClaw、但不想自己執行伺服器,代管的 OpenClaw 服務能讓你沿用同一套軟體。如果你想要核准功能預設開啟的託管代理,那就是 OpenLegion App。我們的 [OpenClaw 替代方案指南](/openclaw-alternative)涵蓋了更完整的清單。
 
-### OpenClaw 的已知安全弱點有哪些?
+### 我可以從 OpenClaw 轉移到 OpenLegion App 嗎?
 
-OpenClaw 已揭露 CVSS 8.8 重大弱點,能透過惡意連結啟用一鍵遠端程式碼執行。結合 Docker socket 掛載,利用此弱點給予攻擊者主機上的實際 root 存取。其他弱點包括 400+ 個惡意 ClawHub 技能,以及 SDK、護欄繞過與會話管理的議題。
+沒有匯入功能。用一句話向你的助理描述每項工作,例如「每週一早上 9 點,查看我的行事曆並撰寫會議簡報」,它就會設定好排程。當助理詢問時,連接該工作所需的應用程式。任何依賴 shell 指令、本機檔案或 WhatsApp 等聊天管道的功能,目前在 App 中都沒有對應的做法。
 
-### OpenClaw 的創作者怎麼了?
+## CTA
 
-OpenClaw 的原作者於 2026 年初離開專案。OpenClaw 現由社群維護。離開觸發了生態圈分裂為 ZeroClaw、NanoClaw、nanobot、PicoClaw 與 OpenFang。
-
-### 我能像 OpenClaw 那樣自我託管 OpenLegion 嗎?
-
-不行。OpenClaw 在 Docker 上自我託管;OpenLegion 是代管網頁應用,沒有自我託管版本。OpenLegion App 採邀請制。OpenLegion 會向有意合作的夥伴個別提供 Platform 報價。
-
----
-
-## 相關比較
-
-| 錨點文字 | 目的地 |
-|---|---|
-| OpenLegion vs ZeroClaw | /comparison/zeroclaw |
-| OpenLegion vs NanoClaw | /comparison/nanoclaw |
-| OpenLegion vs nanobot | /comparison/nanobot |
-| OpenLegion vs OpenFang | /comparison/openfang |
-| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
-| 2026 AI 代理框架比較 | /learn/ai-agent-frameworks |
+**想要一支不必自架任何東西的 AI 團隊嗎?**
+[查看 App 導覽](/app) | [申請邀請](https://app.openlegion.ai/sign-in) | [OpenClaw 替代方案](/openclaw-alternative)

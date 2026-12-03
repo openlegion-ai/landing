@@ -189,7 +189,7 @@ El código fuente reescrito por IA y la configuración chat-driven de NanoClaw n
 
 ---
 
-## Comparativas Relacionadas
+## Related Comparisons
 
 | Texto de Anclaje | Destino |
 |---|---|

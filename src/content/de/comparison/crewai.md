@@ -208,7 +208,7 @@ OpenLegion wählt Modelle per Preset, es gibt also keine Provider-Konfiguration 
 
 ---
 
-## Verwandte Vergleiche
+## Related Comparisons
 
 | Anchor-Text | Ziel |
 |---|---|

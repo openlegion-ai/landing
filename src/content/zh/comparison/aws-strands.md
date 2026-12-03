@@ -142,7 +142,7 @@ Strands 免费（Apache 2.0）。AWS 服务成本另算：Bedrock 按 token 计�
 
 ---
 
-## 内部链接
+## Internal Links
 
 | 锚文本 | 目标 |
 |---|---|

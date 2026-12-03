@@ -139,7 +139,7 @@ Manus tasks reusable workflows के रूप में exportable नही�
 
 ---
 
-## आंतरिक Links
+## Internal Links
 
 | Anchor Text | Destination |
 |---|---|

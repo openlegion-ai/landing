@@ -206,7 +206,7 @@ OpenLegion 按预设挑选模型，因此没有提供商配置需要迁移。Cre
 
 ---
 
-## 相关对比
+## Related Comparisons
 
 | 锚文本 | 目标 |
 |---|---|
