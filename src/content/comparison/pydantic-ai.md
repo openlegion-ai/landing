@@ -1,170 +1,183 @@
 ---
-title: Pydantic AI Alternative — Security-First Execution Platform
-description: Compare PydanticAI’s typed Python outputs and per-run usage limits with OpenLegion’s hosted customer workspaces, brokered credentials and spending caps.
+title: "Pydantic AI Alternatives (2026): Frameworks vs a Hosted Platform"
+description: "Pydantic AI alternatives compared: OpenAI Agents SDK, LangGraph, Mastra, CrewAI, Google ADK and OpenLegion, with Pydantic AI v2 facts checked December 2026."
 slug: /comparison/pydantic-ai
 primary_keyword: pydantic ai alternative
 secondary_keywords:
+  - pydantic ai alternatives
+  - pydantic alternatives
   - pydantic ai vs openlegion
   - pydantic ai production
   - pydantic ai security
   - pydanticai alternative python
-  - ai agent framework type safe
 date_published: 2026-05
-last_updated: "2026-05-28"
+last_updated: "2026-12"
 schema_types:
   - FAQPage
 related:
   - /comparison/langgraph-vs-openlegion
-  - /comparison/crewai
-  - /comparison/autogen
-  - /learn/ai-agent-security
+  - /comparison/openai-agents-sdk
+  - /comparison/mastra
+  - /learn/ai-agent-tool-use
   - /learn/ai-agent-frameworks
-  - /learn/ai-agent-platform
+  - /learn/ai-agent-multi-tenancy
 ---
 
 # Pydantic AI Alternative: From Type-Safe Library to Production Platform
 
-PydanticAI is a Python agent framework that uses Pydantic models for typed outputs and passes application dependencies into the agent’s run context. When choosing a Pydantic AI alternative, distinguish those library features from operating a service for multiple customers. OpenLegion hosts a workspace for each customer, brokers credentials outside the model and can cap spending in that workspace.
+Pydantic AI is a Python agent framework with typed outputs, dependency injection, tool approval and durable execution. Look for a Pydantic AI alternative when your problem is no longer the agent loop but the service around it: one workspace per customer, a spending cap per customer, approvals your users can decide, and tools that always know which customer a call is for. This page compares the main frameworks and the hosted OpenLegion Platform.
 
 <!-- SCHEMA: DefinitionBlock -->
 
-> **What is PydanticAI?**
-> PydanticAI is an open-source Python framework created by the Pydantic organization (Samuel Colvin et al.) for building type-safe AI agents, providing Pydantic v2 validation for LLM outputs, dependency injection via RunContext, model-agnostic provider support, and an experimental offline evaluation harness (pydantic_evals) under an MIT license.
+> **What is Pydantic AI?**
+> Pydantic AI (also written PydanticAI) is an open-source Python agent framework from the team behind Pydantic, released under the MIT license. It validates model output against Pydantic types, injects dependencies through `RunContext`, supports most model providers, and ships Pydantic Evals and Pydantic Graph. Version 2.0 became stable on 2026-06-23; the current release on 2026-12-04 is v2.78.0.
 
 ## Why Developers Search for a Pydantic AI Alternative
 
-PydanticAI solves one problem exceptionally well: getting structured, validated, type-safe outputs from LLMs. Its RunContext dependency injection pattern is clean and testable. Its model-agnostic API spans OpenAI, Anthropic, Gemini, Groq, Mistral, and AWS Bedrock with a consistent interface. For a Python developer who wants FastAPI-style development patterns applied to LLM agents, PydanticAI is the best library for that job.
+Pydantic AI is very good at the core of an agent. You declare an output type and get a validated object back. Tools and instructions receive typed dependencies through `RunContext`. One API covers OpenAI, Anthropic, Google, Bedrock, Azure AI Foundry, Groq, Mistral, xAI, Ollama and many more providers ([Pydantic AI docs](https://pydantic.dev/docs/ai/overview/), checked 2026-12-04). Version 2 added *capabilities*, a unit that bundles an agent's tools, hooks, instructions and model settings ([v2.0.0 release notes](https://github.com/pydantic/pydantic-ai/releases/tag/v2.0.0)).
 
-Three questions matter in production. Where do the tools keep credentials? What separates the data of different customers? How will multiple runs share one budget? PydanticAI offers limits on individual runs. Enforcing a shared allocation across agents or customers belongs to the application.
+People look elsewhere for three reasons. Some want a different language or programming model: TypeScript, or an explicit graph. Some want a framework from their model vendor. And some are building a product for many customers, where the hard parts are tenancy, per-customer budgets, connected accounts and a place for approvals to wait. Pydantic AI gives you the primitives for the last group; you still build and operate the service.
 
-These are not gaps patchable with a single library. They require an execution platform with different architecture.
+If you meant Pydantic itself, the data-validation library, the usual alternatives are msgspec, attrs with cattrs, and marshmallow. The rest of this page is about the agent framework.
 
 ## TL;DR
 
-| Dimension | OpenLegion | PydanticAI |
+| Dimension | OpenLegion Platform | Pydantic AI |
 |---|---|---|
-| **Type** | Hosted platform | Agent library (MIT) |
-| **Credential model** | Vault-held - the model only ever holds a handle | Dependency injection via RunContext - keys in process memory |
-| **Agent isolation** | Customer workspace, sandboxed code execution | Shared Python process; no container isolation |
-| **Budget controls** | Workspace caps and per-run reservations | Request and token limits per run |
-| **Multi-agent coordination** | Agents configured in a workspace | Agent-as-tool delegation; shared memory |
-| **Structured outputs** | Tool call schema validation | Pydantic v2 typed response models (major differentiator) |
-| **Offline evals** | Not built-in | pydantic_evals (experimental) |
-| **Graph/workflow** | Tools and policies in a versioned template | pydantic_graph (v2 rewrite in progress, PR #5465) |
-| **v2 migration risk** | N/A | Breaking API change to graph builder underway (May 2026) |
-| **Known CVEs** | None published | 0 (no security-relevant CVEs reported) |
-| **GitHub stars** | Engine source-available | ~17,362 |
-| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | MIT |
+| **Type** | Hosted agent runtime with a TypeScript SDK, CLI and Next.js kit | Python library (MIT) |
+| **Where agents run** | On OpenLegion's servers; your app serves its tools | In your Python process |
+| **Customer separation** | One workspace per customer, keyed by your customer ID (`external_ref`) | Your application's job |
+| **Your tools** | Signed calls to your app; `ctx.external_ref` names the customer | Python functions; `RunContext` carries your dependencies |
+| **Secrets** | Workspace vault items used by handle; connected-account tokens stored by the Platform | Whatever you pass in `deps` or the environment |
+| **Approvals** | `requiresApproval`; the action is saved, the run ends, a later run executes the approved input | `requires_approval=True`; the run ends with `DeferredToolRequests`, you resume it with `DeferredToolResults` |
+| **Durable runs** | Agent state in Postgres; approvals survive deployments | Durable execution on ten engines, including Temporal, DBOS, Prefect and Restate |
+| **Spending limits** | Per-run budget reserved up front, daily and period caps per workspace | `UsageLimits` per run: requests, tool calls, tokens and cost |
+| **Typed output** | Tool inputs validated against a zod schema | Pydantic output types, a core strength |
+| **Evals** | Not built in | Pydantic Evals |
+| **GitHub stars** | Not applicable (hosted) | 21,525 on 2026-12-04 |
+
+## Pydantic AI Alternatives at a Glance
+
+Each of these is a reasonable choice for a different reason. Facts were checked against each project's own documentation; follow the links for our longer comparisons.
+
+- **[OpenAI Agents SDK](/comparison/openai-agents-sdk).** Python and TypeScript. A small set of primitives (agents, handoffs, guardrails) from a model vendor. Choose it if you are standardising on OpenAI's tooling.
+- **[LangGraph](/comparison/langgraph-vs-openlegion).** Python and JavaScript. Explicit graphs with checkpointed state. Choose it when you want to draw the control flow yourself.
+- **[Mastra](/comparison/mastra).** A TypeScript framework with agents, workflows and memory. The closest equivalent for a team that has moved its stack to TypeScript.
+- **[CrewAI](/comparison/crewai).** Python, organised around role-based crews of agents. Choose it for multi-agent pipelines described as roles and tasks.
+- **[Google ADK](/comparison/google-adk).** Google's open-source Agent Development Kit. A natural fit if you already build on Google Cloud and Gemini.
+- **OpenLegion Platform.** Not a framework. A hosted runtime for putting an agent inside a SaaS product, with a workspace, budget and approval inbox for each of your customers. Covered in detail below.
+
+If you are happy in Python and your agent serves one organisation, staying on Pydantic AI is usually the right call.
 
 ## OpenLegion's Take
 
-PydanticAI is genuinely excellent at what it does. Pydantic v2 validation applied to LLM outputs - typed response models, discriminated unions, field validators - is the right approach to structured output reliability. The RunContext dependency injection pattern is clean and testable. pydantic_evals gives teams a regression harness for agent behavior that most frameworks lack entirely. It is MIT-licensed, actively maintained by the team that built the most-downloaded Python validation library, and has 17,362 stars because it deserves them.
+Pydantic AI is a well-made library. Typed output with automatic retries on validation errors is the right way to get structured data from a model. Dependency injection keeps tools testable. And it has closed gaps that older comparisons, including an earlier version of this page, held against it. Tool approval is built in. Durable execution runs on ten engines. `UsageLimits` can stop a run on cost as well as on tokens and requests. The graph builder rewrite we flagged in May shipped: the docs change merged on 2026-05-15 and V2 became stable on 2026-06-23.
 
-The production gap is architectural, not a bug. API keys passed as RunContext[MyDeps] live as attributes of a Python dataclass in process memory. Any code running in the same process - including content injected via prompt injection from a malicious tool result (OWASP LLM02, 2025 Top 10) - has the same process-level access to those credential values that the agent code does. pydantic_graph (the workflow backbone) is mid-rewrite: PR #5465 introduces a breaking change to the graph builder API with no stable completion date as of May 2026. With 564 open issues as of May 28 2026 - up sharply during the v2 rewrite phase - the library is evolving rapidly enough that production pinning strategies matter.
-
-PydanticAI provides typed Python response models and an evaluation suite. OpenLegion provides a hosted runtime for customer-scoped tools, approval policies and action receipts. The choice depends on which parts of the application the team wants to operate.
+The difference that remains is about who operates what. With Pydantic AI, you run the process, store the conversation, decide where an approval waits and who may decide it, sum usage across runs to enforce a customer's budget, and keep one customer's data away from another's. With OpenLegion Platform, those are hosted, and your work is the tools and the template. That trade is worth it for a SaaS team shipping an agent to many customers. It isn't worth it for a Python team building an internal tool or an extraction pipeline.
 
 ## PydanticAI vs OpenLegion: Side-by-Side
 
 ### Credential management
 
-**PydanticAI** uses dependency injection. You define a dataclass - for example MyDeps with an httpx.AsyncClient and your API keys as fields - and pass it to the agent at runtime via RunContext[MyDeps]. The agent accesses credentials as ctx.deps.api_key. This is clean and testable. It also means the API key lives as a Python object attribute in the process heap, accessible to any code running in the same process.
+**Pydantic AI** has no secret store of its own. You put an API key or an authenticated client in your dependencies, and your tools use it through `ctx.deps`. The model does not see `deps` unless a tool returns them, but the key lives in your process, so keeping it out of logs and tool results is your job.
 
-**OpenLegion** uses a credential vault. API keys are stored in the vault, never in the agent's context. When an agent makes an authenticated API call, the policy engine injects the credential outside the model, which only ever holds a handle. The agent never receives, holds, or logs the raw key - not as an argument, not as a return value, not in an exception traceback.
+**OpenLegion** keeps your server key (`OPENLEGION_API_KEY`) on your server. A workspace vault item is sealed with the origins or hosts it may be used for, and agents refer to it by a handle such as `vault://name` without seeing the value ([API reference](https://platform.openlegion.ai/docs/api)). For apps your customers connect, the Platform stores the account token and gives the agent only that connection's tools ([Identity and tools](https://docs.openlegion.ai/platform/identity-and-tools)).
 
 ### Agent isolation
 
-**PydanticAI** runs all agents in the same Python process. An agent-as-tool call means Agent A invokes Agent B as a function call within the same runtime. They share the heap, the environment, and the interpreter. A bug, memory corruption, or successful prompt injection in Agent B has the same process-level access as Agent A.
+**Pydantic AI** runs agents as Python objects in your process. Agent delegation is a function call. Isolating customers or sandboxing code is up to your deployment.
 
-**OpenLegion** scopes customer data to a workspace. Code execution uses a sandbox. Web search and page fetches run on OpenLegion servers outside it.
+**OpenLegion** gives each customer a workspace holding their agents, conversations, connections, memory and limits. Your server creates it once with your customer ID as `external_ref` ([How it works](https://docs.openlegion.ai/platform/how-it-works)). `sandbox.run` runs a command in a temporary sandbox whose network destinations the template controls.
 
 ### Budget controls
 
-**PydanticAI** accepts `UsageLimits` when starting a run. A request limit can stop the next model call. Token limits use the consumption reported by the provider. [PydanticAI usage limits](https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+**Pydantic AI** accepts `UsageLimits` when a run starts: a request limit, a tool-call limit, token limits and a `cost_limit` in US dollars. A run that hits one raises `UsageLimitExceeded` ([usage limits](https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)). A budget shared by many runs, such as a customer's month, is yours to track.
 
-**OpenLegion** reserves a run budget before work starts. A customer workspace can have a daily or monthly spending cap. The unused portion of the reservation becomes available when the run ends.
+**OpenLegion** reserves a run's budget before it starts and returns the unused part afterwards. Each workspace has a daily cap and a period cap, and a refused run says which limit it hit (`cap_reached`, `credits_exhausted`, `run_budget_exhausted`) ([Usage and launch](https://docs.openlegion.ai/platform/usage-and-launch)).
+
+### Approvals and long-running work
+
+**Pydantic AI** marks a tool with `requires_approval=True`. The run ends with a `DeferredToolRequests` output, and you start a new run with `DeferredToolResults` once someone decides ([deferred tools](https://pydantic.dev/docs/ai/tools-toolsets/deferred-tools/)). Where that pending request is stored and who may approve it are yours to build. Its own docs note that approval does not protect against an untrusted client, so you authorise inside the tool as well.
+
+**OpenLegion** saves the held action and ends the run. The person sees an approval card in the chat. Workspace owners and admins can decide any action, and a member decides those from threads they started. A later run executes exactly the approved input ([Identity and tools](https://docs.openlegion.ai/platform/identity-and-tools)).
 
 ### Multi-agent coordination
 
-**PydanticAI** supports agent delegation: one agent calls another as a tool, passing a RunContext and receiving a structured result. For simple pipelines this is sufficient. For fleet-scale coordination - 10+ agents with independent lifecycles, observable handoffs, shared state isolation, and pub/sub event routing - PydanticAI requires custom architecture around the core library.
+**Pydantic AI** supports delegation (one agent calls another from a tool), programmatic hand-off, and Pydantic Graph for explicit state machines.
 
-**OpenLegion** lets a user add specialists to an App workspace and assign their roles. A developer integrating the Platform defines the tools an agent can call in a versioned template.
+**OpenLegion** templates can define several agents. Built-in tools let one agent hand a task to another or ask it a question, and a tool can be limited to named agents.
 
 ## What PydanticAI Does Well
 
 ### Pydantic v2 validation: structured outputs with typed response models
 
-PydanticAI applies Pydantic v2 validators to LLM outputs. You define a BaseModel response type, and the framework handles retry logic when the LLM returns malformed JSON, field coercion, and discriminated union parsing. For use cases where the primary concern is getting reliable, typed data out of an LLM - extraction pipelines, classification, structured document processing - this is the strongest implementation in any Python framework. No other agent library matches it on this dimension.
+You declare an output type, and Pydantic AI validates the model's answer against it, asking the model to try again when validation fails. For extraction, classification and document processing, this is the strongest structured-output story among Python agent frameworks.
 
 ### Dependency injection: RunContext for clean secret and state passing
 
-The RunContext pattern treats agent dependencies the same way FastAPI treats route dependencies. You define what an agent needs (database connection, HTTP client, configuration, user context), the framework injects it at call time, and the agent function signature is clean and testable. Replacing credentials for tests, mocking HTTP clients, and injecting test fixtures all follow standard Python dependency injection patterns. The ergonomics are genuinely good.
+Agents are generic in their dependency and output types, so a wrong dependency type is a type-checker error. Swapping a real HTTP client for a test double is ordinary Python. Tests can use `TestModel` and `FunctionModel` in place of a real model.
 
-### pydantic_evals: offline agent benchmarking and regression testing
+### Pydantic Evals: offline agent benchmarking and regression testing
 
-pydantic_evals provides a structured harness for evaluating agent behavior against defined test cases. You define inputs, expected outputs, and scoring functions; the harness runs your agent against the suite and produces pass/fail reports with scoring breakdowns. For teams that need to prevent regressions in agent output quality across model upgrades or prompt changes, this is a capability most frameworks lack entirely. It is experimental and offline-only, but it is the right idea well-executed.
+Pydantic Evals grades final outputs and tool-call trajectories against datasets you define. Use it to catch regressions when you change a prompt or a model. OpenLegion has no equivalent.
 
-### Model-agnostic provider API
+### Durable execution and observability
 
-PydanticAI supports OpenAI, Anthropic, Google Gemini, Groq, Mistral, AWS Bedrock, Ollama, and local models through a consistent interface. Switching providers for a given agent is a one-line change. The FunctionModel and TestModel primitives make unit testing agent logic without real API calls practical without mocking an entire HTTP stack.
+Durable execution integrations cover Temporal, DBOS, Prefect, Restate, Hatchet, AWS Lambda, Absurd, pgtask, Azure Durable Task and Apache Airflow ([durable execution](https://pydantic.dev/docs/ai/integrations/durable_execution/overview/)). Instrumentation is OpenTelemetry-native and works with any OTel backend. Pydantic's own Logfire has a free Personal plan with 10 million records a month, a $49 Team plan and a $249 Growth plan, with extra records at $2 per million ([Logfire pricing](https://pydantic.dev/pricing), checked 2026-12-04).
 
 ## The Production Gap: What You Wire Yourself
 
-### Credential management: API keys in RunContext live in process memory
+### Tenancy: one customer's agents, data and limits
 
-The RunContext dependency injection pattern is clean for development. In production, any API key passed as ctx.deps.api_key exists as a Python string object on the process heap. Modern memory forensics tools can extract Python heap objects from running processes. Prompt injection via tool results (OWASP LLM02, 2025 Top 10) can instruct an agent to print, log, or exfiltrate ctx.deps contents. For a prototype or an internal tool with a low threat model, this is acceptable. For production agents handling sensitive data or customer credentials, it requires external secret management and process-level isolation that PydanticAI does not provide.
+Pydantic AI has no notion of a customer. If your product serves many companies, you choose where each one's conversations, memory and connected accounts live, and you make sure every tool scopes its queries to the right customer.
 
-### Agent isolation: all agents run in the same Python process
+### Where approvals wait, and who decides
 
-PydanticAI agents-as-tools run as function calls within the same Python interpreter. There is no process boundary, namespace separation, or filesystem isolation between agents. A memory leak in Agent B affects Agent A. An uncaught exception in Agent B can propagate to Agent A context. For teams that need to guarantee one agent cannot read another agent memory or credentials, PydanticAI requires a custom execution wrapper - container orchestration, process spawning, or a message queue between agents.
+A deferred tool call is data you hold. You store it, show it to someone, check that person may approve it, and resume the run, possibly days later, after a deployment.
 
 ### Budget enforcement across runs and agents
 
-PydanticAI reports consumption with `result.usage()` and enforces the limits configured for a run. When several agents share a customer budget, the application has to aggregate their spending and decide whether the next run can start.
+`UsageLimits` bounds one run. A monthly allowance per customer, shared by schedules and several agents, needs your own accounting before each run starts.
 
-### Observability: requires third-party integrations
+### Hosting and recovery
 
-PydanticAI supports Logfire (the Pydantic organization observability product) plus AgentOps and Langfuse via community integrations. These are solid options. But they require separate service accounts, additional configuration, and dependency management. There is no built-in fleet dashboard that ships with the library.
+You run the processes, the queue or durable engine, and the chat transport, including reattaching a browser to a reply that is still being written.
 
 ## OpenLegion as a Pydantic AI Alternative
 
 ### What OpenLegion covers
 
-With OpenLegion Platform, your server maps the user to a customer workspace and starts the agent there. A partner tool receives signed customer context. The developer can require approval before an action executes and inspect its receipt. [Platform tools and identity](https://docs.openlegion.ai/platform/identity-and-tools)
+Your server maps the signed-in user to a workspace and starts the agent there. When the agent calls one of your functions, OpenLegion sends a signed request to your app with the customer ID in `ctx.external_ref` and the person in `ctx.subject`. Each tool declares its `trust` and its `effect` (`read`, `draft`, `write` or `egress`). A tool marked `requiresApproval` waits for a person. `ctx.action` is the idempotency key for retries. Webhooks such as `run.completed` and `action.requires_approval` tell your backend what happened after the tab closed ([Your functions as tools](https://platform.openlegion.ai/docs/guides/tools), [Events and recovery](https://docs.openlegion.ai/platform/events-and-recovery)).
 
-Access to [OpenLegion App](/app) is by invitation. The Platform meters usage in credits and supports spending caps per customer workspace.
+Organisations start in test mode. Live access is reviewed, and the checks include a promoted template with a default spending limit.
 
 ### Honest trade-off: what you give up
 
-Switching from PydanticAI to OpenLegion means leaving behind Pydantic v2 typed response models - OpenLegion does not ship a native structured-output validation layer equivalent to PydanticAI response types. It also means losing pydantic_evals: the offline agent benchmarking harness has no direct equivalent in OpenLegion. Teams that rely on typed response models for reliable data extraction and pydantic_evals for regression testing need to re-implement that functionality or integrate a separate library.
-
-The structured output gap is real. PydanticAI produces a typed MyResponse object that your IDE understands, your tests can assert on, and your type checker validates. OpenLegion produces tool call results and recorded receipts - useful and observable, but not the same level of compile-time type safety.
+The SDK and kit are TypeScript, and the quickstart targets a Next.js app. A Python team would serve its tools through that route or plan its own integration. You also give up Pydantic output types for the agent's answers (OpenLegion validates tool inputs, not a typed final result), Pydantic Evals, and the freedom to run the loop wherever you like. OpenLegion is a hosted service; Pydantic AI is code you own.
 
 ### Who should stay on PydanticAI vs who should consider switching
 
-**Stay on PydanticAI** if your primary use case is structured LLM output extraction (typed response models), your agent workflows are simple enough that shared-process isolation is acceptable, you rely on pydantic_evals for offline regression testing, or your team builds Python applications where Pydantic v2 types integrate naturally with your existing data layer.
+**Stay on Pydantic AI** if you work in Python, your agent serves your own organisation or a single tenant, typed output and evals matter most, or you already run Temporal or DBOS and want the agent on it.
 
-**Consider OpenLegion** if agents handle sensitive credentials that must never appear in process memory, you need multi-tenant isolation where one user agent cannot affect another, you need hard budget caps not post-hoc reporting, or your multi-agent coordination has grown complex enough that agent-as-tool delegation no longer scales cleanly.
+**Consider OpenLegion Platform** if you are adding an agent to a SaaS product with many customers, and you'd rather not build workspaces, per-customer caps, an approval inbox with roles, and signed customer context for your tools.
 
-For the full landscape of agent framework tradeoffs, see the [AI agent frameworks comparison](/learn/ai-agent-frameworks). For a deep dive on the security threat model, see [AI agent security: credential isolation, process separation, and injection hardening](/learn/ai-agent-security).
+For the wider landscape, see the [AI agent frameworks comparison](/learn/ai-agent-frameworks). For how tool calls are declared, signed and held, see [AI agent tool use](/learn/ai-agent-tool-use).
 
 ## CTA
 
-**Production security built in - not wired in after.**
-[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai) | [See All Comparisons](/comparison)
+**See a signed tool call reach your app in a test workspace.**
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [How the Platform runs an agent](https://docs.openlegion.ai/platform/how-it-works) | [See All Comparisons](/comparison)
 
 ---
 
 ## Related Pages
 
-Explore the full comparison landscape:
-
-- [OpenLegion vs LangGraph — graph-based workflows and credential isolation compared](/comparison/langgraph-vs-openlegion)
-- [OpenLegion vs CrewAI — role-based multi-agent orchestration and security](/comparison/crewai)
-- [OpenLegion vs AutoGen — multi-agent conversation frameworks and isolation models](/comparison/autogen)
-- [AI agent security: credential isolation, process separation, and injection hardening](/learn/ai-agent-security)
-- [AI agent frameworks comparison 2026: library vs platform tradeoffs](/learn/ai-agent-frameworks)
-- [What an AI agent platform provides that a library cannot](/learn/ai-agent-platform)
+- [OpenLegion vs LangGraph: graph-based workflows compared](/comparison/langgraph-vs-openlegion)
+- [OpenLegion vs OpenAI Agents SDK](/comparison/openai-agents-sdk)
+- [Mastra alternative: TypeScript agent frameworks compared](/comparison/mastra)
+- [AI agent tool use: function calling, MCP and approvals](/learn/ai-agent-tool-use)
+- [AI agent frameworks comparison: library vs platform trade-offs](/learn/ai-agent-frameworks)
+- [AI agent multi-tenancy: one agent, many customers](/learn/ai-agent-multi-tenancy)
 
 <!-- SCHEMA: FAQPage -->
 
@@ -172,28 +185,28 @@ Explore the full comparison landscape:
 
 ### What is the best PydanticAI alternative in 2026?
 
-For typed Python outputs and tests with pydantic_evals, start with PydanticAI. To embed an agent in a SaaS product with a workspace and spending cap for each customer, evaluate OpenLegion Platform. Compare the two approaches on a representative task.
+It depends on why you are leaving. For TypeScript, look at Mastra or the OpenAI Agents SDK. For explicit graphs, LangGraph. For role-based crews, CrewAI. To put an agent inside a SaaS product with a workspace, spending cap and approval inbox for each customer, evaluate OpenLegion Platform. If none of those reasons applies, Pydantic AI is probably still the right choice.
 
 ### Does PydanticAI have a credential vault?
 
-No. PydanticAI uses dependency injection via RunContext - you define a dataclass with API keys as fields and pass it to the agent at runtime. API keys live in Python process memory as attributes of the deps object, accessible to any code in the same process. The OpenLegion vault injects credentials outside the model, so the agent never holds the raw key value in any form - not as a function argument, not as a return value, not in an exception traceback.
+No. You pass keys or authenticated clients through dependencies, and they live in your process. The model does not see them unless a tool returns them. OpenLegion Platform keeps vault items per workspace, sealed with the hosts or origins they may be used for, and agents use them by handle without seeing the value.
 
 ### Is PydanticAI production-ready in 2026?
 
-PydanticAI is actively maintained and widely used in production for structured LLM output pipelines. However, a v2 rewrite of pydantic_graph (the workflow backbone) is in progress as of May 2026, with PR #5465 introducing a breaking change to the graph builder API. Teams building heavily on pydantic_graph face a migration path with no stable completion date. The agent validation and dependency injection layers are stable; the graph/workflow layer is in active flux.
+Yes. Version 2.0 became stable on 2026-06-23, and releases ship several times a week (v2.78.0 on 2026-12-02). It has tool approval, durable execution on ten engines and OpenTelemetry instrumentation. What it does not provide is the hosted service around the agent: tenancy, a shared customer budget and an approval inbox.
 
 ### How does PydanticAI handle multi-agent coordination?
 
-PydanticAI supports agent delegation - one agent can call another agent as a tool, passing context and receiving structured results. All agents run in the same Python process with shared memory; there is no message-bus, blackboard, or pub/sub coordination primitive built in. For a fleet of 10+ agents with independent lifecycles, shared state isolation, and observable handoffs, PydanticAI requires substantial custom architecture. OpenLegion provides goal-and-task coordination (goals → tasks → agents) as a first-class primitive, with a sandboxed run for every task.
+Its docs describe agent delegation (an agent calls another from a tool), programmatic hand-off in your code, and graph-based control flow with Pydantic Graph. All of it runs where you run Pydantic AI. OpenLegion templates can define several agents that hand tasks to each other or ask each other questions on the hosted runtime.
 
 ### What is pydantic_evals and how does it compare to production monitoring?
 
-pydantic_evals is PydanticAI offline evaluation harness - you define test cases with inputs and expected outputs, run your agent against them, and score results using customizable evaluators. It is well-suited for regression testing before deployment. It is not a production monitoring tool: evaluations run offline against static datasets, not against live agent behavior. For production cost tracking, session replay, and anomaly detection you need a third-party observability tool (Logfire, AgentOps, Langfuse) alongside PydanticAI.
+Pydantic Evals runs your agent against datasets you define and grades final outputs and tool-call trajectories. It is for testing before you ship. For production monitoring, Pydantic AI emits OpenTelemetry traces that Logfire or any OTel backend can store. OpenLegion has no eval harness. It saves each action the agent requests, with its policy decision and, once it has run, its receipt.
 
 ### Can PydanticAI enforce per-agent budget limits?
 
-Yes. PydanticAI lets you pass `UsageLimits` to a run to bound requests and tokens. The application can aggregate usage to enforce a shared allowance across runs. OpenLegion supports a spending cap for each customer workspace and a reserved budget for each run.
+Per run, yes. `UsageLimits` can cap requests, tool calls, tokens and cost in US dollars, and a run that crosses one raises `UsageLimitExceeded`. A budget across runs, agents or schedules, such as a customer's monthly allowance, is yours to track. OpenLegion reserves a budget for each run and enforces daily and period caps for each customer workspace.
 
 ### What does the pydantic_graph v2 rewrite mean for PydanticAI users?
 
-pydantic_graph is the workflow backbone of PydanticAI that powers multi-step agent graphs. PR #5465 (in progress as of May 2026) introduces a breaking change to the graph builder API, meaning teams using pydantic_graph to define agent workflows will need to migrate their graph definitions once the rewrite stabilizes. The timeline is not fixed. Teams evaluating PydanticAI for a new production system should consider whether the v2 migration cost is acceptable, or whether to wait for the rewrite to complete before building on pydantic_graph heavily.
+The rewrite we flagged in May is done. The change that moved the graph docs to the builder API (PR #5465) merged on 2026-05-15, and Pydantic AI V2 became stable on 2026-06-23. Teams on V1 should follow the upgrade guide in the changelog. New projects can build on V2 directly.

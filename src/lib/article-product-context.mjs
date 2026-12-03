@@ -22,7 +22,6 @@ const productSnapshots = new Set([
   "/comparison/openclaw",
   "/comparison/openfang",
   "/comparison/picoclaw",
-  "/comparison/pydantic-ai",
   "/comparison/semantic-kernel",
   "/comparison/zapier",
   "/comparison/zeroclaw",
