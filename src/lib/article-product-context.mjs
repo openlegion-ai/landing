@@ -15,7 +15,6 @@ const productSnapshots = new Set([
   "/comparison/manus-ai",
   "/comparison/mastra",
   "/comparison/memu",
-  "/comparison/n8n",
   "/comparison/nanobot",
   "/comparison/nanoclaw",
   "/comparison/openai-agents-sdk",
@@ -23,7 +22,6 @@ const productSnapshots = new Set([
   "/comparison/openfang",
   "/comparison/picoclaw",
   "/comparison/semantic-kernel",
-  "/comparison/zapier",
   "/comparison/zeroclaw",
   // Earlier App onboarding, browser availability, model presets and limits.
   "/learn/ai-coding-agents",
@@ -74,7 +72,6 @@ const modelSnapshots = new Set([
   "/learn/claude-opus-4-8",
   "/learn/grok-4",
   "/learn/llm-routing",
-  "/openclaw-alternative",
 ]);
 
 // These specific translations retain earlier editions of guides rewritten in English.

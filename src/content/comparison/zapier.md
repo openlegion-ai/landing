@@ -1,191 +1,157 @@
 ---
-title: "OpenLegion vs Zapier: The AI Agent Alternative to Workflow Automation"
-description: "OpenLegion vs Zapier: why teams replacing Zapier with an AI agent platform get autonomous execution, vault-isolated credentials, and multi-agent orchestration instead of trigger-action zaps."
+# Rewritten 2026-12-04 for "zapier alternatives" (US 590/mo, KD 2, DataForSEO 2026-12-04).
+# Competitor facts checked 2026-12-04 at the URLs cited inline. Re-check prices on publish day.
+# App facts: docs.openlegion.ai/app (quickstart, connections-and-approvals, plans-and-limits,
+#   agents-and-schedules, browser), updated 2026-12-04 against the App code.
+title: "Zapier Alternatives (2026): 7 Options Compared"
+description: "Zapier alternatives compared: Make, n8n, Activepieces, Power Automate, Pipedream, Lindy and OpenLegion App. Zapier task pricing checked December 2026."
 slug: /comparison/zapier
-primary_keyword: zapier alternative
-last_updated: "2026-06-30"
-schema_types: ["FAQPage"]
+primary_keyword: zapier alternatives
+secondary_keywords:
+  - zapier alternative
+  - cheaper zapier alternatives
+  - open source zapier alternatives
+  - zapier competitors
+  - zapier pricing
+  - zapier agents
+  - zapier vs make
+  - openlegion vs zapier
+date_published: "2026-05"
+last_updated: "2026-12"
+schema_types:
+  - FAQPage
 related:
   - /comparison/n8n
-  - /comparison/mastra
+  - /comparison/openclaw
   - /learn/agentic-workflows
-  - /learn/ai-agent-security
-  - /learn/credential-management-ai-agents
-  - /learn/llm-gateway
+  - /learn/human-in-the-loop-ai-agents
+  - /learn/browser-use-agents
+  - /learn/managed-agents
 ---
 
-# OpenLegion vs Zapier: The AI Agent Alternative to Workflow Automation
+# Zapier Alternatives: Cheaper, Open-Source and AI-Agent Options
 
-Zapier is a cloud-based trigger-action automation platform that connects 7,000+ apps via pre-built 'Zaps' and introduced AI-powered 'Zap AI' in October 2023 — but it was designed for event-driven task routing, not autonomous multi-agent execution. Teams that need agents to reason across tools, maintain memory between runs, handle branching logic without manual step-building, and keep API credentials isolated per workflow are increasingly looking beyond Zapier's per-task pricing model and walled-garden connector library toward code-native agent platforms.
+Zapier connects more than 10,000 apps and is the easiest automation tool to start with, but it bills by task, and a busy multi-step Zap uses tasks fast. People look for Zapier alternatives to pay less, to self-host, or to hand work to an AI agent instead of building Zaps. This list covers seven, with Zapier's own prices and AI features checked December 4, 2026, and says when Zapier is still the right choice.
 
 <!-- SCHEMA: DefinitionBlock -->
 
-> **Zapier** is a cloud-based integration platform that connects software applications via 'Zaps' — trigger-action rules that fire when a specified event occurs in a source app and perform one or more actions in connected destination apps, supporting over 7,000 app integrations as of 2026.
+> **What is Zapier?**
+> Zapier is a cloud automation service. A Zap is a trigger in one app followed by actions in others, such as "when a form is submitted, add a row to a sheet and post in Slack." It also offers Tables, AI steps inside Zaps, Zapier Agents, and Zapier MCP, which lets AI tools call Zapier's app actions. It runs only in Zapier's cloud, and its paid plans are priced by tasks.
 
-## What Zapier Is (and Isn't)
+## What Zapier Costs in December 2026
 
-### Trigger-Action Model: How Zaps Work
+Price is the first thing to compare, so here is what Zapier charges. From [zapier.com/pricing](https://zapier.com/pricing) and [its rates page](https://zapier.com/pricing/rates), read December 4, 2026:
 
-A Zap has two parts: a Trigger (something that happens in App A) and one or more Actions (things that happen in App B, C, D as a result). When you connect Slack to a CRM and set up "when a new Slack message in #deals fires → create a HubSpot contact → send a Gmail confirmation," that's a three-step Zap consuming three tasks against your monthly quota.
+| Plan | Tasks a month | Billed annually | Billed monthly |
+|---|---|---|---|
+| Free | 100 | $0 | $0 |
+| Pro | 750 | $19.99 a month | $29.99 a month |
+| Pro | 2,000 | $49 a month | $73.50 a month |
+| Pro | 10,000 | $129 a month | $193.50 a month |
+| Team | 2,000 | $69 a month | $103.50 a month |
+| Enterprise | Custom | Contact sales | Contact sales |
 
-This model excels at predictable, event-driven routing between SaaS applications. The configuration is declarative — built at design time, executed the same way every time. That determinism is both the product's strength and its structural ceiling: the Zap cannot inspect a tool result mid-execution and decide to take a different path based on what it finds.
+**What counts as a task.** Most actions use 1 task. Triggers, failed steps and built-in tools such as Filter, Formatter, Paths, Delay and Looping don't count. AI by Zapier steps use 1 task each on standard models, 3 on advanced models and 5 on premium models, and each tool the model calls costs the same again (standard models can't call tools).
 
-### Zapier AI and Zap Step Generation (2023–2026)
+**The free plan** allows two-step Zaps only (one trigger, one action) and checks for new data every 15 minutes.
 
-Zapier launched Zap AI in October 2023, allowing users to describe an automation in natural language and have Zapier generate the Zap step sequence. This is a configuration assistant, not an agent runtime: Zap AI outputs a Zap definition that then executes in the standard trigger-action model.
+**Overage.** With pay-per-task on, extra tasks cost 1.25 times the base rate on annual plans and 2.5 times on monthly plans, and work stops at 3 times your allowance. With it off, Zaps stop at the limit until the next month.
 
-Zapier also supports embedding LLM calls as Zap steps — connecting to ChatGPT or Claude via dedicated app integrations to run a prompt and use the response as data flowing to the next step. These are stateless, single-pass calls. The LLM has no access to the workflow's execution history, cannot inspect prior step outputs unless explicitly passed as prompt context, and cannot branch to different tool sequences based on reasoning about the current state.
+## Where Zapier Is Still the Better Choice
 
-The $49/month Tables + AI add-on extends Zapier with record-level AI automation — again, single-pass per record. No persistent agent memory, no sub-task spawning, no mid-execution replanning.
+**The widest app catalogue.** Zapier says it connects "10,000+ apps". If an obscure tool your team depends on has an integration anywhere, it is probably on Zapier.
 
-### Where Zapier's Architecture Hits Limits with Agentic Workloads
+**The gentlest start.** Non-technical people build working Zaps in minutes, and Zapier lists SOC 2 Type II and SOC 3 reports on its home page.
 
-Agentic workloads require a different execution primitive than trigger-action chains. When an agent is researching a competitor's pricing, it might:
+**AI inside the same account.** Zapier Agents, AI steps and Zapier MCP all work with the apps Zapier connects. In AI by Zapier steps you can turn on "Require approval before running" for any tool, so the run pauses until you approve. That setting is off by default ([help article](https://help.zapier.com/hc/en-us/articles/45863491098893-Add-tools-to-your-AI-by-Zapier-step), updated October 28, 2026).
 
-1. Search the web and find incomplete results.
-2. Decide to query the company's own database for supplemental context.
-3. Find a discrepancy and decide to cross-reference a third source before writing the summary.
-4. Detect an anomaly and flag the task for human review rather than proceeding autonomously.
+If your Zaps are short and run a few hundred times a month, the Free or entry Pro plan is hard to beat for convenience.
 
-None of steps 2, 3, or 4 were in the original "workflow." They're emergent decisions made by an agent at runtime based on what it found. Zapier's trigger-action model requires every branch to be pre-configured at design time. You cannot configure a Zap step that says "if the LLM decides another tool is needed, call it." That decision requires an agent runtime.
+## The Alternatives at a Glance
 
-For a complete treatment of how agentic workflows differ structurally from trigger-action automation, see [agentic workflows and how they differ from trigger-action automation](/learn/agentic-workflows).
+Prices checked December 4, 2026 on each vendor's pricing page.
 
-## Architecture: Connector Bus vs Agent Team
+| Tool | Best for | Self-host | Pricing unit | Starting price |
+|---|---|---|---|---|
+| **Make** | Visual scenarios with branches and more free credits | No | Credits | Free plan, 1,000 credits a month |
+| **n8n** | Long workflows, self-hosting | Yes (fair-code) | Executions (a whole run counts once) | Community Edition free; Cloud €20 a month billed annually |
+| **Activepieces** | Open-source, Zapier-style builder | Yes (MIT core) | Credits (a run counts once) | Free plan, 1,000 credits; Plus $20 a month for 10,000 |
+| **Microsoft Power Automate** | Teams on Microsoft 365 | No | Per user or per bot | Premium $15 per user a month, billed yearly; 30-day trial |
+| **Pipedream** | Developers who write code | No | Credits | Free for development; Startup $99 a month billed annually |
+| **Lindy** | Building AI agents for work | No | Credits | $50 of free credits for 7 days; Team from $29.99 a month |
+| **OpenLegion App** | Delegating tasks to a hosted AI team | No | Credits | Plus $20 a month for 10,000 credits; by invitation |
 
-### Zapier's Event-Driven Connector Bus
+## Seven Zapier Alternatives Worth a Look
 
-Zapier's infrastructure is a connector bus: it maintains authentication state for each connected app, polls for trigger events (or receives webhooks), and dispatches action payloads to destination endpoints according to the Zap's configuration. The orchestration logic lives in the Zap definition — a static DAG of steps.
+### Make: a visual canvas for branching scenarios
 
-Zapier's connector library is the product's primary moat: 7,000+ pre-built integrations mean an ops team can connect Salesforce, Jira, Stripe, and 6,997 other apps without writing a single line of code. For no-code teams routing structured data between known SaaS endpoints, this is the fastest path to production.
+Make builds "scenarios" on a visual canvas where you can see every branch. It bills in credits, with 1,000 a month on the free plan and paid Core, Pro and Teams plans ([make.com/en/pricing](https://www.make.com/en/pricing)). Its AI Agents are "available on all plans" and its site counts "3,500+ apps" ([make.com/en/ai-agents](https://www.make.com/en/ai-agents)). The canvas takes longer to learn than a Zap.
 
-### OpenLegion's Multi-Agent Coordination with Goals, Tasks and Event Wakes
+### n8n: when your workflows are long or you want to self-host
 
-OpenLegion's execution model is goal-and-task coordination: work is organised goals → tasks → agents, with an assistant that creates the teammates it needs and delegates to them. Each agent has a role, a tool set, and a memory profile. Agents decide at runtime which tools to call based on the current task state.
+n8n counts "a single run of your entire workflow" as one execution, however many steps it has. Cloud starts at €20 a month billed annually for 2,500 executions, and the self-hosted Community Edition is free under the Sustainable Use License, which is fair-code rather than open source ([n8n.io/pricing](https://n8n.io/pricing/)). Its AI Agent node supports optional human approval for chosen tools. See our [n8n alternatives guide](/comparison/n8n).
 
-The shared record of goals and tasks is the coordination primitive. When a researcher agent completes a task, its result is recorded against the goal. The writer agent that owns the next task wakes on that event and processes the output. If the writer encounters ambiguity, it raises a question that the assistant routes to a reviewer. No step sequence was pre-defined; the coordination emerges from agent decisions.
+### Activepieces: the open-source take on Zapier
 
-Credentials never reach the model. When a tool call requires an API key, the agent references a credential handle. The policy engine resolves the handle server-side at call time, injecting the credential into the outbound request outside the model. The model never holds a key. The vault scope is per-workspace — a credential provisioned for Workspace A is architecturally inaccessible to Workspace B.
+A Zapier-like builder whose core is MIT-licensed, so you can self-host it for free. On its cloud, a run costs 1 credit whatever the step count, and an agent tool call costs 1 credit. Free has 1,000 credits a month and Plus is $20 a month for 10,000 ([activepieces.com/pricing](https://www.activepieces.com/pricing)). It has fewer integrations than Zapier.
 
-For LLM routing and load balancing across AI providers within this architecture, see [LLM gateway for routing and load balancing across AI providers](/learn/llm-gateway).
+### Microsoft Power Automate: if your company runs on Microsoft
 
-### Why Reasoning Agents Can't Be Modeled as Trigger-Action Chains
+Cloud flows, desktop automation (RPA) and process mining from Microsoft. Premium is $15 per user a month billed yearly, and unattended bots are $150 per bot a month ([Power Automate pricing](https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing)). It makes most sense if your company already runs on Microsoft 365.
 
-The architectural incompatibility is fundamental. A trigger-action chain is a function from input event to output actions — the mapping is defined at configuration time. An agent is a loop: perceive current state → reason about what to do next → act → observe result → repeat. The "what to do next" step requires a runtime that supports conditional branching on LLM output, not a static step definition.
+### Pipedream: code-first integrations for developers
 
-Zapier's path branching (paid feature) gets closer — you can set "if field X contains value Y, go to path A, else path B." But the branching condition must be defined as a data rule at configuration time. An agent that says "I need to decide which path based on the semantic content of this document" requires LLM reasoning as the branching logic, not a data equality check. That's a different runtime.
+Write code steps against "3,000+" connectors with managed sign-in, or use Pipedream Connect to add integrations and MCP tools to your own agents. Free covers development only, and Startup is $99 a month billed annually with 10,000 credits ([pipedream.com/pricing](https://pipedream.com/pricing)). It suits engineers, not ops teams.
 
-For code-native teams building multi-agent systems with OpenLegion vs a TypeScript-first framework, see [OpenLegion vs Mastra — TypeScript agent framework for developer-built automation](/comparison/mastra).
+### Lindy: AI agents built for work
 
-## Pricing: Per-Task vs Per-Agent
+Lindy says it "connects to all your tools, knows everything about your company, and does real work for the whole team," with "3,000+" integrations. A free week comes with $50 of credits, and Team starts at $29.99 a month per active user for 3,000 credits ([lindy.ai/pricing](https://www.lindy.ai/pricing)). Choose it if you want an agent builder aimed at teams.
 
-### Zapier Task Counting Model and Cost at Scale
+### OpenLegion App: give the task, not the steps
 
-Zapier bills by "tasks" — each action step in a Zap counts as one task. A 3-step Zap that fires 1,000 times in a month consumes 3,000 tasks. The Professional plan allows 2,000 tasks/month at $29.99/month (June 2026 pricing). The Team plan allows 50,000 tasks/month at $103.50/month.
+A hosted AI team in your browser. You describe a job in chat, and the agent researches, works in the apps you connect, uses a browser on sites you allow, delivers files, and runs on a schedule. It asks before it sends something as you, pays, deletes or replaces something, or makes most changes in a connected app. Paid only, by invitation. More below.
 
-Task quotas make sense for the event-routing use case: a Slack-to-HubSpot Zap fires once per Slack message, consumes 2–3 tasks, and scales predictably with your message volume.
+## OpenLegion App vs Zapier, Side by Side
 
-### How LLM Agent Loops Multiply Task Counts
+Zapier runs the steps you set up. OpenLegion App takes a goal and works out the steps, which suits research and judgement more than moving the same data the same way every time.
 
-LLM-powered workflows break the per-task pricing assumption. A single agent loop resolving a complex task might:
-
-- Call a web search tool (1 task)
-- Parse the result and call a second search to clarify a finding (1 task)
-- Read an internal document (1 task)
-- Call the LLM to synthesize a draft (1 task)
-- Run a quality check against the draft (1 task)
-- Write the output to a CRM field (1 task)
-
-That's 6+ tasks for one logical "task" — finding and writing a competitive analysis entry. For a workflow that runs 100 times a month, 600 tasks. A more complex agent loop (research → draft → review → revise → publish) could consume 15–40 tasks per run. At 130 runs, that exhausts a Professional plan's 2,000-task quota entirely.
-
-The Professional plan is priced for simple event routing. At LLM-agent scale, per-task pricing grows non-linearly with task complexity. Teams discovering this often upgrade to Team or Business plans, where task pricing is higher in absolute dollars but the per-task unit cost drops — still a per-execution model that incentivizes simpler, shorter workflows.
-
-### OpenLegion's Pricing Model
-
-OpenLegion meters work in credits: every unit of work is a recorded wake with its exact cost visible. An agent that makes 40 tool calls to complete a research task is one recorded wake, not 40 items counted against a task quota. This aligns incentives: you are not penalized for building agents that reason carefully across many tool calls to produce a quality output.
-
-## Security: Centralized OAuth Storage vs Vault Isolation
-
-### Zapier's Credential Model and SOC 2 Scope
-
-Zapier holds SOC 2 Type II certification and offers HIPAA Business Associate Agreements on eligible plans. Within its security model, Zapier stores OAuth access tokens and API credentials for all connected apps in Zapier's own cloud infrastructure. When a Zap fires and calls the Slack API, Zapier injects the stored OAuth token. You authorized Zapier to hold and use your token on behalf of your account.
-
-This centralization is architecturally necessary for Zapier's SaaS model — the platform must be able to make API calls on your behalf without your presence at runtime. But it creates a single credential store that holds authentication material for every connected SaaS account across all customers.
-
-### Centralized Credential Storage: The Architectural Risk
-
-Storing OAuth tokens and API credentials for 7,000+ app integrations across all customers in a single cloud infrastructure creates a specific threat model: any vulnerability in Zapier's request-handling layer has potential reach to the credential store. SOC 2 Type II certification attests that controls were designed and operating — it does not prevent infrastructure vulnerabilities from exposing the credential store.
-
-This is the inherent blast-radius of centralizing credentials: a single infrastructure compromise affecting the credential store would affect authentication material for all connected apps across all customers. Teams in regulated industries or with contractual data-handling requirements should evaluate whether this architecture fits their risk model.
-
-For the full framework on credential isolation in agent systems, see [credential management for AI agents and vault isolation patterns](/learn/credential-management-ai-agents). For OWASP LLM threat context, see [AI agent security and OWASP LLM Top 10 controls](/learn/ai-agent-security).
-
-### OpenLegion's Per-Agent Credential Vault: Credentials Never in Agent Code
-
-OpenLegion's credential handle system inverts the credential model. An agent references an opaque handle — the credential's name — not a literal credential value. When the agent executes a tool call referencing the handle, the policy engine resolves it against the workspace's vault, injects the value into the outbound request outside the model, and the request is dispatched. The model, the receipts, and the shared record of goals and tasks never contain the plaintext credential.
-
-Per-workspace scope enforcement: a Stripe key handle provisioned in Workspace A resolves to Workspace A's Stripe key. If an agent in Workspace B attempts to resolve the same handle name, the policy engine uses Workspace B's credential scope — either returning Workspace B's Stripe key (if provisioned) or returning a permission error. Cross-workspace credential resolution is architecturally blocked, not just policy-prohibited.
-
-A compromised agent in Workspace A can exfiltrate data it has already processed. It cannot exfiltrate credentials from the vault. The vault is never in the model's context.
-
-## OpenLegion's Take
-
-Zapier solves a genuinely hard problem: connecting 7,000+ SaaS applications with no-code configuration, at a price point that scales for small teams. For ops teams routing structured data between known endpoints on predictable triggers, it is a mature and well-supported platform.
-
-The mismatch appears when teams try to bolt autonomous reasoning onto a trigger-action model. Zapier's architecture answers the question "when X happens, do Y." AI agents answer the question "given the current state of the world and my goal, what should I do next?" These are different questions requiring different runtimes.
-
-Three concrete reasons the mismatch matters at production scale:
-
-**Per-task pricing at agent scale**: Zapier's Professional plan caps at 2,000 tasks/month at $29.99/month. A single GPT-4o agent loop completing a complex task can consume 15–40 Zap tasks. At that rate, the Professional plan budget runs out in 50–130 agentic runs. This is not a pricing flaw — it's an architectural signal that the platform wasn't designed for agentic execution patterns.
-
-**Credential centralization**: Storing OAuth tokens for 7,000+ apps across all customers in centralized cloud infrastructure creates a threat model where any request-handling vulnerability has potential reach to the credential store. Zapier's SOC 2 Type II report addresses control design; it cannot prevent infrastructure vulnerabilities from exposing the credential store.
-
-**No agentic loop support**: Zap AI (launched October 2023) generates Zap definitions from natural language — a useful configuration assistant. It does not add agent loop capability. A Zapier workflow cannot retry with different reasoning on failure, spawn a sub-agent to handle a discovered edge case, or maintain state across sessions without external storage explicitly wired in as an action step.
-
-OpenLegion's credential vault (handles resolved outside the model), per-workspace ACL enforcement, and multi-agent goal-and-task coordination address each of these gaps structurally — not as add-on configuration, but as default behavior.
-
-## TL;DR: OpenLegion vs Zapier
-
-| **Dimension** | **Zapier** | **OpenLegion** |
+| | Zapier | OpenLegion App |
 |---|---|---|
-| **Architecture** | Trigger-action connector bus | Multi-agent coordination: goals → tasks → agents |
-| **AI capability** | Zap AI generates step sequences; no agentic loops | Native multi-agent orchestration with reasoning, memory, planning |
-| **Credential storage** | OAuth tokens stored in Zapier's centralized cloud | Per-agent credential vault — credentials never exposed to the model |
-| **Pricing model** | Per-task (each Zap action = 1 task); 2,000 tasks/month on Professional ($29.99/mo) | Per-task wakes metered in credits |
-| **Self-hosting** | SaaS only — no self-host option | Hosted web app — sign in with an invited Google account, nothing to install |
-| **Code extensibility** | Code steps (JS/Python) sandboxed, no package imports on free tier | Agent-written code runs in a sandbox with no network access by default |
-| **Multi-agent orchestration** | Not supported — single Zap chain only | First-class — an assistant creates teammates, delegates, and coordinates on goals |
-| **Agent memory** | No persistent state between Zap runs | Short-term, long-term, semantic, and episodic memory per agent |
-| **Security certifications** | SOC 2 Type II, HIPAA BAA available | Vault isolation, per-tenant credential scoping, no shared key surfaces |
-| **App integrations** | 7,000+ pre-built app connectors | Any HTTP/API tool via code; Google Calendar and Drive connectors |
+| **How you set up work** | Build a Zap: trigger, then actions; or set up an agent or AI step | Describe the task in chat; the agent plans the steps |
+| **What starts work** | App events, schedules, webhooks, chat with an agent | A chat message or a schedule (at most once an hour) |
+| **Apps** | 10,000+ | 83, plus your own MCP server |
+| **Price** | Free plan; Pro from $19.99 a month billed annually for 750 tasks | Plus $20 a month (10,000 credits) or Pro $50 (30,000 credits and your own Anthropic or OpenAI key); no free plan |
+| **What a step costs** | 1 task per action; AI steps and tool calls 1 to 5 tasks each | Credits for the whole task: about 3 for an everyday request on Fast, about 100 to 150 for a researched report on Thorough |
+| **Approvals** | Optional per tool in AI steps, off by default; Human in the Loop steps in Zaps | On by default for sending as you, paying, deleting and most changes in connected apps |
+| **Spending limit** | Task allowance; work stops at 3 times it with pay-per-task on | Monthly credits plus a daily limit from 250 to 5,000; no top-ups |
+| **Access** | Open sign-up | By invitation |
 
-## When to Choose Zapier
+App facts from the [App docs](https://docs.openlegion.ai/app/quickstart): [connections and approvals](https://docs.openlegion.ai/app/connections-and-approvals), [plans and limits](https://docs.openlegion.ai/app/plans-and-limits) and [the browser](https://docs.openlegion.ai/app/browser).
 
-Zapier is the right tool when:
+### When the App is the better fit
 
-**You need no-code integration, fast.** Connecting two or three SaaS apps with a trigger-action rule takes minutes in Zapier with no engineering support required. OpenLegion needs no install either — you sign in with an invited Google account — but it reasons about a goal rather than mapping one app's fields onto another's.
+**The task needs reading and judgement.** "Find three venues near our office that hold 40 people and compare prices" or "Every Friday at 4 pm, look at next week's calendar and write a prep list" are one sentence in the App. In Zapier they are an agent or a multi-step Zap with AI steps that you design.
 
-**Your connector is already in Zapier's library.** 7,000+ pre-built integrations mean the app you need is almost certainly already supported, with OAuth handled and field mapping tested. Building an equivalent integration from scratch in OpenLegion requires reading the target API's documentation.
+**You want approvals without configuring them.** The App asks first by default before risky actions, and every tool on an MCP server you add yourself asks first, even tools that only read.
 
-**Your workflows are predictable and event-driven.** "When a new deal reaches Stage 4 in Salesforce, create a Jira ticket and send a Slack notification" is exactly the use case Zapier was built for. It runs reliably at scale, with a mature Zapier support organization behind it.
+**You want a fixed monthly ceiling.** Credits cover the whole task, and when a monthly or daily limit is used up, work stops until it resets.
 
-**Your team is non-technical ops staff.** Zapier's UI is accessible to people who have never written code. OpenLegion's agents are described in plain language, and an owner reviews the judgement calls they make.
+### When Zapier is the better fit
 
-For teams that need self-hosted workflow automation with more flexibility than Zapier but still want a visual builder, see [OpenLegion vs n8n — the open-source self-hosted workflow builder comparison](/comparison/n8n).
+Instant reactions to events, high-volume syncs, an app outside the App's 83, a free plan, or open sign-up today. The App has none of these.
 
-## When to Choose OpenLegion
+## A Note on Zapier Agents
 
-OpenLegion is the right tool when:
+Zapier Agents has its own allowance of "activities", separate from tasks: 400 a month on Free and 1,500 on Pro, with at most 10 or 40 per run ([help article](https://help.zapier.com/hc/en-us/articles/26559132765325-How-is-Zapier-Agents-usage-measured), updated October 1, 2026). Zapier is moving agent work into AI by Zapier steps inside Zaps. It says it "has not set a date to turn off Agents yet" and will email users before any change ([migration guide](https://help.zapier.com/hc/en-us/articles/47402591569805-Migrating-from-Agents-to-AI-by-Zapier), updated October 1, 2026). If you build on Agents today, plan for that move.
 
-**Your task requires reasoning, not routing.** If the next step depends on the semantic content of the previous step's output — not a data field value — you need an agent runtime, not a connector bus.
+## Our Take
 
-**You need credentials isolated from the model.** Teams in regulated industries, or with contractual data-handling requirements, need credential isolation enforced by the platform, not by prompt discipline. OpenLegion's vault keeps credentials out of the model, the logs, and the shared platform surface.
+Zapier is still the default for good reasons: the biggest catalogue, the easiest builder and AI features in the same account. The case for leaving is usually cost on busy multi-step Zaps (n8n or Activepieces count a whole run once), a need to self-host (n8n, Activepieces), or a Microsoft-centred company (Power Automate). OpenLegion App is a different kind of tool. It won't replace a Zap that copies form entries into a CRM. It replaces the work you would otherwise do yourself between Zaps: the research, the brief, the weekly report, the follow-up you need to read before it goes out.
 
-**You're building multi-agent pipelines.** Supervisor-worker orchestration, parallel agent execution, delegated handoffs on a shared goal — none of these map to Zapier's single-Zap-chain model. OpenLegion's goals → tasks → agents model supports them natively.
+## CTA
 
-**Task complexity scales unpredictably.** When the number of tool calls an agent needs is determined at runtime by what it discovers, per-task pricing is the wrong model. OpenLegion meters each wake in credits, so a thorough agent costs what it uses.
-
-**You need agent memory across sessions.** Zapier Zaps start stateless every time. OpenLegion agents maintain short-term context, long-term fact memory, semantic memory (vector-indexed), and episodic memory (task history) across runs.
+**Want to hand over the task instead of building the Zap?**
+[See the App walkthrough](/app) | [Request an invitation](https://app.openlegion.ai/sign-in) | [n8n alternatives](/comparison/n8n)
 
 ---
 
@@ -193,26 +159,39 @@ OpenLegion is the right tool when:
 
 ## Frequently Asked Questions
 
-### Is Zapier good for AI agents?
+### What is the best alternative to Zapier?
 
-Zapier supports AI steps via built-in ChatGPT and Claude app integrations, and Zap AI (launched October 2023) generates Zap step sequences from natural language descriptions. However, these are stateless, single-pass LLM calls — not autonomous agents. A Zapier AI step calls an LLM once per Zap execution, passes the result forward, and the workflow ends. Zapier cannot run agentic loops that retry on failure with different reasoning, spawn sub-tasks when a task turns out to be more complex than expected, or maintain memory between Zap runs without explicitly routing state to an external storage step. Teams that need those capabilities require a dedicated agent platform.
+It depends on what you want to change. For a visual canvas that shows every branch, Make. For long workflows or self-hosting, n8n. For an open-source licence, Activepieces. For Microsoft 365, Power Automate. For developers, Pipedream. For AI agents, Lindy, or OpenLegion App if you want a hosted agent that asks before acting. If none of these applies, Zapier is probably still the easiest choice.
 
-### What is the main difference between Zapier and OpenLegion?
+### Is there a free Zapier alternative?
 
-Zapier is a connector bus: it routes events between SaaS apps using pre-configured trigger-action rules defined at design time. OpenLegion runs goals → tasks → agents: autonomous agents reason over tasks, call tools dynamically based on runtime decisions, delegate work to teammates, and maintain persistent state across sessions. The core architectural difference is that Zapier executes fixed workflows where every branch must be anticipated at configuration time, while OpenLegion agents determine their execution path at runtime based on the task, available context, and tool results observed during execution. One is a static pipeline; the other is a dynamic reasoning loop.
+Yes. n8n's self-hosted Community Edition and Activepieces' MIT-licensed core are free to run on your own server. Make and Activepieces also have free cloud plans with 1,000 credits a month. Zapier's own free plan has 100 tasks a month and two-step Zaps (all checked December 4, 2026).
 
-### How does Zapier pricing compare to an agent platform at scale?
+### Why is Zapier so expensive?
 
-Zapier charges per "task," where each action step in a Zap execution counts as one task. An LLM call, a Slack message, and a CRM write each count separately. A single AI agent loop completing a complex research-and-write task can fire 15–40 Zap tasks — meaning Zapier's Professional plan (2,000 tasks/month at $29.99/month as of June 2026) is exhausted in 50–130 such agent runs. Zapier's task model was designed for simple event-to-action routing where each Zap fires the same predictable number of steps; at LLM-agent scale, where step count is determined at runtime by reasoning depth, per-task pricing grows non-linearly with task complexity.
+It isn't on small volumes, but it bills almost every action step as a task. A trigger with four actions that runs 1,000 times a month uses about 4,000 tasks, which is beyond the 2,000-task Pro tier ($49 a month billed annually). n8n would count the same thing as 1,000 executions. AI steps on advanced or premium models use 3 or 5 tasks each, plus the same per tool call.
 
-### Is Zapier secure for storing API keys and OAuth tokens?
+### Is Zapier open source?
 
-Zapier holds SOC 2 Type II certification and offers HIPAA Business Associate Agreements for eligible plans. However, Zapier's architecture stores OAuth tokens and API credentials for all connected apps in Zapier's own cloud infrastructure — a centralized credential store covering 7,000+ app integrations across all customers. Storing all customer credentials in a single infrastructure creates a threat model where any request-handling vulnerability has potential reach to the credential store. SOC 2 Type II certification attests that controls were designed and operating; it does not eliminate this architectural risk. Teams requiring per-connection credential isolation or the ability to revoke individual app credentials without affecting others should evaluate alternatives that hold credentials in a vault and inject them outside the model.
+No. Zapier is a closed, cloud-only service. Open-source or source-available alternatives include Activepieces (MIT core), n8n (Sustainable Use License, which is fair-code rather than open source), Node-RED (Apache 2.0) and Windmill (AGPLv3).
 
-### Can Zapier run agentic loops that retry on failure?
+### Does Zapier have AI agents?
 
-Zapier Zaps execute linearly from trigger to final action. If a step fails, Zapier retries that specific step up to three times on paid plans, but does not support branching retry logic where the agent evaluates the failure reason and chooses a different approach. Zapier offers path branching (a paid feature) where conditional logic can route to different action sequences based on data field values — but branching conditions must be defined as data rules at configuration time. Agentic retry patterns — where a supervisor agent evaluates the failure mode and dynamically reassigns the task to a different agent with a different tool set — require a runtime that supports LLM-driven conditional execution, not a data-equality-rule branch.
+Yes. Zapier Agents is available on all plans, with its own monthly allowance of activities (400 on Free, 1,500 on Pro). Zapier is moving agent work into AI by Zapier steps inside Zaps, where you can make any tool wait for your approval. Zapier MCP lets other AI tools call Zapier actions; those calls use no tasks until January 5, 2027, then 1 task each.
 
-### What are the best open-source Zapier alternatives?
+### Can OpenLegion App replace Zapier?
 
-The most widely deployed open-source Zapier alternatives are n8n (self-hosted, TypeScript, 500+ connectors, AGPL-licensed with a commercial license for production use), Activepieces (open-source no-code automation builder), and Automatisch (MIT-licensed, Docker-first, smaller connector set). For teams that need agentic capabilities — autonomous reasoning, multi-agent coordination, vault-isolated credentials, persistent memory — rather than connector-based event routing, OpenLegion provides a hosted agent platform whose separately published engine is source-available under the PolyForm Perimeter License 1.0.1. The distinction is the same as between Zapier and OpenLegion: connector-bus automation versus agent reasoning over goals and tasks.
+For some work. Research, writing, briefs and scheduled reports that need judgement move over well. Instant event triggers, high-volume data syncs and apps outside its 83 do not, and there is no Zap import. OpenLegion App costs $20 or $50 a month, has no free plan, and is by invitation.
+
+### Is Make cheaper than Zapier?
+
+On the free plans, yes: Make gives 1,000 credits a month against Zapier's 100 tasks, and most Make actions use 1 credit, though some AI features use more. Paid plans on both depend on volume, so price your own monthly runs on both pricing pages before switching.
+
+## Related Pages
+
+- [n8n alternatives: seven options compared](/comparison/n8n)
+- [OpenClaw alternative with nothing to host](/comparison/openclaw)
+- [Agentic workflows vs trigger-action automation](/learn/agentic-workflows)
+- [Human-in-the-loop AI agents](/learn/human-in-the-loop-ai-agents)
+- [Browser-use agents](/learn/browser-use-agents)
+- [Managed AI agents](/learn/managed-agents)

@@ -48,7 +48,7 @@
       "2": {
         "links": {
           "0": "All Comparisons",
-          "1": "OpenClaw Alternative",
+          "1": "OpenClaw Alternatives",
           "2": "vs OpenClaw",
           "3": "vs LangGraph",
           "4": "vs CrewAI",
@@ -244,7 +244,7 @@
       "1": "AI Agent Orchestration",
       "2": "AI Agent Frameworks Comparison",
       "3": "AI Agent Security",
-      "4": "OpenClaw Alternative",
+      "4": "OpenClaw Alternatives",
       "5": "DeepSeek V4 Agents"
     }
   },
