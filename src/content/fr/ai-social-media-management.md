@@ -154,7 +154,7 @@ Dans OpenLegion, vous décrivez l'équipe souhaitée et la plateforme la met en 
 Chacun porte son propre budget, ses propres identifiants en coffre-fort et une mémoire persistante de ce qui a fonctionné, et chaque tâche s'exécute en bac à sable. Le travail s'organise en objectifs → tâches → agents, pour que l'Editor sache ce que l'Analyst a appris et que le Poster sache quel fil l'Editor a approuvé.
 
 ```bash
-1. Connectez-vous avec un compte Google invité sur openlegion-app.vercel.app/sign-in — il n'y a rien à installer.
+1. Connectez-vous avec un compte Google invité sur app.openlegion.ai/sign-in — il n'y a rien à installer.
 2. Indiquez à l’assistant ce dont vous avez besoin.
 3. Consultez le fichier qu’il vous remet dans le chat.
 ```

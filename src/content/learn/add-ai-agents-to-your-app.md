@@ -225,7 +225,7 @@ Most teams scope this as "call a model with our tools" and find the model call i
 ## CTA
 
 **Add AI agents to your app without building the harness under them.**
-[Read the developer quickstart](https://platform.openlegion.ai/docs/quickstart) | [Request Platform access](https://app.openlegion.ai/signin) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
+[Read the developer quickstart](https://platform.openlegion.ai/docs/quickstart) | [Request Platform access](https://app.openlegion.ai/sign-in?for=platform) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
 
 ---
 

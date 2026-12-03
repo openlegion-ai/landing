@@ -199,7 +199,7 @@ Our own limits matter here: OpenLegion is in private beta and hosted only, with 
 ## CTA
 
 **Build the agent your customers pay for. Skip building the harness.**
-[Read the developer quickstart](https://platform.openlegion.ai/docs/quickstart) | [Request Platform access](https://app.openlegion.ai/signin) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
+[Read the developer quickstart](https://platform.openlegion.ai/docs/quickstart) | [Request Platform access](https://app.openlegion.ai/sign-in?for=platform) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
 
 ---
 

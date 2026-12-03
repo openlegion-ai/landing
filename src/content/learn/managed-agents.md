@@ -150,7 +150,7 @@ Keep your customer layer independent of any one model vendor's session objects. 
 ## CTA
 
 **Give every customer their own isolated, capped agent workspace.**
-[Read the developer quickstart](https://platform.openlegion.ai/docs/quickstart) | [Request Platform access](https://app.openlegion.ai/signin) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
+[Read the developer quickstart](https://platform.openlegion.ai/docs/quickstart) | [Request Platform access](https://app.openlegion.ai/sign-in?for=platform) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
 
 ---
 

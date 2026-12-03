@@ -154,7 +154,7 @@ In OpenLegion beschreiben Sie das gewünschte Team, und die Plattform stellt es 
 Jeder trägt sein eigenes Budget, eigene Credentials im Vault und persistentes Gedächtnis dessen, was funktioniert hat, und jede Aufgabe läuft gesandboxt. Arbeit wird als Ziele → Aufgaben → Agenten organisiert, sodass der Editor weiß, was der Analyst gelernt hat, und der Poster weiß, welchen Thread der Editor freigegeben hat.
 
 ```text
-1. Mit einem eingeladenen Google-Konto bei openlegion-app.vercel.app/sign-in anmelden — es gibt nichts zu installieren.
+1. Mit einem eingeladenen Google-Konto bei app.openlegion.ai/sign-in anmelden — es gibt nichts zu installieren.
 2. Beschreiben Sie dem Assistenten die Aufgabe.
 3. Prüfen Sie die gelieferte Datei im Chat.
 ```

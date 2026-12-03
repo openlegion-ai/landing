@@ -153,7 +153,7 @@ OpenLegion 的可預期編排讓你能以排程寫出節奏:Reply 代理每 12 �
 每個代理擁有獨立預算、獨立的金庫保管憑證,以及持久化的成效記憶,而每項任務都在沙箱中執行。工作以目標 → 任務 → 代理的方式組織,讓 Editor 知道 Analyst 學到了什麼、Poster 知道 Editor 核可了哪個討論串。
 
 ```text
-1. 在 openlegion-app.vercel.app/sign-in 以 獲邀的 Google 帳戶 登入 — 沒有任何東西需要安裝。
+1. 在 app.openlegion.ai/sign-in 以 獲邀的 Google 帳戶 登入 — 沒有任何東西需要安裝。
 2. 告訴助理您需要什麼。
 3. 在對話中審閱助理交付的檔案。
 ```

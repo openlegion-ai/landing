@@ -534,7 +534,7 @@ Most teams scope this as "call a model with our tools" and find the model call i
 ## CTA
 
 **Add AI agents to your app without building the harness under them.**
-[Read the developer quickstart](https://platform.openlegion.ai/docs/quickstart) | [Request Platform access](https://app.openlegion.ai/signin) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
+[Read the developer quickstart](https://platform.openlegion.ai/docs/quickstart) | [Request Platform access](https://app.openlegion.ai/sign-in?for=platform) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
 
 ---
 
@@ -1260,7 +1260,7 @@ You have outgrown a homegrown harness when a retried step sends twice, one custo
 ## CTA
 
 **Give every customer their own agent without building the harness yourself.**
-[Read the developer quickstart](https://platform.openlegion.ai/docs/quickstart) | [Request Platform access](https://app.openlegion.ai/signin) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
+[Read the developer quickstart](https://platform.openlegion.ai/docs/quickstart) | [Request Platform access](https://app.openlegion.ai/sign-in?for=platform) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
 
 ---
 
@@ -14102,7 +14102,7 @@ Our own limits matter here: OpenLegion is in private beta and hosted only, with 
 ## CTA
 
 **Build the agent your customers pay for. Skip building the harness.**
-[Read the developer quickstart](https://platform.openlegion.ai/docs/quickstart) | [Request Platform access](https://app.openlegion.ai/signin) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
+[Read the developer quickstart](https://platform.openlegion.ai/docs/quickstart) | [Request Platform access](https://app.openlegion.ai/sign-in?for=platform) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
 
 ---
 
@@ -17930,7 +17930,7 @@ Keep your customer layer independent of any one model vendor's session objects. 
 ## CTA
 
 **Give every customer their own isolated, capped agent workspace.**
-[Read the developer quickstart](https://platform.openlegion.ai/docs/quickstart) | [Request Platform access](https://app.openlegion.ai/signin) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
+[Read the developer quickstart](https://platform.openlegion.ai/docs/quickstart) | [Request Platform access](https://app.openlegion.ai/sign-in?for=platform) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
 
 ---
 
