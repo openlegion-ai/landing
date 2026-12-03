@@ -2,14 +2,12 @@
 // while its article retains the earlier description, even if an unrelated section changes.
 const productSnapshots = new Set([
   // Comparisons retain earlier sandbox, preset, budget or coordination claims.
-  "/comparison/agentops",
   "/comparison/agno",
   "/comparison/autogen",
   "/comparison/aws-strands",
   "/comparison/crewai",
   "/comparison/dify",
   "/comparison/flowise",
-  "/comparison/langchain-vs-openlegion",
   "/comparison/langgraph-vs-openlegion",
   "/comparison/litellm",
   "/comparison/manus-ai",
@@ -51,7 +49,6 @@ const productSnapshots = new Set([
   "/learn/agent-handoff-patterns",
   "/learn/agent2agent-protocol",
   "/learn/agentic-ai-design-patterns",
-  "/learn/agentic-rag",
   "/learn/ai-agent-context-window",
   "/learn/ai-agent-debugging",
   "/learn/ai-agent-error-handling",

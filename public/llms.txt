@@ -50,7 +50,7 @@ Some articles describe OpenLegion V1, an archived Python runtime with one Docker
 - Agent2Agent Protocol — A2A Security, Architecture, and MCP Comparison (historical product examples): https://www.openlegion.ai/en/learn/agent2agent-protocol
 - Agentic AI Design Patterns: ReAct, Plan-and-Execute, Reflexion, and More (historical product examples): https://www.openlegion.ai/en/learn/agentic-ai-design-patterns
 - Agentic Loop: How AI Agents Perceive, Think, and Act (historical product examples): https://www.openlegion.ai/en/learn/agentic-loop
-- Agentic RAG: Sub-Question Decomposition, HyDE, and Corpus Security (historical product examples): https://www.openlegion.ai/en/learn/agentic-rag
+- Agentic RAG: What It Is, vs RAG, and When to Use It: https://www.openlegion.ai/en/learn/agentic-rag
 - Agentic Workflow - Patterns, Security, and Production Design (historical product examples): https://www.openlegion.ai/en/learn/agentic-workflows
 - AI Agent Architecture — Layers, Topologies, and Security-First Design (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-architecture
 - AI Agent Audit Log: Immutable Trails, Compliance, and Forensics: https://www.openlegion.ai/en/learn/ai-agent-audit-log
@@ -100,7 +100,7 @@ Some articles describe OpenLegion V1, an archived Python runtime with one Docker
 - What Is an AI Agent? Definition and How They Work: https://www.openlegion.ai/en/learn/what-is-an-ai-agent
 
 ### Comparisons
-- AgentOps Alternative — Execution Platform vs Monitoring Dashboard (historical product examples): https://www.openlegion.ai/en/comparison/agentops
+- AgentOps: Features, Pricing and Alternatives (2026): https://www.openlegion.ai/en/comparison/agentops
 - Agno Alternative - Security-First Multi-Agent Platform (historical product examples): https://www.openlegion.ai/en/comparison/agno
 - OpenLegion vs AutoGen — Security, Migration & 2026 Verdict (historical product examples): https://www.openlegion.ai/en/comparison/autogen
 - OpenLegion vs AWS Strands - Detailed Comparison (historical product examples): https://www.openlegion.ai/en/comparison/aws-strands
@@ -108,7 +108,7 @@ Some articles describe OpenLegion V1, an archived Python runtime with one Docker
 - Dify Alternative: Security-First Platform vs Visual LLMOps (historical product examples): https://www.openlegion.ai/en/comparison/dify
 - Flowise Alternative — Security-First Platform vs Visual Builder (historical product examples): https://www.openlegion.ai/en/comparison/flowise
 - OpenLegion vs Google ADK - Detailed Comparison: https://www.openlegion.ai/en/comparison/google-adk
-- LangChain vs OpenLegion — Ecosystem Library vs Integrated Platform (historical product examples): https://www.openlegion.ai/en/comparison/langchain-vs-openlegion
+- LangChain Alternatives (2026): Frameworks and Platforms: https://www.openlegion.ai/en/comparison/langchain-vs-openlegion
 - LangGraph vs OpenLegion — Security and Deployment Decision Guide (historical product examples): https://www.openlegion.ai/en/comparison/langgraph-vs-openlegion
 - LiteLLM Alternative — Vault Isolation vs Credential Store (historical product examples): https://www.openlegion.ai/en/comparison/litellm
 - OpenLegion vs Manus AI — Detailed Comparison (historical product examples): https://www.openlegion.ai/en/comparison/manus-ai
