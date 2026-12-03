@@ -11,7 +11,7 @@ schema_types:
  - FAQPage
 related:
  - /comparison/google-adk
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/semantic-kernel
  - /comparison/openai-agents-sdk
 ---
@@ -152,6 +152,6 @@ Strands ฟรี (Apache 2.0) ค่าบริการ AWS ใช้: รา
 | AI agent frameworks comparison | /learn/ai-agent-frameworks |
 | AI agent security | /learn/ai-agent-security |
 | OpenLegion vs Google ADK | /comparison/google-adk |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | Documentation | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

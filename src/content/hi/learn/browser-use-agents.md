@@ -20,7 +20,7 @@ related:
   - /learn/agentic-workflows
   - /learn/multi-agent-systems
   - /learn/ai-agent-orchestration
-  - /learn/model-context-protocol
+  - /learn/ai-agent-tool-use
 ---
 
 # Browser Use एजेंट: AI एजेंट वेब को कैसे नेविगेट और नियंत्रित करते हैं

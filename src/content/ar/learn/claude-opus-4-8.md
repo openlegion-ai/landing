@@ -18,7 +18,7 @@ related:
   - /learn/ai-agent-frameworks
   - /learn/ai-agent-platform
   - /learn/ai-agent-orchestration
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/autogen
 ---
 
@@ -105,7 +105,7 @@ model_preset: smartest
 
 تطبق جميع ضوابط أمان OpenLegion تلقائياً على استدعاءات أوبوس 4.8: بيانات اعتماد محفوظة في خزنة تُحقن خارج النموذج، وميزانية أرصدة لكل وكيل، وتشغيل المهام في صندوق رمل، وتسجيل التدقيق الكامل.
 
-للمقارنات متعددة الوكلاء، انظر [OpenLegion مقابل LangGraph عند نشر أوبوس 4.8 في بنية أسطول قائمة على الرسم البياني مقابل المسطحة](/comparison/langgraph) و[OpenLegion مقابل AutoGen مع أوبوس 4.8 في أنظمة متعددة الوكلاء بعملية مشتركة مقابل حاوية معزولة](/comparison/autogen).
+للمقارنات متعددة الوكلاء، انظر [OpenLegion مقابل LangGraph عند نشر أوبوس 4.8 في بنية أسطول قائمة على الرسم البياني مقابل المسطحة](/comparison/langgraph-vs-openlegion) و[OpenLegion مقابل AutoGen مع أوبوس 4.8 في أنظمة متعددة الوكلاء بعملية مشتركة مقابل حاوية معزولة](/comparison/autogen).
 
 ## ابدأ مع كلود أوبوس 4.8 على OpenLegion
 

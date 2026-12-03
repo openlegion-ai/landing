@@ -14,7 +14,7 @@ schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-observability
@@ -89,7 +89,7 @@ OpenLegion รันแต่ละงานในแซนด์บ็อกซ
 
 ## หน้าที่เกี่ยวข้อง
 
-- [OpenLegion เทียบกับ LangGraph — Workflow แบบกราฟและการแยก Credential](/comparison/langgraph)
+- [OpenLegion เทียบกับ LangGraph — Workflow แบบกราฟและการแยก Credential](/comparison/langgraph-vs-openlegion)
 - [OpenLegion เทียบกับ CrewAI — Multi-Agent Orchestration แบบบทบาทและความปลอดภัย](/comparison/crewai)
 - [OpenLegion เทียบกับ AutoGen — เฟรมเวิร์กสนทนา Multi-Agent และโมเดลการแยก](/comparison/autogen)
 - [ความสังเกตได้ของ AI Agent: การเปรียบเทียบมอนิเตอร์ การติดตาม และ Audit Log](/learn/ai-agent-observability)

@@ -16,7 +16,7 @@ schema_types:
 related:
  - /comparison/zeroclaw
  - /comparison/openclaw
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/crewai
 ---
 
@@ -203,7 +203,7 @@ OpenFangワークフローとHandsは、明示的なエージェント定義、�
 |---|---|
 | OpenLegion vs ZeroClaw | /comparison/zeroclaw |
 | OpenLegion vs OpenClaw | /comparison/openclaw |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | AIエージェントフレームワーク比較 2026 | /learn/ai-agent-frameworks |
 | AIエージェントセキュリティ分析 | /learn/ai-agent-security |

@@ -7,11 +7,11 @@ last_updated: "2026-06-23"
 schema_types: ["FAQPage"]
 related:
   - /learn/what-is-an-ai-agent
-  - /learn/ai-agent-governance
+  - /learn/ai-agent-audit-log
   - /learn/ai-agent-security
   - /learn/human-in-the-loop-ai-agents
   - /learn/agentic-workflows
-  - /learn/managed-ai-agent-hosting
+  - /learn/managed-agents
 ---
 
 # स्वायत्त AI एजेंट: स्वायत्तता स्पेक्ट्रम, सुरक्षा गेट और उत्पादन जोखिम
@@ -141,7 +141,7 @@ L0-L4 स्पेक्ट्रम एक मार्केटिंग श�
 
 L3 प्राप्य है लेकिन अतिरिक्त कार्य की आवश्यकता है।
 
-किसी संगठन में स्वायत्त एजेंट नीति को कवर करने वाले शासन ढांचे के लिए, [AI एजेंट शासन](/learn/ai-agent-governance) देखें। L2 और L3 अनुमोदन गेट लागू करने वाले HITL पैटर्न के लिए, [ह्यूमन-इन-द-लूप AI एजेंट](/learn/human-in-the-loop-ai-agents) देखें।
+किसी संगठन में स्वायत्त एजेंट नीति को कवर करने वाले शासन ढांचे के लिए, [AI एजेंट शासन](/learn/ai-agent-audit-log) देखें। L2 और L3 अनुमोदन गेट लागू करने वाले HITL पैटर्न के लिए, [ह्यूमन-इन-द-लूप AI एजेंट](/learn/human-in-the-loop-ai-agents) देखें।
 
 ## शुरू करें
 

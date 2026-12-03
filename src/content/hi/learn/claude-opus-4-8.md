@@ -18,7 +18,7 @@ related:
   - /learn/ai-agent-frameworks
   - /learn/ai-agent-platform
   - /learn/ai-agent-orchestration
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/autogen
 ---
 
@@ -105,7 +105,7 @@ OpenLegion Opus-श्रेणी के मॉडल अपने Smartest pre
 model_preset: smartest
 ```
 
-सभी OpenLegion सुरक्षा नियंत्रण Opus 4.8 कॉल पर स्वचालित रूप से लागू होते हैं। बहु-एजेंट तुलनाओं के लिए, [ग्राफ-आधारित बनाम फ्लैट फ्लीट आर्किटेक्चर में Opus 4.8 तैनात करने पर OpenLegion बनाम LangGraph](/comparison/langgraph) और [साझा-प्रक्रिया बनाम अलग-कंटेनर मल्टी-एजेंट सिस्टम में Opus 4.8 के साथ OpenLegion बनाम AutoGen](/comparison/autogen) देखें।
+सभी OpenLegion सुरक्षा नियंत्रण Opus 4.8 कॉल पर स्वचालित रूप से लागू होते हैं। बहु-एजेंट तुलनाओं के लिए, [ग्राफ-आधारित बनाम फ्लैट फ्लीट आर्किटेक्चर में Opus 4.8 तैनात करने पर OpenLegion बनाम LangGraph](/comparison/langgraph-vs-openlegion) और [साझा-प्रक्रिया बनाम अलग-कंटेनर मल्टी-एजेंट सिस्टम में Opus 4.8 के साथ OpenLegion बनाम AutoGen](/comparison/autogen) देखें।
 
 ## OpenLegion पर Claude Opus 4.8 के साथ शुरू करें
 

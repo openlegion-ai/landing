@@ -170,7 +170,7 @@ OpenLegion은 호스팅형이므로 추론은 플랫폼에서 실행되며, 모�
 
 **자격 증명을 모델에서 떼어놓아야 하는 팀.** OpenLegion은 모든 자격 증명을 볼트에 보관하고 모델 외부에서 주입하므로, 모델은 핸들만 보유하며 키를 결코 보지 않습니다.
 
-**모델 품질과 비용을 저울질하는 팀.** OpenLegion의 모델 불가지론 아키텍처는 동일한 에이전트 팀을 서로 다른 프리셋에서 실행해 작업당 품질, 비용, 지연 시간을 비교할 수 있게 해주며, 각 작업의 정확한 비용이 표시됩니다. 프레임워크 수준의 비교는 [OpenLegion vs OpenClaw](/comparison/openclaw) 및 [OpenLegion vs LangGraph](/comparison/langgraph)를 참조하십시오.
+**모델 품질과 비용을 저울질하는 팀.** OpenLegion의 모델 불가지론 아키텍처는 동일한 에이전트 팀을 서로 다른 프리셋에서 실행해 작업당 품질, 비용, 지연 시간을 비교할 수 있게 해주며, 각 작업의 정확한 비용이 표시됩니다. 프레임워크 수준의 비교는 [OpenLegion vs OpenClaw](/comparison/openclaw) 및 [OpenLegion vs LangGraph](/comparison/langgraph-vs-openlegion)를 참조하십시오.
 
 ## CTA
 
@@ -226,7 +226,7 @@ DeepSeek는 비용 민감 에이전트 워크로드에 매력적인 대안이 �
 | 앵커 텍스트 | 대상 |
 |---|---|
 | OpenLegion vs OpenClaw | /comparison/openclaw |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | AI 에이전트 프레임워크 비교 2026 | /learn/ai-agent-frameworks |
 | AI 에이전트 보안 분석 | /learn/ai-agent-security |

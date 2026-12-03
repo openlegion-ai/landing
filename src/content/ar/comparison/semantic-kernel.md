@@ -11,7 +11,7 @@ schema_types:
  - FAQPage
 related:
  - /comparison/autogen
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/aws-strands
  - /comparison/openai-agents-sdk
 ---
@@ -154,6 +154,6 @@ SK يدعم مزوّدي النماذج المتعددين ويمكنه العم
 | مقارنة أطر وكلاء الذكاء الاصطناعي | /learn/ai-agent-frameworks |
 | أمان وكلاء الذكاء الاصطناعي | /learn/ai-agent-security |
 | OpenLegion مقابل AutoGen | /comparison/autogen |
-| OpenLegion مقابل LangGraph | /comparison/langgraph |
+| OpenLegion مقابل LangGraph | /comparison/langgraph-vs-openlegion |
 | التوثيق | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

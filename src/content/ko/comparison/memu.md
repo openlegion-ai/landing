@@ -18,7 +18,7 @@ related:
   - /comparison/nanobot
   - /comparison/openclaw
   - /comparison/crewai
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
 ---
 
 # OpenLegion vs MemU: 완전한 에이전트 프레임워크 vs 특화된 메모리 레이어
@@ -199,6 +199,6 @@ OpenLegion은 벡터 검색이 있는 에이전트별 메모리를 사용합니�
 | OpenLegion vs nanobot | /comparison/nanobot |
 | OpenLegion vs OpenClaw | /comparison/openclaw |
 | OpenLegion vs CrewAI | /comparison/crewai |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | AI 에이전트 프레임워크 비교 2026 | /learn/ai-agent-frameworks |
 | AI 에이전트 보안 분석 | /learn/ai-agent-security |

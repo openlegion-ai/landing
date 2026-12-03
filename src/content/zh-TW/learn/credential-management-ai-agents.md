@@ -8,7 +8,7 @@ schema_types:
   - FAQPage
 related:
   - /learn/ai-agent-security
-  - /learn/model-context-protocol
+  - /learn/ai-agent-tool-use
   - /learn/ai-agent-orchestration
   - /learn/multi-agent-systems
   - /learn/ai-agent-platform
@@ -129,7 +129,7 @@ OWASP LLM06（敏感資訊披露）明確指出過度配置的智能體憑證是
 
 ### MCP工具伺服器憑證範圍
 
-OpenLegion在推出時並不連接MCP伺服器，而它確實持有的每一份工具憑證都儲存在同一Vault中並透過相同模式注入。工具從政策引擎接收經過身份驗證的請求，而不是從智能體接收原始憑證。這防止了惡意伺服器被用作憑證收集向量。受攻破的伺服器在傳入請求中只找到句柄參考，而不是原始金鑰。有關完整的[Model Context Protocol安全](/learn/model-context-protocol)加固模型，請參閱專用指南。
+OpenLegion在推出時並不連接MCP伺服器，而它確實持有的每一份工具憑證都儲存在同一Vault中並透過相同模式注入。工具從政策引擎接收經過身份驗證的請求，而不是從智能體接收原始憑證。這防止了惡意伺服器被用作憑證收集向量。受攻破的伺服器在傳入請求中只找到句柄參考，而不是原始金鑰。有關完整的[Model Context Protocol安全](/learn/ai-agent-tool-use)加固模型，請參閱專用指南。
 
 ### 在智能體退役時撤銷憑證
 

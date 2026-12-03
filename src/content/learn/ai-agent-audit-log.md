@@ -3,12 +3,11 @@ title: "AI Agent Audit Log: Immutable Trails, Compliance, and Forensics"
 description: "Build an immutable AI agent audit log for SOC 2, GDPR Article 30, and OWASP LLM06:2025. Covers append-only design, OTLP schema, SIEM integration, tamper-evidence, and forensic investigation."
 slug: /learn/ai-agent-audit-log
 primary_keyword: ai agent audit log
-last_updated: "2026-11-03"
+last_updated: "2026-12"
 schema_types: ["FAQPage"]
 related:
   - /learn/ai-agent-security
   - /learn/ai-agent-observability
-  - /learn/ai-agent-governance
   - /learn/ai-agent-monitoring
   - /learn/credential-management-ai-agents
   - /learn/ai-agent-orchestration
@@ -107,6 +106,15 @@ The credential broker logs `credential.used` with an outcome, or `credential.den
 
 The receipt is the hard guarantee: success, failure and settlement all write the receipt first and change the intent's status second, so a crash in between still leaves evidence. The audit row is not held to that standard: if writing it fails, the gateway logs a warning and the run continues, because we decided an audit outage should not stop every agent. If your regime requires fail-closed auditing, build it yourself and expect it to cost availability.
 
+## Agent Governance: Who Owns the Rules
+
+An audit log answers "what happened". Governance answers "who decided it was allowed to happen". For agents that comes down to four owners, and each should leave a record.
+
+- **The rules themselves.** Instructions, tools, policies and limits should be versioned like code, so you can say which rules were in force when an action ran. On the OpenLegion Platform they live in a template: pushing it creates an immutable version, workspaces that track the template take the promoted version on their next run, and promoting an earlier version rolls back.
+- **The approvers.** Decide in advance who may approve which actions. On the Platform, workspace owners and admins may decide any held action in their workspace, and a member may decide one requested in a thread they started. The approval and the later execution are both recorded.
+- **The limits.** Spending caps per customer and per run are a governance decision, not only an engineering one. Record who set them.
+- **The evidence.** Each action's receipt records the tool, its input, the policy decision and the outcome. Keep those long enough to answer the questions your customers and auditors will actually ask.
+
 ## Tamper-Evidence Options
 
 "Append-only" can mean several things, and each defends against a different attacker.
@@ -159,7 +167,7 @@ Start from the harmful action, follow its `intent_id` back to the hold and appro
 - You have decided, on purpose, whether an audit write failure stops the agent.
 - Owners can read and export the log without filing a support request.
 
-For review cadence and escalation rules, see [AI agent governance](/learn/ai-agent-governance).
+For review cadence and escalation rules, see AI agent governance.
 
 ## Get Started
 

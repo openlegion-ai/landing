@@ -10,7 +10,7 @@ last_updated: 2026-03
 schema_types:
  - FAQPage
 related:
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/crewai
  - /comparison/manus-ai
  - /comparison/google-adk
@@ -148,7 +148,7 @@ Dify (~131,000 نجمة) هو منصة تطبيقات ذكاء اصطناعي ب
 | تنسيق وكلاء الذكاء الاصطناعي | /learn/ai-agent-orchestration |
 | مقارنة أطر وكلاء الذكاء الاصطناعي | /learn/ai-agent-frameworks |
 | أمان وكلاء الذكاء الاصطناعي | /learn/ai-agent-security |
-| OpenLegion مقابل LangGraph | /comparison/langgraph |
+| OpenLegion مقابل LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion مقابل CrewAI | /comparison/crewai |
 | التوثيق | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

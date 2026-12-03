@@ -10,7 +10,7 @@ related:
   - /learn/ai-agent-memory
   - /learn/ai-agent-security
   - /learn/ai-agent-orchestration
-  - /learn/model-context-protocol
+  - /learn/ai-agent-tool-use
   - /learn/ai-agent-platform
   - /learn/ai-agent-observability
 ---
@@ -147,7 +147,7 @@ Context engineering must be an infrastructure concern, not an application conven
 | **Context poisoning mitigations** | Unicode sanitization, sandboxed task runs | None built-in | None built-in | None built-in | input_filter (opt-in, v0.17.5) |
 | **Observability** | Receipts with real-time cost per task | LangSmith (external) | CrewAI logging | None built-in | None built-in |
 
-For per-framework architecture details, the [AI agent orchestration guide](/learn/ai-agent-orchestration) covers team-level coordination patterns that sit on top of context management. For MCP server context overhead specifically, the [Model Context Protocol](/learn/model-context-protocol) page details per-server token costs.
+For per-framework architecture details, the [AI agent orchestration guide](/learn/ai-agent-orchestration) covers team-level coordination patterns that sit on top of context management. For MCP server context overhead specifically, the [Model Context Protocol](/learn/ai-agent-tool-use) page details per-server token costs.
 
 <!-- SCHEMA: FAQPage -->
 ## Frequently Asked Questions

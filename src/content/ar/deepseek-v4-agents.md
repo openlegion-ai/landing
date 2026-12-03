@@ -171,7 +171,7 @@ OpenLegion مُستضاف، فيعمل الاستدلال على المنصة، 
 
 **فرق تحتاج إلى إبقاء بيانات الاعتماد بعيداً عن النموذج.** يحفظ OpenLegion كل بيانات اعتماد في خزنة ويحقنها خارج النموذج، الذي لا يحمل سوى مُعرِّف مرجعي ولا يرى مفتاحاً أبداً.
 
-**فرق توازن بين جودة النموذج والتكلفة.** تعني بنية OpenLegion المستقلة عن النموذج أنه يمكنك تشغيل نفس فريق الوكلاء على إعدادات مسبقة مختلفة — مقارنة الجودة والتكلفة والكمون لكل مهمة، مع ظهور التكلفة الدقيقة لكل مهمة. راجع [OpenLegion مقابل OpenClaw](/comparison/openclaw) و[OpenLegion مقابل LangGraph](/comparison/langgraph) للمقارنات على مستوى الإطار.
+**فرق توازن بين جودة النموذج والتكلفة.** تعني بنية OpenLegion المستقلة عن النموذج أنه يمكنك تشغيل نفس فريق الوكلاء على إعدادات مسبقة مختلفة — مقارنة الجودة والتكلفة والكمون لكل مهمة، مع ظهور التكلفة الدقيقة لكل مهمة. راجع [OpenLegion مقابل OpenClaw](/comparison/openclaw) و[OpenLegion مقابل LangGraph](/comparison/langgraph-vs-openlegion) للمقارنات على مستوى الإطار.
 
 ## دعوة لاتخاذ إجراء
 
@@ -227,7 +227,7 @@ OpenLegion مُستضاف، فيعمل الاستدلال على المنصة، 
 | نص الرابط | الوجهة |
 |---|---|
 | OpenLegion مقابل OpenClaw | /comparison/openclaw |
-| OpenLegion مقابل LangGraph | /comparison/langgraph |
+| OpenLegion مقابل LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion مقابل CrewAI | /comparison/crewai |
 | مقارنة أطر وكلاء الذكاء الاصطناعي 2026 | /learn/ai-agent-frameworks |
 | تحليل أمان وكلاء الذكاء الاصطناعي | /learn/ai-agent-security |

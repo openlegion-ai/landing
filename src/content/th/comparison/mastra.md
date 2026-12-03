@@ -13,7 +13,7 @@ schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-security
@@ -86,7 +86,7 @@ Mastra agents รับ LLM API keys ผ่าน `process.env` CVE-2025-61685 �
 
 OpenLegion Platform มี TypeScript SDK ชื่อ `@openlegion/platform` และ HTTP API สำหรับแบ็กเอนด์อื่น ฟังก์ชันของเครื่องมือทำงานในบริการของคุณเอง ชุมชนเล็กกว่า 24,329 Stars ของ Mastra ไม่มี workflow visualization ในตัว
 
-ดูสิ่งที่ [แพลตฟอร์ม AI agent ให้มากกว่าเฟรมเวิร์ค](/learn/ai-agent-platform) เปรียบเทียบ [OpenLegion กับ LangGraph](/comparison/langgraph), [OpenLegion กับ CrewAI](/comparison/crewai) และ [เฟรมเวิร์ค AI agent 2026](/learn/ai-agent-frameworks)
+ดูสิ่งที่ [แพลตฟอร์ม AI agent ให้มากกว่าเฟรมเวิร์ค](/learn/ai-agent-platform) เปรียบเทียบ [OpenLegion กับ LangGraph](/comparison/langgraph-vs-openlegion), [OpenLegion กับ CrewAI](/comparison/crewai) และ [เฟรมเวิร์ค AI agent 2026](/learn/ai-agent-frameworks)
 
 <!-- SCHEMA: FAQPage -->
 

@@ -8,9 +8,8 @@ schema_types: ["FAQPage"]
 related:
   - /learn/ai-agent-security
   - /learn/credential-management-ai-agents
-  - /learn/ai-agent-governance
-  - /learn/ai-agent-sandboxing
   - /learn/ai-agent-audit-log
+  - /learn/ai-agent-sandboxing
   - /learn/ai-agent-platform
 ---
 
@@ -126,7 +125,7 @@ SOC 2 Typ II CC6.1 erfordert drei spezifische Kontrollen:
 
 **Tenant-spezifische Audit-Log-Partition**: Die Audit-Aufzeichnungen von TenantA müssen in einer Partition gespeichert werden, die Agenten und Operatoren von TenantB nicht lesen können.
 
-SOC 2-Prüfer kennzeichnen gemeinsame API-Keys, die über Tenants hinweg verwendet werden, als CC6.1-Mängel. Für die vollständige Kontrollzuordnung siehe [KI-Agent-Governance und SOC 2-Compliance-Frameworks](/learn/ai-agent-governance).
+SOC 2-Prüfer kennzeichnen gemeinsame API-Keys, die über Tenants hinweg verwendet werden, als CC6.1-Mängel. Für die vollständige Kontrollzuordnung siehe [KI-Agent-Governance und SOC 2-Compliance-Frameworks](/learn/ai-agent-audit-log).
 
 ### CC6.6: Beschränkung des privilegierten Zugriffs für erhöhte Berechtigungen
 

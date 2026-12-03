@@ -8,7 +8,7 @@ schema_types:
   - FAQPage
 related:
   - /learn/ai-agent-security
-  - /learn/model-context-protocol
+  - /learn/ai-agent-tool-use
   - /learn/ai-agent-orchestration
   - /learn/multi-agent-systems
   - /learn/ai-agent-platform
@@ -137,7 +137,7 @@ OWASP LLM06 (Divulgation d'informations sensibles) note explicitement que les id
 
 Les serveurs d'outils Model Context Protocol nécessitent souvent leurs propres identifiants -- des clés API pour les services qu'ils proxifient. Avec 700+ serveurs MCP dans l'écosystème (juin 2026), le problème de gestion des identifiants au niveau MCP n'est plus théorique : chaque serveur est un vecteur potentiel d'étalement des `.env`. OpenLegion ne connecte aucun serveur MCP au lancement, et chaque identifiant d'outil qu'il détient est stocké dans le coffre-fort et injecté via le même schéma. L'outil reçoit une requête authentifiée du moteur de politiques plutôt qu'un identifiant brut de l'agent.
 
-Cela empêche qu'un serveur MCP malveillant soit utilisé comme vecteur de collecte d'identifiants. Un serveur MCP compromis ne trouve que des références de handles dans les requêtes entrantes, pas des clés brutes. Pour le modèle complet de durcissement de la [sécurité du Model Context Protocol](/learn/model-context-protocol), voir le guide dédié.
+Cela empêche qu'un serveur MCP malveillant soit utilisé comme vecteur de collecte d'identifiants. Un serveur MCP compromis ne trouve que des références de handles dans les requêtes entrantes, pas des clés brutes. Pour le modèle complet de durcissement de la [sécurité du Model Context Protocol](/learn/ai-agent-tool-use), voir le guide dédié.
 
 ### Révoquer les identifiants lors de la retraite de l'agent
 

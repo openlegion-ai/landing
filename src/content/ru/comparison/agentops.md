@@ -14,7 +14,7 @@ schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-observability
@@ -89,7 +89,7 @@ OpenLegion запускает каждую задачу в собственно�
 
 ## Связанные страницы
 
-- [OpenLegion vs LangGraph — сравнение графовых рабочих процессов и изоляции учётных данных](/comparison/langgraph)
+- [OpenLegion vs LangGraph — сравнение графовых рабочих процессов и изоляции учётных данных](/comparison/langgraph-vs-openlegion)
 - [OpenLegion vs CrewAI — ролевая мульти-агентная оркестрация и безопасность](/comparison/crewai)
 - [OpenLegion vs AutoGen — фреймворки диалога мульти-агентов и модели изоляции](/comparison/autogen)
 - [Наблюдаемость AI-агентов: сравнение мониторинга, трассировки и журналирования аудита](/learn/ai-agent-observability)

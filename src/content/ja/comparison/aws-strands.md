@@ -10,7 +10,7 @@ schema_types:
  - FAQPage
 related:
  - /comparison/google-adk
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/semantic-kernel
  - /comparison/openai-agents-sdk
 ---
@@ -151,6 +151,6 @@ Strandsは無料（Apache 2.0）です。AWSサービスコストが適用され
 | AIエージェントフレームワーク比較 | /learn/ai-agent-frameworks |
 | AIエージェントセキュリティ | /learn/ai-agent-security |
 | OpenLegion vs Google ADK | /comparison/google-adk |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | ドキュメント | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

@@ -14,7 +14,7 @@ schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-observability
@@ -89,7 +89,7 @@ Explorez la [comparaison observabilité agent IA](/learn/ai-agent-observability)
 
 ## Pages connexes
 
-- [OpenLegion vs LangGraph — workflows basés sur des graphes et isolation des credentials comparés](/comparison/langgraph)
+- [OpenLegion vs LangGraph — workflows basés sur des graphes et isolation des credentials comparés](/comparison/langgraph-vs-openlegion)
 - [OpenLegion vs CrewAI — orchestration multi-agents basée sur les rôles et sécurité](/comparison/crewai)
 - [OpenLegion vs AutoGen — frameworks de conversation multi-agents et modèles d'isolation](/comparison/autogen)
 - [Observabilité agent IA: monitoring, tracing et journalisation d'audit comparés](/learn/ai-agent-observability)

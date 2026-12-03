@@ -10,7 +10,7 @@ last_updated: 2026-03
 schema_types:
  - FAQPage
 related:
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/crewai
  - /comparison/manus-ai
  - /comparison/google-adk
@@ -148,7 +148,7 @@ Dify ใช้ใบอนุญาต Apache 2.0 ดัดแปลงที่
 | AI agent orchestration | /learn/ai-agent-orchestration |
 | AI agent frameworks comparison | /learn/ai-agent-frameworks |
 | AI agent security | /learn/ai-agent-security |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | Documentation | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

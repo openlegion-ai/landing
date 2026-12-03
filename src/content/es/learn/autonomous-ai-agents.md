@@ -7,11 +7,11 @@ last_updated: "2026-06-23"
 schema_types: ["FAQPage"]
 related:
   - /learn/what-is-an-ai-agent
-  - /learn/ai-agent-governance
+  - /learn/ai-agent-audit-log
   - /learn/ai-agent-security
   - /learn/human-in-the-loop-ai-agents
   - /learn/agentic-workflows
-  - /learn/managed-ai-agent-hosting
+  - /learn/managed-agents
 ---
 
 # Agentes IA autónomos: el espectro de autonomía, puertas de seguridad y riesgos en producción
@@ -141,7 +141,7 @@ El espectro L0-L4 es una herramienta de planificación, no una categoría de mar
 
 L3 es alcanzable pero requiere trabajo adicional.
 
-Para el marco de gobernanza que cubre la política de agentes autónomos en una organización, consulte [gobernanza de agentes IA](/learn/ai-agent-governance). Para los patrones HITL que implementan las puertas de aprobación L2 y L3, consulte [agentes IA con human-in-the-loop](/learn/human-in-the-loop-ai-agents).
+Para el marco de gobernanza que cubre la política de agentes autónomos en una organización, consulte [gobernanza de agentes IA](/learn/ai-agent-audit-log). Para los patrones HITL que implementan las puertas de aprobación L2 y L3, consulte [agentes IA con human-in-the-loop](/learn/human-in-the-loop-ai-agents).
 
 ## Empezar
 

@@ -18,7 +18,7 @@ related:
   - /learn/ai-agent-frameworks
   - /learn/ai-agent-platform
   - /learn/ai-agent-orchestration
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/autogen
 ---
 
@@ -105,7 +105,7 @@ OpenLegion запускает модели класса Opus под пресет
 model_preset: smartest
 ```
 
-Все средства контроля безопасности OpenLegion автоматически применяются к вызовам Opus 4.8: учётные данные из vault, подставляемые вне модели, бюджет в кредитах на агента и изолированные запуски задач. Для сравнений с несколькими агентами смотрите [OpenLegion vs LangGraph при развёртывании Opus 4.8 в архитектуре флота на основе графа и плоской](/comparison/langgraph) и [OpenLegion vs AutoGen с Opus 4.8 в многоагентных системах с общим процессом и изолированным контейнером](/comparison/autogen).
+Все средства контроля безопасности OpenLegion автоматически применяются к вызовам Opus 4.8: учётные данные из vault, подставляемые вне модели, бюджет в кредитах на агента и изолированные запуски задач. Для сравнений с несколькими агентами смотрите [OpenLegion vs LangGraph при развёртывании Opus 4.8 в архитектуре флота на основе графа и плоской](/comparison/langgraph-vs-openlegion) и [OpenLegion vs AutoGen с Opus 4.8 в многоагентных системах с общим процессом и изолированным контейнером](/comparison/autogen).
 
 ## Начните работу с Claude Opus 4.8 на OpenLegion
 

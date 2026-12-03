@@ -8,9 +8,8 @@ schema_types: ["FAQPage"]
 related:
   - /learn/ai-agent-security
   - /learn/credential-management-ai-agents
-  - /learn/ai-agent-governance
-  - /learn/ai-agent-sandboxing
   - /learn/ai-agent-audit-log
+  - /learn/ai-agent-sandboxing
   - /learn/ai-agent-platform
 ---
 
@@ -104,7 +103,7 @@ OWASP LLM Top 10 v1.1將跨租戶資料洩漏歸類為LLM06：高嚴重程度的
 
 CC6.1合規需要三個具體控制：按租戶憑證庫範圍、按租戶記憶體命名空間和按租戶稽核日誌分區。
 
-SOC 2稽核員將跨租戶使用的共享API金鑰標記為CC6.1缺陷。完整控制對映請參見[AI智能代理治理和SOC 2合規框架](/learn/ai-agent-governance)。
+SOC 2稽核員將跨租戶使用的共享API金鑰標記為CC6.1缺陷。完整控制對映請參見[AI智能代理治理和SOC 2合規框架](/learn/ai-agent-audit-log)。
 
 ### CC6.6：對提升權限智能代理的特權存取限制
 

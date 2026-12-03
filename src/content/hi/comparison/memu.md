@@ -19,7 +19,7 @@ related:
  - /comparison/nanobot
  - /comparison/openclaw
  - /comparison/crewai
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
 ---
 
 # OpenLegion बनाम MemU: Full एजेंट Framework बनाम Specialized Memory Layer
@@ -200,6 +200,6 @@ Potentially। MemU का REST API OpenLegion एजेंट्स के ल�
 | OpenLegion बनाम nanobot | /comparison/nanobot |
 | OpenLegion बनाम OpenClaw | /comparison/openclaw |
 | OpenLegion बनाम CrewAI | /comparison/crewai |
-| OpenLegion बनाम LangGraph | /comparison/langgraph |
+| OpenLegion बनाम LangGraph | /comparison/langgraph-vs-openlegion |
 | AI एजेंट frameworks comparison 2026 | /learn/ai-agent-frameworks |
 | AI एजेंट security analysis | /learn/ai-agent-security |

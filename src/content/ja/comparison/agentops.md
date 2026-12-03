@@ -14,7 +14,7 @@ schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-observability
@@ -89,7 +89,7 @@ OpenLegion は各タスクをオンデマンドでサンドボックス内で実
 
 ## 関連ページ
 
-- [OpenLegion vs LangGraph — グラフベースのワークフローと認証情報の分離を比較](/comparison/langgraph)
+- [OpenLegion vs LangGraph — グラフベースのワークフローと認証情報の分離を比較](/comparison/langgraph-vs-openlegion)
 - [OpenLegion vs CrewAI — ロールベースのマルチエージェントオーケストレーションとセキュリティ](/comparison/crewai)
 - [OpenLegion vs AutoGen — マルチエージェント会話フレームワークと分離モデル](/comparison/autogen)
 - [AIエージェント可観測性: 監視、トレーシング、監査ロギングを比較](/learn/ai-agent-observability)

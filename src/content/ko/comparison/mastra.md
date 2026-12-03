@@ -13,7 +13,7 @@ schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-security
@@ -91,7 +91,7 @@ OpenLegion의 자격 증명 볼트는 모델 바깥, 에이전트와 호출 대�
 
 OpenLegion Platform은 TypeScript SDK를 제공합니다. 도구 함수는 자체 서비스에서 실행되고 에이전트는 OpenLegion이 호스팅합니다. Mastra의 24,329 스타보다 작은 커뮤니티입니다.
 
-[AI 에이전트 플랫폼이 프레임워크를 넘어 제공하는 것](/learn/ai-agent-platform)도 다루고 있습니다. [OpenLegion vs LangGraph](/comparison/langgraph), [OpenLegion vs CrewAI](/comparison/crewai), [OpenLegion vs AutoGen](/comparison/autogen)도 확인하세요. [AI 에이전트 프레임워크 비교 2026](/learn/ai-agent-frameworks)에서 전체 그림을 확인할 수 있습니다.
+[AI 에이전트 플랫폼이 프레임워크를 넘어 제공하는 것](/learn/ai-agent-platform)도 다루고 있습니다. [OpenLegion vs LangGraph](/comparison/langgraph-vs-openlegion), [OpenLegion vs CrewAI](/comparison/crewai), [OpenLegion vs AutoGen](/comparison/autogen)도 확인하세요. [AI 에이전트 프레임워크 비교 2026](/learn/ai-agent-frameworks)에서 전체 그림을 확인할 수 있습니다.
 <!-- SCHEMA: FAQPage -->
 
 ## 자주 묻는 질문
@@ -122,4 +122,4 @@ Mastra는 24,329개의 GitHub 스타와 2024년 8월부터의 활발한 개발�
 
 ## 시작하기
 
-[OpenLegion App](/app) | [Platform 빠른 시작 가이드](https://platform.openlegion.ai/docs/quickstart) | [OpenLegion vs LangGraph — 보안 아키텍처와 CVE 이력 비교](/comparison/langgraph)
+[OpenLegion App](/app) | [Platform 빠른 시작 가이드](https://platform.openlegion.ai/docs/quickstart) | [OpenLegion vs LangGraph — 보안 아키텍처와 CVE 이력 비교](/comparison/langgraph-vs-openlegion)

@@ -17,7 +17,7 @@ last_updated: 2026-03
 schema_types:
  - FAQPage
 related:
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/autogen
  - /comparison/openclaw
  - /comparison/openfang
@@ -212,7 +212,7 @@ OpenLegion выбирает модели пресетом, так что кон�
 
 | Анкорный текст | Назначение |
 |---|---|
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs AutoGen | /comparison/autogen |
 | OpenLegion vs OpenClaw | /comparison/openclaw |
 | OpenLegion vs OpenFang | /comparison/openfang |

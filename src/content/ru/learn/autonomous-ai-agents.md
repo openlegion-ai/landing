@@ -7,11 +7,11 @@ last_updated: "2026-06-23"
 schema_types: ["FAQPage"]
 related:
   - /learn/what-is-an-ai-agent
-  - /learn/ai-agent-governance
+  - /learn/ai-agent-audit-log
   - /learn/ai-agent-security
   - /learn/human-in-the-loop-ai-agents
   - /learn/agentic-workflows
-  - /learn/managed-ai-agent-hosting
+  - /learn/managed-agents
 ---
 
 # Автономные ИИ-агенты: спектр автономии, шлюзы безопасности и производственные риски
@@ -141,7 +141,7 @@ RSP Anthropic (сентябрь 2023 г., обновлена в октябре 2
 
 L3 достижим, но требует дополнительной работы.
 
-Об управляющей структуре для политики автономных агентов в организации см. [управление ИИ-агентами](/learn/ai-agent-governance). О паттернах HITL, реализующих шлюзы одобрения L2 и L3, см. [ИИ-агенты с участием человека в процессе](/learn/human-in-the-loop-ai-agents).
+Об управляющей структуре для политики автономных агентов в организации см. [управление ИИ-агентами](/learn/ai-agent-audit-log). О паттернах HITL, реализующих шлюзы одобрения L2 и L3, см. [ИИ-агенты с участием человека в процессе](/learn/human-in-the-loop-ai-agents).
 
 ## Начать работу
 

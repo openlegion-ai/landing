@@ -24,8 +24,8 @@ related:
   - /learn/ai-agent-platform
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-security
-  - /learn/model-context-protocol
-  - /comparison/langgraph
+  - /learn/ai-agent-tool-use
+  - /comparison/langgraph-vs-openlegion
 ---
 
 # AI Agent Observability: สิ่งที่ต้องติดตามในโปรดักชัน
@@ -92,7 +92,7 @@ Datadog, Honeycomb, New Relic — เครื่องมือ APM แบบ�
 
 policy engine ของ OpenLegion อยู่ใน path การเรียกของการดำเนินการเอเจนต์ทุกตัวโดยการออกแบบ — vault ข้อมูลรับรอง, การตรวจสอบสิทธิ์, ตัวติดตามต้นทุน และใบเสร็จ ทั้งหมดเป็นส่วนหนึ่งของขั้นตอนเดียวกัน ไม่มีขั้นตอน instrumentation ข้อแลกเปลี่ยน: คุณนำแพลตฟอร์ม OpenLegion มาใช้ ไม่ใช่แค่ชั้น observability
 
-ดู[การเปรียบเทียบ AI agent framework](/learn/ai-agent-frameworks)สำหรับภูมิทัศน์เต็ม หรือ[หน้า vs LangGraph](/comparison/langgraph)สำหรับการเทียบเคียงด้าน observability โดยเฉพาะ
+ดู[การเปรียบเทียบ AI agent framework](/learn/ai-agent-frameworks)สำหรับภูมิทัศน์เต็ม หรือ[หน้า vs LangGraph](/comparison/langgraph-vs-openlegion)สำหรับการเทียบเคียงด้าน observability โดยเฉพาะ
 
 ## มุมมองของ OpenLegion
 

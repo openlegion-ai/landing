@@ -19,7 +19,7 @@ related:
   - /learn/ai-agent-security
   - /learn/ai-agent-platform
   - /learn/ai-agent-frameworks
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/autogen
 ---
 

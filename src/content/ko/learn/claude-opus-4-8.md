@@ -18,7 +18,7 @@ related:
   - /learn/ai-agent-frameworks
   - /learn/ai-agent-platform
   - /learn/ai-agent-orchestration
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/autogen
 ---
 
@@ -125,7 +125,7 @@ model_preset: smartest
 
 모든 OpenLegion 보안 제어가 Opus 4.8 호출에 자동으로 적용됩니다: 모델 외부에서 주입되는 볼트 보관 자격증명(어떤 키도 에이전트에 도달하지 않음), 에이전트별 크레딧 예산(폭주하는 Opus 4.8 루프는 예산이 소진되면 멈춤), 작업별 샌드박스 실행, 완전한 감사 로깅.
 
-자세한 비교를 위해 [그래프 기반 vs 플랫 플리트 아키텍처에서 Opus 4.8 배포 시 OpenLegion vs LangGraph](/comparison/langgraph)와 [공유 프로세스 vs 격리 컨테이너 멀티 에이전트 시스템에서의 Opus 4.8에 대한 OpenLegion vs AutoGen](/comparison/autogen)을 참조하세요.
+자세한 비교를 위해 [그래프 기반 vs 플랫 플리트 아키텍처에서 Opus 4.8 배포 시 OpenLegion vs LangGraph](/comparison/langgraph-vs-openlegion)와 [공유 프로세스 vs 격리 컨테이너 멀티 에이전트 시스템에서의 Opus 4.8에 대한 OpenLegion vs AutoGen](/comparison/autogen)을 참조하세요.
 
 ## OpenLegion에서 Claude Opus 4.8 시작하기
 

@@ -12,7 +12,7 @@ schema_types:
  - FAQPage
 related:
  - /comparison/google-adk
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/semantic-kernel
  - /comparison/openai-agents-sdk
 ---
@@ -153,6 +153,6 @@ Strands бесплатен (Apache 2.0). Применяются расходы A
 | Сравнение AI-агентных фреймворков | /learn/ai-agent-frameworks |
 | AI-безопасность агентов | /learn/ai-agent-security |
 | OpenLegion vs Google ADK | /comparison/google-adk |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | Документация | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

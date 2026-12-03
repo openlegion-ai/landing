@@ -15,7 +15,7 @@ last_updated: 2026-03
 schema_types:
  - FAQPage
 related:
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/crewai
  - /comparison/semantic-kernel
  - /comparison/openai-agents-sdk
@@ -208,7 +208,7 @@ AutoGen 的智能体类可映射到 OpenLegion 的智能体。LLM 提供商设�
 
 | 锚文本 | 目标 |
 |---|---|
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | OpenLegion vs Semantic Kernel | /comparison/semantic-kernel |
 | OpenLegion vs OpenClaw | /comparison/openclaw |

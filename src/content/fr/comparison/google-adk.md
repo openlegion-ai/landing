@@ -11,7 +11,7 @@ last_updated: 2026-12
 schema_types:
  - FAQPage
 related:
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/crewai
  - /comparison/aws-strands
  - /comparison/openai-agents-sdk
@@ -150,7 +150,7 @@ OpenLegion n'implémente pas A2A nativement mais atteint d'autres systèmes via 
 | Orchestration d'agents IA | /learn/ai-agent-orchestration |
 | Comparaison des frameworks d'agents IA | /learn/ai-agent-frameworks |
 | Sécurité des agents IA | /learn/ai-agent-security |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | Documentation | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

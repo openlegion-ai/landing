@@ -11,7 +11,7 @@ schema_types:
  - FAQPage
 related:
  - /comparison/autogen
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/aws-strands
  - /comparison/openai-agents-sdk
 ---
@@ -154,6 +154,6 @@ Filter ของ SK ให้การกำกับดูแลระดับ
 | AI agent frameworks comparison | /learn/ai-agent-frameworks |
 | AI agent security | /learn/ai-agent-security |
 | OpenLegion vs AutoGen | /comparison/autogen |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | Documentation | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

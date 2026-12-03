@@ -20,7 +20,7 @@ related:
   - /learn/agentic-workflows
   - /learn/multi-agent-systems
   - /learn/ai-agent-orchestration
-  - /learn/model-context-protocol
+  - /learn/ai-agent-tool-use
 ---
 
 # Agents Browser Use : Comment les agents IA naviguent et contrôlent le web

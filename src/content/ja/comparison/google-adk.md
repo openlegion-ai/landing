@@ -9,7 +9,7 @@ last_updated: 2026-12
 schema_types:
  - FAQPage
 related:
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/crewai
  - /comparison/aws-strands
  - /comparison/openai-agents-sdk
@@ -148,7 +148,7 @@ OpenLegionはA2Aをネイティブに実装しませんが、Webhookとチャネ
 | AIエージェントオーケストレーション | /learn/ai-agent-orchestration |
 | AIエージェントフレームワーク比較 | /learn/ai-agent-frameworks |
 | AIエージェントセキュリティ | /learn/ai-agent-security |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | ドキュメント | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

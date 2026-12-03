@@ -7,11 +7,11 @@ last_updated: "2026-06-23"
 schema_types: ["FAQPage"]
 related:
   - /learn/what-is-an-ai-agent
-  - /learn/ai-agent-governance
+  - /learn/ai-agent-audit-log
   - /learn/ai-agent-security
   - /learn/human-in-the-loop-ai-agents
   - /learn/agentic-workflows
-  - /learn/managed-ai-agent-hosting
+  - /learn/managed-agents
 ---
 
 # AI Agent อิสระ: สเปกตรัมความเป็นอิสระ ประตูความปลอดภัย และความเสี่ยงในการผลิต
@@ -141,7 +141,7 @@ RSP ของ Anthropic (กันยายน 2023 อัปเดตตุล�
 
 L3 บรรลุได้แต่ต้องใช้งานเพิ่มเติม
 
-สำหรับกรอบการกำกับดูแลที่ครอบคลุมนโยบาย Agent อิสระทั่วทั้งองค์กร ดู [การกำกับดูแล AI Agent](/learn/ai-agent-governance) สำหรับรูปแบบ HITL ที่ใช้ประตูการอนุมัติ L2 และ L3 ดู [AI Agent แบบ Human-in-the-Loop](/learn/human-in-the-loop-ai-agents)
+สำหรับกรอบการกำกับดูแลที่ครอบคลุมนโยบาย Agent อิสระทั่วทั้งองค์กร ดู [การกำกับดูแล AI Agent](/learn/ai-agent-audit-log) สำหรับรูปแบบ HITL ที่ใช้ประตูการอนุมัติ L2 และ L3 ดู [AI Agent แบบ Human-in-the-Loop](/learn/human-in-the-loop-ai-agents)
 
 ## เริ่มต้น
 

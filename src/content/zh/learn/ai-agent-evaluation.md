@@ -3,7 +3,7 @@ title: "AI智能体评估：基准测试、指标与测试"
 description: "AI智能体评估衡量智能体是否可靠地完成任务、安全使用工具并保持在成本预算内，涵盖基准测试、LLM-as-judge和追踪分析。"
 slug: /learn/ai-agent-evaluation
 primary_keyword: "ai agent evaluation"
-last_updated: "2026-06-04"
+last_updated: "2026-12"
 date_published: "2026-06"
 page_type: learn
 schema_types:
@@ -44,7 +44,7 @@ MMLU测试事实记忆。HumanEval测试孤立的函数级代码生成。两者�
 
 **OWASP LLM08:2025（过度代理）**将智能体行为测试不足识别为智能体系统中意外副作用的根本原因。
 
-**openai/evals（GitHub 18,604颗星，MIT兼容）**是最大的开源LLM评估注册表。它涵盖模型级评估，不涵盖智能体级轨迹评分。
+**openai/evals（GitHub 19,828颗星，MIT兼容）**是最大的开源LLM评估注册表。它涵盖模型级评估，不涵盖智能体级轨迹评分。
 
 **LLM-as-judge**（由MT-Bench 2023推广）当评判模型和受测模型共享相同基础权重时，会引入高达20%的正向偏差。使用不同模型系列作为评判以获得可信的评估结果。
 
@@ -62,21 +62,21 @@ MMLU测试事实记忆。HumanEval测试孤立的函数级代码生成。两者�
 
 ## AI智能体基准测试套件
 
-### openai/evals：模型级基线（18,604颗星）
+### openai/evals：模型级基线（19,828颗星）
 
-openai/evals（GitHub 18,604颗星，MIT兼容）是LLM评估的最大开放基准注册表。可用作模型质量基线，但不测试多步骤工具使用或智能体任务完成。
+openai/evals（GitHub 19,828颗星，MIT兼容）是LLM评估的最大开放基准注册表。可用作模型质量基线，但不测试多步骤工具使用或智能体任务完成。
 
-### trycua/cua：计算机使用智能体基准（17,633颗星）
+### trycua/cua：计算机使用智能体基准（33,998颗星）
 
-trycua/cua（GitHub 17,633颗星，MIT）为评估控制macOS、Linux和Windows桌面的计算机使用智能体提供沙盒环境。CUA基准是开源评估领域最具挑战性的基准之一。
+trycua/cua（GitHub 33,998颗星，MIT）为评估控制macOS、Linux和Windows桌面的计算机使用智能体提供沙盒环境。CUA基准是开源评估领域最具挑战性的基准之一。
 
-### microsoft/promptflow：LLM应用质量评估节点（11,142颗星）
+### microsoft/promptflow：LLM应用质量评估节点（11,280颗星）
 
-microsoft/promptflow（GitHub 11,142颗星，MIT）包含用于评分LLM应用输出的内置评估节点：基础性、相关性和流畅性。
+microsoft/promptflow（GitHub 11,280颗星，MIT）包含用于评分LLM应用输出的内置评估节点：基础性、相关性和流畅性。
 
-### IBM/AssetOpsBench：460+行业场景MCP评估（1,704颗星）
+### IBM/AssetOpsBench：460+行业场景MCP评估（2,558颗星）
 
-IBM/AssetOpsBench（GitHub 1,704颗星，Apache-2.0）为在Model Context Protocol上运行的智能体提供460多个行业场景评估案例。
+IBM/AssetOpsBench（GitHub 2,558颗星，Apache-2.0）为在Model Context Protocol上运行的智能体提供460多个行业场景评估案例。
 
 ## 评估方法
 
@@ -118,11 +118,11 @@ LLM-as-judge使用语言模型根据评分标准对智能体输出进行评分�
 |---|---|---|---|---|
 | **评估范围** | 单轮LLM | 计算机使用桌面 | LLM应用质量 | 多角色MCP智能体 |
 | **评分方法** | 精确匹配、LLM评判 | 环境执行 | LLM评判节点 | 程序化+LLM评判 |
-| **智能体轨迹支持** | 否 | 是（完整桌面会话） | 部分（流程级别） | 是（4角色工作流） |
+| **智能体轨迹支持** | 否 | 是（完整桌面会话） | 部分（流程级别） | 是（5智能体工作流） |
 | **安全测试** | 否 | 否 | 否 | 部分 |
 | **CI集成** | 通过CLI | 通过SDK | PromptFlow原生 | 手动 |
 | **许可证** | MIT兼容 | MIT | MIT | Apache-2.0 |
-| **GitHub星数** | 18,604 | 17,633 | 11,142 | 1,704 |
+| **GitHub星数** | 19,828 | 33,998 | 11,280 | 2,558 |
 
 <!-- SCHEMA: FAQPage -->
 ## 常见问题
@@ -133,7 +133,7 @@ AI智能体评估衡量智能体是否正确完成多步骤任务、使用正确
 
 ### 用什么基准测试来评估AI智能体？
 
-常见框架包括openai/evals（GitHub 18,604颗星，模型级别）、trycua/cua（GitHub 17,633颗星，MIT，计算机使用桌面任务）、microsoft/promptflow评估节点（GitHub 11,142颗星，MIT，LLM应用质量）和IBM/AssetOpsBench（GitHub 1,704颗星，Apache-2.0，460+行业MCP场景）。
+常见框架包括openai/evals（GitHub 19,828颗星，模型级别）、trycua/cua（GitHub 33,998颗星，MIT，计算机使用桌面任务）、microsoft/promptflow评估节点（GitHub 11,280颗星，MIT，LLM应用质量）和IBM/AssetOpsBench（GitHub 2,558颗星，Apache-2.0，460+行业MCP场景）。
 
 ### 什么是LLM-as-judge评估，有什么风险？
 
@@ -153,10 +153,10 @@ Pass@k测量k次独立智能体运行中至少一次正确完成任务的概率�
 
 ### OpenLegion如何支持智能体评估？
 
-OpenLegion把每一次工具调用都记录成回执，这些结构化追踪可对评估框架重放。凭据保险库确保评估运行使用隔离的凭据。按排程唤醒的评估智能体可以定期运行回归套件。
+OpenLegion Platform为评估框架提供的是原始素材，而不是评分器。每个动作都会记录所请求的工具、工具输入、策略决定和结果，`run.completed`等签名webhook会在运行结束时通知您的服务器。测试模式与正式模式相互隔离，因此评估运行可以使用测试工作区和测试密钥，而不必使用客户的。单次运行的积分预算会以`run_budget_exhausted`终止超支的运行，从而把每任务成本上限变成一项可能失败的测试。
 
 ## 在安全的平台上评估您的智能体
 
 可靠的智能体需要测试完整执行轨迹的评估基础设施。累积错误问题是真实存在的：步骤可靠性率90%意味着五步智能体在41%的运行中失败。
 
-[开始在OpenLegion上构建经过评估的智能体](https://openlegion.ai)
+[阅读OpenLegion Platform快速入门指南 →](https://platform.openlegion.ai/docs/quickstart)

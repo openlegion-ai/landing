@@ -13,7 +13,7 @@ secondary_keywords:
  - production ai agent framework
  - ai agent framework security
 date_published: 2026-03
-last_updated: 2026-03
+last_updated: "2026-12"
 schema_types:
  - FAQPage
 related:
@@ -29,7 +29,7 @@ Choisir le meilleur framework d'agents IA dépend de ce que vous avez réellemen
 
 Cette comparaison évalue six **frameworks d'agents IA** majeurs sur les dimensions qui comptent en production : isolation, gestion des identifiants, support multi-agent, contrôles de coûts et modèle d'hébergement. Nous incluons à la fois des frameworks (vous construisez l'infrastructure) et des plateformes (l'infrastructure est managée pour vous), car la frontière entre eux est de plus en plus floue.
 
-Toutes les affirmations sur les concurrents ci-dessous sont basées sur la documentation publique et les dépôts GitHub au moment de la rédaction.
+Toutes les affirmations sur les concurrents ci-dessous sont basées sur la documentation publique et les dépôts GitHub. Le nombre d'étoiles, les chiffres de téléchargement et le statut des versions ont été revérifiés le 4 décembre 2026.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -38,51 +38,51 @@ Toutes les affirmations sur les concurrents ci-dessous sont basées sur la docum
 
 ## En bref
 
-- **Six frameworks comparés** : OpenLegion, OpenClaw, LangGraph, CrewAI, AutoGen, Semantic Kernel
-- **Différenciateur clé** : la sécurité. Aucun framework majeur ne fournit d'isolation d'identifiants intégrée, d'exécution des tâches en bac à sable et d'application des budgets par agent. OpenLegion le fait.
-- **LangGraph** a la plus haute adoption (~6M de téléchargements mensuels PyPI) et le contrôle programmatique le plus flexible
+- **Six options comparées** : OpenLegion, OpenClaw, LangGraph, CrewAI, AutoGen, Semantic Kernel
+- **OpenLegion** n'est pas un framework que vous hébergez. Sa Platform est un harnais d'agents hébergé pour les produits SaaS : un espace de travail par client, des plafonds de crédits, des approbations sur les outils à risque, des appels signés vers votre propre code et un reçu pour chaque action
+- **LangGraph** a la plus haute adoption (~62M de téléchargements PyPI le mois dernier) et le contrôle programmatique le plus flexible
 - **CrewAI** est le plus facile à apprendre avec sa conception d'agents basée sur les rôles
-- **OpenClaw** a la plus grande communauté (~67K étoiles GitHub) mais des préoccupations de sécurité documentées
-- **AutoGen** est en transition vers le Microsoft Agent Framework — évaluez attentivement avant d'adopter
+- **OpenClaw** a la plus grande communauté (~396K étoiles GitHub), mais c'est un assistant personnel auto-hébergé, pas une bibliothèque, et ses outils s'exécutent sur l'hôte tant que vous n'activez pas le sandboxing
+- **AutoGen** : son dépôt est archivé ; le successeur proposé par Microsoft est le Microsoft Agent Framework
 - **Semantic Kernel** est le choix le plus solide pour les environnements .NET/Azure d'entreprise
 
 ## Tableau de comparaison des frameworks d'agents IA
 
 | | OpenLegion | OpenClaw | LangGraph | CrewAI | AutoGen | Semantic Kernel |
 |---|---|---|---|---|---|---|
-| **Type** | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | OS d'agents (open source) | Framework + Plateforme | Framework + Plateforme | Framework | SDK entreprise |
-| **Hébergement** | Application web hébergée — rien à installer | Auto-hébergé ou cloud | Auto-hébergé ou LangSmith | Auto-hébergé ou CrewAI AMP | Auto-hébergé | Auto-hébergé (intégré Azure) |
-| **Isolation d'agent** | Exécution en bac à sable pour chaque tâche (toujours active) | Conteneur Docker (optionnel, requiert socket Docker) | Aucune intégrée | Docker pour CodeInterpreter uniquement | Docker pour exécution de code | Aucune (SDK embarqué) |
-| **Gestion des identifiants** | Coffre-fort d'identifiants — injection hors du modèle | Registre de secrets avec masquage | Variables d'environnement | Variables d'environnement | Variables d'environnement | Intégration Azure Key Vault |
-| **Support multi-agent** | Coordination par objectifs et tâches (objectifs → tâches → agents) avec délégation et réveils sur événement | Mono-agent principal (SDK supporte le multi) | StateGraph avec arêtes conditionnelles, swarm | Crews (autonomes) + Flows (event-driven) | Chat de groupe (RoundRobin, Selector, Swarm, GraphFlow) | ChatCompletionAgent, chat de groupe, agent-as-plugin |
-| **Contrôles budget / coûts** | Budget en crédits par agent avec coupure stricte | Aucun | Aucun | Aucun | Aucun | Aucun |
-| **Langage principal** | Aucun — les agents se configurent dans l'application web | Python | Python, JavaScript | Python | Python, .NET | .NET, Python, Java |
-| **Support LLM** | Préréglages Smartest, Smart et Normal | 100+ via LiteLLM | Tout via LangChain | Tout via LiteLLM | Tout via config | Azure OpenAI + autres |
-| **Étoiles GitHub** | ~40 | ~67 300 | ~25 200 | ~33 400 | ~54 400 | ~26 900 |
-| **Licence** | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | MIT (cœur) | MIT | MIT (cœur) | MIT | MIT |
-| **Idéal pour** | Production avec exigences axées sécurité | Développement logiciel piloté par IA | Workflows stateful complexes | Prototypage rapide, équipes par rôle | Recherche, écosystème Microsoft | Entreprise .NET, environnements Azure |
+| **Type** | Harnais d'agents hébergé (Platform), pas un framework | Assistant IA personnel (open source) | Framework + Plateforme | Framework + Plateforme | Framework | SDK entreprise |
+| **Hébergement** | Hébergé par OpenLegion ; vos outils s'exécutent dans votre propre application | Auto-hébergé sur votre propre ordinateur ; aucun service hébergé | Auto-hébergé ou LangSmith | Auto-hébergé ou CrewAI AMP | Auto-hébergé | Auto-hébergé (intégré Azure) |
+| **Isolation d'agent** | Un espace de travail par client ; le code s'exécute dans un bac à sable temporaire | Désactivée par défaut ; bac à sable Docker, Podman ou SSH optionnel pour les outils | Aucune dans la bibliothèque ; Managed Deep Agents (bêta) isole chaque exécution dans un bac à sable | Docker pour CodeInterpreter uniquement | Docker pour exécution de code | Aucune (SDK embarqué) |
+| **Gestion des identifiants** | La clé API reste sur votre serveur ; vos secrets restent dans vos outils ; la Platform stocke les jetons des comptes qu'un client connecte | Stockés sur votre propre matériel | Variables d'environnement | Variables d'environnement | Variables d'environnement | Intégration Azure Key Vault |
+| **Support multi-agent** | Agents persistants dans l'espace de travail de chaque client, définis par des templates versionnés | Plusieurs agents isolés par Gateway, routés par canal ; sous-agents | StateGraph avec arêtes conditionnelles, swarm | Crews (autonomes) + Flows (event-driven) | Chat de groupe (RoundRobin, Selector, Swarm, GraphFlow) | ChatCompletionAgent, chat de groupe, agent-as-plugin |
+| **Contrôles budget / coûts** | Budget en crédits par exécution, plus plafonds quotidiens ou par période pour chaque espace de travail | Aucun documenté | Aucun dans la bibliothèque ; LangSmith a des plafonds de traces et de dépenses Chat au niveau de l'organisation | Aucun | Aucun | Aucun |
+| **Langage principal** | SDK TypeScript et CLI, ou l'API REST | TypeScript (Node.js) | Python, JavaScript | Python | Python, .NET | .NET, Python, Java |
+| **Support LLM** | Modèles hébergés ; la clé de modèle propre à un client peut être activée | Fournisseurs hébergés et locaux, interchangeables sous forme de plugins | Tout via LangChain | Tout via LiteLLM | Tout via config | Azure OpenAI + autres |
+| **Étoiles GitHub** | ~130 (moteur précédent) | ~395 600 | ~45 800 | ~61 500 | ~62 000 (archivé) | ~28 800 |
+| **Licence** | Moteur V1 archivé (PolyForm Perimeter 1.0.1) | MIT | MIT | MIT (cœur) | MIT | MIT |
+| **Idéal pour** | Agents intégrés à un produit SaaS, séparés par client | Un assistant personnel dans vos propres messageries | Workflows stateful complexes | Prototypage rapide, équipes par rôle | Projets existants ; les nouveaux projets devraient utiliser le Microsoft Agent Framework | Entreprise .NET, environnements Azure |
 
 ## Quand choisir chaque framework
 
 ### Quand choisir OpenLegion
 
-Choisissez OpenLegion lorsque votre préoccupation principale est la sécurité et la gouvernance de production. OpenLegion est le bon choix si vous avez besoin d'agents qui ne voient jamais les clés API brutes (les identifiants vivent dans un coffre-fort et sont injectés hors du modèle), d'une exécution en bac à sable pour chaque tâche, d'application des budgets par agent avec coupures strictes, ou d'une coordination par objectifs et tâches (objectifs → tâches → agents) auditable avant exécution.
+Choisissez l'OpenLegion Platform lorsque vous ajoutez un agent à un produit SaaS et que chacun de vos clients a besoin de ses propres agents, données et limites. Votre serveur appelle `workspaces.create` une fois par client, avec votre propre identifiant client comme `external_ref`. Vos fonctions restent dans votre application : l'agent les appelle par des requêtes signées qui portent cet identifiant client. Un outil qui envoie ou modifie quelque chose peut être déclaré avec `requiresApproval: true`, de sorte que l'appel attend qu'une personne l'approuve. Chaque action enregistre l'entrée demandée, la décision de politique et le résultat.
 
-OpenLegion est un projet plus jeune avec une communauté plus petite que les alternatives. Si vous avez besoin d'un écosystème massif d'intégrations contribuées par la communauté, ou si vous construisez un prototype rapide où la sécurité n'est pas prioritaire, d'autres frameworks peuvent être plus rapides à démarrer.
+OpenLegion n'est pas un framework que vous installez et hébergez. Le système précédent était un framework Python auto-hébergé ; son dépôt reste public en tant qu'archive. La Platform actuelle est un service hébergé avec un SDK TypeScript (`@openlegion/platform`), une CLI (`openlegion`) et une API REST. Elle est aussi plus jeune et sa communauté est bien plus petite que celle des projets ci-dessous. Si vous voulez maîtriser l'ensemble du runtime, travailler en Python ou vous appuyer sur un vaste écosystème d'intégrations communautaires, un framework comme LangGraph ou CrewAI conviendra mieux.
 
-Les modèles sont choisis par préréglage — Smartest, Smart ou Normal — par agent ou par espace de travail.
+Le comportement de l'agent vient d'un template versionné : instructions, outils, politiques et limites. Un espace de travail qui suit le template reçoit chaque version promue, et promouvoir une version antérieure revient à celle-ci. Si vous ne construisez pas de produit et voulez des agents qui travaillent pour vous, l'[OpenLegion App](/app) est l'assistant hébergé pour une personne ; l'accès se fait sur invitation, et vous pouvez en faire la demande.
 
 ### Quand choisir OpenClaw
 
-Choisissez OpenClaw lorsque vous avez besoin d'un puissant agent de développement piloté par IA avec une large communauté active. OpenClaw excelle au développement logiciel autonome — écriture de code, exécution de tests, interaction avec des dépôts GitHub. Avec ~67 300 étoiles et 467 contributeurs, il a la plus grande communauté de tout projet open-source d'agents IA. Son SDK V1 fournit des composants composables pour construire des agents personnalisés.
+Choisissez OpenClaw lorsque vous voulez un assistant IA personnel qui tourne sur votre propre ordinateur et répond dans les messageries que vous utilisez déjà : WhatsApp, Telegram, Slack, Discord, iMessage et plus de 20 autres. Il a la plus grande communauté des projets comparés ici (~395 600 étoiles GitHub au 4 décembre 2026). Les modèles sont des plugins interchangeables, et l'état, la mémoire et les identifiants restent sur votre matériel. Une seule Gateway peut faire tourner plusieurs agents isolés, chaque compte de messagerie étant routé vers l'un d'eux. OpenClaw est sous licence MIT, piloté par l'OpenClaw Foundation, et n'a ni offre payante ni service hébergé ([README](https://github.com/openclaw/openclaw), [documentation multi-agent](https://docs.openclaw.ai/concepts/multi-agent), consultés le 4 décembre 2026).
 
-Soyez conscient des considérations de sécurité documentées. Selon la documentation publique, le déploiement local par défaut nécessite de monter le socket Docker (`-v /var/run/docker.sock`), ce qui accorde au conteneur un large accès hôte. L'analyseur de sécurité intégré a eu des problèmes signalés d'activation cohérente sur les appels d'outils. Pour une comparaison détaillée, consultez [OpenLegion vs OpenClaw](/comparison/openclaw).
+Lisez ses recommandations de sécurité avant d'y connecter d'autres personnes. Le sandboxing est désactivé par défaut, et les outils de la session principale s'exécutent sur l'hôte tant que vous n'avez pas configuré un backend de bac à sable comme Docker ([guide du sandboxing](https://docs.openclaw.ai/gateway/sandboxing)). OpenClaw est un assistant que vous faites tourner vous-même, pas une bibliothèque pour intégrer des agents à votre propre produit. Pour une comparaison détaillée, consultez [OpenLegion vs OpenClaw](/comparison/openclaw).
 
 ### Quand choisir LangGraph
 
-Choisissez LangGraph lorsque vous avez besoin d'un contrôle programmatique maximal sur des workflows d'agents stateful et complexes. Le modèle StateGraph de LangGraph — où les nœuds sont des fonctions Python et les arêtes des transitions — vous donne un contrôle précis sur le flux d'exécution, la gestion d'état et la récupération d'erreurs. Son API `interrupt()` avec débogage par voyage temporel est la mise en œuvre humain-dans-la-boucle la plus sophistiquée disponible. Avec ~6M de téléchargements mensuels, il a la plus haute adoption de tout framework d'IA agentique.
+Choisissez LangGraph lorsque vous avez besoin d'un contrôle programmatique maximal sur des workflows d'agents stateful et complexes. Le modèle StateGraph de LangGraph — où les nœuds sont des fonctions Python et les arêtes des transitions — vous donne un contrôle précis sur le flux d'exécution, la gestion d'état et la récupération d'erreurs. Son API `interrupt()` avec débogage par voyage temporel est la mise en œuvre humain-dans-la-boucle la plus sophistiquée disponible. Avec ~62M de téléchargements PyPI sur le mois précédant le 4 décembre 2026 ([pypistats](https://pypistats.org/packages/langgraph)), il a la plus haute adoption de tout framework d'IA agentique.
 
-Le compromis : LangGraph a une courbe d'apprentissage abrupte. Son couplage étroit avec l'écosystème LangChain ajoute de la complexité de dépendances. Les déploiements en production bénéficient de LangSmith (payant), ce qui signifie un coût d'infrastructure au-delà des jetons LLM. Et il ne fournit pas d'[isolation d'agent ou de gestion des identifiants](/learn/ai-agent-security) intégrée — vous construisez cette couche vous-même.
+Le compromis : LangGraph a une courbe d'apprentissage abrupte. Son couplage étroit avec l'écosystème LangChain ajoute de la complexité de dépendances. Les déploiements en production bénéficient de LangSmith (payant), ce qui signifie un coût d'infrastructure au-delà des jetons LLM. La bibliothèque elle-même ne fournit pas d'[isolation d'agent ni de gestion des identifiants](/learn/ai-agent-security). LangSmith couvre désormais une partie de cette couche : Managed Deep Agents, en bêta publique, donne à chaque exécution son propre bac à sable, et des politiques d'outils peuvent bloquer un appel ou exiger une approbation. Ses nouveaux contrôles de dépenses s'appliquent à toute l'organisation (une limite mensuelle de traces par défaut et un plafond de dépenses LangSmith Chat), et non par exécution ou par client ([changelog LangSmith](https://docs.langchain.com/langsmith/changelog), consulté le 3 décembre 2026).
 
 ### Quand choisir CrewAI
 
@@ -92,7 +92,7 @@ Limitations : les agents CrewAI dans un seul Crew partagent le même processus P
 
 ### Quand choisir AutoGen
 
-Choisissez AutoGen avec prudence. Microsoft a annoncé qu'AutoGen fusionne avec Semantic Kernel dans le Microsoft Agent Framework unifié (GA visé au T1 2026). AutoGen est maintenant en mode maintenance — corrections de bugs uniquement, pas de nouvelles fonctionnalités. La réécriture v0.4 a introduit une solide architecture async/event-driven, et ses patrons multi-agents basés sur la conversation restent bien adaptés à la recherche et à l'expérimentation.
+Choisissez AutoGen avec prudence. Microsoft a regroupé AutoGen et le travail de Semantic Kernel sur les agents dans le Microsoft Agent Framework, qui publie désormais des versions stables (1.26.0 sur [PyPI](https://pypi.org/project/agent-framework/), 12 novembre 2026). Le [dépôt AutoGen](https://github.com/microsoft/autogen) est archivé (vérifié le 4 décembre 2026). La réécriture v0.4 a introduit une solide architecture async/event-driven, et ses patrons multi-agents basés sur la conversation restent bien adaptés à la recherche et à l'expérimentation.
 
 Si vous démarrez un nouveau projet dans l'écosystème Microsoft, évaluez directement le Microsoft Agent Framework plutôt que de construire sur AutoGen.
 
@@ -100,7 +100,7 @@ Si vous démarrez un nouveau projet dans l'écosystème Microsoft, évaluez dire
 
 Choisissez Semantic Kernel lorsque vous construisez dans l'écosystème .NET et Azure. C'est le seul framework majeur avec un support de première classe pour C#, une intégration profonde Azure (Key Vault, Managed Identity, Entra ID) et un soutien direct de l'équipe produit Microsoft qui construit Copilot. Les fonctionnalités Agent Framework sont passées en GA en avril 2025.
 
-Le compromis : Semantic Kernel est un SDK, pas une plateforme autonome. Il est conçu pour être embarqué dans votre application, pas pour gérer des flottes d'agents indépendamment. L'orchestration multi-agent est plus limitée que les frameworks dédiés comme LangGraph ou OpenLegion.
+Le compromis : Semantic Kernel est un SDK, pas une plateforme autonome. Il est conçu pour être embarqué dans votre application, pas pour faire tourner des agents comme un service autonome. L'orchestration multi-agent est plus limitée que dans les frameworks dédiés comme LangGraph ou CrewAI.
 
 ## Plateformes d'agents IA open source vs managées
 
@@ -108,35 +108,35 @@ La distinction entre un framework et une plateforme est de plus en plus importan
 
 **Frameworks** (cœur LangGraph, CrewAI open source, AutoGen) vous donnent la logique d'agent — patrons d'orchestration, intégrations d'outils, gestion de mémoire. Vous fournissez l'infrastructure : conteneurs, gestion d'identifiants, suivi des coûts, observabilité. Cela donne une flexibilité maximale mais nécessite un investissement DevOps significatif.
 
-**Plateformes** (OpenLegion, LangSmith, CrewAI AMP, OpenClaw Cloud) ajoutent une infrastructure opérationnelle par-dessus la logique d'agent. La question est de savoir ce qui est inclus et ce qui coûte un supplément.
+**Plateformes** (OpenLegion Platform, LangSmith, CrewAI AMP) ajoutent une infrastructure opérationnelle par-dessus la logique d'agent. La question est de savoir ce qui est inclus et ce qui coûte un supplément.
 
 | Préoccupation opérationnelle | Frameworks (DIY) | OpenLegion | LangSmith | CrewAI AMP |
 |---|---|---|---|---|
-| Isolation par conteneur | Vous construisez | Exécutions en bac à sable intégrées | Non inclus | CodeInterpreter uniquement |
-| Coffre-fort d'identifiants | Vous construisez | Intégré (coffre-fort d'identifiants) | Non inclus | Palier entreprise |
-| Application des budgets | Vous construisez | Intégré (par agent) | Non inclus | Non inclus |
-| Observabilité | Vous intégrez | Tableau de bord intégré | Intégré (traçage, évaluation) | Intégré (entreprise) |
-| Déploiement multi-canal | Vous construisez | Intégré (4 canaux + webhooks) | Non inclus | Non inclus |
-| Tarification | Gratuit (+ coûts infra) | L’accès à [OpenLegion App](/app) se fait sur invitation. OpenLegion communique les tarifs de la [Platform](/pricing) aux partenaires intéressés. | Gratuit–39 $/siège/mois + usage | Gratuit–25 $/mois + entreprise |
+| Isolation par conteneur | Vous construisez | Bac à sable temporaire pour l'exécution de code | Bac à sable par exécution (Managed Deep Agents, bêta) | CodeInterpreter uniquement |
+| Coffre-fort d'identifiants | Vous construisez | Stocke les jetons des comptes qu'un client connecte ; vos propres secrets restent dans votre application | Non inclus | Palier entreprise |
+| Application des budgets | Vous construisez | Budget par exécution, plafonds quotidiens ou par période pour chaque espace de travail | Plafonds de traces et de dépenses Chat au niveau de l'organisation | Non inclus |
+| Observabilité | Vous intégrez | Reçus d'action, webhooks signés et journal d'événements | Intégré (traçage, évaluation) | Intégré (entreprise) |
+| Déploiement multi-canal | Vous construisez | Chat dans votre propre application via des composants React | Non inclus | Non inclus |
+| Tarification | Gratuit (+ coûts infra) | Non publiée ; les tarifs de la [Platform](/pricing) sont communiqués directement aux partenaires | Gratuit–39 $/siège/mois + usage | Gratuit–25 $/mois + entreprise |
 
-Pour les équipes évaluant les meilleurs frameworks d'agents IA, la réponse honnête est : si la sécurité et la gouvernance sont vos priorités, OpenLegion est conçu pour cela. Si la maturité de l'écosystème et la taille de la communauté importent le plus, LangGraph et CrewAI ont des avantages significatifs. Si vous êtes dans l'écosystème Microsoft, Semantic Kernel (ou le nouveau Microsoft Agent Framework) est le choix naturel.
+Pour les équipes évaluant les meilleurs frameworks d'agents IA, la réponse honnête est : si vous intégrez des agents à un produit SaaS et devez garder séparés les exécutions, les approbations et les dépenses de chaque client, c'est précisément le rôle de l'OpenLegion Platform, sous forme de service hébergé plutôt que de bibliothèque. Si vous voulez un framework que vous hébergez vous-même et que la maturité de l'écosystème compte le plus, LangGraph et CrewAI ont des avantages significatifs. Si vous êtes dans l'écosystème Microsoft, Semantic Kernel ou le Microsoft Agent Framework est le choix naturel.
 
 ## Frameworks émergents à surveiller
 
 Le paysage des frameworks d'agents IA évolue rapidement. Plusieurs nouveaux entrants gagnent du terrain :
 
-**OpenAI Agents SDK** (~19K étoiles) offre l'expérience développeur la plus simple avec seulement trois primitives — Agents, Handoffs et Guardrails. Idéal pour les équipes engagées dans l'écosystème OpenAI.
+**OpenAI Agents SDK** (~31K étoiles sur le dépôt Python) offre l'expérience développeur la plus simple, bâtie sur trois primitives — Agents, Handoffs et Guardrails — et sur des approbations qui peuvent désormais être reprises ([releases](https://github.com/openai/openai-agents-python/releases)). OpenAI a fermé son Agent Builder visuel le 30 novembre 2026 et oriente ses utilisateurs vers l'Agents SDK ou ChatGPT Workspace Agents ([annonce](https://developers.openai.com/api/docs/guides/agent-builder)). Idéal pour les équipes engagées dans l'écosystème OpenAI.
 
-**Google Agent Development Kit (ADK)** (~17 800 étoiles) fournit un support multi-langage code-first avec intégration native Google Cloud et le protocole Agent-to-Agent (A2A) pour la communication inter-frameworks.
+**Google Agent Development Kit (ADK)** (~22 500 étoiles) fournit un support multi-langage code-first avec intégration native Google Cloud et le protocole Agent-to-Agent (A2A) pour la communication inter-frameworks. Le runtime managé de Google pour l'ADK, Agent Runtime (anciennement Agent Engine), est en GA sur la Gemini Enterprise Agent Platform ([notes de version](https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes)).
 
-**Microsoft Agent Framework** fusionne AutoGen + Semantic Kernel dans un framework open-source unifié avec support des protocoles MCP et A2A. GA attendue au T1 2026.
+**Microsoft Agent Framework** fusionne AutoGen + Semantic Kernel dans un framework open-source unifié avec support des protocoles MCP et A2A. Il a dépassé le stade des release candidates : la version 1.26.0 est parue sur PyPI le 12 novembre 2026.
 
 **Pydantic AI** apporte des patrons de développement de style FastAPI typés à la construction d'agents, attirant les équipes qui priorisent la qualité de code et la validation.
 
 ## CTA
 
-**Besoin d'une sécurité de niveau production pour votre équipe d'agents ?**
-[Guide de démarrage de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Documentation du moteur V1 (archivée)](https://docs.openlegion.ai)
+**Vous ajoutez des agents à un produit SaaS ?**
+[Guide de démarrage de la Platform](https://platform.openlegion.ai/docs/quickstart) | [Comment la Platform exécute un agent](https://docs.openlegion.ai/platform/how-it-works)
 
 ---
 
@@ -146,7 +146,7 @@ Le paysage des frameworks d'agents IA évolue rapidement. Plusieurs nouveaux ent
 
 ### Quels sont les meilleurs frameworks d'agents IA ?
 
-Les meilleurs frameworks d'agents IA en 2026, basés sur l'adoption et les capacités, sont : LangGraph (la plus haute adoption à ~6M de téléchargements mensuels, idéal pour les workflows stateful complexes), CrewAI (la courbe d'apprentissage la plus facile, conception d'agents par rôles), OpenClaw (la plus grande communauté, développement piloté par IA), AutoGen/Microsoft Agent Framework (écosystème Microsoft), Semantic Kernel (.NET entreprise) et OpenLegion (axé sécurité avec isolation intégrée, coffre-fort d'identifiants et contrôles de coûts).
+Les meilleurs frameworks d'agents IA en 2026, basés sur l'adoption et les capacités, sont : LangGraph (la plus haute adoption à ~62M de téléchargements mensuels, idéal pour les workflows stateful complexes), CrewAI (la courbe d'apprentissage la plus facile, conception d'agents par rôles), le Microsoft Agent Framework, qui succède à AutoGen (écosystème Microsoft), et Semantic Kernel (.NET entreprise). Deux voisins leur sont souvent comparés mais ne sont pas des bibliothèques : OpenClaw (la plus grande communauté, un assistant personnel que vous hébergez vous-même) et l'OpenLegion Platform (un harnais d'agents hébergé pour les produits SaaS qui ont besoin d'un espace de travail, de plafonds de dépenses et d'approbations par client).
 
 ### Comparaison des frameworks d'agents IA : en quoi diffèrent-ils ?
 
@@ -154,15 +154,15 @@ Les frameworks d'agents IA diffèrent sur cinq dimensions clés : modèle d'orch
 
 ### Quel est le meilleur framework d'agents IA pour la production ?
 
-Le meilleur framework d'agents IA pour la production dépend de vos contraintes. Pour les exigences axées sécurité (isolation des identifiants, sandboxing obligatoire, application des budgets), OpenLegion est conçu pour cela. Pour les workflows stateful complexes avec une flexibilité maximale, LangGraph avec LangSmith fournit l'observabilité la plus solide. Pour l'écosystème Microsoft/.NET, Semantic Kernel offre une intégration native Azure. Aucun framework unique n'est « meilleur » sur toutes les dimensions.
+Le meilleur framework d'agents IA pour la production dépend de vos contraintes. Si l'agent tourne dans votre produit SaaS pour de nombreux clients et que vous avez besoin de plafonds de dépenses par client, d'approbations sur les outils à risque et d'un enregistrement de chaque action, l'OpenLegion Platform les fournit en tant que service hébergé. Pour les workflows stateful complexes avec une flexibilité maximale, LangGraph avec LangSmith fournit l'observabilité la plus solide. Pour l'écosystème Microsoft/.NET, Semantic Kernel offre une intégration native Azure. Aucun framework unique n'est « meilleur » sur toutes les dimensions.
 
 ### Open source vs plateformes d'agents IA managées : quelle est la différence ?
 
-Les frameworks d'agents IA open-source (cœur LangGraph, CrewAI open source, AutoGen) fournissent la logique d'agent — vous construisez l'infrastructure. Les [plateformes d'agents IA](/learn/ai-agent-platform) managées ajoutent des couches opérationnelles : provisionnement de conteneurs, coffre-fort d'identifiants, suivi des coûts, observabilité. Le moteur V1 est archivé et son code reste disponible sous licence PolyForm Perimeter License 1.0.1. OpenLegion héberge l’App et la Platform actuelles.
+Les frameworks d'agents IA open-source (cœur LangGraph, CrewAI open source, AutoGen) fournissent la logique d'agent — vous construisez l'infrastructure. Les [plateformes d'agents IA](/learn/ai-agent-platform) managées ajoutent des couches opérationnelles : provisionnement de conteneurs, coffre-fort d'identifiants, suivi des coûts, observabilité. Le moteur OpenLegion précédent, un framework Python auto-hébergé, reste public en tant qu'archive sous licence PolyForm Perimeter License 1.0.1. L'App et la Platform actuelles sont des services hébergés, sans option auto-hébergée.
 
 ### Où se situe OpenLegion vs OpenClaw/LangGraph/CrewAI/AutoGen ?
 
-OpenLegion occupe une niche spécifique : la [plateforme d'agents IA](/learn/ai-agent-platform) axée sécurité. Selon la documentation publique, c'est le seul framework qui fournit des identifiants conservés en coffre-fort, une exécution en bac à sable pour chaque tâche et une application native des budgets par agent. OpenClaw a la plus grande communauté et les capacités de codage IA les plus solides. LangGraph a la plus haute adoption et l'orchestration la plus flexible. CrewAI a la courbe d'apprentissage la plus douce. AutoGen est en transition vers le Microsoft Agent Framework.
+OpenLegion n'est plus un framework. Sa Platform est une [plateforme d'agents IA](/learn/ai-agent-platform) hébergée que votre backend SaaS appelle : elle exécute l'agent, conserve dans un espace de travail les agents, conversations et limites de chaque client, appelle vos propres outils par des requêtes signées et retient les appels à risque pour approbation. LangGraph, CrewAI et AutoGen sont des bibliothèques que vous exécutez sur votre propre infrastructure, et OpenClaw est un assistant personnel que vous hébergez vous-même. Avec un framework, vous construisez la couche par client ; avec OpenLegion, vous écrivez les outils et le template, et la Platform exécute l'agent.
 
 ### Comment choisir entre les frameworks d'agents IA ?
 
@@ -170,11 +170,11 @@ Commencez par trois questions : (1) Quelle est votre exigence de sécurité ? Si
 
 ### Les frameworks d'IA agentique sont-ils prêts pour la production en 2026 ?
 
-La plupart des frameworks sont aptes à la production avec un travail d'ingénierie supplémentaire significatif. LangGraph est utilisé en production dans des entreprises comme Klarna, Elastic et LinkedIn — mais avec isolation personnalisée et gestion des identifiants construites par-dessus. CrewAI Enterprise offre la conformité SOC 2 via sa plateforme payante. OpenClaw a une offre commerciale cloud. OpenLegion inclut l'infrastructure de production (isolation, coffre-fort, contrôles de coûts) dans le cœur. La réponse honnête : le framework est prêt ; la question est de savoir combien d'infrastructure de production vous êtes prêt à construire vous-même.
+La plupart des frameworks sont aptes à la production avec un travail d'ingénierie supplémentaire significatif. LangGraph est utilisé en production dans des entreprises comme Klarna, Elastic et LinkedIn — mais avec isolation personnalisée et gestion des identifiants construites par-dessus. CrewAI Enterprise offre la conformité SOC 2 via sa plateforme payante. OpenClaw n'a pas de service hébergé ; vous l'exécutez et le sécurisez vous-même. L'OpenLegion Platform est hébergée et inclut des espaces de travail par client, des plafonds de crédits et des approbations ; vous apportez votre propre système de connexion et vos outils. La réponse honnête : le framework est prêt ; la question est de savoir combien d'infrastructure de production vous êtes prêt à construire vous-même.
 
 ### Quel est le framework d'agents IA le plus sécurisé ?
 
-Selon la documentation publique au moment de la rédaction, OpenLegion fournit la sécurité intégrée la plus complète : identifiants conservés en coffre-fort (les agents ne voient jamais les clés API brutes), une exécution en bac à sable pour chaque tâche, l'application des budgets par agent avec coupures strictes, des matrices d'autorisations par agent, une désinfection unicode à plusieurs points d'étranglement et une coordination par objectifs et tâches pour l'auditabilité. D'autres frameworks peuvent atteindre une sécurité similaire avec une ingénierie personnalisée, mais aucun ne fournit ces fonctionnalités prêtes à l'emploi.
+Aucun framework n'est sécurisé par défaut : comparez donc où s'exécute chaque opération et qui peut l'arrêter. Sur l'OpenLegion Platform, `sandbox.run` exécute le code dans un bac à sable temporaire dont les destinations réseau sont contrôlées par le template, et les appels à vos propres outils arrivent signés avec l'identifiant du client. Un outil déclaré avec `requiresApproval: true` attend un propriétaire ou un administrateur de l'espace de travail, ou le membre qui a lancé le fil, et chaque action conserve un reçu que vous pouvez consulter ensuite.
 
 ---
 

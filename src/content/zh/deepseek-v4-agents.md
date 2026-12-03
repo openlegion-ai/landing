@@ -169,7 +169,7 @@ OpenLegion 是托管的，推理在平台上运行，所有套餐都享有相同
 
 **需要让凭证远离模型的团队。** OpenLegion 把每份凭证都保存在密钥库中，并在模型之外注入，模型自始至终只持有一个句柄，永远看不到密钥。
 
-**在模型质量与成本之间权衡的团队。** OpenLegion 的模型无关架构意味着你可以让同一支智能体团队在不同预设上运行——按任务对比质量、成本和延迟，且每个任务的确切成本都可见。请参见 [OpenLegion vs OpenClaw](/comparison/openclaw) 和 [OpenLegion vs LangGraph](/comparison/langgraph) 了解框架级对比。
+**在模型质量与成本之间权衡的团队。** OpenLegion 的模型无关架构意味着你可以让同一支智能体团队在不同预设上运行——按任务对比质量、成本和延迟，且每个任务的确切成本都可见。请参见 [OpenLegion vs OpenClaw](/comparison/openclaw) 和 [OpenLegion vs LangGraph](/comparison/langgraph-vs-openlegion) 了解框架级对比。
 
 ## CTA
 
@@ -225,7 +225,7 @@ DeepSeek 在单 token 维度上通常定价低于西方前沿模型。对于涉�
 | 锚文本 | 目标 |
 |---|---|
 | OpenLegion vs OpenClaw | /comparison/openclaw |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | AI 智能体框架对比 2026 | /learn/ai-agent-frameworks |
 | AI 智能体安全分析 | /learn/ai-agent-security |

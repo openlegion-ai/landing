@@ -7,11 +7,11 @@ last_updated: "2026-06-23"
 schema_types: ["FAQPage"]
 related:
   - /learn/what-is-an-ai-agent
-  - /learn/ai-agent-governance
+  - /learn/ai-agent-audit-log
   - /learn/ai-agent-security
   - /learn/human-in-the-loop-ai-agents
   - /learn/agentic-workflows
-  - /learn/managed-ai-agent-hosting
+  - /learn/managed-agents
 ---
 
 # Autonomous AI Agents: The Autonomy Spectrum, Safety Gates, and Production Risks
@@ -226,7 +226,7 @@ The autonomy ceiling is as important as the autonomy level. Setting L3 autonomy 
 
 The Anthropic RSP and EU AI Act are converging on the same requirement: safety evaluations that scale with autonomy level. The L2 deployment checklist is not bureaucratic overhead: it is the minimum viable governance for systems that act without per-step human oversight.
 
-For the governance framework that covers autonomous agent policy across an organization, see [AI agent governance](/learn/ai-agent-governance). For the HITL patterns that implement the L2 and L3 approval gates, see [human-in-the-loop AI agents](/learn/human-in-the-loop-ai-agents).
+For the governance framework that covers autonomous agent policy across an organization, see [AI agent governance](/learn/ai-agent-audit-log). For the HITL patterns that implement the L2 and L3 approval gates, see [human-in-the-loop AI agents](/learn/human-in-the-loop-ai-agents).
 
 ## Get Started
 

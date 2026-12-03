@@ -13,7 +13,7 @@ schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-security
@@ -129,7 +129,7 @@ OpenLegion Platform ofrece el SDK de TypeScript `@openlegion/platform` y una API
 
 **Equipos bloqueados por la postura CVE abierta de Mastra** — si CVE-2025-61685 y las dos PRs de auth sin fusionar crean un riesgo inaceptable, una arquitectura donde ningún proceso de agente retiene credenciales cambia esa evaluación.
 
-Ver también: [OpenLegion vs LangGraph — orquestación con estado e historial CVE comparados](/comparison/langgraph), [OpenLegion vs CrewAI — coordinación de agentes basada en roles](/comparison/crewai) y [OpenLegion vs AutoGen — patrones multi-agente](/comparison/autogen). Para un panorama completo, ver [Comparación de frameworks de agentes IA 2026](/learn/ai-agent-frameworks).
+Ver también: [OpenLegion vs LangGraph — orquestación con estado e historial CVE comparados](/comparison/langgraph-vs-openlegion), [OpenLegion vs CrewAI — coordinación de agentes basada en roles](/comparison/crewai) y [OpenLegion vs AutoGen — patrones multi-agente](/comparison/autogen). Para un panorama completo, ver [Comparación de frameworks de agentes IA 2026](/learn/ai-agent-frameworks).
 
 <!-- SCHEMA: FAQPage -->
 
@@ -161,4 +161,4 @@ Mastra tiene 24.329 estrellas GitHub y desarrollo activo desde agosto de 2024, c
 
 ## Empezar
 
-[OpenLegion App](/app) | [Guía de inicio rápido de la Platform](https://platform.openlegion.ai/docs/quickstart) | [OpenLegion vs LangGraph — arquitectura de seguridad e historial CVE comparados](/comparison/langgraph)
+[OpenLegion App](/app) | [Guía de inicio rápido de la Platform](https://platform.openlegion.ai/docs/quickstart) | [OpenLegion vs LangGraph — arquitectura de seguridad e historial CVE comparados](/comparison/langgraph-vs-openlegion)

@@ -13,7 +13,7 @@ schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-security
@@ -113,4 +113,4 @@ CVE-2025-61685 (CVSS 6.5، 24 سبتمبر 2025) ثغرة اجتياز مسار 
 
 ---
 
-لمقارنة كاملة انظر [OpenLegion مقابل LangGraph](/comparison/langgraph) و[OpenLegion مقابل CrewAI](/comparison/crewai) و[OpenLegion مقابل AutoGen](/comparison/autogen) و[مقارنة أطر عمل وكلاء الذكاء الاصطناعي 2026](/learn/ai-agent-frameworks).
+لمقارنة كاملة انظر [OpenLegion مقابل LangGraph](/comparison/langgraph-vs-openlegion) و[OpenLegion مقابل CrewAI](/comparison/crewai) و[OpenLegion مقابل AutoGen](/comparison/autogen) و[مقارنة أطر عمل وكلاء الذكاء الاصطناعي 2026](/learn/ai-agent-frameworks).

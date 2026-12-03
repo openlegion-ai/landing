@@ -170,7 +170,7 @@ OpenLegion 是代管的,因此推理在平台上執行,每個方案都享有相�
 
 **需要把憑證擋在模型之外的團隊。** OpenLegion 把每一份憑證都放在金庫中,並在模型之外注入,模型只持有代號,永遠看不到金鑰。
 
-**在模型品質與成本之間權衡的團隊。** OpenLegion 的模型無關架構讓你能用同一支代理團隊在不同預設上執行 — 逐任務比較品質、成本與延遲,且每項任務的精確成本都看得見。框架層級比較請參閱 [OpenLegion vs OpenClaw](/comparison/openclaw) 與 [OpenLegion vs LangGraph](/comparison/langgraph)。
+**在模型品質與成本之間權衡的團隊。** OpenLegion 的模型無關架構讓你能用同一支代理團隊在不同預設上執行 — 逐任務比較品質、成本與延遲,且每項任務的精確成本都看得見。框架層級比較請參閱 [OpenLegion vs OpenClaw](/comparison/openclaw) 與 [OpenLegion vs LangGraph](/comparison/langgraph-vs-openlegion)。
 
 ## CTA
 
@@ -226,7 +226,7 @@ DeepSeek 每 token 定價通常低於西方前沿模型。對於涉及大量迭�
 | 錨點文字 | 目的地 |
 |---|---|
 | OpenLegion vs OpenClaw | /comparison/openclaw |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | 2026 AI 代理框架比較 | /learn/ai-agent-frameworks |
 | AI 代理安全分析 | /learn/ai-agent-security |

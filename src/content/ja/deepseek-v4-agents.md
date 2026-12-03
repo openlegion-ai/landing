@@ -169,7 +169,7 @@ OpenLegionはホスト型で、推論はプラットフォーム上で動作し�
 
 **クレデンシャルをモデルから遠ざけたいチーム**。OpenLegionはすべてのクレデンシャルをボルトに保持し、モデルの外側で注入します。モデルが持つのはハンドルだけで、キーを見ることはありません。
 
-**モデル品質とコストを天秤にかけるチーム**。OpenLegionのモデル非依存アーキテクチャにより、同じエージェントチームを異なるプリセットで動かせます — タスクごとの品質、コスト、レイテンシを、各タスクの正確なコストを見ながら比較できます。フレームワークレベルの比較は[OpenLegion vs OpenClaw](/comparison/openclaw)と[OpenLegion vs LangGraph](/comparison/langgraph)をご覧ください。
+**モデル品質とコストを天秤にかけるチーム**。OpenLegionのモデル非依存アーキテクチャにより、同じエージェントチームを異なるプリセットで動かせます — タスクごとの品質、コスト、レイテンシを、各タスクの正確なコストを見ながら比較できます。フレームワークレベルの比較は[OpenLegion vs OpenClaw](/comparison/openclaw)と[OpenLegion vs LangGraph](/comparison/langgraph-vs-openlegion)をご覧ください。
 
 ## CTA
 
@@ -225,7 +225,7 @@ DeepSeekはコスト重視のエージェントワークロードにとって有
 | アンカーテキスト | 遷移先 |
 |---|---|
 | OpenLegion vs OpenClaw | /comparison/openclaw |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | AIエージェントフレームワーク比較 2026 | /learn/ai-agent-frameworks |
 | AIエージェントセキュリティ分析 | /learn/ai-agent-security |

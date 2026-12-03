@@ -12,7 +12,7 @@ secondary_keywords:
   - "per-customer spending caps"
   - "tool calling"
 date_published: "2026-11-04"
-last_updated: "2026-11-04"
+last_updated: "2026-12"
 schema_types:
   - Article
   - HowTo
@@ -199,6 +199,10 @@ Then roll out in rings: your own workspace, a few opt-in customers, one plan, ev
 
 On OpenLegion, test and live keys are separate, and a scripted model gives deterministic CI. A template version rolls out to every customer at once and rolls back the same way, so the gradual part is your feature flag on who gets a workspace. Suspending a workspace stops its runs at the next step boundary.
 
+## Building an AI agent from scratch vs adding one to your app
+
+Most "how to build an AI agent" guides stop at a loop on your laptop: a model, a few tools, a prompt. That part takes an afternoon. Putting the same agent in front of your customers is the rest of the work: each customer's data and limits kept apart, sign-in carried into every tool call, approvals for anything that sends or spends, runs that survive a closed tab, and a record of what the agent did. The steps above are about that second job.
+
 ## Framework, AI SDK or hosted harness: what you still build
 
 | You need | Framework (LangGraph, OpenAI Agents SDK) | Vercel AI SDK plus your plumbing | OpenLegion |
@@ -225,7 +229,7 @@ Most teams scope this as "call a model with our tools" and find the model call i
 ## CTA
 
 **Add AI agents to your app without building the harness under them.**
-[Read the developer quickstart](https://platform.openlegion.ai/docs/quickstart) | [Request Platform access](https://app.openlegion.ai/signin) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
+[Read the developer quickstart](https://platform.openlegion.ai/docs/quickstart) | [Request Platform access](https://app.openlegion.ai/sign-in?for=platform) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
 
 ---
 

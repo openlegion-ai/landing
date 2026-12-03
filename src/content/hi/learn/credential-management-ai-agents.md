@@ -8,7 +8,7 @@ schema_types:
   - FAQPage
 related:
   - /learn/ai-agent-security
-  - /learn/model-context-protocol
+  - /learn/ai-agent-tool-use
   - /learn/ai-agent-orchestration
   - /learn/multi-agent-systems
   - /learn/ai-agent-platform
@@ -125,7 +125,7 @@ HashiCorp Vault का डायनेमिक सीक्रेट इंज�
 
 ### MCP टूल सर्वर क्रेडेंशियल स्कोपिंग
 
-OpenLegion launch पर MCP सर्वर कनेक्ट नहीं करता, और जो भी टूल क्रेडेंशियल वह रखता है वे उसी Vault में स्टोर और उसी पैटर्न से इंजेक्ट किए जाते हैं। टूल पॉलिसी इंजन से ऑथेंटिकेटेड रिक्वेस्ट प्राप्त करता है, एजेंट से रॉ क्रेडेंशियल नहीं। पूर्ण [Model Context Protocol सिक्युरिटी](/learn/model-context-protocol) हार्डनिंग मॉडल के लिए, डेडिकेटेड गाइड देखें।
+OpenLegion launch पर MCP सर्वर कनेक्ट नहीं करता, और जो भी टूल क्रेडेंशियल वह रखता है वे उसी Vault में स्टोर और उसी पैटर्न से इंजेक्ट किए जाते हैं। टूल पॉलिसी इंजन से ऑथेंटिकेटेड रिक्वेस्ट प्राप्त करता है, एजेंट से रॉ क्रेडेंशियल नहीं। पूर्ण [Model Context Protocol सिक्युरिटी](/learn/ai-agent-tool-use) हार्डनिंग मॉडल के लिए, डेडिकेटेड गाइड देखें।
 
 ### एजेंट रिटायरमेंट पर क्रेडेंशियल रिवोकेशन
 

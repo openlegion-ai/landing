@@ -8,7 +8,7 @@ schema_types:
   - FAQPage
 related:
   - /learn/ai-agent-security
-  - /learn/model-context-protocol
+  - /learn/ai-agent-tool-use
   - /learn/ai-agent-orchestration
   - /learn/multi-agent-systems
   - /learn/ai-agent-platform
@@ -137,7 +137,7 @@ OWASP LLM06（機密情報の開示）は、過剰にプロビジョニングさ
 
 Model Context Protocolツールサーバーは、しばしば独自の認証情報（プロキシするサービスのAPIキー）を必要とします。エコシステムに700以上のMCPサーバー（2026年6月）があることで、MCP層での認証情報管理問題はもはや理論的ではありません。各サーバーは潜在的な`.env`増殖ベクターです。OpenLegionはローンチ時にMCPサーバーを接続せず、保持するツール認証情報はすべて同じVaultに保存され、同じパターンで注入されます。ツールはエージェントから生の認証情報ではなく、ポリシーエンジンから認証されたリクエストを受け取ります。
 
-これにより、悪意のあるMCPサーバーが認証情報収集ベクターとして使用されることを防ぎます。侵害されたMCPサーバーは、生のキーではなく受信リクエスト内のハンドル参照のみを見つけます。完全な[Model Context Protocolセキュリティ](/learn/model-context-protocol)強化モデルについては、専用ガイドを参照してください。
+これにより、悪意のあるMCPサーバーが認証情報収集ベクターとして使用されることを防ぎます。侵害されたMCPサーバーは、生のキーではなく受信リクエスト内のハンドル参照のみを見つけます。完全な[Model Context Protocolセキュリティ](/learn/ai-agent-tool-use)強化モデルについては、専用ガイドを参照してください。
 
 ### エージェント廃止時の認証情報失効
 

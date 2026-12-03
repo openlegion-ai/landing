@@ -13,7 +13,7 @@ schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-security
@@ -137,7 +137,7 @@ OpenLegion Platform provides the TypeScript SDK `@openlegion/platform` and an HT
 
 For teams currently using Mastra who need to migrate away, the migration path goes through your tool definitions: any `@mastra/tool` becomes a tool grant on an OpenLegion agent, provider config gives way to Smartest, Smart and Normal presets, and agent topology moves from Mastra workflow definitions into goals and tasks. The migration is not trivial but it is well-defined. The credential migration step in particular — moving from `process.env.OPENAI_API_KEY` to vault-injected credentials — is the single step that eliminates the CVE-2025-61685 attack class structurally.
 
-See also: [OpenLegion vs LangGraph — stateful orchestration and CVE history compared](/comparison/langgraph), [OpenLegion vs CrewAI — role-based agent coordination](/comparison/crewai), and [OpenLegion vs AutoGen — multi-agent patterns](/comparison/autogen). For a full landscape, see [AI agent frameworks comparison 2026](/learn/ai-agent-frameworks).
+See also: [OpenLegion vs LangGraph — stateful orchestration and CVE history compared](/comparison/langgraph-vs-openlegion), [OpenLegion vs CrewAI — role-based agent coordination](/comparison/crewai), and [OpenLegion vs AutoGen — multi-agent patterns](/comparison/autogen). For a full landscape, see [AI agent frameworks comparison 2026](/learn/ai-agent-frameworks).
 
 <!-- SCHEMA: FAQPage -->
 
@@ -169,4 +169,4 @@ Mastra has 24,329 GitHub stars and active development since August 2024, with 43
 
 ## Get Started
 
-[OpenLegion App](/app) | [Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [OpenLegion vs LangGraph — security architecture and CVE history compared](/comparison/langgraph)
+[OpenLegion App](/app) | [Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [OpenLegion vs LangGraph — security architecture and CVE history compared](/comparison/langgraph-vs-openlegion)

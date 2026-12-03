@@ -10,7 +10,7 @@ schema_types:
  - FAQPage
 related:
  - /comparison/google-adk
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/semantic-kernel
  - /comparison/openai-agents-sdk
 ---
@@ -151,6 +151,6 @@ Strands 免费（Apache 2.0）。AWS 服务成本另算：Bedrock 按 token 计�
 | AI 智能体框架对比 | /learn/ai-agent-frameworks |
 | AI 智能体安全 | /learn/ai-agent-security |
 | OpenLegion vs Google ADK | /comparison/google-adk |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | 文档 | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

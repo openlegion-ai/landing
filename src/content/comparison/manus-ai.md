@@ -6,7 +6,7 @@ description: >-
 slug: /comparison/manus-ai
 primary_keyword: openlegion vs manus ai
 date_published: 2026-03
-last_updated: 2026-03
+last_updated: 2026-12
 schema_types:
  - FAQPage
 related:
@@ -18,7 +18,7 @@ related:
 
 # OpenLegion vs Manus AI: Self-Hosted Control vs Cloud Autonomy
 
-Manus AI launched March 2025 and was reportedly acquired by Meta in December 2025 for a reported $2 billion+, according to industry reports. In just eight months, Manus reached $100M+ ARR, processed 147 trillion tokens across 80 million virtual computers, and built a Discord community of 186,000+ members. It is a closed-source, cloud-only autonomous agent platform.
+Manus AI launched in March 2025. Meta agreed to buy it in December 2025, but China blocked the deal on April 27, 2026 ([CNBC](https://www.cnbc.com/2026/04/27/meta-manus-china-blocks-acquisition-ai-startup.html)), and Manus says it resumed independent operations on September 1, 2026 ([Manus](https://manus.im/blog/manus-resumes-independent-operations)). In just eight months, Manus reached $100M+ ARR, processed 147 trillion tokens across 80 million virtual computers, and built a Discord community of 186,000+ members. It is a closed-source, cloud-only autonomous agent platform.
 
 OpenLegion is a hosted, security-first [AI agent platform](/learn/ai-agent-platform) that prioritizes sandboxed task runs, vault-held credentials, and per-agent credit budgets; its engine is published source-available under the PolyForm Perimeter License 1.0.1.
 
@@ -52,7 +52,7 @@ This is a direct **OpenLegion vs Manus AI** comparison based on public documenta
 | **Underlying models** | Smartest, Smart and Normal presets | Claude 3.5/3.7 Sonnet + Alibaba Qwen (no model choice) |
 | **Self-hosted** | No — hosted web app, nothing to install | No — cloud-only, explicitly rejected |
 | **Multi-agent** | Agents as durable records with per-agent tool grants | "Wide Research" deploys parallel sub-agents (no user control) |
-| **Pricing** | Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners. | Free (300 credits/day) to $199/mo (19,900 credits) |
+| **Pricing** | Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners. | Free (300 credits/day); Pro from $20/mo for 4,000 credits (Dec 2026) |
 | **Community** | Source-available engine on GitHub | 186,000+ Discord members |
 | **Best for** | Production teams requiring security-first governance | General-purpose autonomous task execution |
 
@@ -64,7 +64,7 @@ Manus is not a proprietary model. It orchestrates Anthropic Claude 3.5/3.7 Sonne
 
 The "Wide Research" feature is the multi-agent capability — it deploys hundreds of parallel sub-agents, each running as a full Manus instance. Users have no control over sub-agent behavior, tool access, or budget allocation per sub-agent.
 
-Post-Meta acquisition, Manus is being integrated into Meta's advertising ecosystem (Manus AI in Ads Manager). China has opened a probe into the acquisition over potential export control violations.
+Meta's planned acquisition did not complete: China's regulator blocked it on April 27, 2026, Meta later cut ties, and Manus says it has operated independently since September 1, 2026. Manus 2.0 (September 28, 2026) added a Cloud Computer, event-triggered automations and desktop apps ([Manus](https://manus.im/blog/introducing-manus-2-0)).
 
 **SilentBridge vulnerability**: Security researchers at Aurascape discovered a class of zero-click indirect prompt injection attacks. Agent containers could access cloud metadata IPs and internal networks — no user interaction required. Credential handling relies on session replay, where login information is saved as encrypted files and uploaded to Manus's backend servers.
 
@@ -115,7 +115,7 @@ For the full landscape, see our [AI agent frameworks comparison](/learn/ai-agent
 
 ### What is the difference between OpenLegion and Manus AI?
 
-Manus AI is a closed-source, cloud-only autonomous agent platform reportedly acquired by Meta. Each session runs in a Firecracker microVM. OpenLegion is a hosted, security-first [AI agent platform](/learn/ai-agent-platform) with a sandboxed run for every task, vault-held credentials, per-agent credit budgets, and an engine source-available under the PolyForm Perimeter License 1.0.1.
+Manus AI is a closed-source, cloud-only autonomous agent platform from Butterfly Effect; Meta's planned acquisition was blocked in April 2026. Each session runs in a Firecracker microVM. OpenLegion is a hosted, security-first [AI agent platform](/learn/ai-agent-platform) with a sandboxed run for every task, vault-held credentials, per-agent credit budgets, and an engine source-available under the PolyForm Perimeter License 1.0.1.
 
 ### Is Manus AI open source?
 
@@ -127,7 +127,7 @@ Manus stores login credentials as encrypted session replay files uploaded to its
 
 ### How much does Manus AI cost?
 
-Manus offers Free (300 daily credits), Plus ($39/month, 3,900 credits), and Pro ($199/month, 19,900 credits) tiers plus Team/Enterprise custom plans. Average task cost is approximately $2, but credit consumption is unpredictable. Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners.
+As of December 3, 2026, Manus offers a Free plan (300 credits a day), Pro from $20 a month for 4,000 credits ($40 for 8,000), and Team from $20 per seat ([Manus help center](https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus)). Users still report credits spent on unfinished work. Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners.
 
 ### Can I self-host Manus AI?
 

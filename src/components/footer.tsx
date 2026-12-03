@@ -43,7 +43,7 @@ export function Footer() {
       "/learn/ai-agent-security", "/deepseek-v4-agents",
     ]),
     translatedColumn(2, [
-      "/comparison", "/openclaw-alternative", "/comparison/openclaw", "/comparison/langgraph",
+      "/comparison", "/openclaw-alternative", "/comparison/openclaw", "/comparison/langgraph-vs-openlegion",
       "/comparison/crewai", "/comparison/autogen",
     ]),
     {

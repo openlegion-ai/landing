@@ -19,7 +19,7 @@ related:
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-frameworks
   - /learn/ai-agent-security
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
 ---
 

@@ -7,7 +7,7 @@ last_updated: "2026-06-13"
 schema_types:
   - FAQPage
 related:
-  - /learn/model-context-protocol
+  - /learn/ai-agent-tool-use
   - /learn/multi-agent-systems
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-security

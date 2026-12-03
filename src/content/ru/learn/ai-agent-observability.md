@@ -24,8 +24,8 @@ related:
   - /learn/ai-agent-platform
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-security
-  - /learn/model-context-protocol
-  - /comparison/langgraph
+  - /learn/ai-agent-tool-use
+  - /comparison/langgraph-vs-openlegion
 ---
 
 # Наблюдаемость AI-агентов: что отслеживать в production
@@ -92,7 +92,7 @@ Datadog, Honeycomb, New Relic — каждый традиционный APM-ин
 
 Движок политик OpenLegion по дизайну сидит в call path каждой агентной операции — vault учётных данных, проверка разрешений, счётчик стоимости и квитанция — всё это часть одного шага. Шага инструментации нет. Trade-off: вы внедряете платформу OpenLegion, а не просто слой наблюдаемости.
 
-См. наше [сравнение AI-агентных фреймворков](/learn/ai-agent-frameworks) для полного ландшафта или [страницу vs LangGraph](/comparison/langgraph) для head-to-head по наблюдаемости конкретно.
+См. наше [сравнение AI-агентных фреймворков](/learn/ai-agent-frameworks) для полного ландшафта или [страницу vs LangGraph](/comparison/langgraph-vs-openlegion) для head-to-head по наблюдаемости конкретно.
 
 ## Позиция OpenLegion
 

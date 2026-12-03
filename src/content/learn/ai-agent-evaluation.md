@@ -3,7 +3,7 @@ title: "AI Agent Evaluation: Benchmarks, Metrics, and Testing"
 description: "AI agent evaluation is the discipline of measuring whether agents reliably complete tasks, use tools safely, and stay within cost bounds — covering benchmarks, LLM-as-judge, and trace analysis."
 slug: /learn/ai-agent-evaluation
 primary_keyword: "ai agent evaluation"
-last_updated: "2026-06-04"
+last_updated: "2026-12"
 date_published: "2026-06"
 page_type: learn
 schema_types:
@@ -50,7 +50,7 @@ Agent evaluation that stops at task-completion rate misses the failure modes tha
 
 **OWASP LLM08:2025 (Excessive Agency)** identifies insufficient agent behavior testing as the root cause of unintended side effects in agentic systems — agents that take irreversible actions, escalate privileges, or exfiltrate data outside their designated scope. This is not an edge case; it is a documented top-10 vulnerability class.
 
-**openai/evals (18,604 GitHub stars, MIT-adjacent)** is the largest open-source LLM eval registry. It covers model-level evaluation, not agent-level trajectory scoring. Teams that benchmark only against openai/evals are measuring the underlying model, not the agent system built on top of it.
+**openai/evals (19,828 GitHub stars, MIT-adjacent)** is the largest open-source LLM eval registry. It covers model-level evaluation, not agent-level trajectory scoring. Teams that benchmark only against openai/evals are measuring the underlying model, not the agent system built on top of it.
 
 **LLM-as-judge** (popularized by MT-Bench 2023) introduces up to 20% positivity bias when the judge and subject model share the same base weights. Using GPT-4o to judge a GPT-4o-based agent inflates scores by a measurable margin. Use a different model family as judge for credible evaluation results.
 
@@ -84,27 +84,27 @@ For [AI agent security: prompt injection, credential isolation, and OWASP LLM To
 
 ## Benchmark Suites for AI Agents
 
-### openai/evals: Model-Level Baseline (18,604 Stars)
+### openai/evals: Model-Level Baseline (19,828 Stars)
 
-openai/evals (18,604 GitHub stars, MIT-adjacent license) is the largest open benchmark registry for LLM evaluation. It provides a standardized format for defining eval tasks, running models against them, and comparing results. The registry covers factual accuracy, reasoning, coding, and instruction following at the single-turn model level.
+openai/evals (19,828 GitHub stars, MIT-adjacent license) is the largest open benchmark registry for LLM evaluation. It provides a standardized format for defining eval tasks, running models against them, and comparing results. The registry covers factual accuracy, reasoning, coding, and instruction following at the single-turn model level.
 
 For agent teams: openai/evals is useful as a model-quality baseline — it tells you how capable the underlying LLM is. It does not test multi-step tool use, agent reasoning under tool failures, or agentic task completion. Treat it as a prerequisite check, not a complete eval suite.
 
-### trycua/cua: Computer-Use Agent Benchmarks (17,633 Stars)
+### trycua/cua: Computer-Use Agent Benchmarks (33,998 Stars)
 
-trycua/cua (17,633 GitHub stars, MIT license) provides sandboxed environments for evaluating computer-use agents that control macOS, Linux, and Windows desktops. The library includes standardized benchmark tasks for GUI interaction, file system operations, and application control — the class of tasks where agents take actions in real software environments.
+trycua/cua (33,998 GitHub stars, MIT license) provides sandboxed environments for evaluating computer-use agents that control macOS, Linux, and Windows desktops. The library includes standardized benchmark tasks for GUI interaction, file system operations, and application control — the class of tasks where agents take actions in real software environments.
 
 CUA benchmarks are among the most challenging in the open-source eval landscape because they test agents in live execution environments where tool outputs are real, errors have real effects, and task completion requires sustained multi-step reasoning. The MIT license means teams can adapt the benchmark tasks to their own application domains.
 
-### microsoft/promptflow: LLM App Quality Eval Nodes (11,142 Stars)
+### microsoft/promptflow: LLM App Quality Eval Nodes (11,280 Stars)
 
-microsoft/promptflow (11,142 GitHub stars, MIT license) includes built-in eval nodes for scoring LLM application outputs: groundedness (does the output align with source documents?), relevance (does the output address the input?), and fluency (is the output well-formed?). These nodes integrate into PromptFlow pipelines and can run as CI checks on each commit.
+microsoft/promptflow (11,280 GitHub stars, MIT license) includes built-in eval nodes for scoring LLM application outputs: groundedness (does the output align with source documents?), relevance (does the output address the input?), and fluency (is the output well-formed?). These nodes integrate into PromptFlow pipelines and can run as CI checks on each commit.
 
 PromptFlow eval nodes are best suited for RAG-based agents and document Q&A systems where output quality against a reference document is the primary metric. For general-purpose tool-using agents, the eval nodes provide useful quality signals but do not cover tool-call correctness or trajectory scoring.
 
-### IBM/AssetOpsBench: 460+ Industry-Scenario MCP Evals (1,704 Stars)
+### IBM/AssetOpsBench: 460+ Industry-Scenario MCP Evals (2,558 Stars)
 
-IBM/AssetOpsBench (1,704 GitHub stars, Apache-2.0 license) provides over 460 industry-scenario evaluation cases for agents operating over the Model Context Protocol. The benchmark covers four specialist agent roles across realistic IT operations, asset management, and service desk scenarios. MCP-native evaluation is particularly relevant as the protocol sees adoption as a standard agent-tool interface.
+IBM/AssetOpsBench (2,558 GitHub stars, Apache-2.0 license) provides over 460 industry-scenario evaluation cases for agents operating over the Model Context Protocol. The benchmark covers five specialist agents across realistic IT operations, asset management, and service desk scenarios. MCP-native evaluation is particularly relevant as the protocol sees adoption as a standard agent-tool interface.
 
 AssetOpsBench is valuable for teams building domain-specific agents in regulated industries. The realistic scenario design — with real failure modes, multi-step dependencies, and ambiguous inputs — provides eval coverage that synthetic benchmarks miss.
 ## Evaluation Methods
@@ -170,7 +170,7 @@ Trace replay runs the eval dataset against the agent, captures full execution tr
 
 Regression testing flags when a task that passed in a previous agent version fails in the current one. Even if aggregate task-completion rate is stable, a regression on a specific task class — particularly security-sensitive tasks — warrants investigation before deployment.
 
-Store traces with version tags so regression analysis can compare across any two points in the agent's development history. For teams using OpenLegion: the platform records structured tool-call traces at the orchestrator level, making trace collection for eval replay automatic.
+Store traces with version tags so regression analysis can compare across any two points in the agent's development history. On the OpenLegion Platform, each pushed template is an immutable version, which gives you a natural tag, and each action records the requested tool, its input, the policy decision and the outcome. Your eval harness collects those records and does the comparison.
 
 ### CI Integration: Blocking Deploys on Eval Regressions
 
@@ -191,11 +191,11 @@ For [multi-agent system architecture and inter-agent coordination](/learn/multi-
 |---|---|---|---|---|
 | **Eval scope** | Single-turn LLM | Computer-use desktop | LLM app quality | Multi-role MCP agents |
 | **Grading method** | Exact match, LLM-judge | Environment execution | LLM-judge nodes | Programmatic + LLM-judge |
-| **Agent trajectory support** | No | Yes (full desktop sessions) | Partial (flow-level) | Yes (4-role workflows) |
+| **Agent trajectory support** | No | Yes (full desktop sessions) | Partial (flow-level) | Yes (5-agent workflows) |
 | **Security/safety testing** | No | No | No | Partial |
 | **CI integration** | Via CLI | Via SDK | Native in PromptFlow | Manual |
 | **License** | MIT-adjacent | MIT | MIT | Apache-2.0 |
-| **GitHub stars** | 18,604 | 17,633 | 11,142 | 1,704 |
+| **GitHub stars** | 19,828 | 33,998 | 11,280 | 2,558 |
 
 For [choosing an AI agent framework for production deployments](/learn/ai-agent-frameworks), the eval tooling decision should follow from your framework choice — PromptFlow eval integrates cleanly into PromptFlow pipelines, while general-purpose agents benefit from framework-agnostic harnesses like openai/evals or custom trace replay.
 
@@ -208,7 +208,7 @@ AI agent evaluation measures whether agents complete multi-step tasks correctly,
 
 ### What benchmarks are used to evaluate AI agents?
 
-Common frameworks include openai/evals (18,604 GitHub stars, model-level), trycua/cua (17,633 GitHub stars, MIT, computer-use desktop tasks), microsoft/promptflow eval nodes (11,142 GitHub stars, MIT, LLM app quality), and IBM/AssetOpsBench (1,704 GitHub stars, Apache-2.0, 460+ industry MCP scenarios). Most were designed for single-agent tasks; multi-agent eval tooling is still maturing.
+Common frameworks include openai/evals (19,828 GitHub stars, model-level), trycua/cua (33,998 GitHub stars, MIT, computer-use desktop tasks), microsoft/promptflow eval nodes (11,280 GitHub stars, MIT, LLM app quality), and IBM/AssetOpsBench (2,558 GitHub stars, Apache-2.0, 460+ industry MCP scenarios). Most were designed for single-agent tasks; multi-agent eval tooling is still maturing.
 
 ### What is LLM-as-judge evaluation and what are its risks?
 
@@ -228,14 +228,14 @@ Record a golden eval dataset of task inputs with expected tool call sequences an
 
 ### How does OpenLegion support agent evaluation?
 
-OpenLegion records every tool call as a receipt, and those structured traces can be replayed against an eval harness. The credential vault ensures eval runs use isolated credentials — a failing security test cannot exfiltrate real API tokens. Scheduled eval agents can run regression suites on a schedule and record results for operator review and CI gate integration.
+The OpenLegion Platform gives an eval harness the raw material rather than a grader. Each action records the requested tool, its input, the policy decision and the outcome, and signed webhooks such as `run.completed` tell your server when a run ends. Test mode is separate from live, so eval runs can use a test workspace and test key instead of a customer's. A per-run credit budget stops a run that overspends with `run_budget_exhausted`, which turns a cost-per-task limit into a test you can fail.
 
 ## Evaluate Your Agents on a Secure Platform
 
 Reliable agents require eval infrastructure that tests the full execution trajectory, not just individual LLM calls. The compounding error problem is real: a 90% per-step reliability rate means a five-step agent fails on 41% of runs. Catching that degradation before it reaches production requires trajectory-level eval, adversarial input testing, and CI-gated regression checks.
 
-OpenLegion runs each task on demand in a sandbox with vault-scoped credentials. Eval runs against the same credential isolation as production — a security test that fails does so cleanly, without risk of exfiltrating real API tokens. Structured tool-call traces flow from every agent interaction, ready for replay against your eval dataset.
+If you embed agents in a SaaS product with the OpenLegion Platform, three of its controls map directly onto this eval pipeline. Test and live resources are separate, so an eval suite can create its own test workspace with `workspaces.create` and run against a fixture customer rather than real ones. `budget.run_credits` caps what one run may spend, so a trajectory that drifts long fails with `run_budget_exhausted` instead of quietly costing more. A tool declared with `requiresApproval: true` is saved and held rather than executed, so a scope-boundary test can assert that the risky call waited for a person. Each action then records the tool, its input, the policy decision and the outcome for your trace comparison.
 
 Review [agent observability with OpenTelemetry traces and span dashboards](/learn/ai-agent-observability) for the monitoring layer that complements eval: observability catches failures in production that eval suites miss in pre-deployment testing. Together, pre-deployment eval and production observability form the reliability foundation for agents operating at scale.
 
-[Start building evaluated agents on OpenLegion →](https://openlegion.ai)
+[Read the OpenLegion Platform quickstart →](https://platform.openlegion.ai/docs/quickstart)

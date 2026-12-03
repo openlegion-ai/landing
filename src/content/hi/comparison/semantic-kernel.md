@@ -12,7 +12,7 @@ schema_types:
  - FAQPage
 related:
  - /comparison/autogen
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/aws-strands
  - /comparison/openai-agents-sdk
 ---
@@ -155,6 +155,6 @@ SK plugins को OpenLegion के tool permission matrix के साथ क�
 | AI एजेंट frameworks comparison | /learn/ai-agent-frameworks |
 | AI एजेंट security | /learn/ai-agent-security |
 | OpenLegion बनाम AutoGen | /comparison/autogen |
-| OpenLegion बनाम LangGraph | /comparison/langgraph |
+| OpenLegion बनाम LangGraph | /comparison/langgraph-vs-openlegion |
 | Documentation | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

@@ -10,7 +10,7 @@ last_updated: 2026-03
 schema_types:
  - FAQPage
 related:
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/crewai
  - /comparison/google-adk
  - /comparison/autogen
@@ -147,7 +147,7 @@ SDK ใช้ handoff ขับเคลื่อนด้วย LLM — ยื�
 | AI agent orchestration | /learn/ai-agent-orchestration |
 | AI agent frameworks comparison | /learn/ai-agent-frameworks |
 | AI agent security | /learn/ai-agent-security |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | Documentation | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

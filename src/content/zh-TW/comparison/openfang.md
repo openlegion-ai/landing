@@ -17,7 +17,7 @@ schema_types:
 related:
  - /comparison/zeroclaw
  - /comparison/openclaw
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/crewai
 ---
 
@@ -204,7 +204,7 @@ OpenFang 工作流程與 Hands 需重構為目標與任務,具明確的代理定
 |---|---|
 | OpenLegion vs ZeroClaw | /comparison/zeroclaw |
 | OpenLegion vs OpenClaw | /comparison/openclaw |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | 2026 AI 代理框架比較 | /learn/ai-agent-frameworks |
 | AI 代理安全分析 | /learn/ai-agent-security |

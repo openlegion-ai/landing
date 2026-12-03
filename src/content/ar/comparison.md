@@ -37,7 +37,7 @@ related:
 | [**Google ADK**](/comparison/google-adk) | 17,600 | Apache 2.0 | صندوق رمل Vertex AI / Docker | يوصى بـ Secret Manager | قائمة على الاستخدام في Vertex AI | 0 مباشرة | نشط |
 | [**AWS Strands**](/comparison/aws-strands) | 5,100 | Apache 2.0 | يعتمد على البنية التحتية | سلسلة بيانات اعتماد boto3 | لا توجد مدمجة | 0 | نشط |
 | [**Manus AI**](/comparison/manus-ai) | غير متوفر (مغلق) | احتكاري | Firecracker microVM | إعادة تشغيل جلسة مشفّرة | قائم على رصيد، غير متوقع | SilentBridge (حقن موجّه) | نشط (مملوك لـ Meta) |
-| [**LangGraph**](/comparison/langgraph) | 25,200 | MIT | صندوق رمل Pyodide (2025) | لا توجد خزنة مدمجة | LangSmith 39 دولار/مقعد/شهر | 4 ثغرات CVE (CVSS حتى 9.3) | نشط |
+| [**LangGraph**](/comparison/langgraph-vs-openlegion) | 25,200 | MIT | صندوق رمل Pyodide (2025) | لا توجد خزنة مدمجة | LangSmith 39 دولار/مقعد/شهر | 4 ثغرات CVE (CVSS حتى 9.3) | نشط |
 | [**CrewAI**](/comparison/crewai) | 44,600 | MIT | Docker (CodeInterpreter فقط) | لا توجد مدمجة؛ مخاوف القياس عن بُعد | Pro 25 دولاراً/شهر | Uncrew (CVSS 9.2) | نشط |
 | [**AutoGen**](/comparison/autogen) | 54,700 | MIT | Docker افتراضياً | لا توجد مدمجة | مجاني (مفتوح المصدر) | نجاح هجوم 97% في الأبحاث | وضع الصيانة |
 | [**Semantic Kernel**](/comparison/semantic-kernel) | 27,300 | MIT | لا يوجد مدمج | DefaultAzureCredential | مجاني (مفتوح المصدر) | RCE حرجة (CVSS 9.9) | تواتر تحديث منخفض |
@@ -59,7 +59,7 @@ related:
 
 ### الأطر التي تركّز على المطوّرين أولاً
 
-تتطلب هذه شيفرة وتمنحك تحكماً دقيقاً: [Google ADK](/comparison/google-adk) و[AWS Strands](/comparison/aws-strands) و[LangGraph](/comparison/langgraph) و[CrewAI](/comparison/crewai) و[AutoGen](/comparison/autogen) و[Semantic Kernel](/comparison/semantic-kernel) و[OpenAI Agents SDK](/comparison/openai-agents-sdk) وOpenLegion.
+تتطلب هذه شيفرة وتمنحك تحكماً دقيقاً: [Google ADK](/comparison/google-adk) و[AWS Strands](/comparison/aws-strands) و[LangGraph](/comparison/langgraph-vs-openlegion) و[CrewAI](/comparison/crewai) و[AutoGen](/comparison/autogen) و[Semantic Kernel](/comparison/semantic-kernel) و[OpenAI Agents SDK](/comparison/openai-agents-sdk) وOpenLegion.
 
 ### المنصات البصرية / منخفضة الشيفرة
 
@@ -81,7 +81,7 @@ related:
 
 ## نية التبديل: لماذا تنتقل الفرق
 
-**من LangGraph**: منحنى تعلّم حاد، وميزات إنتاج خلف مستويات مدفوعة، وتاريخ ثغرات CVE عام في نظام LangChain البيئي. تريد الفرق تنسيقاً أبسط دون تعقيد الرسم البياني. [المقارنة الكاملة](/comparison/langgraph).
+**من LangGraph**: منحنى تعلّم حاد، وميزات إنتاج خلف مستويات مدفوعة، وتاريخ ثغرات CVE عام في نظام LangChain البيئي. تريد الفرق تنسيقاً أبسط دون تعقيد الرسم البياني. [المقارنة الكاملة](/comparison/langgraph-vs-openlegion).
 
 **من CrewAI**: تقارير حلقات لا نهائية تستنزف ميزانيات API، والقياس عن بُعد الافتراضي، وشكاوى عدم استقرار الإنتاج. تريد الفرق تنفيذاً محدوداً بضوابط تكلفة صارمة. [المقارنة الكاملة](/comparison/crewai).
 
@@ -126,7 +126,7 @@ related:
 
 ### ما أفضل إطار لوكلاء الذكاء الاصطناعي في 2026؟
 
-يعتمد على متطلباتك. للنمذجة السريعة، تقدّم CrewAI وOpenAI Agents SDK أدنى حاجز للدخول. لأنظمة Google أو AWS البيئية، يتكامل ADK وStrands بشكل أصلي. للبناء البصري، تقود Dify. أبقِ بيانات الاعتماد خارج النموذج، واشترط الموافقة على استخدام أدوات محددة، وضع سقفًا للإنفاق لكل عميل. [صفحات المقارنة](/comparison)
+يعتمد على متطلباتك. للنمذجة السريعة، تقدّم CrewAI وOpenAI Agents SDK أدنى حاجز للدخول. لأنظمة Google أو AWS البيئية، يتكامل ADK وStrands بشكل أصلي. للبناء البصري، تقود Dify. أبقِ بيانات الاعتماد خارج النموذج، واشترط الموافقة على استخدام أدوات محددة، وضع سقفًا للإنفاق لكل عميل. صفحات المقارنة
 
 ### ما أطر وكلاء الذكاء الاصطناعي التي بها ثغرات أمنية؟
 
@@ -134,7 +134,7 @@ related:
 
 ### هل OpenLegion أفضل من LangGraph؟
 
-تخدم OpenLegion وLangGraph احتياجات مختلفة. تقدّم LangGraph سير عمل مع حالة قائم على الرسم البياني مع تنفيذ دائم، ونقاط فحص/إعادة تشغيل، وتكامل عميق مع نظام LangChain البيئي. أبقِ بيانات الاعتماد خارج النموذج، واشترط الموافقة على استخدام أدوات محددة، وضع سقفًا للإنفاق لكل عميل. [المقارنة الكاملة](/comparison/langgraph)
+تخدم OpenLegion وLangGraph احتياجات مختلفة. تقدّم LangGraph سير عمل مع حالة قائم على الرسم البياني مع تنفيذ دائم، ونقاط فحص/إعادة تشغيل، وتكامل عميق مع نظام LangChain البيئي. أبقِ بيانات الاعتماد خارج النموذج، واشترط الموافقة على استخدام أدوات محددة، وضع سقفًا للإنفاق لكل عميل. [المقارنة الكاملة](/comparison/langgraph-vs-openlegion)
 
 ### ما أكثر أطر وكلاء الذكاء الاصطناعي أماناً؟
 

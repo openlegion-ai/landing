@@ -8,7 +8,7 @@ schema_types:
   - FAQPage
 related:
   - /learn/ai-agent-security
-  - /learn/model-context-protocol
+  - /learn/ai-agent-tool-use
   - /learn/ai-agent-orchestration
   - /learn/multi-agent-systems
   - /learn/ai-agent-platform
@@ -137,7 +137,7 @@ OWASP LLM06 (Divulgación de información sensible) señala específicamente que
 
 Los servidores de herramientas del Model Context Protocol a menudo requieren sus propias credenciales, claves API para los servicios que proxy. Con 700+ servidores MCP en el ecosistema (junio de 2026), el problema de gestión de credenciales en la capa MCP ya no es teórico: cada servidor es un vector potencial de proliferación de `.env`. OpenLegion no conecta servidores MCP en el lanzamiento, y toda credencial de herramienta que sí guarda vive en la bóveda y se inyecta con el mismo patrón. La herramienta recibe una solicitud autenticada del motor de políticas en lugar de una credencial sin procesar del agente.
 
-Esto evita que un servidor MCP malicioso se use como vector de recolección de credenciales. Un servidor MCP comprometido solo encuentra referencias de handles en las solicitudes entrantes, no claves sin procesar. Para el modelo completo de refuerzo de la [seguridad del Model Context Protocol](/learn/model-context-protocol), consulte la guía dedicada.
+Esto evita que un servidor MCP malicioso se use como vector de recolección de credenciales. Un servidor MCP comprometido solo encuentra referencias de handles en las solicitudes entrantes, no claves sin procesar. Para el modelo completo de refuerzo de la [seguridad del Model Context Protocol](/learn/ai-agent-tool-use), consulte la guía dedicada.
 
 ### Revocar credenciales al retirar al agente
 

@@ -12,7 +12,7 @@ schema_types:
  - FAQPage
 related:
  - /comparison/autogen
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/aws-strands
  - /comparison/openai-agents-sdk
 ---
@@ -155,6 +155,6 @@ SK поддерживает множественных model-провайдер�
 | Сравнение AI-агентных фреймворков | /learn/ai-agent-frameworks |
 | AI-безопасность агентов | /learn/ai-agent-security |
 | OpenLegion vs AutoGen | /comparison/autogen |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | Документация | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |
