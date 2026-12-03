@@ -20,7 +20,6 @@ const productSnapshots = new Set([
   "/comparison/nanobot",
   "/comparison/nanoclaw",
   "/comparison/openai-agents-sdk",
-  "/comparison/openclaw",
   "/comparison/openfang",
   "/comparison/picoclaw",
   "/comparison/pydantic-ai",

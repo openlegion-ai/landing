@@ -129,7 +129,7 @@ Some articles describe OpenLegion V1, an archived Python runtime with one Docker
 - OpenLegion vs nanobot — Detailed Comparison (2026) (historical product examples): https://www.openlegion.ai/en/comparison/nanobot
 - OpenLegion vs NanoClaw — Detailed Comparison (2026) (historical product examples): https://www.openlegion.ai/en/comparison/nanoclaw
 - OpenLegion vs OpenAI Agents SDK — Detailed Comparison (historical product examples): https://www.openlegion.ai/en/comparison/openai-agents-sdk
-- OpenLegion vs OpenClaw — Detailed Comparison (2026) (historical product examples): https://www.openlegion.ai/en/comparison/openclaw
+- OpenClaw Alternative With Nothing to Host | OpenLegion: https://www.openlegion.ai/en/comparison/openclaw
 - OpenLegion vs OpenFang — Detailed Comparison (2026) (historical product examples): https://www.openlegion.ai/en/comparison/openfang
 - OpenLegion vs PicoClaw — Detailed Comparison (2026) (historical product examples): https://www.openlegion.ai/en/comparison/picoclaw
 - Pydantic AI Alternative — Security-First Execution Platform (historical product examples): https://www.openlegion.ai/en/comparison/pydantic-ai
