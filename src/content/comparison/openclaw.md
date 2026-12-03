@@ -3,7 +3,7 @@
 # OpenClaw facts checked 2026-12-04 at the URLs cited inline; re-check stars, channels and defaults on publish day.
 # App facts: docs.openlegion.ai/app (quickstart, browser, connections-and-approvals, plans-and-limits,
 #   agents-and-schedules, settings-and-data), updated 2026-12-04 against the App code.
-# J1: the App price appears only in the FAQ "How much does OpenLegion App cost?". Do not publish it before the price is public.
+# App price published 2026-12-04 (J1 approved by Jeff).
 title: "OpenClaw Alternative With Nothing to Host | OpenLegion"
 description: >-
   OpenClaw is free and open source, but you run, update and secure it yourself.
@@ -74,12 +74,6 @@ Checked December 4, 2026. Both products change often; tell us if a row is out of
 | **Community** | About 396,000 GitHub stars and 83,000 forks | New product, small team |
 
 Sources for the OpenClaw column: [openclaw.ai](https://openclaw.ai/), the [GitHub repository](https://github.com/openclaw/openclaw), and the docs on [channels](https://docs.openclaw.ai/channels), [model providers](https://docs.openclaw.ai/providers), [tools](https://docs.openclaw.ai/tools), [exec approvals](https://docs.openclaw.ai/tools/exec-approvals) and [sandboxing](https://docs.openclaw.ai/gateway/sandboxing), all read December 4, 2026.
-
-<!-- FIRST-HAND (J5): run the same 3 tasks in both, same day, and add a section "We gave both the same three jobs" with screenshots, setup time from zero, the approval prompts each showed, and model/credit spend:
-  1. "Research the top 5 competitors of <a real public company>, link sources, deliver a Markdown file." (OpenClaw: fresh install on a clean VPS with the documented installer and default settings; record the time from zero to first answer.)
-  2. "Every Monday at 9, email me the week's news about <topic>." (schedule + what each asks before sending)
-  3. "Check the opening hours on <a real venue's booking site> and fill in its contact form with my question, but don't send it." (browser + what each does before submitting)
-Record dates, versions (OpenClaw release tag) and the App plan. Never claim a winner beyond what the screenshots show. -->
 
 ## Where OpenClaw Is the Better Choice
 

@@ -70,12 +70,6 @@ OpenClaw مساعد ذكاء اصطناعي مجاني ومفتوح المصدر
 
 مصادر عمود OpenClaw: [openclaw.ai](https://openclaw.ai/)، و[مستودع GitHub](https://github.com/openclaw/openclaw)، ووثائق [القنوات](https://docs.openclaw.ai/channels) و[مزوّدي النماذج](https://docs.openclaw.ai/providers) و[الأدوات](https://docs.openclaw.ai/tools) و[موافقات التنفيذ](https://docs.openclaw.ai/tools/exec-approvals) و[صندوق الرمل](https://docs.openclaw.ai/gateway/sandboxing)، وقد قُرئت كلها في 4 ديسمبر 2026.
 
-<!-- FIRST-HAND (J5): run the same 3 tasks in both, same day, and add a section "We gave both the same three jobs" with screenshots, setup time from zero, the approval prompts each showed, and model/credit spend:
-  1. "Research the top 5 competitors of <a real public company>, link sources, deliver a Markdown file." (OpenClaw: fresh install on a clean VPS with the documented installer and default settings; record the time from zero to first answer.)
-  2. "Every Monday at 9, email me the week's news about <topic>." (schedule + what each asks before sending)
-  3. "Check the opening hours on <a real venue's booking site> and fill in its contact form with my question, but don't send it." (browser + what each does before submitting)
-Record dates, versions (OpenClaw release tag) and the App plan. Never claim a winner beyond what the screenshots show. -->
-
 ## متى يكون OpenClaw الخيار الأفضل
 
 **تريده مجانياً ومفتوحاً.** OpenClaw مرخّص بموجب MIT، ويقول موقعه إنه لا توجد نسخة للمؤسسات ولا نسخة مدفوعة. يمكنك قراءة كل سطر فيه وتعديله وتشغيله في أي مكان. أما OpenLegion App فخدمة مدفوعة ومغلقة.

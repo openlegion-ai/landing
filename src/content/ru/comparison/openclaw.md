@@ -70,12 +70,6 @@ OpenClaw — бесплатный AI-ассистент с открытым ис
 
 Источники для столбца OpenClaw: [openclaw.ai](https://openclaw.ai/), [репозиторий на GitHub](https://github.com/openclaw/openclaw) и документация по [каналам](https://docs.openclaw.ai/channels), [провайдерам моделей](https://docs.openclaw.ai/providers), [инструментам](https://docs.openclaw.ai/tools), [exec approvals](https://docs.openclaw.ai/tools/exec-approvals) и [песочнице](https://docs.openclaw.ai/gateway/sandboxing); всё прочитано 4 декабря 2026 года.
 
-<!-- FIRST-HAND (J5): run the same 3 tasks in both, same day, and add a section "We gave both the same three jobs" with screenshots, setup time from zero, the approval prompts each showed, and model/credit spend:
-  1. "Research the top 5 competitors of <a real public company>, link sources, deliver a Markdown file." (OpenClaw: fresh install on a clean VPS with the documented installer and default settings; record the time from zero to first answer.)
-  2. "Every Monday at 9, email me the week's news about <topic>." (schedule + what each asks before sending)
-  3. "Check the opening hours on <a real venue's booking site> and fill in its contact form with my question, but don't send it." (browser + what each does before submitting)
-Record dates, versions (OpenClaw release tag) and the App plan. Never claim a winner beyond what the screenshots show. -->
-
 ## Когда OpenClaw — лучший выбор
 
 **Вам нужно бесплатное и открытое решение.** OpenClaw распространяется по лицензии MIT, а на его сайте сказано, что корпоративной редакции и платной версии нет. Вы можете прочитать каждую строку кода, изменить её и запустить его где угодно. OpenLegion App — платный закрытый сервис.

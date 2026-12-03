@@ -70,12 +70,6 @@ Verificado em 4 de dezembro de 2026. Os dois produtos mudam com frequência; avi
 
 Fontes da coluna OpenClaw: [openclaw.ai](https://openclaw.ai/), o [repositório no GitHub](https://github.com/openclaw/openclaw) e a documentação sobre [canais](https://docs.openclaw.ai/channels), [provedores de modelos](https://docs.openclaw.ai/providers), [ferramentas](https://docs.openclaw.ai/tools), [aprovações de execução](https://docs.openclaw.ai/tools/exec-approvals) e [sandboxing](https://docs.openclaw.ai/gateway/sandboxing), tudo lido em 4 de dezembro de 2026.
 
-<!-- FIRST-HAND (J5): run the same 3 tasks in both, same day, and add a section "We gave both the same three jobs" with screenshots, setup time from zero, the approval prompts each showed, and model/credit spend:
-  1. "Research the top 5 competitors of <a real public company>, link sources, deliver a Markdown file." (OpenClaw: fresh install on a clean VPS with the documented installer and default settings; record the time from zero to first answer.)
-  2. "Every Monday at 9, email me the week's news about <topic>." (schedule + what each asks before sending)
-  3. "Check the opening hours on <a real venue's booking site> and fill in its contact form with my question, but don't send it." (browser + what each does before submitting)
-Record dates, versions (OpenClaw release tag) and the App plan. Never claim a winner beyond what the screenshots show. -->
-
 ## Onde o OpenClaw É a Melhor Escolha
 
 **Você quer algo gratuito e aberto.** O OpenClaw tem licença MIT, e o site dele afirma que não existe edição enterprise nem versão paga. Você pode ler cada linha, alterá-la e rodá-lo em qualquer lugar. O OpenLegion App é um serviço pago e fechado.

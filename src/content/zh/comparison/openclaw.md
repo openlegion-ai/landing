@@ -69,12 +69,6 @@ OpenClaw 是一款免费的开源 AI 助手，你在自己的电脑或服务器�
 
 OpenClaw 一栏的来源：[openclaw.ai](https://openclaw.ai/)、[GitHub 仓库](https://github.com/openclaw/openclaw)，以及关于[渠道](https://docs.openclaw.ai/channels)、[模型提供商](https://docs.openclaw.ai/providers)、[工具](https://docs.openclaw.ai/tools)、[exec approvals](https://docs.openclaw.ai/tools/exec-approvals)和[沙箱](https://docs.openclaw.ai/gateway/sandboxing)的文档，均于 2026 年 12 月 4 日查阅。
 
-<!-- FIRST-HAND (J5): run the same 3 tasks in both, same day, and add a section "We gave both the same three jobs" with screenshots, setup time from zero, the approval prompts each showed, and model/credit spend:
-  1. "Research the top 5 competitors of <a real public company>, link sources, deliver a Markdown file." (OpenClaw: fresh install on a clean VPS with the documented installer and default settings; record the time from zero to first answer.)
-  2. "Every Monday at 9, email me the week's news about <topic>." (schedule + what each asks before sending)
-  3. "Check the opening hours on <a real venue's booking site> and fill in its contact form with my question, but don't send it." (browser + what each does before submitting)
-Record dates, versions (OpenClaw release tag) and the App plan. Never claim a winner beyond what the screenshots show. -->
-
 ## OpenClaw 更合适的情况
 
 **你想要免费、开放的软件。** OpenClaw 采用 MIT 许可证，其官网写道 "There is no enterprise edition and no paid version."（没有企业版，也没有付费版）。你可以阅读每一行代码、修改它，并在任何地方运行它。OpenLegion App 是付费的闭源服务。

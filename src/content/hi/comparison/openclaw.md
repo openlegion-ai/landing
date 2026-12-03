@@ -68,12 +68,6 @@ OpenClaw एक मुफ़्त, ओपन-सोर्स AI असिस्
 
 OpenClaw कॉलम के स्रोत: [openclaw.ai](https://openclaw.ai/), [GitHub रिपॉज़िटरी](https://github.com/openclaw/openclaw), और [चैनलों](https://docs.openclaw.ai/channels), [मॉडल प्रोवाइडरों](https://docs.openclaw.ai/providers), [टूल्स](https://docs.openclaw.ai/tools), [exec approvals](https://docs.openclaw.ai/tools/exec-approvals) और [सैंडबॉक्सिंग](https://docs.openclaw.ai/gateway/sandboxing) पर डॉक्स, सभी 4 दिसंबर 2026 को पढ़े गए।
 
-<!-- FIRST-HAND (J5): run the same 3 tasks in both, same day, and add a section "We gave both the same three jobs" with screenshots, setup time from zero, the approval prompts each showed, and model/credit spend:
-  1. "Research the top 5 competitors of <a real public company>, link sources, deliver a Markdown file." (OpenClaw: fresh install on a clean VPS with the documented installer and default settings; record the time from zero to first answer.)
-  2. "Every Monday at 9, email me the week's news about <topic>." (schedule + what each asks before sending)
-  3. "Check the opening hours on <a real venue's booking site> and fill in its contact form with my question, but don't send it." (browser + what each does before submitting)
-Record dates, versions (OpenClaw release tag) and the App plan. Never claim a winner beyond what the screenshots show. -->
-
 ## कब OpenClaw बेहतर चुनाव है
 
 **आप इसे मुफ़्त और ओपन चाहते हैं।** OpenClaw MIT लाइसेंस के तहत है, और उसकी साइट पर लिखा है: "There is no enterprise edition and no paid version." (कोई एंटरप्राइज़ संस्करण नहीं है और कोई पेड संस्करण भी नहीं।) आप उसकी हर लाइन पढ़ सकते हैं, उसे बदल सकते हैं और कहीं भी चला सकते हैं। OpenLegion App एक पेड, क्लोज़्ड सेवा है।

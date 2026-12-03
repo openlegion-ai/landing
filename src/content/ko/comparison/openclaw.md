@@ -69,12 +69,6 @@ OpenClaw는 자신의 컴퓨터나 서버에서 직접 실행하고 WhatsApp, Te
 
 OpenClaw 열의 출처: [openclaw.ai](https://openclaw.ai/), [GitHub 저장소](https://github.com/openclaw/openclaw), 그리고 [채널](https://docs.openclaw.ai/channels), [모델 제공업체](https://docs.openclaw.ai/providers), [도구](https://docs.openclaw.ai/tools), [exec approvals](https://docs.openclaw.ai/tools/exec-approvals), [샌드박싱](https://docs.openclaw.ai/gateway/sandboxing)에 관한 문서이며, 모두 2026년 12월 4일에 확인했습니다.
 
-<!-- FIRST-HAND (J5): run the same 3 tasks in both, same day, and add a section "We gave both the same three jobs" with screenshots, setup time from zero, the approval prompts each showed, and model/credit spend:
-  1. "Research the top 5 competitors of <a real public company>, link sources, deliver a Markdown file." (OpenClaw: fresh install on a clean VPS with the documented installer and default settings; record the time from zero to first answer.)
-  2. "Every Monday at 9, email me the week's news about <topic>." (schedule + what each asks before sending)
-  3. "Check the opening hours on <a real venue's booking site> and fill in its contact form with my question, but don't send it." (browser + what each does before submitting)
-Record dates, versions (OpenClaw release tag) and the App plan. Never claim a winner beyond what the screenshots show. -->
-
 ## OpenClaw가 더 나은 선택인 경우
 
 **무료이고 개방된 것을 원한다면.** OpenClaw는 MIT 라이선스이며, 공식 사이트에는 "There is no enterprise edition and no paid version."(엔터프라이즈 에디션도 유료 버전도 없습니다)이라고 적혀 있습니다. 코드를 한 줄도 빠짐없이 읽고, 수정하고, 어디서든 실행할 수 있습니다. OpenLegion App은 유료이며 비공개 서비스입니다.
