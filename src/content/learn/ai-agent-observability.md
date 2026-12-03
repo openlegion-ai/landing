@@ -8,9 +8,7 @@ slug: /learn/ai-agent-observability
 primary_keyword: ai agent observability
 secondary_keywords:
   - ai agent monitoring
-  - ai agent tracing
   - llm observability
-  - ai agent debugging
   - agent telemetry
   - llm tracing
   - ai agent logs

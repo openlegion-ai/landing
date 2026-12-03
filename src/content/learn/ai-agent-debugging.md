@@ -1,513 +1,195 @@
 ---
-title: "AI Agent Debugging: Loops, Hallucinated Calls, and Post-Mortem Traces"
-description: "AI agent debugging: diagnosing infinite loops, hallucinated tool names, context overflow, and credential 401s using OTel GenAI spans, LangSmith trace replay, and structured post-mortem templates."
+title: "AI Agent Debugging: Agent Tracing, Replay and Fixes"
+description: "Debug AI agents with agent tracing: a symptom, cause and fix table for loops, tool errors, context overflow and wrong tools, and how to replay failed runs."
 slug: /learn/ai-agent-debugging
-primary_keyword: ai agent debugging
-last_updated: "2026-07-14"
+primary_keyword: agent tracing
+secondary_keywords:
+  - ai agent debugging
+  - debug ai agents
+  - ai agent tracing
+  - agent trace
+  - ai agent stuck in a loop
+  - reproduce agent failures
+last_updated: "2026-12"
 schema_types: ["FAQPage"]
 related:
   - /learn/ai-agent-observability
   - /learn/ai-agent-testing
-  - /learn/agentic-workflows
-  - /learn/ai-agent-reliability
-  - /learn/llm-observability
+  - /learn/ai-agent-error-handling
+  - /learn/ai-agent-tool-use
   - /learn/ai-agent-context-window
+  - /learn/ai-agent-parallelization
 ---
 
-# AI Agent Debugging: Diagnosing Loops, Hallucinated Calls, and Context Failures
+# AI Agent Debugging: Agent Tracing, Replay and Fixes for the Common Failures
 
-AI agent debugging is the practice of diagnosing and resolving failures in deployed AI agents — distinct from testing (pre-production validation) and observability (ongoing runtime metrics) in that debugging is reactive investigation of a specific failure. Where a stateless web application failure is localized to a request-response log and a line number, an agent failure at step 15 requires reconstructing 14 turns of accumulated context to find the divergence point. Three failure categories account for most production incidents: infinite loops, hallucinated tool names, and context overflow.
+To debug an AI agent, start from its trace: the ordered record of every model call, tool call, input and result in one run. Most agent failures throw no exception. The API answered 200 and the agent still did the wrong thing. This guide maps each symptom to its usual cause and fix, shows how to turn on agent tracing in common tools, and explains how to replay a failed run until the fix holds.
 
 <!-- SCHEMA: DefinitionBlock -->
 
-> **AI agent debugging** is the practice of diagnosing and resolving failures in deployed AI agents — identifying the specific step in a multi-step agentic run where reasoning diverged, tool calls failed, or context exceeded its limit — by reconstructing the agent's full state at the failure point from trace spans, blackboard writes, and audit logs, so that the root cause can be identified and a fix can be verified without waiting for the failure to recur in production.
+> **What is agent tracing?**
+> Agent tracing records one agent run as a tree of spans: the run itself, each model call with what the model was sent and what it returned, each tool call with its arguments and result, and any hand-off to another agent. OpenTelemetry's GenAI conventions, still at Development status in December 2026, name an agent invocation span `invoke_agent {gen_ai.agent.name}`.
 
-For ongoing runtime monitoring of agent health — task success rates, tool call counts, latency SLOs, and cost attribution — see [AI agent observability and runtime metrics for healthy systems](/learn/ai-agent-observability); debugging starts where observability alerts leave off.
+## Symptom, Cause, Fix: The Debugging Table
 
-## Why Agent Debugging Is Different from Application Debugging
+Find your symptom, check the cause in the trace, then apply the fix. The trace column says where to look.
 
-### The State Reconstruction Problem
+| Symptom | Usual cause | Where to look in the trace | Fix |
+|---|---|---|---|
+| Repeats the same tool call until it hits the turn limit | The tool returns an error or empty result the model cannot act on, and nothing tells it to stop | The last 5 tool spans: same name, same or near-same arguments, same result | Return errors as readable results the model can act on. Add a retry rule ("after two identical failures, report the error"). Keep a hard turn limit |
+| Alternates between two tools (A, B, A, B) | One tool's output lacks what the next call needs, or two tools overlap | The output of A, then the arguments of B | Return the ID or field the next step needs. Merge or rename overlapping tools |
+| Calls a tool that does not exist | The tool list changed, the instructions name an old tool, or two names are close | The tool list in the model span vs the requested name | Check instruction text against the tool list at startup. Prefix names by service (`github_list_prs`) |
+| Right tool, invalid arguments | A loose schema: no enums, vague parameter descriptions | The tool span's arguments and the validation error | Tighten the schema, use strict tool schemas where the provider offers them, add input examples, return the validation message to the model |
+| Wrong tool for the job | Short or overlapping descriptions, too many tools | The model span's tool list and the chosen call | Write 3 to 4 sentences per tool description, cut or group tools |
+| Forgets the goal late in a long run | Tool output has filled the context and diluted the instructions | Input token counts per model span, rising step by step | Trim tool results, summarise older steps, keep durable facts outside the transcript |
+| Answer or JSON cut off mid-way | The output limit or the context window was reached | The stop reason on the last model span | Raise the output limit, or treat the response as truncated and continue |
+| Works in testing, fails for one customer | Different data, or a credential without the right scope | The failing tool span's status (401, 403, 404) and its input | Reproduce with that customer's inputs; fix the permission or the data path |
+| Did the same action twice | A retry without an idempotency key | Two tool spans with the same arguments | Give every side effect an idempotency key and check it in the tool |
+| Slow, then 429 errors | Too many concurrent requests for your rate limits | Request timestamps and response headers | Back off on `Retry-After`, cap concurrency, ramp up gradually |
 
-In a stateless web application, the request-response log is sufficient for debugging: what came in, what went out, what error was returned, at what line number. The error is localized to a single function call with a single input and a single output.
+The provider docs back the specific fixes. Anthropic says to return a `tool_result` with `is_error: true` and a brief explanation for a call you did not run, and recommends namespacing tool names and writing at least 3 to 4 sentences per tool description ([parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use), [define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools), checked December 2026). Its stop reasons separate `max_tokens` (your output limit) from `model_context_window_exceeded` (the model's window filled first), and it says to treat the latter as truncated ([handling stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons), checked December 2026).
 
-In a multi-step agent, the state at failure step 15 is not localized — it is the accumulated product of:
+## How to Read an Agent Trace
 
-- System prompt: 2,000–5,000 tokens
-- 14 turns of conversation history: 30,000–70,000 tokens
-- 10 tool call results appended to context: 20,000–50,000 tokens
-- Intermediate reasoning traces from scratchpad steps
+A trace is long. Read it in this order and you will usually find the fault within a few minutes.
 
-Without reconstructing this full state, debugging means guessing: "maybe the model hallucinated at step 12" or "maybe the tool result from step 8 poisoned the context." The key insight: **agent failures are often not errors** — no exception was thrown, the API returned 200 — but behavioral divergences: the agent took an action that was syntactically valid but semantically wrong. Finding the divergence point requires seeing what the model saw at each step.
+1. **Find the last step that was still right.** Walk forward from the start. The first wrong decision is where the bug is, not where the run finally failed.
+2. **Read what the model saw at the next step.** Open the full input of that model span: instructions, tool list and every message, not only the last one. The cause is often a tool result three steps earlier.
+3. **Decide whose fault it is.** A good input with a bad decision is a prompt or tool-design problem. A bad tool result is a tool bug. A missing or wrong input is a harness bug: truncation, a stale tool list, a lost message.
+4. **Check the numbers.** Stop reason, input and output tokens, latency and status code on each span. A run that jumps from 20,000 to 120,000 input tokens in two steps has a tool returning far too much.
+5. **Write the failure down as a test** before you change anything, so you can prove the fix later.
 
-A grep of error logs shows nothing. The agent did not crash. It produced a response — just the wrong one. The investigation starts with: which step was the last step where the agent was still on track?
+## Common Failure Modes in Detail
 
-### Debugging vs Testing vs Observability
+### Loops: the agent never finishes
 
-Three distinct disciplines that are frequently conflated:
+A loop is a run that keeps calling tools without making progress. Two causes cover most cases: a tool keeps failing and the model keeps retrying, or the model cannot tell whether it is done. Every framework has a backstop. The OpenAI Agents SDK raises `MaxTurnsExceeded` when a run passes `max_turns`, and lets you register a `"max_turns"` error handler that returns a controlled final output instead ([running agents](https://openai.github.io/openai-agents-python/running_agents/), checked December 2026). LangGraph raises `GraphRecursionError` when a run passes its recursion limit, which defaults to 10,007 super-steps from version 1.1.4, set as a top-level `recursion_limit` config key ([graph API](https://docs.langchain.com/oss/python/langgraph/graph-api), checked December 2026). A limit that high will not stop a loop early, so set your own.
 
-**Testing (pre-production):** running the agent against known-good inputs with expected outputs before deployment. Catches regressions before they reach users. Tools: eval datasets, golden input/output pairs, pytest-asyncio, promptflow. When: CI/CD pipeline, before every deployment. Testing cannot catch the failure that occurs only in production with a specific user input the test suite did not cover.
+The limit stops the bill, not the bug. Fix the cause: make the failing tool say what went wrong and what to try instead, and give the agent an explicit way to finish with a partial answer.
 
-**Observability (runtime):** ongoing measurement of a healthy system in production. Task success rates, tool call counts, P99 latency, cost per task. Answers: "is the system healthy right now?" Tools: AgentOps dashboards, LangSmith aggregate views, OTel GenAI spans feeding Grafana, error rate alerts. When: always, via automated alerts. Observability tells you that something failed — it does not tell you why.
+### Tool errors: the call fails or returns nonsense
 
-**Debugging (reactive):** investigating a specific failure that already occurred. Answers: "why did this specific run fail at step 15 on Tuesday at 14:32 UTC?" Tools: trace replay, log queries, blackboard state reconstruction, post-mortem analysis. When: after a failure is reported. Debugging starts where an observability alert ends — the alert says the error rate spiked; debugging determines the root cause.
+Treat a tool error as data for the model. "Error 500" gives it nothing to work with. "No order 1042 for this customer. Ask for the order number again" gives it a next step. Validate arguments before the tool runs and return the validation message. Log the raw request and response on the tool span, with secrets redacted.
 
-The tools overlap (LangSmith does both observability dashboards and trace replay for debugging), but the workflow is different: debugging requires reproducing a specific failure, not averaging metrics across thousands of runs. For catching failures before they reach production — eval datasets, regression test suites, and golden input/output pairs — see [AI agent testing and pre-production validation](/learn/ai-agent-testing).
+### Context overflow: the agent loses the plot
 
-## The Three ReAct Failure Categories and How to Diagnose Each
+Long runs fill the context with tool output. The model then misses instructions it followed at step 2. Watch input tokens per step. Cap the size of each tool result, return summaries with a way to fetch detail, and move facts the agent must keep (the goal, the customer, decisions made) into a short block that is always sent. More on budgeting the window in [AI agent context window management](/learn/ai-agent-context-window).
 
-### Infinite Loop: Agent Never Emits Final Answer
+### Wrong tool: a valid call to the wrong function
 
-**Failure signature:** agent reaches the `max_iterations` circuit breaker without producing a final response. The last N iterations show repeating or oscillating tool calls with slightly different arguments, or the same tool call with the same arguments and the same error.
+When the agent picks `search_orders` instead of `get_order`, the trace shows a well-formed call that should not have happened. The fix is almost always in the tool definitions: clearer descriptions that say when not to use the tool, fewer tools with an `action` parameter, and names prefixed by service. See [AI agent tool use](/learn/ai-agent-tool-use) for how to design tools the model chooses correctly.
 
-**Root cause 1 — Dependency cycle:** the model generates an Action that requires a tool result it has not yet received. The tool result requires another call to complete. The agent cannot make progress because it is waiting on itself.
+## Turning On Agent Tracing
 
-Diagnosis: examine the last 5 tool calls for a cycle pattern:
-
-```
-Step 16: Call search_web(query="X pricing")
-Step 17: Call fetch_competitor_data(source=search_result)  ← waits for step 16
-Step 18: Call search_web(query="X pricing")               ← step 16 result unused?
-Step 19: Call fetch_competitor_data(source=search_result)  ← cycle
-```
-
-Fix: explicit ordering in the system prompt. "Complete tool A before calling tool B. Do not call `fetch_competitor_data` until you have a result from `search_web`."
-
-**Root cause 2 — Tool error loop:** a tool call fails; the model retries with the same arguments (no retry budget in the system prompt); the tool fails again; the model has no fallback path.
-
-Fix: explicit retry-and-abandon instruction in the system prompt: "If a tool fails twice with the same error, do not retry. Report the error as your Final Answer instead."
-
-**Root cause 3 — Goal confusion from context overflow:** the model has lost track of the original goal because context overflow evicted the initial user request. The agent is now pursuing an implicit subgoal in an endless refinement loop.
-
-Diagnosis: check whether the original user request is present in the context window at the failure step. If it was evicted, context overflow is the root cause, not the loop logic.
-
-**Detection in production:**
-
-```python
-MAX_ITERATIONS = 20  # hard limit on all production agent loops
-
-for iteration in range(MAX_ITERATIONS):
-    # Log iteration count at every LLM call
-    logger.info({
-        "trace_id": trace_id,
-        "step": iteration,
-        "input_tokens": count_tokens(messages),
-        "operation": "llm_call"
-    })
-
-    # Alert at 75% of limit
-    if iteration == 15:
-        logger.warning({
-            "trace_id": trace_id,
-            "event": "approaching_max_iterations",
-            "step": 15,
-            "last_tool": last_tool_called
-        })
-
-    response = model.complete(messages)
-    if response.finish_reason == "stop":
-        return response.content
-
-raise RuntimeError(f"Circuit breaker: trace {trace_id} exceeded {MAX_ITERATIONS} iterations")
-```
-
-For the full agentic loop architecture — how tool calls chain across turns, loop termination conditions, and the dependency patterns that create infinite loops — see [the agentic loop and the mechanics that produce infinite loops](/learn/agentic-workflows).
-
-### Hallucinated Tool Name: ToolNotFoundError
-
-**Failure signature:** agent emits a tool call with a name that does not exist in the registered tool registry. The executor raises `ToolNotFoundError` (LangChain), `tool_not_found` (AutoGen), or equivalent. The agent may or may not recover depending on how tool errors are returned to the model.
-
-**Root cause 1 — Natural language tool description without exact name:**
-
-The system prompt says: "You have access to a web search tool for finding current information."
-
-The model invents a plausible name: `web_search`, `browse_web`, `internet_search`, `search_internet`. The actual registered tool name is `search_web`. None of the invented names match.
-
-Fix: always provide the exact tool name string in the system prompt:
-
-```
-You have access to the following tools:
-
-- search_web (exact name: search_web): Search the web for current information.
-  Usage: search_web(query="your search query")
-
-- read_file (exact name: read_file): Read a file from the workspace.
-  Usage: read_file(path="relative/path/to/file.txt")
-```
-
-**Root cause 2 — Tool name changed in deployment:**
-
-A tool was renamed (`search` → `search_web`) but the system prompt still references the old name, or a fine-tuned model was trained on prompts referencing the old name.
-
-Diagnosis: compare the tool names listed in the system prompt against the registered tool registry at agent startup.
-
-**Root cause 3 — Model confuses tool names with built-in function names:**
-
-When a tool name matches a common Python built-in (`open`, `read`, `write`, `print`), the model may hallucinate calling `open(file, mode)` as if it were a Python built-in rather than the registered tool.
-
-Fix: use descriptive, unambiguous tool names with domain prefixes. `fs_read_file` not `read`. `web_search_query` not `search`.
-
-**Tool registry validation at startup:**
-
-```python
-def validate_tool_registry(system_prompt: str, registered_tools: list[str]) -> None:
-    """Catch tool name mismatches before the first user request."""
-    tool_name_pattern = re.compile(r'exact name:\s*(\w+)')
-    mentioned_names = tool_name_pattern.findall(system_prompt)
-
-    unregistered = [name for name in mentioned_names if name not in registered_tools]
-    if unregistered:
-        raise ConfigError(
-            f"System prompt references unregistered tools: {unregistered}. "
-            f"Registered: {registered_tools}"
-        )
-
-# Call at agent startup — fails fast before first LLM call
-validate_tool_registry(SYSTEM_PROMPT, [t.name for t in tools])
-```
-
-**Diagnosis query for existing failures:**
-
-```sql
--- Find ToolNotFoundError events and the hallucinated tool name
-SELECT timestamp, trace_id, step, tool_called, error_message
-FROM agent_logs
-WHERE error_type = 'ToolNotFoundError'
-ORDER BY timestamp DESC
-LIMIT 50;
-```
-
-Compare the `tool_called` values against the registered tool list. If the hallucinated names cluster around similar patterns (`web_search`, `internet_search`, `search_internet`), the system prompt tool description is ambiguous. If the hallucinated name matches an old tool name exactly, the deployment introduced a rename without updating the system prompt.
-
-### Context Overflow: Silent Truncation and Goal Loss
-
-**Failure signature:** the agent appears to "forget" its goal, repeats actions it already completed, or starts producing incoherent responses after a certain step. Often no explicit error is raised.
-
-**Sub-case 1 — Token limit exceeded with error:**
-
-The provider returns a `context_length_exceeded` error (OpenAI) or equivalent. This is the easy case — it appears in logs as an API error with a clear message. Fix: context compression before the next call.
-
-**Sub-case 2 — Silent truncation (the hard case):**
-
-The provider applies automatic truncation without notifying the developer. The agent continues running but with a context window that has silently dropped earlier turns.
-
-Symptoms of silent truncation:
-- Agent repeats actions it already completed (those steps are no longer in context)
-- Agent ignores constraints stated in the first few turns of the conversation
-- Agent asks for information the user already provided
-- Agent's responses become shorter and less coherent after a specific step
-
-The OpenAI Assistants API applies automatic truncation at approximately 32,000 tokens with **no developer-visible eviction policy** — what was kept or dropped is not visible to the developer, making post-mortem reconstruction of "what was in context at step 14" impossible without external logging.
-
-**Detection:**
-
-```python
-CONTEXT_ALERT_THRESHOLD = 0.80  # alert at 80% of model's context limit
-MODEL_CONTEXT_LIMITS = {
-    "claude-3-5-sonnet-20241022": 200_000,
-    "gpt-4o": 128_000,
-    "gpt-4o-mini": 128_000,
-}
-
-def check_context_budget(model: str, input_tokens: int, trace_id: str, step: int):
-    limit = MODEL_CONTEXT_LIMITS.get(model, 128_000)
-    utilization = input_tokens / limit
-
-    if utilization >= CONTEXT_ALERT_THRESHOLD:
-        logger.warning({
-            "event": "context_budget_alert",
-            "trace_id": trace_id,
-            "step": step,
-            "model": model,
-            "input_tokens": input_tokens,
-            "limit": limit,
-            "utilization_pct": round(utilization * 100, 1)
-        })
-```
-
-For Claude 3.5 Sonnet's 200,000-token window, the alert threshold is 160,000 tokens. A sudden decrease in `input_tokens` between consecutive steps (step 13: 145,000 tokens → step 14: 32,000 tokens) is the fingerprint of the Assistants API's ~32K truncation.
-
-For the proactive context management strategies that prevent overflow — tool result compression, sliding window history, and the blackboard pattern as external working memory — see [context engineering and preventing context overflow before it occurs](/learn/ai-agent-context-window).
-
-## Debugging Tools: OTel Spans, Trace Replay, and Session Recording
-
-### OTel GenAI Spans: The Debugging Primitive
-
-OpenTelemetry GenAI Semantic Conventions v1.26.0 (released May 2024) first introduced standardized span attributes for LLM call tracing — prior draft versions varied across instrumentation libraries, making cross-tool trace correlation unreliable.
-
-**Key span attributes for debugging:**
-
-| **Span attribute** | **Type** | **Debugging use** |
+| Tool | How you turn it on | Worth knowing (checked December 2026) |
 |---|---|---|
-| **`gen_ai.request.model`** | string | Catches silent model routing errors — wrong model was used for a specific call |
-| **`gen_ai.usage.input_tokens`** | int | Context overflow detection — spike = large tool result appended; sudden drop = eviction |
-| **`gen_ai.usage.output_tokens`** | int | Truncation detection — drop to 1–5 tokens = model hit `max_tokens` mid-response |
-| **`gen_ai.response.finish_reasons`** | string[] | `"stop"` = normal; `"length"` = max_tokens hit; `"content_filter"` = policy; `"tool_calls"` = tool invocation |
-| **`gen_ai.operation.name`** | string | `"chat"`, `"embeddings"`, `"tool"` — operation type |
+| OpenAI Agents SDK | On by default | Spans for runs, model turns, agents, generations, function tools, guardrails and handoffs. Inputs and outputs are captured by default (`trace_include_sensitive_data` is `True`). Disable with `OPENAI_AGENTS_DISABLE_TRACING=1`. Organisations under Zero Data Retention cannot use it. `add_trace_processor()` sends spans to another backend as well ([tracing](https://openai.github.io/openai-agents-python/tracing/)) |
+| LangSmith | `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` | One variable for LangChain and LangGraph. For other code, the `@traceable` decorator and the `wrap_openai`, `wrap_anthropic` and `wrap_gemini` wrappers ([quickstart](https://docs.langchain.com/langsmith/observability-quickstart)) |
+| Langfuse | SDK or any OpenTelemetry exporter | Built on OpenTelemetry. MIT-licensed except its `ee` folders, self-hostable with Docker Compose or Helm, 38.2k GitHub stars on 2026-12-04. Lists integrations for the OpenAI Agents SDK, LangGraph and Pydantic AI ([GitHub](https://github.com/langfuse/langfuse)) |
+| OpenTelemetry GenAI | Your framework's OTel instrumentation | The conventions moved to their own repository and are at Development status. `gen_ai.operation.name` is required; `gen_ai.conversation.id` ties spans to a conversation ([agent spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md)) |
 
-**Debugging workflow using OTel spans:**
+Whatever you use, record on every model span: model ID, the full input, the output, the stop reason and token counts. Record on every tool span: tool name, arguments, result, status and duration. Leave any of these out and you will be guessing during the next incident.
 
-1. Identify the failed run by its `trace_id`
-2. List all LLM spans in the trace ordered by timestamp
-3. Find the span where `finish_reason` changed from expected (`"stop"`) to unexpected (`"length"`, `"content_filter"`, or `"tool_calls"` when text was expected)
-4. Examine `input_tokens` at that span — is it near the model's context limit?
-5. If content logging is enabled (with PII scrubbing), examine the `gen_ai.prompt` span event to see the exact context the model received
+Traces often hold customer data. Decide what you capture before you need it, redact secrets in tool arguments, and set a retention period.
 
-```python
-from opentelemetry import trace
+## Reproduce and Replay a Failed Run
 
-tracer = trace.get_tracer("agent.llm")
+A trace tells you what happened. A replay tells you whether your fix works.
 
-with tracer.start_as_current_span("llm_call") as span:
-    span.set_attribute("gen_ai.request.model", model_name)
-    span.set_attribute("gen_ai.operation.name", "chat")
-
-    response = client.messages.create(model=model_name, messages=messages, max_tokens=2048)
-
-    span.set_attribute("gen_ai.usage.input_tokens", response.usage.input_tokens)
-    span.set_attribute("gen_ai.usage.output_tokens", response.usage.output_tokens)
-    span.set_attribute("gen_ai.response.finish_reasons", [response.stop_reason])
-```
-
-For the complete OTel GenAI semantic conventions reference and instrumentation options — see [LLM observability and OTel GenAI span instrumentation](/learn/llm-observability).
-
-### LangSmith and AgentOps: Trace Replay for Root Cause Analysis
-
-**LangSmith** (LangChain): processes over 1 billion LLM traces per month as of Q1 2025. The core debugging feature is trace replay: given a `trace_id` from a failed production run, the LangSmith UI reconstructs the full step-by-step execution — each LLM call with its full input context, the model's output, each tool call with arguments and results, and cumulative token counts and cost at each step.
-
-Trace replay enables reliable reproduction of non-deterministic failures:
-- Same system prompt, same conversation history, same tool results
-- `temperature=0` for deterministic output
-- Developers test a fix without waiting for the failure to recur in production
-
-The critical capability to verify before relying on any tracing tool: **does it capture the full prompt sent to the model at each step, or only the final output?** Without full prompt capture, identifying the root cause requires guessing.
-
-**AgentOps** (agentops.ai): repo created August 2023 (github.com/AgentOps-AI/agentops); 5,700+ GitHub stars as of July 2026. Session-level tracing via decorator-based instrumentation:
+1. **Save everything the run depended on:** model ID, instructions version, tool definitions, the full message list and each tool result as returned.
+2. **Replay with recorded tool results.** Stub the tools so they return what they returned in production. Now only the model's decisions vary, and you can see whether the failure is in the model's choice or in your tools.
+3. **Run it several times.** Model output varies between runs. "Fails 6 of 10 times" is a useful baseline; "failed once" is not.
+4. **Change one thing,** then replay the same number of times. A fix that takes failures from 6 in 10 to 0 in 10 is real. One that takes it to 4 is not done.
+5. **Keep the case.** Add the recorded run to your regression set so the bug cannot come back silently. [AI agent testing](/learn/ai-agent-testing) covers building that set.
 
 ```python
-import agentops
+# Replay one recorded run with stubbed tools, N times, and count failures.
+import json
 
-agentops.init(api_key="your-key")
-
-@agentops.record_action("search")
-def search_web(query: str) -> str:
-    return web_search_api.search(query)
-
-@agentops.record_tool("send_email")
-def send_email(to: str, subject: str, body: str) -> dict:
-    return email_api.send(to=to, subject=subject, body=body)
+def replay(run_record, call_model, is_failure, attempts=10):
+    recorded = {(c["name"], json.dumps(c["args"], sort_keys=True)): c["result"]
+                for c in run_record["tool_calls"]}
+    failures = 0
+    for _ in range(attempts):
+        messages = list(run_record["initial_messages"])
+        for _step in range(run_record["max_steps"]):
+            reply = call_model(run_record["model"], run_record["instructions"],
+                               run_record["tools"], messages)
+            messages.append(reply.as_message())
+            if not reply.tool_calls:
+                break
+            for call in reply.tool_calls:
+                key = (call.name, json.dumps(call.args, sort_keys=True))
+                result = recorded.get(key, {"error": "not in recording: the run diverged here"})
+                messages.append(call.result_message(result))
+        failures += is_failure(messages)
+    return failures, attempts
 ```
 
-All LLM calls and tool calls in a run share a `session_id`. The AgentOps dashboard provides a session timeline — every LLM call, tool call, and state transition in chronological order — and cost breakdown per session.
+A call the recording does not contain means the replay has diverged from production. That line is often the most useful output: it shows the exact step where the model chose differently.
 
-### Structured Logging for Post-Mortem Queries
+## Debugging an Agent on OpenLegion Platform
 
-Structured logging — JSON log lines, not plain text — is the prerequisite for effective post-mortem queries.
+OpenLegion Platform runs the agent loop for you, so you debug from the records it keeps rather than from spans you emit. Here is what the API gives you, per the [API reference](https://platform.openlegion.ai/docs/api) and [how it works](https://platform.openlegion.ai/docs/how-it-works):
 
-```json
-{
-  "timestamp": "2026-07-13T14:32:05.847Z",
-  "level": "INFO",
-  "trace_id": "abc123def456",
-  "session_id": "session_xyz789",
-  "step": 14,
-  "agent_id": "research-agent",
-  "operation": "llm_call",
-  "model": "claude-3-5-sonnet-20241022",
-  "input_tokens": 45823,
-  "output_tokens": 412,
-  "finish_reason": "tool_calls",
-  "tool_called": "search_web",
-  "tool_args": {"query": "OpenLegion pricing 2026"},
-  "duration_ms": 1843,
-  "cost_usd": 0.0014
-}
-```
+- **Runs.** `GET /runs` lists runs for an agent or thread. `GET /runs/{id}` gives the status (`queued`, `running`, `completed`, `failed`, `cancelled`, `settling`), what started it (`trigger`), the model it ended on, its cost in micro-dollars, and an `error` with a stable code, a sentence for your user and a `partner_message` for you. A `cap_reached` error names the limit that refused it and when it resets.
+- **Actions.** Every side effect the agent asks for is saved before it runs. `GET /actions?run=` lists them with the tool, the exact input, the policy decision and its reason, whether the run had read untrusted content, the outcome (`succeeded`, `failed`, `refused` or `unknown`), an error code such as `tool_arguments_invalid` or `app_timed_out`, and a receipt once it is done.
+- **Calls to your tools.** `GET /connectors/{id}/calls` lists the last 7 days of calls to your app with status, refusal code and latency. Arguments and results are never returned there.
+- **Local reproduction.** `npx openlegion dev` keeps your agent live in test mode and forwards each verified tool call to your running app, so you can put a breakpoint inside your own tool. It prints a refusal's code.
+- **Retries.** `ctx.action` stays the same when OpenLegion retries the same action, so use it as your idempotency key ([tools guide](https://platform.openlegion.ai/docs/guides/tools)).
 
-**`trace_id` propagation is the prerequisite for post-mortem reconstruction:**
+What it does not give you, as of December 2026: the API does not return the prompts the model received or a step-by-step model transcript. If you need to inspect every model input, a framework you run yourself with a tracer is the better fit for that work.
 
-Every agent run starts with a unique `trace_id` generated at the entry point. That `trace_id` is propagated to every LLM call, tool call, and blackboard write. Post-mortem queries filter by `trace_id`:
+## OpenLegion's Take
 
-```sql
-SELECT timestamp, step, agent_id, operation, model, input_tokens,
-       finish_reason, tool_called, error_type, error_message
-FROM agent_logs
-WHERE trace_id = 'abc123def456'
-ORDER BY timestamp ASC;
-```
+Tracing tells you what happened. It rarely tells you why on its own, and the why is often in the tools. Read the model span before a bad decision and you will usually find that the choice was reasonable given what it saw: a vague description, an unhelpful error, or a result too large to read. So fix the tool before the prompt: a clear error message beats a paragraph of instructions about errors.
 
-Without `trace_id` propagation, correlating which tool call belonged to which agent run in a multi-agent system requires timestamp heuristics that break under concurrency.
+Two habits make agent bugs much cheaper. First, record every side effect as its own object, with its input, the decision that allowed it and its outcome, keyed so a retry cannot run it twice. Second, debug from the last correct step, not the last step. The crash at step 15 is where you noticed. The bug is wherever the run first went wrong.
 
-## Credential and Auth Failure Debugging
+## CTA
 
-### Diagnosing 401/403 Errors in Tool Calls
+**See every action your agent asked for, with its decision and receipt, in a test workspace.**
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [How the Platform runs an agent](https://docs.openlegion.ai/platform/how-it-works)
 
-Auth failures in agent tool calls are among the most misleading because the error appears in the tool result — a 401 JSON response from an external API — rather than as an exception. The agent may then handle it in ways that obscure the root cause: retrying with the same invalid credential, or incorrectly concluding the resource does not exist.
-
-**Step 1 — Identify the failing tool call:**
-
-```sql
-SELECT timestamp, trace_id, step, tool_called, error_type, error_message
-FROM agent_logs
-WHERE (error_message LIKE '%401%' OR error_message LIKE '%403%')
-ORDER BY timestamp DESC
-LIMIT 20;
-```
-
-**Step 2 — Narrow the cause using the symptom pattern:**
-
-| **Symptom** | **Likely cause** |
-|---|---|
-| **401 on all calls from the first step** | Wrong credential name or env var not set |
-| **401 appears mid-run after working for N steps** | Credential expired mid-run (JWT TTL, rotated API key) |
-| **401 on production, works in staging** | Staging credentials used with production endpoint |
-| **403 (not 401)** | Credential valid but insufficient permissions for this endpoint |
-
-**Vault-held credential audit (OpenLegion pattern):**
-
-With vault-held credentials, the audit log records which credential name was accessed (`stripe_api_key`), by which agent (`research-agent`), at which step (timestamp). The credential value is never logged. The entry "credential `stripe_api_key` accessed by `research-agent` at step 7" confirms the correct credential name was used — isolating the problem to credential expiry or endpoint misconfiguration rather than "wrong env var."
-
-Frameworks using `os.environ["STRIPE_API_KEY"]` cannot produce an equivalent audit entry without explicit logging at every access point. Even then, the env var value at that moment is not recoverable without also logging it — which is itself a security violation.
-
-**Credential expiry in long-running agents:**
-
-JWT tokens typically expire after 1–24 hours. An agent run spanning a JWT TTL boundary produces a 401 mid-run with a valid-at-start credential. Fix: refresh the token in the tool executor, not at agent startup:
-
-```python
-class AuthenticatedToolExecutor:
-    def __init__(self, credential_name: str):
-        self.credential_name = credential_name
-        self._token = None
-        self._token_expires_at = 0
-
-    def get_token(self) -> str:
-        if time.time() > self._token_expires_at - 60:  # refresh 60s before expiry
-            self._token = vault.get_credential(self.credential_name)
-            self._token_expires_at = vault.get_credential_expiry(self.credential_name)
-        return self._token
-```
-
-## Post-Mortem: From Failure to Fix
-
-### Reproducing Agent Failures Reliably
-
-Agent failures are often non-deterministic at `temperature > 0`. Reliable reproduction strategies:
-
-**Set `temperature=0`:** most providers support deterministic outputs at `temperature=0` given identical inputs. Pin the exact model version (`claude-3-5-sonnet-20241022`, not `claude-3-5-sonnet-latest`) — "latest" may point to a different version than the one that failed.
-
-**Use trace replay:** replay the exact inputs from the failed production run — same system prompt, same conversation history, same tool results — via LangSmith or AgentOps rather than recreating the scenario manually.
-
-**Isolate the failing step:** once the divergence point is identified (step 14 of a 20-step run), create a minimal reproduction starting at step 14 with the reconstructed context from step 13 — not the full 20-step run:
-
-```python
-context_at_step_13 = load_from_trace(trace_id="abc123", up_to_step=13)
-
-response = model.complete(
-    model="claude-3-5-sonnet-20241022",  # exact version
-    messages=context_at_step_13,
-    tools=tools,
-    temperature=0
-)
-
-# Verify the failure reproduces
-assert response.stop_reason == "tool_calls"
-assert response.tool_calls[0].function.name == "web_search"  # hallucinated name
-assert "web_search" not in [t.name for t in tools]
-```
-
-For the resilience patterns that prevent failures from becoming incidents — `max_iterations` circuit breakers, retry-with-backoff, and graceful degradation — see [AI agent reliability and circuit breaker patterns](/learn/ai-agent-reliability).
-
-### Post-Mortem Template for Agent Failures
-
-Eight required fields:
-
-**1. Incident summary** — observable user or system impact, duration, and scale:
-"The research agent failed on 47 of 312 runs between 14:00 and 16:00 UTC on 2026-07-13 (15% failure rate vs normal <1%). Users received a timeout error. Root cause: tool name mismatch introduced in the 13:45 deployment."
-
-**2. Timestamp-ordered timeline** with `trace_id` and step references, including MTTR.
-
-**3. Root cause** — specific step and mechanism:
-"At step 3 (trace_id: abc123, step: 3), the model called `search_web` — the previous tool name. The 13:45 deployment renamed the tool to `web_search` without updating the system prompt."
-
-**4. Contributing factors** — what architectural gap made the root cause possible:
-"No tool registry validation at agent startup. Tool name mismatch was not detected until the first real production call."
-
-**5. Detection gap** — time from first failure to first alert, and what monitoring would have caught it sooner.
-
-**6. Fix applied** — the specific code or prompt change.
-
-**7. Regression test added to CI:**
-
-```python
-def test_tool_registry_consistency():
-    """Tool names in system prompt must match registered tool registry."""
-    validate_tool_registry(SYSTEM_PROMPT, [t.name for t in tools])
-    # Raises ConfigError if mismatch — catches tool renames before deployment
-```
-
-**8. Prevention measure** — what architectural change prevents the failure class:
-"Added `validate_tool_registry()` call at agent startup. Future tool renames raise `ConfigError` before the agent processes any user request."
-
-## OpenLegion's Take: The Receipt Trail as a Debugging Surface
-
-The hardest part of debugging a broken agent is not finding the error — it is reconstructing what the agent believed to be true at the moment it made the wrong decision. In a stateless web application, the request-response log tells you everything. In a multi-step agent, the relevant state at step 15 is the system prompt, 14 turns of conversation history, 10 tool results, and reasoning traces. Without state reconstruction capability, debugging is guessing.
-
-Three concrete facts that define the OpenLegion debugging architecture:
-
-**Every wake is recorded, timestamped, and agent-attributed.** The full state of any agent run can be reconstructed from the receipts recorded under a given `task_id` — no external SaaS dependency, no in-memory history lost on process exit. Frameworks that accumulate state in-memory have no equivalent post-hoc reconstruction path.
-
-**Credential access is vault-audited, not env-var-opaque.** When a tool call returns a 401, the audit log records which credential name was accessed (`stripe_api_key`), by which agent (`research-agent`), at which step (2026-07-13T14:32:05Z). The value is never logged. Frameworks using `os.environ["STRIPE_API_KEY"]` cannot provide an equivalent audit trail without logging credential values — a security violation. Vault-audited access isolates auth failures to expiry or endpoint misconfiguration in seconds.
-
-**OTel GenAI spans (v1.26.0) emitted at every LLM call** capture `gen_ai.usage.input_tokens` and `gen_ai.response.finish_reasons` at the call level. Combined with `task_id` propagation to every delegation and recorded wake, and `max_iterations` circuit breakers enforced by the platform, the debugging surface is complete: any failure can be localized to a specific step with the exact context that step received.
-
-| **Debugging capability** | **OpenLegion** | **LangChain agents** | **CrewAI** | **AutoGen** | **OpenAI Agents SDK** |
-|---|---|---|---|---|---|
-| **Every wake recorded, timestamped + agent-attributed — full run state reconstructable by task_id prefix** | Yes — receipts as debugging surface | No — in-memory, lost on exit | No — in-memory | No — in-memory | No — in-memory |
-| **Vault credential access audit log — which secret accessed, by which agent, at which step** | Yes — vault audit, value never logged | No — env var, no audit trail | No — env var | No — env var | No — env var |
-| **OTel GenAI spans v1.26.0 at every LLM call (input_tokens, finish_reasons)** | Yes — stable conventions | LangSmith (LangChain-native) | Not built-in | Not built-in | OpenAI dashboard only |
-| **task_id propagated to every delegation, recorded wake, and LLM span** | Yes — platform-level propagation | Manual trace_id required | Manual | Manual | Not enforced |
-| **max_iterations circuit breaker at the platform layer** | Yes — platform-wide | Per-agent, configurable | Per-agent | Per-agent | Not built-in |
-| **Validator stage catches schema/link/content failures before production** | Yes — CI gate before every PR | Not built-in | Not built-in | Not built-in | Not built-in |
+---
 
 <!-- SCHEMA: FAQPage -->
 
 ## Frequently Asked Questions
 
-### What is AI agent debugging?
+### What is agent tracing?
 
-AI agent debugging is the practice of diagnosing and resolving failures in deployed AI agents — identifying the specific step in a multi-step agentic run where reasoning diverged, tool calls failed, or context exceeded its limit — by reconstructing the agent's full state at the failure point from trace spans, audit logs, and blackboard writes. It is distinct from AI agent testing (pre-production validation against known-good inputs) and AI agent observability (ongoing runtime metrics of a healthy system): debugging is reactive investigation of a specific failure requiring tools that can reconstruct what the model believed to be true at the moment it made the wrong decision. The three failure categories documented in the original ReAct paper (arXiv:2210.03629, Yao et al. 2022) and confirmed in production are infinite loops, hallucinated tool names, and context overflow.
+Agent tracing records one agent run as nested spans: the run, each model call with its input and output, each tool call with its arguments and result, and hand-offs between agents. It is the main tool for debugging, because agent failures rarely raise errors. You read the trace to find the first step where the agent went wrong.
 
-### What are the most common AI agent failure modes?
+### How do I debug an AI agent stuck in a loop?
 
-The three failure categories documented in the ReAct paper (arXiv:2210.03629, Yao et al. 2022) and confirmed in production deployments are: infinite loops (the agent reaches the `max_iterations` circuit breaker without producing a final response — caused by tool dependency cycles, repeated tool errors with no fallback strategy, or goal confusion from context overflow); hallucinated tool names (the agent calls a tool with a name not in the registered registry, typically because the system prompt described tools in natural language without specifying exact name strings); and context overflow (the agent loses track of its goal or repeats completed actions because the context window was silently truncated, evicting the original task specification). Each category requires a different debugging approach: iteration logging and dependency cycle analysis for infinite loops, tool registry validation at startup for hallucinated tool names, and per-call `input_tokens` monitoring with threshold alerts for context overflow.
+Open the last few tool spans. If the same call repeats with the same error, the tool's error message is not telling the model what to do next: rewrite it, and add a rule to stop after two identical failures. If two tools alternate, one is missing data the other needs. Keep a turn limit as a backstop, but fix the cause.
 
-### What are OpenTelemetry GenAI spans and how do I use them for agent debugging?
+### What is the difference between agent tracing and observability?
 
-OpenTelemetry GenAI Semantic Conventions v1.26.0 (released May 2024) first introduced standardized span attributes for LLM call tracing: `gen_ai.request.model` (which model was called — catches routing errors), `gen_ai.usage.input_tokens` (context overflow detection — a spike indicates a large tool result was appended; a sudden drop indicates eviction), `gen_ai.usage.output_tokens` (truncation detection — a drop to 1–5 tokens indicates the model hit `max_tokens`), and `gen_ai.response.finish_reasons` (`"stop"` = normal completion, `"length"` = max_tokens hit, `"content_filter"` = content policy rejection, `"tool_calls"` = tool invocation). The debugging workflow: list all LLM spans in the failed run ordered by timestamp, find the span where `finish_reason` changed from expected to unexpected, and examine `input_tokens` at that span to determine if context overflow contributed.
+Tracing records individual runs in detail so you can debug one of them. Observability watches all runs over time: success rate, latency, cost, error rate, alerts. Observability tells you that something is failing; a trace tells you why this run failed. See [AI agent observability](/learn/ai-agent-observability) for the monitoring side.
 
-### How does LangSmith trace replay work for agent debugging?
+### How do I reproduce an AI agent failure?
 
-LangSmith processes over 1 billion LLM traces per month (Q1 2025) and provides trace replay as its core debugging feature: given a trace ID from a failed production run, the LangSmith UI reconstructs the full step-by-step execution showing each LLM call's full input context, the model's output, each tool call with arguments and results, and cumulative token counts and cost. Trace replay enables reliable reproduction of non-deterministic failures by replaying the exact same inputs with `temperature=0` rather than trying to manually recreate the scenario — the model produces the same failure consistently, allowing testing a fix without waiting for recurrence in production. AgentOps (repo created August 2023, 5,700+ GitHub stars as of July 2026) provides comparable session-level replay with `@agentops.record_action` and `@agentops.record_tool` decorators and a timeline view of every call and state transition.
+Save the model ID, instructions, tool definitions, messages and tool results from the failed run. Replay it with tools stubbed to return the recorded results, several times, and count failures. Then change one thing and replay again. A fix counts when the failure rate drops to zero over the same number of attempts.
 
-### How do I debug an AI agent stuck in an infinite loop?
+### Do agent traces store sensitive data?
 
-Set `max_iterations=20` on all production agent loops and log the iteration count at every LLM call so you can observe when an agent is approaching the limit. When an agent hits the circuit breaker, examine the last 5–10 tool calls in the trace to determine whether they form a dependency cycle (each call waiting for the other's result), represent repeated retries of the same failed tool call, or show the agent pursuing a different goal than the original task. For dependency cycles, make tool call ordering explicit in the system prompt; for repeated tool error retries, add an explicit abandon instruction ("If a tool fails twice with the same error, report the error as your Final Answer"); for goal confusion, check whether the original user request is still in the context window at the failure step — if it was evicted, apply context compression or the blackboard pattern.
+Often, yes. The OpenAI Agents SDK captures model and tool inputs and outputs by default, and most tracers record tool arguments and results. Decide what to capture, redact secrets and personal data in tool arguments, and set a retention period. Setting the SDK's `trace_include_sensitive_data` to `False` leaves model inputs and outputs out of its spans.
 
-### How do I debug hallucinated tool names in AI agents?
+### Which agent tracing tool should I use?
 
-Hallucinated tool names occur when the model emits a tool call with a name not in the registered registry, typically because the system prompt described tools in natural language without specifying exact name strings. The immediate fix: grep logs for `ToolNotFoundError`, extract the hallucinated tool name, and compare it against the registered tool list to determine whether it is a naming mismatch (tool renamed in deployment) or a fully invented name (ambiguous system prompt). The structural fix: update the system prompt to include the exact tool name string alongside each description, and add a `validate_tool_registry()` call at agent startup that raises `ConfigError` if any tool name in the system prompt is not in the registered registry — catching mismatches before the first user request.
+Use the one that matches your framework first: the OpenAI Agents SDK traces by default, LangSmith fits LangChain and LangGraph, and Langfuse is open source and accepts OpenTelemetry from many frameworks. If you want to switch backends later, prefer tools that emit OpenTelemetry spans.
 
-### How do I debug context overflow in a long-running AI agent?
+### Can I see the model's prompts on OpenLegion Platform?
 
-Context overflow is the hardest failure to diagnose because the provider often applies automatic truncation without raising an error. Log `gen_ai.usage.input_tokens` at every LLM call and alert when it exceeds 80% of the model's context limit (160,000 tokens for Claude 3.5 Sonnet's 200,000-token window; 102,400 for GPT-4o's 128,000-token window); a sudden drop in `input_tokens` between consecutive steps indicates an eviction occurred. The OpenAI Assistants API is particularly problematic because it applies automatic truncation at approximately 32,000 tokens with no developer-visible eviction policy — what was kept or dropped is invisible to the developer, making post-mortem reconstruction impossible without external logging. Apply context compression proactively: tool result extraction, sliding window history with pinned original request, or the blackboard pattern to keep context at a fixed target size regardless of task length.
+Not through the API as of December 2026. You can read each run's status, model, cost and error, and each action's input, policy decision, outcome and receipt. For step-level model inputs, a framework you run yourself with a tracer is the better choice.
 
-### How do I write a useful post-mortem for an AI agent failure?
+## Related Pages
 
-An effective agent failure post-mortem requires eight components: incident summary (observable user impact), a timestamp-ordered timeline with `trace_id` and step number references, a specific root cause statement citing the exact step and mechanism, contributing factors (what architectural gap made the root cause possible), a detection gap analysis (time from first failure to first alert), the specific fix applied, a regression test added to CI that would have caught the failure, and a prevention measure addressing the failure class. The regression test is the most commonly skipped and most valuable component — a minimal test starting at the divergence step with reconstructed context, verified at `temperature=0`, prevents the same failure class from shipping in future deployments. Without `trace_id` propagation across all LLM calls, tool calls, and blackboard writes, the timeline reconstruction step becomes guesswork.
-
-## Start Debugging with Structured Traces
-
-Agent debugging is state reconstruction. The tools that matter are not error monitors — they are trace replay systems, structured loggers with `trace_id` propagation, and audit logs with per-step attribution.
-
-Set `max_iterations` on every loop. Log `input_tokens` at every LLM call. Put exact tool name strings in every system prompt. Validate the tool registry at startup. Write the regression test before closing the incident ticket.
-
-[Embed agents in your product](/platform) — `task_id` propagated to every delegation and recorded wake, OTel GenAI spans at every LLM call, vault audit logs for credential access, and `max_iterations` circuit breakers enforced by the platform.
+- [AI agent observability: metrics, monitoring and alerts](/learn/ai-agent-observability)
+- [AI agent testing: regression sets and evals](/learn/ai-agent-testing)
+- [AI agent error handling: retries, fallbacks and timeouts](/learn/ai-agent-error-handling)
+- [AI agent tool use: function calling, MCP and approvals](/learn/ai-agent-tool-use)
+- [AI agent context window management](/learn/ai-agent-context-window)
+- [Parallel AI agents: tool calls, fan-out and rate limits](/learn/ai-agent-parallelization)
