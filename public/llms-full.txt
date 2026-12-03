@@ -3122,11 +3122,11 @@ Keep personal data in fields excluded from the hash and erase by redacting them,
 
 The hosted Platform exposes events and action receipts that your integration can collect for an audit trail. OpenLegion App offers a workspace data download under Settings → Your data when account data controls are enabled. To keep an independent log, record the events and receipts your integration needs in your own store.
 
-<!-- https://www.openlegion.ai/en/learn/ai-agent-benchmarks | last_updated: 2026-06-19 -->
+<!-- https://www.openlegion.ai/en/learn/ai-agent-benchmarks | last_updated: 2026-12 -->
 
 # AI Agent Benchmarks: SWE-bench, GAIA, WebArena, and Private Evals
 
-AI agent benchmarks are standardized task suites measuring agent performance on specific categories of work: software engineering (SWE-bench), multi-step reasoning (GAIA), multi-environment interaction (AgentBench), policy-compliant tool use (tau-bench), and web automation (WebArena). Public benchmark scores serve two valid purposes: coarse model shortlisting and regression detection. They do not predict production performance. A 20-40 percentage point drop from public benchmark to real task distribution is routinely observed. Private evals on your own task samples are the production readiness signal.
+AI agent benchmarks are task suites with a fixed scoring method: SWE-bench for code fixes, GAIA for research questions, WebArena and OSWorld for web and desktop tasks, τ-bench for tool use under business rules. By late 2026, several of the best known have been saturated or contaminated, and the newer ones are harder and longer. Use public scores to shortlist models. Decide with a private eval on your own tasks.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -3136,209 +3136,185 @@ AI agent benchmarks are standardized task suites measuring agent performance on 
 
 ### The Benchmark-to-Production Gap
 
-A model scoring 49% on SWE-bench Verified does not necessarily solve 49% of your software engineering tickets. The benchmark measures performance on 500 human-verified GitHub issue patches drawn from 300 Python repositories: a specific task distribution. Your production task distribution differs in language mix, codebase size, issue complexity, test coverage, and domain. That difference alone accounts for 15-25 percentage points of gap in most documented cases.
+A score is a pass rate on one task distribution, run with one harness. SWE-bench Verified is 500 Python issues from 12 repositories. If your tickets are TypeScript, span services or lack tests, the score says little about your pass rate, and no public source measures that gap for you.
 
-Two additional factors compound the gap:
+Three things widen the gap:
 
-**Scaffold dependency**: the same model with different agent scaffolds (different system prompt, tool configuration, retry logic, memory access) produces 10-15 point variance on SWE-bench Verified. Leaderboard submissions disclose the scaffold, but rarely in enough detail to reproduce. A score achieved with a 2,000-token system prompt and 8-step retry loop does not transfer to a 200-token prompt with 3 retries.
+**Scaffold dependency.** The agent around the model (prompt, tools, retries, context management) changes the result. On SWE-bench Verified, Claude 4.5 Opus (high effort) scores 76.8% in the shared bash-only harness, and Claude 4.5 Opus inside a vendor's agent scores 79.2% ([swebench.com](https://www.swebench.com/), checked 2026-12-04). Compare entries only when you know the harness.
 
-**Contamination risk**: frontier models trained on web-crawled data may have ingested benchmark questions. GAIA's 466 questions have been public since November 2023 (arXiv:2311.12983). SWE-bench Verified instances are drawn from public GitHub issues. The degree of contamination is unknown and not disclosed by model providers. Contamination inflates benchmark scores relative to held-out private tasks.
+**Contamination.** Benchmarks built from public data leak into training data. In February 2026 OpenAI stopped reporting SWE-bench Verified after finding that frontier models could reproduce the original human-written fixes ([OpenAI](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/), 2026-02-23).
 
-The 20-40 point benchmark-to-production gap is the combined effect of these three factors. Plan for it: use benchmark scores to eliminate clearly unsuitable models, not to predict production pass rates.
+**Flawed tasks.** The same audit found that at least 59.4% of 138 hard Verified problems it examined had tests that reject correct solutions. Other maintainers have repaired their suites in place: τ-bench fixed its airline and retail tasks in February 2026, and Terminal-Bench 2.1 fixed 28 tasks in May 2026.
 
 ### Benchmark Gaming and Leaderboard Saturation
 
-By early 2026, the gap between the top three models on SWE-bench Verified had compressed to less than 5 percentage points. On GAIA Level 1, frontier model scores exceed 72% against a human baseline of 95%. On easier sub-tasks, multiple models cluster within statistical noise of each other. This is saturation: the benchmark has stopped differentiating between capable models.
+Many 2026 leaderboards top out above their human baselines: GAIA (94.35% against 92%), OSWorld-Verified (90.19% against 72.36%) and WebArena (86.1% against 78.24%). Once a benchmark saturates, the remaining differences are mostly harness, noise and task errors.
 
-Saturation shifts the decision-making burden to private evals. When the public leaderboard separates models by 2-3 points and scaffold variance is 10-15 points, the leaderboard position has less predictive value than a 50-task private eval on your actual workload.
-
-Benchmark gaming is related but distinct: a lab optimizes scaffolding, prompting, and post-processing specifically for a benchmark's format without improving underlying capability. The tell is disproportionate benchmark improvement vs. downstream task improvement. Methodology transparency, specifically whether the submission includes the exact scaffold, prompt, and post-processing pipeline, is the disclosure standard that separates credible leaderboard entries from gamed results.
+Gaming is a separate problem: tuning a harness to one benchmark's format, or exploiting its checker. Terminal-Bench published a leaderboard integrity policy in April 2026 and hardened its verifiers against reward hacking in November. Most leaderboards accept self-run submissions, so prefer results the maintainers verified.
 
 ### What Benchmark Scores Are Actually Useful For
 
-Four uses where public benchmark scores provide genuine signal:
+1. **Coarse model filtering**, so your private eval compares three candidates instead of ten.
+2. **Regression detection** on a fixed slice when a new model version appears.
+3. **Cross-model comparison under one harness**, such as SWE-bench's bash-only setup.
+4. **Tracking the field**: which benchmarks are saturating and which still separate models.
 
-1. **Coarse model filtering**: eliminate models below a threshold before running private evals. A model scoring <20% on SWE-bench Verified is unlikely to handle Python bug-fixing tasks even with scaffold improvements. Use benchmarks to reduce the private eval candidate list from ten models to three.
+They are not a deployment decision, a cost-per-task prediction, or a way to compare agent products running different models.
 
-2. **Regression detection**: run the same benchmark slice on each new model release to detect capability regression between versions. A 5-point SWE-bench drop on a model update is an early signal to re-evaluate production configuration before deployment.
+## Where the Leaderboards Stand (December 2026)
 
-3. **Cross-architecture comparison**: benchmarks enable apples-to-apples comparison across model families under controlled conditions that your own infrastructure does not provide. Comparing GPT-4o and Claude Sonnet on your production tasks requires API access to both and controlled experimental design; SWE-bench provides this comparison at low cost.
+Top scores on each benchmark's official leaderboard, checked on 2026-12-04. "Self-reported" means the maintainers did not re-run the submission.
 
-4. **Research tracking**: monitor benchmark progress to understand the rate of capability improvement in the field. The ~25-point frontier improvement on SWE-bench Verified over 18 months through October 2024 is a data point for planning agent system capability timelines.
+| Benchmark | Top score | Entry and date | Human baseline |
+|---|---|---|---|
+| SWE-bench Verified | 79.2% (self-reported) | Sonar Foundation Agent + Claude 4.5 Opus, 2025-12-05 ([swebench.com](https://www.swebench.com/)) | Not stated |
+| SWE-Bench Pro (public set) | 61.5% ± 3.1 | Muse Spark 1.1 ([Scale](https://labs.scale.com/leaderboard/swe_bench_pro)) | Not stated |
+| GAIA (test set) | 94.35% (self-reported) | Keen AgenticOS V1.1, 2026-11-03 ([results](https://huggingface.co/datasets/gaia-benchmark/results_public)) | 92% |
+| WebArena | 86.1% (self-reported) | Narada AI Code, 09/2026 ([leaderboard sheet](https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ)) | 78.24% |
+| OSWorld-Verified | 90.19% | Intelligence-Indeed Agent, 2026-07-25 ([OSWorld](https://os-world.github.io/)) | 72.36% |
+| τ²-bench (3 domains, Pass^1) | 87.9% | Qwen3.5-397B-A17B ([taubench.com](https://taubench.com)) | Not stated |
+| τ³-Banking (Pass^1) | 55.2% | Qwen 3.8 Max ([taubench.com](https://taubench.com)) | Not stated |
 
-What benchmark scores are not useful for: making binary deployment decisions, predicting cost-per-task on production workloads, or comparing agent platforms that use different underlying models.
+The newest SWE-bench Verified entry is dated 2026-02-26. The board has effectively stopped moving since the major labs moved to SWE-Bench Pro.
 
 ## SWE-bench: Software Engineering Agent Benchmarks
 
 ### SWE-bench Verified: Methodology and What the Score Means
 
-SWE-bench Verified is the current standard for software engineering agent evaluation. The dataset contains 500 problem instances, each consisting of a GitHub issue, the pre-fix repository state, and a test suite that validates the correct fix. The 500 instances were sampled from 12,000 GitHub issues across 300 Python repositories and then human-verified to confirm each issue is correctly solvable and each test suite is reliable. The full SWE-bench dataset has 2,294 instances; SWE-bench Lite uses 300 instances and typically scores 3-8 points higher than Verified due to easier instance selection.
+The full SWE-bench test set has 2,294 task instances from 12 Python repositories. Each instance is a real GitHub issue, the repository at the commit before the fix, and the tests the fix made pass. The agent must produce a patch. It scores if the failing tests now pass and the previously passing tests still do. SWE-bench Lite is a 300-instance subset.
 
-Evaluation procedure: the agent receives the repository snapshot and the issue description. It must produce a git patch that, when applied, causes the previously failing tests to pass without breaking any existing tests. No internet access. No execution of arbitrary code outside the test framework. The score is the percentage of instances where the agent's patch passes all tests.
+SWE-bench Verified is 500 instances that OpenAI had human developers screen in August 2024, removing underspecified issues and unfair tests ([OpenAI](https://openai.com/index/introducing-swe-bench-verified/)). It became the standard coding score, then saturated; in February 2026 OpenAI stopped reporting it. Quote a Verified score only with its harness and date.
 
-The scaffold matters as much as the model. The same base model with different scaffolds (different retrieval strategy for locating relevant files, different retry logic for failing tests, different context management for large codebases) produces 10-15 point variance. When comparing leaderboard entries, always check whether the scaffold is disclosed and whether it's reproducible on your infrastructure.
+### SWE-Bench Pro: The Successor
 
-### SWE-bench Scores: October 2024 Leaderboard
-
-As of October 2024 (the most recent publicly verified snapshot with disclosed scaffold details):
-
-| **Model + Scaffold** | **SWE-bench Verified** | **SWE-bench Lite** |
-|---|---|---|
-| Claude Sonnet 3.5 (Anthropic SWE-agent) | **49.0%** | ~52% |
-| GPT-4o (SWE-agent) | **33.2%** | ~36% |
-| Frontier model cluster (top 3) | <5 point gap | <5 point gap |
-| Human developer baseline | ~87% | ~87% |
-
-The ~25-point improvement in frontier model SWE-bench scores between April 2023 and October 2024 represents genuine progress, but the human baseline of ~87% illustrates the gap that remains. The human baseline measures professional developer performance on the same instances: it is not 100% because some instances are genuinely ambiguous or require architectural context not present in the repository snapshot.
-
-Ceiling effects are visible: improvement from 40% to 49% (9 points) took more development effort than the improvement from 10% to 33% (23 points). This is the saturation pattern.
+Scale AI's SWE-Bench Pro (September 2025) has 1,865 tasks from 41 repositories, split into a public set of 731 tasks from copyleft repositories, a private set of 276 from 18 proprietary codebases, and 858 held-out tasks ([leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro)). Tasks need larger, multi-file changes, and the copyleft and proprietary sources make training exposure less likely. The top public-set score on 2026-12-04 is 61.5%, so it still separates models, and OpenAI now recommends it in place of Verified.
 
 ### When to Use SWE-bench for Agent Selection
 
-SWE-bench Verified is the right benchmark for your evaluation if:
-- Your production workload is primarily Python codebase modification
-- Tasks involve fixing bugs identified in GitHub-style issue descriptions
-- Your codebase has meaningful test coverage (SWE-bench measures test-validated fixes)
-- You are comparing models that will use similar scaffolding in production
+SWE-bench is useful signal if:
+- Your workload is fixing issues in existing code, with tests that define "done"
+- You compare models in the same harness, such as the bash-only view
+- You read Pro rather than Verified for frontier models
 
-SWE-bench is a poor predictor of production performance if:
-- Your primary language is not Python (TypeScript, Go, Rust, Java are not represented)
-- Tasks involve architectural decisions or new feature generation (benchmark is bug-fix oriented)
-- Your codebase has minimal test coverage (no tests means no way to validate agent patches)
-- Your production scaffold differs substantially from the benchmark scaffold
+It is a poor predictor if:
+- Your main language isn't Python (Pro includes more; SWE-bench Multilingual covers nine languages)
+- The work is design, new features or review rather than bug fixing
+- Your codebase lacks tests, so you couldn't check an agent's patch anyway
 
-For non-Python engineering tasks or architectural review, GAIA Level 2/3 may provide better signal on reasoning capability. For [agentic workflows](/learn/agentic-workflows) that combine engineering with external tool use, AgentBench's OS and database environments are closer analogs.
+For [AI coding agents](/learn/ai-coding-agents) that also run commands, Terminal-Bench (below) is the closer match.
 
 ## GAIA: General AI Assistant Benchmark
 
 ### GAIA Methodology: Three Difficulty Levels
 
-GAIA (Google DeepMind / Meta, 2023; arXiv:2311.12983) is a benchmark of 466 hand-crafted questions designed to resist memorization. Questions require multi-step reasoning, live tool execution (web search, file parsing, code execution), and multi-modal comprehension. The three levels measure distinct capabilities:
+GAIA (Meta FAIR, Hugging Face and AutoGPT, November 2023; [arXiv:2311.12983](https://arxiv.org/abs/2311.12983)) has 466 questions that are simple for people but need browsing, file reading, multimodal understanding and several reasoning steps. Answers are short and checked by exact match; the test set's answers are withheld.
 
-**Level 1**: Single-step or two-step reasoning with one tool. Frontier models score approximately 72% on Level 1; human annotators score approximately 95%. The 23-point gap at Level 1 primarily reflects model errors in basic factual retrieval and single tool execution.
+Questions are graded by difficulty. **Level 1** needs few steps and little or no tool use. **Level 2** needs several steps and a combination of tools. **Level 3** needs long sequences of actions and broad tool use. In the paper, human respondents scored 92% and GPT-4 with plugins scored 15%.
 
-**Level 2**: Multi-step reasoning requiring 2-4 tools and information synthesis across steps. Frontier models score approximately 45% on Level 2; humans approximately 88%. The 43-point gap reflects compounding errors in multi-step chains: each step's error rate multiplies.
-
-**Level 3**: Complex multi-step reasoning with 5+ steps, multi-modal inputs, and ambiguous intermediate steps. Frontier models score approximately 40%; humans approximately 92%. The 52-point gap at Level 3 is the benchmark's headline finding: tasks that are straightforward for a careful human remain out of reach for current frontier agents.
-
-GAIA's design specifically resists contamination: questions are hand-crafted, the test set is not public (only validation set questions are published), and many questions reference documents that did not exist before the benchmark was created.
+That gap has closed. The top test-set submission, Keen AgenticOS V1.1 (2026-11-03), scores 94.35% overall: 97.8% on Level 1, 93.7% on Level 2 and 89.8% on Level 3. Submissions are run by the submitters.
 
 ### GAIA vs. SWE-bench: What Each Measures
 
-SWE-bench and GAIA are orthogonal, not alternatives. A model that excels at SWE-bench (tight code editing loop, precise patch generation) may score poorly on GAIA Level 3 (broad reasoning, multi-modal synthesis, long context management across tool outputs). Conversely, a GAIA Level 2 leader may not produce clean git patches.
+SWE-bench rewards a tight edit-and-test loop in one repository. GAIA rewards finding and combining facts across the web and files. A model can lead one and not the other.
 
-Select the benchmark that matches the agent's actual task type:
-- Python bug-fix tasks -> SWE-bench Verified
-- Research, analysis, multi-source synthesis -> GAIA Level 2 or 3
-- Both -> run both; expect different model rankings
+- Code fixes in a repository → SWE-Bench Pro
+- Research and multi-source synthesis → GAIA Level 2 and 3, or BrowseComp for hard-to-find facts
+- Both → run both and expect different rankings
 
-The [AI agent evaluation guide](/learn/ai-agent-evaluation) covers how to combine benchmark signal with task-specific private eval design.
+The [AI agent evaluation guide](/learn/ai-agent-evaluation) covers how to combine benchmark signal with your own eval design.
 
 ## AgentBench: Multi-Environment Agent Evaluation
 
-### AgentBench v0.2: Eight Environments
+### AgentBench: Eight Environments
 
-AgentBench (ICLR 2024; arXiv:2308.03688) evaluates agents across eight distinct environments in a single benchmark suite:
-
-| **Environment** | **Task type** | **Typical frontier score** |
-|---|---|---|
-| OS (Bash shell) | File system manipulation, scripting | ~70% |
-| Database (SQL) | Query generation, schema navigation | ~65% |
-| Knowledge Graph | SPARQL, multi-hop queries | ~55% |
-| ALFWorld | Household navigation (text) | ~60% |
-| WebShop | E-commerce product search + purchase | ~25% |
-| Mind2Web | Web task following natural language | ~30% |
-| Card Game | Strategy under incomplete information | ~40% |
-| Lateral Thinking | Reasoning outside standard patterns | ~35% |
-
-Most frontier models score below 50% on the harder environments (WebShop, Mind2Web, Lateral Thinking). The same model scoring 70% on OS tasks scores 25% on WebShop: a 45-point within-model variance that aggregate scores obscure.
+AgentBench (Tsinghua University and others, ICLR 2024; [arXiv:2308.03688](https://arxiv.org/abs/2308.03688)) tested 29 models across eight environments: operating system, database, knowledge graph, digital card game, lateral thinking puzzles, house-holding (ALFWorld), web shopping (WebShop) and web browsing (Mind2Web).
 
 ### Reading AgentBench Results: Environment-Level Analysis
 
-Aggregate AgentBench scores are useful only for coarse elimination: a model with an aggregate below 40% is unlikely to handle any environment well. For deployment decisions, always request or reproduce the per-environment breakdown.
-
-Environment-level analysis gives you three actionable signals:
-
-**Task type match**: if your production agent primarily operates a Bash shell (DevOps automation, file processing), the OS environment score is more predictive than the aggregate. If your agent performs web shopping-style tasks (e-commerce automation, price comparison), the WebShop score is the relevant signal, and it will be dramatically lower than the OS score for the same model.
-
-**Capability ceiling identification**: if the top model scores 30% on Mind2Web and your agent requires web navigation, you have a production ceiling to plan around. HITL (human-in-the-loop) at web navigation checkpoints may be necessary until scores improve. The [human-in-the-loop guide](/learn/human-in-the-loop-ai-agents) covers checkpoint design for low-confidence agent steps.
-
-**Cross-model differentiation at environment level**: two models with identical aggregate AgentBench scores may have opposite strengths: one strong on OS/DB (structured environments) and one strong on WebShop/Mind2Web (unstructured web). Aggregate scores mask this differentiation; per-environment scores reveal it.
+Its 2023 rankings are history, but the lesson holds: an aggregate hides that one model can be strong in structured environments (a shell, SQL) and weak in open ones (shopping, browsing). Read the environment that matches your workload, not the average.
 
 ## tau-bench and WebArena: Tool-Use and Web Automation
 
 ### tau-bench: Policy-Compliant Tool Use
 
-tau-bench (Sierra AI, 2024) evaluates agent performance on customer service tasks in retail and airline domains. The benchmark is distinctive because it measures not just whether the agent completes the task but whether it complies with business policy while completing it: a dimension absent from SWE-bench, GAIA, and AgentBench.
+τ-bench (Sierra, June 2024; [arXiv:2406.12045](https://arxiv.org/abs/2406.12045)) puts an agent in a customer-service conversation with a simulated user, a set of API tools and a policy document, in retail and airline domains. A task passes only if the final database state is correct, so a refund the policy forbids fails even if the user is happy. It introduced **pass^k**: the chance that the agent succeeds on all of k attempts at the same task. In the paper, GPT-4o passed under 50% of retail tasks and under 25% at pass^8.
 
-Each tau-bench task involves: identifying the relevant policy from a policy document, calling the correct tools in the correct sequence, maintaining multi-turn dialogue with a simulated user, and producing an outcome that satisfies both the user's request and the applicable business rule. Tasks fail if the agent violates policy (refunds a non-refundable fare, grants a discount the policy doesn't allow) even if the user is satisfied.
-
-As of 2025, GPT-4o achieves approximately 60% on retail tasks and 42% on airline tasks in tau-bench. The policy compliance dimension makes tau-bench the most production-relevant benchmark for enterprise customer-facing agents where regulatory or contractual requirements govern permissible actions. If your agent interacts with customers under defined business rules, tau-bench pass rate is a more meaningful predictor of production behavior than SWE-bench or GAIA.
+τ²-bench (June 2025) added a telecom domain where the user also acts on the system. In 2026 the maintainers fixed retail and airline tasks and added τ³ domains for banking and voice. On 2026-12-04 the τ²-bench top is 87.9% Pass^1, while the newer τ³-Banking top is 55.2%. For an agent acting for customers under business rules, this is the closest public analogue.
 
 ### WebArena: Real Web Automation at Scale
 
-WebArena (2023) evaluates agent performance on 812 tasks across five sandboxed websites replicating real web applications: an e-commerce site, a social forum, a code repository, a content management system, and a map service. Tasks require multi-step navigation in rendered pages (clicking, form filling, search, navigation across page transitions) rather than structured API calls.
+WebArena (Carnegie Mellon, 2023; [arXiv:2307.13854](https://arxiv.org/abs/2307.13854)) has 812 tasks on self-hosted sites: a shopping site and its admin panel, a Reddit-like forum, GitLab, a map, and Wikipedia. Agents work in rendered pages, and tasks are checked by the resulting state or answer. In the paper, humans completed 78.24% and the best GPT-4 agent 14.41%.
 
-State-of-the-art WebArena performance was below 40% as of mid-2025. The benchmark's difficulty reflects a fundamental challenge in web automation: the agent must parse rendered HTML, identify interactive elements, handle dynamic page states, and recover from navigation errors, all without the structured interfaces that OS/DB environments provide.
-
-The below-40% ceiling on WebArena justifies a production design principle for browser-automation agents: plan for human-in-the-loop escalation at low-confidence steps. An agent that completes 35% of web tasks autonomously and escalates the rest to a human operator delivers more value than one that attempts all tasks and produces incorrect outcomes on 65%.
+Results have since passed the human figure: the community leaderboard's top row reports 86.1% (September 2026), submitted by the vendor itself. ServiceNow's WebArena-Verified re-audits the tasks and adds a harder subset. For [browser-use agents](/learn/browser-use-agents), the hard part is now less clicking through a known site and more long tasks, sign-ins and deciding what to submit.
 
 ### Benchmark Selection Guide
 
 | **Agent task type** | **Primary benchmark** | **Secondary signal** |
 |---|---|---|
-| Python bug-fix, code review | SWE-bench Verified | SWE-bench Lite for speed |
-| Research, multi-source analysis | GAIA Level 2/3 | AgentBench Knowledge Graph |
-| Multi-tool, multi-environment | AgentBench (per-environment) | GAIA Level 1 sanity check |
-| Customer service, policy compliance | tau-bench | Private eval on your policies |
-| Web automation, browser tasks | WebArena | tau-bench if user-facing |
-| None match your task type | Private eval (>=100 tasks) | Any benchmark for coarse filtering |
+| Fixing code in a repository | SWE-Bench Pro | SWE-bench Verified in a fixed harness |
+| Terminal and DevOps work | Terminal-Bench | SWE-Bench Pro |
+| Research, multi-source answers | GAIA Level 2/3 | BrowseComp |
+| Customer service under policy | τ²/τ³-bench (pass^k) | Private eval on your policies |
+| Web tasks in a browser | WebArena-Verified | OSWorld for desktop apps |
+| Long professional tasks in real software | Agents' Last Exam | GDPval |
+| None match your task type | Private eval | Any benchmark for coarse filtering |
+
+## Computer Use, Terminal and Browsing Benchmarks
+
+### OSWorld: desktop computer use
+
+OSWorld (April 2024; [arXiv:2404.07972](https://arxiv.org/abs/2404.07972)) has 369 tasks in real desktop applications such as LibreOffice, GIMP, Chrome, Thunderbird and VS Code, each checked by a script. Humans completed 72.36%; the best model in the paper, 12.24%. On OSWorld-Verified (July 2025) the top entry is now 90.19% (2026-07-25).
+
+### Terminal-Bench: agents in a shell
+
+Terminal-Bench scores agents on tasks completed in a real terminal, such as building software, configuring services or analysing data, checked by tests in a container. Version 2.0 (November 2025) is the one most model cards quote; versions 2.1 through 4.1 (May to November 2026) fixed tasks, added harder ones, removed saturated ones and hardened verifiers ([tbench.ai news](https://www.tbench.ai/news)). Always say which version a score is for.
+
+### BrowseComp: finding hard-to-find facts
+
+BrowseComp (OpenAI, April 2025; [arXiv:2504.12516](https://arxiv.org/abs/2504.12516)) has 1,266 questions whose answers are short and easy to check but hard to find. Human trainers solved 29.2% of the problems they attempted and gave up on most of the rest after two hours. In the paper, OpenAI's Deep Research scored 51.5%. There is no maintained official leaderboard, so later scores are vendor-reported.
+
+### Agents' Last Exam (AgentHLE) and GDPval
+
+**Agents' Last Exam**, from Berkeley RDI, was first published at agenthle.org, which now redirects to [agents-last-exam.org](https://agents-last-exam.org/). It measures long-horizon, economically valuable tasks with verifiable outcomes in professional software such as Adobe After Effects, Siemens NX and Unreal Engine. On 2026-12-04 its site reports 1,500+ tasks across 55 sub-industries, collected toward a 5,000-task target ([GitHub](https://github.com/rdi-berkeley/agents-last-exam)).
+
+**GDPval** (OpenAI, September 2025; [announcement](https://openai.com/index/gdpval/)) has experts compare model deliverables with professionals' work on tasks from 44 occupations: the quality of a finished product rather than a pass/fail check.
 
 ## Private Benchmarks: Evaluating on Your Own Task Distribution
 
 ### Why Private Evals Are Required for Production Decisions
 
-Public benchmarks measure performance on their task distribution. Your production workload is a different task distribution. The only way to measure performance on your distribution is to evaluate on a sample of your actual tasks: a private eval.
+Public benchmarks measure their task distribution. The only way to measure yours is to evaluate on a sample of your real tasks.
 
-Statistical requirements for a private eval to produce reliable signal: a minimum of 100 tasks gives +-10 percentage points of confidence at the 95% level. 200 tasks gives +-7 points. 400 tasks gives +-5 points. Below 50 tasks, confidence intervals are too wide to distinguish between models with similar capability levels.
+Size it with arithmetic, not folklore. For a pass rate near 50%, the 95% margin of error is about ±14 points with 50 tasks, ±10 with 100, ±7 with 200 and ±5 with 400. When you compare two configurations, run both on the same tasks and compare them task by task (for example with McNemar's test). Paired comparison detects smaller differences than two separate pass rates.
 
-Private eval design principles:
-1. **Random sample from production logs**: do not hand-pick representative tasks. Random sampling captures your actual task distribution including edge cases.
-2. **Hold out the eval set**: never use the eval tasks for prompting, fine-tuning, or scaffold optimization. Contaminating the eval set produces optimistic results that don't generalize.
-3. **Score consistency**: define your scoring rubric before running the eval. Post-hoc rubric adjustment to match results is a form of benchmark gaming.
-4. **Scaffold parity**: run all candidate models with the same scaffold. Scaffold differences confound model comparison.
+Design principles:
+1. **Sample at random from real work.** Hand-picked tasks miss the edge cases that fail in production.
+2. **Hold the set out.** Never tune prompts or tools on it.
+3. **Fix the rubric first**, before you see results.
+4. **Keep the harness equal**, or you are measuring the harness.
+5. **Run each task more than once** and report pass^k when reliability matters.
 
 ### Running Private Benchmarks Without Third-Party Data Exposure
 
-Many production workloads contain sensitive data (customer PII, proprietary code, internal documents) that cannot be sent to third-party evaluation platforms. Private eval must happen in your own infrastructure.
+De-identify customer data and proprietary code where you can, and keep the eval set and scoring in your own infrastructure. Whatever you send to a hosted model provider leaves your network; if the data must stay inside, so must inference.
 
-On the hosted OpenLegion Platform, use a test workspace for each benchmark configuration. Submit the same de-identified task and fixtures to each workspace, then score the output and inspect the recorded actions. A receipt shows what ran on that attempt. To compare a second template version, submit a new test run and use the same scoring rubric. [Workspace and run model](https://docs.openlegion.ai/platform/how-it-works)
-
-For teams running a private evaluation harness on Kubernetes, mount the task set read-only and run the scoring function inside the container. If the evaluation data must stay within your network, run inference there as well. Requests to a hosted model provider carry the input that provider needs to generate its response.
+On [OpenLegion Platform](/platform), test mode runs real models on a free monthly allowance, separate from live workspaces. A workspace created on a pinned template version, such as `support@3`, stays on that version, so one test workspace per version lets you compare them side by side. Send each the same tasks, score the outputs with your rubric, and read each action's receipt to see which tools ran with what input ([How the Platform runs an agent](https://docs.openlegion.ai/platform/how-it-works)).
 
 ### Tracking Private Eval Results Over Time
 
-A one-time private eval is a point-in-time snapshot. Production agent systems change: model providers update models, scaffolds are revised, task distributions drift. A governance-grade private eval program runs on a defined cadence:
+A one-time eval is a snapshot. Run the full eval before each change to the model, prompt or tools; run a fixed slice on a schedule to catch silent provider changes; and resample tasks from recent work now and then, so the set still looks like your workload.
 
-- **Pre-deployment eval**: run before any model or scaffold change reaches production. Minimum 100 tasks, same rubric as the baseline eval.
-- **Weekly regression check**: run a 50-task slice on the current production configuration. Detect capability regressions from silent model updates.
-- **Quarterly distribution audit**: resample 200 tasks from recent production logs and compare against the baseline eval. Detect task distribution drift that makes the baseline eval unrepresentative.
-
-The [AI agent observability guide](/learn/ai-agent-observability) covers how to instrument agents to collect the task samples and outcome signals needed for ongoing private eval programs without manual annotation.
+The [AI agent observability guide](/learn/ai-agent-observability) covers collecting the traces and outcomes that feed this.
 
 ## OpenLegion's Take
 
-Public AI agent benchmark scores are useful for eliminating clearly unsuitable models and tracking industry-wide progress. They are not production deployment criteria. The benchmark-to-production gap, typically 20-40 percentage points driven by task distribution shift, scaffold dependency, and contamination, makes public leaderboard positions unreliable predictors of how a model performs on your workload.
+Public benchmarks are a good shortlist tool and a poor decision tool, and 2026 made that plainer. The scores most quoted a year ago now top out at or above their human baselines, and SWE-bench Verified was dropped by a major lab for flawed tests and contamination. The benchmarks that still separate models (SWE-Bench Pro, τ³, Terminal-Bench's current versions, Agents' Last Exam) are newer, harder and longer.
 
-The benchmark landscape in mid-2026 is saturated at the frontier for standard task categories: top models cluster within 5 points on SWE-bench, and GAIA Level 1 is approaching ceiling. The meaningful differentiation has shifted to harder variants (GAIA Level 3, WebArena's complex navigation tasks, tau-bench's policy compliance dimension) and to private evals on production task distributions.
-
-Private eval is not a research exercise: it is an operational requirement for teams making deployment decisions. A 100-task private eval costs roughly 2-4 hours of engineering time and API spend in the range of $10-100 depending on model. The alternative is deploying a model on public benchmark signal and discovering the production gap when task failure rates surface in your [AI agent observability](/learn/ai-agent-observability) dashboards.
-
-The benchmark suites covered in this guide (SWE-bench, GAIA, AgentBench, tau-bench, WebArena) each measure a specific capability dimension. None measures your capability dimension. Use them as a starting filter, not a finishing criterion. The [AI agent evaluation guide](/learn/ai-agent-evaluation) covers the full evaluation methodology from benchmark selection through production quality gates.
+Read every score with three questions: which version, which harness, and who ran it. Then spend your effort on a private eval: a hundred of your own tasks, scored with a fixed rubric and compared task by task, say more about your deployment than any leaderboard. The [AI agent evaluation guide](/learn/ai-agent-evaluation) covers the method.
 
 ## Get Started
 
-**Compare two configurations using the same private benchmark tasks and scoring rubric.**
+**Compare two template versions on the same private tasks in test mode.**
 [Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [Explore AI Agent Evaluation](/learn/ai-agent-evaluation)
 
 ---
@@ -3349,35 +3325,39 @@ The benchmark suites covered in this guide (SWE-bench, GAIA, AgentBench, tau-ben
 
 ### What are AI agent benchmarks and what are they used for?
 
-AI agent benchmarks are standardized task suites with defined evaluation protocols and public leaderboards measuring agent performance on specific task categories: software engineering (SWE-bench), multi-step reasoning (GAIA), multi-environment interaction (AgentBench), tool-use policy compliance (tau-bench), and web automation (WebArena). They serve four valid purposes: coarse model filtering before private evals, regression detection across model versions, cross-architecture comparison under controlled conditions, and tracking field-wide capability progress. They do not reliably predict production pass rates on your specific task distribution.
+Task suites with fixed scoring and public leaderboards: SWE-Bench Pro for code fixes, GAIA and BrowseComp for research, WebArena and OSWorld for web and desktop tasks, τ-bench for tool use under business rules, Terminal-Bench for shell work. Use them to shortlist models and catch regressions. They do not predict your pass rate on your own tasks.
 
 ### What is the benchmark-to-production gap?
 
-The benchmark-to-production gap is the difference between a model's public benchmark score and its actual pass rate on production tasks, typically 20-40 percentage points. Three factors drive it: task distribution shift (the benchmark's task distribution differs from yours), scaffold dependency (10-15 point variance from the same model with different prompt and retry configuration), and contamination risk (frontier models may have been trained on benchmark questions). Plan for this gap when interpreting public leaderboard results.
+The difference between a public score and your pass rate on your own work. It comes from a different task distribution, a different harness, and contamination of public benchmarks in training data. No public figure tells you its size for your workload; a private eval does.
 
 ### What does a SWE-bench Verified score mean?
 
-SWE-bench Verified measures the percentage of 500 human-verified GitHub issue instances where an agent produces a git patch that passes the associated test suite. As of October 2024, Claude Sonnet 3.5 achieved 49.0% and GPT-4o achieved 33.2% using disclosed scaffolds. The score is specific to Python bug-fixing tasks in repositories with test coverage. It is a reliable signal for agent selection on Python codebase work but does not generalize to other languages, architectural decisions, or codebases without test suites.
+The share of 500 human-screened Python GitHub issues for which the agent's patch makes the issue's tests pass without breaking others. The official board's top entry is 79.2% (December 2025). OpenAI stopped reporting it in February 2026, citing flawed tests and contamination, and recommends SWE-Bench Pro.
 
 ### What are GAIA's three difficulty levels?
 
-GAIA (arXiv:2311.12983) contains 466 hand-crafted questions at three levels. Level 1 requires single or two-step tool use: frontier models score approximately 72% vs. humans at 95%. Level 2 requires 2-4 tools and multi-step synthesis: frontier models score approximately 45% vs. humans at 88%. Level 3 requires 5+ steps with multi-modal inputs: frontier models score approximately 40% vs. humans at 92%. The 52-point gap at Level 3 is the benchmark's defining result: tasks routine for a careful human remain out of reach for current frontier agents.
+GAIA's 466 questions are graded by how many steps and tools they need. Level 1 needs few steps and little tool use, Level 2 several steps and tools, Level 3 long sequences of actions. Humans scored 92% in the 2023 paper. On 2026-12-04 the top test-set submission scores 94.35% overall, including 89.8% on Level 3.
 
 ### When should I use private benchmarks instead of public ones?
 
-Always use private benchmarks for production deployment decisions. Public benchmarks measure performance on their specific task distribution, which differs from your production workload. Run a private eval with a minimum of 100 tasks (+-10 percentage points at 95% confidence) sampled randomly from your production logs. Public benchmarks are appropriate for coarse model filtering and regression tracking. They are not deployment decision criteria, especially when the top models cluster within 5 points and scaffold variance is 10-15 points.
+For any deployment decision. Sample your own tasks at random, fix the rubric first, and keep the harness equal across candidates. Use public scores only to choose which models enter your eval.
 
 ### What makes tau-bench different from other agent benchmarks?
 
-tau-bench (Sierra AI, 2024) evaluates policy-compliant tool use in retail and airline customer service domains. Unlike SWE-bench (which scores only on technical correctness) or GAIA (which scores on factual accuracy), tau-bench scores on whether the agent satisfies the user's request while adhering to defined business policies: refund eligibility rules, discount authorization limits, booking change procedures. GPT-4o achieves approximately 60% on retail tasks and 42% on airline tasks. This policy compliance dimension makes it the most production-relevant benchmark for customer-facing enterprise agents.
+τ-bench grades a customer-service agent on the final database state after a conversation with a simulated user, under a written policy, so a policy violation fails even if the user is satisfied. It reports pass^k, the chance of succeeding on every one of k tries. τ²-bench added a telecom domain where the user also acts, and τ³ added banking and voice in 2026.
 
 ### What is WebArena and why are scores so low?
 
-WebArena evaluates agents on 812 tasks across five sandboxed websites replicating e-commerce, social forums, code repositories, a CMS, and maps. Tasks require multi-step navigation in rendered web pages: parsing HTML, clicking interactive elements, handling dynamic page states across navigation transitions. State-of-the-art performance was below 40% as of mid-2025. The low scores reflect the fundamental difficulty of web automation compared to structured API or shell environments: rendered pages are unpredictable, interactive elements shift between page loads, and recovery from navigation errors requires reliable error detection.
+WebArena has 812 tasks on self-hosted copies of a shop, its admin panel, a forum, GitLab, a map and Wikipedia. At launch the best GPT-4 agent scored 14.41% against 78.24% for humans. Scores are no longer low: the top self-reported entry is 86.1% (September 2026), and WebArena-Verified offers re-audited tasks and a harder subset.
+
+### What is AgentHLE (Agents' Last Exam)?
+
+AgentHLE is the earlier name and web address of Agents' Last Exam, a Berkeley RDI benchmark of long-horizon professional tasks in real software such as After Effects, Siemens NX and Unreal Engine. Its site reports more than 1,500 tasks across 55 sub-industries, with a 5,000-task target.
 
 ### How many tasks do I need for a statistically reliable private benchmark?
 
-A minimum of 100 tasks gives a confidence interval of +-10 percentage points at 95% confidence, enough to distinguish models separated by more than 20 points. For finer discrimination between closely-matched models, 200 tasks gives +-7 points and 400 tasks gives +-5 points. Tasks should be randomly sampled from production logs rather than hand-picked, the eval set should be held out and never used for scaffold optimization, and the scoring rubric should be defined before running the eval. Below 50 tasks, confidence intervals are too wide to support model selection decisions.
+For a pass rate near 50%, the 95% margin of error is about ±10 points with 100 tasks, ±7 with 200 and ±5 with 400. Run every candidate on the same tasks and compare them task by task, which detects smaller differences than two separate rates. Below about 50 tasks the margin is around ±14 points, too wide to choose between similar models.
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-context-window | last_updated: 2026-06-15 -->
 
@@ -9761,7 +9741,7 @@ pytest-asyncio v0.21+ is the current standard (v0.23.0 released December 2023) �
 
 WebArena (arXiv:2307.13854, Zhou et al., July 2023) contains 812 realistic web tasks across 5 site categories drawn from real user behavior patterns, making it the benchmark of choice for browser-use agents. AgentBench (arXiv:2308.03688) covers 8 diverse environments including OS shell, database queries, and household tasks — broader in environment type but with fewer tasks per category. Teams use WebArena for browser-use agent evaluation and AgentBench for general agent framework comparison across diverse task types.
 
-<!-- https://www.openlegion.ai/en/learn/ai-agent-tool-use | last_updated: 2026-11-03 -->
+<!-- https://www.openlegion.ai/en/learn/ai-agent-tool-use | last_updated: 2026-12 -->
 
 # AI Agent Tool Use: Function Calling, Schemas, and Safe Execution
 
@@ -9770,7 +9750,7 @@ An AI agent uses a tool by asking for it. The model writes a tool call (a tool n
 <!-- SCHEMA: DefinitionBlock -->
 AI agent tool use is the mechanism by which a large language model requests execution of external functions — web search, database queries, API calls, file operations, or custom business logic — by emitting a structured tool call in its output that a runtime intercepts, validates against a JSON Schema definition, executes, and returns as a tool result in the next context turn.
 
-Below: how function calling works, four ways it goes wrong, and how OpenLegion's runtime handles one held action from request to receipt.
+Below: how function calling works, four ways it goes wrong, how OpenLegion Platform holds one of your tools for approval, and when to expose your tools over the Model Context Protocol (MCP) instead of plain function calling.
 
 ## How Function Calling Works
 
@@ -9820,43 +9800,96 @@ Sending an email, deleting data, sharing a file publicly, paying for something. 
 
 ## How OpenLegion Gates Tool Calls
 
-In OpenLegion, every tool call goes through one gateway: **intent → policy → execute → receipt**. The model never reaches the code that performs the action; it gets back the receipt's output or a structured refusal.
+On [OpenLegion Platform](/platform), every side effect an agent asks for becomes an **action**, saved before it runs. The template's policy then decides: the action runs, is denied, or is held until a person approves it. The rules below are from the Platform's [tool](https://platform.openlegion.ai/docs/guides/tools) and [approval](https://platform.openlegion.ai/docs/guides/approvals) guides.
 
-- **Default deny.** A tool the agent has not been granted is refused. The policy engine checks in a fixed order: deny, then hard limits (budgets, caps, allowlists), then approval holds, then allow.
-- **Refusals are tool results, not exceptions.** A denied or held call comes back to the model as a result with a machine-readable code and a reason, so the run continues and the model can adjust.
-- **Irreversible tools hold for approval by default.** Each tool in the registry is flagged for whether it is irreversible, whether it reaches outside the workspace, and whether it costs money. Irreversible tools, such as deleting a workspace file or sharing an artifact, wait for a person. Priced tools are priced and reserved against your credit budget before they run.
-- **Untrusted content is labelled and can't steer risky tools.** Messages from unpaired senders, group chats, forwards and attachments are low-trust. A run started by that content has its outbound and irreversible tools held for approval. A page or document read mid-run comes back to the model as labelled untrusted data, and for any tool you've set to "Always allow", reading it is enough to bring the hold back.
-- **Agents never hold keys.** Credentials are applied by a broker at the moment of the call. The model sees a handle, not the secret, and every tool result is scanned for in-scope secrets, including base64, hex, URL-encoded and gzip forms, before it is stored or returned.
-- **Small, stable toolsets.** At most 15 resident tools per agent, checked in CI; less common tools sit in deferred groups. Descriptions are fixed strings, and each tool is defined once as a typed schema that the AI SDK translates for the agent's model provider.
+- **Only declared tools exist.** A tool your template doesn't declare isn't granted, and a tool limited to named agents is never offered to the others.
+- **The tool's author declares its risk.** Each of your tools states its `trust` (`tool_verified` for your own data, `web_low` for results carrying other people's words) and its `effect` (`read`, `draft`, `write` or `egress`). The policy decides on the effect, and `requiresApproval: true` holds every call to the tool.
+- **Refusals are results, not crashes.** A tool can return `refuse(message, code)`, which the model reads and can act on. If a tool throws, the model is told only that the tool failed, and the error goes to your own error handler.
+- **Untrusted content is tracked.** A run that has read a web page, a `web_low` result or a recalled note is *tainted*. Your tool sees `ctx.tainted` and `ctx.taint_sources`, and can refuse with `refuseIfTainted`. On such a run, `web.fetch` opens only links the agent could not have written itself.
+- **Agents use secrets by handle.** A workspace vault item is sealed with the hosts or origins it may be sent to, and agents refer to it as `vault://name` without seeing it.
+- **Small toolsets.** A template's agent may list at most 15 resident tools, whose definitions go with every step. Other tools are deferred: the run starts with a short index naming them.
 
-### Worked example: one held delete, from intent to receipt
+### Worked example: one held refund, from request to receipt
 
-An agent tidying its workspace calls `files.delete` on an old draft.
+Your app declares a refund tool. This is the example from the Platform's approval guide:
 
-**1. Intent.** The gateway writes an intent row for the call, keyed by agent, run and step. If the step is retried, it finds the same row, so the action can never be performed twice.
-
-**2. Policy.** `files.delete` is flagged irreversible in the registry. It performs a hard delete with no version history to restore from. So the policy engine returns a hold, not an allow. The intent moves to `awaiting_approval` and an approval row is created. No receipt exists yet, because nothing has happened.
-
-**3. The model is told, not crashed.** The tool call returns a refusal result. In simplified form (pseudo-code):
-
+```ts
+export const refundOrder = defineTool({
+  description: "Refund one of the customer's orders in full.",
+  input: z.object({ number: z.string() }),
+  trust: "tool_verified",
+  effect: "write",
+  requiresApproval: true,
+  run: async ({ number }, ctx) =>
+    payments.refund({ customer: ctx.external_ref, number, idempotencyKey: ctx.action }),
+});
 ```
-// pseudo-code: the shape of a held call's tool result
-{ "ok": false, "refused": true, "code": "approval_required", "reason": "...", "details": { "intentId": "..." } }
-```
 
-The model can say it's waiting and carry on. The run finishes normally instead of sitting suspended until someone clicks.
+**1. The agent asks.** A customer writes "please refund A-1001", and the model calls the tool.
 
-**4. A person decides.** The approval appears in the dashboard inbox and, if you've paired Telegram, as a card with buttons in your DM. There are four choices: **approve**, **edit** the arguments, **reject**, or **respond** with a message. The approval token is single-use and bound to a hash of the stored intent, so approving this delete cannot authorise a different one.
+**2. The action is saved and the run ends.** Because the tool requires approval, the action is stored with `status: "requires_approval"` and your backend gets an `action.requires_approval` webhook. The run ends. A run never sits waiting for a person.
 
-**5. Execute and receipt.** A later run resumes the approved intent. Exactly one worker can claim it for execution. The delete runs from the stored intent, never from fresh model text. The receipt is written before the intent is marked `completed`, so a crash in between still leaves a record. Had you set deletes to "Always allow" for this agent, the call would skip the hold, unless the run had been started by, or had read, untrusted content.
+**3. A person decides.** The chat shows an approval card. Workspace owners and admins can decide any held action, and a member can decide one requested in a thread they started. Set `approver: "admin"` to keep a tool's approvals for admins. Nobody deciding within 24 hours expires it.
 
-Ordinary work the agent has been granted (searches, reads, workspace writes) runs without asking you and is audited. Holds are for what can't be undone.
+**4. A later run executes exactly what was approved.** The approval is bound to the action's input by its `action_hash`, so a decision naming a different input is refused. The later run calls your app with the same input. `ctx.action` stays the same if the call is retried, so your payment provider sees one idempotency key.
+
+**5. The receipt.** `GET /actions/{id}` shows the tool, its input, the policy decision and, once it has run, the receipt. After a rejection, a run still follows, and the agent tells the person the refund was dropped.
+
+A call that neither the tool nor the template's policy holds runs without stopping. Holds are for the calls you choose.
+
+## MCP vs Function Calling: Which One for Your Product's Tools
+
+### What MCP is
+
+The [Model Context Protocol](https://modelcontextprotocol.io) is an open protocol for connecting AI applications to tools and data. A *host* (an AI application) runs *clients* that connect to *servers*. A server offers tools (functions the model can call), resources (data) and prompts (templates). Messages are JSON-RPC 2.0.
+
+The current revision of the specification is **2026-07-28** (checked 2026-12-04 on the [versioning page](https://modelcontextprotocol.io/specification/versioning)). It makes every request self-contained: each one carries its protocol version and client capabilities, and a client can call `server/discover` to learn a server's versions and capabilities in one request. Revisions up to 2025-11-25 opened a session with an `initialize` handshake instead, and the specification describes how the two eras interoperate.
+
+Function calling is a model-level feature. MCP is a layer above it. A host lists an MCP server's tools, passes them to its model as ordinary function definitions, and forwards the model's calls to the server.
+
+### Local and remote servers
+
+The specification defines two standard [transports](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports):
+
+- **stdio.** The client launches the server as a subprocess and exchanges newline-delimited messages over its standard input and output. The server runs on the user's machine, with that user's permissions. Coding assistants use this for local tools.
+- **Streamable HTTP.** Each message is an HTTP POST to one MCP endpoint, and the reply arrives as JSON or as a stream for that request. This is a remote server: one deployment that many users and many hosts can reach.
+
+For a SaaS product, the remote server is the one that matters. Your customers' AI tools connect to your endpoint, the way a hosted agent platform would.
+
+### Auth for remote servers
+
+[Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) is optional in the protocol, but a remote server that holds anyone's data needs it. For HTTP transports, the specification builds on OAuth 2.1:
+
+- Your MCP server is an OAuth resource server. It must publish Protected Resource Metadata (RFC 9728), which tells clients which authorization server to use.
+- Clients must send the `resource` parameter (RFC 8707) naming your server, so tokens are issued for your server only. Your server must check that a token was issued for it, and must not accept or pass through tokens meant for anything else.
+- Clients identify themselves preferably with a Client ID Metadata Document. Dynamic Client Registration is still allowed but marked deprecated in this revision.
+- A stdio server should not use this flow. It takes credentials from its environment.
+
+The specification also says hosts must get the user's explicit consent before invoking a tool, and should treat a tool's own description of its behaviour as untrusted unless the server is trusted. The [MCP security guide](/learn/ai-agent-mcp-security) covers what goes wrong when they don't.
+
+### When plain function calling is simpler
+
+Use plain function calling when only your own agent calls the tool and the tool lives in the same codebase. You skip a server, a transport and an OAuth deployment. The schema sits next to the code, and the call is a function invocation you can unit-test.
+
+Use MCP when the same tools should work in several AI hosts, when other people's agents need to reach your product, or when your users want to bring tools you don't control. The protocol buys discovery and one integration for many clients. It costs you an endpoint to run, authorization to get right, and descriptions that third-party models will read.
+
+### How OpenLegion Platform calls your own tools
+
+OpenLegion Platform does both. You write a tool as a typed function: `defineTool` with a zod `input`, which is validated before your code runs ([Your functions as tools](https://platform.openlegion.ai/docs/guides/tools)). The kit serves your tools from an MCP route in your app, and the Platform registers it as a connector of type `mcp` with signed authentication. Your tools appear to agents as `mcp.<slug>.<tool>` ([API reference](https://platform.openlegion.ai/docs/api)).
+
+Each call from OpenLegion carries an `OpenLegion-Signature` header made with your connector's secret, and the kit verifies it before invoking your function. **Test connection** includes one mis-signed call that your route must refuse with a 401. Inside the function, `ctx` holds the signed context:
+
+- `ctx.external_ref`: your ID for the customer the call is for. Scope every read and write by it.
+- `ctx.subject`: your user ID for the person the run acts for, or `null` for a schedule or other run without a single person. Treat `null` as least privileged.
+- `ctx.action`: the same on every retry of an action, for use as your idempotency key.
+
+Customers can also bring their own remote MCP servers, if your template allows it: up to 10 per workspace. Every tool on such a server asks the person before it runs, and your template can't change that ([Identity and tools](https://docs.openlegion.ai/platform/identity-and-tools)). [OpenLegion App](/app), the hosted assistant, follows the same rule for an MCP server you add yourself.
 
 ## Built-in, MCP and Custom Tools
 
-**Built-in tools** ship with the runtime, already inside its permission and budget checks; in OpenLegion they include web search and fetch, workspace files, sandboxed code, memory, scheduling and team hand-offs. **MCP tools** come from Model Context Protocol servers and are discovered at runtime; their results are one more source of untrusted content. **Custom tools** are functions you write; you own their validation and idempotency, but the permission check belongs in the runtime, not inside each tool.
+**Built-in tools** ship with the runtime, already inside its permission and budget checks; on OpenLegion Platform they include web search and fetch, workspace files, a sandbox for code, memory, scheduling and team hand-offs. **MCP tools** come from Model Context Protocol servers and are discovered at runtime; results from a server you didn't write are one more source of untrusted content. **Custom tools** are functions you write; you own their validation and idempotency, but the permission check belongs in the runtime, not inside each tool.
 
-For framework support, see the [AI agent frameworks comparison](/learn/ai-agent-frameworks); for reliability testing, [AI agent evaluation](/learn/ai-agent-evaluation); for agents passing work to each other, [AI agent orchestration](/learn/ai-agent-orchestration).
+For framework support, see the [AI agent frameworks comparison](/learn/ai-agent-frameworks); for reliability testing, [AI agent evaluation](/learn/ai-agent-evaluation); for approval design, [human-in-the-loop AI agents](/learn/human-in-the-loop-ai-agents).
 
 <!-- SCHEMA: FAQPage -->
 ## Frequently Asked Questions
@@ -9869,6 +9902,14 @@ AI agent tool use is how a language model gets things done outside its own text:
 
 The application sends the model a list of tools with JSON Schema parameters. The model replies with a tool call; the application runs it and sends the output back as a tool result. OpenAI, Anthropic and Google all use this loop with different field names.
 
+### What is the Model Context Protocol (MCP)?
+
+MCP is an open protocol that lets AI applications discover and call tools, read resources and use prompts offered by servers, using JSON-RPC 2.0 messages. A server runs locally over stdio or remotely over Streamable HTTP, and remote servers authorize clients with OAuth 2.1. The current specification revision is 2026-07-28 (as of 2026-12-04), published at modelcontextprotocol.io.
+
+### Should I expose my product's tools over MCP or plain function calling?
+
+If only your own agent calls them, plain function calling is simpler: no server, transport or OAuth to run. Expose an MCP server when several AI hosts, your customers' agents or third parties should call the same tools. Then publish Protected Resource Metadata and check that each token was issued for your server.
+
 ### How do I prevent tool call loops?
 
 Enforce a hard step or spend limit in the runtime, make retries idempotent, and return clear error results so the model can correct a bad call instead of repeating it.
@@ -9879,13 +9920,13 @@ Injection through tool results: fetched content can contain instructions. The pr
 
 ### Should an agent ever take irreversible actions on its own?
 
-Not by default. Deletes, sends, public shares and payments should be proposed, approved by a person, then executed from the stored request with a receipt. In OpenLegion irreversible tools hold by default; an owner can pre-approve a specific tool for a specific agent.
+Not by default. Deletes, sends, public shares and payments should be proposed, approved by a person, then executed from the stored request with a receipt. On OpenLegion Platform you mark such a tool `requiresApproval: true`; the action is saved, the run ends, and a later run executes exactly the approved input.
 
 ## Our Take: Start With the Gate, Not the Prompt
 
-Good schemas reduce wrong arguments and step limits stop loops. The controls that matter when something goes wrong sit in the runtime: default-deny tools, readable refusals, holds on what can't be undone, and a receipt for everything that ran.
+Good schemas reduce wrong arguments and step limits stop loops. The controls that matter when something goes wrong sit in the runtime: tools granted explicitly, readable refusals, holds on what can't be undone, and a receipt for everything that ran. MCP changes how tools are found and reached, not who decides whether a call should run.
 
-[See how OpenLegion runs agents with approvals and receipts →](/security)
+[See how OpenLegion Platform runs agents inside your product →](/platform)
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-versioning | last_updated: 2026-07-18 -->
 
@@ -18422,153 +18463,154 @@ PicoClaw has documented gaps including: Slack allowlist bypass (any workspace us
 | AI agent frameworks comparison 2026 | /learn/ai-agent-frameworks |
 | AI agent security analysis | /learn/ai-agent-security |
 
-<!-- https://www.openlegion.ai/en/comparison/pydantic-ai | last_updated: 2026-05-28 -->
-
-> This article preserves an earlier description of OpenLegion. On the [hosted Platform](https://www.openlegion.ai/en/platform), each customer has a workspace with spending limits. Code runs in a sandbox. Web search and page fetches run on OpenLegion servers outside it. See the [current security controls](https://www.openlegion.ai/en/security) and [App and Platform access and pricing](https://www.openlegion.ai/en/pricing).
+<!-- https://www.openlegion.ai/en/comparison/pydantic-ai | last_updated: 2026-12 -->
 
 # Pydantic AI Alternative: From Type-Safe Library to Production Platform
 
-PydanticAI is a Python agent framework that uses Pydantic models for typed outputs and passes application dependencies into the agent’s run context. When choosing a Pydantic AI alternative, distinguish those library features from operating a service for multiple customers. OpenLegion hosts a workspace for each customer, brokers credentials outside the model and can cap spending in that workspace.
+Pydantic AI is a Python agent framework with typed outputs, dependency injection, tool approval and durable execution. Look for a Pydantic AI alternative when your problem is no longer the agent loop but the service around it: one workspace per customer, a spending cap per customer, approvals your users can decide, and tools that always know which customer a call is for. This page compares the main frameworks and the hosted OpenLegion Platform.
 
 <!-- SCHEMA: DefinitionBlock -->
 
-> **What is PydanticAI?**
-> PydanticAI is an open-source Python framework created by the Pydantic organization (Samuel Colvin et al.) for building type-safe AI agents, providing Pydantic v2 validation for LLM outputs, dependency injection via RunContext, model-agnostic provider support, and an experimental offline evaluation harness (pydantic_evals) under an MIT license.
+> **What is Pydantic AI?**
+> Pydantic AI (also written PydanticAI) is an open-source Python agent framework from the team behind Pydantic, released under the MIT license. It validates model output against Pydantic types, injects dependencies through `RunContext`, supports most model providers, and ships Pydantic Evals and Pydantic Graph. Version 2.0 became stable on 2026-06-23; the current release on 2026-12-04 is v2.78.0.
 
 ## Why Developers Search for a Pydantic AI Alternative
 
-PydanticAI solves one problem exceptionally well: getting structured, validated, type-safe outputs from LLMs. Its RunContext dependency injection pattern is clean and testable. Its model-agnostic API spans OpenAI, Anthropic, Gemini, Groq, Mistral, and AWS Bedrock with a consistent interface. For a Python developer who wants FastAPI-style development patterns applied to LLM agents, PydanticAI is the best library for that job.
+Pydantic AI is very good at the core of an agent. You declare an output type and get a validated object back. Tools and instructions receive typed dependencies through `RunContext`. One API covers OpenAI, Anthropic, Google, Bedrock, Azure AI Foundry, Groq, Mistral, xAI, Ollama and many more providers ([Pydantic AI docs](https://pydantic.dev/docs/ai/overview/), checked 2026-12-04). Version 2 added *capabilities*, a unit that bundles an agent's tools, hooks, instructions and model settings ([v2.0.0 release notes](https://github.com/pydantic/pydantic-ai/releases/tag/v2.0.0)).
 
-Three questions matter in production. Where do the tools keep credentials? What separates the data of different customers? How will multiple runs share one budget? PydanticAI offers limits on individual runs. Enforcing a shared allocation across agents or customers belongs to the application.
+People look elsewhere for three reasons. Some want a different language or programming model: TypeScript, or an explicit graph. Some want a framework from their model vendor. And some are building a product for many customers, where the hard parts are tenancy, per-customer budgets, connected accounts and a place for approvals to wait. Pydantic AI gives you the primitives for the last group; you still build and operate the service.
 
-These are not gaps patchable with a single library. They require an execution platform with different architecture.
+If you meant Pydantic itself, the data-validation library, the usual alternatives are msgspec, attrs with cattrs, and marshmallow. The rest of this page is about the agent framework.
 
 ## TL;DR
 
-| Dimension | OpenLegion | PydanticAI |
+| Dimension | OpenLegion Platform | Pydantic AI |
 |---|---|---|
-| **Type** | Hosted platform | Agent library (MIT) |
-| **Credential model** | Vault-held - the model only ever holds a handle | Dependency injection via RunContext - keys in process memory |
-| **Agent isolation** | Customer workspace, sandboxed code execution | Shared Python process; no container isolation |
-| **Budget controls** | Workspace caps and per-run reservations | Request and token limits per run |
-| **Multi-agent coordination** | Agents configured in a workspace | Agent-as-tool delegation; shared memory |
-| **Structured outputs** | Tool call schema validation | Pydantic v2 typed response models (major differentiator) |
-| **Offline evals** | Not built-in | pydantic_evals (experimental) |
-| **Graph/workflow** | Tools and policies in a versioned template | pydantic_graph (v2 rewrite in progress, PR #5465) |
-| **v2 migration risk** | N/A | Breaking API change to graph builder underway (May 2026) |
-| **Known CVEs** | None published | 0 (no security-relevant CVEs reported) |
-| **GitHub stars** | Engine source-available | ~17,362 |
-| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | MIT |
+| **Type** | Hosted agent runtime with a TypeScript SDK, CLI and Next.js kit | Python library (MIT) |
+| **Where agents run** | On OpenLegion's servers; your app serves its tools | In your Python process |
+| **Customer separation** | One workspace per customer, keyed by your customer ID (`external_ref`) | Your application's job |
+| **Your tools** | Signed calls to your app; `ctx.external_ref` names the customer | Python functions; `RunContext` carries your dependencies |
+| **Secrets** | Workspace vault items used by handle; connected-account tokens stored by the Platform | Whatever you pass in `deps` or the environment |
+| **Approvals** | `requiresApproval`; the action is saved, the run ends, a later run executes the approved input | `requires_approval=True`; the run ends with `DeferredToolRequests`, you resume it with `DeferredToolResults` |
+| **Durable runs** | Agent state in Postgres; approvals survive deployments | Durable execution on ten engines, including Temporal, DBOS, Prefect and Restate |
+| **Spending limits** | Per-run budget reserved up front, daily and period caps per workspace | `UsageLimits` per run: requests, tool calls, tokens and cost |
+| **Typed output** | Tool inputs validated against a zod schema | Pydantic output types, a core strength |
+| **Evals** | Not built in | Pydantic Evals |
+| **GitHub stars** | Not applicable (hosted) | 21,525 on 2026-12-04 |
+
+## Pydantic AI Alternatives at a Glance
+
+Each of these is a reasonable choice for a different reason. Each line was checked against the project's own repository on 2026-12-04; follow the links for our longer comparisons.
+
+- **[OpenAI Agents SDK](/comparison/openai-agents-sdk).** Python and TypeScript. Agents, handoffs, guardrails, sessions and tracing from OpenAI, with support for other model providers. Choose it if you are standardising on OpenAI's tooling.
+- **[LangGraph](/comparison/langgraph-vs-openlegion).** Python and TypeScript. Explicit graphs, durable execution and persistent state. Choose it when you want to draw the control flow yourself.
+- **[Mastra](/comparison/mastra).** A TypeScript framework with agents, graph-based workflows, suspend-and-resume for approvals, and memory. The closest equivalent for a team that has moved its stack to TypeScript.
+- **[CrewAI](/comparison/crewai).** Python, organised around role-based crews of agents. Choose it for multi-agent pipelines described as roles and tasks.
+- **[Google ADK](/comparison/google-adk).** Google's open-source Agent Development Kit (Apache 2.0). A natural fit if you already build on Google Cloud and Gemini.
+- **OpenLegion Platform.** Not a framework. A hosted runtime for putting an agent inside a SaaS product, with a workspace, budget and approval inbox for each of your customers. Covered in detail below.
+
+If you are happy in Python and your agent serves one organisation, staying on Pydantic AI is usually the right call.
 
 ## OpenLegion's Take
 
-PydanticAI is genuinely excellent at what it does. Pydantic v2 validation applied to LLM outputs - typed response models, discriminated unions, field validators - is the right approach to structured output reliability. The RunContext dependency injection pattern is clean and testable. pydantic_evals gives teams a regression harness for agent behavior that most frameworks lack entirely. It is MIT-licensed, actively maintained by the team that built the most-downloaded Python validation library, and has 17,362 stars because it deserves them.
+Pydantic AI is a well-made library. Typed output with automatic retries on validation errors is the right way to get structured data from a model. Dependency injection keeps tools testable. And it has closed gaps that older comparisons, including an earlier version of this page, held against it. Tool approval is built in. Durable execution runs on ten engines. `UsageLimits` can stop a run on cost as well as on tokens and requests. The graph builder rewrite we flagged in May shipped: the docs change merged on 2026-05-15 and V2 became stable on 2026-06-23.
 
-The production gap is architectural, not a bug. API keys passed as RunContext[MyDeps] live as attributes of a Python dataclass in process memory. Any code running in the same process - including content injected via prompt injection from a malicious tool result (OWASP LLM02, 2025 Top 10) - has the same process-level access to those credential values that the agent code does. pydantic_graph (the workflow backbone) is mid-rewrite: PR #5465 introduces a breaking change to the graph builder API with no stable completion date as of May 2026. With 564 open issues as of May 28 2026 - up sharply during the v2 rewrite phase - the library is evolving rapidly enough that production pinning strategies matter.
-
-PydanticAI provides typed Python response models and an evaluation suite. OpenLegion provides a hosted runtime for customer-scoped tools, approval policies and action receipts. The choice depends on which parts of the application the team wants to operate.
+The difference that remains is about who operates what. With Pydantic AI, you run the process, store the conversation, decide where an approval waits and who may decide it, sum usage across runs to enforce a customer's budget, and keep one customer's data away from another's. With OpenLegion Platform, those are hosted, and your work is the tools and the template. That trade is worth it for a SaaS team shipping an agent to many customers. It isn't worth it for a Python team building an internal tool or an extraction pipeline.
 
 ## PydanticAI vs OpenLegion: Side-by-Side
 
 ### Credential management
 
-**PydanticAI** uses dependency injection. You define a dataclass - for example MyDeps with an httpx.AsyncClient and your API keys as fields - and pass it to the agent at runtime via RunContext[MyDeps]. The agent accesses credentials as ctx.deps.api_key. This is clean and testable. It also means the API key lives as a Python object attribute in the process heap, accessible to any code running in the same process.
+**Pydantic AI** has no secret store of its own. You put an API key or an authenticated client in your dependencies, and your tools use it through `ctx.deps`. The model does not see `deps` unless a tool returns them, but the key lives in your process, so keeping it out of logs and tool results is your job.
 
-**OpenLegion** uses a credential vault. API keys are stored in the vault, never in the agent's context. When an agent makes an authenticated API call, the policy engine injects the credential outside the model, which only ever holds a handle. The agent never receives, holds, or logs the raw key - not as an argument, not as a return value, not in an exception traceback.
+**OpenLegion** keeps your server key (`OPENLEGION_API_KEY`) on your server. A workspace vault item is sealed with the origins or hosts it may be used for, and agents refer to it by a handle such as `vault://name` without seeing the value ([API reference](https://platform.openlegion.ai/docs/api)). For apps your customers connect, the Platform stores the account token and gives the agent only that connection's tools ([Identity and tools](https://docs.openlegion.ai/platform/identity-and-tools)).
 
 ### Agent isolation
 
-**PydanticAI** runs all agents in the same Python process. An agent-as-tool call means Agent A invokes Agent B as a function call within the same runtime. They share the heap, the environment, and the interpreter. A bug, memory corruption, or successful prompt injection in Agent B has the same process-level access as Agent A.
+**Pydantic AI** runs agents as Python objects in your process. Agent delegation is a function call. Isolating customers or sandboxing code is up to your deployment.
 
-**OpenLegion** scopes customer data to a workspace. Code execution uses a sandbox. Web search and page fetches run on OpenLegion servers outside it.
+**OpenLegion** gives each customer a workspace holding their agents, conversations, connections, memory and limits. Your server creates it once with your customer ID as `external_ref` ([How it works](https://docs.openlegion.ai/platform/how-it-works)). `sandbox.run` runs a command in a temporary sandbox whose network destinations the template controls.
 
 ### Budget controls
 
-**PydanticAI** accepts `UsageLimits` when starting a run. A request limit can stop the next model call. Token limits use the consumption reported by the provider. [PydanticAI usage limits](https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+**Pydantic AI** accepts `UsageLimits` when a run starts: a request limit, a tool-call limit, token limits and a `cost_limit` in US dollars. A run that hits one raises `UsageLimitExceeded` ([usage limits](https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)). A budget shared by many runs, such as a customer's month, is yours to track.
 
-**OpenLegion** reserves a run budget before work starts. A customer workspace can have a daily or monthly spending cap. The unused portion of the reservation becomes available when the run ends.
+**OpenLegion** reserves a run's budget before it starts and returns the unused part afterwards. Each workspace has a daily cap and a period cap, and a refused run says which limit it hit (`cap_reached`, `credits_exhausted`, `run_budget_exhausted`) ([Usage and launch](https://docs.openlegion.ai/platform/usage-and-launch)).
+
+### Approvals and long-running work
+
+**Pydantic AI** marks a tool with `requires_approval=True`. The run ends with a `DeferredToolRequests` output, and you start a new run with `DeferredToolResults` once someone decides ([deferred tools](https://pydantic.dev/docs/ai/tools-toolsets/deferred-tools/)). Where that pending request is stored and who may approve it are yours to build. Its own docs note that approval does not protect against an untrusted client, so you authorise inside the tool as well.
+
+**OpenLegion** saves the held action and ends the run. The person sees an approval card in the chat. Workspace owners and admins can decide any action, and a member decides those from threads they started. A later run executes exactly the approved input ([Identity and tools](https://docs.openlegion.ai/platform/identity-and-tools)).
 
 ### Multi-agent coordination
 
-**PydanticAI** supports agent delegation: one agent calls another as a tool, passing a RunContext and receiving a structured result. For simple pipelines this is sufficient. For fleet-scale coordination - 10+ agents with independent lifecycles, observable handoffs, shared state isolation, and pub/sub event routing - PydanticAI requires custom architecture around the core library.
+**Pydantic AI** supports delegation (one agent calls another from a tool), programmatic hand-off, and Pydantic Graph for explicit state machines.
 
-**OpenLegion** lets a user add specialists to an App workspace and assign their roles. A developer integrating the Platform defines the tools an agent can call in a versioned template.
+**OpenLegion** templates can define several agents. Built-in tools let one agent hand a task to another or ask it a question, and a tool can be limited to named agents.
 
 ## What PydanticAI Does Well
 
 ### Pydantic v2 validation: structured outputs with typed response models
 
-PydanticAI applies Pydantic v2 validators to LLM outputs. You define a BaseModel response type, and the framework handles retry logic when the LLM returns malformed JSON, field coercion, and discriminated union parsing. For use cases where the primary concern is getting reliable, typed data out of an LLM - extraction pipelines, classification, structured document processing - this is the strongest implementation in any Python framework. No other agent library matches it on this dimension.
+You declare an output type, and Pydantic AI validates the model's answer against it, asking the model to try again when validation fails. For extraction, classification and document processing, this is the strongest structured-output story among Python agent frameworks.
 
 ### Dependency injection: RunContext for clean secret and state passing
 
-The RunContext pattern treats agent dependencies the same way FastAPI treats route dependencies. You define what an agent needs (database connection, HTTP client, configuration, user context), the framework injects it at call time, and the agent function signature is clean and testable. Replacing credentials for tests, mocking HTTP clients, and injecting test fixtures all follow standard Python dependency injection patterns. The ergonomics are genuinely good.
+Agents are generic in their dependency and output types, so a wrong dependency type is a type-checker error. Swapping a real HTTP client for a test double is ordinary Python. Tests can use `TestModel` and `FunctionModel` in place of a real model.
 
-### pydantic_evals: offline agent benchmarking and regression testing
+### Pydantic Evals: offline agent benchmarking and regression testing
 
-pydantic_evals provides a structured harness for evaluating agent behavior against defined test cases. You define inputs, expected outputs, and scoring functions; the harness runs your agent against the suite and produces pass/fail reports with scoring breakdowns. For teams that need to prevent regressions in agent output quality across model upgrades or prompt changes, this is a capability most frameworks lack entirely. It is experimental and offline-only, but it is the right idea well-executed.
+Pydantic Evals grades final outputs and tool-call trajectories against datasets you define. Use it to catch regressions when you change a prompt or a model. OpenLegion has no equivalent.
 
-### Model-agnostic provider API
+### Durable execution and observability
 
-PydanticAI supports OpenAI, Anthropic, Google Gemini, Groq, Mistral, AWS Bedrock, Ollama, and local models through a consistent interface. Switching providers for a given agent is a one-line change. The FunctionModel and TestModel primitives make unit testing agent logic without real API calls practical without mocking an entire HTTP stack.
+Durable execution integrations cover Temporal, DBOS, Prefect, Restate, Hatchet, AWS Lambda, Absurd, pgtask, Azure Durable Task and Apache Airflow ([durable execution](https://pydantic.dev/docs/ai/integrations/durable_execution/overview/)). Instrumentation is OpenTelemetry-native and works with any OTel backend. Pydantic's own Logfire has a free Personal plan with 10 million records a month, a $49 Team plan and a $249 Growth plan, with extra records at $2 per million ([Logfire pricing](https://pydantic.dev/pricing), checked 2026-12-04).
 
 ## The Production Gap: What You Wire Yourself
 
-### Credential management: API keys in RunContext live in process memory
+### Tenancy: one customer's agents, data and limits
 
-The RunContext dependency injection pattern is clean for development. In production, any API key passed as ctx.deps.api_key exists as a Python string object on the process heap. Modern memory forensics tools can extract Python heap objects from running processes. Prompt injection via tool results (OWASP LLM02, 2025 Top 10) can instruct an agent to print, log, or exfiltrate ctx.deps contents. For a prototype or an internal tool with a low threat model, this is acceptable. For production agents handling sensitive data or customer credentials, it requires external secret management and process-level isolation that PydanticAI does not provide.
+Pydantic AI has no notion of a customer. If your product serves many companies, you choose where each one's conversations, memory and connected accounts live, and you make sure every tool scopes its queries to the right customer.
 
-### Agent isolation: all agents run in the same Python process
+### Where approvals wait, and who decides
 
-PydanticAI agents-as-tools run as function calls within the same Python interpreter. There is no process boundary, namespace separation, or filesystem isolation between agents. A memory leak in Agent B affects Agent A. An uncaught exception in Agent B can propagate to Agent A context. For teams that need to guarantee one agent cannot read another agent memory or credentials, PydanticAI requires a custom execution wrapper - container orchestration, process spawning, or a message queue between agents.
+A deferred tool call is data you hold. You store it, show it to someone, check that person may approve it, and resume the run, possibly days later, after a deployment.
 
 ### Budget enforcement across runs and agents
 
-PydanticAI reports consumption with `result.usage()` and enforces the limits configured for a run. When several agents share a customer budget, the application has to aggregate their spending and decide whether the next run can start.
+`UsageLimits` bounds one run. A monthly allowance per customer, shared by schedules and several agents, needs your own accounting before each run starts.
 
-### Observability: requires third-party integrations
+### Hosting and recovery
 
-PydanticAI supports Logfire (the Pydantic organization observability product) plus AgentOps and Langfuse via community integrations. These are solid options. But they require separate service accounts, additional configuration, and dependency management. There is no built-in fleet dashboard that ships with the library.
+You run the processes, the queue or durable engine, and the chat transport, including reattaching a browser to a reply that is still being written.
 
 ## OpenLegion as a Pydantic AI Alternative
 
 ### What OpenLegion covers
 
-With OpenLegion Platform, your server maps the user to a customer workspace and starts the agent there. A partner tool receives signed customer context. The developer can require approval before an action executes and inspect its receipt. [Platform tools and identity](https://docs.openlegion.ai/platform/identity-and-tools)
+Your server maps the signed-in user to a workspace and starts the agent there. When the agent calls one of your functions, OpenLegion sends a signed request to your app with the customer ID in `ctx.external_ref` and the person in `ctx.subject`. Each tool declares its `trust` and its `effect` (`read`, `draft`, `write` or `egress`). A tool marked `requiresApproval` waits for a person. `ctx.action` is the idempotency key for retries. Webhooks such as `run.completed` and `action.requires_approval` tell your backend what happened after the tab closed ([Your functions as tools](https://platform.openlegion.ai/docs/guides/tools), [Events and recovery](https://docs.openlegion.ai/platform/events-and-recovery)).
 
-Access to [OpenLegion App](/app) is by invitation. The Platform meters usage in credits and supports spending caps per customer workspace.
+Organisations start in test mode. Live access is reviewed, and the checks include a promoted template with a default spending limit.
 
 ### Honest trade-off: what you give up
 
-Switching from PydanticAI to OpenLegion means leaving behind Pydantic v2 typed response models - OpenLegion does not ship a native structured-output validation layer equivalent to PydanticAI response types. It also means losing pydantic_evals: the offline agent benchmarking harness has no direct equivalent in OpenLegion. Teams that rely on typed response models for reliable data extraction and pydantic_evals for regression testing need to re-implement that functionality or integrate a separate library.
-
-The structured output gap is real. PydanticAI produces a typed MyResponse object that your IDE understands, your tests can assert on, and your type checker validates. OpenLegion produces tool call results and recorded receipts - useful and observable, but not the same level of compile-time type safety.
+The SDK and kit are TypeScript, and the quickstart targets a Next.js app. A Python team would serve its tools through that route or plan its own integration. You also give up Pydantic output types for the agent's answers (OpenLegion validates tool inputs, not a typed final result), Pydantic Evals, and the freedom to run the loop wherever you like. OpenLegion is a hosted service; Pydantic AI is code you own.
 
 ### Who should stay on PydanticAI vs who should consider switching
 
-**Stay on PydanticAI** if your primary use case is structured LLM output extraction (typed response models), your agent workflows are simple enough that shared-process isolation is acceptable, you rely on pydantic_evals for offline regression testing, or your team builds Python applications where Pydantic v2 types integrate naturally with your existing data layer.
+**Stay on Pydantic AI** if you work in Python, your agent serves your own organisation or a single tenant, typed output and evals matter most, or you already run Temporal or DBOS and want the agent on it.
 
-**Consider OpenLegion** if agents handle sensitive credentials that must never appear in process memory, you need multi-tenant isolation where one user agent cannot affect another, you need hard budget caps not post-hoc reporting, or your multi-agent coordination has grown complex enough that agent-as-tool delegation no longer scales cleanly.
+**Consider OpenLegion Platform** if you are adding an agent to a SaaS product with many customers, and you'd rather not build workspaces, per-customer caps, an approval inbox with roles, and signed customer context for your tools.
 
-For the full landscape of agent framework tradeoffs, see the [AI agent frameworks comparison](/learn/ai-agent-frameworks). For a deep dive on the security threat model, see [AI agent security: credential isolation, process separation, and injection hardening](/learn/ai-agent-security).
+For the wider landscape, see the [AI agent frameworks comparison](/learn/ai-agent-frameworks). For how tool calls are declared, signed and held, see [AI agent tool use](/learn/ai-agent-tool-use).
 
 ## CTA
 
-**Production security built in - not wired in after.**
-[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai/previous-system) | [See All Comparisons](/comparison)
+**See a signed tool call reach your app in a test workspace.**
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [How the Platform runs an agent](https://docs.openlegion.ai/platform/how-it-works) | [See All Comparisons](/comparison)
 
 ---
-
-## Related Pages
-
-Explore the full comparison landscape:
-
-- [OpenLegion vs LangGraph — graph-based workflows and credential isolation compared](/comparison/langgraph-vs-openlegion)
-- [OpenLegion vs CrewAI — role-based multi-agent orchestration and security](/comparison/crewai)
-- [OpenLegion vs AutoGen — multi-agent conversation frameworks and isolation models](/comparison/autogen)
-- [AI agent security: credential isolation, process separation, and injection hardening](/learn/ai-agent-security)
-- [AI agent frameworks comparison 2026: library vs platform tradeoffs](/learn/ai-agent-frameworks)
-- [What an AI agent platform provides that a library cannot](/learn/ai-agent-platform)
 
 <!-- SCHEMA: FAQPage -->
 
@@ -18576,31 +18618,40 @@ Explore the full comparison landscape:
 
 ### What is the best PydanticAI alternative in 2026?
 
-For typed Python outputs and tests with pydantic_evals, start with PydanticAI. To embed an agent in a SaaS product with a workspace and spending cap for each customer, evaluate OpenLegion Platform. Compare the two approaches on a representative task.
+It depends on why you are leaving. For TypeScript, look at Mastra or the OpenAI Agents SDK. For explicit graphs, LangGraph. For role-based crews, CrewAI. To put an agent inside a SaaS product with a workspace, spending cap and approval inbox for each customer, evaluate OpenLegion Platform. If none of those reasons applies, Pydantic AI is probably still the right choice.
 
 ### Does PydanticAI have a credential vault?
 
-No. PydanticAI uses dependency injection via RunContext - you define a dataclass with API keys as fields and pass it to the agent at runtime. API keys live in Python process memory as attributes of the deps object, accessible to any code in the same process. The OpenLegion vault injects credentials outside the model, so the agent never holds the raw key value in any form - not as a function argument, not as a return value, not in an exception traceback.
+No. You pass keys or authenticated clients through dependencies, and they live in your process. The model does not see them unless a tool returns them. OpenLegion Platform keeps vault items per workspace, sealed with the hosts or origins they may be used for, and agents use them by handle without seeing the value.
 
 ### Is PydanticAI production-ready in 2026?
 
-PydanticAI is actively maintained and widely used in production for structured LLM output pipelines. However, a v2 rewrite of pydantic_graph (the workflow backbone) is in progress as of May 2026, with PR #5465 introducing a breaking change to the graph builder API. Teams building heavily on pydantic_graph face a migration path with no stable completion date. The agent validation and dependency injection layers are stable; the graph/workflow layer is in active flux.
+Yes. Version 2.0 became stable on 2026-06-23, and releases ship several times a week (v2.78.0 on 2026-12-02). It has tool approval, durable execution on ten engines and OpenTelemetry instrumentation. What it does not provide is the hosted service around the agent: tenancy, a shared customer budget and an approval inbox.
 
 ### How does PydanticAI handle multi-agent coordination?
 
-PydanticAI supports agent delegation - one agent can call another agent as a tool, passing context and receiving structured results. All agents run in the same Python process with shared memory; there is no message-bus, blackboard, or pub/sub coordination primitive built in. For a fleet of 10+ agents with independent lifecycles, shared state isolation, and observable handoffs, PydanticAI requires substantial custom architecture. OpenLegion provides goal-and-task coordination (goals → tasks → agents) as a first-class primitive, with a sandboxed run for every task.
+Its docs describe agent delegation (an agent calls another from a tool), programmatic hand-off in your code, and graph-based control flow with Pydantic Graph. All of it runs where you run Pydantic AI. OpenLegion templates can define several agents that hand tasks to each other or ask each other questions on the hosted runtime.
 
 ### What is pydantic_evals and how does it compare to production monitoring?
 
-pydantic_evals is PydanticAI offline evaluation harness - you define test cases with inputs and expected outputs, run your agent against them, and score results using customizable evaluators. It is well-suited for regression testing before deployment. It is not a production monitoring tool: evaluations run offline against static datasets, not against live agent behavior. For production cost tracking, session replay, and anomaly detection you need a third-party observability tool (Logfire, AgentOps, Langfuse) alongside PydanticAI.
+Pydantic Evals runs your agent against datasets you define and grades final outputs and tool-call trajectories. It is for testing before you ship. For production monitoring, Pydantic AI emits OpenTelemetry traces that Logfire or any OTel backend can store. OpenLegion has no eval harness. It saves each action the agent requests, with its policy decision and, once it has run, its receipt.
 
 ### Can PydanticAI enforce per-agent budget limits?
 
-Yes. PydanticAI lets you pass `UsageLimits` to a run to bound requests and tokens. The application can aggregate usage to enforce a shared allowance across runs. OpenLegion supports a spending cap for each customer workspace and a reserved budget for each run.
+Per run, yes. `UsageLimits` can cap requests, tool calls, tokens and cost in US dollars, and a run that crosses one raises `UsageLimitExceeded`. A budget across runs, agents or schedules, such as a customer's monthly allowance, is yours to track. OpenLegion reserves a budget for each run and enforces daily and period caps for each customer workspace.
 
 ### What does the pydantic_graph v2 rewrite mean for PydanticAI users?
 
-pydantic_graph is the workflow backbone of PydanticAI that powers multi-step agent graphs. PR #5465 (in progress as of May 2026) introduces a breaking change to the graph builder API, meaning teams using pydantic_graph to define agent workflows will need to migrate their graph definitions once the rewrite stabilizes. The timeline is not fixed. Teams evaluating PydanticAI for a new production system should consider whether the v2 migration cost is acceptable, or whether to wait for the rewrite to complete before building on pydantic_graph heavily.
+The rewrite we flagged in May is done. The change that moved the graph docs to the builder API (PR #5465) merged on 2026-05-15, and Pydantic AI V2 became stable on 2026-06-23. Teams on V1 should follow the upgrade guide in the changelog. New projects can build on V2 directly.
+
+## Related Pages
+
+- [OpenLegion vs LangGraph: graph-based workflows compared](/comparison/langgraph-vs-openlegion)
+- [OpenLegion vs OpenAI Agents SDK](/comparison/openai-agents-sdk)
+- [Mastra alternative: TypeScript agent frameworks compared](/comparison/mastra)
+- [AI agent tool use: function calling, MCP and approvals](/learn/ai-agent-tool-use)
+- [AI agent frameworks comparison: library vs platform trade-offs](/learn/ai-agent-frameworks)
+- [AI agent multi-tenancy: one agent, many customers](/learn/ai-agent-multi-tenancy)
 
 <!-- https://www.openlegion.ai/en/comparison/semantic-kernel | last_updated: 2026-05-25 -->
 
