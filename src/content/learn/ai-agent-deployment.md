@@ -1,269 +1,131 @@
 ---
-title: "AI Agent Deployment: Container TTLs, Budget Caps, and Circuit Breakers"
-description: "Deploy AI agents to production: container TTLs, per-agent budget caps, LLM circuit breakers, credential vault proxy, graceful shutdown, and Kubernetes HPA for agent fleets."
+title: "How to Deploy AI Agents to Production: A 9-Step Guide"
+description: "How to deploy AI agents: environments, secrets, per-customer isolation, approvals, budgets, versioned rollouts, monitoring and a kill switch, in order."
 slug: /learn/ai-agent-deployment
-primary_keyword: ai agent deployment
-last_updated: "2026-06-17"
+primary_keyword: how to deploy ai agents
+secondary_keywords:
+  - ai agent deployment
+  - deploy ai agents
+  - deploying ai agents in production
+  - ai agent deployment checklist
+  - agent rollout and rollback
+  - agent kill switch
+last_updated: "2026-12"
 schema_types: ["FAQPage"]
 related:
-  - /learn/ai-agent-platform
-  - /learn/ai-agent-security
-  - /learn/ai-agent-observability
-  - /learn/ai-agent-sandboxing
-  - /learn/ai-agent-architecture
+  - /learn/add-ai-agents-to-your-app
+  - /learn/ai-agent-versioning
+  - /learn/ai-agent-multi-tenancy
   - /learn/human-in-the-loop-ai-agents
+  - /learn/ai-agent-observability
+  - /learn/credential-management-ai-agents
 ---
 
-# AI Agent Deployment: Container TTLs, Budget Caps, and Circuit Breakers
+# How to Deploy AI Agents to Production, Step by Step
 
-AI agent deployment is the process of moving AI agent workloads into production — configuring container isolation, credential injection, resource limits, LLM circuit breakers, and budget enforcement so agents operate reliably within cost bounds. Unlike stateless web services, agents carry context windows and can enter runaway retry loops that exhaust token budgets in minutes. Production-grade deployment requires three controls absent from standard web service playbooks: per-agent budget caps enforced at the infrastructure layer, container TTLs that auto-terminate zombie workloads, and circuit breakers on LLM API calls.
+How to deploy AI agents comes down to nine decisions, made in order: separate test from production, keep secrets on the server, isolate each customer, hold risky actions for approval, cap what each run and customer can spend, version the agent and roll it out gradually, watch what it does, survive interruptions, and keep a kill switch. This guide covers each step for any stack, then shows where OpenLegion Platform handles it.
 
 <!-- SCHEMA: DefinitionBlock -->
 
-> **AI agent deployment** is the process of moving AI agent workloads from development to production environments — configuring container isolation, credential injection, resource limits, autoscaling, circuit breakers on LLM API calls, budget enforcement, and observability instrumentation — so that agents operate reliably, within cost bounds, and without becoming a security liability in production.
+> **What is AI agent deployment?**
+> AI agent deployment is moving an agent from a prototype to a service real users depend on: a place for it to run, credentials it can use but not leak, limits on what it can do and spend, a way to ship changes and undo them, and a record of every action it took. Unlike a web service, a deployed agent makes decisions you didn't code, so the controls around it matter more than the hosting.
 
-## Why AI Agent Deployment Differs from Web Service Deployment
+## Where Agents Run: Your Servers, a Managed Runtime or a Hosted Harness
 
-A standard web service request is stateless: the server reads input, computes output, and discards all working state. Horizontal scaling is straightforward — add replicas, distribute load. AI agents break every one of these assumptions. They carry state between steps, acquire credentials mid-run, and consume variable compute measured in dollars rather than milliseconds.
+Pick where the agent loop runs before anything else, because it decides how many of the nine steps you build yourself.
 
-### Agents Are Stateful: Context Window, Working Memory, and Credential Handles
+| Option | What it gives you | What you still build | Choose it when |
+|---|---|---|---|
+| **Your own servers** (containers, a queue, a durable workflow engine) | Full control of code, data location and models | All nine steps | You have a platform team and strict hosting rules |
+| **[Amazon Bedrock AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html)** | Any framework and model; each user session in its own microVM; sessions up to 8 hours (14 days on Instances); immutable versions and named endpoints | Approvals, per-customer budgets, your product's customer model | You are on AWS and bring your own framework |
+| **[Google Agent Runtime](https://docs.cloud.google.com/agent-builder/agent-engine/overview)** (Gemini Enterprise Agent Platform) | Managed deployment and scaling for ADK, LangChain, LangGraph, LlamaIndex, A2A and AG2 agents, with built-in observability | Approvals, per-customer budgets, your customer model | You are on Google Cloud |
+| **[LangSmith Agent Server](https://docs.langchain.com/langsmith/deployment)** | Durable execution, streaming and scaling for LangGraph agents; cloud, hybrid or self-hosted | Approvals inbox, per-customer budgets | Your agent is already a LangGraph graph |
+| **OpenLegion Platform** | Hosted runtime: a workspace per customer, signed calls to your tools, approvals, budgets and caps, events | Your tools, your sign-in, your UI | You are adding an agent to a SaaS product with many customers |
 
-An agent accumulates context across tool calls. By step eight of a fifteen-step research task, its context window holds the original instruction, seven intermediate results, and the current working state. That state cannot be handed off to another replica mid-task the way an HTTP request can be re-routed. When a pod is evicted or rescheduled, the agent's in-progress work is lost unless you implement explicit checkpoint-and-resume logic.
+Each managed option above was checked against its official docs on 2026-12-04. If you already run on AWS or Google Cloud and your agent serves your own staff, their runtimes are the natural choice. For the build-or-buy question in depth, see [managed agents](/learn/managed-agents).
 
-This statefulness changes your scaling model. You cannot rely on standard horizontal autoscaling during an active task. Pod disruption budgets (PDBs) become essential: `maxUnavailable: 0` during active execution windows prevents the scheduler from evicting running agents. Graceful drain periods must be at least as long as your longest expected task. The [AI agent architecture guide](/learn/ai-agent-architecture) covers state persistence patterns including checkpoint-to-storage and blackboard-based handoffs.
+## How to Deploy AI Agents in 9 Steps
 
-### Variable Token Consumption: From $0.01 to $50 Per Task
+### Step 1: Separate test and production
 
-A web service request consuming 50ms of CPU is predictable. An agent task consuming 50 LLM calls at gpt-4o pricing of $0.0025/1K tokens, with a 128K-token context window, can cost $12.80 in a single run — or $0.04 if the task resolves in two steps. OWASP LLM10 (Unbounded Consumption) explicitly identifies infrastructure-level budget caps as the required mitigation: application-layer limits can be bypassed if the agent is compromised or the prompt is injected. Budget enforcement at the infrastructure layer — enforced by the orchestration platform, not the agent process itself — is not optional for production deployments handling external inputs.
+Run the agent in at least two environments with separate keys, data and model budgets. Test should use real models, because a mock won't show you what the model does with your tools. Never point a test deployment at production customer data.
 
-OpenLegion enforces budget caps in the policy engine that sits in front of every action: each agent carries its own credit budget, configurable per agent. These limits are not bypassable by agent code — the platform rejects calls once the cap is reached, regardless of what the agent requests.
+**On OpenLegion Platform:** test and live are two separate modes in one organization, each with its own keys (`olp_test_…`, `olp_live_…`), templates, connectors, webhook endpoints and credit pool. A test key never sees a live workspace. Test mode runs real models on a free monthly allowance and holds up to 100 workspaces. Live access is reviewed: an owner or admin requests it once five test-mode checks pass, including a promoted template with a default spending limit ([Usage and launch](https://docs.openlegion.ai/platform/usage-and-launch)).
 
-### Runaway Loops: The Retry-Until-Bankrupt Failure Mode
+### Step 2: Keep secrets on the server and scope every key
 
-LangChain's `AgentExecutor` sets `max_iterations=15` by default. An agent that misreads tool output and retries the same failing call fifteen times at $0.50/call generates $7.50 in wasted spend before halting. Without a circuit breaker, a rate-limited LLM API (HTTP 429) triggers the agent's retry logic, which accelerates API calls, which triggers more 429s, which triggers more retries — a retry storm that can exhaust both your rate limit quota and your token budget simultaneously.
+Model keys and service credentials stay on your server, never in a browser, a prompt or a log. Give each caller its own key with only the permissions it needs, and plan rotation before you need it. Environment variables are fine for your server's own key; credentials the agent uses on a customer's behalf belong in a vault the model can't read ([credential management for AI agents](/learn/credential-management-ai-agents)).
 
-Circuit breakers break this loop at the infrastructure layer before your budget is consumed.
+**On OpenLegion Platform:** the API sends no CORS headers and the SDK refuses an organization key in a browser page. Keys carry scopes: the key `npx openlegion init` writes can't raise a spending cap, and a deploy-pipeline key can't read workspaces or messages. Rotation lets the old key keep working for a period you choose, and a live key is shown once. A template version that contains anything shaped like a secret is refused. Agents use stored credentials by handle, sealed to the hosts or origins they may be sent to ([Keys, your team and going live](https://platform.openlegion.ai/docs/guides/keys-and-team), [API reference](https://platform.openlegion.ai/docs/api)).
 
-## Container Configuration for Production Agent Deployment
+### Step 3: Isolate each customer
 
-### Resource Limits: Memory, CPU, and the OOM Kill Problem
+If the agent serves more than one customer, every conversation, memory, connected account, file and limit needs an owner, and every tool call needs to know which customer it is for. Take that customer from your authenticated session, not from the model's arguments ([AI agent multi-tenancy](/learn/ai-agent-multi-tenancy)).
 
-Start with 512MB memory and 0.25 CPU for a general-purpose Python agent. OpenLegion sizes each task run itself, so on the hosted platform there is nothing to right-size. The pattern: run a load test with a representative task set, measure p95 memory consumption, and set `resources.limits.memory` to p95 × 2. OOM kills happen silently in Kubernetes — the pod is evicted with reason `OOMKilled` and the agent's in-progress work is lost without a checkpoint.
+**On OpenLegion Platform:** each customer gets a workspace, created once with your customer ID as `external_ref`. Nothing in one workspace is visible from another. When the agent calls one of your functions, the request is signed and carries `ctx.external_ref` and the person in `ctx.subject` ([How the Platform runs an agent](https://docs.openlegion.ai/platform/how-it-works)).
 
-For Docker-only deployments, the equivalent flags are `--memory 512m --cpus 0.25`. Docker's default is no limit — an unconstrained agent can consume all host memory during a runaway loop.
+### Step 4: Hold risky actions for approval
 
-```yaml
-resources:
-  requests:
-    memory: "256Mi"
-    cpu: "100m"
-  limits:
-    memory: "512Mi"
-    cpu: "500m"
-```
+Decide which tool calls change things outside the conversation (sending email, refunds, deletes, posts) and hold those for a person. The approval must bind to the exact input that was shown, and it must survive the person taking an hour to answer ([human-in-the-loop AI agents](/learn/human-in-the-loop-ai-agents)).
 
-Set requests below limits. The scheduler uses requests for bin-packing; limits enforce the hard ceiling. A gap between request and limit gives the agent burst headroom for model inference peaks without over-provisioning base allocation.
+**On OpenLegion Platform:** a tool declares its `effect` (`read`, `draft`, `write` or `egress`) and `requiresApproval`. The held action is saved with its input, the run ends, and a later run executes exactly the approved input. Workspace owners and admins can decide any held action; a member decides those from their own threads. A run that read untrusted content is marked tainted, and your tools see `ctx.tainted` so a sending tool can refuse ([Identity and tools](https://docs.openlegion.ai/platform/identity-and-tools)).
 
-### Container TTL: Auto-Termination for Lifecycle Management
+### Step 5: Cap spend per run, per agent and per customer
 
-Every spawned agent container needs a time-to-live. Without TTL enforcement, a container that loses its task reference — due to a scheduler restart, a network partition, or an orphaned handoff — continues running indefinitely, consuming resources and accumulating cost.
+An agent loop can call a model dozens of times for one task. Set a budget for one run, a daily limit for one agent, and a monthly cap for one customer that matches what they pay you. Enforce the caps before a run starts, not on next month's invoice ([AI agent cost](/learn/ai-agent-cost)).
 
-In OpenLegion the equivalent is structural: each task runs on demand and then stops, so there is no long-lived agent process to time out. The platform ends the run when the task ends, regardless of what the agent was doing.
+**On OpenLegion Platform:** a template sets `budget.run_credits`, which a run reserves before it starts and gives back unused. `budget.agent_daily_run_cap` and `budget.agent_daily_credit_cap` limit one agent over 24 hours. Each workspace has a period cap and an optional daily cap, hard or soft. A refused run says which limit it hit (`cap_reached`, `credits_exhausted`, `run_budget_exhausted`) ([Credits, budgets and limits](https://platform.openlegion.ai/docs/guides/money)).
 
-In Kubernetes, the equivalent is `activeDeadlineSeconds` on the Pod spec:
+### Step 6: Version the agent and roll out gradually
 
-```yaml
-spec:
-  activeDeadlineSeconds: 3600
-```
+Treat the prompt, tool declarations, model choice and limits as one versioned unit. Ship a new version to a few customers first, watch it, then move everyone; roll back by pointing back at the previous version. Runs already in progress should finish on the version they started with ([prompt versioning for agents](/learn/ai-agent-versioning)).
 
-Kubernetes marks the pod as `DeadlineExceeded` after the deadline and terminates it. Combine with a sidecar watchdog for additional defense: a lightweight process that checks task heartbeat and sends SIGTERM if no heartbeat is received within 2× the expected task interval.
+**On OpenLegion Platform:** each template push creates an immutable version. Promoting a version moves every workspace that tracks the template on its next run; rolling back is promoting an older version. A workspace can be pinned to one version (`support@3`), so you can run a canary: pin a few workspaces to the new version, watch them, then promote. `npx openlegion deploy` can run from CI after each deploy to test the connector, pin your tools and push and promote the template ([CLI reference](https://platform.openlegion.ai/docs/cli)).
 
-### Health Checks: Liveness, Readiness, and Startup Probes
+### Step 7: Wire events, receipts and alerts
 
-Three probe types serve distinct purposes in agent deployments:
+You need to know what the agent did after the browser tab closed: runs that failed, approvals waiting, a customer near their cap, a connected account that needs signing in again. Record every action with its input, the policy decision and the outcome, so support can answer "why did the agent do that?" ([AI agent observability](/learn/ai-agent-observability)).
 
-**Startup probe**: Fires repeatedly during initialization until it succeeds, then hands off to liveness. Use for agents that load embedding models or download artifacts at startup. A 60-second startup window with a 15-second initial delay and 5-second period is a reasonable baseline for model-loading agents. Without a startup probe, liveness checks can kill the container before it finishes initializing.
+**On OpenLegion Platform:** signed webhooks include `run.completed`, `run.failed`, `action.requires_approval`, `workspace.cap_reached`, `usage.threshold_reached`, `org.credits.low`, `connection.needs_reauth` and `schedule.missed`. `GET /events` reconciles after downtime. Every action is saved before it runs with its policy decision and, once done, a receipt; runs report their `cost_micro` and the model they ended on ([Events and recovery](https://docs.openlegion.ai/platform/events-and-recovery)).
 
-**Readiness probe**: Determines whether the container should receive traffic or tasks. An agent that has not finished loading its tool registry is not ready for task assignment. The readiness probe blocks the scheduler from routing work to the pod until it returns healthy. Mark readiness true only after the agent has loaded its configuration and confirmed connectivity to required external services.
+### Step 8: Plan for interruptions
 
-**Liveness probe**: Detects a deadlocked or stuck agent and triggers a container restart. Point it at an HTTP health endpoint (`/health`) or a simple TCP socket check. A liveness failure restarts the container — losing in-progress work — so tune the threshold conservatively: `failureThreshold: 5` with a `periodSeconds: 30` prevents restarts on transient hiccups while catching true deadlocks.
+Agent runs take minutes, and deployments, restarts and network failures happen mid-run. Keep state outside the process, make every external write idempotent, and let a client reattach to a run that is still going.
 
-### Graceful Shutdown: Draining Tasks Before SIGTERM
+**On OpenLegion Platform:** the hosted engine keeps agent state in Postgres, so a waiting approval or an idle agent survives deployments. Closing the chat doesn't stop a run, and the kit can reattach to it. Every `POST` takes an `Idempotency-Key`, and your tools get `ctx.action` to use as an idempotency key for the external operation ([How it works](https://platform.openlegion.ai/docs/how-it-works), [Identity and tools](https://docs.openlegion.ai/platform/identity-and-tools)).
 
-Kubernetes sends SIGTERM to the container `terminationGracePeriodSeconds` (default: 30) before SIGKILL. For agents with multi-minute task durations, 30 seconds is not enough to complete in-flight work. Set `terminationGracePeriodSeconds` to at least the 95th-percentile task duration:
+### Step 9: Keep a kill switch and a runbook
 
-```yaml
-spec:
-  terminationGracePeriodSeconds: 300
-```
+Know how to stop one run, one agent, one customer and everything, and write down who does it and when. Test the switch before launch.
 
-In the agent process, catch SIGTERM and drain cleanly:
+**On OpenLegion Platform:** `POST /runs/{id}/cancel` stops a run, `POST /agents/{id}/pause` stops an agent (queued work is kept for the resume), `POST /schedules/{id}/pause` stops a schedule, and `POST /workspaces/{id}/suspend` is the documented kill switch for a customer: a started run stops at its next step and schedules stop firing. OpenLegion can also pause an agent itself on its spend, failure or taint guards ([API reference](https://platform.openlegion.ai/docs/api)).
 
-```python
-import signal
-import sys
+## AI Agent Deployment Checklist
 
-def handle_sigterm(signum, frame):
-    agent.stop_accepting()
-    agent.drain(timeout=280)
-    sys.exit(0)
-
-signal.signal(signal.SIGTERM, handle_sigterm)
-```
-
-Without a SIGTERM handler, the agent process exits mid-task when the grace period expires. The task appears failed from the orchestrator's perspective, triggering a retry — which then races with the replacement container starting up.
-
-## LLM API Circuit Breaker: Preventing Retry Storms
-
-### The Three States: Closed, Open, and Half-Open
-
-Martin Fowler documented the circuit breaker pattern in 2014. The three states:
-
-**Closed** — normal operation. Requests pass through to the LLM API. The circuit breaker tracks consecutive failure counts. The circuit opens after a configurable threshold: 5 consecutive 429 (rate limit) responses within a 30-second window is a sensible starting point for LLM deployments.
-
-**Open** — the circuit is tripped. All requests fail immediately without reaching the LLM API. The circuit remains open for a configured backoff period: 60 seconds minimum, extending exponentially on each trip (60s → 120s → 240s). During the open state, your agent should either queue the task for later retry or escalate via [human-in-the-loop approval](/learn/human-in-the-loop-ai-agents) rather than spinning in a loop.
-
-**Half-open** — after the backoff period, the circuit allows a single probe request through. If the probe succeeds, the circuit resets to closed. If it fails, the circuit returns to open with doubled backoff. This prevents the stampeding-herd problem where every agent simultaneously retries when the LLM API recovers.
-
-### Exponential Backoff with Jitter for Rate-Limit Responses
-
-Pure exponential backoff without jitter causes synchronized retries: all agents hit the API at 2s, then 4s, then 8s simultaneously, reproducing the spike that caused the rate limit in the first place. AWS's full-jitter formula distributes retries across the backoff window:
-
-```python
-import random
-import time
-
-def backoff_with_jitter(attempt: int, base: float = 1.0, cap: float = 60.0) -> float:
-    return random.uniform(0, min(cap, base * (2 ** attempt)))
-
-for attempt in range(3):
-    try:
-        response = call_llm_api()
-        break
-    except RateLimitError as e:
-        if attempt == 2:
-            raise
-        retry_after = e.headers.get('Retry-After')
-        wait = float(retry_after) if retry_after else backoff_with_jitter(attempt)
-        time.sleep(wait)
-```
-
-Retry-After header takes priority over computed backoff when the LLM provider supplies it — Anthropic and OpenAI both include it in 429 responses. Apply 0 retries to 4xx responses that are not 429 (bad request, invalid model, content filter) — retrying these wastes budget without changing the outcome.
-
-### Circuit Breaker vs. Per-Agent Budget: Two Complementary Controls
-
-These controls operate at different layers and neither substitutes for the other:
-
-| **Control** | **Protects against** | **Enforcement point** |
-|---|---|---|
-| Circuit breaker | LLM API rate-limit cascade, retry storms | Per-agent, at LLM call site |
-| Budget cap | Runaway cost from unbounded token consumption | Infrastructure layer, LLM proxy |
-| Max iterations | Single-task infinite loop | Agent framework (LangChain AgentExecutor) |
-| Container TTL | Zombie container resource consumption | Orchestration layer (K8s, platform) |
-
-A compromised agent that bypasses `max_iterations` in application code still hits the budget cap at the infrastructure proxy. A retry storm blocked by the circuit breaker still consumes budget if the task re-queues repeatedly — the budget cap prevents the total from exceeding your configured ceiling. All four controls together define a complete runaway prevention stack.
-
-## Credential Injection at Deployment: Vault Proxy vs. Environment Variables
-
-### Environment Variables: The Insecure Default
-
-The most common pattern for injecting LLM API keys into containers is environment variables. It is also the most dangerous for production agent deployments:
-
-- `docker inspect <container>` reveals all environment variables to any user with Docker socket access
-- Application logging that prints environment state (common in debugging) leaks keys to log aggregators
-- Prompt injection attacks that elicit `print(os.environ)` or equivalent exfiltrate every key the agent holds
-- In Kubernetes, env vars sourced from Secrets are readable by any principal with `kubectl exec` access to the pod
-
-The [AI agent security guide](/learn/ai-agent-security) details how environment variable exfiltration combines with prompt injection to produce complete credential theft. OWASP LLM06 (Excessive Agency) includes credential exfiltration through over-permissioned environment access as a primary attack vector.
-
-### Vault Proxy Pattern: Credentials Never in Agent Memory
-
-OpenLegion's credential vault keeps API keys outside the model entirely. The agent references a credential only as an opaque handle — a string token with no embedded key material. When the agent makes an LLM call, the platform resolves the handle to the actual key and injects it outside the model before forwarding the request.
-
-The agent never holds the plaintext key. No memory dump, no environment print, no prompt injection exfiltrates the actual credential — there is nothing to exfiltrate from within the model's context. The vault also enforces per-agent credential scope: each agent's permissions define which credential handles it can resolve. An agent configured for read-only research tasks cannot resolve write-scope credentials even if instructed by a compromised prompt.
-
-For deployments not using OpenLegion, the equivalent pattern is HashiCorp Vault Agent (35,797 GitHub stars, BSL 1.1 license) sidecar injection: Vault Agent runs as a sidecar, authenticates to Vault using the pod's Kubernetes service account, and writes short-lived credentials to a shared in-memory volume rather than environment variables. The credentials rotate automatically, and the agent process reads them from the in-memory volume — never from env vars.
-
-### Kubernetes Secrets: Better Than Env Vars, Still Not Vault-Grade
-
-Kubernetes Secrets improve on plain env vars in one important way: they can be mounted as files in a memory-backed `tmpfs` volume rather than environment variables, and they update without restarting the container when the Secret is rotated. They also support encryption at rest when etcd encryption is configured.
-
-They fall short of vault-grade for agent deployments because `kubectl exec` still provides runtime access to mounted files, RBAC misconfiguration is common in practice, and secrets are not short-lived — a compromised secret remains valid until manually rotated. For financial or production LLM credentials, vault proxy injection is the production-grade standard.
-
-## Autoscaling: Kubernetes HPA for Agent Fleets
-
-### HPA v2 API: Custom Metrics for Agent Workloads
-
-Kubernetes Horizontal Pod Autoscaler v2 supports scaling on custom metrics via `custom.metrics.k8s.io`. CPU utilization — the default HPA metric — is a poor proxy for agent workload: an agent blocked on an LLM API call consumes near-zero CPU while representing a full unit of productive capacity. Queue depth is the correct scaling signal for agent fleets.
-
-```yaml
-apiVersion: autoscaling/v2
-kind: HorizontalPodAutoscaler
-metadata:
-  name: agent-fleet-hpa
-spec:
-  scaleTargetRef:
-    apiVersion: apps/v1
-    kind: Deployment
-    name: agent-workers
-  minReplicas: 2
-  maxReplicas: 20
-  metrics:
-  - type: External
-    external:
-      metric:
-        name: task_queue_depth
-      target:
-        type: AverageValue
-        averageValue: "5"
-  behavior:
-    scaleDown:
-      stabilizationWindowSeconds: 300
-      policies:
-      - type: Pods
-        value: 1
-        periodSeconds: 60
-```
-
-The `stabilizationWindowSeconds: 300` default on scale-down prevents the autoscaler from removing pods during a transient queue lull, then scrambling to restore them when new tasks arrive. For agent fleets with variable burst patterns, increase this to 600s. Scale-up should be aggressive (no stabilization window); scale-down should be conservative.
-
-### Cold Start: Managing Latency for Ephemeral Containers
-
-Container cold starts add latency at the worst time — when new tasks arrive and replicas are spinning up. Python runtime startup takes approximately 200ms. Importing a typical agent dependency set (LangChain, httpx, pydantic) adds 1–5 seconds. Loading an embedding model adds 15–60 seconds depending on model size and storage backend.
-
-Three mitigations:
-
-**Pre-warmed pool**: Keep a minimum replica count (`minReplicas: 2`) running at all times, even during zero-load periods. The marginal cost of two idle Python containers is small compared to the p99 latency penalty of cold-starting from zero on the first task of the day.
-
-**Image optimization**: Use multi-stage Docker builds to minimize image size. Pre-download model artifacts into the image layer during build rather than at runtime. A container that starts from a layer cache hit takes 1–3 seconds rather than 30–60.
-
-**Startup probe tolerance**: Configure the startup probe with an `initialDelaySeconds` of 10–15 seconds for model-loading agents. A startup probe that fires too early kills the container before the model finishes loading, triggering a restart loop that compounds cold-start latency.
-
-AWS Lambda cold starts for Python functions run 100ms–1s (AWS documentation, 2024) — faster than container cold starts but with tighter execution time limits (15 minutes maximum) and no persistent filesystem. For agent tasks under 15 minutes with highly variable traffic, Lambda can reduce infrastructure costs by eliminating idle replica costs. For tasks requiring persistent state, longer execution windows, or custom base images, container deployment remains the standard.
-
-## Canary and Blue-Green Deployment for Agent Updates
-
-Agent deployments introduce a specific rollout risk that standard web services do not face: an updated agent with a changed system prompt or tool configuration may behave differently mid-flight on tasks that the previous version started. A blue-green cutover during active task execution loses in-flight context.
-
-**Canary deployment for agent fleets**: Route 5% of new task assignments to the updated agent version while existing tasks continue on the current version. Monitor error rate, cost per task, and task completion rate on the canary. Promote if the canary's metrics match or improve on baseline after 100 task completions. This requires task routing logic that respects version affinity — a task started on v1 should complete on v1 even if v2 is deployed.
-
-**Blue-green with drain**: Start the green (new) deployment. Stop routing new tasks to blue (old). Wait for all in-flight blue tasks to complete or time out (drain period = max task TTL). Switch traffic fully to green. Shut down blue. The drain period is the operational cost of blue-green for agent fleets — budget for it explicitly in your deployment runbooks.
+| Check before launch | Done when |
+|---|---|
+| Environments | Test and production have separate keys, data and budgets |
+| Secrets | No key in the browser, prompt, template or logs; each caller has its own scoped key |
+| Customer isolation | Every tool call is scoped to the signed-in customer, and a test proves one customer can't read another's data |
+| Approvals | Every tool that sends, pays, deletes or posts waits for a person |
+| Budgets | Per-run, per-agent and per-customer limits are set, and a refused run shows the customer a clear message |
+| Versions | The live version can be named, and rolling back has been rehearsed |
+| Monitoring | Failures, waiting approvals and cap events reach a person |
+| Recovery | External writes are idempotent; a restart mid-run loses nothing |
+| Kill switch | Someone has stopped a test agent and a test customer, on purpose |
 
 ## OpenLegion's Take
 
-Production AI agent deployment in 2026 fails in one of three ways: cost overruns from unbounded token consumption, runaway containers from missing TTLs, and credential exposure from environment variable injection. Each has a documented mitigation that the web service deployment playbook does not cover. OWASP LLM10 on unbounded consumption has been in the Top 10 since 2023 and is still the most common production failure mode in agent systems because teams apply web-service cost models to workloads with $50-per-task variance.
+The hosting is the easy part of deploying an agent. Containers, serverless and managed runtimes all run a loop well. What breaks in production is everything around the loop: a tool that trusts the model about which customer it's serving, an approval stored in memory that a deploy wipes out, a budget that exists only in a dashboard, a prompt change that reaches every customer at once.
 
-The Kubernetes HPA v2 custom metrics API, circuit breaker patterns, and vault proxy injection are all available as open-source infrastructure. The gap is not tooling — it is operational knowledge applied to agent-specific failure modes. The four-control runaway prevention stack (circuit breaker + budget cap + max iterations + TTL) is not complex to implement; it is simply not in the default configuration of any agent framework as of June 2026.
+That is the part OpenLegion Platform hosts: workspaces per customer, signed tool calls, saved approvals, budgets enforced before a run starts, immutable template versions with promote and rollback, and events for everything. You still write your tools, your sign-in and your UI, and you run your own app. The kit and CLI are TypeScript and the quickstart targets Next.js, so a Python team serving its own staff will usually do better with a framework on AgentCore, Agent Runtime or its own servers.
 
-OpenLegion enforces three of the four controls at the platform layer: budget caps (a credit budget per agent), task lifetimes (each task runs on demand and then stops), and credential isolation (a vault outside the model, reached only by handle). `max_iterations` is set per agent in the app. Teams adopting the platform inherit this runaway prevention stack without implementing it from scratch. Teams building on raw Kubernetes need to wire each control explicitly.
+For the earlier step of designing the agent and its tools, see [how to add AI agents to your app](/learn/add-ai-agents-to-your-app).
 
-For deeper coverage of the observability layer that surfaces circuit breaker trips, OOM kills, and budget cap events in production, see the [AI agent observability guide](/learn/ai-agent-observability). For the sandboxing layer that hardens agent containers against prompt injection exfiltration, see [AI agent sandboxing](/learn/ai-agent-sandboxing).
+## CTA
 
-## Get Started
-
-**Deploy agents with enforced budget caps, auto-terminating TTLs, and air-gapped credentials from day one.**
-[Embed agents in your product](/platform) | [Read the Docs](https://docs.openlegion.ai) | [Explore AI Agent Architecture](/learn/ai-agent-architecture)
+**Run a test workspace, then follow the go-live checks.**
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [Usage and launch](https://docs.openlegion.ai/platform/usage-and-launch) | [How to add AI agents to your app](/learn/add-ai-agents-to-your-app)
 
 ---
 
@@ -271,34 +133,35 @@ For deeper coverage of the observability layer that surfaces circuit breaker tri
 
 ## Frequently Asked Questions
 
-### What makes AI agent deployment different from deploying a web service?
+### How do I deploy an AI agent to production?
 
-AI agents are stateful, consume variable token budgets measured in dollars per task, and can enter runaway retry loops that exhaust rate limits and budgets simultaneously. Standard web service deployment assumes stateless, CPU-bounded workloads that scale horizontally. Agent deployment requires three additional controls: per-agent budget caps enforced at the infrastructure layer, container TTLs that auto-terminate zombie workloads, and circuit breakers on LLM API calls that prevent retry storms from cascading.
+Separate test and production, keep secrets on the server, scope every tool call to the signed-in customer, hold risky actions for approval, set spending limits per run, agent and customer, version the agent and roll it out to a few customers first, wire alerts for failures and waiting approvals, make external writes idempotent, and test a kill switch before launch.
 
-### What is a container TTL and why do agents need one?
+### Where should I host an AI agent?
 
-A container TTL (time-to-live) is a hard deadline after which the container is automatically terminated, regardless of task state. Agents that lose their task reference due to a scheduler restart or orphaned handoff continue running indefinitely without a TTL, consuming resources and accumulating cost. In Kubernetes, set `activeDeadlineSeconds` on the Pod spec. In OpenLegion there is nothing to set: each task runs on demand and then stops. The TTL should be set to at least 2× the expected maximum task duration.
+On your own servers if you need full control; on Amazon Bedrock AgentCore Runtime or Google's Agent Runtime if you are on those clouds and bring your own framework; on LangSmith if your agent is a LangGraph graph; or on a hosted harness such as OpenLegion Platform if you are adding an agent to a SaaS product with many customers and want the workspaces, approvals and budgets hosted.
 
-### How do LLM circuit breakers work in production agent deployments?
+### How do I roll back a bad agent change?
 
-A circuit breaker tracks consecutive LLM API failures. After a threshold — typically 5 consecutive 429 rate-limit responses within 30 seconds — it trips to the open state and fails all subsequent LLM calls immediately without reaching the API. After a backoff period (starting at 60 seconds, doubling on each trip), it enters half-open state and allows a single probe request. Success resets the circuit; failure extends the backoff. This prevents retry storms where agents amplify rate-limit pressure by retrying aggressively.
+Keep every version immutable and make "live" a pointer you can move. Roll back by pointing it at the previous version, and let runs that already started finish. On OpenLegion Platform, rolling back is promoting an older template version; workspaces that track the template take it on their next run.
 
-### Why are environment variables unsafe for LLM API keys in agent containers?
+### How do I stop an AI agent from running up costs?
 
-Environment variables are readable via `docker inspect`, logged by environment-print debugging statements, accessible via `kubectl exec` by any principal with pod exec permissions, and exfiltrable through prompt injection attacks that instruct the agent to print its environment. For production agent deployments handling external inputs, use a vault proxy pattern instead: credentials are stored in an air-gapped zone and injected at the network layer. The agent process never holds the plaintext key.
+Reserve a budget for each run before it starts, cap each agent per day, and cap each customer per month at what their plan covers. Check the caps before the run, not afterwards. A dashboard alert is not a limit; the run has to be refused.
 
-### What Kubernetes metrics should I use for autoscaling agent fleets?
+### Do I need Kubernetes to deploy AI agents?
 
-CPU utilization is a poor autoscaling signal for agent fleets because LLM-blocked agents consume near-zero CPU while representing full productive capacity. Use queue depth as the primary scaling metric via the Kubernetes HPA v2 `custom.metrics.k8s.io` API. Target an average queue depth per replica — 5 pending tasks per replica is a common starting point. Set `scaleDown.stabilizationWindowSeconds` to at least 300 seconds to prevent scale-down flapping during transient lulls.
+No. Kubernetes is one way to run your own servers. Serverless functions with a durable queue, a managed agent runtime, or a hosted harness all work. Choose by who operates it and where your data must live, not by the agent framework.
 
-### How should I handle graceful shutdown for long-running agent tasks?
+### How do I monitor AI agents in production?
 
-Set `terminationGracePeriodSeconds` in Kubernetes to at least the p95 task duration. In the agent process, register a SIGTERM handler that stops accepting new tasks and calls a drain function that waits for in-flight work to complete before exiting. Without a SIGTERM handler, the agent exits mid-task when Kubernetes sends SIGTERM before SIGKILL, the task appears failed, and the orchestrator retries it — racing with the replacement container.
+Record every action with its input, the policy decision and the result, and send events for failed runs, waiting approvals, cap hits and accounts that need reconnecting. Traces show what the model thought; action records show what it did, which is what your support team needs.
 
-### What is the difference between a circuit breaker and a per-agent budget cap?
+## Related Pages
 
-A circuit breaker protects against LLM API rate-limit cascades: it trips when the API returns too many 429s in a short window and blocks calls until the API recovers. A per-agent budget cap protects against unbounded cost accumulation: it rejects LLM calls once the agent exceeds its configured daily or monthly spend, regardless of whether the API is rate-limiting. Both are required — a circuit breaker does not prevent cost overruns from a slow trickle of expensive calls, and a budget cap does not prevent the retry storm that exhausts rate-limit quota before the cap is hit.
-
-### How do I deploy agents to production on Kubernetes without OpenLegion?
-
-You need to wire five controls manually: set `resources.limits` on each pod for OOM protection, configure `activeDeadlineSeconds` for TTL enforcement, implement a circuit breaker library (tenacity for Python, resilience4j for Java) at the LLM call site, use HashiCorp Vault Agent sidecar or Kubernetes External Secrets for credential injection rather than environment variables, and deploy a cost-tracking sidecar or external billing guard to enforce per-agent budget caps. The Kubernetes HPA v2 API handles autoscaling if you expose a queue-depth custom metric from your task broker.
+- [How to add AI agents to your app: the 8-step design guide](/learn/add-ai-agents-to-your-app)
+- [Prompt versioning for AI agents](/learn/ai-agent-versioning)
+- [AI agent multi-tenancy](/learn/ai-agent-multi-tenancy)
+- [Human-in-the-loop AI agents](/learn/human-in-the-loop-ai-agents)
+- [AI agent observability](/learn/ai-agent-observability)
+- [Credential management for AI agents](/learn/credential-management-ai-agents)

@@ -1508,22 +1508,29 @@
     },
     {
       "slug": "/learn/ai-agent-deployment",
-      "title": "AI Agent Deployment: Container TTLs, Budget Caps, and Circuit Breakers",
-      "description": "Deploy AI agents to production: container TTLs, per-agent budget caps, LLM circuit breakers, credential vault proxy, graceful shutdown, and Kubernetes HPA for agent fleets.",
-      "primaryKeyword": "ai agent deployment",
-      "secondaryKeywords": [],
+      "title": "How to Deploy AI Agents to Production: A 9-Step Guide",
+      "description": "How to deploy AI agents: environments, secrets, per-customer isolation, approvals, budgets, versioned rollouts, monitoring and a kill switch, in order.",
+      "primaryKeyword": "how to deploy ai agents",
+      "secondaryKeywords": [
+        "ai agent deployment",
+        "deploy ai agents",
+        "deploying ai agents in production",
+        "ai agent deployment checklist",
+        "agent rollout and rollback",
+        "agent kill switch"
+      ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-06-17",
+      "lastUpdated": "2026-12",
       "pageType": "learn",
       "related": [
-        "/learn/ai-agent-platform",
-        "/learn/ai-agent-security",
+        "/learn/add-ai-agents-to-your-app",
+        "/learn/ai-agent-versioning",
+        "/learn/ai-agent-multi-tenancy",
+        "/learn/human-in-the-loop-ai-agents",
         "/learn/ai-agent-observability",
-        "/learn/ai-agent-sandboxing",
-        "/learn/ai-agent-architecture",
-        "/learn/human-in-the-loop-ai-agents"
+        "/learn/credential-management-ai-agents"
       ],
       "availableLocales": [
         "en"
@@ -2169,22 +2176,30 @@
     },
     {
       "slug": "/learn/ai-agent-versioning",
-      "title": "AI Agent Versioning: Model Pinning, Prompt SemVer, and Behavior Drift",
-      "description": "AI agent versioning: model snapshot pinning, SemVer 2.0.0 prompt contracts, behavior drift detection, rollback, EU AI Act Article 12 August 2, 2026, and NIST AI RMF GOVERN 1.7 documentation.",
-      "primaryKeyword": "ai agent versioning",
-      "secondaryKeywords": [],
+      "title": "Prompt Versioning for AI Agents: Pin, Promote, Roll Back",
+      "description": "Prompt versioning for AI agents: version prompts, tools, models and templates together, pin model snapshots, gate promotion on evals, roll back.",
+      "primaryKeyword": "prompt versioning",
+      "secondaryKeywords": [
+        "ai agent versioning",
+        "agent versioning",
+        "prompt version control",
+        "prompt management",
+        "prompt registry",
+        "model pinning",
+        "llm versioning"
+      ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-07-18",
+      "lastUpdated": "2026-12",
       "pageType": "learn",
       "related": [
-        "/learn/ai-agent-audit-log",
-        "/learn/ai-agent-testing",
-        "/learn/ai-agent-observability",
         "/learn/ai-agent-deployment",
-        "/learn/agentic-workflows",
-        "/learn/ai-agent-debugging"
+        "/learn/ai-agent-evaluation",
+        "/learn/ai-agent-testing",
+        "/learn/llm-fine-tuning",
+        "/learn/ai-agent-tool-use",
+        "/learn/ai-agent-observability"
       ],
       "availableLocales": [
         "en"
@@ -2514,22 +2529,30 @@
     },
     {
       "slug": "/learn/llm-fine-tuning",
-      "title": "LLM Fine Tuning: LoRA, QLoRA, Security Risks, and When to Fine-Tune",
-      "description": "When and how to fine-tune LLMs: LoRA vs QLoRA vs full fine-tuning, OpenAI API pricing, GDPR Art. 17 PII-in-weights risk, catastrophic forgetting, fine-tuning vs RAG decision framework.",
-      "primaryKeyword": "llm fine tuning",
-      "secondaryKeywords": [],
+      "title": "Fine-Tuning vs RAG for AI Agents: What to Use in 2026",
+      "description": "Fine-tuning vs RAG for AI agents: when to prompt, retrieve or fine-tune, and which OpenAI, Gemini, Claude and open-weight fine-tuning is left in 2026.",
+      "primaryKeyword": "fine-tuning vs rag",
+      "secondaryKeywords": [
+        "rag vs fine tuning",
+        "llm fine tuning",
+        "fine tuning vs rag vs prompt engineering",
+        "openai fine tuning",
+        "gemini fine tuning",
+        "can you fine tune claude",
+        "lora fine-tuning"
+      ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-07-08",
+      "lastUpdated": "2026-12",
       "pageType": "learn",
       "related": [
-        "/learn/llm-cost-optimization",
-        "/learn/ai-agent-security",
-        "/learn/llm-gateway",
-        "/learn/llm-routing",
-        "/learn/ai-agent-observability",
-        "/learn/credential-management-ai-agents"
+        "/learn/agentic-rag",
+        "/learn/ai-agent-memory",
+        "/learn/llm-prompt-caching",
+        "/learn/ai-agent-evaluation",
+        "/learn/ai-agent-versioning",
+        "/learn/llm-cost-optimization"
       ],
       "availableLocales": [
         "en"

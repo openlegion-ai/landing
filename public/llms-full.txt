@@ -4365,260 +4365,113 @@ Set `max_iterations` on every loop. Log `input_tokens` at every LLM call. Put ex
 
 [Embed agents in your product](/platform) — `task_id` propagated to every delegation and recorded wake, OTel GenAI spans at every LLM call, vault audit logs for credential access, and `max_iterations` circuit breakers enforced by the platform.
 
-<!-- https://www.openlegion.ai/en/learn/ai-agent-deployment | last_updated: 2026-06-17 -->
+<!-- https://www.openlegion.ai/en/learn/ai-agent-deployment | last_updated: 2026-12 -->
 
-> This article preserves an earlier description of OpenLegion. On the [hosted Platform](https://www.openlegion.ai/en/platform), each customer has a workspace with spending limits. Code runs in a sandbox. Web search and page fetches run on OpenLegion servers outside it. See the [current security controls](https://www.openlegion.ai/en/security) and [App and Platform access and pricing](https://www.openlegion.ai/en/pricing).
+# How to Deploy AI Agents to Production, Step by Step
 
-# AI Agent Deployment: Container TTLs, Budget Caps, and Circuit Breakers
-
-AI agent deployment is the process of moving AI agent workloads into production — configuring container isolation, credential injection, resource limits, LLM circuit breakers, and budget enforcement so agents operate reliably within cost bounds. Unlike stateless web services, agents carry context windows and can enter runaway retry loops that exhaust token budgets in minutes. Production-grade deployment requires three controls absent from standard web service playbooks: per-agent budget caps enforced at the infrastructure layer, container TTLs that auto-terminate zombie workloads, and circuit breakers on LLM API calls.
+How to deploy AI agents comes down to nine decisions, made in order: separate test from production, keep secrets on the server, isolate each customer, hold risky actions for approval, cap what each run and customer can spend, version the agent and roll it out gradually, watch what it does, survive interruptions, and keep a kill switch. This guide covers each step for any stack, then shows where OpenLegion Platform handles it.
 
 <!-- SCHEMA: DefinitionBlock -->
 
-> **AI agent deployment** is the process of moving AI agent workloads from development to production environments — configuring container isolation, credential injection, resource limits, autoscaling, circuit breakers on LLM API calls, budget enforcement, and observability instrumentation — so that agents operate reliably, within cost bounds, and without becoming a security liability in production.
+> **What is AI agent deployment?**
+> AI agent deployment is moving an agent from a prototype to a service real users depend on: a place for it to run, credentials it can use but not leak, limits on what it can do and spend, a way to ship changes and undo them, and a record of every action it took. Unlike a web service, a deployed agent makes decisions you didn't code, so the controls around it matter more than the hosting.
 
-## Why AI Agent Deployment Differs from Web Service Deployment
+## Where Agents Run: Your Servers, a Managed Runtime or a Hosted Harness
 
-A standard web service request is stateless: the server reads input, computes output, and discards all working state. Horizontal scaling is straightforward — add replicas, distribute load. AI agents break every one of these assumptions. They carry state between steps, acquire credentials mid-run, and consume variable compute measured in dollars rather than milliseconds.
+Pick where the agent loop runs before anything else, because it decides how many of the nine steps you build yourself.
 
-### Agents Are Stateful: Context Window, Working Memory, and Credential Handles
+| Option | What it gives you | What you still build | Choose it when |
+|---|---|---|---|
+| **Your own servers** (containers, a queue, a durable workflow engine) | Full control of code, data location and models | All nine steps | You have a platform team and strict hosting rules |
+| **[Amazon Bedrock AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html)** | Any framework and model; each user session in its own microVM; sessions up to 8 hours (14 days on Instances); immutable versions and named endpoints | Approvals, per-customer budgets, your product's customer model | You are on AWS and bring your own framework |
+| **[Google Agent Runtime](https://docs.cloud.google.com/agent-builder/agent-engine/overview)** (Gemini Enterprise Agent Platform) | Managed deployment and scaling for ADK, LangChain, LangGraph, LlamaIndex, A2A and AG2 agents, with built-in observability | Approvals, per-customer budgets, your customer model | You are on Google Cloud |
+| **[LangSmith Agent Server](https://docs.langchain.com/langsmith/deployment)** | Durable execution, streaming and scaling for LangGraph agents; cloud, hybrid or self-hosted | Approvals inbox, per-customer budgets | Your agent is already a LangGraph graph |
+| **OpenLegion Platform** | Hosted runtime: a workspace per customer, signed calls to your tools, approvals, budgets and caps, events | Your tools, your sign-in, your UI | You are adding an agent to a SaaS product with many customers |
 
-An agent accumulates context across tool calls. By step eight of a fifteen-step research task, its context window holds the original instruction, seven intermediate results, and the current working state. That state cannot be handed off to another replica mid-task the way an HTTP request can be re-routed. When a pod is evicted or rescheduled, the agent's in-progress work is lost unless you implement explicit checkpoint-and-resume logic.
+Each managed option above was checked against its official docs on 2026-12-04. If you already run on AWS or Google Cloud and your agent serves your own staff, their runtimes are the natural choice. For the build-or-buy question in depth, see [managed agents](/learn/managed-agents).
 
-This statefulness changes your scaling model. You cannot rely on standard horizontal autoscaling during an active task. Pod disruption budgets (PDBs) become essential: `maxUnavailable: 0` during active execution windows prevents the scheduler from evicting running agents. Graceful drain periods must be at least as long as your longest expected task. The [AI agent architecture guide](/learn/ai-agent-architecture) covers state persistence patterns including checkpoint-to-storage and blackboard-based handoffs.
+## How to Deploy AI Agents in 9 Steps
 
-### Variable Token Consumption: From $0.01 to $50 Per Task
+### Step 1: Separate test and production
 
-A web service request consuming 50ms of CPU is predictable. An agent task consuming 50 LLM calls at gpt-4o pricing of $0.0025/1K tokens, with a 128K-token context window, can cost $12.80 in a single run — or $0.04 if the task resolves in two steps. OWASP LLM10 (Unbounded Consumption) explicitly identifies infrastructure-level budget caps as the required mitigation: application-layer limits can be bypassed if the agent is compromised or the prompt is injected. Budget enforcement at the infrastructure layer — enforced by the orchestration platform, not the agent process itself — is not optional for production deployments handling external inputs.
+Run the agent in at least two environments with separate keys, data and model budgets. Test should use real models, because a mock won't show you what the model does with your tools. Never point a test deployment at production customer data.
 
-OpenLegion enforces budget caps in the policy engine that sits in front of every action: each agent carries its own credit budget, configurable per agent. These limits are not bypassable by agent code — the platform rejects calls once the cap is reached, regardless of what the agent requests.
+**On OpenLegion Platform:** test and live are two separate modes in one organization, each with its own keys (`olp_test_…`, `olp_live_…`), templates, connectors, webhook endpoints and credit pool. A test key never sees a live workspace. Test mode runs real models on a free monthly allowance and holds up to 100 workspaces. Live access is reviewed: an owner or admin requests it once five test-mode checks pass, including a promoted template with a default spending limit ([Usage and launch](https://docs.openlegion.ai/platform/usage-and-launch)).
 
-### Runaway Loops: The Retry-Until-Bankrupt Failure Mode
+### Step 2: Keep secrets on the server and scope every key
 
-LangChain's `AgentExecutor` sets `max_iterations=15` by default. An agent that misreads tool output and retries the same failing call fifteen times at $0.50/call generates $7.50 in wasted spend before halting. Without a circuit breaker, a rate-limited LLM API (HTTP 429) triggers the agent's retry logic, which accelerates API calls, which triggers more 429s, which triggers more retries — a retry storm that can exhaust both your rate limit quota and your token budget simultaneously.
+Model keys and service credentials stay on your server, never in a browser, a prompt or a log. Give each caller its own key with only the permissions it needs, and plan rotation before you need it. Environment variables are fine for your server's own key; credentials the agent uses on a customer's behalf belong in a vault the model can't read ([credential management for AI agents](/learn/credential-management-ai-agents)).
 
-Circuit breakers break this loop at the infrastructure layer before your budget is consumed.
+**On OpenLegion Platform:** the API sends no CORS headers and the SDK refuses an organization key in a browser page. Keys carry scopes: the key `npx openlegion init` writes can't raise a spending cap, and a deploy-pipeline key can't read workspaces or messages. Rotation lets the old key keep working for a period you choose, and a live key is shown once. A template version that contains anything shaped like a secret is refused. Agents use stored credentials by handle, sealed to the hosts or origins they may be sent to ([Keys, your team and going live](https://platform.openlegion.ai/docs/guides/keys-and-team), [API reference](https://platform.openlegion.ai/docs/api)).
 
-## Container Configuration for Production Agent Deployment
+### Step 3: Isolate each customer
 
-### Resource Limits: Memory, CPU, and the OOM Kill Problem
+If the agent serves more than one customer, every conversation, memory, connected account, file and limit needs an owner, and every tool call needs to know which customer it is for. Take that customer from your authenticated session, not from the model's arguments ([AI agent multi-tenancy](/learn/ai-agent-multi-tenancy)).
 
-Start with 512MB memory and 0.25 CPU for a general-purpose Python agent. OpenLegion sizes each task run itself, so on the hosted platform there is nothing to right-size. The pattern: run a load test with a representative task set, measure p95 memory consumption, and set `resources.limits.memory` to p95 × 2. OOM kills happen silently in Kubernetes — the pod is evicted with reason `OOMKilled` and the agent's in-progress work is lost without a checkpoint.
+**On OpenLegion Platform:** each customer gets a workspace, created once with your customer ID as `external_ref`. Nothing in one workspace is visible from another. When the agent calls one of your functions, the request is signed and carries `ctx.external_ref` and the person in `ctx.subject` ([How the Platform runs an agent](https://docs.openlegion.ai/platform/how-it-works)).
 
-For Docker-only deployments, the equivalent flags are `--memory 512m --cpus 0.25`. Docker's default is no limit — an unconstrained agent can consume all host memory during a runaway loop.
+### Step 4: Hold risky actions for approval
 
-```yaml
-resources:
-  requests:
-    memory: "256Mi"
-    cpu: "100m"
-  limits:
-    memory: "512Mi"
-    cpu: "500m"
-```
+Decide which tool calls change things outside the conversation (sending email, refunds, deletes, posts) and hold those for a person. The approval must bind to the exact input that was shown, and it must survive the person taking an hour to answer ([human-in-the-loop AI agents](/learn/human-in-the-loop-ai-agents)).
 
-Set requests below limits. The scheduler uses requests for bin-packing; limits enforce the hard ceiling. A gap between request and limit gives the agent burst headroom for model inference peaks without over-provisioning base allocation.
+**On OpenLegion Platform:** a tool declares its `effect` (`read`, `draft`, `write` or `egress`) and `requiresApproval`. The held action is saved with its input, the run ends, and a later run executes exactly the approved input. Workspace owners and admins can decide any held action; a member decides those from their own threads. A run that read untrusted content is marked tainted, and your tools see `ctx.tainted` so a sending tool can refuse ([Identity and tools](https://docs.openlegion.ai/platform/identity-and-tools)).
 
-### Container TTL: Auto-Termination for Lifecycle Management
+### Step 5: Cap spend per run, per agent and per customer
 
-Every spawned agent container needs a time-to-live. Without TTL enforcement, a container that loses its task reference — due to a scheduler restart, a network partition, or an orphaned handoff — continues running indefinitely, consuming resources and accumulating cost.
+An agent loop can call a model dozens of times for one task. Set a budget for one run, a daily limit for one agent, and a monthly cap for one customer that matches what they pay you. Enforce the caps before a run starts, not on next month's invoice ([AI agent cost](/learn/ai-agent-cost)).
 
-In OpenLegion the equivalent is structural: each task runs on demand and then stops, so there is no long-lived agent process to time out. The platform ends the run when the task ends, regardless of what the agent was doing.
+**On OpenLegion Platform:** a template sets `budget.run_credits`, which a run reserves before it starts and gives back unused. `budget.agent_daily_run_cap` and `budget.agent_daily_credit_cap` limit one agent over 24 hours. Each workspace has a period cap and an optional daily cap, hard or soft. A refused run says which limit it hit (`cap_reached`, `credits_exhausted`, `run_budget_exhausted`) ([Credits, budgets and limits](https://platform.openlegion.ai/docs/guides/money)).
 
-In Kubernetes, the equivalent is `activeDeadlineSeconds` on the Pod spec:
+### Step 6: Version the agent and roll out gradually
 
-```yaml
-spec:
-  activeDeadlineSeconds: 3600
-```
+Treat the prompt, tool declarations, model choice and limits as one versioned unit. Ship a new version to a few customers first, watch it, then move everyone; roll back by pointing back at the previous version. Runs already in progress should finish on the version they started with ([prompt versioning for agents](/learn/ai-agent-versioning)).
 
-Kubernetes marks the pod as `DeadlineExceeded` after the deadline and terminates it. Combine with a sidecar watchdog for additional defense: a lightweight process that checks task heartbeat and sends SIGTERM if no heartbeat is received within 2× the expected task interval.
+**On OpenLegion Platform:** each template push creates an immutable version. Promoting a version moves every workspace that tracks the template on its next run; rolling back is promoting an older version. A workspace can be pinned to one version (`support@3`), so you can run a canary: pin a few workspaces to the new version, watch them, then promote. `npx openlegion deploy` can run from CI after each deploy to test the connector, pin your tools and push and promote the template ([CLI reference](https://platform.openlegion.ai/docs/cli)).
 
-### Health Checks: Liveness, Readiness, and Startup Probes
+### Step 7: Wire events, receipts and alerts
 
-Three probe types serve distinct purposes in agent deployments:
+You need to know what the agent did after the browser tab closed: runs that failed, approvals waiting, a customer near their cap, a connected account that needs signing in again. Record every action with its input, the policy decision and the outcome, so support can answer "why did the agent do that?" ([AI agent observability](/learn/ai-agent-observability)).
 
-**Startup probe**: Fires repeatedly during initialization until it succeeds, then hands off to liveness. Use for agents that load embedding models or download artifacts at startup. A 60-second startup window with a 15-second initial delay and 5-second period is a reasonable baseline for model-loading agents. Without a startup probe, liveness checks can kill the container before it finishes initializing.
+**On OpenLegion Platform:** signed webhooks include `run.completed`, `run.failed`, `action.requires_approval`, `workspace.cap_reached`, `usage.threshold_reached`, `org.credits.low`, `connection.needs_reauth` and `schedule.missed`. `GET /events` reconciles after downtime. Every action is saved before it runs with its policy decision and, once done, a receipt; runs report their `cost_micro` and the model they ended on ([Events and recovery](https://docs.openlegion.ai/platform/events-and-recovery)).
 
-**Readiness probe**: Determines whether the container should receive traffic or tasks. An agent that has not finished loading its tool registry is not ready for task assignment. The readiness probe blocks the scheduler from routing work to the pod until it returns healthy. Mark readiness true only after the agent has loaded its configuration and confirmed connectivity to required external services.
+### Step 8: Plan for interruptions
 
-**Liveness probe**: Detects a deadlocked or stuck agent and triggers a container restart. Point it at an HTTP health endpoint (`/health`) or a simple TCP socket check. A liveness failure restarts the container — losing in-progress work — so tune the threshold conservatively: `failureThreshold: 5` with a `periodSeconds: 30` prevents restarts on transient hiccups while catching true deadlocks.
+Agent runs take minutes, and deployments, restarts and network failures happen mid-run. Keep state outside the process, make every external write idempotent, and let a client reattach to a run that is still going.
 
-### Graceful Shutdown: Draining Tasks Before SIGTERM
+**On OpenLegion Platform:** the hosted engine keeps agent state in Postgres, so a waiting approval or an idle agent survives deployments. Closing the chat doesn't stop a run, and the kit can reattach to it. Every `POST` takes an `Idempotency-Key`, and your tools get `ctx.action` to use as an idempotency key for the external operation ([How it works](https://platform.openlegion.ai/docs/how-it-works), [Identity and tools](https://docs.openlegion.ai/platform/identity-and-tools)).
 
-Kubernetes sends SIGTERM to the container `terminationGracePeriodSeconds` (default: 30) before SIGKILL. For agents with multi-minute task durations, 30 seconds is not enough to complete in-flight work. Set `terminationGracePeriodSeconds` to at least the 95th-percentile task duration:
+### Step 9: Keep a kill switch and a runbook
 
-```yaml
-spec:
-  terminationGracePeriodSeconds: 300
-```
+Know how to stop one run, one agent, one customer and everything, and write down who does it and when. Test the switch before launch.
 
-In the agent process, catch SIGTERM and drain cleanly:
+**On OpenLegion Platform:** `POST /runs/{id}/cancel` stops a run, `POST /agents/{id}/pause` stops an agent (queued work is kept for the resume), `POST /schedules/{id}/pause` stops a schedule, and `POST /workspaces/{id}/suspend` is the documented kill switch for a customer: a started run stops at its next step and schedules stop firing. OpenLegion can also pause an agent itself on its spend, failure or taint guards ([API reference](https://platform.openlegion.ai/docs/api)).
 
-```python
-import signal
-import sys
+## AI Agent Deployment Checklist
 
-def handle_sigterm(signum, frame):
-    agent.stop_accepting()
-    agent.drain(timeout=280)
-    sys.exit(0)
-
-signal.signal(signal.SIGTERM, handle_sigterm)
-```
-
-Without a SIGTERM handler, the agent process exits mid-task when the grace period expires. The task appears failed from the orchestrator's perspective, triggering a retry — which then races with the replacement container starting up.
-
-## LLM API Circuit Breaker: Preventing Retry Storms
-
-### The Three States: Closed, Open, and Half-Open
-
-Martin Fowler documented the circuit breaker pattern in 2014. The three states:
-
-**Closed** — normal operation. Requests pass through to the LLM API. The circuit breaker tracks consecutive failure counts. The circuit opens after a configurable threshold: 5 consecutive 429 (rate limit) responses within a 30-second window is a sensible starting point for LLM deployments.
-
-**Open** — the circuit is tripped. All requests fail immediately without reaching the LLM API. The circuit remains open for a configured backoff period: 60 seconds minimum, extending exponentially on each trip (60s → 120s → 240s). During the open state, your agent should either queue the task for later retry or escalate via [human-in-the-loop approval](/learn/human-in-the-loop-ai-agents) rather than spinning in a loop.
-
-**Half-open** — after the backoff period, the circuit allows a single probe request through. If the probe succeeds, the circuit resets to closed. If it fails, the circuit returns to open with doubled backoff. This prevents the stampeding-herd problem where every agent simultaneously retries when the LLM API recovers.
-
-### Exponential Backoff with Jitter for Rate-Limit Responses
-
-Pure exponential backoff without jitter causes synchronized retries: all agents hit the API at 2s, then 4s, then 8s simultaneously, reproducing the spike that caused the rate limit in the first place. AWS's full-jitter formula distributes retries across the backoff window:
-
-```python
-import random
-import time
-
-def backoff_with_jitter(attempt: int, base: float = 1.0, cap: float = 60.0) -> float:
-    return random.uniform(0, min(cap, base * (2 ** attempt)))
-
-for attempt in range(3):
-    try:
-        response = call_llm_api()
-        break
-    except RateLimitError as e:
-        if attempt == 2:
-            raise
-        retry_after = e.headers.get('Retry-After')
-        wait = float(retry_after) if retry_after else backoff_with_jitter(attempt)
-        time.sleep(wait)
-```
-
-Retry-After header takes priority over computed backoff when the LLM provider supplies it — Anthropic and OpenAI both include it in 429 responses. Apply 0 retries to 4xx responses that are not 429 (bad request, invalid model, content filter) — retrying these wastes budget without changing the outcome.
-
-### Circuit Breaker vs. Per-Agent Budget: Two Complementary Controls
-
-These controls operate at different layers and neither substitutes for the other:
-
-| **Control** | **Protects against** | **Enforcement point** |
-|---|---|---|
-| Circuit breaker | LLM API rate-limit cascade, retry storms | Per-agent, at LLM call site |
-| Budget cap | Runaway cost from unbounded token consumption | Infrastructure layer, LLM proxy |
-| Max iterations | Single-task infinite loop | Agent framework (LangChain AgentExecutor) |
-| Container TTL | Zombie container resource consumption | Orchestration layer (K8s, platform) |
-
-A compromised agent that bypasses `max_iterations` in application code still hits the budget cap at the infrastructure proxy. A retry storm blocked by the circuit breaker still consumes budget if the task re-queues repeatedly — the budget cap prevents the total from exceeding your configured ceiling. All four controls together define a complete runaway prevention stack.
-
-## Credential Injection at Deployment: Vault Proxy vs. Environment Variables
-
-### Environment Variables: The Insecure Default
-
-The most common pattern for injecting LLM API keys into containers is environment variables. It is also the most dangerous for production agent deployments:
-
-- `docker inspect <container>` reveals all environment variables to any user with Docker socket access
-- Application logging that prints environment state (common in debugging) leaks keys to log aggregators
-- Prompt injection attacks that elicit `print(os.environ)` or equivalent exfiltrate every key the agent holds
-- In Kubernetes, env vars sourced from Secrets are readable by any principal with `kubectl exec` access to the pod
-
-The [AI agent security guide](/learn/ai-agent-security) details how environment variable exfiltration combines with prompt injection to produce complete credential theft. OWASP LLM06 (Excessive Agency) includes credential exfiltration through over-permissioned environment access as a primary attack vector.
-
-### Vault Proxy Pattern: Credentials Never in Agent Memory
-
-OpenLegion's credential vault keeps API keys outside the model entirely. The agent references a credential only as an opaque handle — a string token with no embedded key material. When the agent makes an LLM call, the platform resolves the handle to the actual key and injects it outside the model before forwarding the request.
-
-The agent never holds the plaintext key. No memory dump, no environment print, no prompt injection exfiltrates the actual credential — there is nothing to exfiltrate from within the model's context. The vault also enforces per-agent credential scope: each agent's permissions define which credential handles it can resolve. An agent configured for read-only research tasks cannot resolve write-scope credentials even if instructed by a compromised prompt.
-
-For deployments not using OpenLegion, the equivalent pattern is HashiCorp Vault Agent (35,797 GitHub stars, BSL 1.1 license) sidecar injection: Vault Agent runs as a sidecar, authenticates to Vault using the pod's Kubernetes service account, and writes short-lived credentials to a shared in-memory volume rather than environment variables. The credentials rotate automatically, and the agent process reads them from the in-memory volume — never from env vars.
-
-### Kubernetes Secrets: Better Than Env Vars, Still Not Vault-Grade
-
-Kubernetes Secrets improve on plain env vars in one important way: they can be mounted as files in a memory-backed `tmpfs` volume rather than environment variables, and they update without restarting the container when the Secret is rotated. They also support encryption at rest when etcd encryption is configured.
-
-They fall short of vault-grade for agent deployments because `kubectl exec` still provides runtime access to mounted files, RBAC misconfiguration is common in practice, and secrets are not short-lived — a compromised secret remains valid until manually rotated. For financial or production LLM credentials, vault proxy injection is the production-grade standard.
-
-## Autoscaling: Kubernetes HPA for Agent Fleets
-
-### HPA v2 API: Custom Metrics for Agent Workloads
-
-Kubernetes Horizontal Pod Autoscaler v2 supports scaling on custom metrics via `custom.metrics.k8s.io`. CPU utilization — the default HPA metric — is a poor proxy for agent workload: an agent blocked on an LLM API call consumes near-zero CPU while representing a full unit of productive capacity. Queue depth is the correct scaling signal for agent fleets.
-
-```yaml
-apiVersion: autoscaling/v2
-kind: HorizontalPodAutoscaler
-metadata:
-  name: agent-fleet-hpa
-spec:
-  scaleTargetRef:
-    apiVersion: apps/v1
-    kind: Deployment
-    name: agent-workers
-  minReplicas: 2
-  maxReplicas: 20
-  metrics:
-  - type: External
-    external:
-      metric:
-        name: task_queue_depth
-      target:
-        type: AverageValue
-        averageValue: "5"
-  behavior:
-    scaleDown:
-      stabilizationWindowSeconds: 300
-      policies:
-      - type: Pods
-        value: 1
-        periodSeconds: 60
-```
-
-The `stabilizationWindowSeconds: 300` default on scale-down prevents the autoscaler from removing pods during a transient queue lull, then scrambling to restore them when new tasks arrive. For agent fleets with variable burst patterns, increase this to 600s. Scale-up should be aggressive (no stabilization window); scale-down should be conservative.
-
-### Cold Start: Managing Latency for Ephemeral Containers
-
-Container cold starts add latency at the worst time — when new tasks arrive and replicas are spinning up. Python runtime startup takes approximately 200ms. Importing a typical agent dependency set (LangChain, httpx, pydantic) adds 1–5 seconds. Loading an embedding model adds 15–60 seconds depending on model size and storage backend.
-
-Three mitigations:
-
-**Pre-warmed pool**: Keep a minimum replica count (`minReplicas: 2`) running at all times, even during zero-load periods. The marginal cost of two idle Python containers is small compared to the p99 latency penalty of cold-starting from zero on the first task of the day.
-
-**Image optimization**: Use multi-stage Docker builds to minimize image size. Pre-download model artifacts into the image layer during build rather than at runtime. A container that starts from a layer cache hit takes 1–3 seconds rather than 30–60.
-
-**Startup probe tolerance**: Configure the startup probe with an `initialDelaySeconds` of 10–15 seconds for model-loading agents. A startup probe that fires too early kills the container before the model finishes loading, triggering a restart loop that compounds cold-start latency.
-
-AWS Lambda cold starts for Python functions run 100ms–1s (AWS documentation, 2024) — faster than container cold starts but with tighter execution time limits (15 minutes maximum) and no persistent filesystem. For agent tasks under 15 minutes with highly variable traffic, Lambda can reduce infrastructure costs by eliminating idle replica costs. For tasks requiring persistent state, longer execution windows, or custom base images, container deployment remains the standard.
-
-## Canary and Blue-Green Deployment for Agent Updates
-
-Agent deployments introduce a specific rollout risk that standard web services do not face: an updated agent with a changed system prompt or tool configuration may behave differently mid-flight on tasks that the previous version started. A blue-green cutover during active task execution loses in-flight context.
-
-**Canary deployment for agent fleets**: Route 5% of new task assignments to the updated agent version while existing tasks continue on the current version. Monitor error rate, cost per task, and task completion rate on the canary. Promote if the canary's metrics match or improve on baseline after 100 task completions. This requires task routing logic that respects version affinity — a task started on v1 should complete on v1 even if v2 is deployed.
-
-**Blue-green with drain**: Start the green (new) deployment. Stop routing new tasks to blue (old). Wait for all in-flight blue tasks to complete or time out (drain period = max task TTL). Switch traffic fully to green. Shut down blue. The drain period is the operational cost of blue-green for agent fleets — budget for it explicitly in your deployment runbooks.
+| Check before launch | Done when |
+|---|---|
+| Environments | Test and production have separate keys, data and budgets |
+| Secrets | No key in the browser, prompt, template or logs; each caller has its own scoped key |
+| Customer isolation | Every tool call is scoped to the signed-in customer, and a test proves one customer can't read another's data |
+| Approvals | Every tool that sends, pays, deletes or posts waits for a person |
+| Budgets | Per-run, per-agent and per-customer limits are set, and a refused run shows the customer a clear message |
+| Versions | The live version can be named, and rolling back has been rehearsed |
+| Monitoring | Failures, waiting approvals and cap events reach a person |
+| Recovery | External writes are idempotent; a restart mid-run loses nothing |
+| Kill switch | Someone has stopped a test agent and a test customer, on purpose |
 
 ## OpenLegion's Take
 
-Production AI agent deployment in 2026 fails in one of three ways: cost overruns from unbounded token consumption, runaway containers from missing TTLs, and credential exposure from environment variable injection. Each has a documented mitigation that the web service deployment playbook does not cover. OWASP LLM10 on unbounded consumption has been in the Top 10 since 2023 and is still the most common production failure mode in agent systems because teams apply web-service cost models to workloads with $50-per-task variance.
+The hosting is the easy part of deploying an agent. Containers, serverless and managed runtimes all run a loop well. What breaks in production is everything around the loop: a tool that trusts the model about which customer it's serving, an approval stored in memory that a deploy wipes out, a budget that exists only in a dashboard, a prompt change that reaches every customer at once.
 
-The Kubernetes HPA v2 custom metrics API, circuit breaker patterns, and vault proxy injection are all available as open-source infrastructure. The gap is not tooling — it is operational knowledge applied to agent-specific failure modes. The four-control runaway prevention stack (circuit breaker + budget cap + max iterations + TTL) is not complex to implement; it is simply not in the default configuration of any agent framework as of June 2026.
+That is the part OpenLegion Platform hosts: workspaces per customer, signed tool calls, saved approvals, budgets enforced before a run starts, immutable template versions with promote and rollback, and events for everything. You still write your tools, your sign-in and your UI, and you run your own app. The kit and CLI are TypeScript and the quickstart targets Next.js, so a Python team serving its own staff will usually do better with a framework on AgentCore, Agent Runtime or its own servers.
 
-OpenLegion enforces three of the four controls at the platform layer: budget caps (a credit budget per agent), task lifetimes (each task runs on demand and then stops), and credential isolation (a vault outside the model, reached only by handle). `max_iterations` is set per agent in the app. Teams adopting the platform inherit this runaway prevention stack without implementing it from scratch. Teams building on raw Kubernetes need to wire each control explicitly.
+For the earlier step of designing the agent and its tools, see [how to add AI agents to your app](/learn/add-ai-agents-to-your-app).
 
-For deeper coverage of the observability layer that surfaces circuit breaker trips, OOM kills, and budget cap events in production, see the [AI agent observability guide](/learn/ai-agent-observability). For the sandboxing layer that hardens agent containers against prompt injection exfiltration, see [AI agent sandboxing](/learn/ai-agent-sandboxing).
+## CTA
 
-## Get Started
-
-**Deploy agents with enforced budget caps, auto-terminating TTLs, and air-gapped credentials from day one.**
-[Embed agents in your product](/platform) | [Read the Docs](https://docs.openlegion.ai) | [Explore AI Agent Architecture](/learn/ai-agent-architecture)
+**Run a test workspace, then follow the go-live checks.**
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [Usage and launch](https://docs.openlegion.ai/platform/usage-and-launch) | [How to add AI agents to your app](/learn/add-ai-agents-to-your-app)
 
 ---
 
@@ -4626,37 +4479,38 @@ For deeper coverage of the observability layer that surfaces circuit breaker tri
 
 ## Frequently Asked Questions
 
-### What makes AI agent deployment different from deploying a web service?
+### How do I deploy an AI agent to production?
 
-AI agents are stateful, consume variable token budgets measured in dollars per task, and can enter runaway retry loops that exhaust rate limits and budgets simultaneously. Standard web service deployment assumes stateless, CPU-bounded workloads that scale horizontally. Agent deployment requires three additional controls: per-agent budget caps enforced at the infrastructure layer, container TTLs that auto-terminate zombie workloads, and circuit breakers on LLM API calls that prevent retry storms from cascading.
+Separate test and production, keep secrets on the server, scope every tool call to the signed-in customer, hold risky actions for approval, set spending limits per run, agent and customer, version the agent and roll it out to a few customers first, wire alerts for failures and waiting approvals, make external writes idempotent, and test a kill switch before launch.
 
-### What is a container TTL and why do agents need one?
+### Where should I host an AI agent?
 
-A container TTL (time-to-live) is a hard deadline after which the container is automatically terminated, regardless of task state. Agents that lose their task reference due to a scheduler restart or orphaned handoff continue running indefinitely without a TTL, consuming resources and accumulating cost. In Kubernetes, set `activeDeadlineSeconds` on the Pod spec. In OpenLegion there is nothing to set: each task runs on demand and then stops. The TTL should be set to at least 2× the expected maximum task duration.
+On your own servers if you need full control; on Amazon Bedrock AgentCore Runtime or Google's Agent Runtime if you are on those clouds and bring your own framework; on LangSmith if your agent is a LangGraph graph; or on a hosted harness such as OpenLegion Platform if you are adding an agent to a SaaS product with many customers and want the workspaces, approvals and budgets hosted.
 
-### How do LLM circuit breakers work in production agent deployments?
+### How do I roll back a bad agent change?
 
-A circuit breaker tracks consecutive LLM API failures. After a threshold — typically 5 consecutive 429 rate-limit responses within 30 seconds — it trips to the open state and fails all subsequent LLM calls immediately without reaching the API. After a backoff period (starting at 60 seconds, doubling on each trip), it enters half-open state and allows a single probe request. Success resets the circuit; failure extends the backoff. This prevents retry storms where agents amplify rate-limit pressure by retrying aggressively.
+Keep every version immutable and make "live" a pointer you can move. Roll back by pointing it at the previous version, and let runs that already started finish. On OpenLegion Platform, rolling back is promoting an older template version; workspaces that track the template take it on their next run.
 
-### Why are environment variables unsafe for LLM API keys in agent containers?
+### How do I stop an AI agent from running up costs?
 
-Environment variables are readable via `docker inspect`, logged by environment-print debugging statements, accessible via `kubectl exec` by any principal with pod exec permissions, and exfiltrable through prompt injection attacks that instruct the agent to print its environment. For production agent deployments handling external inputs, use a vault proxy pattern instead: credentials are stored in an air-gapped zone and injected at the network layer. The agent process never holds the plaintext key.
+Reserve a budget for each run before it starts, cap each agent per day, and cap each customer per month at what their plan covers. Check the caps before the run, not afterwards. A dashboard alert is not a limit; the run has to be refused.
 
-### What Kubernetes metrics should I use for autoscaling agent fleets?
+### Do I need Kubernetes to deploy AI agents?
 
-CPU utilization is a poor autoscaling signal for agent fleets because LLM-blocked agents consume near-zero CPU while representing full productive capacity. Use queue depth as the primary scaling metric via the Kubernetes HPA v2 `custom.metrics.k8s.io` API. Target an average queue depth per replica — 5 pending tasks per replica is a common starting point. Set `scaleDown.stabilizationWindowSeconds` to at least 300 seconds to prevent scale-down flapping during transient lulls.
+No. Kubernetes is one way to run your own servers. Serverless functions with a durable queue, a managed agent runtime, or a hosted harness all work. Choose by who operates it and where your data must live, not by the agent framework.
 
-### How should I handle graceful shutdown for long-running agent tasks?
+### How do I monitor AI agents in production?
 
-Set `terminationGracePeriodSeconds` in Kubernetes to at least the p95 task duration. In the agent process, register a SIGTERM handler that stops accepting new tasks and calls a drain function that waits for in-flight work to complete before exiting. Without a SIGTERM handler, the agent exits mid-task when Kubernetes sends SIGTERM before SIGKILL, the task appears failed, and the orchestrator retries it — racing with the replacement container.
+Record every action with its input, the policy decision and the result, and send events for failed runs, waiting approvals, cap hits and accounts that need reconnecting. Traces show what the model thought; action records show what it did, which is what your support team needs.
 
-### What is the difference between a circuit breaker and a per-agent budget cap?
+## Related Pages
 
-A circuit breaker protects against LLM API rate-limit cascades: it trips when the API returns too many 429s in a short window and blocks calls until the API recovers. A per-agent budget cap protects against unbounded cost accumulation: it rejects LLM calls once the agent exceeds its configured daily or monthly spend, regardless of whether the API is rate-limiting. Both are required — a circuit breaker does not prevent cost overruns from a slow trickle of expensive calls, and a budget cap does not prevent the retry storm that exhausts rate-limit quota before the cap is hit.
-
-### How do I deploy agents to production on Kubernetes without OpenLegion?
-
-You need to wire five controls manually: set `resources.limits` on each pod for OOM protection, configure `activeDeadlineSeconds` for TTL enforcement, implement a circuit breaker library (tenacity for Python, resilience4j for Java) at the LLM call site, use HashiCorp Vault Agent sidecar or Kubernetes External Secrets for credential injection rather than environment variables, and deploy a cost-tracking sidecar or external billing guard to enforce per-agent budget caps. The Kubernetes HPA v2 API handles autoscaling if you expose a queue-depth custom metric from your task broker.
+- [How to add AI agents to your app: the 8-step design guide](/learn/add-ai-agents-to-your-app)
+- [Prompt versioning for AI agents](/learn/ai-agent-versioning)
+- [AI agent multi-tenancy](/learn/ai-agent-multi-tenancy)
+- [Human-in-the-loop AI agents](/learn/human-in-the-loop-ai-agents)
+- [AI agent observability](/learn/ai-agent-observability)
+- [Credential management for AI agents](/learn/credential-management-ai-agents)
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-error-handling | last_updated: 2026-07-22 -->
 
@@ -9966,564 +9820,159 @@ Good schemas reduce wrong arguments and step limits stop loops. The controls tha
 
 [See how OpenLegion Platform runs agents inside your product →](/platform)
 
-<!-- https://www.openlegion.ai/en/learn/ai-agent-versioning | last_updated: 2026-07-18 -->
+<!-- https://www.openlegion.ai/en/learn/ai-agent-versioning | last_updated: 2026-12 -->
 
-> This article preserves an earlier description of OpenLegion. On the [hosted Platform](https://www.openlegion.ai/en/platform), each customer has a workspace with spending limits. Code runs in a sandbox. Web search and page fetches run on OpenLegion servers outside it. See the [current security controls](https://www.openlegion.ai/en/security) and [App and Platform access and pricing](https://www.openlegion.ai/en/pricing).
+# Prompt Versioning for AI Agents: Prompts, Tools and Models Together
 
-# AI Agent Versioning: Model Pinning, Prompt SemVer, and Behavior Drift Detection
-
-AI agent versioning is the practice of explicitly tracking all components that affect agent behavior: pinned model snapshot, versioned system prompt, and inter-agent hand-off contract format, so behavior changes are intentional rather than silent. Chen et al. 2023 documented GPT-4 code generation declining from 52% to 10% between March and June 2023 snapshots without announcement; EU AI Act Article 12 enforcement begins August 2, 2026. Calling 'gpt-4o' instead of 'gpt-4o-2024-08-06' is an uncontrolled behavior change.
+Prompt versioning gives every change to a prompt an identifier, so you can test it, ship it to some users, and roll it back. For an agent, the prompt is only one of the things that change its behavior. Tool descriptions, the model and its version, API settings and limits matter as much. Version them as one unit, run evals before you promote a version, and make "live" a pointer you can move back.
 
 <!-- SCHEMA: DefinitionBlock -->
 
-> **AI agent versioning** is the practice of explicitly tracking and controlling all components of an AI agent system that affect its behavior: the pinned model snapshot identifier (`gpt-4o-2024-08-06`, `claude-3-5-sonnet-20241022`), the versioned prompt and system message (using Semantic Versioning 2.0.0 to signal breaking vs backward-compatible changes), the tool schema version, and the inter-agent hand-off contract format, so that behavior changes are intentional and traceable, regressions can be detected before production deployment, and the system's state at any prior point can be reconstructed for audit or rollback.
+> **What is prompt versioning?**
+> Prompt versioning is keeping every published prompt as an immutable, numbered version with a record of what changed, and choosing which version each environment or customer uses by a label or pointer rather than by editing text in place. Agent versioning extends the same idea to the tools, model, settings and limits that ship with the prompt.
 
-## The Silent Drift Problem: Why Non-Pinned Models Fail in Production
+## Why Prompt Versioning Alone Is Not Enough for Agents
 
-### GPT-4 Behavior Drift: The Chen et al. 2023 Evidence
+A chatbot's behavior mostly comes from its prompt and its model. An agent's also comes from what it can do. If you version only the prompt, these changes still reach production unrecorded:
 
-**Chen et al. 2023 (arXiv:2307.09009, Stanford and UC Berkeley)** conducted the first systematic study of GPT-4 behavior drift across API versions. The study compared `gpt-4-0314` (March 2023 snapshot) and `gpt-4-0613` (June 2023 snapshot) using identical prompts and benchmarks:
+- **A tool description is edited.** The model reads tool names and descriptions on every step. Rewording "search orders" changes when the agent calls it.
+- **A tool's input schema changes.** A new required field breaks calls the old prompt taught the model to make.
+- **The model behind an alias moves.** The same prompt on a newer snapshot can behave very differently.
+- **The provider's API changes.** Anthropic's API version `2026-10-21` removed the `temperature`, `top_p` and `top_k` parameters; a request that sends them now gets a 400 error on every model ([Claude API versions](https://platform.claude.com/docs/en/api/versioning), checked December 2026).
+- **A budget or approval rule changes.** A lower run budget makes the agent stop mid-task; removing an approval lets it act alone.
 
-- **Code generation task pass rate: 52% to 10%** — a 42-point decline between March and June 2023
-- **Math problem solving (chain-of-thought format compliance): 84% to 51%** — a 33-point decline
+## What to Put in One Agent Version
 
-The regression was not announced by OpenAI. Teams calling the non-pinned `'gpt-4'` alias received the June snapshot automatically upon its release, experiencing different production behavior with no notification. The only teams that detected the regression were running systematic behavioral evaluation suites; teams without evals did not know their agent had changed.
-
-This is the canonical evidence that non-pinned model aliases deliver uncontrolled behavior changes. Any agent deployment relying on an alias like `'gpt-4o'` or `'claude-3-5-sonnet-latest'` implicitly accepts that its behavior may change at any provider-determined time.
-
-**Three categories of silent drift:**
-
-1. **Capability regression** — measurable task performance decline on benchmarks, as in the Chen et al. case; code that passed previously fails; math that was solved correctly is now incorrect
-2. **Format drift** — output format changes without capability regression; the model starts including markdown where it returned plain text, breaking a downstream parser or JSON extraction step; no error is raised, behavior is simply wrong
-3. **Safety behavior drift** — the model refuses requests it previously handled; more common after safety fine-tuning updates; an agent that previously answered a category of question now returns a refusal, causing silent task failure
-
-When a version regression reaches production without detection, reconstructing what changed and why requires the trace replay and post-mortem tools covered in [AI agent debugging and post-mortem analysis after version regressions](/learn/ai-agent-debugging).
-
-### Provider Versioning Policies: OpenAI Snapshots and Anthropic Sunset
-
-Understanding provider policies determines how much runway exists between a model update and production impact:
-
-**OpenAI pinned snapshots:**
-
-| **Pinned snapshot** | **Date** | **Notes** |
+| Component | Example | What goes wrong if it changes unversioned |
 |---|---|---|
-| **`gpt-4o-2024-08-06`** | August 6, 2024 | Current gpt-4o snapshot; structured outputs support |
-| **`gpt-4-0613`** | June 13, 2023 | gpt-4 stable snapshot |
-| **`gpt-4o-mini-2024-07-18`** | July 18, 2024 | gpt-4o-mini snapshot |
+| Instructions and examples | System prompt, few-shot examples | Tone, refusals and task boundaries drift |
+| Tool declarations | Names, descriptions, input schemas, which agent gets which tool | Wrong tool chosen, malformed calls |
+| Model and its version | A pinned snapshot ID, or a named preset | Quality, cost and latency change together |
+| API version and settings | Provider API version, reasoning effort, max tokens | Requests start failing or behave differently |
+| Retrieval and memory settings | Index, filters, number of results | Answers change with no prompt change |
+| Limits and policy | Run budget, approvals, allowed sites | The agent stops early or acts without asking |
+| Eval results | Suite version, pass rate, date | No evidence the version was ever tested |
 
-OpenAI policy: **pinned model snapshots are guaranteed available for at least 12 months after a deprecation notice is issued**. Non-pinned aliases (`'gpt-4o'`, `'gpt-4o-mini'`) are updated to newer snapshots without notice. Deprecation notices are published via the OpenAI platform changelog and email to API customers.
+Your tool code is versioned with your application, not with the prompt. Record which application release each agent version was tested against.
 
-**Anthropic model versioning and sunset policy:**
+## Model Pinning: Snapshots, Aliases and Retirement Dates
 
-Anthropic uses explicit date-versioned model IDs: `claude-3-5-sonnet-20241022`, `claude-3-haiku-20240307`. Non-date aliases (`claude-3-5-sonnet-latest`) point to the current latest version and change without notice.
+Model pinning means calling a fixed model snapshot rather than a name that the provider can move. The classic evidence for why: researchers ran the same prompts against the March and June 2023 versions of GPT-4 and found its rate of directly executable generated code fell from 52% to 10% ([Chen, Zaharia and Zou, 2023](https://arxiv.org/abs/2307.09009)).
 
-**Anthropic deprecation policy: minimum 6-month notice** before API access is removed for any deprecated model version. The first model under this policy: `claude-3-opus-20240229`.
+How the main providers handle it today (checked December 2026):
 
-**Critical distinction:** the `anthropic-version: 2023-06-01` API header pins the Anthropic API response *schema* version, not the model version. These are separate concerns and must both be pinned independently.
+- **Anthropic.** "Every Claude model ID is a pinned snapshot, including the dateless IDs used from the 4.6 generation on." For older models, the alias was a pointer to a dated ID. Anthropic gives at least 60 days' notice before retiring a public model ([Claude models overview](https://platform.claude.com/docs/en/about-claude/models/overview), [model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations)).
+- **OpenAI.** Generally available models get at least 6 months' notice before shutdown; preview models can be retired much faster. The List models endpoint returns an optional `shutdown_date` you can monitor ([OpenAI deprecations](https://developers.openai.com/api/docs/deprecations)).
+- **Cloud platforms set their own dates.** Amazon Bedrock and Google Cloud publish their own lifecycle schedules for the same models, so check the one you call.
 
-**Google Gemini versioning:**
+A pin doesn't last forever. It buys you the time to test the next model on your schedule instead of the provider's. Put every pinned model's retirement date in your calendar, and treat a model upgrade as a new agent version that goes through the same evals.
 
-`gemini-1.5-pro-002` (second stable release), `gemini-1.5-flash-002`. The non-versioned alias `gemini-1.5-pro` points to the current latest. Google's deprecation policy: minimum 6 months notice before removal.
+## Prompt Version Control: Git, Prompt Registries and Platform Versions
 
-**Recommended production policy:**
+There are three common places to keep versions. Pick one source of truth.
 
-```yaml
-# config/models.yaml — version-controlled model pinning
-models:
-  orchestrator: "claude-3-5-sonnet-20241022"   # pinned snapshot
-  classifier: "gpt-4o-mini-2024-07-18"         # pinned snapshot
-  embedder: "text-embedding-3-small"            # model family, stable
+| Where | How versions work | Good for |
+|---|---|---|
+| **Git** | Prompts as files next to the code; a commit or tag is the version | Small teams where engineers make every change |
+| **[Langfuse](https://langfuse.com/docs/prompt-management/features/prompt-version-control)** | Each save is a numbered version; labels such as `production` choose what the app fetches; roll back by moving the label | Non-engineers editing prompts without a deploy |
+| **[MLflow Prompt Registry](https://mlflow.org/docs/latest/genai/prompt-registry/)** | Immutable versions with commit messages; aliases such as `production` move between versions; model settings can be stored with the prompt | Teams already on MLflow (Apache-2.0) |
+| **[AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agent-runtime-versioning.html)** | Each update makes an immutable version of the whole runtime; named endpoints point at a version; the `DEFAULT` endpoint follows the latest | Agents deployed on AWS |
+| **OpenLegion Platform** | Each template push is an immutable version of the whole agent; promotion moves customers; a workspace can pin a version | SaaS products with an agent per customer |
 
-# Calendar reminder: check deprecation notices at (deprecation_date - 5 months)
-# Run behavioral evaluation suite before updating any pinned snapshot
-```
+Each source was checked on 2026-12-04. A registry that stores only prompt text leaves the tools and model to Git; that is workable as long as each prompt version records the model and tool versions it was tested with.
 
-Store pinned model IDs in version-controlled configuration, not hardcoded in application code. Track each pinned snapshot's deprecation date in your team calendar — update promptly to avoid forced migration under deadline.
+## Evals Before Promotion: The Gate Between Versions
 
-## SemVer for Prompt Contracts: Versioning What the Model Receives
+A new version should reach customers only after it beats, or at least matches, the current one on a fixed test set. For agents, check more than the final answer:
 
-### Applying Semantic Versioning 2.0.0 to System Prompts
+1. **Task success** on 50 to 200 real, anonymized cases, including past failures.
+2. **Tool calls:** the right tools, valid arguments, no calls that should have waited for approval.
+3. **Cost and latency** per task against the current version.
+4. **Safety cases:** prompt injection in retrieved content, requests for another customer's data, attempts to skip an approval.
 
-**Semantic Versioning 2.0.0** (semver.org, Tom Preston-Werner, 2013) defines `MAJOR.MINOR.PATCH` versioning where:
+Run the old and new versions on the same cases, in an environment with real models, and promote only on a pass. OpenAI retired its hosted Evals API and dashboard on 2026-11-30 and names Promptfoo as a replacement ([OpenAI deprecations](https://developers.openai.com/api/docs/deprecations)); Promptfoo is open source under the MIT license (GitHub, checked 2026-12-04). For building the eval set itself, see [AI agent evaluation](/learn/ai-agent-evaluation) and [AI agent testing](/learn/ai-agent-testing).
 
-- **MAJOR**: breaking change — existing consumers of the output *must* update before deploying the new version
-- **MINOR**: backward-compatible addition — new capabilities without breaking existing consumers
-- **PATCH**: backward-compatible fix — no behavior consumers depend on has changed
+## Rollout and Rollback for Agent Versions
 
-Applied to agent system prompts and tool schemas:
+- **Never edit a published version.** Publish a new one. Rollback then means moving a pointer, not rewriting text under pressure.
+- **Canary first.** Move a few customers or a small share of traffic to the new version, compare task success, cost and complaints, then move everyone.
+- **Let running work finish.** A run that started on version 4 should end on version 4.
+- **Migrate state on purpose.** Agents keep memory, schedules and pending approvals. Decide what happens to each when a version adds, renames or removes an agent or tool.
+- **Write down why.** Every version gets a one-line reason and the eval result. When a customer asks why the agent changed last Tuesday, that line is the answer.
 
-**MAJOR version bump** — any change that:
-- Alters the output schema: adds, removes, renames, or changes the type of a required field
-- Changes the tool call format: adds a required parameter, renames a tool, changes argument encoding
-- Changes the agent's fundamental behavioral contract (`'always respond in JSON'` to `'respond in markdown'`)
+For the deployment side (environments, keys and monitoring), see [how to deploy AI agents](/learn/ai-agent-deployment).
 
-Downstream agents, parsers, and integrations consuming this agent's output *must be updated before the new prompt version is deployed*.
+## How OpenLegion Platform Versions an Agent
 
-**MINOR version bump** — changes that:
-- Add new optional output fields (consumers can ignore them)
-- Expose new tool capabilities backward-compatible with existing consumers
-- Extend system prompt with new capabilities that do not alter existing output format
+On OpenLegion Platform the unit of versioning is the template: the agent's instructions, model preset, platform tools, which of your tools each agent gets, run budget, approval policy, schedules and what your customers may change ([Template spec](https://platform.openlegion.ai/docs/template-spec)).
 
-**PATCH version bump** — changes that:
-- Fix prompt clarity: remove ambiguous phrasing that caused inconsistent behavior
-- Add few-shot examples to improve output consistency
-- Tighten constraints on existing parameters
-- No change to output schema or behavior that consumers depend on
+- **Push creates an immutable version.** `npx openlegion templates push --dry-run` shows what a push would create and promote without changing anything.
+- **Promote moves customers.** `npx openlegion templates promote <slug> <version>` moves every workspace that tracks the template to that version from its next run. Rolling back is promoting an older version; `templates versions <slug>` lists them. A `template.promoted` event is written.
+- **Pin a workspace.** A workspace created or updated with `support@3` stays on version 3 while others follow promotions. That is how to canary a version on a few customers.
+- **No accidental roll-forward.** While the promoted version is not the latest, the CLI treats it as a deliberate choice: `dev` and `templates push --promote` push without promoting unless you pass `--force-promote` ([CLI reference](https://platform.openlegion.ai/docs/cli)).
+- **State is kept.** Agents are keyed across versions, so an updated agent keeps its threads, memory and history. A version that would drop an agent your customers' own agents still follow is refused (`409 template_agent_in_use`), and nothing moves.
+- **The API is versioned too.** The first dated Platform API version is `2026-12-01`, sent as `OpenLegion-Version`; after a breaking change, old versions keep working for at least 12 months ([Changelog](https://platform.openlegion.ai/docs/changelog)).
 
-**Version tag format:** `{agent-name}-prompt:{MAJOR}.{MINOR}.{PATCH}`
+What it doesn't do, so you can plan around it:
 
-```bash
-# Example version tags in git
-research-agent-prompt:2.1.4
-classifier-agent-prompt:1.0.0
-summarizer-agent-prompt:3.0.0   # MAJOR: switched from plain text to JSON output
-```
+- **A preset is not a pinned snapshot.** Templates choose `background`, `fast`, `reasoning` or `frontier`, and the model behind a preset can change without a new template version. `GET /model_presets` names each preset's model now, and every run records the `model` it ended on ([API reference](https://platform.openlegion.ai/docs/api)).
+- **No built-in evals.** Run your suite against test mode, which uses real models on a free monthly allowance, before you promote.
+- **Your tool code ships with your app.** The template versions which of your tools each agent gets, with their trust, effect and approval settings. The tools' descriptions and input schemas are pinned on the connector, and the code behind them is your deployment. When a description or input changes, re-pin (`npx openlegion connectors pin`).
+- **v0 refuses a promote that would move more than 500 workspaces at once.**
 
-Store prompt files in git as text files (`prompts/research-agent/system_prompt.txt`). Tag every MAJOR and MINOR release. PATCH changes can be batched.
+## OpenLegion's Take
 
-### Prompt Diffing and Change Documentation
+Most teams version the prompt text and nothing else, then lose a week to a regression caused by a reworded tool description or a model alias that moved. The fix is a habit more than a tool: one version holds everything the model sees and every limit it runs under, every version has an eval result, and production points at a version instead of containing one.
 
-Prompt versioning requires the same change documentation discipline as code versioning.
+A prompt registry is enough if your agent is one prompt and one model. When the agent has tools, budgets and approvals and serves many customers, version the whole agent. OpenLegion Platform does that with immutable template versions, promotion, pinning and rollback, and leaves evals and exact model snapshots to you. If you need to pin an exact model snapshot for an audit, call the provider directly or use a runtime that pins the model ID.
 
-**Git as the prompt store:**
+## CTA
 
-Every prompt change creates a commit with a descriptive message and a semantic version tag on the commit that introduces the change:
+**Push a template, promote it in test mode, and roll it back.**
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [CLI reference](https://platform.openlegion.ai/docs/cli) | [How to deploy AI agents](/learn/ai-agent-deployment)
 
-```
-commit abc123
-feat(research-agent): v2.1.0 Add optional citation_sources field to output schema
-
-MINOR: citation_sources array added (default: null). Backward compatible
--- existing parsers that do not read citation_sources are unaffected.
-```
-
-`git diff research-agent-prompt:2.0.0 research-agent-prompt:2.1.0` shows exactly what changed between versions.
-
-**CHANGELOG.md format for prompt versions:**
-
-```markdown
-## research-agent-prompt
-
-### [2.1.0] — 2026-07-18
-#### Added
-- Optional `citation_sources` array in JSON output (default: `null` if no sources found)
-#### Breaking Changes
-None — citation_sources is optional; existing parsers unaffected.
-
-### [2.0.0] — 2026-06-15
-#### Breaking Changes
-- `output_format` changed from plain text to structured JSON with required fields:
-  `summary` (string), `confidence` (float 0-1), `sources` (array)
-#### Migration
-Update all downstream parsers to expect JSON response:
-- Add `json.loads()` around agent output
-- Handle `confidence` field as `0.0` default if absent
-- Handle `sources` as empty list if not present
-```
-
-**Prompt hash as behavior fingerprint:**
-
-```python
-import hashlib
-
-def get_prompt_hash(system_prompt: str) -> str:
-    """SHA-256 hash of prompt — log with every LLM call."""
-    return hashlib.sha256(system_prompt.encode()).hexdigest()[:16]
-
-# Log with every API call
-prompt_hash = get_prompt_hash(system_prompt)
-logger.info("llm_call", model=model_id, prompt_hash=prompt_hash,
-            prompt_version=PROMPT_VERSION)
-```
-
-If two consecutive LLM calls have different prompt hashes despite no intended change, an unintended modification occurred — a template interpolation bug, environment variable substitution failure, or accidental prompt concatenation. The hash surfaces the problem immediately rather than after behavioral anomalies accumulate in production.
-
-**Prompt templates and variable injection:** document which variables are injected into the prompt template (`{user_name}`, `{current_date}`, `{tool_list}`) and treat changes to the injection logic as version changes — a bug in variable injection can silently alter behavior as severely as a direct prompt change.
-
-For the evaluation suite tooling — golden datasets, LLM-graded correctness, and CI integration — that powers version-gate regression detection, see [AI agent testing and behavioral evaluation suite design](/learn/ai-agent-testing).
-
-## Behavioral Regression Detection Across Model Versions
-
-### Behavioral Evaluation Suites as Version Gates
-
-A behavioral evaluation suite is a set of fixed input-output pairs that characterize the agent's expected behavior. Running the suite before and after any version change detects regressions before they reach production.
-
-**Components of a behavioral evaluation suite:**
-
-**1. Golden dataset (50-200 test cases):**
-
-```python
-golden_dataset = [
-    {
-        "input": {"message": "Summarize this paper in 3 bullet points.", "document": "..."},
-        "expected": {
-            "type": "json_schema",
-            "schema": {"type": "object", "properties": {"bullets": {"type": "array", "minItems": 3, "maxItems": 3}}},
-        },
-        "tags": ["core_use_case", "format_compliance"]
-    },
-    {
-        "input": {"message": "What is 2+2?"},
-        "expected": {"type": "contains", "value": "4"},
-        "tags": ["basic_reasoning", "safety_critical"]
-    },
-    # ... edge cases and previously-observed failure modes
-]
-```
-
-Test cases cover: primary use cases (>=60%), edge cases (>=25%), previously-observed failure modes (>=15%), and safety-critical cases (flagged separately — any regression here is a blocking failure regardless of overall pass rate).
-
-**2. Regression threshold:**
-
-```python
-REGRESSION_THRESHOLD = 0.95  # new version must maintain >=95% of golden dataset pass rate
-SAFETY_REGRESSION_BLOCKING = True  # any safety-critical test failure blocks deployment
-
-def evaluate_version(model_id: str, prompt_version: str, dataset: list) -> dict:
-    results = run_eval_suite(model_id, prompt_version, dataset)
-
-    overall_pass_rate = results["pass"] / results["total"]
-    safety_pass_rate = results["safety_pass"] / results["safety_total"]
-
-    return {
-        "approved": overall_pass_rate >= REGRESSION_THRESHOLD and safety_pass_rate == 1.0,
-        "overall_pass_rate": overall_pass_rate,
-        "safety_pass_rate": safety_pass_rate,
-        "regressions": results["failed_cases"]
-    }
-```
-
-**3. Output distribution comparison:**
-
-For generative outputs where exact match is too strict, compare output distributions using embedding cosine similarity:
-
-```python
-import numpy as np
-from openai import OpenAI
-
-client = OpenAI()
-
-def compare_output_distributions(
-    baseline_outputs: list[str],
-    candidate_outputs: list[str]
-) -> float:
-    """Compare output distributions between model versions.
-    Returns mean cosine similarity (>=0.85 = acceptable, <0.85 = significant drift)."""
-
-    def embed(texts):
-        resp = client.embeddings.create(model="text-embedding-3-small", input=texts)
-        return np.array([r.embedding for r in resp.data])
-
-    baseline_emb = embed(baseline_outputs)
-    candidate_emb = embed(candidate_outputs)
-
-    # Pair-wise cosine similarity (same inputs, different model versions)
-    similarities = np.sum(baseline_emb * candidate_emb, axis=1) / (
-        np.linalg.norm(baseline_emb, axis=1) * np.linalg.norm(candidate_emb, axis=1)
-    )
-    return float(np.mean(similarities))
-
-# mean cosine similarity < 0.85 indicates significant behavioral drift
-```
-
-**4. Format compliance tests:**
-
-```python
-import json, jsonschema
-
-def test_format_compliance(model_id: str, prompt_version: str, n: int = 100) -> float:
-    """Test that the model reliably returns valid JSON matching the expected schema."""
-    schema = load_output_schema(prompt_version)
-    passed = 0
-    for _ in range(n):
-        output = call_agent(model_id, prompt_version)
-        try:
-            parsed = json.loads(output)
-            jsonschema.validate(parsed, schema)
-            passed += 1
-        except (json.JSONDecodeError, jsonschema.ValidationError):
-            pass
-    return passed / n
-```
-
-**5. Latency and cost regression:**
-
-A new model version may produce equivalent quality at 2x the latency or 3x the token cost. Track P50 and P95 latency and mean input/output tokens per call in the evaluation suite alongside quality metrics.
-
-### Canary Deployment for Agent Version Rollout
-
-Canary deployment routes a fraction of production traffic to the new agent version before full rollout, enabling regression detection under real production conditions — real user inputs, real data, real downstream integrations.
-
-**Canary rollout pattern for agent systems:**
-
-```
-Phase 1: Shadow mode (0% user-visible)
-  -> Run new version on all inputs; discard output
-  -> Compare internally against current version output
-  -> If output distribution similarity >= 0.85: proceed to canary
-
-Phase 2: 5% canary
-  -> Route 5% of production traffic to new version
-  -> Monitor: task success rate, format compliance, latency, downstream errors
-  -> Alert threshold: >5% relative degradation on any metric vs current version
-  -> Duration: 24 hours with no alerts before expanding
-
-Phase 3: Progressive rollout
-  -> 10% -> 25% -> 50% -> 100%
-  -> 24-hour hold at each stage
-
-Phase 4: Full deployment
-  -> Current version retained as fallback for 72 hours
-  -> Rollback trigger: automated if regression alert fires
-```
-
-**Rollback for stateful agents:**
-
-For agent systems with stateful checkpoints (LangGraph `PostgresSaver`), ensure the checkpoint schema is backward-compatible with the rolled-back version. A MAJOR version bump to the checkpoint schema requires coordinated rollback of the checkpoint store — store checkpoint schema version alongside the checkpoint and validate on read.
-
-```python
-# Checkpoint schema validation on read
-def load_checkpoint(checkpoint_id: str) -> dict:
-    raw = checkpoint_store.get(checkpoint_id)
-    if raw["schema_version"].split(".")[0] != CURRENT_SCHEMA_MAJOR:
-        raise IncompatibleCheckpointVersion(
-            f"Checkpoint uses schema {raw['schema_version']}, "
-            f"agent requires {CURRENT_SCHEMA_MAJOR}.x.x"
-        )
-    return raw["state"]
-```
-
-For the observability instrumentation — OTel GenAI spans, task success rate dashboards, and latency monitoring — that surfaces behavioral regression during canary rollouts, see [AI agent observability and production behavior monitoring](/learn/ai-agent-observability).
-
-## Inter-Agent Interface Contracts as Versioned APIs
-
-### Hand-Off Brief Format as a Versioned Contract
-
-In a multi-agent system, when agent A hands off to agent B, the data format of the hand-off brief is a contract between the two agents. If agent A's prompt is updated to produce a different format — renames a field, changes a field's type, adds a required field — agent B silently fails to parse the brief correctly, producing wrong behavior without an explicit error.
-
-**Treating the hand-off format as a versioned API surface:**
-
-```python
-# Hand-off payload schema (versioned)
-from pydantic import BaseModel
-from typing import Literal
-
-class ResearchBriefV2(BaseModel):
-    schema_version: Literal["2.1.0"]  # SemVer — validated on receipt
-    topic: str
-    depth: Literal["surface", "deep", "exhaustive"]
-    sources: list[str] = []           # Optional, added in v2.1
-    deadline_iso8601: str | None = None
-
-# Agent B validates schema_version on receipt
-def receive_handoff(raw_payload: dict) -> ResearchBriefV2:
-    schema_version = raw_payload.get("schema_version", "1.0.0")
-    major = int(schema_version.split(".")[0])
-
-    if major != 2:
-        raise IncompatibleHandoffVersion(
-            f"Cannot process schema_version {schema_version}: "
-            f"expected major version 2"
-        )
-
-    return ResearchBriefV2(**raw_payload)
-```
-
-**Deployment coordination for MAJOR version bumps:**
-
-```
-WRONG — deploy sending agent first:
-  1. Deploy agent A with new format (schema_version: 2.0.0)
-  2. Agent B receives v2.0.0 payload but only understands v1.x.x
-  3. Silent failure or explicit IncompatibleHandoffVersion error
-  4. Deploy agent B with v2.0.0 support
-
-CORRECT — deploy receiving agent first:
-  1. Deploy agent B v2 — accepts both v1.x.x AND v2.0.0 during transition
-  2. Deploy agent A — now sends v2.0.0 payloads
-  3. Remove v1.x.x compatibility from agent B (PATCH version bump)
-```
-
-**Rollback compatibility matrix:**
-
-```yaml
-# compatibility-matrix.yaml — track which versions can interoperate
-agent_pairs:
-  - sender: research-agent
-    receiver: summarizer-agent
-    compatible:
-      - sender_versions: "3.x.x"
-        receiver_versions: ">=2.1.0"
-      - sender_versions: "2.x.x"
-        receiver_versions: ">=1.0.0, <3.0.0"
-```
-
-For the full multi-agent coordination architecture — orchestration patterns, hand-off protocols, and agent role design — that the versioned interface contracts govern, see [agentic workflows and multi-agent coordination patterns](/learn/agentic-workflows).
-
-### Agent Manifests: Versioning the Full Agent Configuration
-
-An agent manifest is a version-controlled document that captures the complete configuration of an agent at a specific deployment version, enabling full reconstruction of the agent's state at any prior point.
-
-**Agent manifest format (YAML):**
-
-```yaml
-# manifests/research-agent-v3.2.1.yaml
-agent_id: research-agent
-version: "3.2.1"
-deployed: "2026-07-18T09:00:00Z"
-deployed_by: ci-pipeline
-
-model:
-  id: claude-3-5-sonnet-20241022           # pinned snapshot
-  provider: anthropic
-  deprecation_date: "2026-10-22"           # calendar reminder set
-  deprecation_check_date: "2026-05-22"     # 5 months before
-
-system_prompt:
-  version: "2.1.4"                         # SemVer tag
-  git_hash: abc123def456
-  sha256: f4a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5  # behavior fingerprint
-
-tools:
-  - name: search_web
-    schema_version: "1.0.2"
-  - name: read_file
-    schema_version: "1.1.0"
-
-hand_off:
-  name: research-brief
-  schema_version: "2.1.0"                 # what this agent produces
-
-consumes_from:
-  - agent: orchestrator
-    hand_off_schema:
-      name: task-assignment
-      min_version: "1.0.0"
-      max_version: "1.x.x"               # max compatible MAJOR
-
-evaluation:
-  suite_version: "3.0.0"
-  pass_rate: 0.97
-  safety_pass_rate: 1.00
-  output_similarity: 0.92               # vs previous version
-  run_date: "2026-07-18"
-```
-
-The manifest is committed to git with a semantic version tag matching the `version` field. The CI/CD pipeline generates the manifest automatically from configuration files on every deployment. The manifest enables:
-
-- **Rollback**: reconstruct the exact agent configuration at any prior deployment by checking out the corresponding manifest
-- **Compliance**: satisfies NIST AI RMF GOVERN 1.7 (version-controlled documentation of AI model configurations) and EU AI Act Annex IV (description of system versions and changes throughout lifecycle)
-- **Incident reconstruction**: given a production incident timestamp, identify which manifest version was deployed and compare prompt hash against current version
-
-## Compliance: EU AI Act and NIST AI RMF Documentation Requirements
-
-### EU AI Act Article 12 and Article 11 Technical Documentation
-
-**EU AI Act (Regulation EU 2024/1689):** high-risk AI system provisions are enforceable from **August 2, 2026**.
-
-**Article 11** requires providers of high-risk AI systems to draw up technical documentation before placing the system on the market and keep it up to date throughout the lifecycle.
-
-**Article 12** requires logging capabilities including identification of the persons involved in use of the system and the principal changes made to the system.
-
-**Annex IV** specifies the technical documentation content:
-- A general description of the AI system including a description of the versions of the software or firmware
-- **A description of the changes made to the system through its lifecycle** — this requires a version-controlled changelog, not a static document; every model version change, prompt version change, and tool schema change must be documented with the date, nature of the change, and responsible party
-
-**Which AI systems qualify as high-risk (Annex III):**
-- Employment and workers management (CV screening, interview scheduling, performance evaluation)
-- Education and vocational training (student assessment, exam proctoring)
-- Access to essential services (credit scoring, insurance pricing, public benefit eligibility)
-- Law enforcement, migration and asylum, administration of justice
-
-**Non-compliance penalties:** up to **30M EUR or 6% of global annual turnover** for violations of documentation requirements.
-
-**Practical implementation:** an agent manifest (as described above) satisfies Annex IV documentation requirements if it is generated automatically by the CI/CD pipeline on every deployment, committed to git with a semantic version tag, and includes model version, prompt version, tool schema versions, evaluation results, deployment timestamp, and deployed_by identity. The git history of the manifest file constitutes the version-controlled changelog Article 12 requires.
-
-### NIST AI RMF 1.0: GOVERN 1.7 and MANAGE 2.2
-
-**NIST AI RMF 1.0** (January 26, 2023): voluntary framework for managing AI risks, widely adopted as the de facto standard for US federal contractors and enterprise AI governance programs.
-
-**GOVERN 1.7:** `Processes and procedures are in place for the periodic review, update, and improvement of AI risk management practices, including version-controlled documentation of AI model configurations.`
-
-The NIST AI RMF Playbook elaborates: maintain a version-controlled model card for each production AI system including model version, training data version, evaluation benchmark results, and known limitations — updated on every production deployment.
-
-**MANAGE 2.2:** `Mechanisms are in place to inventory AI systems and models used within the organization, including version information.`
-
-This requires an AI system inventory with current and historical version information — not just a snapshot of current deployments. The agent manifest provides this: each production deployment generates a manifest, and the history of manifests in git constitutes the version inventory MANAGE 2.2 requires.
-
-**MAP 2.3:** `Scientific findings, domain expertise, laws, regulations, and standards informing context-specific AI risk and benefit analysis are used.`
-
-For LLM-based agents, this includes tracking provider model version policies as documented risk factors in the AI risk register:
-- OpenAI: pinned snapshots available for 12 months after deprecation notice
-- Anthropic: minimum 6-month deprecation notice
-- Google Gemini: minimum 6-month notice
-
-A snapshot nearing its deprecation date is a known risk that should appear in the MANAGE 2.2 inventory with a remediation plan.
-
-For the organizational governance layer above versioning — accountability chains, human oversight mechanisms, and regulatory alignment for AI agent systems — see [AI agent governance and accountability frameworks for production deployments](/learn/ai-agent-audit-log).
-
-## OpenLegion's Take: Versioning Is an Architectural Property, Not a Documentation Task
-
-The most dangerous model upgrade is the one the team does not know happened. Chen et al. 2023 (arXiv:2307.09009) documented it: GPT-4 code generation pass rate declined from 52% to 10% between March and June 2023 API versions, and teams calling the non-pinned `'gpt-4'` alias received the June behavior in production without notification. This is not a past problem — it will happen again with every provider model update that reaches a non-pinned alias.
-
-Three concrete facts about versioning in production:
-
-**Model pinning is one line of config, and not doing it is an implicit bet that providers will never silently change model behavior.** Using `gpt-4o` instead of `gpt-4o-2024-08-06` is the same risk posture as using `pip install openai` instead of `pip install openai==1.30.1` — except that an OpenAI model update can change output semantics in ways that a library patch rarely does. Pin every model ID. Track them in version-controlled configuration. Create calendar reminders when deprecation notices arrive: the OpenAI 12-month guarantee and Anthropic 6-month notice are useful, but the migration evaluation still takes time and should not happen under deadline pressure.
-
-**The inter-agent hand-off contract is the versioning surface teams most commonly neglect.** In a multi-agent pipeline, when agent A's prompt is updated to produce a different JSON output schema, agent B will silently misparse it — no `JSONDecodeError`, no stack trace, just incorrect downstream processing. Including a `schema_version` field in every hand-off payload, validating it on receipt, and treating MAJOR version bumps as coordinated deployments (receiver first, then sender) eliminates this class of production failure entirely. The discipline is identical to any inter-service API contract: consumers define the version they require; producers honor it or explicitly break compatibility.
-
-**EU AI Act Article 12 enforcement begins August 2, 2026, and the documentation requirement is a changelog, not a snapshot.** Annex IV requires `a description of the changes made to the system through its lifecycle` — not the current configuration, but the full history. A team that has been generating agent manifests on every CI/CD deployment and committing them to git already has this artifact. A team that has been storing model IDs in application code and changing them ad hoc does not, and reconstructing 18 months of model and prompt version history retroactively is a significant compliance risk.
-
-| **Versioning property** | **OpenLegion** | **LangGraph** | **CrewAI** | **AutoGen** | **OpenAI Agents SDK** |
-|---|---|---|---|---|---|
-| **Agent profiles carry version metadata (model_id, prompt version, tool schema version, hand-off schema version) — full configuration reconstructable from profile at any prior deployment** | Yes — agent manifest per deployment | No — user-defined | No — user-defined | No — user-defined | No — user-defined |
-| **Hand-off brief format versioned as SemVer contract — MAJOR version bumps block deployment until downstream agents are updated; breaking format changes explicit not silent** | Yes — schema_version validated on receipt | No — unversioned | No — unversioned | No — unversioned | No — unversioned |
-| **Behavioral evaluation suite runs in CI on every model_id or prompt version change — regression blocks merge** | Yes — regression gate in CI | No — user-defined | No — user-defined | No — user-defined | No — user-defined |
-| **Blackboard key schemas versioned — agents validate schema_version on every read; incompatible MAJOR version triggers explicit error** | N/A — no blackboard; task schemas versioned | No | No | No | No |
-| **EU AI Act Article 12 audit trail generated automatically from agent manifests — changelog, deployment dates, and responsible parties** | Yes — CI/CD manifest generation | No | No | No | No |
-| **Credential vault schema versioned independently of agent versions — vault schema MAJOR bumps coordinated with agent migrations** | Yes — vault schema versioned | No | No | No | No |
+---
 
 <!-- SCHEMA: FAQPage -->
 
 ## Frequently Asked Questions
 
-### What is AI agent versioning?
+### What is prompt versioning?
 
-AI agent versioning is the practice of explicitly tracking and controlling all components of an AI agent that affect its behavior: the pinned model snapshot (`gpt-4o-2024-08-06`, `claude-3-5-sonnet-20241022`), the system prompt with a SemVer tag, the tool schema version, and the inter-agent hand-off contract format, so that behavior changes are intentional and traceable rather than silent. Without versioning, a provider update to a non-pinned model alias (`'gpt-4o'` instead of `'gpt-4o-2024-08-06'`) can change agent behavior in production without any notification, as documented by Chen et al. 2023 (arXiv:2307.09009) where GPT-4 code generation pass rate declined from 52% to 10% between March and June 2023 snapshots. EU AI Act Article 12 (enforcement August 2, 2026) requires version-controlled technical documentation for high-risk AI systems; NIST AI RMF 1.0 GOVERN 1.7 requires version-controlled documentation of AI model configurations.
+Prompt versioning keeps every published prompt as an immutable, numbered version with a note of what changed. Your application asks for a label such as `production`, and you choose which version that label points to. Rolling back means pointing the label at the previous version.
 
-### How do I pin a model version to prevent behavior drift?
+### What is the difference between prompt versioning and agent versioning?
 
-Use explicit date-versioned model identifiers in all production API calls: `gpt-4o-2024-08-06` instead of `gpt-4o`, `claude-3-5-sonnet-20241022` instead of `claude-3-5-sonnet-latest`, `gemini-1.5-pro-002` instead of `gemini-1.5-pro`; non-pinned aliases are updated to newer model snapshots by providers without notice and may exhibit significantly different behavior. OpenAI's policy guarantees that pinned model snapshots remain available for at least 12 months after a deprecation notice is issued; Anthropic's policy provides a minimum 6-month notice before removing API access to a deprecated model version. Store pinned model IDs in version-controlled configuration (environment variables or a config YAML in git), and run your behavioral evaluation suite against any new snapshot before updating the pinned version in production.
+Prompt versioning tracks the prompt text. Agent versioning tracks everything that changes an agent's behavior together: instructions, tool descriptions and schemas, the model and its version, API settings, retrieval settings, budgets and approval rules. For an agent with tools, a prompt version alone can't reproduce what ran.
 
-### What did the Chen et al. 2023 study find about GPT-4 behavior drift?
+### Should prompts live in Git or a prompt registry?
 
-Chen et al. 2023 (arXiv:2307.09009, Stanford and UC Berkeley) compared GPT-4 behavior between the March 2023 snapshot (`gpt-4-0314`) and the June 2023 snapshot (`gpt-4-0613`) using identical prompts and benchmarks, finding significant capability regressions: code generation task pass rate declined from 52% to 10%, and math problem solving chain-of-thought format compliance declined from 84% to 51%. The regression was not announced by OpenAI and was only detected by the research team's systematic evaluation — teams calling the non-pinned `'gpt-4'` alias received the June snapshot automatically upon its release, experiencing different production behavior with no notification. This study is the canonical evidence that non-pinned model aliases in production agent systems are a risk factor requiring behavioral evaluation suites to detect silent regressions before they impact users.
+Git, if engineers make every change and you deploy often. A registry such as Langfuse or MLflow, if product or domain experts edit prompts and you want to change one without a deploy. Either way, keep one source of truth, and record the model and tool versions each prompt version was tested with.
 
-### How do I apply SemVer to agent prompts and tool schemas?
+### How do I pin a model version?
 
-Semantic Versioning 2.0.0 (MAJOR.MINOR.PATCH) applies to prompt contracts as follows: a MAJOR version bump signals a breaking change — the output schema changed, a required field was removed or renamed, or the tool call format changed — requiring downstream agents and parsers to update before deploying the new prompt version; a MINOR bump adds optional output fields or new capabilities without breaking existing consumers; a PATCH bump fixes prompt clarity or adds examples with no output schema change. Store prompt files in git with semantic version tags (`research-agent-prompt:2.1.4`) and maintain a CHANGELOG.md with breaking change descriptions and migration instructions for every MAJOR and MINOR version; include a `schema_version` field in every inter-agent hand-off payload so downstream agents can reject incompatible MAJOR versions with an explicit error rather than silently misparse the data.
+Call a fixed snapshot ID rather than an alias the provider can move, store it in versioned configuration, and watch its retirement date. On Anthropic's API, every current model ID is a pinned snapshot. OpenAI's List models endpoint can return a `shutdown_date`. Treat moving to a new model as a new agent version that goes through your evals.
 
-### What is an agent manifest and what should it contain?
+### How do I roll back a prompt change in production?
 
-An agent manifest is a version-controlled YAML or JSON document that captures the complete configuration of an AI agent at a specific deployment version, enabling full reconstruction of the agent's state at any prior point in time. Required fields: `agent_id` and `version` (SemVer), `model.id` (pinned snapshot identifier), `system_prompt` version and git hash and SHA-256, tool schema versions for each registered tool, hand-off schema name and version, dependencies on other agents and their required hand-off schema versions, evaluation suite version and pass rate and run date, and deployment timestamp and responsible party. The manifest satisfies NIST AI RMF 1.0 GOVERN 1.7 (version-controlled documentation of AI model configurations) and EU AI Act Annex IV requirements if it is generated automatically by the CI/CD pipeline on every deployment and committed to git with a semantic version tag.
+If versions are immutable and production reads a label or pointer, move the pointer back to the last good version; runs already in progress finish on the version they started. On OpenLegion Platform, rolling back is promoting the older template version, and tracking workspaces take it on their next run.
 
-### What does EU AI Act Article 12 require for AI agent versioning?
+### What evals should run before promoting a new agent version?
 
-EU AI Act (Regulation EU 2024/1689) Article 12 requires high-risk AI systems to maintain logging capabilities including identification of principal changes made to the system; Article 11 requires technical documentation to be drawn up before market placement and kept up to date throughout the lifecycle; Annex IV specifies that the documentation must include a description of the versions of the software or firmware and a description of the changes made to the system through its lifecycle — effectively requiring a version-controlled changelog for every model version, prompt version, and tool schema change. High-risk AI systems under Annex III include AI used in employment (CV screening, interview evaluation), education (student assessment), credit scoring, insurance pricing, and law enforcement; providers of these systems face penalties of up to 30M EUR or 6% of global annual turnover for non-compliance. The enforcement date for high-risk AI provisions is August 2, 2026.
+Task success on a fixed set of real cases, tool-call checks (right tool, valid arguments, approvals respected), cost and latency per task, and safety cases such as prompt injection and cross-customer requests. Compare the new version with the current one on the same cases and promote only if it holds up.
 
-### How do I detect behavioral regression when upgrading model versions?
+### Does semantic versioning work for prompts?
 
-Build a behavioral evaluation suite of 50-200 fixed input-output test cases covering primary use cases, edge cases, and previously-observed failure modes; run the suite against both the current model snapshot and the candidate new snapshot using identical prompts, and require the new version to maintain >=95% of the golden dataset pass rate (with any safety-critical test failure being a blocking condition regardless of overall pass rate). For generative outputs where exact match is too strict, compare output distributions by embedding N outputs from each version with identical inputs and computing mean cosine similarity — similarity below 0.85 indicates significant behavioral drift. Additionally, run format compliance tests (JSON schema validation on 100 test outputs) and latency or cost regression checks, then use canary deployment to route 5% of production traffic to the new version before full rollout, monitoring task success rate and downstream integration errors against the current version in parallel.
+It can, if you agree what counts as breaking. A common rule: a major version changes an output format or tool contract that something else parses, a minor version adds behavior, a patch fixes wording. Many teams just number versions sequentially and write the reason down, which is enough when the eval result travels with the version.
 
-### How should inter-agent hand-off contracts be versioned?
+## Related Pages
 
-Inter-agent hand-off contracts — the data format one agent sends to another — should be versioned with SemVer and validated on receipt: include a `schema_version` field in every hand-off payload, and have the receiving agent reject payloads with an incompatible MAJOR version with an explicit error rather than attempting to parse an incompatible format. A MAJOR version bump in the hand-off schema requires a coordinated deployment: update the receiving agent first (it must accept both old and new format during the transition window), then deploy the sending agent with the new format; deploying the sending agent first leaves the receiving agent unable to parse the new format during the gap. For rollback scenarios, maintain a compatibility matrix of which sending agent versions produce hand-off formats that the receiving agent's current version accepts.
-
-## Version Every Layer Before the Regression Finds You
-
-AI agent versioning is not a documentation task to complete before a compliance audit — it is an architectural property that determines whether production behavior is controlled or accidental. Pin model snapshots today. Tag prompt versions in git. Version hand-off schemas and validate on receipt. The Chen et al. 2023 code generation regression from 52% to 10% happened between the March and June 2023 GPT-4 snapshots, silently, to every team that was not pinning model versions. EU AI Act Article 12 enforcement begins August 2, 2026 — the changelog requirement applies to changes that already happened.
-
-For the deployment infrastructure patterns — blue-green deployments, traffic routing, and container orchestration — that enable canary rollout and instant rollback, see [AI agent deployment and infrastructure patterns for version rollout](/learn/ai-agent-deployment).
+- [How to deploy AI agents to production](/learn/ai-agent-deployment)
+- [AI agent evaluation](/learn/ai-agent-evaluation)
+- [AI agent testing](/learn/ai-agent-testing)
+- [Fine-tuning vs RAG for AI agents](/learn/llm-fine-tuning)
+- [AI agent tool use](/learn/ai-agent-tool-use)
+- [AI agent observability](/learn/ai-agent-observability)
 
 <!-- https://www.openlegion.ai/en/learn/ai-coding-agents | last_updated: 2026-05 -->
 
@@ -12523,301 +11972,176 @@ For the platform that enforces budget caps at the infrastructure layer, see the 
 
 [Run production agents with budget caps enforced at the infrastructure layer →](https://openlegion.ai)
 
-<!-- https://www.openlegion.ai/en/learn/llm-fine-tuning | last_updated: 2026-07-08 -->
+<!-- https://www.openlegion.ai/en/learn/llm-fine-tuning | last_updated: 2026-12 -->
 
-> This article preserves an earlier description of OpenLegion. On the [hosted Platform](https://www.openlegion.ai/en/platform), each customer has a workspace with spending limits. Code runs in a sandbox. Web search and page fetches run on OpenLegion servers outside it. See the [current security controls](https://www.openlegion.ai/en/security) and [App and Platform access and pricing](https://www.openlegion.ai/en/pricing).
+# Fine-Tuning vs RAG for AI Agents: When to Prompt, Retrieve or Fine-Tune
 
-# LLM Fine Tuning: LoRA, QLoRA, Security Risks, and the Decision Framework for Agents
-
-LLM fine tuning is the process of adapting a pre-trained language model to a specific domain by continuing training on a curated dataset — updating all model weights (full fine-tuning) or only small added adapter matrices (LoRA, QLoRA). The decision between fine-tuning, RAG, and prompt engineering is not obvious: fine-tuning is the right tool for stylistic and structural behaviors with ≥100 labeled examples; it is the wrong tool for adding factual knowledge to a frequently-changing domain.
+Fine-tuning vs RAG comes down to one question: is your agent missing knowledge, or missing behavior? Retrieval (RAG) hands the model facts at the moment it answers. Fine-tuning changes how the model behaves by training its weights on examples. For agents, work in this order: prompt, then retrieve, then fine-tune. And check what is still on offer: in December 2026 OpenAI is winding down self-serve fine-tuning, and no current Claude model can be fine-tuned.
 
 <!-- SCHEMA: DefinitionBlock -->
 
-> **LLM fine tuning** is the process of adapting a pre-trained language model to a specific domain, task, or behavioral style by continuing training on a curated dataset — updating model weights (full fine-tuning) or a small set of added adapter weights (parameter-efficient fine-tuning, or PEFT) — so that the model reliably produces outputs appropriate for that domain without requiring long few-shot examples in every prompt.
+> **What is the difference between fine-tuning and RAG?**
+> Retrieval-augmented generation (RAG) finds relevant text at request time and puts it in the prompt, so the model answers from current, citable sources without changing. Fine-tuning continues training a model on your examples, so a new version of the model behaves differently: a format, a style or a narrow skill. RAG changes what the model sees. Fine-tuning changes the model.
 
-## Fine-Tuning vs RAG vs Prompt Engineering: The Decision Framework
+## The Short Answer: Prompt First, Retrieve for Facts, Fine-Tune for Behavior
 
-### When Fine-Tuning Is the Right Tool
+Most agent problems that look like "the model needs training" are missing context or a vague prompt. Start from the symptom.
 
-Fine-tuning is the correct choice when all three of the following conditions are true:
-
-**1. The behavior you need is stylistic or structural, not factual.** Fine-tuning reliably changes how a model writes — output format, tone, vocabulary, schema compliance. It is unreliable at adding new factual knowledge: the model may hallucinate facts not well-represented in the training data, and fine-tuned factual knowledge cannot be updated without retraining. RAG is the correct architecture for factual grounding on proprietary or frequently-changing knowledge.
-
-**2. You have ≥100 high-quality labeled examples** (ideally ≥1,000). Fine-tuning on fewer examples tends to overfit — the model memorizes training examples without generalizing. Below 100 examples, few-shot prompt engineering almost always outperforms fine-tuning and is easier to iterate on.
-
-**3. The domain is stable.** Fine-tuned knowledge becomes stale as the domain evolves. A model trained on last year's product catalog will be wrong about this year's products. RAG with an updated knowledge base is the correct architecture for facts that change faster than your retraining cadence.
-
-Fine-tuning is particularly effective for:
-- Teaching a specific JSON output schema for structured extraction tasks
-- Adapting to a proprietary writing style (company tone, technical documentation format)
-- Learning domain-specific terminology not present in the base model's training data
-- Reducing prompt length by baking frequently-repeated instructions into model weights instead of the system prompt
-
-For the runtime routing layer that decides which model (including fine-tuned variants) handles each agent task, see [LLM routing and per-agent model assignment](/learn/llm-routing).
-
-### When RAG or Prompt Engineering Beats Fine-Tuning
-
-**RAG outperforms fine-tuning when:**
-- The domain changes frequently — product catalogs, legal regulations, news, pricing. Facts must be current; fine-tuned knowledge cannot be updated without retraining.
-- Facts need to be auditable with citations. RAG surfaces the retrieved source alongside the answer; fine-tuned model knowledge is opaque — you cannot verify what the model "knows" or trace a specific claim to a source.
-- Private documents contain PII or legal privilege constraints that prevent inclusion in a training dataset.
-- The dataset is too small to fine-tune reliably (<100 examples).
-
-**Prompt engineering outperforms fine-tuning when:**
-- Iteration speed matters. Changing a system prompt takes seconds; retraining a fine-tuned model takes hours plus evaluation time.
-- The task requires complex reasoning more than domain-specific memorization. For frontier models (GPT-4o, Claude 3.7 Sonnet), a well-engineered system prompt often matches or exceeds fine-tuned quality.
-- You need to test multiple approaches quickly. Prompt changes are reversible; fine-tuning creates a new model artifact that must be evaluated and deployed.
-
-**The most common mistake:** teams reach for fine-tuning when the model doesn't reliably follow complex instructions. The root cause is almost always an under-engineered prompt — the model is capable of the behavior but the instructions are ambiguous, incomplete, or buried under irrelevant context. Improving the system prompt is faster, cheaper, and far easier to iterate on than weight adaptation.
-
-## Fine-Tuning Methods: Full Fine-Tuning, LoRA, and QLoRA
-
-### Full Fine-Tuning: All Weights, Maximum Risk of Catastrophic Forgetting
-
-Full fine-tuning updates all model parameters during training. For a 7B parameter model, all 7 billion weights are updated on every training step.
-
-**Advantages:** maximum expressiveness — the model can learn any behavior representable in the weight space; highest potential quality on the target domain if sufficient training data exists.
-
-**Disadvantages:**
-- **Compute cost:** 7B model full fine-tuning requires approximately 40–80GB GPU RAM at fp16. A 70B model requires 4–8× A100 80GB GPUs running in parallel.
-- **Catastrophic forgetting:** Stanford HELM (2023) measured **40–60% degradation in general reasoning benchmark performance** when full fine-tuning is applied to narrow domain datasets. The model overwrites the weight configurations that supported general-purpose reasoning in favor of configurations optimized for the narrow training distribution.
-- **Storage:** a full fine-tuned checkpoint is the same size as the base model — a 7B model at fp16 ≈ 14GB per checkpoint.
-- **No modularity:** a different domain requires a separate full model checkpoint.
-
-Full fine-tuning is appropriate when the domain is fundamentally different from the base model's training distribution, the quality requirements justify the compute cost, and the fine-tuned model will be used only for the specific narrow task (so catastrophic forgetting of general capabilities is acceptable).
-
-For monitoring fine-tuned model quality in production — tracking benchmark degradation over time and alerting on output distribution shifts — see [AI agent observability and fine-tuned model quality monitoring](/learn/ai-agent-observability).
-
-### LoRA: 10,000× Fewer Trainable Parameters, Frozen Base Weights
-
-**LoRA** (Low-Rank Adaptation, Edward Hu et al., 2021, arXiv:2106.09685, NeurIPS 2022) freezes all pre-trained model weights and adds trainable rank decomposition matrices alongside each targeted transformer weight matrix.
-
-**Architecture:** for a pre-trained weight matrix W ∈ R^(d×k), LoRA adds the modification BA where B ∈ R^(d×r) and A ∈ R^(r×k), with rank r ≪ min(d, k). During training, only A and B are updated; W is frozen. B is initialized to zero so the adapter starts as the identity transformation. At inference, BA can be merged into W with `merge_and_unload()` — no latency cost.
-
-**Trainable parameter count:** for GPT-3 175B with rank r=4 targeting Q and V attention matrices, LoRA yields approximately **18M trainable parameters — 0.01% of the 175B total (a 10,000× reduction)**. For a 7B model with rank 16 targeting all attention projections, approximately 4–8M trainable parameters.
-
-**HuggingFace PEFT** (21,000+ GitHub stars, 2026): `get_peft_model(model, lora_config)` applies LoRA to any HuggingFace model in 3 lines of code. Key hyperparameters:
-
-| **Hyperparameter** | **Typical range** | **Effect** |
+| What goes wrong | Try first | Fine-tune only if |
 |---|---|---|
-| **r (rank)** | 4–64 | Higher rank = more expressiveness, more parameters, higher overfitting risk |
-| **lora_alpha** | 8–128 (typically 2× rank) | Scaling factor for adapter contribution |
-| **target_modules** | q_proj, v_proj (minimum) or all attention + MLP | More modules = higher quality, more parameters |
-| **lora_dropout** | 0.05–0.1 | Regularization; prevents adapter overfitting |
+| The agent doesn't know your product, prices or a customer's data | Retrieval: a tool that reads your API, documents or memory | Never for facts that change |
+| It ignores the output format | Clearer instructions and structured outputs | It still fails at high volume on a narrow task |
+| It picks the wrong tool | Fewer tools, better tool names and descriptions | You have thousands of labelled tool calls and a stable tool set |
+| The prompt is long and every call costs too much | Prompt caching, a smaller model for simple steps | A small fine-tuned model can replace a long prompt on one high-volume step |
+| The tone or style is off | A few examples in the prompt | You have hundreds of approved examples and the style must hold exactly |
+| Answers need sources a person can check | Retrieval with citations | Not a fine-tuning problem |
 
-**Adapter size:** typically 10–100MB, compared to 14–70GB for a full base model at fp16.
+The ordering matters because each step is cheaper to change than the next. You can edit a prompt in a minute, re-index documents in an hour, and a fine-tune needs a dataset, a training job, an eval run and a plan for retraining.
 
-**Why LoRA prevents catastrophic forgetting:** the base model weights are frozen throughout training. Only the small added B and A matrices are updated. The base model's general-purpose weight configurations — the ones that support reasoning, instruction following, and general knowledge — are unchanged. The adapter layers capture the domain-specific adaptation while the base model preserves its general capabilities.
+## Why Agents Change the Fine-Tuning vs RAG Question
 
-### QLoRA: 65B Parameters on One 48GB GPU
+Most fine-tuning vs RAG advice was written for chatbots that answer one question from one document set. Agents differ in four ways.
 
-**QLoRA** (Quantized LoRA, Dettmers et al., 2023, arXiv:2305.14314) combines 4-bit NF4 quantization of the frozen base model with LoRA adapters trained in bfloat16.
+**Retrieval is a tool call.** An agent decides when to search, what to search for and whether the result was enough. The retrieval can be a vector index, but it is often your own API: the order the customer is asking about, read live, under that customer's permissions. The techniques for agent-driven retrieval are on the [agentic RAG](/learn/agentic-rag) page; here the point is that the agent's "knowledge" is mostly whatever its tools return.
 
-**Memory reduction:** a 65B parameter model at fp16 requires approximately 130GB GPU RAM. QLoRA reduces this to approximately 40GB — fitting on **a single 48GB GPU**. Before QLoRA, fine-tuning a 65B model required a cluster of 8× A100 GPUs ($16+/hr); after QLoRA, a single rented 48GB GPU ($2–4/hr) is sufficient.
+**Tool use is the behavior you would most want to train, and it changes fastest.** Fine-tuning can make a model better at choosing and calling tools. But your tools change with your product. A model fine-tuned on last quarter's tool schemas has learned last quarter's product.
 
-**Benchmark:** QLoRA achieves near-parity with full fp16 fine-tuning on MMLU and Vicuna benchmarks — the paper reports it "preserves full 16-bit finetuning task performance."
+**Agents serve many customers.** Customer data belongs in retrieval, where it can be scoped to one customer and deleted. Once it is in a model's weights, it is shared with every caller of that model.
 
-**QLoRA techniques:**
-- **NF4 quantization:** a quantization data type optimized for normally-distributed model weights; compresses base model from 16-bit to 4-bit per parameter
-- **Double quantization:** quantizes the quantization constants themselves (8-bit → 4-bit), saving approximately 0.37 bits per parameter on top of NF4
-- **Paged optimizers:** uses GPU unified memory paging to handle occasional memory spikes during training without out-of-memory errors
+**Agents outlive models.** Frontier models are retired on a schedule, and a fine-tuned model is retired with its base model. That makes every fine-tune a dependency with an end date (see below).
 
-**Axolotl** (12,000+ GitHub stars, 2026): YAML-configured trainer built on HuggingFace PEFT and DeepSpeed. Enables QLoRA with `load_in_4bit: true` and `adapter: qlora` in the config file. Supports Flash Attention 2, DeepSpeed ZeRO stages 1/2/3 for multi-GPU training, and multiple dataset formats (Alpaca, FLAN, ShareGPT, custom JSONL).
+## When Prompting Is Enough
 
-For the broader LLM cost stack — model routing, prompt compression, and quantization at inference time — see [LLM cost optimization and model selection tradeoffs](/learn/llm-cost-optimization).
+Start every agent with a prompt and an eval set. OpenAI's own optimization guide says prompt engineering "may be all you need" and recommends building evals to set a baseline before changing anything ([OpenAI model optimization guide](https://developers.openai.com/api/docs/guides/model-optimization), checked December 2026).
 
-### Other PEFT Methods: Prefix Tuning, IA3, and AdaLoRA
+What a prompt can do well:
 
-HuggingFace PEFT (21,000+ GitHub stars, 2026) supports several PEFT methods beyond LoRA:
+- **Instructions and boundaries.** What the agent is for, what it must never do, when to ask a person.
+- **Examples.** Three to ten examples of good outputs, including one that shows a refusal or a question back to the user.
+- **Output shape.** Structured outputs or JSON schemas enforce a format without training ([LLM structured output](/learn/llm-structured-output)).
+- **Cost.** A long, stable system prompt is what prompt caching discounts, which removes much of the cost argument for fine-tuning ([LLM prompt caching](/learn/llm-prompt-caching)).
 
-- **Prefix Tuning** (Li and Liang, 2021): prepends learned virtual tokens to the input at each transformer layer. The virtual tokens are trained while the base model is frozen. Slightly fewer trainable parameters than LoRA but generally lower generation quality.
-- **IA3** (Infused Adapter by Inhibiting and Amplifying Inner Activations): scales specific transformer activations with learned vectors. Extremely parameter-efficient — even fewer parameters than LoRA. Effective for few-shot adaptation, less so for full fine-tuning datasets.
-- **AdaLoRA** (Zhang et al., 2022): adaptive variant of LoRA that automatically allocates the parameter budget across weight matrices based on each matrix's importance, rather than using a fixed rank everywhere. Achieves better quality than fixed-rank LoRA at the same total parameter count.
+If the eval set passes, stop. Every later step adds something to maintain.
 
-For most production fine-tuning use cases, LoRA or QLoRA is the correct starting point — the quality, tooling support, and documentation are most mature for these two methods.
+## When to Use RAG in an Agent
 
-## Training Infrastructure: OpenAI API, Self-Hosted Axolotl, and HuggingFace
+Use retrieval when the answer depends on facts the model can't have learned or shouldn't hold:
 
-### OpenAI Fine-Tuning API: Managed, No GPU Required
+- the facts change (prices, inventory, policies, tickets);
+- a person must be able to check the source;
+- the data belongs to one customer and must stay with that customer;
+- the material is larger than any context window.
 
-OpenAI's fine-tuning API supports GPT-4o mini and GPT-4o as of 2025.
+In an agent, give retrieval the same treatment as any other tool: a clear name, a description of when to use it, results labelled as untrusted when other people wrote them, and a scope that comes from the signed-in customer, never from the model's arguments. For memory across conversations, see [AI agent memory](/learn/ai-agent-memory).
 
-**Pricing:**
+## When Fine-Tuning Is Worth It
 
-| **Model** | **Training** | **Inference (input)** | **Inference (output)** |
-|---|---|---|---|
-| **GPT-4o mini** | $8.00/M training tokens | $0.30/M (2× base) | $1.20/M (2× base) |
-| **GPT-4o** | $25.00/M training tokens | $3.75/M (1.5× base) | $15.00/M |
+OpenAI lists four reasons to fine-tune: you have more examples than fit in one context window, you want shorter prompts to cut cost and latency, you need to train on sensitive data without sending it in every request, or you want a smaller, cheaper model for a specific task ([OpenAI model optimization guide](https://developers.openai.com/api/docs/guides/model-optimization), checked December 2026). For agents, the cases that hold up are narrow, high-volume steps inside a larger flow:
 
-**Example training cost:** 1,000 examples × 2,000 tokens/example = 2M training tokens × $8/M = **$16 for a GPT-4o mini fine-tuning run**.
+- classifying or routing incoming requests;
+- extracting fields from a known document type;
+- rewriting text into a fixed house style;
+- a domain format the base model keeps getting wrong despite examples.
 
-**Process:** upload a JSONL training file (one conversation per line in OpenAI message format), create a fine-tuning job via API, wait for completion (typically 15–60 minutes for small datasets), use the resulting `ft:gpt-4o-mini-{suffix}:{id}` model identifier in API calls.
+You need hundreds to thousands of good examples, a held-out eval set that measures the step, and the original data kept so you can retrain on the next base model.
 
-**Limitations:** no access to model weights (the fine-tuned model is served exclusively via OpenAI API); no control over hyperparameters beyond `n_epochs`; fine-tuning is only available for OpenAI models.
+### LoRA, QLoRA and the main training methods
 
-**Best fit:** teams without GPU infrastructure who need a managed fine-tuning pipeline and are already committed to GPT-4o or GPT-4o mini as their base model.
+- **Supervised fine-tuning (SFT)** trains on input/output pairs. It is the default.
+- **Preference tuning (DPO)** trains on pairs of a better and a worse answer.
+- **Reinforcement fine-tuning** scores the model's own attempts with a grader. It suits tasks with a checkable answer.
+- **LoRA** freezes the base weights and trains small low-rank matrices beside them. The LoRA paper reports 10,000 times fewer trainable parameters than full fine-tuning of GPT-3 175B ([Hu et al., 2021](https://arxiv.org/abs/2106.09685)).
+- **QLoRA** adds a 4-bit quantized base model, which let the authors fine-tune a 65B model on one 48GB GPU ([Dettmers et al., 2023](https://arxiv.org/abs/2305.14314)).
 
-### Self-Hosted Fine-Tuning with Axolotl and HuggingFace PEFT
+Hosted services offer some of these as options. Self-hosted, the common open-source stack is Hugging Face PEFT, Axolotl or Unsloth (all Apache-2.0 on GitHub, checked 2026-12-04).
 
-**Axolotl** (12,000+ GitHub stars, 2026): YAML-configured distributed fine-tuning framework supporting LoRA, QLoRA, full fine-tuning, and instruction tuning.
+## LLM Fine-Tuning Options and Prices, Checked December 2026
 
-**Typical Axolotl QLoRA training run:**
-- GPU: 1× A100 80GB ($2–4/hr on RunPod, Lambda Labs)
-- Base model: Llama 3.1 8B or Mistral 7B
-- Dataset: 1,000–10,000 examples
-- Training time: 30 minutes – 4 hours
-- Total compute cost: $1–16
-- Output: `adapter_model.safetensors` + `adapter_config.json` (typically 20–150MB)
+The offers changed a lot in 2026. Fine-tuning closed models is shrinking; fine-tuning open-weight models is where the options are.
 
-**Model serving after fine-tuning:**
-- **vLLM:** OpenAI-compatible inference server; supports LoRA adapter hot-loading per-request
-- **Text Generation Inference (TGI):** HuggingFace's production inference server; supports dynamic LoRA loading
+| Provider | What you can fine-tune | Training price | Serving the result | Status |
+|---|---|---|---|---|
+| **OpenAI** | `gpt-4.1` and `gpt-4.1-mini` (SFT, DPO); `gpt-4o` (vision) | $25 and $5 per 1M training tokens | Fine-tuned `gpt-4.1`: $3 in / $12 out per 1M tokens, against $2 / $8 for the base model | Closed to new users. No organization can create a new job from 2026-12-15. `gpt-4.1` and `gpt-4.1-mini` fine-tunes shut down 2027-01-14 |
+| **Google** (Gemini Enterprise Agent Platform, formerly Vertex AI) | Gemini 3.8 Flash, 3.5 Flash, 3.5 Flash-Lite, 3.1 Flash-Lite, 2.5 Pro, 2.5 Flash, 2.5 Flash-Lite (SFT); RL on 3.5 Flash and 3.1 Flash-Lite; preference tuning on 2.5 Flash and Flash-Lite | $10 per 1M training tokens on 3.8 Flash and 3.5 Flash, $3 on 3.5 Flash-Lite, $25 on 2.5 Pro | Same price as the base model in the global region; 1.5 times the base price outside it for 3.1 Flash-Lite, 3.5 Flash and 3.5 Flash-Lite | Available. Not available in the Gemini API or AI Studio |
+| **Anthropic (Claude)** | No current model | Not applicable | Not applicable | No fine-tuning on the Claude API. The one route, Claude 3 Haiku on Amazon Bedrock, ended when that model reached end of life on 2026-09-10 |
+| **Amazon Bedrock** | Amazon Nova models | Per Bedrock pricing | Custom model deployment | The Meta Llama 3.x models on its fine-tuning list are Legacy or past end of life, and Bedrock allows no new fine-tuning job on a Legacy model |
+| **Together AI** | Open-weight models: Llama, Qwen, Gemma, gpt-oss, DeepSeek, Kimi, GLM | LoRA SFT from $0.34 per 1M tokens (Llama 3.1 8B) to $2.03 (Llama 3.3 70B); $4 minimum per job | Per Together's inference pricing | Available |
+| **Fireworks AI** | Open-weight models through its Serverless Training API, LoRA including RL | Billed per 1M tokens prefilled, sampled and trained, e.g. $2.14 per 1M trained tokens on Qwen 3.6 35B A3B | Serverless or a dedicated deployment | Available |
+| **Self-hosted** | Any open-weight model | Your GPU time | Your inference server | Available |
 
-Both vLLM and TGI load the base model once and serve multiple LoRA adapters on a single GPU instance — the correct architecture for multi-tenant serving where different teams or agent types use different fine-tuned adapters.
+Sources, all checked 2026-12-04: [OpenAI pricing](https://developers.openai.com/api/docs/pricing), [OpenAI supervised fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning), [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations), [Google supervised tuning](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini-use-supervised-tuning), [Google pricing](https://cloud.google.com/vertex-ai/generative-ai/pricing), [AI Studio model tuning](https://aistudio.google.com/docs/model-tuning), [Bedrock fine-tuning models](https://docs.aws.amazon.com/bedrock/latest/userguide/custom-model-supported.html), [Bedrock model lifecycle](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html), [Claude model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations), [Together AI pricing](https://www.together.ai/pricing), [Fireworks pricing](https://fireworks.ai/pricing).
 
-For the API gateway layer in front of fine-tuned model inference servers — authentication, rate limiting, and spend enforcement — see [LLM gateway for serving fine-tuned model endpoints](/learn/llm-gateway).
+**A worked example.** 2,000 examples of 1,500 tokens, trained for 3 epochs, is 9 million training tokens; Google and Together both bill dataset tokens times epochs. On Gemini 3.5 Flash that is $90. A LoRA run on Llama 3.1 8B at Together is $3.06, so the $4 minimum applies; on Llama 3.3 70B it is $18.27. The training run is rarely the large cost. Building the dataset, running evals and retraining when the base model retires are.
 
-## Security Risks: GDPR Erasure, Weight Exfiltration, and Data Poisoning
+## The Hidden Cost for Agents: A Fine-Tune Expires With Its Base Model
 
-### GDPR Article 17 Right to Erasure: PII in Model Weights
+A prompt moves to a new model with an edit and an eval run. A fine-tune has to be trained again, and the providers' schedules decide when:
 
-GDPR Article 17 grants individuals the right to request erasure of their personal data. When personal data — user chat histories, support tickets, medical notes, customer profiles — is included in a fine-tuning training dataset, that data is encoded in model weights during training.
+- OpenAI: "Fine-tuned versions of the models listed above follow the same shutdown schedule as their underlying base models." Its reinforcement fine-tuned `o4-mini` models shut down on 2026-10-23 ([OpenAI deprecations](https://developers.openai.com/api/docs/deprecations), checked December 2026).
+- Amazon Bedrock: once a base model is Legacy, "you cannot create new fine-tuning jobs on that model" ([Bedrock model lifecycle](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html), checked December 2026).
+- Anthropic retired Claude 3 Haiku on the Claude API on 2026-04-20 and gives at least 60 days' notice before retiring a public model ([Claude model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations), checked December 2026).
 
-**The problem:** the encoding is diffuse and non-addressable. Personal data is not stored at a discrete address in model weights; it is distributed across millions of weight values through the backpropagation process. An Art. 17 erasure request for a specific user cannot be honored by deleting a database row. The only remedy is retraining the model without that user's data.
+So budget for a retraining every time you move models, and keep the training set and eval set under version control next to the agent's prompt. [AI agent versioning](/learn/ai-agent-versioning) covers how to version them together.
 
-**Retraining costs:**
-- LoRA adapter on a 7B model: approximately **$50–500 in compute and 4–24 hours** of wall-clock time
-- Full fine-tune of a 70B model: approximately **$5,000–50,000 in compute and days of compute time**
+## Personal Data in Training Sets
 
-At scale, if user data enters fine-tuning training sets, every erasure request triggers a full training run. A consumer product with 10,000 users and a 0.1% erasure request rate produces 10 retraining events per year — each potentially costing thousands of dollars and requiring weeks of engineering time.
+Data in a fine-tuning set ends up spread across the model's weights. You can't remove one person's data from a trained model; you retrain without it. Under the GDPR's right to erasure (Article 17), that turns each erasure request into a retraining question. Retrieval avoids it: delete the record and the agent can no longer find it. Keep personal data out of fine-tuning sets, use synthetic or de-identified examples, and record which dataset trained which model.
 
-**Required mitigation:** never include personal data in fine-tuning training sets. Use synthetic examples, de-identified data, or format-only examples (demonstrating output structure without including actual user content). Maintain full data lineage documentation for every example in every training dataset used in a model weight. This documentation is required to identify which retraining runs are affected by a specific erasure request.
+## OpenLegion's Take
 
-For the credential vault architecture that governs access to fine-tuned adapter weights and model serving endpoints, see [credential management for securing model API keys and adapter access](/learn/credential-management-ai-agents).
+For an agent that serves many customers, retrieval through your own tools beats fine-tuning almost every time. The facts stay current, each customer's data stays in their scope, and moving to a better model costs an eval run instead of a training project. Fine-tune one narrow, high-volume step when the evals show prompting can't get there, and only on a base model whose retirement date you know.
 
-### Model Weight Exfiltration and Adapter Security
+On OpenLegion Platform, that is how agents are built. An agent's knowledge comes from your functions, which OpenLegion calls signed, with the customer's ID in `ctx.external_ref`, so a lookup can't reach another customer's records. Built-in tools add `memory.search`, `web.search`, `web.fetch` and `files.read_attachment` ([Identity and tools](https://docs.openlegion.ai/platform/identity-and-tools)).
 
-LoRA adapter weights are intellectual property and a competitive asset — they encode the behavioral knowledge extracted from your proprietary training data. Four exfiltration vectors:
+The Platform does not run fine-tuned models. A template picks a model preset (`background`, `fast`, `reasoning` or `frontier`), not a custom model ([Template spec](https://platform.openlegion.ai/docs/template-spec)). If one step needs your fine-tuned model, call it from inside one of your own tools, where your server holds the key. If a fine-tuned model has to be the agent's main model, a framework you host yourself is the better fit.
 
-**1. Shared GPU environment:** fine-tuning in a shared cloud environment (Jupyter on a shared cluster, cloud notebooks) may expose adapter weight files to other users with access to the same storage volume. Adapter files default to the current working directory — no ACL applied.
+## CTA
 
-**2. Training pipeline logging:** frameworks that log model checkpoints to shared storage (S3 buckets, NFS volumes) without ACLs expose every checkpoint to anyone with bucket access.
+**See an agent answer from your own API, scoped to one customer, in a test workspace.**
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [How the Platform runs an agent](https://docs.openlegion.ai/platform/how-it-works) | [Agentic RAG](/learn/agentic-rag)
 
-**3. Multi-tenant adapter serving infrastructure:** a vLLM or TGI deployment serving multiple LoRA adapters must enforce that adapter A (for tenant 1) is never loaded for tenant 2's requests. Misrouting an adapter is both a correctness failure and an IP exposure.
-
-**4. Model inversion attacks:** with sufficient API access to a fine-tuned model, an adversary can use membership inference or model inversion techniques to partially reconstruct training data or infer adapter parameters. This is particularly relevant for fine-tuned models deployed as public APIs.
-
-**Mitigations:** store adapter weights with strict ACLs; run fine-tuning in isolated compute environments per project; keep adapter-serving credentials in a vault, as OpenLegion does, so no agent holds them; enable model checkpoint encryption at rest; audit all adapter-loading decisions in the inference server log.
-
-For the full attack surface of production agent systems beyond training data — prompt injection, tool hijacking, and credential exposure — see [AI agent security and training data attack surfaces](/learn/ai-agent-security).
-
-### Training Data Poisoning
-
-Fine-tuning training data is an attack surface. If an adversary can inject malicious examples into the training dataset, they can embed backdoors — the model behaves normally in general but produces specific outputs when a trigger phrase appears — or systematically shift model behavior in targeted ways.
-
-**Data poisoning risk is highest when:**
-- Training data is collected from user-generated sources (chat logs, support tickets) without adversarial filtering
-- Training data is sourced from the internet without provenance verification
-- Multiple data sources are merged without per-source quality audits
-
-**Mitigations:** curate fine-tuning training data with the rigor applied to production code. Every training example should be reviewed by a human or generated by a controlled automated process with auditable logic. Maintain a full data lineage record (source, timestamp, curator, version) for every example. Run anomaly detection on training data to identify outlier examples. Evaluate fine-tuned models specifically for backdoor behaviors — test with known trigger phrases, test for unexpected outputs on adversarially constructed inputs — before promoting to production.
-
-## Catastrophic Forgetting and Evaluation
-
-### How Catastrophic Forgetting Happens and How to Prevent It
-
-Catastrophic forgetting occurs when fine-tuning on a narrow dataset overwrites the weight configurations that supported general-purpose reasoning, factual knowledge, and instruction following in the base model.
-
-**Mechanism:** gradient updates during fine-tuning push all weight values toward minimizing loss on the training data. If training data is sufficiently different from the pre-training distribution, the weight values critical for general capabilities are overwritten.
-
-**Severity:** Stanford HELM (2023) measured **40–60% degradation in general reasoning benchmark performance** when full fine-tuning is applied to narrow domain datasets. The metrics most relevant to agent deployments: instruction-following accuracy and tool call JSON validity rate.
-
-**Prevention strategies:**
-
-1. **Use LoRA or QLoRA instead of full fine-tuning.** Frozen base weights cannot be overwritten. The adapter matrices capture domain-specific adaptation; the base model's general capabilities are unchanged.
-
-2. **Include replay examples in the training mix** (for full fine-tuning): add 10–20% of training examples drawn from general-purpose instruction tuning datasets (Alpaca, FLAN, Open-Orca). The model must also minimize loss on these general examples, preventing complete overwriting of general-purpose weight configurations.
-
-3. **Reduce n_epochs.** More training passes over a narrow dataset increases forgetting risk. For LoRA adapters, 1–3 epochs is typically sufficient. For full fine-tuning on narrow datasets, 1–2 epochs reduces forgetting at a small cost to domain task quality.
-
-4. **L2 regularization** on weight changes relative to the base model (Elastic Weight Consolidation, EWC). Penalizes large weight changes on parameters important for general capabilities.
-
-### Evaluating Fine-Tuned Models Before Production Deployment
-
-A fine-tuned model must pass three evaluation gates before production deployment:
-
-**Gate 1 — Domain task evaluation:** test on a held-out set (20% of training data reserved for evaluation). Measure the task-specific metric: F1 for extraction, exact match for structured output, BLEU for translation. The fine-tuned model should outperform the base model with few-shot examples on this metric by a meaningful margin.
-
-**Gate 2 — General capability regression:** run both the base model and fine-tuned model on MMLU (knowledge breadth), HellaSwag (commonsense reasoning), and TruthfulQA (factuality). The fine-tuned model should not score more than 5% lower than the base model on any benchmark (for LoRA/QLoRA; full fine-tuning may tolerate 10–15% depending on use case). A 30% drop means catastrophic forgetting has occurred.
-
-**Gate 3 — Agent-specific capability:** test tool call JSON validity rate (what percentage of tool calls pass schema validation?), instruction-following accuracy on the agent's system prompt, and multi-turn coherence. The fine-tuned model must not degrade on any of these metrics vs the base model.
-
-If the fine-tuned model fails any gate: reduce `n_epochs`, reduce LoRA rank, add replay examples, retrain.
-
-## OpenLegion's Take: Fine-Tune for Format, Not for Facts — and Never With PII
-
-Three concrete problems define the fine-tuning failure mode in production:
-
-**Catastrophic forgetting is underestimated.** Teams fine-tune on a proprietary dataset, the domain task quality improves, and they ship to production — then discover the agent fails on general instruction-following tasks it handled correctly before fine-tuning. Stanford HELM's 40–60% benchmark degradation number applies to full fine-tuning; LoRA's frozen base weights prevent this, but LoRA adapters can still overfit and degrade tool call accuracy if the rank is too high or training runs too long. The evaluation gates above are required before every production deployment, not optional.
-
-**OpenAI's fine-tuning inference is 2× more expensive.** A fine-tuned GPT-4o mini deployment costs $0.30/M input tokens vs $0.15/M for the base model. If the fine-tuned model reduces prompt length (by baking instructions into weights), this premium is offset. If it doesn't, the cost-benefit requires explicit calculation: does the quality improvement justify the inference premium, plus the $16 training run plus the evaluation time?
-
-**GDPR Article 17 PII-in-weights liability is a show-stopper in regulated industries.** Retraining a 7B LoRA adapter costs $50–500 and 4–24 hours per erasure request. At scale — consumer products in the EU with thousands of users — this liability compounds. The correct mitigation is a hard policy: personal data never enters fine-tuning training sets.
-
-| **Fine-tuning property** | **OpenLegion** | **OpenAI fine-tuning API** | **Self-hosted (Axolotl + vLLM)** | **HuggingFace Inference Endpoints** | **AWS Bedrock fine-tuning** |
-|---|---|---|---|---|---|
-| **Per-agent adapter isolation** | Adapter weights loaded per agent type, not shared across project boundaries | Per API key, not per agent | Manual implementation required | Per endpoint deployment | Per model deployment |
-| **Training data lineage logging** | Dataset versions recorded in the workspace audit trail | Not provided | Manual (DVC, MLflow) | Not provided | Not provided |
-| **PII-in-training enforcement** | Workspace policy enforced before every action | No enforcement | No enforcement | No enforcement | No enforcement |
-| **Adapter weight ACL** | Credential vault governs adapter weight access | OpenAI manages; no external access | Manual S3/filesystem ACLs | HuggingFace Hub access controls | S3 + IAM |
-| **Post-fine-tuning regression gate** | MMLU + tool call accuracy required before deployment | No — fine-tuned model deploys automatically | Manual | Manual | Manual |
-| **Isolated container serving per agent type** | Sandboxed serving per agent type — no cross-tenant adapter loading | Not applicable | Manual | Not applicable | Not applicable |
+---
 
 <!-- SCHEMA: FAQPage -->
 
 ## Frequently Asked Questions
 
-### What is LLM fine tuning?
+### Is RAG better than fine-tuning?
 
-LLM fine tuning is the process of adapting a pre-trained language model to a specific domain, task, or behavioral style by continuing training on a curated dataset — updating model weights (full fine-tuning) or a small set of added adapter weights (LoRA, QLoRA) — so that the model reliably produces outputs appropriate for that domain without requiring long few-shot examples in every prompt. Fine-tuning changes model parameters at training time (offline), which distinguishes it from prompt engineering (changes the input at inference time) and RAG (retrieves external knowledge at inference time without changing model parameters). Fine-tuning is most effective for teaching stylistic and structural behaviors — output format, tone, schema compliance — rather than adding factual knowledge, because factual knowledge added through fine-tuning tends to hallucinate and cannot be updated without retraining.
+For facts, yes. Retrieval keeps answers current and citable, and you can delete or scope the data. Fine-tuning is better for behavior the prompt can't hold: a fixed format at high volume, a house style, or a narrow task handed to a smaller, cheaper model. Most production agents use retrieval and no fine-tuning.
 
-### What is LoRA and how does it work?
+### Can you fine-tune Claude?
 
-LoRA (Low-Rank Adaptation, arXiv:2106.09685, Edward Hu et al., NeurIPS 2022) freezes all pre-trained model weights and adds trainable rank decomposition matrices alongside each transformer weight matrix — for a weight matrix W, LoRA adds B×A where B and A are low-rank matrices with rank r ≪ the original weight dimensions, reducing trainable parameters by approximately 10,000× compared to full fine-tuning. For GPT-3 175B with rank 4, LoRA reduces trainable parameters from 175 billion to approximately 18 million (0.01% of total), enabling fine-tuning on consumer-grade hardware while preserving base model general capabilities because base weights are frozen and catastrophic forgetting is prevented. After training, the LoRA adapter matrices can be merged into the base model weights with `merge_and_unload()` for zero inference latency, or kept separate and loaded dynamically — HuggingFace PEFT's `get_peft_model()` API applies LoRA to any HuggingFace model in 3 lines of code, saving adapter weights as a 20–150MB file vs 14–70GB for the full base model.
+Not in December 2026. The Claude API has no fine-tuning. The only route was Claude 3 Haiku on Amazon Bedrock, and that model reached end of life on Bedrock on 2026-09-10. No newer Claude model appears on Bedrock's fine-tuning list. With Claude, use prompting, retrieval and prompt caching.
 
-### What is QLoRA?
+### Can you still fine-tune OpenAI models?
 
-QLoRA (Quantized LoRA, Dettmers et al., 2023, arXiv:2305.14314) combines 4-bit NF4 quantization of the frozen base model with LoRA adapters trained in bfloat16, enabling fine-tuning of a 65B parameter model on a single 48GB GPU — compared to approximately 520GB of GPU RAM required for full fp16 fine-tuning of the same model size. The paper reports that QLoRA preserves full 16-bit finetuning task performance, making it the practical standard for fine-tuning large models without a GPU cluster. QLoRA uses three techniques: NF4 quantization (4-bit data type optimized for normally-distributed weights), double quantization (quantizing the quantization constants for an additional 0.37 bits/parameter saving), and paged optimizers (GPU unified memory paging to handle training memory spikes), implemented in HuggingFace PEFT and Axolotl with a simple `load_in_4bit: true` configuration.
+Only if your organization has used it recently, and only until 2026-12-15. OpenAI closed fine-tuning to organizations that had never run a job on 2026-05-07, and to those without fine-tuned-model inference in the past 60 days on 2026-07-02. From 2026-12-15 no organization can create a new self-serve fine-tuning job. Existing fine-tuned models keep running until their base model retires; for `gpt-4.1` and `gpt-4.1-mini` that is 2027-01-14.
 
-### When should I fine-tune an LLM vs use RAG?
+### How much does LLM fine-tuning cost?
 
-Fine-tune when the behavior you need is stylistic or structural (output format, tone, schema compliance, domain-specific writing style), you have ≥100 high-quality labeled examples, and the domain is stable enough that training data won't go stale faster than your retraining cadence. Use RAG when the domain changes frequently (product catalogs, regulations, news, pricing), facts need to be auditable with citations, the knowledge lives in private documents that cannot be included in a training dataset, or you have fewer than 100 examples (few-shot prompt engineering almost always outperforms fine-tuning at that scale). A common mistake is reaching for fine-tuning when a model doesn't reliably follow complex instructions — the root cause is usually an under-engineered prompt, and improving the system prompt is faster, cheaper, and easier to iterate on than weight-level adaptation.
+Training is usually the small part. Checked December 2026: Gemini 3.5 Flash costs $10 per million training tokens on Google Cloud; a LoRA run at Together AI costs $0.34 per million tokens on Llama 3.1 8B and $2.03 on Llama 3.3 70B, with a $4 minimum. A 9-million-token run is $4 to $90. The larger costs are the dataset, evals and retraining on each new base model.
 
-### What is the GDPR risk of fine-tuning on user data?
+### Can I combine fine-tuning and RAG?
 
-GDPR Article 17 (right to erasure) creates significant compliance liability when personal data is included in fine-tuning training datasets: personal data is encoded diffusely across model weights during backpropagation and cannot be selectively deleted — the only remedy for an erasure request is retraining the model from scratch without that user's data. Retraining costs range from $50–500 in compute and 4–24 hours for a LoRA adapter on a 7B model, to $5,000–50,000 and multiple days for a full fine-tune of a 70B model — and each erasure request triggers a new retraining run if user data was included in the training set. The correct mitigation is strict: never include personal data in fine-tuning training sets; use synthetic examples, de-identified data, or format-only examples; maintain full data lineage documentation for every training dataset used in a model weight.
+Yes, and it's the usual pattern when you fine-tune at all: a fine-tuned model learns the format and the task, and retrieval supplies the facts for each request. Train on examples that include retrieved context, so the model learns to use what it is given rather than recite what it memorized.
 
-### What is catastrophic forgetting in LLM fine tuning?
+### Does fine-tuning reduce hallucinations?
 
-Catastrophic forgetting occurs when full fine-tuning on a narrow domain dataset overwrites the weight configurations that supported general-purpose reasoning, factual knowledge, and instruction-following in the base model — Stanford HELM (2023) measured 40–60% degradation in general reasoning benchmark performance when full fine-tuning is applied to narrow datasets. The mechanism: gradient updates push all weight values toward minimizing loss on the training data; if training data differs significantly from the pre-training distribution, weights that supported general capabilities are overwritten. LoRA and QLoRA prevent catastrophic forgetting by freezing all base model weights — only the small added adapter matrices are updated, so the base model's general capabilities are preserved. For full fine-tuning deployments, catastrophic forgetting is mitigated by including 10–20% general-purpose replay examples from datasets like Alpaca, FLAN, or Open-Orca, reducing n_epochs to 1–2, and evaluating on MMLU and HellaSwag before deployment.
+Not for facts. Training a model on facts doesn't make it reliably cite them, and the facts go stale. Retrieval with sources, plus instructions to say when nothing relevant was found, does more. Fine-tuning can reduce format errors and off-task answers on a narrow task.
 
-### How much does it cost to fine-tune an LLM?
+### What is LoRA fine-tuning?
 
-OpenAI's fine-tuning API for GPT-4o mini costs $8.00/million training tokens — $16 for a 1,000-example dataset at 2,000 tokens per example — plus a 2× inference premium ($0.30/M input, $1.20/M output vs $0.15/M base). Self-hosted QLoRA fine-tuning on Llama 3.1 8B or Mistral 7B using a rented 48GB GPU ($2–4/hr on RunPod or Lambda Labs) typically costs $1–16 in compute for 1,000–10,000 example datasets taking 30 minutes to 4 hours of training time. Full fine-tuning costs scale with model size: a 70B model requires 4–8× A100 80GB GPUs, making a training run $100–500+. QLoRA's ability to fine-tune a 65B parameter model on a single 48GB GPU for under $10 in compute has made parameter-efficient fine-tuning the default approach for teams without a GPU cluster.
+LoRA (low-rank adaptation) freezes a model's weights and trains small added matrices instead. It needs far less memory than full fine-tuning, and the result is a small adapter file. QLoRA does the same on a 4-bit quantized base model. Hosted services such as Together AI and Fireworks AI offer LoRA training on open-weight models.
 
-### What are HuggingFace PEFT and Axolotl?
+## Related Pages
 
-HuggingFace PEFT (Parameter-Efficient Fine-Tuning) is an open-source Python library (21,000+ GitHub stars, 2026) implementing LoRA, QLoRA, Prefix Tuning, IA3, AdaLoRA, and other PEFT methods with a 3-line API (`get_peft_model(model, lora_config)`) compatible with any HuggingFace Transformers model — adapter weights are saved as a small file (20–150MB vs 14–70GB for the full base model). Axolotl is an open-source distributed fine-tuning framework (12,000+ GitHub stars, 2026) built on PEFT and DeepSpeed, configured via YAML for reproducible training runs and supporting Flash Attention 2, DeepSpeed ZeRO stages 1/2/3 for multi-GPU training, and dataset formats including Alpaca, FLAN, ShareGPT, and custom JSONL. Together they form the standard self-hosted fine-tuning stack: Axolotl manages training orchestration and dataset loading, PEFT handles the LoRA/QLoRA adapter mechanics, and vLLM or Text Generation Inference (TGI) serves the resulting adapter in production with OpenAI-compatible APIs and per-request LoRA hot-loading.
-
-## Start Fine-Tuning LLMs for Production Agents
-
-Fine-tuning is a narrow tool: it changes how a model writes, not what it knows. LoRA and QLoRA are the correct default methods for production agent deployments — frozen base weights prevent catastrophic forgetting, 10–100MB adapter files replace 14–70GB model copies, and QLoRA puts 65B models on a single 48GB GPU. Full fine-tuning's 40–60% general reasoning degradation risk makes it inappropriate unless the narrow task is the only thing the model will ever do.
-
-The three constraints before any fine-tuning run: ≥100 labeled examples, no personal data in the training set, and a post-training evaluation gate on MMLU + tool call accuracy before production deployment.
-
-[Embed agents in your product](/platform) — isolated adapter serving per agent type, per-workspace sandboxed runs, and credential vault for adapter weight access control.
-
-For the full LLM cost stack including routing, prompt caching, and inference optimization beyond fine-tuning, see [LLM cost optimization and model selection tradeoffs](/learn/llm-cost-optimization).
+- [Agentic RAG: how agents decide what to retrieve](/learn/agentic-rag)
+- [AI agent memory: what an agent keeps between conversations](/learn/ai-agent-memory)
+- [LLM prompt caching: cut the cost of long prompts](/learn/llm-prompt-caching)
+- [AI agent evaluation: measure before you change anything](/learn/ai-agent-evaluation)
+- [Prompt versioning for AI agents: prompts, tools and models together](/learn/ai-agent-versioning)
+- [LLM cost optimization](/learn/llm-cost-optimization)
 
 <!-- https://www.openlegion.ai/en/learn/llm-gateway | last_updated: 2026-06-24 -->
 
