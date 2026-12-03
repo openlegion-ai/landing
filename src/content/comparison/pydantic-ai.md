@@ -58,13 +58,13 @@ If you meant Pydantic itself, the data-validation library, the usual alternative
 
 ## Pydantic AI Alternatives at a Glance
 
-Each of these is a reasonable choice for a different reason. Facts were checked against each project's own documentation; follow the links for our longer comparisons.
+Each of these is a reasonable choice for a different reason. Each line was checked against the project's own repository on 2026-12-04; follow the links for our longer comparisons.
 
-- **[OpenAI Agents SDK](/comparison/openai-agents-sdk).** Python and TypeScript. A small set of primitives (agents, handoffs, guardrails) from a model vendor. Choose it if you are standardising on OpenAI's tooling.
-- **[LangGraph](/comparison/langgraph-vs-openlegion).** Python and JavaScript. Explicit graphs with checkpointed state. Choose it when you want to draw the control flow yourself.
-- **[Mastra](/comparison/mastra).** A TypeScript framework with agents, workflows and memory. The closest equivalent for a team that has moved its stack to TypeScript.
+- **[OpenAI Agents SDK](/comparison/openai-agents-sdk).** Python and TypeScript. Agents, handoffs, guardrails, sessions and tracing from OpenAI, with support for other model providers. Choose it if you are standardising on OpenAI's tooling.
+- **[LangGraph](/comparison/langgraph-vs-openlegion).** Python and TypeScript. Explicit graphs, durable execution and persistent state. Choose it when you want to draw the control flow yourself.
+- **[Mastra](/comparison/mastra).** A TypeScript framework with agents, graph-based workflows, suspend-and-resume for approvals, and memory. The closest equivalent for a team that has moved its stack to TypeScript.
 - **[CrewAI](/comparison/crewai).** Python, organised around role-based crews of agents. Choose it for multi-agent pipelines described as roles and tasks.
-- **[Google ADK](/comparison/google-adk).** Google's open-source Agent Development Kit. A natural fit if you already build on Google Cloud and Gemini.
+- **[Google ADK](/comparison/google-adk).** Google's open-source Agent Development Kit (Apache 2.0). A natural fit if you already build on Google Cloud and Gemini.
 - **OpenLegion Platform.** Not a framework. A hosted runtime for putting an agent inside a SaaS product, with a workspace, budget and approval inbox for each of your customers. Covered in detail below.
 
 If you are happy in Python and your agent serves one organisation, staying on Pydantic AI is usually the right call.
@@ -170,15 +170,6 @@ For the wider landscape, see the [AI agent frameworks comparison](/learn/ai-agen
 
 ---
 
-## Related Pages
-
-- [OpenLegion vs LangGraph: graph-based workflows compared](/comparison/langgraph-vs-openlegion)
-- [OpenLegion vs OpenAI Agents SDK](/comparison/openai-agents-sdk)
-- [Mastra alternative: TypeScript agent frameworks compared](/comparison/mastra)
-- [AI agent tool use: function calling, MCP and approvals](/learn/ai-agent-tool-use)
-- [AI agent frameworks comparison: library vs platform trade-offs](/learn/ai-agent-frameworks)
-- [AI agent multi-tenancy: one agent, many customers](/learn/ai-agent-multi-tenancy)
-
 <!-- SCHEMA: FAQPage -->
 
 ## Frequently Asked Questions
@@ -210,3 +201,12 @@ Per run, yes. `UsageLimits` can cap requests, tool calls, tokens and cost in US 
 ### What does the pydantic_graph v2 rewrite mean for PydanticAI users?
 
 The rewrite we flagged in May is done. The change that moved the graph docs to the builder API (PR #5465) merged on 2026-05-15, and Pydantic AI V2 became stable on 2026-06-23. Teams on V1 should follow the upgrade guide in the changelog. New projects can build on V2 directly.
+
+## Related Pages
+
+- [OpenLegion vs LangGraph: graph-based workflows compared](/comparison/langgraph-vs-openlegion)
+- [OpenLegion vs OpenAI Agents SDK](/comparison/openai-agents-sdk)
+- [Mastra alternative: TypeScript agent frameworks compared](/comparison/mastra)
+- [AI agent tool use: function calling, MCP and approvals](/learn/ai-agent-tool-use)
+- [AI agent frameworks comparison: library vs platform trade-offs](/learn/ai-agent-frameworks)
+- [AI agent multi-tenancy: one agent, many customers](/learn/ai-agent-multi-tenancy)
