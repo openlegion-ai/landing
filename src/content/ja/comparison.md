@@ -144,7 +144,7 @@ OpenLegionとLangGraphは異なるニーズに応えます。 LangGraphは耐久
 
 ---
 
-## 内部リンク
+## Internal Links
 
 | アンカーテキスト | 遷移先 |
 |---|---|

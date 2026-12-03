@@ -208,7 +208,7 @@ OpenLegion elige modelos por preset, así que no hay configuración de proveedor
 
 ---
 
-## Comparativas Relacionadas
+## Related Comparisons
 
 | Texto de Anclaje | Destino |
 |---|---|

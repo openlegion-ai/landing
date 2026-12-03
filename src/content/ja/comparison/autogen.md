@@ -204,7 +204,7 @@ AutoGenエージェントクラスはOpenLegionのエージェントにマッピ
 
 ---
 
-## 関連比較
+## Related Comparisons
 
 | アンカーテキスト | 遷移先 |
 |---|---|

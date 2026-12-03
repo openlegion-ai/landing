@@ -202,7 +202,7 @@ Pydantic Evals は、あなたが定義したデータセットに対してエ�
 
 5 月に指摘した書き直しは完了しています。グラフのドキュメントをビルダー API に移行した変更（PR #5465）は 2026-05-15 にマージされ、Pydantic AI V2 は 2026-06-23 に安定版となりました。V1 を使っているチームは changelog のアップグレードガイドに従ってください。新規プロジェクトは最初から V2 で構築できます。
 
-## 関連ページ
+## Related Pages
 
 - [OpenLegion vs LangGraph: グラフベースのワークフロー比較](/comparison/langgraph-vs-openlegion)
 - [OpenLegion vs OpenAI Agents SDK](/comparison/openai-agents-sdk)

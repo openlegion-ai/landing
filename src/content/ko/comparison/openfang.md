@@ -198,7 +198,7 @@ OpenFang 워크플로와 Hands는 명시적인 에이전트 정의, 도구 접�
 
 ---
 
-## 관련 비교
+## Related Comparisons
 
 | 앵커 텍스트 | 대상 |
 |---|---|

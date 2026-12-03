@@ -196,7 +196,7 @@ ZeroClaw는 세 가지 수준을 제공합니다: ReadOnly, Supervised(기본값
 
 ---
 
-## 관련 비교
+## Related Comparisons
 
 | 앵커 텍스트 | 대상 |
 |---|---|

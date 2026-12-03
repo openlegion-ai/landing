@@ -146,7 +146,7 @@ Beide Frameworks sind in den Wartungs- oder reduzierten Update-Modus übergegang
 
 ---
 
-## Interne Links
+## Internal Links
 
 | Anchor-Text | Ziel |
 |---|---|

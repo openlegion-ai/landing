@@ -141,7 +141,7 @@ OpenLegion natively A2A implement नहीं करता लेकिन webh
 
 ---
 
-## आंतरिक Links
+## Internal Links
 
 | Anchor Text | Destination |
 |---|---|

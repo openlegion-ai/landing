@@ -146,7 +146,7 @@ Ambos frameworks han pasado a modo mantenimiento o de actualizaciones reducidas,
 
 ---
 
-## Enlaces Internos
+## Internal Links
 
 | Texto de Anclaje | Destino |
 |---|---|

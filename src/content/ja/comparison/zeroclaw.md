@@ -195,7 +195,7 @@ ZeroClawは3レベルを提供します：ReadOnly、Supervised（デフォル�
 
 ---
 
-## 関連比較
+## Related Comparisons
 
 | アンカーテキスト | 遷移先 |
 |---|---|

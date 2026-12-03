@@ -193,7 +193,7 @@ Potenziell. MemUs REST-API könnte als externes Memory-Backend für OpenLegion-A
 
 ---
 
-## Verwandte Vergleiche
+## Related Comparisons
 
 | Anchor-Text | Ziel |
 |---|---|
