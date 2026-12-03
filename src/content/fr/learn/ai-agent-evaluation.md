@@ -3,7 +3,7 @@ title: "Évaluation des agents IA : benchmarks, métriques et tests"
 description: "L'évaluation des agents IA mesure si les agents accomplissent des tâches de manière fiable, utilisent les outils en toute sécurité et respectent les budgets de coûts — via benchmarks, LLM-as-judge et analyse de traces."
 slug: /learn/ai-agent-evaluation
 primary_keyword: "ai agent evaluation"
-last_updated: "2026-06-04"
+last_updated: "2026-12"
 date_published: "2026-06"
 page_type: learn
 schema_types:
@@ -44,7 +44,7 @@ MMLU teste le rappel factuel. HumanEval teste la génération de code au niveau 
 
 **OWASP LLM08:2025 (Agence excessive)** identifie des tests insuffisants du comportement des agents comme cause première des effets secondaires non intentionnels dans les systèmes agentiques.
 
-**openai/evals (18 604 étoiles GitHub, quasi-MIT)** est le plus grand registre de benchmarks LLM open source. Il couvre l'évaluation au niveau du modèle, pas le scoring de trajectoire au niveau des agents.
+**openai/evals (19 828 étoiles GitHub, quasi-MIT)** est le plus grand registre de benchmarks LLM open source. Il couvre l'évaluation au niveau du modèle, pas le scoring de trajectoire au niveau des agents.
 
 **LLM-as-judge** (popularisé par MT-Bench 2023) introduit jusqu'à 20 % de biais de positivité lorsque le modèle juge et le modèle sujet partagent les mêmes poids de base. Utilisez une famille de modèles différente comme juge pour des résultats d'évaluation crédibles.
 
@@ -62,21 +62,21 @@ L'évaluation de sécurité mérite sa propre suite de tests. Vérifiez que l'ag
 
 ## Suites de benchmarks pour les agents IA
 
-### openai/evals : baseline au niveau modèle (18 604 étoiles)
+### openai/evals : baseline au niveau modèle (19 828 étoiles)
 
-openai/evals (18 604 étoiles GitHub, quasi-MIT) est le plus grand registre de benchmarks open source pour l'évaluation LLM. Utile comme baseline de qualité du modèle ; ne teste pas l'utilisation d'outils multi-étapes ou l'achèvement agentique des tâches.
+openai/evals (19 828 étoiles GitHub, quasi-MIT) est le plus grand registre de benchmarks open source pour l'évaluation LLM. Utile comme baseline de qualité du modèle ; ne teste pas l'utilisation d'outils multi-étapes ou l'achèvement agentique des tâches.
 
-### trycua/cua : benchmarks d'agents d'utilisation informatique (17 633 étoiles)
+### trycua/cua : benchmarks d'agents d'utilisation informatique (33 998 étoiles)
 
-trycua/cua (17 633 étoiles GitHub, MIT) fournit des environnements sandbox pour évaluer les agents d'utilisation informatique qui contrôlent des bureaux macOS, Linux et Windows. Les benchmarks CUA sont parmi les plus exigeants dans le paysage d'évaluation open source.
+trycua/cua (33 998 étoiles GitHub, MIT) fournit des environnements sandbox pour évaluer les agents d'utilisation informatique qui contrôlent des bureaux macOS, Linux et Windows. Les benchmarks CUA sont parmi les plus exigeants dans le paysage d'évaluation open source.
 
-### microsoft/promptflow : nœuds d'évaluation qualité d'app LLM (11 142 étoiles)
+### microsoft/promptflow : nœuds d'évaluation qualité d'app LLM (11 280 étoiles)
 
-microsoft/promptflow (11 142 étoiles GitHub, MIT) inclut des nœuds d'évaluation intégrés pour évaluer les sorties d'applications LLM : fondement, pertinence et fluidité.
+microsoft/promptflow (11 280 étoiles GitHub, MIT) inclut des nœuds d'évaluation intégrés pour évaluer les sorties d'applications LLM : fondement, pertinence et fluidité.
 
-### IBM/AssetOpsBench : 460+ évaluations MCP de scénarios industriels (1 704 étoiles)
+### IBM/AssetOpsBench : 460+ évaluations MCP de scénarios industriels (2 558 étoiles)
 
-IBM/AssetOpsBench (1 704 étoiles GitHub, Apache-2.0) fournit plus de 460 cas d'évaluation de scénarios industriels pour les agents opérant sur le Model Context Protocol.
+IBM/AssetOpsBench (2 558 étoiles GitHub, Apache-2.0) fournit plus de 460 cas d'évaluation de scénarios industriels pour les agents opérant sur le Model Context Protocol.
 
 ## Méthodes d'évaluation
 
@@ -118,11 +118,11 @@ Intégrez l'évaluation des agents dans le pipeline CI pour bloquer les déploie
 |---|---|---|---|---|
 | **Portée d'évaluation** | LLM à tour unique | Bureau d'utilisation informatique | Qualité d'app LLM | Agents MCP multi-rôles |
 | **Méthode de notation** | Correspondance exacte, LLM-juge | Exécution d'environnement | Nœuds LLM-juge | Programmatique + LLM-juge |
-| **Support trajectoire d'agent** | Non | Oui (sessions bureau complètes) | Partiel (niveau flow) | Oui (workflows 4 rôles) |
+| **Support trajectoire d'agent** | Non | Oui (sessions bureau complètes) | Partiel (niveau flow) | Oui (workflows à 5 agents) |
 | **Tests sécurité/safety** | Non | Non | Non | Partiel |
 | **Intégration CI** | Via CLI | Via SDK | Natif dans PromptFlow | Manuel |
 | **Licence** | Quasi-MIT | MIT | MIT | Apache-2.0 |
-| **Étoiles GitHub** | 18 604 | 17 633 | 11 142 | 1 704 |
+| **Étoiles GitHub** | 19 828 | 33 998 | 11 280 | 2 558 |
 
 <!-- SCHEMA: FAQPage -->
 ## Questions fréquemment posées
@@ -133,7 +133,7 @@ L'évaluation des agents IA mesure si les agents accomplissent correctement des 
 
 ### Quels benchmarks sont utilisés pour évaluer les agents IA ?
 
-Les frameworks courants incluent openai/evals (18 604 étoiles GitHub, niveau modèle), trycua/cua (17 633 étoiles GitHub, MIT, tâches de bureau d'utilisation informatique), microsoft/promptflow eval nodes (11 142 étoiles GitHub, MIT, qualité d'app LLM) et IBM/AssetOpsBench (1 704 étoiles GitHub, Apache-2.0, 460+ scénarios MCP industriels).
+Les frameworks courants incluent openai/evals (19 828 étoiles GitHub, niveau modèle), trycua/cua (33 998 étoiles GitHub, MIT, tâches de bureau d'utilisation informatique), microsoft/promptflow eval nodes (11 280 étoiles GitHub, MIT, qualité d'app LLM) et IBM/AssetOpsBench (2 558 étoiles GitHub, Apache-2.0, 460+ scénarios MCP industriels).
 
 ### Qu'est-ce que l'évaluation LLM-as-judge et quels sont ses risques ?
 
@@ -153,10 +153,10 @@ Enregistrez un dataset d'évaluation doré avec des entrées de tâches, des sé
 
 ### Comment OpenLegion supporte-t-il l'évaluation des agents ?
 
-OpenLegion enregistre chaque appel d'outil comme un reçu, et ces traces structurées peuvent être rejouées sur un harnais d'évaluation. Le coffre-fort de credentials garantit que les exécutions d'évaluation utilisent des credentials isolés. Des agents d'évaluation planifiés peuvent exécuter des suites de régression selon un calendrier.
+L'OpenLegion Platform fournit à un harnais d'évaluation la matière première plutôt qu'un évaluateur. Chaque action enregistre l'outil demandé, son entrée, la décision de politique et le résultat, et des webhooks signés comme `run.completed` indiquent à votre serveur la fin d'une exécution. Le mode test est séparé du mode live, si bien que les exécutions d'évaluation peuvent utiliser un espace de travail et une clé de test plutôt que ceux d'un client. Un budget en crédits par exécution arrête une exécution qui dépense trop avec `run_budget_exhausted`, ce qui transforme une limite de coût par tâche en test que l'on peut faire échouer.
 
 ## Évaluez vos agents sur une plateforme sécurisée
 
 Les agents fiables nécessitent une infrastructure d'évaluation qui teste la trajectoire d'exécution complète. Le problème d'erreur cumulative est réel : un taux de fiabilité par étape de 90 % signifie qu'un agent à cinq étapes échoue sur 41 % des exécutions.
 
-[Commencez à construire des agents évalués sur OpenLegion](https://openlegion.ai)
+[Lisez le guide de démarrage de l'OpenLegion Platform →](https://platform.openlegion.ai/docs/quickstart)

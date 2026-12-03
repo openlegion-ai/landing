@@ -3,7 +3,7 @@ title: "AI智能代理評估：基準測試、指標與測試"
 description: "AI智能代理評估衡量代理是否可靠地完成任務、安全使用工具並維持在成本預算內，涵蓋基準測試、LLM-as-judge和追蹤分析。"
 slug: /learn/ai-agent-evaluation
 primary_keyword: "ai agent evaluation"
-last_updated: "2026-06-04"
+last_updated: "2026-12"
 date_published: "2026-06"
 page_type: learn
 schema_types:
@@ -44,7 +44,7 @@ MMLU測試事實記憶。HumanEval測試孤立的函數級程式碼生成。兩�
 
 **OWASP LLM08:2025（過度代理）**將代理行為測試不足識別為代理系統中意外副作用的根本原因。
 
-**openai/evals（GitHub 18,604顆星，MIT相容）**是最大的開源LLM評估登錄表。它涵蓋模型級評估，不涵蓋代理級軌跡評分。
+**openai/evals（GitHub 19,828顆星，MIT相容）**是最大的開源LLM評估登錄表。它涵蓋模型級評估，不涵蓋代理級軌跡評分。
 
 **LLM-as-judge**（由MT-Bench 2023推廣）當評判模型和受測模型共享相同基礎權重時，會引入高達20%的正向偏差。使用不同模型系列作為評判以獲得可信的評估結果。
 
@@ -62,21 +62,21 @@ MMLU測試事實記憶。HumanEval測試孤立的函數級程式碼生成。兩�
 
 ## AI智能代理基準測試套件
 
-### openai/evals：模型級基線（18,604顆星）
+### openai/evals：模型級基線（19,828顆星）
 
-openai/evals（GitHub 18,604顆星，MIT相容）是LLM評估的最大開放基準登錄表。可用作模型品質基線，但不測試多步驟工具使用或代理任務完成。
+openai/evals（GitHub 19,828顆星，MIT相容）是LLM評估的最大開放基準登錄表。可用作模型品質基線，但不測試多步驟工具使用或代理任務完成。
 
-### trycua/cua：電腦使用代理基準（17,633顆星）
+### trycua/cua：電腦使用代理基準（33,998顆星）
 
-trycua/cua（GitHub 17,633顆星，MIT）為評估控制macOS、Linux和Windows桌面的電腦使用代理提供沙箱環境。CUA基準是開源評估領域最具挑戰性的基準之一。
+trycua/cua（GitHub 33,998顆星，MIT）為評估控制macOS、Linux和Windows桌面的電腦使用代理提供沙箱環境。CUA基準是開源評估領域最具挑戰性的基準之一。
 
-### microsoft/promptflow：LLM應用品質評估節點（11,142顆星）
+### microsoft/promptflow：LLM應用品質評估節點（11,280顆星）
 
-microsoft/promptflow（GitHub 11,142顆星，MIT）包含用於評分LLM應用輸出的內建評估節點：基礎性、相關性和流暢性。
+microsoft/promptflow（GitHub 11,280顆星，MIT）包含用於評分LLM應用輸出的內建評估節點：基礎性、相關性和流暢性。
 
-### IBM/AssetOpsBench：460+行業場景MCP評估（1,704顆星）
+### IBM/AssetOpsBench：460+行業場景MCP評估（2,558顆星）
 
-IBM/AssetOpsBench（GitHub 1,704顆星，Apache-2.0）為在Model Context Protocol上執行的代理提供460多個行業場景評估案例。
+IBM/AssetOpsBench（GitHub 2,558顆星，Apache-2.0）為在Model Context Protocol上執行的代理提供460多個行業場景評估案例。
 
 ## 評估方法
 
@@ -118,11 +118,11 @@ LLM-as-judge使用語言模型根據評分標準對代理輸出進行評分。�
 |---|---|---|---|---|
 | **評估範圍** | 單輪LLM | 電腦使用桌面 | LLM應用品質 | 多角色MCP代理 |
 | **評分方法** | 精確匹配、LLM評判 | 環境執行 | LLM評判節點 | 程式化+LLM評判 |
-| **代理軌跡支援** | 否 | 是（完整桌面工作階段） | 部分（流程級別） | 是（4角色工作流程） |
+| **代理軌跡支援** | 否 | 是（完整桌面工作階段） | 部分（流程級別） | 是（5代理工作流程） |
 | **安全測試** | 否 | 否 | 否 | 部分 |
 | **CI整合** | 透過CLI | 透過SDK | PromptFlow原生 | 手動 |
 | **授權** | MIT相容 | MIT | MIT | Apache-2.0 |
-| **GitHub星數** | 18,604 | 17,633 | 11,142 | 1,704 |
+| **GitHub星數** | 19,828 | 33,998 | 11,280 | 2,558 |
 
 <!-- SCHEMA: FAQPage -->
 ## 常見問題
@@ -133,7 +133,7 @@ AI智能代理評估衡量代理是否正確完成多步驟任務、使用正確
 
 ### 用什麼基準測試來評估AI智能代理？
 
-常見框架包括openai/evals（GitHub 18,604顆星，模型級別）、trycua/cua（GitHub 17,633顆星，MIT，電腦使用桌面任務）、microsoft/promptflow評估節點（GitHub 11,142顆星，MIT，LLM應用品質）和IBM/AssetOpsBench（GitHub 1,704顆星，Apache-2.0，460+行業MCP場景）。
+常見框架包括openai/evals（GitHub 19,828顆星，模型級別）、trycua/cua（GitHub 33,998顆星，MIT，電腦使用桌面任務）、microsoft/promptflow評估節點（GitHub 11,280顆星，MIT，LLM應用品質）和IBM/AssetOpsBench（GitHub 2,558顆星，Apache-2.0，460+行業MCP場景）。
 
 ### 什麼是LLM-as-judge評估，有什麼風險？
 
@@ -153,10 +153,10 @@ Pass@k測量k次獨立代理執行中至少一次正確完成任務的機率。�
 
 ### OpenLegion如何支援代理評估？
 
-OpenLegion將每次工具呼叫都記錄成收據,而這些結構化追蹤可對評估框架重放。憑證保險庫確保評估執行使用隔離的憑證。排程驅動的評估代理可以按排程執行回歸套件。
+OpenLegion Platform提供給評估框架的是原始素材，而不是評分器。每個動作都會記錄所請求的工具、工具輸入、政策決定與結果，`run.completed`等簽章webhook會在執行結束時通知您的伺服器。測試模式與正式模式彼此分開，因此評估執行可以使用測試工作區與測試金鑰，不必動用客戶的。每次執行的點數預算會以`run_budget_exhausted`停止超支的執行，讓每項任務的成本上限成為一項可能不通過的測試。
 
 ## 在安全的平台上評估您的代理
 
 可靠的代理需要測試完整執行軌跡的評估基礎設施。累積錯誤問題是真實存在的：步驟可靠性率90%意味著五步代理在41%的執行中失敗。
 
-[開始在OpenLegion上建構經過評估的代理](https://openlegion.ai)
+[閱讀OpenLegion Platform快速入門指南 →](https://platform.openlegion.ai/docs/quickstart)

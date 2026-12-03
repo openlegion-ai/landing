@@ -3,7 +3,7 @@ title: "การประเมิน AI Agent: เกณฑ์มาตรฐ�
 description: "การประเมิน AI Agent วัดว่า agent ทำงานเสร็จสิ้นได้อย่างน่าเชื่อถือ ใช้เครื่องมืออย่างปลอดภัย และอยู่ภายในงบประมาณค่าใช้จ่ายหรือไม่ ด้วยเกณฑ์มาตรฐาน LLM-as-judge และการวิเคราะห์ trace"
 slug: /learn/ai-agent-evaluation
 primary_keyword: "ai agent evaluation"
-last_updated: "2026-06-04"
+last_updated: "2026-12"
 date_published: "2026-06"
 page_type: learn
 schema_types:
@@ -44,7 +44,7 @@ MMLU ทดสอบการจดจำข้อเท็จจริง Human
 
 **OWASP LLM08:2025 (Excessive Agency)** ระบุการทดสอบพฤติกรรม agent ที่ไม่เพียงพอเป็นสาเหตุหลักของผลข้างเคียงที่ไม่ตั้งใจในระบบ agentic
 
-**openai/evals (18,604 GitHub stars, MIT-adjacent)** คือ registry เกณฑ์มาตรฐาน LLM แบบ open-source ที่ใหญ่ที่สุด ครอบคลุมการประเมินระดับโมเดล ไม่ใช่การให้คะแนน trajectory ระดับ agent
+**openai/evals (19,828 GitHub stars, MIT-adjacent)** คือ registry เกณฑ์มาตรฐาน LLM แบบ open-source ที่ใหญ่ที่สุด ครอบคลุมการประเมินระดับโมเดล ไม่ใช่การให้คะแนน trajectory ระดับ agent
 
 **LLM-as-judge** (เป็นที่นิยมโดย MT-Bench 2023) นำเสนอ positivity bias สูงถึง 20% เมื่อโมเดล judge และโมเดลที่ถูกทดสอบมี base weight เดียวกัน ใช้ตระกูลโมเดลที่แตกต่างกันเป็น judge เพื่อผลการประเมินที่น่าเชื่อถือ
 
@@ -62,21 +62,21 @@ Agent ที่ทำงานได้ถูกต้องแต่ต้อ�
 
 ## ชุดเกณฑ์มาตรฐานสำหรับ AI Agent
 
-### openai/evals: baseline ระดับโมเดล (18,604 stars)
+### openai/evals: baseline ระดับโมเดล (19,828 stars)
 
-openai/evals (18,604 GitHub stars, MIT-adjacent) คือ registry เกณฑ์มาตรฐานเปิดที่ใหญ่ที่สุดสำหรับการประเมิน LLM มีประโยชน์เป็น baseline คุณภาพโมเดล แต่ไม่ทดสอบการใช้เครื่องมือหลายขั้นตอนหรือการทำงาน agentic สำเร็จ
+openai/evals (19,828 GitHub stars, MIT-adjacent) คือ registry เกณฑ์มาตรฐานเปิดที่ใหญ่ที่สุดสำหรับการประเมิน LLM มีประโยชน์เป็น baseline คุณภาพโมเดล แต่ไม่ทดสอบการใช้เครื่องมือหลายขั้นตอนหรือการทำงาน agentic สำเร็จ
 
-### trycua/cua: เกณฑ์มาตรฐาน computer-use agent (17,633 stars)
+### trycua/cua: เกณฑ์มาตรฐาน computer-use agent (33,998 stars)
 
-trycua/cua (17,633 GitHub stars, MIT) ให้สภาพแวดล้อม sandbox สำหรับประเมิน agent การใช้คอมพิวเตอร์ที่ควบคุม desktop macOS, Linux และ Windows
+trycua/cua (33,998 GitHub stars, MIT) ให้สภาพแวดล้อม sandbox สำหรับประเมิน agent การใช้คอมพิวเตอร์ที่ควบคุม desktop macOS, Linux และ Windows
 
-### microsoft/promptflow: โหนดประเมินคุณภาพ LLM app (11,142 stars)
+### microsoft/promptflow: โหนดประเมินคุณภาพ LLM app (11,280 stars)
 
-microsoft/promptflow (11,142 GitHub stars, MIT) รวมโหนดประเมินในตัวสำหรับให้คะแนน output ของ LLM application: groundedness, relevance และ fluency
+microsoft/promptflow (11,280 GitHub stars, MIT) รวมโหนดประเมินในตัวสำหรับให้คะแนน output ของ LLM application: groundedness, relevance และ fluency
 
-### IBM/AssetOpsBench: การประเมิน MCP สถานการณ์อุตสาหกรรม 460+ รายการ (1,704 stars)
+### IBM/AssetOpsBench: การประเมิน MCP สถานการณ์อุตสาหกรรม 460+ รายการ (2,558 stars)
 
-IBM/AssetOpsBench (1,704 GitHub stars, Apache-2.0) ให้กรณีการประเมินสถานการณ์อุตสาหกรรมมากกว่า 460 รายการสำหรับ agent ที่ทำงานบน Model Context Protocol
+IBM/AssetOpsBench (2,558 GitHub stars, Apache-2.0) ให้กรณีการประเมินสถานการณ์อุตสาหกรรมมากกว่า 460 รายการสำหรับ agent ที่ทำงานบน Model Context Protocol
 
 ## วิธีการประเมิน
 
@@ -118,11 +118,11 @@ LLM-as-judge ใช้ language model ให้คะแนน output ของ 
 |---|---|---|---|---|
 | **ขอบเขตการประเมิน** | LLM single-turn | Desktop computer-use | คุณภาพ LLM app | Multi-role MCP agent |
 | **วิธีให้คะแนน** | Exact match, LLM-judge | Environment execution | LLM-judge nodes | Programmatic + LLM-judge |
-| **รองรับ agent trajectory** | ไม่ | ใช่ (full desktop session) | บางส่วน (flow-level) | ใช่ (4-role workflow) |
+| **รองรับ agent trajectory** | ไม่ | ใช่ (full desktop session) | บางส่วน (flow-level) | ใช่ (workflow แบบ 5 agent) |
 | **การทดสอบความปลอดภัย** | ไม่ | ไม่ | ไม่ | บางส่วน |
 | **การรวม CI** | ผ่าน CLI | ผ่าน SDK | Native ใน PromptFlow | Manual |
 | **ใบอนุญาต** | MIT-adjacent | MIT | MIT | Apache-2.0 |
-| **GitHub stars** | 18,604 | 17,633 | 11,142 | 1,704 |
+| **GitHub stars** | 19,828 | 33,998 | 11,280 | 2,558 |
 
 <!-- SCHEMA: FAQPage -->
 ## คำถามที่พบบ่อย
@@ -133,7 +133,7 @@ LLM-as-judge ใช้ language model ให้คะแนน output ของ 
 
 ### ใช้เกณฑ์มาตรฐานใดในการประเมิน AI Agent?
 
-framework ทั่วไป ได้แก่ openai/evals (18,604 GitHub stars, ระดับโมเดล), trycua/cua (17,633 GitHub stars, MIT, งาน desktop computer-use), โหนดประเมิน microsoft/promptflow (11,142 GitHub stars, MIT, คุณภาพ LLM app) และ IBM/AssetOpsBench (1,704 GitHub stars, Apache-2.0, สถานการณ์ MCP อุตสาหกรรม 460+)
+framework ทั่วไป ได้แก่ openai/evals (19,828 GitHub stars, ระดับโมเดล), trycua/cua (33,998 GitHub stars, MIT, งาน desktop computer-use), โหนดประเมิน microsoft/promptflow (11,280 GitHub stars, MIT, คุณภาพ LLM app) และ IBM/AssetOpsBench (2,558 GitHub stars, Apache-2.0, สถานการณ์ MCP อุตสาหกรรม 460+)
 
 ### การประเมิน LLM-as-judge คืออะไรและมีความเสี่ยงใดบ้าง?
 
@@ -153,10 +153,10 @@ Pass@k วัดความน่าจะเป็นที่อย่าง�
 
 ### OpenLegion รองรับการประเมิน agent อย่างไร?
 
-OpenLegion บันทึกทุกการเรียกเครื่องมือเป็นใบเสร็จ และ trace ที่มีโครงสร้างเหล่านั้นสามารถเล่นซ้ำกับ eval harness ได้ credential vault รับรองว่า eval run ใช้ credential ที่แยกกัน agent ประเมินที่ตั้งเวลาไว้สามารถรัน regression suite ตามกำหนดการได้
+OpenLegion Platform ให้วัตถุดิบแก่ eval harness ไม่ใช่ตัวให้คะแนน ทุกการดำเนินการจะบันทึกเครื่องมือที่ถูกร้องขอ, input ของเครื่องมือ, การตัดสินตาม policy และผลลัพธ์ ส่วน webhook ที่ลงนามแล้วอย่าง `run.completed` จะแจ้งเซิร์ฟเวอร์ของคุณเมื่อการรันจบลง โหมดทดสอบแยกจากโหมด live ดังนั้น eval run จึงใช้เวิร์กสเปซทดสอบและคีย์ทดสอบแทนของลูกค้าได้ งบประมาณเครดิตต่อการรันจะหยุดการรันที่ใช้จ่ายเกินด้วย `run_budget_exhausted` ซึ่งเปลี่ยนเพดานต้นทุนต่องานให้เป็นการทดสอบที่ตกได้จริง
 
 ## ประเมิน agent ของคุณบนแพลตฟอร์มที่ปลอดภัย
 
 agent ที่น่าเชื่อถือต้องการโครงสร้างพื้นฐานการประเมินที่ทดสอบ trajectory การทำงานทั้งหมด ปัญหาข้อผิดพลาดสะสมเป็นเรื่องจริง: อัตราความน่าเชื่อถือต่อขั้นตอน 90% หมายความว่า agent ห้าขั้นตอนล้มเหลวใน 41% ของการรัน
 
-[เริ่มสร้าง agent ที่ผ่านการประเมินบน OpenLegion](https://openlegion.ai)
+[อ่านคู่มือเริ่มต้นใช้งาน OpenLegion Platform →](https://platform.openlegion.ai/docs/quickstart)
