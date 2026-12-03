@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("a translated comparison links its earlier product details to today's controls", async ({ page }) => {
-  await page.goto("/fr/comparison/pydantic-ai");
+  await page.goto("/fr/comparison/crewai");
   const context = page.getByRole("note");
   await expect(context).toContainText("description antérieure");
   for (const path of ["platform", "security", "pricing"]) {
@@ -14,7 +14,7 @@ test("a translated comparison links its earlier product details to today's contr
 
 test("a keyboard can scroll a wide comparison table on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
-  await page.goto("/fr/comparison/pydantic-ai");
+  await page.goto("/fr/comparison/crewai");
   const table = page.locator(".table-scroll").first();
   await table.focus();
   await expect(table).toBeFocused();
