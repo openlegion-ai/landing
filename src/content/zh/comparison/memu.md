@@ -17,7 +17,7 @@ related:
  - /comparison/nanobot
  - /comparison/openclaw
  - /comparison/crewai
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
 ---
 
 # OpenLegion vs MemU：完整智能体框架对阵专门的记忆层
@@ -198,6 +198,6 @@ OpenLegion 使用按智能体的记忆与向量搜索——简单、托管、按
 | OpenLegion vs nanobot | /comparison/nanobot |
 | OpenLegion vs OpenClaw | /comparison/openclaw |
 | OpenLegion vs CrewAI | /comparison/crewai |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | AI 智能体框架对比 2026 | /learn/ai-agent-frameworks |
 | AI 智能体安全分析 | /learn/ai-agent-security |

@@ -10,7 +10,7 @@ last_updated: 2026-03
 schema_types:
  - FAQPage
 related:
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/crewai
  - /comparison/google-adk
  - /comparison/autogen
@@ -147,7 +147,7 @@ SDK مجاني (MIT). تتبع تكاليف API تسعير OpenAI القياسي
 | تنسيق وكلاء الذكاء الاصطناعي | /learn/ai-agent-orchestration |
 | مقارنة أطر وكلاء الذكاء الاصطناعي | /learn/ai-agent-frameworks |
 | أمان وكلاء الذكاء الاصطناعي | /learn/ai-agent-security |
-| OpenLegion مقابل LangGraph | /comparison/langgraph |
+| OpenLegion مقابل LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion مقابل CrewAI | /comparison/crewai |
 | التوثيق | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

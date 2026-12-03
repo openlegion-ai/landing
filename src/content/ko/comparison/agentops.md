@@ -14,7 +14,7 @@ schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-observability
@@ -89,7 +89,7 @@ OpenLegion은 각 작업을 필요할 때 시작해 곧 종료되는 샌드박�
 
 ## 관련 페이지
 
-- [OpenLegion vs LangGraph — 그래프 기반 워크플로와 자격증명 격리 비교](/comparison/langgraph)
+- [OpenLegion vs LangGraph — 그래프 기반 워크플로와 자격증명 격리 비교](/comparison/langgraph-vs-openlegion)
 - [OpenLegion vs CrewAI — 역할 기반 멀티 에이전트 오케스트레이션 및 보안](/comparison/crewai)
 - [OpenLegion vs AutoGen — 멀티 에이전트 대화 프레임워크 및 격리 모델](/comparison/autogen)
 - [AI 에이전트 관찰가능성: 모니터링, 추적, 감사 로깅 비교](/learn/ai-agent-observability)

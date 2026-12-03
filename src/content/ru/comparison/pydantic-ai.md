@@ -14,7 +14,7 @@ last_updated: "2026-05-28"
 schema_types:
   - FAQPage
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-security
@@ -124,7 +124,7 @@ OpenLegion предоставляет уровень выполнения, ко�
 
 ## Связанные страницы
 
-- [OpenLegion vs LangGraph — сравнение рабочих процессов на основе графов и изоляции учётных данных](/comparison/langgraph)
+- [OpenLegion vs LangGraph — сравнение рабочих процессов на основе графов и изоляции учётных данных](/comparison/langgraph-vs-openlegion)
 - [OpenLegion vs CrewAI — оркестрация мульти-агентов на основе ролей и безопасность](/comparison/crewai)
 - [OpenLegion vs AutoGen — фреймворки разговора мульти-агентов и модели изоляции](/comparison/autogen)
 - [Безопасность AI-агентов: изоляция учётных данных, разделение процессов и защита от инъекций](/learn/ai-agent-security)

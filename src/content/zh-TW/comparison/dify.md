@@ -10,7 +10,7 @@ last_updated: 2026-03
 schema_types:
  - FAQPage
 related:
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/crewai
  - /comparison/manus-ai
  - /comparison/google-adk
@@ -148,7 +148,7 @@ Dify 視覺化工作流程需重構為目標與任務。LLM 設定改為選擇�
 | AI 代理編排 | /learn/ai-agent-orchestration |
 | AI 代理框架比較 | /learn/ai-agent-frameworks |
 | AI 代理安全 | /learn/ai-agent-security |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | 文件 | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

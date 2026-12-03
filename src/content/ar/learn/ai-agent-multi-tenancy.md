@@ -8,9 +8,8 @@ schema_types: ["FAQPage"]
 related:
   - /learn/ai-agent-security
   - /learn/credential-management-ai-agents
-  - /learn/ai-agent-governance
-  - /learn/ai-agent-sandboxing
   - /learn/ai-agent-audit-log
+  - /learn/ai-agent-sandboxing
   - /learn/ai-agent-platform
 ---
 
@@ -104,7 +103,7 @@ related:
 
 يتطلب امتثال CC6.1 ثلاثة ضوابط محددة: نطاق خزينة بيانات الاعتماد لكل مستأجر، ومساحة اسم الذاكرة لكل مستأجر، وقسم سجل التدقيق لكل مستأجر.
 
-يصنف مدققو SOC 2 مفاتيح API المشتركة المستخدمة عبر المستأجرين كإشكاليات CC6.1. للتعيين الكامل للضوابط انظر [حوكمة عملاء الذكاء الاصطناعي وأطر امتثال SOC 2](/learn/ai-agent-governance).
+يصنف مدققو SOC 2 مفاتيح API المشتركة المستخدمة عبر المستأجرين كإشكاليات CC6.1. للتعيين الكامل للضوابط انظر [حوكمة عملاء الذكاء الاصطناعي وأطر امتثال SOC 2](/learn/ai-agent-audit-log).
 
 ### CC6.6: تقييد الوصول المميز للعملاء ذوي الصلاحيات المرتفعة
 

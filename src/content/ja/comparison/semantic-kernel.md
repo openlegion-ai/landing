@@ -10,7 +10,7 @@ schema_types:
  - FAQPage
 related:
  - /comparison/autogen
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/aws-strands
  - /comparison/openai-agents-sdk
 ---
@@ -153,6 +153,6 @@ SKプラグインはOpenLegionのツールパーミッションと動作する�
 | AIエージェントフレームワーク比較 | /learn/ai-agent-frameworks |
 | AIエージェントセキュリティ | /learn/ai-agent-security |
 | OpenLegion vs AutoGen | /comparison/autogen |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | ドキュメント | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

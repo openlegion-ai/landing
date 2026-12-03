@@ -18,7 +18,7 @@ related:
   - /learn/ai-agent-frameworks
   - /learn/ai-agent-platform
   - /learn/ai-agent-orchestration
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/autogen
 ---
 
@@ -127,7 +127,7 @@ model_preset: smartest
 
 Todos los controles de seguridad de OpenLegion se aplican automáticamente a las llamadas de Opus 4.8: credenciales guardadas en bóveda e inyectadas fuera del modelo (ninguna clave llega nunca al agente), un presupuesto de créditos por agente (un bucle incontrolado de Opus 4.8 se detiene cuando se detiene su presupuesto), ejecuciones de tarea en sandbox y registro de auditoría completo.
 
-Para comparaciones de múltiples agentes, vea [OpenLegion vs LangGraph al desplegar Opus 4.8 en arquitectura de flota basada en grafos vs plana](/comparison/langgraph) y [OpenLegion vs AutoGen con Opus 4.8 en sistemas multi-agente de proceso compartido vs contenedor aislado](/comparison/autogen).
+Para comparaciones de múltiples agentes, vea [OpenLegion vs LangGraph al desplegar Opus 4.8 en arquitectura de flota basada en grafos vs plana](/comparison/langgraph-vs-openlegion) y [OpenLegion vs AutoGen con Opus 4.8 en sistemas multi-agente de proceso compartido vs contenedor aislado](/comparison/autogen).
 
 ## Comenzar con Claude Opus 4.8 en OpenLegion
 

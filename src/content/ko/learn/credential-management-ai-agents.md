@@ -8,7 +8,7 @@ schema_types:
   - FAQPage
 related:
   - /learn/ai-agent-security
-  - /learn/model-context-protocol
+  - /learn/ai-agent-tool-use
   - /learn/ai-agent-orchestration
   - /learn/multi-agent-systems
   - /learn/ai-agent-platform
@@ -137,7 +137,7 @@ OWASP LLM06(민감한 정보 공개)은 과도하게 프로비저닝된 에이�
 
 Model Context Protocol 도구 서버는 종종 자체 자격증명(프록시하는 서비스의 API 키)을 필요로 합니다. 에코시스템에 700개 이상의 MCP 서버(2026년 6월)가 있어, MCP 계층의 자격증명 관리 문제는 더 이상 이론적이지 않습니다. 각 서버는 잠재적인 `.env` 확산 벡터입니다. OpenLegion은 출시 시점에 MCP 서버를 연결하지 않으며, 보유하는 모든 도구 자격증명은 같은 Vault에 저장되고 같은 패턴으로 주입됩니다. 도구는 에이전트로부터 원시 자격증명이 아닌 정책 엔진으로부터 인증된 요청을 받습니다.
 
-이는 악의적인 MCP 서버가 자격증명 수집 벡터로 사용되는 것을 방지합니다. 침해된 MCP 서버는 원시 키가 아닌 수신 요청의 핸들 참조만 찾습니다. 완전한 [Model Context Protocol 보안](/learn/model-context-protocol) 강화 모델에 대해서는 전용 가이드를 참조하십시오.
+이는 악의적인 MCP 서버가 자격증명 수집 벡터로 사용되는 것을 방지합니다. 침해된 MCP 서버는 원시 키가 아닌 수신 요청의 핸들 참조만 찾습니다. 완전한 [Model Context Protocol 보안](/learn/ai-agent-tool-use) 강화 모델에 대해서는 전용 가이드를 참조하십시오.
 
 ### 에이전트 은퇴 시 자격증명 취소
 

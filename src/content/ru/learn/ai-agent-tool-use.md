@@ -8,7 +8,6 @@ schema_types:
   - FAQPage
 related:
   - /learn/agentic-workflows
-  - /learn/model-context-protocol
   - /learn/ai-agent-security
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-evaluation

@@ -8,7 +8,6 @@ schema_types:
   - FAQPage
 related:
   - /learn/agentic-workflows
-  - /learn/model-context-protocol
   - /learn/ai-agent-security
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-evaluation
@@ -175,7 +174,7 @@ OpenLegion的工具登錄表實作了這種抽象。定義一次`search_web`。�
 | **內建工具** | 檔案、HTTP、沙箱程式碼、日曆、雲端硬碟 | 透過LangChain社群工具 | web_search、file_search、computer_use | 未內建 | 未內建 |
 | **MCP整合** | 推出時未連接 | 透過LangChain MCP介面卡 | 實驗性 | 非原生 | 非原生 |
 
-有關MCP規範、伺服器架構和每伺服器權限要求，請參閱[模型上下文協議指南](/learn/model-context-protocol)。
+有關MCP規範、伺服器架構和每伺服器權限要求，請參閱模型上下文協議指南。
 
 ## 內建工具 vs MCP工具 vs 自訂工具
 

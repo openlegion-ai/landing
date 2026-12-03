@@ -19,7 +19,7 @@ related:
  - /comparison/zeroclaw
  - /comparison/nanoclaw
  - /comparison/openfang
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
 ---
 
 # OpenLegion مقابل OpenClaw: إطار يضع الأمان أولاً مقابل العملاق ذو 248 ألف نجمة
@@ -218,5 +218,5 @@ OpenClaw هو نظام تشغيل وكلاء ذكاء اصطناعي شخصي ب
 | OpenLegion مقابل NanoClaw | /comparison/nanoclaw |
 | OpenLegion مقابل nanobot | /comparison/nanobot |
 | OpenLegion مقابل OpenFang | /comparison/openfang |
-| OpenLegion مقابل LangGraph | /comparison/langgraph |
+| OpenLegion مقابل LangGraph | /comparison/langgraph-vs-openlegion |
 | مقارنة أطر وكلاء الذكاء الاصطناعي 2026 | /learn/ai-agent-frameworks |

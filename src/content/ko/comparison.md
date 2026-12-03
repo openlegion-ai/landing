@@ -36,7 +36,7 @@ OpenLegion은 임시 샌드박스에서 코드를 실행합니다. 인증 정보
 | [**Google ADK**](/comparison/google-adk) | 17,600 | Apache 2.0 | Vertex AI 샌드박스 / Docker | Secret Manager 권장 | Vertex AI 사용량 기반 | 0 직접 | 활성 |
 | [**AWS Strands**](/comparison/aws-strands) | 5,100 | Apache 2.0 | 인프라 의존 | boto3 자격 증명 체인 | 내장 없음 | 0 | 활성 |
 | [**Manus AI**](/comparison/manus-ai) | N/A (클로즈드) | 독점 | Firecracker microVM | 암호화된 세션 리플레이 | 크레딧 기반, 예측 불가 | SilentBridge (프롬프트 인젝션) | 활성 (Meta 소유) |
-| [**LangGraph**](/comparison/langgraph) | 25,200 | MIT | Pyodide 샌드박스 (2025) | 내장 볼트 없음 | LangSmith $39/시트/월 | CVE 4건 (CVSS 최대 9.3) | 활성 |
+| [**LangGraph**](/comparison/langgraph-vs-openlegion) | 25,200 | MIT | Pyodide 샌드박스 (2025) | 내장 볼트 없음 | LangSmith $39/시트/월 | CVE 4건 (CVSS 최대 9.3) | 활성 |
 | [**CrewAI**](/comparison/crewai) | 44,600 | MIT | Docker (CodeInterpreter만) | 내장 없음; 텔레메트리 우려 | Pro $25/월 | Uncrew (CVSS 9.2) | 활성 |
 | [**AutoGen**](/comparison/autogen) | 54,700 | MIT | Docker 기본 | 내장 없음 | 무료 (오픈소스) | 연구에서 97% 공격 성공률 | 유지보수 모드 |
 | [**Semantic Kernel**](/comparison/semantic-kernel) | 27,300 | MIT | 내장 없음 | DefaultAzureCredential | 무료 (오픈소스) | 치명적 RCE (CVSS 9.9) | 업데이트 빈도 감소 |
@@ -58,7 +58,7 @@ OpenLegion은 임시 샌드박스에서 코드를 실행합니다. 인증 정보
 
 ### 개발자 우선 프레임워크
 
-코드를 요구하며 세밀한 제어를 제공합니다: [Google ADK](/comparison/google-adk), [AWS Strands](/comparison/aws-strands), [LangGraph](/comparison/langgraph), [CrewAI](/comparison/crewai), [AutoGen](/comparison/autogen), [Semantic Kernel](/comparison/semantic-kernel), [OpenAI Agents SDK](/comparison/openai-agents-sdk), OpenLegion.
+코드를 요구하며 세밀한 제어를 제공합니다: [Google ADK](/comparison/google-adk), [AWS Strands](/comparison/aws-strands), [LangGraph](/comparison/langgraph-vs-openlegion), [CrewAI](/comparison/crewai), [AutoGen](/comparison/autogen), [Semantic Kernel](/comparison/semantic-kernel), [OpenAI Agents SDK](/comparison/openai-agents-sdk), OpenLegion.
 
 ### 비주얼 / 로우코드 플랫폼
 
@@ -80,7 +80,7 @@ OpenLegion은 임시 샌드박스에서 코드를 실행합니다. 인증 정보
 
 ## 전환 의도: 팀이 옮기는 이유
 
-**LangGraph에서**: 가파른 학습 곡선, 유료 티어 뒤의 프로덕션 기능, LangChain 생태계의 공개 CVE 이력. 팀은 그래프 복잡도 없이 더 단순한 조율을 원합니다. [전체 비교](/comparison/langgraph).
+**LangGraph에서**: 가파른 학습 곡선, 유료 티어 뒤의 프로덕션 기능, LangChain 생태계의 공개 CVE 이력. 팀은 그래프 복잡도 없이 더 단순한 조율을 원합니다. [전체 비교](/comparison/langgraph-vs-openlegion).
 
 **CrewAI에서**: API 예산을 태우는 무한 루프 리포트, 기본 텔레메트리, 프로덕션 불안정성 불만. 팀은 하드 비용 통제가 있는 제한된 실행을 원합니다. [전체 비교](/comparison/crewai).
 
@@ -125,7 +125,7 @@ Platform은 사용량을 크레딧으로 측정하며 고객 워크스페이스�
 
 ### 2026년 최고의 AI 에이전트 프레임워크는 무엇입니까?
 
-요구사항에 따라 다릅니다. 빠른 프로토타이핑에는 CrewAI와 OpenAI Agents SDK가 가장 낮은 진입 장벽을 제공합니다. Google 또는 AWS 생태계의 경우 ADK와 Strands가 네이티브로 통합됩니다. 비주얼 빌딩에는 Dify가 앞섭니다. 인증 정보를 모델 외부에서 관리하고, 지정한 도구는 승인 후에만 사용하도록 설정하세요. 고객별 지출 한도도 정할 수 있습니다. [비교 페이지](/comparison)
+요구사항에 따라 다릅니다. 빠른 프로토타이핑에는 CrewAI와 OpenAI Agents SDK가 가장 낮은 진입 장벽을 제공합니다. Google 또는 AWS 생태계의 경우 ADK와 Strands가 네이티브로 통합됩니다. 비주얼 빌딩에는 Dify가 앞섭니다. 인증 정보를 모델 외부에서 관리하고, 지정한 도구는 승인 후에만 사용하도록 설정하세요. 고객별 지출 한도도 정할 수 있습니다. 비교 페이지
 
 ### 어떤 AI 에이전트 프레임워크에 보안 취약점이 있습니까?
 
@@ -133,7 +133,7 @@ Platform은 사용량을 크레딧으로 측정하며 고객 워크스페이스�
 
 ### OpenLegion이 LangGraph보다 낫습니까?
 
-OpenLegion과 LangGraph는 서로 다른 요구를 충족합니다. LangGraph는 내구성 있는 실행, 체크포인트/리플레이, 깊은 LangChain 생태계 통합을 갖춘 그래프 기반 상태 워크플로를 제공합니다. 인증 정보를 모델 외부에서 관리하고, 지정한 도구는 승인 후에만 사용하도록 설정하세요. 고객별 지출 한도도 정할 수 있습니다. [전체 비교](/comparison/langgraph)
+OpenLegion과 LangGraph는 서로 다른 요구를 충족합니다. LangGraph는 내구성 있는 실행, 체크포인트/리플레이, 깊은 LangChain 생태계 통합을 갖춘 그래프 기반 상태 워크플로를 제공합니다. 인증 정보를 모델 외부에서 관리하고, 지정한 도구는 승인 후에만 사용하도록 설정하세요. 고객별 지출 한도도 정할 수 있습니다. [전체 비교](/comparison/langgraph-vs-openlegion)
 
 ### 가장 안전한 AI 에이전트 프레임워크는 무엇입니까?
 

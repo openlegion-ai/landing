@@ -7,11 +7,11 @@ last_updated: "2026-06-23"
 schema_types: ["FAQPage"]
 related:
   - /learn/what-is-an-ai-agent
-  - /learn/ai-agent-governance
+  - /learn/ai-agent-audit-log
   - /learn/ai-agent-security
   - /learn/human-in-the-loop-ai-agents
   - /learn/agentic-workflows
-  - /learn/managed-ai-agent-hosting
+  - /learn/managed-agents
 ---
 
 # 自主AI智能体：自主性谱系、安全门控与生产风险
@@ -141,7 +141,7 @@ L0-L4谱系是规划工具，而非营销类别。大多数生产部署目标为
 
 L3可实现但需要额外工作。
 
-有关覆盖组织自主智能体政策的治理框架，请参阅[AI智能体治理](/learn/ai-agent-governance)。有关实现L2和L3审批门控的HITL模式，请参阅[人机协同AI智能体](/learn/human-in-the-loop-ai-agents)。
+有关覆盖组织自主智能体政策的治理框架，请参阅[AI智能体治理](/learn/ai-agent-audit-log)。有关实现L2和L3审批门控的HITL模式，请参阅[人机协同AI智能体](/learn/human-in-the-loop-ai-agents)。
 
 ## 开始使用
 

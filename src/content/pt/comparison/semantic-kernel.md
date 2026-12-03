@@ -12,7 +12,7 @@ schema_types:
  - FAQPage
 related:
  - /comparison/autogen
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/aws-strands
  - /comparison/openai-agents-sdk
 ---
@@ -155,6 +155,6 @@ Plugins do SK podem ser adaptados para funcionar com a matriz de permissão de f
 | Comparação de frameworks de agentes de IA | /learn/ai-agent-frameworks |
 | Segurança de agentes de IA | /learn/ai-agent-security |
 | OpenLegion vs AutoGen | /comparison/autogen |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | Documentação | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

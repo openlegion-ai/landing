@@ -22,11 +22,11 @@ import type { EntityMention } from "@/components/json-ld";
  *   5. Omit sameAs entirely if no reliable URL exists — name alone is valid.
  *
  * Keys are full URL slugs as stored in markdown frontmatter (e.g.
- * "/comparison/langgraph").
+ * "/comparison/langgraph-vs-openlegion").
  */
 export const PAGE_MENTIONS: Record<string, EntityMention[]> = {
   // ── Comparison pages ───────────────────────────────────────────────────
-  "/comparison/langgraph": [
+  "/comparison/langgraph-vs-openlegion": [
     { "@type": "SoftwareApplication", name: "LangGraph",  sameAs: "https://github.com/langchain-ai/langgraph" },
     { "@type": "SoftwareApplication", name: "LangChain",  sameAs: "https://github.com/langchain-ai/langchain" },
     { "@type": "SoftwareApplication", name: "LangSmith",  sameAs: "https://www.langchain.com/langsmith" },
@@ -116,7 +116,7 @@ export const PAGE_MENTIONS: Record<string, EntityMention[]> = {
     { "@type": "SoftwareApplication", name: "Helicone",       sameAs: "https://github.com/Helicone/helicone" },
     { "@type": "SoftwareApplication", name: "Datadog",        sameAs: "https://www.datadoghq.com" },
   ],
-  "/learn/model-context-protocol": [
+  "/learn/ai-agent-tool-use": [
     { "@type": "Thing",        name: "Model Context Protocol", sameAs: "https://modelcontextprotocol.io" },
     { "@type": "Organization", name: "Anthropic",              sameAs: "https://www.anthropic.com" },
     { "@type": "SoftwareApplication", name: "Claude Desktop",  sameAs: "https://claude.ai/download" },

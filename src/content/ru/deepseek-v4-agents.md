@@ -171,7 +171,7 @@ OpenLegion hosted, так что inference работает на платфор�
 
 **Команды, которым нужно держать учётные данные подальше от модели.** OpenLegion держит каждые учётные данные в vault и подставляет их вне модели, которая всегда держит только handle и никогда не видит ключ.
 
-**Команды, взвешивающие качество модели против стоимости.** Model-agnostic архитектура OpenLegion означает, что вы можете запускать одну и ту же команду агентов на разных пресетах — сравнивая качество, стоимость и латентность по задаче, с видимой точной стоимостью каждой задачи. См. [OpenLegion vs OpenClaw](/comparison/openclaw) и [OpenLegion vs LangGraph](/comparison/langgraph) для сравнений уровня фреймворка.
+**Команды, взвешивающие качество модели против стоимости.** Model-agnostic архитектура OpenLegion означает, что вы можете запускать одну и ту же команду агентов на разных пресетах — сравнивая качество, стоимость и латентность по задаче, с видимой точной стоимостью каждой задачи. См. [OpenLegion vs OpenClaw](/comparison/openclaw) и [OpenLegion vs LangGraph](/comparison/langgraph-vs-openlegion) для сравнений уровня фреймворка.
 
 ## CTA
 
@@ -227,7 +227,7 @@ DeepSeek может быть убедительной альтернативой
 | Анкорный текст | Назначение |
 |---|---|
 | OpenLegion vs OpenClaw | /comparison/openclaw |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | Сравнение AI-агентных фреймворков 2026 | /learn/ai-agent-frameworks |
 | Анализ AI-безопасности агентов | /learn/ai-agent-security |

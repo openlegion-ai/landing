@@ -11,7 +11,7 @@ related:
   - /learn/agentic-workflows
   - /learn/ai-agent-reliability
   - /learn/llm-observability
-  - /learn/context-engineering
+  - /learn/ai-agent-context-window
 ---
 
 # AI Agent Debugging: Diagnosing Loops, Hallucinated Calls, and Context Failures
@@ -226,7 +226,7 @@ def check_context_budget(model: str, input_tokens: int, trace_id: str, step: int
 
 For Claude 3.5 Sonnet's 200,000-token window, the alert threshold is 160,000 tokens. A sudden decrease in `input_tokens` between consecutive steps (step 13: 145,000 tokens → step 14: 32,000 tokens) is the fingerprint of the Assistants API's ~32K truncation.
 
-For the proactive context management strategies that prevent overflow — tool result compression, sliding window history, and the blackboard pattern as external working memory — see [context engineering and preventing context overflow before it occurs](/learn/context-engineering).
+For the proactive context management strategies that prevent overflow — tool result compression, sliding window history, and the blackboard pattern as external working memory — see [context engineering and preventing context overflow before it occurs](/learn/ai-agent-context-window).
 
 ## Debugging Tools: OTel Spans, Trace Replay, and Session Recording
 

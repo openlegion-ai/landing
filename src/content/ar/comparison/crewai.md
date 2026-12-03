@@ -17,7 +17,7 @@ last_updated: 2026-03
 schema_types:
  - FAQPage
 related:
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/autogen
  - /comparison/openclaw
  - /comparison/openfang
@@ -212,7 +212,7 @@ CrewAI هو إطار متعدد الوكلاء قائم على الأدوار م
 
 | نص الرابط | الوجهة |
 |---|---|
-| OpenLegion مقابل LangGraph | /comparison/langgraph |
+| OpenLegion مقابل LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion مقابل AutoGen | /comparison/autogen |
 | OpenLegion مقابل OpenClaw | /comparison/openclaw |
 | OpenLegion مقابل OpenFang | /comparison/openfang |

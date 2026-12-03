@@ -37,7 +37,7 @@ OpenLegion ejecuta el código en un entorno aislado temporal. Mantén las creden
 | [**Google ADK**](/comparison/google-adk) | 17.600 | Apache 2.0 | Sandbox Vertex AI / Docker | Secret Manager recomendado | Vertex AI por uso | 0 directos | Activo |
 | [**AWS Strands**](/comparison/aws-strands) | 5.100 | Apache 2.0 | Depende de la infraestructura | Cadena de credenciales boto3 | Ninguno integrado | 0 | Activo |
 | [**Manus AI**](/comparison/manus-ai) | N/D (cerrado) | Propietaria | microVM Firecracker | Replay de sesión cifrado | Basado en créditos, impredecible | SilentBridge (inyección de prompt) | Activo (propiedad de Meta) |
-| [**LangGraph**](/comparison/langgraph) | 25.200 | MIT | Sandbox Pyodide (2025) | Sin bóveda integrada | LangSmith 39$/asiento/mes | 4 CVEs (CVSS hasta 9.3) | Activo |
+| [**LangGraph**](/comparison/langgraph-vs-openlegion) | 25.200 | MIT | Sandbox Pyodide (2025) | Sin bóveda integrada | LangSmith 39$/asiento/mes | 4 CVEs (CVSS hasta 9.3) | Activo |
 | [**CrewAI**](/comparison/crewai) | 44.600 | MIT | Docker (solo CodeInterpreter) | Sin integración; preocupaciones de telemetría | Pro 25$/mes | Uncrew (CVSS 9.2) | Activo |
 | [**AutoGen**](/comparison/autogen) | 54.700 | MIT | Docker por defecto | Sin integración | Gratis (código abierto) | 97% éxito de ataque en investigación | Modo mantenimiento |
 | [**Semantic Kernel**](/comparison/semantic-kernel) | 27.300 | MIT | Ninguno integrado | DefaultAzureCredential | Gratis (código abierto) | RCE crítico (CVSS 9.9) | Frecuencia de actualizaciones reducida |
@@ -59,7 +59,7 @@ Para un análisis profundo, consulte nuestro análisis de [seguridad de agentes 
 
 ### Frameworks orientados al desarrollador
 
-Estos requieren código y ofrecen un control granular: [Google ADK](/comparison/google-adk), [AWS Strands](/comparison/aws-strands), [LangGraph](/comparison/langgraph), [CrewAI](/comparison/crewai), [AutoGen](/comparison/autogen), [Semantic Kernel](/comparison/semantic-kernel), [OpenAI Agents SDK](/comparison/openai-agents-sdk) y OpenLegion.
+Estos requieren código y ofrecen un control granular: [Google ADK](/comparison/google-adk), [AWS Strands](/comparison/aws-strands), [LangGraph](/comparison/langgraph-vs-openlegion), [CrewAI](/comparison/crewai), [AutoGen](/comparison/autogen), [Semantic Kernel](/comparison/semantic-kernel), [OpenAI Agents SDK](/comparison/openai-agents-sdk) y OpenLegion.
 
 ### Plataformas visuales / low-code
 
@@ -81,7 +81,7 @@ Tus clientes siguen en tu app. Tu agente llama a tus funciones. OpenLegion ejecu
 
 ## Intención de Cambio: Por Qué Migran los Equipos
 
-**Desde LangGraph**: Curva de aprendizaje pronunciada, funciones de producción detrás de niveles de pago, historial público de CVEs en el ecosistema LangChain. Los equipos quieren coordinación más simple sin la complejidad del grafo. [Comparativa completa](/comparison/langgraph).
+**Desde LangGraph**: Curva de aprendizaje pronunciada, funciones de producción detrás de niveles de pago, historial público de CVEs en el ecosistema LangChain. Los equipos quieren coordinación más simple sin la complejidad del grafo. [Comparativa completa](/comparison/langgraph-vs-openlegion).
 
 **Desde CrewAI**: Reportes de bucles infinitos quemando presupuestos de API, telemetría por defecto y quejas de inestabilidad en producción. Los equipos quieren ejecución acotada con controles de coste estrictos. [Comparativa completa](/comparison/crewai).
 
@@ -126,7 +126,7 @@ Para detalles técnicos, consulte la página de [orquestación de agentes de IA]
 
 ### ¿Cuál es el mejor framework de agentes de IA en 2026?
 
-Depende de sus requisitos. Para prototipado rápido, CrewAI y OpenAI Agents SDK ofrecen la menor barrera de entrada. Para los ecosistemas de Google o AWS, ADK y Strands se integran de forma nativa. Para construcción visual, Dify lidera. Mantén las credenciales fuera del modelo, exige aprobación para determinadas herramientas y fija un límite de gasto por cliente. [páginas de comparación](/comparison)
+Depende de sus requisitos. Para prototipado rápido, CrewAI y OpenAI Agents SDK ofrecen la menor barrera de entrada. Para los ecosistemas de Google o AWS, ADK y Strands se integran de forma nativa. Para construcción visual, Dify lidera. Mantén las credenciales fuera del modelo, exige aprobación para determinadas herramientas y fija un límite de gasto por cliente. páginas de comparación
 
 ### ¿Qué frameworks de agentes de IA tienen vulnerabilidades de seguridad?
 
@@ -134,7 +134,7 @@ Los avisos públicos y los registros CVE documentan vulnerabilidades en el ecosi
 
 ### ¿Es OpenLegion mejor que LangGraph?
 
-OpenLegion y LangGraph sirven a necesidades distintas. LangGraph ofrece flujos de trabajo basados en grafos con estado, ejecución duradera, checkpoint/replay e integración profunda con el ecosistema LangChain. Mantén las credenciales fuera del modelo, exige aprobación para determinadas herramientas y fija un límite de gasto por cliente. [Comparativa completa](/comparison/langgraph)
+OpenLegion y LangGraph sirven a necesidades distintas. LangGraph ofrece flujos de trabajo basados en grafos con estado, ejecución duradera, checkpoint/replay e integración profunda con el ecosistema LangChain. Mantén las credenciales fuera del modelo, exige aprobación para determinadas herramientas y fija un límite de gasto por cliente. [Comparativa completa](/comparison/langgraph-vs-openlegion)
 
 ### ¿Cuál es el framework de agentes de IA más seguro?
 

@@ -171,7 +171,7 @@ OpenLegion est hébergé : l'inférence s'exécute donc sur la plateforme, avec 
 
 **Équipes qui veulent tenir les identifiants à l'écart du modèle.** OpenLegion conserve chaque identifiant dans un coffre-fort et l'injecte hors du modèle, qui ne détient jamais qu'une référence et ne voit jamais de clé.
 
-**Équipes arbitrant entre qualité du modèle et coût.** L'architecture indépendante du modèle d'OpenLegion signifie que vous pouvez exécuter la même équipe d'agents sur différents préréglages — comparant qualité, coût et latence par tâche, avec le coût exact de chaque tâche visible. Consultez [OpenLegion vs OpenClaw](/comparison/openclaw) et [OpenLegion vs LangGraph](/comparison/langgraph) pour les comparaisons au niveau framework.
+**Équipes arbitrant entre qualité du modèle et coût.** L'architecture indépendante du modèle d'OpenLegion signifie que vous pouvez exécuter la même équipe d'agents sur différents préréglages — comparant qualité, coût et latence par tâche, avec le coût exact de chaque tâche visible. Consultez [OpenLegion vs OpenClaw](/comparison/openclaw) et [OpenLegion vs LangGraph](/comparison/langgraph-vs-openlegion) pour les comparaisons au niveau framework.
 
 ## CTA
 
@@ -227,7 +227,7 @@ Une grande fenêtre de contexte permet des workflows d'agents qui traitent des b
 | Texte d'ancre | Destination |
 |---|---|
 | OpenLegion vs OpenClaw | /comparison/openclaw |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | Comparaison des frameworks d'agents IA 2026 | /learn/ai-agent-frameworks |
 | Analyse de sécurité des agents IA | /learn/ai-agent-security |

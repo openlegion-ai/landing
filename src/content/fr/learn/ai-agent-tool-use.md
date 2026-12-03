@@ -8,7 +8,6 @@ schema_types:
   - FAQPage
 related:
   - /learn/agentic-workflows
-  - /learn/model-context-protocol
   - /learn/ai-agent-security
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-evaluation
@@ -175,7 +174,7 @@ Le registre d'outils d'OpenLegion implémente cette abstraction. Définir `searc
 | **Outils intégrés** | Fichier, HTTP, code en bac à sable, Agenda, Drive | Via outils communautaires LangChain | web_search, file_search, computer_use | Non intégré | Non intégré |
 | **Intégration MCP** | Non connectée au lancement | Via adaptateurs LangChain MCP | Expérimental | Non natif | Non natif |
 
-Pour la spécification MCP, l'architecture des serveurs et les exigences de permissions par serveur, voir le [guide du protocole Model Context](/learn/model-context-protocol).
+Pour la spécification MCP, l'architecture des serveurs et les exigences de permissions par serveur, voir le guide du protocole Model Context.
 
 ## Outils intégrés vs outils MCP vs outils personnalisés
 

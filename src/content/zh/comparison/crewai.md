@@ -15,7 +15,7 @@ last_updated: 2026-03
 schema_types:
  - FAQPage
 related:
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/autogen
  - /comparison/openclaw
  - /comparison/openfang
@@ -210,7 +210,7 @@ OpenLegion 按预设挑选模型，因此没有提供商配置需要迁移。Cre
 
 | 锚文本 | 目标 |
 |---|---|
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs AutoGen | /comparison/autogen |
 | OpenLegion vs OpenClaw | /comparison/openclaw |
 | OpenLegion vs OpenFang | /comparison/openfang |

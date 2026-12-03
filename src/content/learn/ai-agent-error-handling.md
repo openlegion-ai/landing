@@ -9,7 +9,7 @@ related:
   - /learn/ai-agent-reliability
   - /learn/ai-agent-debugging
   - /learn/ai-agent-observability
-  - /learn/ai-agent-long-running-tasks
+  - /learn/ai-agent-state-management
   - /learn/agentic-workflows
   - /learn/ai-agent-testing
 ---
@@ -478,7 +478,7 @@ class AgentExceptionStore:
 
 Retention: 14 days minimum to allow investigation of failures that only manifest under specific load conditions. The `SIZE_ALERT_THRESHOLD` of 50 entries signals a systemic provider or deployment issue rather than individual task failures.
 
-For the task queue architecture (Celery 5.3, Redis broker, ack configuration) that this recovery store integrates with, see [AI agent long running tasks and Celery task queue patterns](/learn/ai-agent-long-running-tasks).
+For the task queue architecture (Celery 5.3, Redis broker, ack configuration) that this recovery store integrates with, see [AI agent long running tasks and Celery task queue patterns](/learn/ai-agent-state-management).
 
 ## Exception Boundaries in Multi-Agent Chains
 

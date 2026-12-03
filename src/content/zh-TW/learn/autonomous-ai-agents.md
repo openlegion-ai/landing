@@ -7,11 +7,11 @@ last_updated: "2026-06-23"
 schema_types: ["FAQPage"]
 related:
   - /learn/what-is-an-ai-agent
-  - /learn/ai-agent-governance
+  - /learn/ai-agent-audit-log
   - /learn/ai-agent-security
   - /learn/human-in-the-loop-ai-agents
   - /learn/agentic-workflows
-  - /learn/managed-ai-agent-hosting
+  - /learn/managed-agents
 ---
 
 # 自主AI智能體：自主性譜系、安全閘門與生產風險
@@ -141,7 +141,7 @@ L0-L4譜系是規劃工具，而非行銷類別。大多數生產部署目標為
 
 L3可實現但需要額外工作。
 
-有關覆蓋組織自主智能體政策的治理框架，請參閱[AI智能體治理](/learn/ai-agent-governance)。有關實現L2和L3審批閘門的HITL模式，請參閱[人機協同AI智能體](/learn/human-in-the-loop-ai-agents)。
+有關覆蓋組織自主智能體政策的治理框架，請參閱[AI智能體治理](/learn/ai-agent-audit-log)。有關實現L2和L3審批閘門的HITL模式，請參閱[人機協同AI智能體](/learn/human-in-the-loop-ai-agents)。
 
 ## 開始使用
 

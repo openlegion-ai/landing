@@ -14,7 +14,7 @@ last_updated: "2026-05-28"
 schema_types:
   - FAQPage
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-security
@@ -122,7 +122,7 @@ AI एजेंट फ्रेमवर्क ट्रेडऑफ के प�
 
 ## संबंधित पृष्ठ
 
-- [OpenLegion बनाम LangGraph — ग्राफ-आधारित वर्कफ़्लो और क्रेडेंशियल आइसोलेशन की तुलना](/comparison/langgraph)
+- [OpenLegion बनाम LangGraph — ग्राफ-आधारित वर्कफ़्लो और क्रेडेंशियल आइसोलेशन की तुलना](/comparison/langgraph-vs-openlegion)
 - [OpenLegion बनाम CrewAI — रोल-आधारित मल्टी-एजेंट ऑर्केस्ट्रेशन और सुरक्षा](/comparison/crewai)
 - [OpenLegion बनाम AutoGen — मल्टी-एजेंट कन्वर्सेशन फ्रेमवर्क और आइसोलेशन मॉडल](/comparison/autogen)
 - [AI एजेंट सुरक्षा: क्रेडेंशियल आइसोलेशन, प्रोसेस सेपरेशन और इंजेक्शन हार्डनिंग](/learn/ai-agent-security)

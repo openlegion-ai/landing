@@ -8,9 +8,8 @@ schema_types: ["FAQPage"]
 related:
   - /learn/ai-agent-security
   - /learn/credential-management-ai-agents
-  - /learn/ai-agent-governance
-  - /learn/ai-agent-sandboxing
   - /learn/ai-agent-audit-log
+  - /learn/ai-agent-sandboxing
   - /learn/ai-agent-platform
 ---
 
@@ -104,7 +103,7 @@ OWASP LLM Top 10 v1.1 टेनेंट-क्रॉस डेटा लीक�
 
 CC6.1 कम्प्लायंस के लिए तीन विशिष्ट कंट्रोल की आवश्यकता है: प्रति-टेनेंट क्रेडेंशियल वॉल्ट स्कोप, प्रति-टेनेंट मेमोरी नेमस्पेस, और प्रति-टेनेंट ऑडिट लॉग पार्टिशन।
 
-SOC 2 ऑडिटर टेनेंट के बीच उपयोग की जाने वाली शेयर्ड API कीज़ को CC6.1 डेफिशिएंसी के रूप में फ्लैग करते हैं। पूर्ण कंट्रोल मैपिंग के लिए देखें [AI एजेंट गवर्नेंस और SOC 2 कम्प्लायंस फ्रेमवर्क](/learn/ai-agent-governance)।
+SOC 2 ऑडिटर टेनेंट के बीच उपयोग की जाने वाली शेयर्ड API कीज़ को CC6.1 डेफिशिएंसी के रूप में फ्लैग करते हैं। पूर्ण कंट्रोल मैपिंग के लिए देखें [AI एजेंट गवर्नेंस और SOC 2 कम्प्लायंस फ्रेमवर्क](/learn/ai-agent-audit-log)।
 
 ### CC6.6: एलिवेटेड-परमिशन एजेंट के लिए प्रिविलेज्ड एक्सेस रेस्ट्रिक्शन
 

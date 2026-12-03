@@ -37,7 +37,7 @@ OpenLegion 在暫時的沙箱中執行程式碼。將憑證保存在模型以外
 | [**Google ADK**](/comparison/google-adk) | 17,600 | Apache 2.0 | Vertex AI 沙箱 / Docker | 建議使用 Secret Manager | Vertex AI 按用量計費 | 0(直接) | 活躍 |
 | [**AWS Strands**](/comparison/aws-strands) | 5,100 | Apache 2.0 | 視基礎設施而定 | boto3 憑證鏈 | 無內建 | 0 | 活躍 |
 | [**Manus AI**](/comparison/manus-ai) | N/A(閉源) | 專有 | Firecracker microVM | 加密工作階段重播 | 點數制,不可預測 | SilentBridge(提示注入) | 活躍(Meta 持有) |
-| [**LangGraph**](/comparison/langgraph) | 25,200 | MIT | Pyodide 沙箱(2025) | 無內建金庫 | LangSmith $39/席次/月 | 4 個 CVE(CVSS 最高 9.3) | 活躍 |
+| [**LangGraph**](/comparison/langgraph-vs-openlegion) | 25,200 | MIT | Pyodide 沙箱(2025) | 無內建金庫 | LangSmith $39/席次/月 | 4 個 CVE(CVSS 最高 9.3) | 活躍 |
 | [**CrewAI**](/comparison/crewai) | 44,600 | MIT | Docker(僅 CodeInterpreter) | 無內建;遙測疑慮 | Pro $25/月 | Uncrew(CVSS 9.2) | 活躍 |
 | [**AutoGen**](/comparison/autogen) | 54,700 | MIT | Docker 預設 | 無內建 | 免費(開源) | 研究中 97% 攻擊成功率 | 維護模式 |
 | [**Semantic Kernel**](/comparison/semantic-kernel) | 27,300 | MIT | 無內建 | DefaultAzureCredential | 免費(開源) | 重大 RCE(CVSS 9.9) | 更新頻率降低 |
@@ -59,7 +59,7 @@ OpenLegion 在暫時的沙箱中執行程式碼。將憑證保存在模型以外
 
 ### 開發者優先框架
 
-這類需要程式碼,但提供細緻的控制:[Google ADK](/comparison/google-adk)、[AWS Strands](/comparison/aws-strands)、[LangGraph](/comparison/langgraph)、[CrewAI](/comparison/crewai)、[AutoGen](/comparison/autogen)、[Semantic Kernel](/comparison/semantic-kernel)、[OpenAI Agents SDK](/comparison/openai-agents-sdk) 與 OpenLegion。
+這類需要程式碼,但提供細緻的控制:[Google ADK](/comparison/google-adk)、[AWS Strands](/comparison/aws-strands)、[LangGraph](/comparison/langgraph-vs-openlegion)、[CrewAI](/comparison/crewai)、[AutoGen](/comparison/autogen)、[Semantic Kernel](/comparison/semantic-kernel)、[OpenAI Agents SDK](/comparison/openai-agents-sdk) 與 OpenLegion。
 
 ### 視覺化 / 低程式碼平台
 
@@ -81,7 +81,7 @@ OpenLegion 在暫時的沙箱中執行程式碼。將憑證保存在模型以外
 
 ## 轉換動機:團隊為何遷移
 
-**從 LangGraph 遷移**:學習曲線陡峭、生產功能放在付費階層、LangChain 生態圈有公開 CVE 紀錄。團隊想要簡化的協調機制,而非圖形複雜度。[完整比較](/comparison/langgraph)。
+**從 LangGraph 遷移**:學習曲線陡峭、生產功能放在付費階層、LangChain 生態圈有公開 CVE 紀錄。團隊想要簡化的協調機制,而非圖形複雜度。[完整比較](/comparison/langgraph-vs-openlegion)。
 
 **從 CrewAI 遷移**:無限迴圈耗盡 API 預算的回報、預設遙測,以及生產不穩定的抱怨。團隊想要有界限執行與硬性成本控制。[完整比較](/comparison/crewai)。
 
@@ -126,7 +126,7 @@ Platform 以點數計量用量，可為每個客戶工作區設定支出上限�
 
 ### 2026 年最佳 AI 代理框架是什麼?
 
-取決於你的需求。若要快速原型,CrewAI 與 OpenAI Agents SDK 入門門檻最低。若身處 Google 或 AWS 生態圈,ADK 與 Strands 原生整合。若要視覺化建構,Dify 領先。將憑證保存在模型以外，指定哪些工具須經核准，並為每位客戶設定支出上限。 [比較頁面](/comparison)
+取決於你的需求。若要快速原型,CrewAI 與 OpenAI Agents SDK 入門門檻最低。若身處 Google 或 AWS 生態圈,ADK 與 Strands 原生整合。若要視覺化建構,Dify 領先。將憑證保存在模型以外，指定哪些工具須經核准，並為每位客戶設定支出上限。 比較頁面
 
 ### 哪些 AI 代理框架有安全弱點?
 
@@ -134,7 +134,7 @@ Platform 以點數計量用量，可為每個客戶工作區設定支出上限�
 
 ### OpenLegion 比 LangGraph 更好嗎?
 
-OpenLegion 與 LangGraph 服務不同需求。 LangGraph 提供具持久化執行、檢查點/重播與深度 LangChain 生態圈整合的圖式狀態工作流程。將憑證保存在模型以外，指定哪些工具須經核准，並為每位客戶設定支出上限。 [完整比較](/comparison/langgraph)
+OpenLegion 與 LangGraph 服務不同需求。 LangGraph 提供具持久化執行、檢查點/重播與深度 LangChain 生態圈整合的圖式狀態工作流程。將憑證保存在模型以外，指定哪些工具須經核准，並為每位客戶設定支出上限。 [完整比較](/comparison/langgraph-vs-openlegion)
 
 ### 最安全的 AI 代理框架是哪一個?
 

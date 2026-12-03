@@ -14,7 +14,7 @@ schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-observability
@@ -89,7 +89,7 @@ AgentOps صادق فيما يتعلق بطبيعته: إنه أداة إمكان
 
 ## الصفحات ذات الصلة
 
-- [OpenLegion مقابل LangGraph — سير العمل القائم على الرسم البياني وعزل بيانات الاعتماد](/comparison/langgraph)
+- [OpenLegion مقابل LangGraph — سير العمل القائم على الرسم البياني وعزل بيانات الاعتماد](/comparison/langgraph-vs-openlegion)
 - [OpenLegion مقابل CrewAI — تنسيق متعدد الوكلاء المستند إلى الأدوار والأمان](/comparison/crewai)
 - [OpenLegion مقابل AutoGen — أطر محادثة متعددة الوكلاء ونماذج العزل](/comparison/autogen)
 - [إمكانية ملاحظة وكيل الذكاء الاصطناعي: مقارنة المراقبة والتتبع وتسجيل التدقيق](/learn/ai-agent-observability)

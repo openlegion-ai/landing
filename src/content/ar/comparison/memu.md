@@ -18,7 +18,7 @@ related:
  - /comparison/nanobot
  - /comparison/openclaw
  - /comparison/crewai
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
 ---
 
 # OpenLegion مقابل MemU: إطار وكلاء كامل مقابل طبقة ذاكرة متخصصة
@@ -199,6 +199,6 @@ MemU هو طبقة ذاكرة متخصصة — يوفّر ذاكرة دائمة 
 | OpenLegion مقابل nanobot | /comparison/nanobot |
 | OpenLegion مقابل OpenClaw | /comparison/openclaw |
 | OpenLegion مقابل CrewAI | /comparison/crewai |
-| OpenLegion مقابل LangGraph | /comparison/langgraph |
+| OpenLegion مقابل LangGraph | /comparison/langgraph-vs-openlegion |
 | مقارنة أطر وكلاء الذكاء الاصطناعي 2026 | /learn/ai-agent-frameworks |
 | تحليل أمان وكلاء الذكاء الاصطناعي | /learn/ai-agent-security |

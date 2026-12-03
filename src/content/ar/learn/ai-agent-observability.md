@@ -24,8 +24,8 @@ related:
   - /learn/ai-agent-platform
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-security
-  - /learn/model-context-protocol
-  - /comparison/langgraph
+  - /learn/ai-agent-tool-use
+  - /comparison/langgraph-vs-openlegion
 ---
 
 # رصد وكلاء الذكاء الاصطناعي: ما الذي يجب تتبعه في الإنتاج
@@ -92,7 +92,7 @@ Datadog، Honeycomb، New Relic — بُنيت كل أداة APM تقليدية 
 
 يقع محرّك السياسات في OpenLegion في مسار استدعاء كل عملية وكيل بالتصميم — خزنة بيانات الاعتماد، وفحص الأذونات، وقياس التكلفة، والإيصال كلها جزء من الخطوة نفسها. لا توجد خطوة قياس. المقايضة: تعتمد منصة OpenLegion، وليس مجرد طبقة رصد.
 
-راجع [مقارنة أطر وكلاء الذكاء الاصطناعي](/learn/ai-agent-frameworks) للمشهد الكامل، أو [صفحة مقابل LangGraph](/comparison/langgraph) للمواجهة المباشرة في الرصد تحديداً.
+راجع [مقارنة أطر وكلاء الذكاء الاصطناعي](/learn/ai-agent-frameworks) للمشهد الكامل، أو [صفحة مقابل LangGraph](/comparison/langgraph-vs-openlegion) للمواجهة المباشرة في الرصد تحديداً.
 
 ## رأي OpenLegion
 

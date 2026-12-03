@@ -14,7 +14,7 @@ last_updated: "2026-05-28"
 schema_types:
   - FAQPage
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-security
@@ -124,7 +124,7 @@ OpenLegion 提供 PydanticAI 开发者从零开始组装的执行层。密钥库
 
 ## 相关页面
 
-- [OpenLegion vs LangGraph — 基于图的工作流和凭证隔离比较](/comparison/langgraph)
+- [OpenLegion vs LangGraph — 基于图的工作流和凭证隔离比较](/comparison/langgraph-vs-openlegion)
 - [OpenLegion vs CrewAI — 基于角色的多 Agent 编排和安全](/comparison/crewai)
 - [OpenLegion vs AutoGen — 多 Agent 对话框架和隔离模型](/comparison/autogen)
 - [AI Agent 安全：凭证隔离、进程分离和注入加固](/learn/ai-agent-security)

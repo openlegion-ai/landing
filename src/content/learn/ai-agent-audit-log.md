@@ -8,7 +8,6 @@ schema_types: ["FAQPage"]
 related:
   - /learn/ai-agent-security
   - /learn/ai-agent-observability
-  - /learn/ai-agent-governance
   - /learn/ai-agent-monitoring
   - /learn/credential-management-ai-agents
   - /learn/ai-agent-orchestration
@@ -159,7 +158,7 @@ Start from the harmful action, follow its `intent_id` back to the hold and appro
 - You have decided, on purpose, whether an audit write failure stops the agent.
 - Owners can read and export the log without filing a support request.
 
-For review cadence and escalation rules, see [AI agent governance](/learn/ai-agent-governance).
+For review cadence and escalation rules, see AI agent governance.
 
 ## Get Started
 

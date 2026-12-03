@@ -17,7 +17,7 @@ schema_types:
 related:
   - /comparison/zeroclaw
   - /comparison/openclaw
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
 ---
 
@@ -204,7 +204,7 @@ OpenFang 워크플로와 Hands는 명시적인 에이전트 정의, 도구 접�
 |---|---|
 | OpenLegion vs ZeroClaw | /comparison/zeroclaw |
 | OpenLegion vs OpenClaw | /comparison/openclaw |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | AI 에이전트 프레임워크 비교 2026 | /learn/ai-agent-frameworks |
 | AI 에이전트 보안 분석 | /learn/ai-agent-security |

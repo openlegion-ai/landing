@@ -7,11 +7,11 @@ last_updated: "2026-06-23"
 schema_types: ["FAQPage"]
 related:
   - /learn/what-is-an-ai-agent
-  - /learn/ai-agent-governance
+  - /learn/ai-agent-audit-log
   - /learn/ai-agent-security
   - /learn/human-in-the-loop-ai-agents
   - /learn/agentic-workflows
-  - /learn/managed-ai-agent-hosting
+  - /learn/managed-agents
 ---
 
 # وكلاء الذكاء الاصطناعي المستقلون: طيف الاستقلالية وبوابات الأمان والمخاطر الإنتاجية
@@ -141,7 +141,7 @@ OWASP LLM06:2025 هو فئة المخاطر الحرجة للوكلاء المس
 
 L3 قابل للتحقيق لكنه يتطلب عملاً إضافياً.
 
-للاطلاع على الإطار الحوكمي الذي يغطي سياسة الوكلاء المستقلين عبر منظمة، راجع [حوكمة وكلاء الذكاء الاصطناعي](/learn/ai-agent-governance). لأنماط HITL التي تُطبّق بوابات الموافقة L2 و L3، راجع [وكلاء الذكاء الاصطناعي مع البشر في الحلقة](/learn/human-in-the-loop-ai-agents).
+للاطلاع على الإطار الحوكمي الذي يغطي سياسة الوكلاء المستقلين عبر منظمة، راجع [حوكمة وكلاء الذكاء الاصطناعي](/learn/ai-agent-audit-log). لأنماط HITL التي تُطبّق بوابات الموافقة L2 و L3، راجع [وكلاء الذكاء الاصطناعي مع البشر في الحلقة](/learn/human-in-the-loop-ai-agents).
 
 ## ابدأ الآن
 

@@ -20,7 +20,7 @@ related:
   - /learn/agentic-workflows
   - /learn/multi-agent-systems
   - /learn/ai-agent-orchestration
-  - /learn/model-context-protocol
+  - /learn/ai-agent-tool-use
 ---
 
 # 브라우저 Use 에이전트: AI 에이전트가 웹을 탐색하고 제어하는 방법

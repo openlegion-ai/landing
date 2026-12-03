@@ -13,7 +13,7 @@ schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-security
@@ -93,7 +93,7 @@ OpenLegionの認証情報ボルトは、エージェントと呼び出し先サ�
 
 OpenLegion Platform は TypeScript SDK の `@openlegion/platform` と、他のバックエンド向けの HTTP API を提供しています。ツールの関数は自社サービスで実行されます。Mastraの24,329スターより小さいコミュニティ。
 
-[AIエージェントプラットフォームがフレームワークを超えて提供するもの](/learn/ai-agent-platform)も専覧しています。また[OpenLegion vs LangGraph](/comparison/langgraph)、[OpenLegion vs CrewAI](/comparison/crewai)、[OpenLegion vs AutoGen](/comparison/autogen)もご覧ください。[AIエージェントフレームワーク比較2026](/learn/ai-agent-frameworks)で全体像を確認できます。
+[AIエージェントプラットフォームがフレームワークを超えて提供するもの](/learn/ai-agent-platform)も専覧しています。また[OpenLegion vs LangGraph](/comparison/langgraph-vs-openlegion)、[OpenLegion vs CrewAI](/comparison/crewai)、[OpenLegion vs AutoGen](/comparison/autogen)もご覧ください。[AIエージェントフレームワーク比較2026](/learn/ai-agent-frameworks)で全体像を確認できます。
 
 <!-- SCHEMA: FAQPage -->
 
@@ -125,4 +125,4 @@ Mastraは24,329のGitHubスターと2024年8月からの活発な開発を持ち
 
 ## 始めましょう
 
-[OpenLegion App](/app) | [Platform のクイックスタート](https://platform.openlegion.ai/docs/quickstart) | [OpenLegion vs LangGraph — セキュリティアーキテクチャとCVE履歴の比較](/comparison/langgraph)
+[OpenLegion App](/app) | [Platform のクイックスタート](https://platform.openlegion.ai/docs/quickstart) | [OpenLegion vs LangGraph — セキュリティアーキテクチャとCVE履歴の比較](/comparison/langgraph-vs-openlegion)

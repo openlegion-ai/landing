@@ -24,8 +24,8 @@ related:
   - /learn/ai-agent-platform
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-security
-  - /learn/model-context-protocol
-  - /comparison/langgraph
+  - /learn/ai-agent-tool-use
+  - /comparison/langgraph-vs-openlegion
 ---
 
 # Observabilidad de Agentes de IA: Qué Rastrear en Producción
@@ -92,7 +92,7 @@ Si está ejecutando un framework de agentes diferente, las herramientas atornill
 
 El motor de políticas de OpenLegion se sitúa en la ruta de llamada de cada operación de agente por diseño — la bóveda de credenciales, la verificación de permisos, el medidor de coste y el recibo forman todos parte del mismo paso. No hay paso de instrumentación. La compensación: usted adopta la plataforma OpenLegion, no solo una capa de observabilidad.
 
-Consulte nuestra [comparativa de frameworks de agentes de IA](/learn/ai-agent-frameworks) para el panorama completo, o la [página vs LangGraph](/comparison/langgraph) para un cara a cara sobre observabilidad específicamente.
+Consulte nuestra [comparativa de frameworks de agentes de IA](/learn/ai-agent-frameworks) para el panorama completo, o la [página vs LangGraph](/comparison/langgraph-vs-openlegion) para un cara a cara sobre observabilidad específicamente.
 
 ## La Postura de OpenLegion
 

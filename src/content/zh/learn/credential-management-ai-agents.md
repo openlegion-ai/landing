@@ -8,7 +8,7 @@ schema_types:
   - FAQPage
 related:
   - /learn/ai-agent-security
-  - /learn/model-context-protocol
+  - /learn/ai-agent-tool-use
   - /learn/ai-agent-orchestration
   - /learn/multi-agent-systems
   - /learn/ai-agent-platform
@@ -137,7 +137,7 @@ OWASP LLM06（敏感信息披露）明确指出过度配置的智能体凭证是
 
 Model Context Protocol工具服务器通常需要自己的凭证——它们代理的服务的API密钥。生态系统中有700多个MCP服务器（2026年6月），MCP层的凭证管理问题不再是理论性的：每个服务器都是潜在的`.env`蔓延向量。OpenLegion 在发布时不连接 MCP 服务器；它确实持有的每一份工具凭证都存储在密钥库中并通过相同模式注入。工具从策略引擎接收经过身份验证的请求，而不是从智能体接收原始凭证。
 
-这防止了恶意MCP服务器被用作凭证收集向量。受攻破的MCP服务器在传入请求中只找到句柄引用，而不是原始密钥。有关完整的[Model Context Protocol安全](/learn/model-context-protocol)加固模型，请参阅专用指南。
+这防止了恶意MCP服务器被用作凭证收集向量。受攻破的MCP服务器在传入请求中只找到句柄引用，而不是原始密钥。有关完整的[Model Context Protocol安全](/learn/ai-agent-tool-use)加固模型，请参阅专用指南。
 
 ### 在智能体退役时撤销凭证
 

@@ -11,7 +11,7 @@ schema_types:
  - FAQPage
 related:
  - /comparison/autogen
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/aws-strands
  - /comparison/openai-agents-sdk
 ---
@@ -154,6 +154,6 @@ SK 外掛可被調整為與 OpenLegion 的工具權限矩陣運作。主要調�
 | AI 代理框架比較 | /learn/ai-agent-frameworks |
 | AI 代理安全 | /learn/ai-agent-security |
 | OpenLegion vs AutoGen | /comparison/autogen |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | 文件 | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

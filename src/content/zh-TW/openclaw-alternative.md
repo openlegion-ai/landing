@@ -17,7 +17,7 @@ schema_types:
   - FAQPage
 related:
   - /comparison/openclaw
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /learn/ai-agent-frameworks
   - /learn/ai-agent-security
 ---

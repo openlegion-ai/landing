@@ -17,7 +17,7 @@ related:
  - /comparison/nanobot
  - /comparison/openclaw
  - /comparison/crewai
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
 ---
 
 # OpenLegion vs MemU：完全なエージェントフレームワーク vs 専門のメモリ層
@@ -198,6 +198,6 @@ OpenLegionはベクター検索付きのエージェント単位メモリを使�
 | OpenLegion vs nanobot | /comparison/nanobot |
 | OpenLegion vs OpenClaw | /comparison/openclaw |
 | OpenLegion vs CrewAI | /comparison/crewai |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | AIエージェントフレームワーク比較 2026 | /learn/ai-agent-frameworks |
 | AIエージェントセキュリティ分析 | /learn/ai-agent-security |

@@ -8,7 +8,6 @@ schema_types: ["FAQPage"]
 related:
   - /learn/ai-agent-security
   - /learn/ai-agent-observability
-  - /learn/ai-agent-governance
   - /learn/ai-agent-monitoring
   - /learn/credential-management-ai-agents
   - /learn/ai-agent-orchestration
@@ -351,7 +350,7 @@ def build_forensic_timeline(
 
 รูปแบบ PII pseudonymization แก้ไขความขัดแย้งการเก็บรักษา GDPR/SOC 2 ด้วยต้นทุนความซับซ้อนต่ำ คุ้มค่าที่จะใช้งานตั้งแต่ agent แรกที่สัมผัสข้อมูลส่วนบุคคล; การเพิ่ม pseudonymization ย้อนหลังลงในบันทึกที่มีอยู่ด้วย raw PII ซับซ้อนกว่าการสร้างที่ถูกต้องตั้งแต่แรก
 
-สำหรับ[การควบคุมความปลอดภัย AI Agent](/learn/ai-agent-security) ที่สร้าง audit events ที่บันทึกนี้จับ การเรียกใช้เครื่องมือที่ถูกปฏิเสธและความพยายาม prompt injection คือรายการที่มีคุณค่าทางนิติวิทยาศาสตร์มากที่สุด สำหรับ[กรอบการกำกับดูแล AI Agent](/learn/ai-agent-governance) ที่กำหนดนโยบายการเก็บรักษาและจังหวะการตรวจสอบ บันทึกการตรวจสอบคือฐานหลักฐาน
+สำหรับ[การควบคุมความปลอดภัย AI Agent](/learn/ai-agent-security) ที่สร้าง audit events ที่บันทึกนี้จับ การเรียกใช้เครื่องมือที่ถูกปฏิเสธและความพยายาม prompt injection คือรายการที่มีคุณค่าทางนิติวิทยาศาสตร์มากที่สุด สำหรับกรอบการกำกับดูแล AI Agent ที่กำหนดนโยบายการเก็บรักษาและจังหวะการตรวจสอบ บันทึกการตรวจสอบคือฐานหลักฐาน
 
 ## เริ่มต้น
 

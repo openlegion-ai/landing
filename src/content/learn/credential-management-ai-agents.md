@@ -8,7 +8,7 @@ schema_types:
   - FAQPage
 related:
   - /learn/ai-agent-security
-  - /learn/model-context-protocol
+  - /learn/ai-agent-tool-use
   - /learn/ai-agent-orchestration
   - /learn/multi-agent-systems
   - /learn/ai-agent-platform
@@ -137,7 +137,7 @@ OWASP LLM06 (Sensitive Information Disclosure) specifically notes that over-prov
 
 Model Context Protocol tool servers often require their own credentials — API keys for the services they proxy. With 700+ MCP servers in the ecosystem (June 2026), the credential management problem at the MCP layer is no longer theoretical: each server is a potential `.env` sprawl vector. OpenLegion does not connect MCP servers at launch, and every tool credential it does hold is stored in the vault and injected through the same pattern. The tool receives an authenticated request from the policy engine rather than a raw credential from the agent.
 
-This prevents a malicious MCP server from being used as a credential harvesting vector. A compromised MCP server finds only handle references in incoming requests, not raw keys. For the full [Model Context Protocol security](/learn/model-context-protocol) hardening model, see the dedicated guide.
+This prevents a malicious MCP server from being used as a credential harvesting vector. A compromised MCP server finds only handle references in incoming requests, not raw keys. For the full [Model Context Protocol security](/learn/ai-agent-tool-use) hardening model, see the dedicated guide.
 
 ### Revoking Credentials on Agent Retirement
 

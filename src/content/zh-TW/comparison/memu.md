@@ -18,7 +18,7 @@ related:
  - /comparison/nanobot
  - /comparison/openclaw
  - /comparison/crewai
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
 ---
 
 # OpenLegion vs MemU:完整代理框架 vs 專業記憶層
@@ -199,6 +199,6 @@ OpenLegion 使用每代理記憶加向量搜尋 — 簡單、代管、以代理�
 | OpenLegion vs nanobot | /comparison/nanobot |
 | OpenLegion vs OpenClaw | /comparison/openclaw |
 | OpenLegion vs CrewAI | /comparison/crewai |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | 2026 AI 代理框架比較 | /learn/ai-agent-frameworks |
 | AI 代理安全分析 | /learn/ai-agent-security |

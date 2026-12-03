@@ -7,7 +7,7 @@ last_updated: "2026-06-13"
 schema_types:
   - FAQPage
 related:
-  - /learn/model-context-protocol
+  - /learn/ai-agent-tool-use
   - /learn/multi-agent-systems
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-security
@@ -107,7 +107,7 @@ A2A and MCP are complementary, not competing. They operate at different layers o
 
 MCP is the right choice when a single agent needs to call an external capability — a database query, a web search, a file read, a code interpreter — within one reasoning turn. The agent invokes the tool, gets the result, and continues its reasoning loop. The tool has no reasoning loop of its own; it executes a function and returns a value.
 
-MCP authentication is mandatory in the spec. MCP servers authenticate clients before serving any tool calls. See [Model Context Protocol (MCP) — tool access for AI agents](/learn/model-context-protocol) for production MCP hardening details.
+MCP authentication is mandatory in the spec. MCP servers authenticate clients before serving any tool calls. See [Model Context Protocol (MCP) — tool access for AI agents](/learn/ai-agent-tool-use) for production MCP hardening details.
 
 ### When One Agent Needs Another Agent (A2A)
 

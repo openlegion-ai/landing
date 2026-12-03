@@ -40,7 +40,6 @@ const READING: Array<[string, string]> = [
   ["/learn/ai-agent-sandboxing", "sandboxing"],
   ["/learn/ai-agent-multi-tenancy", "multiTenancy"],
   ["/learn/human-in-the-loop-ai-agents", "approvals"],
-  ["/learn/ai-agent-guardrails", "guardrails"],
   ["/learn/ai-agent-audit-log", "audit"],
 ];
 

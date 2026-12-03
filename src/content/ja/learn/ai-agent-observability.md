@@ -22,8 +22,8 @@ related:
   - /learn/ai-agent-platform
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-security
-  - /learn/model-context-protocol
-  - /comparison/langgraph
+  - /learn/ai-agent-tool-use
+  - /comparison/langgraph-vs-openlegion
 ---
 
 # AIエージェント可観測性：本番運用で何を追跡するか
@@ -90,7 +90,7 @@ Datadog、Honeycomb、New Relic — 従来のAPMツールはすべて、2つの�
 
 OpenLegionのポリシーエンジンは、設計上、すべてのエージェント操作のコールパス上に位置します — クレデンシャルボルト、権限チェック、コストメーター、レシートがすべて同じステップの一部です。計装ステップはありません。トレードオフ：可観測性層だけでなく、OpenLegionプラットフォームを採用することになります。
 
-全体像は[AIエージェントフレームワーク比較](/learn/ai-agent-frameworks)を、可観測性に特化した一対一比較は[vs LangGraphページ](/comparison/langgraph)をご覧ください。
+全体像は[AIエージェントフレームワーク比較](/learn/ai-agent-frameworks)を、可観測性に特化した一対一比較は[vs LangGraphページ](/comparison/langgraph-vs-openlegion)をご覧ください。
 
 ## OpenLegionの見方
 

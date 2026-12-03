@@ -15,7 +15,7 @@ last_updated: 2026-03
 schema_types:
  - FAQPage
 related:
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/autogen
  - /comparison/openclaw
  - /comparison/openfang
@@ -210,7 +210,7 @@ OpenLegionはプリセットでモデルを選ぶため、移行すべきプロ�
 
 | アンカーテキスト | 遷移先 |
 |---|---|
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs AutoGen | /comparison/autogen |
 | OpenLegion vs OpenClaw | /comparison/openclaw |
 | OpenLegion vs OpenFang | /comparison/openfang |

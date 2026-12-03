@@ -9,7 +9,7 @@ last_updated: 2026-12
 schema_types:
  - FAQPage
 related:
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/crewai
  - /comparison/aws-strands
  - /comparison/openai-agents-sdk
@@ -148,7 +148,7 @@ OpenLegion 不原生实现 A2A，但可通过 webhook 及其渠道连接器触�
 | AI 智能体编排 | /learn/ai-agent-orchestration |
 | AI 智能体框架对比 | /learn/ai-agent-frameworks |
 | AI 智能体安全 | /learn/ai-agent-security |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | 文档 | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

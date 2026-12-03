@@ -20,7 +20,7 @@ related:
   - /learn/agentic-workflows
   - /learn/multi-agent-systems
   - /learn/ai-agent-orchestration
-  - /learn/model-context-protocol
+  - /learn/ai-agent-tool-use
 ---
 
 # 瀏覽器Use智能體：AI智能體如何導航和控制網路

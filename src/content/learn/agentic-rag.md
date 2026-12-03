@@ -11,7 +11,6 @@ related:
   - /learn/ai-agent-tool-use
   - /learn/ai-agent-memory
   - /learn/ai-agent-orchestration
-  - /learn/model-context-protocol
   - /learn/ai-agent-security
 ---
 
@@ -174,7 +173,7 @@ OWASP LLM06 (Sensitive Information Disclosure, v1.1 2025) is a frequent failure 
 
 If a corpus is not scrubbed before ingestion, a well-crafted query can cause the synthesizer to include sensitive information in its response — not because the agent is malicious, but because the retrieved chunks happen to contain that information and the synthesizer generates a factual response from them. Common failure paths: credentials in README files ingested into a dev-docs RAG, PII in customer records ingested into a support RAG, internal pricing in sales collateral ingested into a customer-facing RAG.
 
-Scrub before ingestion: run PII detection (spaCy NER, Amazon Comprehend, Presidio) on all documents before chunking. Apply document-level and chunk-level access control — a user who cannot view a classified document should not receive retrieved content from it. For [Model Context Protocol](/learn/model-context-protocol) tool servers that expose corpus access, the MCP tool's scope should enforce the same access control as the underlying corpus.
+Scrub before ingestion: run PII detection (spaCy NER, Amazon Comprehend, Presidio) on all documents before chunking. Apply document-level and chunk-level access control — a user who cannot view a classified document should not receive retrieved content from it. For [Model Context Protocol](/learn/ai-agent-tool-use) tool servers that expose corpus access, the MCP tool's scope should enforce the same access control as the underlying corpus.
 
 ### The Multi-Agent Retriever/Synthesizer Split as a Security Boundary
 

@@ -8,9 +8,8 @@ schema_types: ["FAQPage"]
 related:
   - /learn/ai-agent-security
   - /learn/credential-management-ai-agents
-  - /learn/ai-agent-governance
-  - /learn/ai-agent-sandboxing
   - /learn/ai-agent-audit-log
+  - /learn/ai-agent-sandboxing
   - /learn/ai-agent-platform
 ---
 
@@ -104,7 +103,7 @@ OWASP LLM Top 10 v1.1はテナント間データ漏洩をLLM06: Sensitive Inform
 
 CC6.1コンプライアンスには3つの具体的なコントロールが必要です：テナント別クレデンシャルVaultスコープ、テナント別メモリネームスペース、テナント別監査ログパーティション。
 
-SOC 2監査者はテナント間で使用される共有APIキーをCC6.1の欠陥として指摘します。完全なコントロールマッピングについては[AIエージェントガバナンスとSOC 2コンプライアンスフレームワーク](/learn/ai-agent-governance)を参照してください。
+SOC 2監査者はテナント間で使用される共有APIキーをCC6.1の欠陥として指摘します。完全なコントロールマッピングについては[AIエージェントガバナンスとSOC 2コンプライアンスフレームワーク](/learn/ai-agent-audit-log)を参照してください。
 
 ### CC6.6：昇格権限エージェントへの特権アクセス制限
 

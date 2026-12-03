@@ -14,7 +14,7 @@ last_updated: "2026-05-28"
 schema_types:
   - FAQPage
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-security
@@ -124,7 +124,7 @@ OpenLegion は PydanticAI 開発者がゼロから組み上げる実行層を提
 
 ## 関連ページ
 
-- [OpenLegion vs LangGraph — グラフベースのワークフローと Credential 分離を比較](/comparison/langgraph)
+- [OpenLegion vs LangGraph — グラフベースのワークフローと Credential 分離を比較](/comparison/langgraph-vs-openlegion)
 - [OpenLegion vs CrewAI — ロールベースのマルチエージェントオーケストレーションとセキュリティ](/comparison/crewai)
 - [OpenLegion vs AutoGen — マルチエージェント会話フレームワークと分離モデル](/comparison/autogen)
 - [AI エージェントセキュリティ: Credential 分離、プロセス分離、インジェクション強化](/learn/ai-agent-security)

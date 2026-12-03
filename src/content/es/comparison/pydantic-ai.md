@@ -14,7 +14,7 @@ last_updated: "2026-05-28"
 schema_types:
   - FAQPage
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-security
@@ -128,7 +128,7 @@ Para el panorama completo de tradeoffs de frameworks de agentes, ver [comparativ
 
 ## Páginas relacionadas
 
-- [OpenLegion vs LangGraph — workflows basados en grafos e aislamiento de credenciales comparados](/comparison/langgraph)
+- [OpenLegion vs LangGraph — workflows basados en grafos e aislamiento de credenciales comparados](/comparison/langgraph-vs-openlegion)
 - [OpenLegion vs CrewAI — orquestación multi-agente basada en roles y seguridad](/comparison/crewai)
 - [OpenLegion vs AutoGen — frameworks de conversación multi-agente y modelos de aislamiento](/comparison/autogen)
 - [Seguridad de agentes IA: aislamiento de credenciales, separación de procesos y fortalecimiento contra inyecciones](/learn/ai-agent-security)

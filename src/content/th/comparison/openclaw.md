@@ -19,7 +19,7 @@ related:
  - /comparison/zeroclaw
  - /comparison/nanoclaw
  - /comparison/openfang
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
 ---
 
 # OpenLegion vs OpenClaw: Framework ที่เน้นความปลอดภัยเป็นอันดับแรก vs ยักษ์ใหญ่ 248K ดาว
@@ -218,5 +218,5 @@ OpenLegion App เปิดให้ใช้งานตามคำเชิ�
 | OpenLegion vs NanoClaw | /comparison/nanoclaw |
 | OpenLegion vs nanobot | /comparison/nanobot |
 | OpenLegion vs OpenFang | /comparison/openfang |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | AI agent frameworks comparison 2026 | /learn/ai-agent-frameworks |

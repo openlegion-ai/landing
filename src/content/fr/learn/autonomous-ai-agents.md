@@ -7,11 +7,11 @@ last_updated: "2026-06-23"
 schema_types: ["FAQPage"]
 related:
   - /learn/what-is-an-ai-agent
-  - /learn/ai-agent-governance
+  - /learn/ai-agent-audit-log
   - /learn/ai-agent-security
   - /learn/human-in-the-loop-ai-agents
   - /learn/agentic-workflows
-  - /learn/managed-ai-agent-hosting
+  - /learn/managed-agents
 ---
 
 # Agents IA autonomes: le spectre d'autonomie, les barrières de sécurité et les risques en production
@@ -141,7 +141,7 @@ Le spectre L0-L4 est un outil de planification, pas une catégorie marketing. La
 
 L3 est atteignable mais nécessite un travail supplémentaire.
 
-Pour le cadre de gouvernance couvrant la politique des agents autonomes dans une organisation, voir [gouvernance des agents IA](/learn/ai-agent-governance). Pour les patterns HITL qui implémentent les barrières d'approbation L2 et L3, voir [agents IA human-in-the-loop](/learn/human-in-the-loop-ai-agents).
+Pour le cadre de gouvernance couvrant la politique des agents autonomes dans une organisation, voir [gouvernance des agents IA](/learn/ai-agent-audit-log). Pour les patterns HITL qui implémentent les barrières d'approbation L2 et L3, voir [agents IA human-in-the-loop](/learn/human-in-the-loop-ai-agents).
 
 ## Commencer
 

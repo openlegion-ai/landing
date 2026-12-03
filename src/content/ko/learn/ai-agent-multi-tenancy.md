@@ -8,9 +8,8 @@ schema_types: ["FAQPage"]
 related:
   - /learn/ai-agent-security
   - /learn/credential-management-ai-agents
-  - /learn/ai-agent-governance
-  - /learn/ai-agent-sandboxing
   - /learn/ai-agent-audit-log
+  - /learn/ai-agent-sandboxing
   - /learn/ai-agent-platform
 ---
 
@@ -104,7 +103,7 @@ OWASP LLM Top 10 v1.1은 테넌트 간 데이터 유출을 LLM06: 민감 정보 
 
 CC6.1 준수에는 세 가지 특정 제어가 필요합니다: 테넌트별 자격 증명 볼트 스코프, 테넌트별 메모리 네임스페이스, 테넌트별 감사 로그 파티션.
 
-SOC 2 감사자는 테넌트 간에 사용되는 공유 API 키를 CC6.1 결함으로 표시합니다. 전체 제어 매핑은 [AI 에이전트 거버넌스 및 SOC 2 컴플라이언스 프레임워크](/learn/ai-agent-governance)를 참조하세요.
+SOC 2 감사자는 테넌트 간에 사용되는 공유 API 키를 CC6.1 결함으로 표시합니다. 전체 제어 매핑은 [AI 에이전트 거버넌스 및 SOC 2 컴플라이언스 프레임워크](/learn/ai-agent-audit-log)를 참조하세요.
 
 ### CC6.6: 상승된 권한 에이전트에 대한 특권 액세스 제한
 

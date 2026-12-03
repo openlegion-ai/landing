@@ -11,7 +11,7 @@ related:
   - /learn/ai-agent-sandboxing
   - /learn/credential-management-ai-agents
   - /learn/ai-agent-frameworks
-  - /learn/model-context-protocol
+  - /learn/ai-agent-tool-use
 ---
 
 # AI Agent MCP Security: Red-Team Guide to Exploit Prevention

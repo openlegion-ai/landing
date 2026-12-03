@@ -13,7 +13,7 @@ schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-security
@@ -115,4 +115,4 @@ Mastra के 24,329 GitHub स्टार हैं और अगस्त 202
 
 ---
 
-पूर्ण तुलना के लिए देखें [OpenLegion बनाम LangGraph](/comparison/langgraph), [OpenLegion बनाम CrewAI](/comparison/crewai), [OpenLegion बनाम AutoGen](/comparison/autogen), और [AI एजेंट फ्रेमवर्क तुलना 2026](/learn/ai-agent-frameworks)।
+पूर्ण तुलना के लिए देखें [OpenLegion बनाम LangGraph](/comparison/langgraph-vs-openlegion), [OpenLegion बनाम CrewAI](/comparison/crewai), [OpenLegion बनाम AutoGen](/comparison/autogen), और [AI एजेंट फ्रेमवर्क तुलना 2026](/learn/ai-agent-frameworks)।

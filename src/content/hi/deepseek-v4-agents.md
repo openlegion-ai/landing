@@ -171,7 +171,7 @@ OpenLegion hosted है, इसलिए inference प्लेटफ़ॉर�
 
 **ऐसी Teams जिन्हें credentials को model से दूर रखना है।** OpenLegion हर credential को एक vault में रखता है और उसे model के बाहर inject करता है, जिसके पास सिर्फ़ एक handle रहता है और जो कभी key नहीं देखता।
 
-**Model quality और cost के बीच तौल करने वाली Teams।** OpenLegion का model-agnostic architecture का अर्थ है कि आप एजेंट्स की समान team को विभिन्न presets पर चला सकते हैं — प्रति task quality, cost, और latency की तुलना करते हुए, हर task की exact cost दिखती है। Framework-level comparisons के लिए [OpenLegion बनाम OpenClaw](/comparison/openclaw) और [OpenLegion बनाम LangGraph](/comparison/langgraph) देखें।
+**Model quality और cost के बीच तौल करने वाली Teams।** OpenLegion का model-agnostic architecture का अर्थ है कि आप एजेंट्स की समान team को विभिन्न presets पर चला सकते हैं — प्रति task quality, cost, और latency की तुलना करते हुए, हर task की exact cost दिखती है। Framework-level comparisons के लिए [OpenLegion बनाम OpenClaw](/comparison/openclaw) और [OpenLegion बनाम LangGraph](/comparison/langgraph-vs-openlegion) देखें।
 
 ## CTA
 
@@ -227,7 +227,7 @@ Safety question आपके deployment model पर निर्भर कर�
 | Anchor Text | Destination |
 |---|---|
 | OpenLegion बनाम OpenClaw | /comparison/openclaw |
-| OpenLegion बनाम LangGraph | /comparison/langgraph |
+| OpenLegion बनाम LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion बनाम CrewAI | /comparison/crewai |
 | AI एजेंट frameworks comparison 2026 | /learn/ai-agent-frameworks |
 | AI एजेंट security analysis | /learn/ai-agent-security |

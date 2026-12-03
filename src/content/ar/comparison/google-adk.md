@@ -10,7 +10,7 @@ last_updated: 2026-12
 schema_types:
  - FAQPage
 related:
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/crewai
  - /comparison/aws-strands
  - /comparison/openai-agents-sdk
@@ -149,7 +149,7 @@ ADK مجاني (Apache 2.0). يكلّف Vertex AI Agent Engine Runtime 0.0864 د
 | تنسيق وكلاء الذكاء الاصطناعي | /learn/ai-agent-orchestration |
 | مقارنة أطر وكلاء الذكاء الاصطناعي | /learn/ai-agent-frameworks |
 | أمان وكلاء الذكاء الاصطناعي | /learn/ai-agent-security |
-| OpenLegion مقابل LangGraph | /comparison/langgraph |
+| OpenLegion مقابل LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion مقابل CrewAI | /comparison/crewai |
 | التوثيق | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

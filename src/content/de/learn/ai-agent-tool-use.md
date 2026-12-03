@@ -8,7 +8,6 @@ schema_types:
   - FAQPage
 related:
   - /learn/agentic-workflows
-  - /learn/model-context-protocol
   - /learn/ai-agent-security
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-evaluation
@@ -175,7 +174,7 @@ OpenLegions Tool-Registrierung implementiert diese Abstraktion. `search_web` ein
 | **Eingebaute Tools** | Datei, HTTP, gesandboxter Code, Calendar, Drive | Über LangChain-Community-Tools | web_search, file_search, computer_use | Nicht eingebaut | Nicht eingebaut |
 | **MCP-Integration** | Zum Start nicht angebunden | Über LangChain-MCP-Adapter | Experimentell | Nicht nativ | Nicht nativ |
 
-Für die MCP-Spezifikation, Server-Architektur und per-Server-Berechtigungsanforderungen, siehe den [Model Context Protocol-Leitfaden](/learn/model-context-protocol).
+Für die MCP-Spezifikation, Server-Architektur und per-Server-Berechtigungsanforderungen, siehe den Model Context Protocol-Leitfaden.
 
 ## Eingebaute Tools vs MCP-Tools vs Benutzerdefinierte Tools
 

@@ -15,7 +15,7 @@ schema_types:
   - FAQPage
 related:
   - /comparison/crewai
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/autogen
   - /learn/ai-agent-security
   - /learn/ai-agent-frameworks
@@ -218,7 +218,7 @@ OpenLegion picks models by preset - Smartest, Smart or Normal - so provider sett
 | Anchor Text | Destination |
 |---|---|
 | OpenLegion vs CrewAI | /comparison/crewai |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs AutoGen | /comparison/autogen |
 | AI agent security guide | /learn/ai-agent-security |
 | AI agent frameworks comparison | /learn/ai-agent-frameworks |

@@ -14,7 +14,7 @@ schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-observability
@@ -89,7 +89,7 @@ OpenLegion 為每項任務執行一次沙箱運行：任務按需執行後即停
 
 ## 相關頁面
 
-- [OpenLegion vs LangGraph — 基於圖的工作流程和憑證隔離比較](/comparison/langgraph)
+- [OpenLegion vs LangGraph — 基於圖的工作流程和憑證隔離比較](/comparison/langgraph-vs-openlegion)
 - [OpenLegion vs CrewAI — 基於角色的多智能體編排和安全性](/comparison/crewai)
 - [OpenLegion vs AutoGen — 多智能體對話框架和隔離模型](/comparison/autogen)
 - [AI 智能體可觀測性：監控、追蹤和稽核日誌比較](/learn/ai-agent-observability)

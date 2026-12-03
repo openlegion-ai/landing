@@ -17,7 +17,7 @@ last_updated: 2026-03
 schema_types:
  - FAQPage
 related:
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/crewai
  - /comparison/semantic-kernel
  - /comparison/openai-agents-sdk
@@ -210,7 +210,7 @@ Les classes d'agents AutoGen se mappent aux agents OpenLegion. Les paramètres d
 
 | Texte d'ancre | Destination |
 |---|---|
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | OpenLegion vs Semantic Kernel | /comparison/semantic-kernel |
 | OpenLegion vs OpenClaw | /comparison/openclaw |

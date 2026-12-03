@@ -8,7 +8,6 @@ schema_types:
   - FAQPage
 related:
   - /learn/agentic-workflows
-  - /learn/model-context-protocol
   - /learn/ai-agent-security
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-evaluation
@@ -175,7 +174,7 @@ OpenLegion의 도구 레지스트리는 이 추상화를 구현한다. `search_w
 | **내장 도구** | 파일, HTTP, 샌드박스 코드, Calendar, Drive | LangChain 커뮤니티 도구 경유 | web_search, file_search, computer_use | 내장 없음 | 내장 없음 |
 | **MCP 통합** | 출시 시점에는 연결 없음 | LangChain MCP 어댑터 경유 | 실험적 | 네이티브 아님 | 네이티브 아님 |
 
-MCP 사양, 서버 아키텍처, 서버별 권한 요구 사항은 [Model Context Protocol 가이드](/learn/model-context-protocol)를 참조.
+MCP 사양, 서버 아키텍처, 서버별 권한 요구 사항은 Model Context Protocol 가이드를 참조.
 
 ## 내장 도구 vs MCP 도구 vs 커스텀 도구
 

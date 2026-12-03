@@ -18,7 +18,7 @@ related:
   - /learn/ai-agent-frameworks
   - /learn/ai-agent-platform
   - /learn/ai-agent-orchestration
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/autogen
 ---
 
@@ -125,7 +125,7 @@ model_preset: smartest
 
 所有OpenLegion安全控制自动应用于Opus 4.8调用：保险库托管的凭证在模型之外注入（任何密钥都不会到达代理）、每代理一份积分预算（失控的 Opus 4.8 循环会在预算耗尽时停止）、沙箱化的任务运行，以及完整审计日志记录。
 
-有关多代理比较，请参见[在图形与平面集群架构中部署Opus 4.8的OpenLegion vs LangGraph](/comparison/langgraph)和[共享进程与隔离容器多代理系统中Opus 4.8的OpenLegion vs AutoGen](/comparison/autogen)。
+有关多代理比较，请参见[在图形与平面集群架构中部署Opus 4.8的OpenLegion vs LangGraph](/comparison/langgraph-vs-openlegion)和[共享进程与隔离容器多代理系统中Opus 4.8的OpenLegion vs AutoGen](/comparison/autogen)。
 
 ## 在OpenLegion上开始使用Claude Opus 4.8
 
