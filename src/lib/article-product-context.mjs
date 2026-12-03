@@ -26,7 +26,6 @@ const productSnapshots = new Set([
   "/comparison/zapier",
   "/comparison/zeroclaw",
   // Earlier App onboarding, browser availability, model presets and limits.
-  "/ai-social-media-management",
   "/learn/ai-coding-agents",
   "/learn/browser-use-agents",
   // Earlier security boundaries, spending controls and framework comparison tables.
@@ -36,7 +35,6 @@ const productSnapshots = new Set([
   "/learn/ai-agent-architecture",
   "/learn/ai-agent-cost",
   "/learn/ai-agent-deployment",
-  "/learn/ai-agent-frameworks",
   "/learn/ai-agent-mcp-security",
   "/learn/ai-agent-multi-tenancy",
   "/learn/ai-agent-observability",
@@ -57,7 +55,6 @@ const productSnapshots = new Set([
   "/learn/ai-agent-context-window",
   "/learn/ai-agent-debugging",
   "/learn/ai-agent-error-handling",
-  "/learn/ai-agent-evaluation",
   "/learn/ai-agent-memory",
   "/learn/ai-agent-monitoring",
   "/learn/ai-agent-orchestration",
