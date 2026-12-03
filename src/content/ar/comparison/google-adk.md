@@ -104,7 +104,7 @@ Google ADK لديه بروتوكول A2A، وتكامل Google Cloud، وسجل 
 
 للمشهد الكامل، راجع [مقارنة أطر وكلاء الذكاء الاصطناعي](/learn/ai-agent-frameworks).
 
-## دعوة لاتخاذ إجراء
+## CTA
 
 **تحتاج إلى أمان بمستوى إنتاج لفريق وكلائك؟**
 [دليل البدء السريع لمنصة OpenLegion](https://platform.openlegion.ai/docs/quickstart) | [وثائق المحرّك V1 المؤرشفة](https://docs.openlegion.ai)
@@ -141,7 +141,7 @@ ADK مجاني (Apache 2.0). يكلّف Vertex AI Agent Engine Runtime 0.0864 د
 
 ---
 
-## روابط داخلية
+## Internal Links
 
 | نص الرابط | الوجهة |
 |---|---|

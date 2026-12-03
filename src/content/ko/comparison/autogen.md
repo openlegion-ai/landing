@@ -205,7 +205,7 @@ AutoGen 에이전트 클래스는 OpenLegion 에이전트에 매핑됩니다. LL
 
 ---
 
-## 관련 비교
+## Related Comparisons
 
 | 앵커 텍스트 | 대상 |
 |---|---|

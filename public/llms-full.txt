@@ -3796,507 +3796,180 @@ Per-task cost tracking requires tagging every LLM API call with metadata — at 
 
 A runaway loop's cost compounds with each iteration because the context window grows: at GPT-4o rates ($2.50/M input), a loop with a 3,000-token system prompt and 1,200 tokens added per iteration costs ≈$0.011 at iteration 1, ≈$0.038 at iteration 10, and ≈$0.068 at iteration 20 — a 20-iteration storm costs ≈$0.60 per agent in input tokens before output and tool call costs. With 5 tool calls per iteration returning 1,000-token responses, add ≈$0.013/iteration in tool response cost, pushing a 20-iteration storm to ≈$0.86–$1.30 per agent. At 100 concurrent agents: $86–$130 in minutes. Stopping a runaway loop at iteration 5 instead of iteration 20 saves approximately 85% of total storm cost — the per-iteration cost is lowest in the early iterations, which is why infrastructure-level caps alerting at 80% utilization are more cost-effective than caps that only halt the loop after the budget is exhausted.
 
-<!-- https://www.openlegion.ai/en/learn/ai-agent-debugging | last_updated: 2026-07-14 -->
+<!-- https://www.openlegion.ai/en/learn/ai-agent-debugging | last_updated: 2026-12 -->
 
-> This article preserves an earlier description of OpenLegion. On the [hosted Platform](https://www.openlegion.ai/en/platform), each customer has a workspace with spending limits. Code runs in a sandbox. Web search and page fetches run on OpenLegion servers outside it. See the [current security controls](https://www.openlegion.ai/en/security) and [App and Platform access and pricing](https://www.openlegion.ai/en/pricing).
+# AI Agent Debugging: Agent Tracing, Replay and Fixes for the Common Failures
 
-# AI Agent Debugging: Diagnosing Loops, Hallucinated Calls, and Context Failures
-
-AI agent debugging is the practice of diagnosing and resolving failures in deployed AI agents — distinct from testing (pre-production validation) and observability (ongoing runtime metrics) in that debugging is reactive investigation of a specific failure. Where a stateless web application failure is localized to a request-response log and a line number, an agent failure at step 15 requires reconstructing 14 turns of accumulated context to find the divergence point. Three failure categories account for most production incidents: infinite loops, hallucinated tool names, and context overflow.
+To debug an AI agent, start from its trace: the ordered record of every model call, tool call, input and result in one run. Most agent failures throw no exception. The API answered 200 and the agent still did the wrong thing. This guide maps each symptom to its usual cause and fix, shows how to turn on agent tracing in common tools, and explains how to replay a failed run until the fix holds.
 
 <!-- SCHEMA: DefinitionBlock -->
 
-> **AI agent debugging** is the practice of diagnosing and resolving failures in deployed AI agents — identifying the specific step in a multi-step agentic run where reasoning diverged, tool calls failed, or context exceeded its limit — by reconstructing the agent's full state at the failure point from trace spans, blackboard writes, and audit logs, so that the root cause can be identified and a fix can be verified without waiting for the failure to recur in production.
+> **What is agent tracing?**
+> Agent tracing records one agent run as a tree of spans: the run itself, each model call with what the model was sent and what it returned, each tool call with its arguments and result, and any hand-off to another agent. OpenTelemetry's GenAI conventions, still at Development status in December 2026, name an agent invocation span `invoke_agent {gen_ai.agent.name}`.
 
-For ongoing runtime monitoring of agent health — task success rates, tool call counts, latency SLOs, and cost attribution — see [AI agent observability and runtime metrics for healthy systems](/learn/ai-agent-observability); debugging starts where observability alerts leave off.
+## Symptom, Cause, Fix: The Debugging Table
 
-## Why Agent Debugging Is Different from Application Debugging
+Find your symptom, check the cause in the trace, then apply the fix. The trace column says where to look.
 
-### The State Reconstruction Problem
+| Symptom | Usual cause | Where to look in the trace | Fix |
+|---|---|---|---|
+| Repeats the same tool call until it hits the turn limit | The tool returns an error or empty result the model cannot act on, and nothing tells it to stop | The last 5 tool spans: same name, same or near-same arguments, same result | Return errors as readable results the model can act on. Add a retry rule ("after two identical failures, report the error"). Keep a hard turn limit |
+| Alternates between two tools (A, B, A, B) | One tool's output lacks what the next call needs, or two tools overlap | The output of A, then the arguments of B | Return the ID or field the next step needs. Merge or rename overlapping tools |
+| Calls a tool that does not exist | The tool list changed, the instructions name an old tool, or two names are close | The tool list in the model span vs the requested name | Check instruction text against the tool list at startup. Prefix names by service (`github_list_prs`) |
+| Right tool, invalid arguments | A loose schema: no enums, vague parameter descriptions | The tool span's arguments and the validation error | Tighten the schema, use strict tool schemas where the provider offers them, add input examples, return the validation message to the model |
+| Wrong tool for the job | Short or overlapping descriptions, too many tools | The model span's tool list and the chosen call | Write 3 to 4 sentences per tool description, cut or group tools |
+| Forgets the goal late in a long run | Tool output has filled the context and diluted the instructions | Input token counts per model span, rising step by step | Trim tool results, summarise older steps, keep durable facts outside the transcript |
+| Answer or JSON cut off mid-way | The output limit or the context window was reached | The stop reason on the last model span | Raise the output limit, or treat the response as truncated and continue |
+| Works in testing, fails for one customer | Different data, or a credential without the right scope | The failing tool span's status (401, 403, 404) and its input | Reproduce with that customer's inputs; fix the permission or the data path |
+| Did the same action twice | A retry without an idempotency key | Two tool spans with the same arguments | Give every side effect an idempotency key and check it in the tool |
+| Slow, then 429 errors | Too many concurrent requests for your rate limits | Request timestamps and response headers | Back off on `Retry-After`, cap concurrency, ramp up gradually |
 
-In a stateless web application, the request-response log is sufficient for debugging: what came in, what went out, what error was returned, at what line number. The error is localized to a single function call with a single input and a single output.
+The provider docs back the specific fixes. Anthropic says to return a `tool_result` with `is_error: true` and a brief explanation for a call you did not run, and recommends namespacing tool names and writing at least 3 to 4 sentences per tool description ([parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use), [define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools), checked December 2026). Its stop reasons separate `max_tokens` (your output limit) from `model_context_window_exceeded` (the model's window filled first), and it says to treat the latter as truncated ([handling stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons), checked December 2026).
 
-In a multi-step agent, the state at failure step 15 is not localized — it is the accumulated product of:
+## How to Read an Agent Trace
 
-- System prompt: 2,000–5,000 tokens
-- 14 turns of conversation history: 30,000–70,000 tokens
-- 10 tool call results appended to context: 20,000–50,000 tokens
-- Intermediate reasoning traces from scratchpad steps
+A trace is long. Read it in this order and you will usually find the fault within a few minutes.
 
-Without reconstructing this full state, debugging means guessing: "maybe the model hallucinated at step 12" or "maybe the tool result from step 8 poisoned the context." The key insight: **agent failures are often not errors** — no exception was thrown, the API returned 200 — but behavioral divergences: the agent took an action that was syntactically valid but semantically wrong. Finding the divergence point requires seeing what the model saw at each step.
+1. **Find the last step that was still right.** Walk forward from the start. The first wrong decision is where the bug is, not where the run finally failed.
+2. **Read what the model saw at the next step.** Open the full input of that model span: instructions, tool list and every message, not only the last one. The cause is often a tool result three steps earlier.
+3. **Decide whose fault it is.** A good input with a bad decision is a prompt or tool-design problem. A bad tool result is a tool bug. A missing or wrong input is a harness bug: truncation, a stale tool list, a lost message.
+4. **Check the numbers.** Stop reason, input and output tokens, latency and status code on each span. A run that jumps from 20,000 to 120,000 input tokens in two steps has a tool returning far too much.
+5. **Write the failure down as a test** before you change anything, so you can prove the fix later.
 
-A grep of error logs shows nothing. The agent did not crash. It produced a response — just the wrong one. The investigation starts with: which step was the last step where the agent was still on track?
+## Common Failure Modes in Detail
 
-### Debugging vs Testing vs Observability
+### Loops: the agent never finishes
 
-Three distinct disciplines that are frequently conflated:
+A loop is a run that keeps calling tools without making progress. Two causes cover most cases: a tool keeps failing and the model keeps retrying, or the model cannot tell whether it is done. Every framework has a backstop. The OpenAI Agents SDK raises `MaxTurnsExceeded` when a run passes `max_turns`, and lets you register a `"max_turns"` error handler that returns a controlled final output instead ([running agents](https://openai.github.io/openai-agents-python/running_agents/), checked December 2026). LangGraph raises `GraphRecursionError` when a run passes its recursion limit, which defaults to 10,007 super-steps from version 1.1.4, set as a top-level `recursion_limit` config key ([graph API](https://docs.langchain.com/oss/python/langgraph/graph-api), checked December 2026). A limit that high will not stop a loop early, so set your own.
 
-**Testing (pre-production):** running the agent against known-good inputs with expected outputs before deployment. Catches regressions before they reach users. Tools: eval datasets, golden input/output pairs, pytest-asyncio, promptflow. When: CI/CD pipeline, before every deployment. Testing cannot catch the failure that occurs only in production with a specific user input the test suite did not cover.
+The limit stops the bill, not the bug. Fix the cause: make the failing tool say what went wrong and what to try instead, and give the agent an explicit way to finish with a partial answer.
 
-**Observability (runtime):** ongoing measurement of a healthy system in production. Task success rates, tool call counts, P99 latency, cost per task. Answers: "is the system healthy right now?" Tools: AgentOps dashboards, LangSmith aggregate views, OTel GenAI spans feeding Grafana, error rate alerts. When: always, via automated alerts. Observability tells you that something failed — it does not tell you why.
+### Tool errors: the call fails or returns nonsense
 
-**Debugging (reactive):** investigating a specific failure that already occurred. Answers: "why did this specific run fail at step 15 on Tuesday at 14:32 UTC?" Tools: trace replay, log queries, blackboard state reconstruction, post-mortem analysis. When: after a failure is reported. Debugging starts where an observability alert ends — the alert says the error rate spiked; debugging determines the root cause.
+Treat a tool error as data for the model. "Error 500" gives it nothing to work with. "No order 1042 for this customer. Ask for the order number again" gives it a next step. Validate arguments before the tool runs and return the validation message. Log the raw request and response on the tool span, with secrets redacted.
 
-The tools overlap (LangSmith does both observability dashboards and trace replay for debugging), but the workflow is different: debugging requires reproducing a specific failure, not averaging metrics across thousands of runs. For catching failures before they reach production — eval datasets, regression test suites, and golden input/output pairs — see [AI agent testing and pre-production validation](/learn/ai-agent-testing).
+### Context overflow: the agent loses the plot
 
-## The Three ReAct Failure Categories and How to Diagnose Each
+Long runs fill the context with tool output. The model then misses instructions it followed at step 2. Watch input tokens per step. Cap the size of each tool result, return summaries with a way to fetch detail, and move facts the agent must keep (the goal, the customer, decisions made) into a short block that is always sent. More on budgeting the window in [AI agent context window management](/learn/ai-agent-context-window).
 
-### Infinite Loop: Agent Never Emits Final Answer
+### Wrong tool: a valid call to the wrong function
 
-**Failure signature:** agent reaches the `max_iterations` circuit breaker without producing a final response. The last N iterations show repeating or oscillating tool calls with slightly different arguments, or the same tool call with the same arguments and the same error.
+When the agent picks `search_orders` instead of `get_order`, the trace shows a well-formed call that should not have happened. The fix is almost always in the tool definitions: clearer descriptions that say when not to use the tool, fewer tools with an `action` parameter, and names prefixed by service. See [AI agent tool use](/learn/ai-agent-tool-use) for how to design tools the model chooses correctly.
 
-**Root cause 1 — Dependency cycle:** the model generates an Action that requires a tool result it has not yet received. The tool result requires another call to complete. The agent cannot make progress because it is waiting on itself.
+## Turning On Agent Tracing
 
-Diagnosis: examine the last 5 tool calls for a cycle pattern:
-
-```
-Step 16: Call search_web(query="X pricing")
-Step 17: Call fetch_competitor_data(source=search_result)  ← waits for step 16
-Step 18: Call search_web(query="X pricing")               ← step 16 result unused?
-Step 19: Call fetch_competitor_data(source=search_result)  ← cycle
-```
-
-Fix: explicit ordering in the system prompt. "Complete tool A before calling tool B. Do not call `fetch_competitor_data` until you have a result from `search_web`."
-
-**Root cause 2 — Tool error loop:** a tool call fails; the model retries with the same arguments (no retry budget in the system prompt); the tool fails again; the model has no fallback path.
-
-Fix: explicit retry-and-abandon instruction in the system prompt: "If a tool fails twice with the same error, do not retry. Report the error as your Final Answer instead."
-
-**Root cause 3 — Goal confusion from context overflow:** the model has lost track of the original goal because context overflow evicted the initial user request. The agent is now pursuing an implicit subgoal in an endless refinement loop.
-
-Diagnosis: check whether the original user request is present in the context window at the failure step. If it was evicted, context overflow is the root cause, not the loop logic.
-
-**Detection in production:**
-
-```python
-MAX_ITERATIONS = 20  # hard limit on all production agent loops
-
-for iteration in range(MAX_ITERATIONS):
-    # Log iteration count at every LLM call
-    logger.info({
-        "trace_id": trace_id,
-        "step": iteration,
-        "input_tokens": count_tokens(messages),
-        "operation": "llm_call"
-    })
-
-    # Alert at 75% of limit
-    if iteration == 15:
-        logger.warning({
-            "trace_id": trace_id,
-            "event": "approaching_max_iterations",
-            "step": 15,
-            "last_tool": last_tool_called
-        })
-
-    response = model.complete(messages)
-    if response.finish_reason == "stop":
-        return response.content
-
-raise RuntimeError(f"Circuit breaker: trace {trace_id} exceeded {MAX_ITERATIONS} iterations")
-```
-
-For the full agentic loop architecture — how tool calls chain across turns, loop termination conditions, and the dependency patterns that create infinite loops — see [the agentic loop and the mechanics that produce infinite loops](/learn/agentic-workflows).
-
-### Hallucinated Tool Name: ToolNotFoundError
-
-**Failure signature:** agent emits a tool call with a name that does not exist in the registered tool registry. The executor raises `ToolNotFoundError` (LangChain), `tool_not_found` (AutoGen), or equivalent. The agent may or may not recover depending on how tool errors are returned to the model.
-
-**Root cause 1 — Natural language tool description without exact name:**
-
-The system prompt says: "You have access to a web search tool for finding current information."
-
-The model invents a plausible name: `web_search`, `browse_web`, `internet_search`, `search_internet`. The actual registered tool name is `search_web`. None of the invented names match.
-
-Fix: always provide the exact tool name string in the system prompt:
-
-```
-You have access to the following tools:
-
-- search_web (exact name: search_web): Search the web for current information.
-  Usage: search_web(query="your search query")
-
-- read_file (exact name: read_file): Read a file from the workspace.
-  Usage: read_file(path="relative/path/to/file.txt")
-```
-
-**Root cause 2 — Tool name changed in deployment:**
-
-A tool was renamed (`search` → `search_web`) but the system prompt still references the old name, or a fine-tuned model was trained on prompts referencing the old name.
-
-Diagnosis: compare the tool names listed in the system prompt against the registered tool registry at agent startup.
-
-**Root cause 3 — Model confuses tool names with built-in function names:**
-
-When a tool name matches a common Python built-in (`open`, `read`, `write`, `print`), the model may hallucinate calling `open(file, mode)` as if it were a Python built-in rather than the registered tool.
-
-Fix: use descriptive, unambiguous tool names with domain prefixes. `fs_read_file` not `read`. `web_search_query` not `search`.
-
-**Tool registry validation at startup:**
-
-```python
-def validate_tool_registry(system_prompt: str, registered_tools: list[str]) -> None:
-    """Catch tool name mismatches before the first user request."""
-    tool_name_pattern = re.compile(r'exact name:\s*(\w+)')
-    mentioned_names = tool_name_pattern.findall(system_prompt)
-
-    unregistered = [name for name in mentioned_names if name not in registered_tools]
-    if unregistered:
-        raise ConfigError(
-            f"System prompt references unregistered tools: {unregistered}. "
-            f"Registered: {registered_tools}"
-        )
-
-# Call at agent startup — fails fast before first LLM call
-validate_tool_registry(SYSTEM_PROMPT, [t.name for t in tools])
-```
-
-**Diagnosis query for existing failures:**
-
-```sql
--- Find ToolNotFoundError events and the hallucinated tool name
-SELECT timestamp, trace_id, step, tool_called, error_message
-FROM agent_logs
-WHERE error_type = 'ToolNotFoundError'
-ORDER BY timestamp DESC
-LIMIT 50;
-```
-
-Compare the `tool_called` values against the registered tool list. If the hallucinated names cluster around similar patterns (`web_search`, `internet_search`, `search_internet`), the system prompt tool description is ambiguous. If the hallucinated name matches an old tool name exactly, the deployment introduced a rename without updating the system prompt.
-
-### Context Overflow: Silent Truncation and Goal Loss
-
-**Failure signature:** the agent appears to "forget" its goal, repeats actions it already completed, or starts producing incoherent responses after a certain step. Often no explicit error is raised.
-
-**Sub-case 1 — Token limit exceeded with error:**
-
-The provider returns a `context_length_exceeded` error (OpenAI) or equivalent. This is the easy case — it appears in logs as an API error with a clear message. Fix: context compression before the next call.
-
-**Sub-case 2 — Silent truncation (the hard case):**
-
-The provider applies automatic truncation without notifying the developer. The agent continues running but with a context window that has silently dropped earlier turns.
-
-Symptoms of silent truncation:
-- Agent repeats actions it already completed (those steps are no longer in context)
-- Agent ignores constraints stated in the first few turns of the conversation
-- Agent asks for information the user already provided
-- Agent's responses become shorter and less coherent after a specific step
-
-The OpenAI Assistants API applies automatic truncation at approximately 32,000 tokens with **no developer-visible eviction policy** — what was kept or dropped is not visible to the developer, making post-mortem reconstruction of "what was in context at step 14" impossible without external logging.
-
-**Detection:**
-
-```python
-CONTEXT_ALERT_THRESHOLD = 0.80  # alert at 80% of model's context limit
-MODEL_CONTEXT_LIMITS = {
-    "claude-3-5-sonnet-20241022": 200_000,
-    "gpt-4o": 128_000,
-    "gpt-4o-mini": 128_000,
-}
-
-def check_context_budget(model: str, input_tokens: int, trace_id: str, step: int):
-    limit = MODEL_CONTEXT_LIMITS.get(model, 128_000)
-    utilization = input_tokens / limit
-
-    if utilization >= CONTEXT_ALERT_THRESHOLD:
-        logger.warning({
-            "event": "context_budget_alert",
-            "trace_id": trace_id,
-            "step": step,
-            "model": model,
-            "input_tokens": input_tokens,
-            "limit": limit,
-            "utilization_pct": round(utilization * 100, 1)
-        })
-```
-
-For Claude 3.5 Sonnet's 200,000-token window, the alert threshold is 160,000 tokens. A sudden decrease in `input_tokens` between consecutive steps (step 13: 145,000 tokens → step 14: 32,000 tokens) is the fingerprint of the Assistants API's ~32K truncation.
-
-For the proactive context management strategies that prevent overflow — tool result compression, sliding window history, and the blackboard pattern as external working memory — see [context engineering and preventing context overflow before it occurs](/learn/ai-agent-context-window).
-
-## Debugging Tools: OTel Spans, Trace Replay, and Session Recording
-
-### OTel GenAI Spans: The Debugging Primitive
-
-OpenTelemetry GenAI Semantic Conventions v1.26.0 (released May 2024) first introduced standardized span attributes for LLM call tracing — prior draft versions varied across instrumentation libraries, making cross-tool trace correlation unreliable.
-
-**Key span attributes for debugging:**
-
-| **Span attribute** | **Type** | **Debugging use** |
+| Tool | How you turn it on | Worth knowing (checked December 2026) |
 |---|---|---|
-| **`gen_ai.request.model`** | string | Catches silent model routing errors — wrong model was used for a specific call |
-| **`gen_ai.usage.input_tokens`** | int | Context overflow detection — spike = large tool result appended; sudden drop = eviction |
-| **`gen_ai.usage.output_tokens`** | int | Truncation detection — drop to 1–5 tokens = model hit `max_tokens` mid-response |
-| **`gen_ai.response.finish_reasons`** | string[] | `"stop"` = normal; `"length"` = max_tokens hit; `"content_filter"` = policy; `"tool_calls"` = tool invocation |
-| **`gen_ai.operation.name`** | string | `"chat"`, `"embeddings"`, `"tool"` — operation type |
+| OpenAI Agents SDK | On by default | Spans for runs, model turns, agents, generations, function tools, guardrails and handoffs. Inputs and outputs are captured by default (`trace_include_sensitive_data` is `True`). Disable with `OPENAI_AGENTS_DISABLE_TRACING=1`. Organisations under Zero Data Retention cannot use it. `add_trace_processor()` sends spans to another backend as well ([tracing](https://openai.github.io/openai-agents-python/tracing/)) |
+| LangSmith | `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` | One variable for LangChain and LangGraph. For other code, the `@traceable` decorator and the `wrap_openai`, `wrap_anthropic` and `wrap_gemini` wrappers ([quickstart](https://docs.langchain.com/langsmith/observability-quickstart)) |
+| Langfuse | SDK or any OpenTelemetry exporter | Built on OpenTelemetry. MIT-licensed except its `ee` folders, self-hostable with Docker Compose or Helm, 38.2k GitHub stars on 2026-12-04. Lists integrations for the OpenAI Agents SDK, LangGraph and Pydantic AI ([GitHub](https://github.com/langfuse/langfuse)) |
+| OpenTelemetry GenAI | Your framework's OTel instrumentation | The conventions moved to their own repository and are at Development status. `gen_ai.operation.name` is required; `gen_ai.conversation.id` ties spans to a conversation ([agent spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md)) |
 
-**Debugging workflow using OTel spans:**
+Whatever you use, record on every model span: model ID, the full input, the output, the stop reason and token counts. Record on every tool span: tool name, arguments, result, status and duration. Leave any of these out and you will be guessing during the next incident.
 
-1. Identify the failed run by its `trace_id`
-2. List all LLM spans in the trace ordered by timestamp
-3. Find the span where `finish_reason` changed from expected (`"stop"`) to unexpected (`"length"`, `"content_filter"`, or `"tool_calls"` when text was expected)
-4. Examine `input_tokens` at that span — is it near the model's context limit?
-5. If content logging is enabled (with PII scrubbing), examine the `gen_ai.prompt` span event to see the exact context the model received
+Traces often hold customer data. Decide what you capture before you need it, redact secrets in tool arguments, and set a retention period.
 
-```python
-from opentelemetry import trace
+## Reproduce and Replay a Failed Run
 
-tracer = trace.get_tracer("agent.llm")
+A trace tells you what happened. A replay tells you whether your fix works.
 
-with tracer.start_as_current_span("llm_call") as span:
-    span.set_attribute("gen_ai.request.model", model_name)
-    span.set_attribute("gen_ai.operation.name", "chat")
-
-    response = client.messages.create(model=model_name, messages=messages, max_tokens=2048)
-
-    span.set_attribute("gen_ai.usage.input_tokens", response.usage.input_tokens)
-    span.set_attribute("gen_ai.usage.output_tokens", response.usage.output_tokens)
-    span.set_attribute("gen_ai.response.finish_reasons", [response.stop_reason])
-```
-
-For the complete OTel GenAI semantic conventions reference and instrumentation options — see [LLM observability and OTel GenAI span instrumentation](/learn/llm-observability).
-
-### LangSmith and AgentOps: Trace Replay for Root Cause Analysis
-
-**LangSmith** (LangChain): processes over 1 billion LLM traces per month as of Q1 2025. The core debugging feature is trace replay: given a `trace_id` from a failed production run, the LangSmith UI reconstructs the full step-by-step execution — each LLM call with its full input context, the model's output, each tool call with arguments and results, and cumulative token counts and cost at each step.
-
-Trace replay enables reliable reproduction of non-deterministic failures:
-- Same system prompt, same conversation history, same tool results
-- `temperature=0` for deterministic output
-- Developers test a fix without waiting for the failure to recur in production
-
-The critical capability to verify before relying on any tracing tool: **does it capture the full prompt sent to the model at each step, or only the final output?** Without full prompt capture, identifying the root cause requires guessing.
-
-**AgentOps** (agentops.ai): repo created August 2023 (github.com/AgentOps-AI/agentops); 5,700+ GitHub stars as of July 2026. Session-level tracing via decorator-based instrumentation:
+1. **Save everything the run depended on:** model ID, instructions version, tool definitions, the full message list and each tool result as returned.
+2. **Replay with recorded tool results.** Stub the tools so they return what they returned in production. Now only the model's decisions vary, and you can see whether the failure is in the model's choice or in your tools.
+3. **Run it several times.** Model output varies between runs. "Fails 6 of 10 times" is a useful baseline; "failed once" is not.
+4. **Change one thing,** then replay the same number of times. A fix that takes failures from 6 in 10 to 0 in 10 is real. One that takes it to 4 is not done.
+5. **Keep the case.** Add the recorded run to your regression set so the bug cannot come back silently. [AI agent testing](/learn/ai-agent-testing) covers building that set.
 
 ```python
-import agentops
+# Replay one recorded run with stubbed tools, N times, and count failures.
+import json
 
-agentops.init(api_key="your-key")
-
-@agentops.record_action("search")
-def search_web(query: str) -> str:
-    return web_search_api.search(query)
-
-@agentops.record_tool("send_email")
-def send_email(to: str, subject: str, body: str) -> dict:
-    return email_api.send(to=to, subject=subject, body=body)
+def replay(run_record, call_model, is_failure, attempts=10):
+    recorded = {(c["name"], json.dumps(c["args"], sort_keys=True)): c["result"]
+                for c in run_record["tool_calls"]}
+    failures = 0
+    for _ in range(attempts):
+        messages = list(run_record["initial_messages"])
+        for _step in range(run_record["max_steps"]):
+            reply = call_model(run_record["model"], run_record["instructions"],
+                               run_record["tools"], messages)
+            messages.append(reply.as_message())
+            if not reply.tool_calls:
+                break
+            for call in reply.tool_calls:
+                key = (call.name, json.dumps(call.args, sort_keys=True))
+                result = recorded.get(key, {"error": "not in recording: the run diverged here"})
+                messages.append(call.result_message(result))
+        failures += is_failure(messages)
+    return failures, attempts
 ```
 
-All LLM calls and tool calls in a run share a `session_id`. The AgentOps dashboard provides a session timeline — every LLM call, tool call, and state transition in chronological order — and cost breakdown per session.
+A call the recording does not contain means the replay has diverged from production. That line is often the most useful output: it shows the exact step where the model chose differently.
 
-### Structured Logging for Post-Mortem Queries
+## Debugging an Agent on OpenLegion Platform
 
-Structured logging — JSON log lines, not plain text — is the prerequisite for effective post-mortem queries.
+OpenLegion Platform runs the agent loop for you, so you debug from the records it keeps rather than from spans you emit. Here is what the API gives you, per the [API reference](https://platform.openlegion.ai/docs/api) and [how it works](https://platform.openlegion.ai/docs/how-it-works):
 
-```json
-{
-  "timestamp": "2026-07-13T14:32:05.847Z",
-  "level": "INFO",
-  "trace_id": "abc123def456",
-  "session_id": "session_xyz789",
-  "step": 14,
-  "agent_id": "research-agent",
-  "operation": "llm_call",
-  "model": "claude-3-5-sonnet-20241022",
-  "input_tokens": 45823,
-  "output_tokens": 412,
-  "finish_reason": "tool_calls",
-  "tool_called": "search_web",
-  "tool_args": {"query": "OpenLegion pricing 2026"},
-  "duration_ms": 1843,
-  "cost_usd": 0.0014
-}
-```
+- **Runs.** `GET /runs` lists runs for an agent or thread. `GET /runs/{id}` gives the status (`queued`, `running`, `completed`, `failed`, `cancelled`, `settling`), what started it (`trigger`), the model it ended on, its cost in micro-dollars, and an `error` with a stable code, a sentence for your user and a `partner_message` for you. A `cap_reached` error names the limit that refused it and when it resets.
+- **Actions.** Every side effect the agent asks for is saved before it runs. `GET /actions?run=` lists them with the tool, the exact input, the policy decision and its reason, whether the run had read untrusted content, the outcome (`succeeded`, `failed`, `refused` or `unknown`), an error code such as `tool_arguments_invalid` or `app_timed_out`, and a receipt once it is done.
+- **Calls to your tools.** `GET /connectors/{id}/calls` lists the last 7 days of calls to your app with status, refusal code and latency. Arguments and results are never returned there.
+- **Local reproduction.** `npx openlegion dev` keeps your agent live in test mode and forwards each verified tool call to your running app, so you can put a breakpoint inside your own tool. It prints a refusal's code.
+- **Retries.** `ctx.action` stays the same when OpenLegion retries the same action, so use it as your idempotency key ([tools guide](https://platform.openlegion.ai/docs/guides/tools)).
 
-**`trace_id` propagation is the prerequisite for post-mortem reconstruction:**
+What it does not give you, as of December 2026: the API does not return the prompts the model received or a step-by-step model transcript. If you need to inspect every model input, a framework you run yourself with a tracer is the better fit for that work.
 
-Every agent run starts with a unique `trace_id` generated at the entry point. That `trace_id` is propagated to every LLM call, tool call, and blackboard write. Post-mortem queries filter by `trace_id`:
+## OpenLegion's Take
 
-```sql
-SELECT timestamp, step, agent_id, operation, model, input_tokens,
-       finish_reason, tool_called, error_type, error_message
-FROM agent_logs
-WHERE trace_id = 'abc123def456'
-ORDER BY timestamp ASC;
-```
+Tracing tells you what happened. It rarely tells you why on its own, and the why is often in the tools. Read the model span before a bad decision and you will usually find that the choice was reasonable given what it saw: a vague description, an unhelpful error, or a result too large to read. So fix the tool before the prompt: a clear error message beats a paragraph of instructions about errors.
 
-Without `trace_id` propagation, correlating which tool call belonged to which agent run in a multi-agent system requires timestamp heuristics that break under concurrency.
+Two habits make agent bugs much cheaper. First, record every side effect as its own object, with its input, the decision that allowed it and its outcome, keyed so a retry cannot run it twice. Second, debug from the last correct step, not the last step. The crash at step 15 is where you noticed. The bug is wherever the run first went wrong.
 
-## Credential and Auth Failure Debugging
+## CTA
 
-### Diagnosing 401/403 Errors in Tool Calls
+**See every action your agent asked for, with its decision and receipt, in a test workspace.**
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [How the Platform runs an agent](https://docs.openlegion.ai/platform/how-it-works)
 
-Auth failures in agent tool calls are among the most misleading because the error appears in the tool result — a 401 JSON response from an external API — rather than as an exception. The agent may then handle it in ways that obscure the root cause: retrying with the same invalid credential, or incorrectly concluding the resource does not exist.
-
-**Step 1 — Identify the failing tool call:**
-
-```sql
-SELECT timestamp, trace_id, step, tool_called, error_type, error_message
-FROM agent_logs
-WHERE (error_message LIKE '%401%' OR error_message LIKE '%403%')
-ORDER BY timestamp DESC
-LIMIT 20;
-```
-
-**Step 2 — Narrow the cause using the symptom pattern:**
-
-| **Symptom** | **Likely cause** |
-|---|---|
-| **401 on all calls from the first step** | Wrong credential name or env var not set |
-| **401 appears mid-run after working for N steps** | Credential expired mid-run (JWT TTL, rotated API key) |
-| **401 on production, works in staging** | Staging credentials used with production endpoint |
-| **403 (not 401)** | Credential valid but insufficient permissions for this endpoint |
-
-**Vault-held credential audit (OpenLegion pattern):**
-
-With vault-held credentials, the audit log records which credential name was accessed (`stripe_api_key`), by which agent (`research-agent`), at which step (timestamp). The credential value is never logged. The entry "credential `stripe_api_key` accessed by `research-agent` at step 7" confirms the correct credential name was used — isolating the problem to credential expiry or endpoint misconfiguration rather than "wrong env var."
-
-Frameworks using `os.environ["STRIPE_API_KEY"]` cannot produce an equivalent audit entry without explicit logging at every access point. Even then, the env var value at that moment is not recoverable without also logging it — which is itself a security violation.
-
-**Credential expiry in long-running agents:**
-
-JWT tokens typically expire after 1–24 hours. An agent run spanning a JWT TTL boundary produces a 401 mid-run with a valid-at-start credential. Fix: refresh the token in the tool executor, not at agent startup:
-
-```python
-class AuthenticatedToolExecutor:
-    def __init__(self, credential_name: str):
-        self.credential_name = credential_name
-        self._token = None
-        self._token_expires_at = 0
-
-    def get_token(self) -> str:
-        if time.time() > self._token_expires_at - 60:  # refresh 60s before expiry
-            self._token = vault.get_credential(self.credential_name)
-            self._token_expires_at = vault.get_credential_expiry(self.credential_name)
-        return self._token
-```
-
-## Post-Mortem: From Failure to Fix
-
-### Reproducing Agent Failures Reliably
-
-Agent failures are often non-deterministic at `temperature > 0`. Reliable reproduction strategies:
-
-**Set `temperature=0`:** most providers support deterministic outputs at `temperature=0` given identical inputs. Pin the exact model version (`claude-3-5-sonnet-20241022`, not `claude-3-5-sonnet-latest`) — "latest" may point to a different version than the one that failed.
-
-**Use trace replay:** replay the exact inputs from the failed production run — same system prompt, same conversation history, same tool results — via LangSmith or AgentOps rather than recreating the scenario manually.
-
-**Isolate the failing step:** once the divergence point is identified (step 14 of a 20-step run), create a minimal reproduction starting at step 14 with the reconstructed context from step 13 — not the full 20-step run:
-
-```python
-context_at_step_13 = load_from_trace(trace_id="abc123", up_to_step=13)
-
-response = model.complete(
-    model="claude-3-5-sonnet-20241022",  # exact version
-    messages=context_at_step_13,
-    tools=tools,
-    temperature=0
-)
-
-# Verify the failure reproduces
-assert response.stop_reason == "tool_calls"
-assert response.tool_calls[0].function.name == "web_search"  # hallucinated name
-assert "web_search" not in [t.name for t in tools]
-```
-
-For the resilience patterns that prevent failures from becoming incidents — `max_iterations` circuit breakers, retry-with-backoff, and graceful degradation — see [AI agent reliability and circuit breaker patterns](/learn/ai-agent-reliability).
-
-### Post-Mortem Template for Agent Failures
-
-Eight required fields:
-
-**1. Incident summary** — observable user or system impact, duration, and scale:
-"The research agent failed on 47 of 312 runs between 14:00 and 16:00 UTC on 2026-07-13 (15% failure rate vs normal <1%). Users received a timeout error. Root cause: tool name mismatch introduced in the 13:45 deployment."
-
-**2. Timestamp-ordered timeline** with `trace_id` and step references, including MTTR.
-
-**3. Root cause** — specific step and mechanism:
-"At step 3 (trace_id: abc123, step: 3), the model called `search_web` — the previous tool name. The 13:45 deployment renamed the tool to `web_search` without updating the system prompt."
-
-**4. Contributing factors** — what architectural gap made the root cause possible:
-"No tool registry validation at agent startup. Tool name mismatch was not detected until the first real production call."
-
-**5. Detection gap** — time from first failure to first alert, and what monitoring would have caught it sooner.
-
-**6. Fix applied** — the specific code or prompt change.
-
-**7. Regression test added to CI:**
-
-```python
-def test_tool_registry_consistency():
-    """Tool names in system prompt must match registered tool registry."""
-    validate_tool_registry(SYSTEM_PROMPT, [t.name for t in tools])
-    # Raises ConfigError if mismatch — catches tool renames before deployment
-```
-
-**8. Prevention measure** — what architectural change prevents the failure class:
-"Added `validate_tool_registry()` call at agent startup. Future tool renames raise `ConfigError` before the agent processes any user request."
-
-## OpenLegion's Take: The Receipt Trail as a Debugging Surface
-
-The hardest part of debugging a broken agent is not finding the error — it is reconstructing what the agent believed to be true at the moment it made the wrong decision. In a stateless web application, the request-response log tells you everything. In a multi-step agent, the relevant state at step 15 is the system prompt, 14 turns of conversation history, 10 tool results, and reasoning traces. Without state reconstruction capability, debugging is guessing.
-
-Three concrete facts that define the OpenLegion debugging architecture:
-
-**Every wake is recorded, timestamped, and agent-attributed.** The full state of any agent run can be reconstructed from the receipts recorded under a given `task_id` — no external SaaS dependency, no in-memory history lost on process exit. Frameworks that accumulate state in-memory have no equivalent post-hoc reconstruction path.
-
-**Credential access is vault-audited, not env-var-opaque.** When a tool call returns a 401, the audit log records which credential name was accessed (`stripe_api_key`), by which agent (`research-agent`), at which step (2026-07-13T14:32:05Z). The value is never logged. Frameworks using `os.environ["STRIPE_API_KEY"]` cannot provide an equivalent audit trail without logging credential values — a security violation. Vault-audited access isolates auth failures to expiry or endpoint misconfiguration in seconds.
-
-**OTel GenAI spans (v1.26.0) emitted at every LLM call** capture `gen_ai.usage.input_tokens` and `gen_ai.response.finish_reasons` at the call level. Combined with `task_id` propagation to every delegation and recorded wake, and `max_iterations` circuit breakers enforced by the platform, the debugging surface is complete: any failure can be localized to a specific step with the exact context that step received.
-
-| **Debugging capability** | **OpenLegion** | **LangChain agents** | **CrewAI** | **AutoGen** | **OpenAI Agents SDK** |
-|---|---|---|---|---|---|
-| **Every wake recorded, timestamped + agent-attributed — full run state reconstructable by task_id prefix** | Yes — receipts as debugging surface | No — in-memory, lost on exit | No — in-memory | No — in-memory | No — in-memory |
-| **Vault credential access audit log — which secret accessed, by which agent, at which step** | Yes — vault audit, value never logged | No — env var, no audit trail | No — env var | No — env var | No — env var |
-| **OTel GenAI spans v1.26.0 at every LLM call (input_tokens, finish_reasons)** | Yes — stable conventions | LangSmith (LangChain-native) | Not built-in | Not built-in | OpenAI dashboard only |
-| **task_id propagated to every delegation, recorded wake, and LLM span** | Yes — platform-level propagation | Manual trace_id required | Manual | Manual | Not enforced |
-| **max_iterations circuit breaker at the platform layer** | Yes — platform-wide | Per-agent, configurable | Per-agent | Per-agent | Not built-in |
-| **Validator stage catches schema/link/content failures before production** | Yes — CI gate before every PR | Not built-in | Not built-in | Not built-in | Not built-in |
+---
 
 <!-- SCHEMA: FAQPage -->
 
 ## Frequently Asked Questions
 
-### What is AI agent debugging?
+### What is agent tracing?
 
-AI agent debugging is the practice of diagnosing and resolving failures in deployed AI agents — identifying the specific step in a multi-step agentic run where reasoning diverged, tool calls failed, or context exceeded its limit — by reconstructing the agent's full state at the failure point from trace spans, audit logs, and blackboard writes. It is distinct from AI agent testing (pre-production validation against known-good inputs) and AI agent observability (ongoing runtime metrics of a healthy system): debugging is reactive investigation of a specific failure requiring tools that can reconstruct what the model believed to be true at the moment it made the wrong decision. The three failure categories documented in the original ReAct paper (arXiv:2210.03629, Yao et al. 2022) and confirmed in production are infinite loops, hallucinated tool names, and context overflow.
+Agent tracing records one agent run as nested spans: the run, each model call with its input and output, each tool call with its arguments and result, and hand-offs between agents. It is the main tool for debugging, because agent failures rarely raise errors. You read the trace to find the first step where the agent went wrong.
 
-### What are the most common AI agent failure modes?
+### How do I debug an AI agent stuck in a loop?
 
-The three failure categories documented in the ReAct paper (arXiv:2210.03629, Yao et al. 2022) and confirmed in production deployments are: infinite loops (the agent reaches the `max_iterations` circuit breaker without producing a final response — caused by tool dependency cycles, repeated tool errors with no fallback strategy, or goal confusion from context overflow); hallucinated tool names (the agent calls a tool with a name not in the registered registry, typically because the system prompt described tools in natural language without specifying exact name strings); and context overflow (the agent loses track of its goal or repeats completed actions because the context window was silently truncated, evicting the original task specification). Each category requires a different debugging approach: iteration logging and dependency cycle analysis for infinite loops, tool registry validation at startup for hallucinated tool names, and per-call `input_tokens` monitoring with threshold alerts for context overflow.
+Open the last few tool spans. If the same call repeats with the same error, the tool's error message is not telling the model what to do next: rewrite it, and add a rule to stop after two identical failures. If two tools alternate, one is missing data the other needs. Keep a turn limit as a backstop, but fix the cause.
 
-### What are OpenTelemetry GenAI spans and how do I use them for agent debugging?
+### What is the difference between agent tracing and observability?
 
-OpenTelemetry GenAI Semantic Conventions v1.26.0 (released May 2024) first introduced standardized span attributes for LLM call tracing: `gen_ai.request.model` (which model was called — catches routing errors), `gen_ai.usage.input_tokens` (context overflow detection — a spike indicates a large tool result was appended; a sudden drop indicates eviction), `gen_ai.usage.output_tokens` (truncation detection — a drop to 1–5 tokens indicates the model hit `max_tokens`), and `gen_ai.response.finish_reasons` (`"stop"` = normal completion, `"length"` = max_tokens hit, `"content_filter"` = content policy rejection, `"tool_calls"` = tool invocation). The debugging workflow: list all LLM spans in the failed run ordered by timestamp, find the span where `finish_reason` changed from expected to unexpected, and examine `input_tokens` at that span to determine if context overflow contributed.
+Tracing records individual runs in detail so you can debug one of them. Observability watches all runs over time: success rate, latency, cost, error rate, alerts. Observability tells you that something is failing; a trace tells you why this run failed. See [AI agent observability](/learn/ai-agent-observability) for the monitoring side.
 
-### How does LangSmith trace replay work for agent debugging?
+### How do I reproduce an AI agent failure?
 
-LangSmith processes over 1 billion LLM traces per month (Q1 2025) and provides trace replay as its core debugging feature: given a trace ID from a failed production run, the LangSmith UI reconstructs the full step-by-step execution showing each LLM call's full input context, the model's output, each tool call with arguments and results, and cumulative token counts and cost. Trace replay enables reliable reproduction of non-deterministic failures by replaying the exact same inputs with `temperature=0` rather than trying to manually recreate the scenario — the model produces the same failure consistently, allowing testing a fix without waiting for recurrence in production. AgentOps (repo created August 2023, 5,700+ GitHub stars as of July 2026) provides comparable session-level replay with `@agentops.record_action` and `@agentops.record_tool` decorators and a timeline view of every call and state transition.
+Save the model ID, instructions, tool definitions, messages and tool results from the failed run. Replay it with tools stubbed to return the recorded results, several times, and count failures. Then change one thing and replay again. A fix counts when the failure rate drops to zero over the same number of attempts.
 
-### How do I debug an AI agent stuck in an infinite loop?
+### Do agent traces store sensitive data?
 
-Set `max_iterations=20` on all production agent loops and log the iteration count at every LLM call so you can observe when an agent is approaching the limit. When an agent hits the circuit breaker, examine the last 5–10 tool calls in the trace to determine whether they form a dependency cycle (each call waiting for the other's result), represent repeated retries of the same failed tool call, or show the agent pursuing a different goal than the original task. For dependency cycles, make tool call ordering explicit in the system prompt; for repeated tool error retries, add an explicit abandon instruction ("If a tool fails twice with the same error, report the error as your Final Answer"); for goal confusion, check whether the original user request is still in the context window at the failure step — if it was evicted, apply context compression or the blackboard pattern.
+Often, yes. The OpenAI Agents SDK captures model and tool inputs and outputs by default, and most tracers record tool arguments and results. Decide what to capture, redact secrets and personal data in tool arguments, and set a retention period. Setting the SDK's `trace_include_sensitive_data` to `False` leaves model inputs and outputs out of its spans.
 
-### How do I debug hallucinated tool names in AI agents?
+### Which agent tracing tool should I use?
 
-Hallucinated tool names occur when the model emits a tool call with a name not in the registered registry, typically because the system prompt described tools in natural language without specifying exact name strings. The immediate fix: grep logs for `ToolNotFoundError`, extract the hallucinated tool name, and compare it against the registered tool list to determine whether it is a naming mismatch (tool renamed in deployment) or a fully invented name (ambiguous system prompt). The structural fix: update the system prompt to include the exact tool name string alongside each description, and add a `validate_tool_registry()` call at agent startup that raises `ConfigError` if any tool name in the system prompt is not in the registered registry — catching mismatches before the first user request.
+Use the one that matches your framework first: the OpenAI Agents SDK traces by default, LangSmith fits LangChain and LangGraph, and Langfuse is open source and accepts OpenTelemetry from many frameworks. If you want to switch backends later, prefer tools that emit OpenTelemetry spans.
 
-### How do I debug context overflow in a long-running AI agent?
+### Can I see the model's prompts on OpenLegion Platform?
 
-Context overflow is the hardest failure to diagnose because the provider often applies automatic truncation without raising an error. Log `gen_ai.usage.input_tokens` at every LLM call and alert when it exceeds 80% of the model's context limit (160,000 tokens for Claude 3.5 Sonnet's 200,000-token window; 102,400 for GPT-4o's 128,000-token window); a sudden drop in `input_tokens` between consecutive steps indicates an eviction occurred. The OpenAI Assistants API is particularly problematic because it applies automatic truncation at approximately 32,000 tokens with no developer-visible eviction policy — what was kept or dropped is invisible to the developer, making post-mortem reconstruction impossible without external logging. Apply context compression proactively: tool result extraction, sliding window history with pinned original request, or the blackboard pattern to keep context at a fixed target size regardless of task length.
+Not through the API as of December 2026. You can read each run's status, model, cost and error, and each action's input, policy decision, outcome and receipt. For step-level model inputs, a framework you run yourself with a tracer is the better choice.
 
-### How do I write a useful post-mortem for an AI agent failure?
+## Related Pages
 
-An effective agent failure post-mortem requires eight components: incident summary (observable user impact), a timestamp-ordered timeline with `trace_id` and step number references, a specific root cause statement citing the exact step and mechanism, contributing factors (what architectural gap made the root cause possible), a detection gap analysis (time from first failure to first alert), the specific fix applied, a regression test added to CI that would have caught the failure, and a prevention measure addressing the failure class. The regression test is the most commonly skipped and most valuable component — a minimal test starting at the divergence step with reconstructed context, verified at `temperature=0`, prevents the same failure class from shipping in future deployments. Without `trace_id` propagation across all LLM calls, tool calls, and blackboard writes, the timeline reconstruction step becomes guesswork.
-
-## Start Debugging with Structured Traces
-
-Agent debugging is state reconstruction. The tools that matter are not error monitors — they are trace replay systems, structured loggers with `trace_id` propagation, and audit logs with per-step attribution.
-
-Set `max_iterations` on every loop. Log `input_tokens` at every LLM call. Put exact tool name strings in every system prompt. Validate the tool registry at startup. Write the regression test before closing the incident ticket.
-
-[Embed agents in your product](/platform) — `task_id` propagated to every delegation and recorded wake, OTel GenAI spans at every LLM call, vault audit logs for credential access, and `max_iterations` circuit breakers enforced by the platform.
+- [AI agent observability: metrics, monitoring and alerts](/learn/ai-agent-observability)
+- [AI agent testing: regression sets and evals](/learn/ai-agent-testing)
+- [AI agent error handling: retries, fallbacks and timeouts](/learn/ai-agent-error-handling)
+- [AI agent tool use: function calling, MCP and approvals](/learn/ai-agent-tool-use)
+- [AI agent context window management](/learn/ai-agent-context-window)
+- [Parallel AI agents: tool calls, fan-out and rate limits](/learn/ai-agent-parallelization)
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-deployment | last_updated: 2026-06-17 -->
 
@@ -7030,516 +6703,208 @@ LangGraph uses a programmatic StateGraph where nodes are Python functions and ed
 | Documentation | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |
 
-<!-- https://www.openlegion.ai/en/learn/ai-agent-parallelization | last_updated: 2026-07-15 -->
+<!-- https://www.openlegion.ai/en/learn/ai-agent-parallelization | last_updated: 2026-12 -->
 
-> This article preserves an earlier description of OpenLegion. On the [hosted Platform](https://www.openlegion.ai/en/platform), each customer has a workspace with spending limits. Code runs in a sandbox. Web search and page fetches run on OpenLegion servers outside it. See the [current security controls](https://www.openlegion.ai/en/security) and [App and Platform access and pricing](https://www.openlegion.ai/en/pricing).
+# Parallel AI Agents: Parallel Tool Calls, Fan-Out and When Not to Parallelize
 
-# AI Agent Parallelization: Fan-Out, asyncio, Checkpointing, and Race Condition Safety
-
-AI agent parallelization is the concurrent execution of multiple agent tasks or tool calls within a single agentic workflow — dispatching independent subtasks simultaneously rather than sequentially, collecting outputs when complete (fan-in), and merging the results. OpenAI enabled `parallel_tool_calls` on November 6, 2023, Anthropic enabled Claude 3 parallel `tool_use` on March 4, 2024, and LangGraph's `Send()` API launched in May 2024; Anthropic's "Building effective agents" (December 2024) documents up to 80% latency reduction for independent workflows. The key risk: race conditions in shared agent state.
+Parallel agents are model calls or whole agent runs working at the same time on independent parts of one task, with their results merged at the end. There are two levels: one model asking for several tool calls in a single turn, and your code fanning out separate agents. This guide covers both as OpenAI, Anthropic and Google document them in December 2026, then rate limits, cost and the cases where sequential work is the better choice.
 
 <!-- SCHEMA: DefinitionBlock -->
 
-> **AI agent parallelization** is the concurrent execution of multiple agent tasks or tool calls within a single agentic workflow — dispatching independent subtasks to run simultaneously rather than sequentially (fan-out), collecting their outputs when complete (fan-in), and merging the results into a unified output — reducing end-to-end latency by up to 80% for workflows whose subtasks have no data dependencies between them, while requiring explicit checkpointing, idempotency design, and rate limiting to prevent race conditions, state corruption, and API rate limit exhaustion.
+> **What are parallel agents?**
+> Parallel agents split a task into branches that do not depend on each other, run them concurrently, and combine the results (fan-out, then fan-in). Each branch keeps its own context, so one branch's search results or logs do not crowd another's. The gain is wall-clock time; the cost is more tokens and more requests at once.
 
-For the broader taxonomy of multi-agent architectures — hierarchical, peer-to-peer, and market-based coordination — see [multi-agent systems and the taxonomy of agent coordination patterns](/learn/multi-agent-systems).
+## Two Kinds of Parallelism
 
-## The Fan-Out/Fan-In Pattern: How Agent Parallelization Works
+| | Parallel tool calls | Parallel agents (fan-out) |
+|---|---|---|
+| Who decides to parallelize | The model, in one response | Your code, or your framework's workflow |
+| What runs at once | Several tool calls from one model turn | Several agent runs, each with its own model calls |
+| Context | One shared conversation | One context per branch |
+| Typical use | Look up three records, fetch two pages | Research five companies, review a document from three angles |
+| Main risks | Calls that depend on each other arrive together | Rate limits, token cost, merging conflicting results |
 
-### Fan-Out: Dispatching Independent Subtasks in Parallel
+Start with parallel tool calls. They need no new architecture, and every major provider supports them. Reach for parallel agents when the branches need separate context or separate instructions.
 
-Fan-out is the dispatch phase: from a single orchestrating step, N independent subtasks are dispatched to run concurrently. The prerequisite for fan-out is **independence**: subtask B can run in parallel with subtask A only if B does not need A's output as its input.
+## Parallel Tool Calls by Provider
 
-**Identifying independent subtask patterns:**
-- Fetching data from N different sources (search 5 databases in parallel)
-- Processing N items of the same type (summarize 10 documents in parallel)
-- Calling N independent APIs (get weather for 5 cities in parallel)
-- Running N agents with different specializations on the same input (have research, legal, and technical agents all analyze the same proposal simultaneously)
+Each provider lets the model request several tool calls in one response. The model asks; your code decides how to run them.
 
-**Partial independence:** subtasks B and C both depend on A but not on each other. Execute A first, then fan-out B and C in parallel, then collect B+C results. Total latency = time(A) + max(time(B), time(C)) instead of time(A) + time(B) + time(C).
+| | OpenAI | Anthropic (Claude) | Google (Gemini) |
+|---|---|---|---|
+| Default | The model may call multiple functions in a single turn | On by default; Claude 4 and later models make parallel calls when a request benefits from several tools | Calls multiple functions at once when they are independent |
+| Turn it off | `parallel_tool_calls: false`: zero or one tool per turn | `disable_parallel_tool_use: true` inside `tool_choice` (not top level): at most one call with `auto`, exactly one with `any` or `tool` | The function-calling guide documents no separate switch; `tool_choice` modes are `auto`, `any`, `none` and `validated` |
+| Sending results back | Match each result to its call by ID | One `tool_result` per call, all in the next user message, before any text; `is_error: true` for a call you skipped | Return model steps exactly as received; the SDKs handle thought signatures for Gemini 3 models |
+| Caveats | The guide documents it for supported models beginning with GPT-5. Built-in tools cannot join a parallel batch. Disable it for the `gpt-4.1-nano-2025-04-14` snapshot, which can repeat calls to the same tool | Sending each result in its own message teaches Claude to stop making parallel calls. Computer use and browser use batches must run in order and stop at the first failure | Dependent calls are made in sequence (compositional calling), for example a location lookup before a weather call |
 
-**Latency math:**
-- 5 independent subtasks x 10s each = 50s sequential
-- Parallel fan-out = 10s (slowest subtask) + 2–5s overhead = 12–15s total
-- **Reduction: ~70–76%**
+Sources, all checked December 2026: [OpenAI function calling](https://developers.openai.com/api/docs/guides/function-calling), [Anthropic parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use), [Gemini function calling](https://aistudio.google.com/docs/function-calling).
 
-Anthropic's multi-agent research ("Building effective agents," December 2024) documents **up to 80% latency reduction** for fully independent workflows.
+### Running the calls: concurrently or in order
 
-For the single-agent execution loop that each parallel branch runs internally — the tool call, result, reasoning cycle within one agent — see [the agentic loop and single-agent execution mechanics](/learn/agentic-workflows).
+Anthropic's docs put it plainly: the API does not prescribe an execution order. You can run the calls concurrently, sequentially in the order they appear, or a mix. Independent, read-only operations are usually safe to run in parallel. Tools with side effects, shared state or ordering requirements may be better run in sequence. The OpenAI Agents SDK starts all local function tool calls a model emits in a turn, and lets you cap how many run at once ([running agents](https://openai.github.io/openai-agents-python/running_agents/), checked December 2026).
 
-### Fan-In: Collecting and Merging Parallel Outputs
-
-Fan-in is the collection phase: after parallel subtasks complete, their outputs are gathered and merged into a single result for the next step.
-
-**Three fan-in strategies:**
-
-**1 — Wait-all (`asyncio.gather`):** wait for all N parallel tasks to complete before proceeding. Simplest pattern. Use `asyncio.wait_for()` with a per-task timeout to prevent an indefinitely hanging task from blocking the entire fan-in:
-
-```python
-import asyncio
-
-async def fan_in_all(subtasks: list, timeout_seconds: float = 30.0):
-    tasks = [asyncio.wait_for(t, timeout=timeout_seconds) for t in subtasks]
-    results = await asyncio.gather(*tasks, return_exceptions=True)
-    successes = [r for r in results if not isinstance(r, Exception)]
-    failures = [r for r in results if isinstance(r, Exception)]
-    return successes, failures
-```
-
-**2 — Wait-first (`asyncio.wait` with `FIRST_COMPLETED`):** proceed as soon as the fastest result arrives. Use for the **redundant agent pattern**: dispatch the same task to multiple agents, use whichever finishes first, cancel the rest:
-
-```python
-tasks = {asyncio.create_task(agent.run(task)) for agent in redundant_agents}
-done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
-
-fastest_result = done.pop().result()
-for task in pending:
-    task.cancel()
-```
-
-**3 — Partial results (`asyncio.as_completed`):** process results as they arrive in completion order. Useful for streaming outputs to a user while other subtasks are still running:
-
-```python
-async for completed_task in asyncio.as_completed(subtasks):
-    result = await completed_task
-    yield result
-```
-
-**Merge strategies:** concatenation (combine all N results into a list), structured merge (each subtask writes to a distinct blackboard key; collector reads all keys), or reduction (aggregate N outputs via sum, consensus, or LLM synthesis). The merge must be **idempotent** when used with checkpointing: running the merge twice on the same inputs must produce the same output.
-
-## Implementing Parallelization: asyncio.gather() vs Thread Pools
-
-### asyncio.gather() for I/O-Bound Agent Tasks
-
-`asyncio.gather(*coroutines, return_exceptions=True)` is the primary primitive for parallelizing I/O-bound agent tasks — LLM API calls, database queries, web requests.
-
-How it works: all coroutines run on the same event loop thread. When one coroutine awaits I/O, the event loop switches to another coroutine that is ready to run. No threads, no GIL overhead, no shared memory hazards. All coroutines run in the same process and memory space.
-
-**`return_exceptions=True` is critical for agent parallelization:**
-
-- Without it: a single failing coroutine raises an exception that cancels all other coroutines in the gather — one bad subtask kills 9 good ones
-- With it: each result in the returned list is either the coroutine's return value or an `Exception` instance — the caller handles failures per-agent without aborting the workflow
-
-```python
-import asyncio
-from typing import Any
-
-async def run_parallel_agents(items: list) -> tuple[list, list[Exception]]:
-    tasks = [process_item(item) for item in items]
-    results = await asyncio.gather(*tasks, return_exceptions=True)
-
-    successes = [r for r in results if not isinstance(r, Exception)]
-    failures  = [r for r in results if isinstance(r, Exception)]
-
-    for i, (item, result) in enumerate(zip(items, results)):
-        if isinstance(result, Exception):
-            logger.error({"item": item, "error": str(result), "step": i})
-
-    return successes, failures
-```
-
-**Limitation:** `asyncio` is not parallel for CPU-bound work. All coroutines run on a single OS thread — Python's GIL prevents true parallel CPU execution. For CPU-bound agent tasks (local model inference, data processing), use `ThreadPoolExecutor` or `ProcessPoolExecutor` instead.
-
-### asyncio.Semaphore() for Backpressure and Rate Limiting
-
-**The thundering herd problem:** when 50 parallel agents all start simultaneously and each calls the same LLM provider in its first step, the resulting burst of 50 concurrent requests hits the provider's rate limit and cascades 429 errors through all 50 agents simultaneously.
-
-`asyncio.Semaphore(n)` limits concurrent operations to at most n at any time — the other agents queue and drain as capacity opens:
-
-```python
-import asyncio
-
-semaphore = asyncio.Semaphore(10)
-
-async def rate_limited_call(item):
-    async with semaphore:
-        return await llm_call(item)
-
-tasks = [rate_limited_call(item) for item in items]
-results = await asyncio.gather(*tasks, return_exceptions=True)
-```
-
-**Setting the semaphore limit (Little's Law):**
-
-```
-max_concurrency = target_RPS x average_latency_seconds
-```
-
-Example: API rate limit 60 req/s, average call latency 2s — max_concurrency = 60 x 2 = 120. Set `Semaphore(100)` to leave 17% headroom for latency variance.
-
-**LLM provider rate limits (2025):**
-
-| **Provider** | **Tier** | **Rate limit** | **req/s** | **Semaphore at 2s latency** |
-|---|---|---|---|---|
-| **OpenAI** | Tier 5 | 10,000 RPM | 167 | Semaphore(280) |
-| **Anthropic** | Tier 4 | 4,000 RPM | 67 | Semaphore(110) |
-| **Google Gemini 1.5 Pro** | — | 1,000 RPM | 17 | Semaphore(28) |
-
-For managing the cost implications of parallel agent execution — N parallel LLM calls multiply token costs Nx — see [LLM cost optimization and token budget management across parallel calls](/learn/llm-cost-optimization).
-
-### ThreadPoolExecutor for CPU-Bound and Blocking Agent Tasks
-
-`ThreadPoolExecutor` is appropriate when agent tasks involve work that blocks the event loop:
-
-1. **CPU-bound work:** local model inference (llama.cpp, vLLM local), heavy data processing, image/audio processing
-2. **Blocking I/O:** synchronous library calls that do not support `async` (some database drivers, legacy HTTP clients)
-3. **Mixed workloads:** some tasks are async-native (LLM API calls via `httpx`) while others require blocking calls
-
-```python
-import asyncio
-from concurrent.futures import ThreadPoolExecutor
-
-executor = ThreadPoolExecutor(max_workers=10)
-
-async def run_blocking_task(func, *args):
-    loop = asyncio.get_event_loop()
-    return await loop.run_in_executor(executor, func, *args)
-
-results = await asyncio.gather(
-    async_llm_call(prompt),
-    run_blocking_task(local_inference, data),
-    return_exceptions=True
-)
-```
-
-**`max_workers` guidance:**
-
-- For blocking I/O tasks: `max_workers = number_of_concurrent_tasks` (threads wait, not compute)
-- For CPU-bound tasks: `max_workers = os.cpu_count()` to avoid context switching overhead
-- Default: `min(32, os.cpu_count() + 4)` (Python 3.8+ default)
-
-**GIL note:** Python's GIL means even `ThreadPoolExecutor` runs only one thread's Python bytecode at a time. CPU-bound tasks that release the GIL (NumPy, PyTorch C++ extensions) benefit from multi-threading. Pure-Python CPU-bound tasks should use `ProcessPoolExecutor` instead for true parallelism.
-
-## Parallel Tool Calls: OpenAI, Anthropic, and LangGraph
-
-### OpenAI parallel_tool_calls and Anthropic Parallel tool_use
-
-**OpenAI parallel function calling (GA: November 6, 2023, GPT-4 Turbo):**
-
-When `finish_reason='tool_calls'` and the `tool_calls` array contains multiple entries, the model has determined these tool calls are independent and can execute concurrently. Each `tool_call` has a unique `id` (`call_abc123`), `function.name`, and `function.arguments` (a JSON string requiring `json.loads()`).
-
-Execute all in parallel, return all results in one follow-up message:
+Here is the pattern for Claude in Python: run the calls with `asyncio.gather`, turn exceptions into error results, and send every result back in one message.
 
 ```python
 import asyncio, json
+import anthropic
 
-async def handle_parallel_tool_calls(response, tool_registry: dict):
-    tool_calls = response.choices[0].message.tool_calls
+client = anthropic.AsyncAnthropic()
 
-    async def execute_one(tc):
-        fn = tool_registry[tc.function.name]
-        args = json.loads(tc.function.arguments)
-        result = await fn(**args)
-        return {"tool_call_id": tc.id, "role": "tool", "content": str(result)}
+async def run_tool(call, tools_by_name):
+    try:
+        result = await tools_by_name[call.name](**call.input)
+        return {"type": "tool_result", "tool_use_id": call.id, "content": json.dumps(result)}
+    except Exception as exc:
+        return {"type": "tool_result", "tool_use_id": call.id,
+                "content": f"{type(exc).__name__}: {exc}", "is_error": True}
 
-    tool_results = await asyncio.gather(
-        *[execute_one(tc) for tc in tool_calls],
-        return_exceptions=True
-    )
-    return tool_results
-
-response = client.chat.completions.create(
-    model="gpt-4o",
-    messages=messages,
-    tools=tools,
-    parallel_tool_calls=False  # disable for sequential-only scenarios
-)
+async def agent_step(messages, tool_specs, tools_by_name):
+    response = await client.messages.create(
+        model="claude-sonnet-5-5", max_tokens=2048, tools=tool_specs, messages=messages)
+    messages.append({"role": "assistant", "content": response.content})
+    calls = [block for block in response.content if block.type == "tool_use"]
+    if not calls:
+        return response  # final answer
+    results = await asyncio.gather(*(run_tool(c, tools_by_name) for c in calls))
+    messages.append({"role": "user", "content": list(results)})  # one message, results only
+    return None
 ```
 
-**Latency example:** 5 independent tool calls each taking 300ms:
-- Sequential: 5 x 300ms = 1,500ms
-- Parallel: 300ms + ~100ms overhead = 400ms — **73% reduction**
+If two calls in a batch depend on each other, you have two options from Anthropic's troubleshooting guide: run the batch in order and stop at the first failure, returning `is_error: true` for the rest, or run in parallel and return the natural error for a call whose prerequisite was missing. Claude reissues it next turn. Adding "Only batch tool calls that are independent of each other" to the system prompt reduces such batches.
 
-**Anthropic Claude 3 parallel tool_use (GA: March 4, 2024, Claude 3 Sonnet):**
+## Fan-Out and Fan-In: Running Whole Agents in Parallel
 
-When `stop_reason='tool_use'` and the response `content` array contains multiple `tool_use` blocks, execute all in parallel. Key differences from OpenAI:
+Anthropic's "Building effective agents" (December 19, 2024) describes two forms of parallelization: **sectioning**, which breaks a task into independent subtasks run in parallel, and **voting**, which runs the same task several times for diverse outputs. Its examples include one model answering while another screens the query, and several prompts each reviewing code for vulnerabilities ([article](https://www.anthropic.com/engineering/building-effective-agents), checked December 2026).
 
-- `tool_use` blocks have unique ids (`toolu_01A09q90...`)
-- `input` field is a **parsed dict** (not a JSON string — no `json.loads()` needed)
-- Claude is conservative: only parallelizes clearly independent calls
-- Maximum **64 tools per request** across all parallel `tool_use` blocks
-- Return a single `user` message with multiple `tool_result` blocks
+### Framework primitives
 
-```python
-async def handle_anthropic_parallel_tools(response, tool_registry: dict):
-    tool_use_blocks = [b for b in response.content if b.type == "tool_use"]
-
-    async def execute_one(block):
-        fn = tool_registry[block.name]
-        result = await fn(**block.input)  # input is already a dict
-        return {
-            "type": "tool_result",
-            "tool_use_id": block.id,
-            "content": str(result)
-        }
-
-    tool_results = await asyncio.gather(
-        *[execute_one(b) for b in tool_use_blocks],
-        return_exceptions=True
-    )
-    return {"role": "user", "content": tool_results}
-```
-
-For the full function calling protocol — tool schema design, strict JSON Schema, and tool error handling that underpins parallel tool calls — see [function calling and parallel tool call implementation](/learn/ai-agent-tool-use).
-
-### LangGraph Send() API: Parallel Node Execution
-
-**LangGraph v0.1 (May 2024)** introduced the `Send()` API for parallel node execution in `StateGraph`:
-
-```python
-from langgraph.graph import StateGraph, START, END
-from langgraph.types import Send
-from typing import TypedDict, Annotated
-import operator
-
-class WorkflowState(TypedDict):
-    items: list[str]
-    results: Annotated[list, operator.add]  # reducer: append all parallel results
-
-def dispatch_parallel(state: WorkflowState):
-    return [Send("worker_node", {"item": x, "index": i})
-            for i, x in enumerate(state["items"])]
-
-async def worker_node(state: dict) -> dict:
-    result = await process_item(state["item"])
-    return {"results": [result]}
-
-def collector_node(state: WorkflowState) -> dict:
-    merged = merge_results(state["results"])
-    return {"final_output": merged}
-```
-
-**Checkpointing for parallel state safety:**
-
-LangGraph's checkpointer serializes state writes from parallel branches using distinct namespaces:
-
-```
-checkpoint key = graph_id + thread_id + branch_id + step_id
-```
-
-No two parallel branches write to the same checkpoint key. If a parallel branch fails mid-execution, the graph resumes from that branch's last successful checkpoint — not from the beginning of the entire graph.
-
-```python
-from langgraph.checkpoint.sqlite import SqliteSaver
-from langgraph.checkpoint.postgres import PostgresSaver
-
-checkpointer = SqliteSaver.from_conn_string("checkpoints.db")     # development
-checkpointer = PostgresSaver.from_conn_string(DATABASE_URL)         # production
-
-app = graph.compile(checkpointer=checkpointer)
-result = await app.ainvoke(
-    {"items": items},
-    config={"configurable": {"thread_id": run_id}}
-)
-```
-
-## Race Conditions, Partial Failures, and Idempotency
-
-### Race Conditions in Shared Agent State
-
-The most dangerous failure mode of parallel agent execution is a **race condition in shared state**: two or more parallel agents read the same state, make independent decisions, and write back to the same key. The second write overwrites the first — silently losing the first agent's result.
-
-**The classic race:**
-
-```
-t=0: Agent A reads state["findings"] = []
-t=0: Agent B reads state["findings"] = []
-t=1: Agent A appends "finding_A" -> writes ["finding_A"]
-t=2: Agent B appends "finding_B" -> writes ["finding_B"]  <- overwrites A's result
-
-final state["findings"] = ["finding_B"]  # A's finding is lost
-```
-
-No error was raised. The agent returned 200. The result is wrong and will not be caught by a test that runs agents sequentially.
-
-**Prevention strategies:**
-
-**Strategy 1 — Disjoint state keys (preferred):** each parallel agent writes to a distinct key. A collector node merges the keys after fan-in:
-
-```python
-async def worker_agent(agent_id: str, task: str, state: dict) -> dict:
-    result = await process(task)
-    return {f"result_{agent_id}": result}  # distinct key per agent
-
-def collector(state: dict) -> dict:
-    all_results = [state[f"result_{aid}"] for aid in agent_ids if f"result_{aid}" in state]
-    return {"merged_findings": merge(all_results)}
-```
-
-**Strategy 2 — Atomic database operations:**
-
-```python
-db.execute("UPDATE state SET findings = array_append(findings, %s)", [new_finding])
-```
-
-**Strategy 3 — Optimistic locking:**
-
-```python
-updated = db.execute(
-    "UPDATE state SET findings = %s, version = version + 1 "
-    "WHERE key = 'findings' AND version = %s",
-    [new_data, current_version]
-)
-if updated.rowcount == 0:
-    raise ConcurrentWriteConflict("Version mismatch — retry")
-```
-
-**Strategy 4 — LangGraph checkpointing:** serializes writes to shared state via database transactions at node boundaries.
-
-For the broader resilience patterns — circuit breakers, retry-with-backoff, and graceful degradation under provider outages — see [AI agent reliability and circuit breaker patterns for parallel failures](/learn/ai-agent-reliability).
-
-### Partial Failure Handling in Parallel Agent Workflows
-
-**Fail-fast vs best-effort:**
-
-| **Mode** | **`return_exceptions`** | **When to use** |
+| Framework | Primitive | How results merge (checked December 2026) |
 |---|---|---|
-| **Fail-fast** | `False` (default) | All N results are required; any failure aborts the workflow |
-| **Best-effort** | `True` | Partial results are sufficient; workflow continues with successful results |
+| LangGraph | `Send`, to run the same node once per item with its own input; several outgoing edges also run in parallel | Parallel nodes share one super-step. Without a reducer, an update overwrites the previous value; use a reducer such as `operator.add` on a list to collect every branch ([graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)) |
+| Google ADK | `ParallelAgent`, which starts every sub-agent's `run_async()` concurrently | Branches do not share conversation history, but they share session state. Give each sub-agent an `output_key` and read them in a later agent; event order is not deterministic. ADK now recommends graph-based workflows over these template workflows ([parallel agents](https://adk.dev/agents/workflow-agents/parallel-agents/)) |
+| Claude Code | Subagents, agent view, agent teams (experimental, off by default), dynamic workflows and projects | Subagents report a summary back to the session that started them. Worktrees give each session its own checkout so parallel edits do not collide. The docs note that several sessions or subagents at once multiply token usage ([run agents in parallel](https://code.claude.com/docs/en/agents)) |
+| Plain code | `asyncio.gather`, `Promise.all` or a job queue | You choose the merge, the timeout and what happens when a branch fails |
 
-**Per-agent retry (not workflow-level retry):**
-
-```python
-async def resilient_agent(item, max_retries: int = 3):
-    for attempt in range(max_retries):
-        try:
-            return await process_item(item)
-        except TransientError as e:
-            if attempt == max_retries - 1:
-                raise
-            await asyncio.sleep(2 ** attempt)
-```
-
-**Compensation (rollback) for partial writes:**
-
-When parallel writes partially succeed before a fatal failure, roll back successful writes to avoid leaving shared state inconsistent:
+### Fan-out in plain Python, with a concurrency cap
 
 ```python
-committed_agents = []
-try:
-    for agent in parallel_agents:
-        result = await agent.run()
-        committed_agents.append(agent)
-except FatalError:
-    for agent in committed_agents:
-        await agent.rollback()
-    raise
+import asyncio
+
+async def fan_out(subtasks, run_agent, max_concurrent=4, timeout_s=120):
+    gate = asyncio.Semaphore(max_concurrent)   # stay under your rate limits
+
+    async def branch(key, task):
+        async with gate:
+            return key, await asyncio.wait_for(run_agent(task), timeout=timeout_s)
+
+    results = await asyncio.gather(*(branch(k, t) for k, t in subtasks.items()),
+                                   return_exceptions=True)
+    merged, failed = {}, []
+    for item in results:
+        if isinstance(item, BaseException):
+            failed.append(repr(item))
+        else:
+            key, output = item
+            merged[key] = output               # merge by key, never by arrival order
+    return merged, failed
 ```
 
-### Idempotency: Safe Parallel Execution and Retry
+### Fan-in rules that save debugging time
 
-An **idempotent operation** produces the same result regardless of how many times it executes with the same inputs — the critical property for parallel agents that may be retried after partial failures.
+- **Merge by key, not by arrival order.** Branches finish in a different order every run.
+- **Decide in advance which branches are required.** If the pricing branch fails, can the report ship without it? Write that rule down instead of discovering it.
+- **Give every branch a timeout and a budget.** One slow branch should not hold the whole result, and one looping branch should not spend the whole budget.
+- **Keep shared state write-once per branch.** Two branches writing the same key is the parallel version of a race condition. ADK's docs advise against one branch reading a key another branch is still writing.
+- **Write side effects after the merge,** from one place, not from inside branches.
 
-**Idempotency keys at dispatch time:**
+## Rate Limits: Where Parallel Agents Fail First
 
-```python
-async def fan_out_with_idempotency(items: list, run_id: str):
-    tasks = []
-    for i, item in enumerate(items):
-        idempotency_key = f"{run_id}_{i}_{hash(str(item))}"
-        tasks.append(idempotent_process(item, idempotency_key=idempotency_key))
-    return await asyncio.gather(*tasks, return_exceptions=True)
+Parallelism converts time into concurrent requests, and providers limit requests and tokens per minute.
 
-async def idempotent_process(item, idempotency_key: str):
-    existing = await db.get_result(idempotency_key)
-    if existing:
-        return existing
-    result = await process(item)
-    await db.set_result(idempotency_key, result)
-    return result
-```
+- **OpenAI** limits requests per minute and per day, tokens per minute and per day, and images per minute, at the organization and project level. Exceeding them returns a `429`. Treat `Retry-After` as a minimum wait; without it, back off with growing, randomised waits. Failed requests count toward the per-minute limit, so tight retry loops make things worse ([rate limits](https://developers.openai.com/api/docs/guides/rate-limits), checked December 2026).
+- **Anthropic** limits requests, input tokens and output tokens per minute for each model class, using a token bucket that refills continuously. Short bursts can exceed a limit: 60 requests per minute may be enforced as 1 per second. A sharp increase in usage can return a 429 even under your limits (a ramp limit, `ramp_limit_exceeded`), so start bulk jobs at a low rate and spread requests. Cached input tokens do not count toward the input-token limit ([rate limits](https://platform.claude.com/docs/en/api/rate-limits), checked December 2026).
 
-**UPSERT for parallel safety:**
+In practice: size your concurrency cap from your actual limits, not from the number of subtasks; read the remaining-quota headers; ramp up instead of firing everything at once; and cache the prefix every branch shares (instructions, tool definitions, the source document). More on limits in [AI agent rate limiting](/learn/ai-agent-rate-limiting).
 
-```sql
-INSERT INTO agent_results (task_id, branch_id, result, updated_at)
-VALUES (%s, %s, %s, NOW())
-ON CONFLICT (task_id, branch_id)
-DO UPDATE SET result = EXCLUDED.result, updated_at = NOW();
-```
+## Cost: Faster Is Not Cheaper
 
-**LangGraph's checkpoint namespace is an idempotency key:** `graph_id + thread_id + branch_id + step_id`. Re-running the same parallel branch returns the cached checkpoint result.
+Parallel agents save wall-clock time. They do not save tokens, and usually add them, because each branch repeats the shared context. Anthropic reported that in its multi-agent research system, agents used about 4 times the tokens of chat and multi-agent systems about 15 times, while parallel subagents and parallel tool calls cut research time by up to 90% for complex queries ([how we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), checked December 2026).
 
-## Security: Credential Isolation in Parallel Agent Execution
+If nobody is waiting for the answer, a batch API is often the better trade: OpenAI's Batch API costs 50% less than synchronous calls and completes within 24 hours, with its own rate limits ([Batch API](https://developers.openai.com/api/docs/guides/batch)); Anthropic's Message Batches API also costs 50% less, with most batches finishing in under an hour ([batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing)), both checked December 2026. For other levers, see [LLM cost optimization](/learn/llm-cost-optimization).
 
-### The Credential Contention Problem in Parallel Execution
+## When Not to Parallelize
 
-When N parallel agents all call the same external API with the same credential, the naive implementation stores the credential in a shared environment variable accessible to all N agent processes.
+- **The steps depend on each other.** If step B needs A's output, running them together only produces a failed B.
+- **The work changes things.** Sends, writes, payments and deletes need a defined order, one idempotency key each, and usually a person's approval for some of them. Parallelize the reads before them.
+- **The branches need the same context.** Anthropic notes that domains where all agents must share the same context, or with many dependencies between agents, are a poor fit for multi-agent systems today, and that coding has fewer truly parallelizable subtasks than research.
+- **The subtasks are small.** Below a few seconds each, the overhead of another agent (instructions, tool definitions, a merge step) costs more than it saves.
+- **Your rate limits are low.** Ten parallel branches on a limit that allows two concurrent requests are just ten queued requests with extra retries.
+- **You need one consistent voice.** Five branches drafting five sections will read like five authors. Draft in parallel, then edit in one pass.
 
-**Security problems with shared credential env vars:**
+## Parallel Agents on OpenLegion Platform
 
-1. **Exposure radius:** if any one of the N parallel agents is compromised via prompt injection or a supply chain attack, the attacker accesses the env var — getting the credential used by all N agents
-2. **Audit opacity:** the log shows the credential was used N times, but cannot attribute specific API calls to specific agents
-3. **Rotation complexity:** rotating the credential requires restarting all N running agents
+On OpenLegion Platform, the documented unit of work is a run, and runs on one agent take turns: a message sent while the agent is busy is saved and answered when the current run ends ([how it works](https://platform.openlegion.ai/docs/how-it-works)). Parallel work therefore happens across agents, not inside one agent's queue.
 
-**Vault-held credential injection (OpenLegion pattern):**
+- **`team.delegate`** starts a temporary helper agent for one self-contained objective, with narrowed tools and budget, and it reports back once ([platform tools](https://platform.openlegion.ai/docs/platform-tools)).
+- **`team.hand_off` and `team.ask`** pass a task or a question to another agent on the template's team, with a deadline.
+- **Budgets bound the fan-out.** Each run reserves its whole budget before it starts. If runs in flight hold the credits a new one needs, it waits (`workspace_busy`), and each workspace has daily and period caps ([usage and launch](https://docs.openlegion.ai/platform/usage-and-launch)).
 
-Each parallel agent receives its credential injected per-request, outside the model. The credential value is never written to any agent process's environment. A compromise of one parallel agent has no access to the credential. Credential rotation in the vault takes effect on the next request without restarting agents. The audit log records `agent_id`, `credential_name`, and `timestamp` per access — not just "this credential was used N times."
+What OpenLegion does not give you is a general fan-out primitive such as LangGraph's `Send` or ADK's `ParallelAgent`. If your product is a fixed data pipeline that maps one step over thousands of items, a workflow framework or a batch API fits that job better.
 
-## OpenLegion's Take: Parallel Agents Need Isolated Execution, Not Shared State
+## OpenLegion's Take
 
-Parallelization is the highest-impact latency optimization available to agent builders — and the source of the most subtle production failures. Sequential agent failures are linear: step 3 failed because step 2 produced bad output. Parallel agent failures are non-linear: agents 3A and 3B succeed individually, but their combined writes to shared state corrupt it in ways that only manifest when a specific write interleaving occurs.
+Parallelize reads, serialize writes. Most of the latency win comes from parallel tool calls inside one agent: three lookups in one turn instead of three turns. That costs almost nothing to adopt. Whole parallel agents are worth their extra tokens when each branch needs its own context, such as researching five companies, and not before.
 
-Three concrete facts about parallel agent failures in production:
+When you do fan out, treat each branch like a small job with a budget, a timeout and a required-or-optional flag, and merge in code you can read. The failures in parallel agent systems are rarely clever. They are a branch that never returned, two branches that wrote the same key, or a burst that ran into a rate limit.
 
-**Race conditions in agent state are silent.** The agent returns 200. The output passes validation. The result is wrong. Agent A wrote `["finding_A"]` to `state["findings"]`; agent B overwrote it with `["finding_B"]`. Neither A nor B raised an exception. A sequential test run would never catch this because sequential execution eliminates the write interleaving that causes the corruption. The correct architecture eliminates shared write targets entirely: each parallel agent writes to a distinct key; a collector node merges after all branches complete.
+## CTA
 
-**Thundering herd against LLM provider rate limits is avoidable with one primitive.** OpenAI Tier 5 is 10,000 RPM (167 req/s); Anthropic Tier 4 is 4,000 RPM (67 req/s); Gemini 1.5 Pro is 1,000 RPM (17 req/s). Fan-out to 50 parallel agents all calling Anthropic simultaneously produces a burst of 50 requests in the same 50ms window — well above rate limit thresholds. `asyncio.Semaphore()` with a Little's Law-sized limit turns a thundering herd into a rate-limit-safe stream with no retries and no wasted compute from 429-triggered agent failures.
+**Give each helper agent its own tools and budget slice, in a test workspace.**
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [How the Platform runs an agent](https://docs.openlegion.ai/platform/how-it-works)
 
-**Vault-held credentials eliminate the parallel execution credential blast radius.** LangGraph, CrewAI, AutoGen, and LangChain implement parallel execution with shared `os.environ` credential storage: all N parallel agents share the same env var value. A prompt injection attack against one of 50 agents yields the credential used by all 50. OpenLegion resolves credentials outside the model, so each parallel agent receives credential resolution per-request — the env var containing the actual credential value does not exist in the agent process. A compromise of agent N=3 yields nothing.
-
-| **Parallelization property** | **OpenLegion** | **LangGraph** | **CrewAI** | **AutoGen** | **LangChain agents** |
-|---|---|---|---|---|---|
-| **Per-agent vault credential injection at request time — no shared env var across parallel agents** | Yes — resolved outside the model | No — env var | No — env var | No — env var | No — env var |
-| **Disjoint task keys per parallel agent — no read-modify-write race conditions** | Yes — hierarchical key design, collector node merges | Partial — checkpointer serializes, merge logic is user-defined | No — shared crew state | No — shared agent state | No — shared memory |
-| **asyncio.Semaphore() backpressure — parallel agents cannot thundering-herd provider rate limits** | Yes — platform-enforced backpressure | User-defined | Not built-in | Not built-in | Not built-in |
-| **task_id + branch_id idempotency keys on parallel tool calls** | Yes — task_id propagated by the platform | Yes — checkpoint namespace (graph_id + thread_id + branch_id) | No | No | No |
-| **max_parallelism enforced by the platform** | Yes — operator-configured ceiling | User-defined | Not enforced | Not enforced | Not enforced |
-| **Partial failure resume from checkpoint (not full restart)** | Yes — task key-level recovery | Yes — SQLite/Postgres checkpoint resume | No — full restart | No — full restart | No — full restart |
+---
 
 <!-- SCHEMA: FAQPage -->
 
 ## Frequently Asked Questions
 
-### What is AI agent parallelization?
+### What are parallel agents?
 
-AI agent parallelization is the concurrent execution of multiple agent tasks or tool calls within a single agentic workflow — dispatching independent subtasks to run simultaneously rather than sequentially (fan-out), collecting their outputs when complete (fan-in), and merging the results into a unified output for the next step. The primary benefit is latency reduction: Anthropic's multi-agent research ("Building effective agents," December 2024) documents up to 80% latency reduction vs sequential execution for workflows whose subtasks have no data dependencies between them. The prerequisite is independence: subtask B can run in parallel with subtask A only if B does not need A's output as its input; identifying and separating independent from dependent subtasks is the core design challenge.
+Parallel agents are agent runs, or tool calls, that work at the same time on independent parts of one task, with their results merged afterwards. They shorten wall-clock time and keep each branch's context focused. They cost more tokens and more concurrent requests, so they suit tasks that split cleanly into independent pieces.
 
-### How do OpenAI parallel tool calls work?
+### How do I turn off parallel tool calls in OpenAI?
 
-OpenAI parallel function calling (GA November 6, 2023, GPT-4 Turbo) allows the model to return multiple `tool_call` objects in a single response's `tool_calls` array when `finish_reason='tool_calls'`, indicating the model has determined those tool calls can execute concurrently. Each `tool_call` has a unique `id`, `function.name`, and `function.arguments` (a JSON string); the caller executes all in parallel using `asyncio.gather()` and returns all results in a single follow-up message with one `role='tool'` message per `tool_call_id`. The latency benefit: 5 independent tool calls each at 300ms = 1,500ms sequential vs 400ms parallel (73% reduction); disable with `parallel_tool_calls=False` when tool calls must execute in a specific order.
+Set `parallel_tool_calls` to `false`. The model then calls zero or one tool per turn. OpenAI's docs recommend this for the `gpt-4.1-nano-2025-04-14` snapshot, which can repeat calls to the same tool, and note that built-in tools cannot be part of a parallel batch.
 
-### How does Anthropic Claude support parallel tool use?
+### How do I disable parallel tool use in Claude?
 
-Anthropic Claude 3 (GA March 4, 2024) supports parallel tool use: when `stop_reason='tool_use'` and the response `content` array contains multiple `tool_use` blocks, all tool calls should be executed in parallel; each `tool_use` block has a unique id and the caller returns a single `user` message with multiple `tool_result` blocks each referencing its `tool_use_id`. Claude's parallel tool use is intentionally conservative — it only issues multiple simultaneous `tool_use` blocks when the calls are clearly independent; for dependent calls (output of A is input to B), Claude issues them sequentially across multiple turns. The maximum is 64 tools per request across all parallel `tool_use` blocks, and unlike OpenAI, the `input` field is already a parsed dict (not a JSON string requiring `json.loads()`).
+Set `disable_parallel_tool_use: true` inside the `tool_choice` object, not at the top level of the request. With `tool_choice` set to `auto`, Claude calls at most one tool per response. With `any` or `tool`, it calls exactly one, on models that support forced tool use.
 
-### What is asyncio.gather() and when should I use it for agent parallelization?
+### Why is Claude not making parallel tool calls?
 
-`asyncio.gather(*coroutines, return_exceptions=True)` executes all provided coroutines concurrently on the same event loop thread — the event loop switches between coroutines when one awaits I/O (LLM API call, database query, web request), achieving concurrency without threads or GIL overhead. The `return_exceptions=True` parameter is critical: without it, a single failing coroutine cancels all others; with it, each result is either the coroutine's return value or an `Exception` instance, allowing per-agent failure handling without aborting the entire parallel workflow. `asyncio.gather()` is appropriate for I/O-bound agent tasks (the dominant case — LLM agents spend most of their execution time awaiting API responses); for CPU-bound tasks (local model inference, data processing), use `ThreadPoolExecutor` via `asyncio.get_event_loop().run_in_executor()` to avoid blocking the event loop.
+The most common cause is message formatting. If you send each tool result in its own user message, Claude learns to stop batching. Send every `tool_result` for a turn together in one user message, before any text. A system prompt that asks for independent calls to be batched also helps.
 
-### What is asyncio.Semaphore() and how does it prevent thundering herd in parallel agents?
+### Does Gemini support parallel function calling?
 
-`asyncio.Semaphore(n)` limits concurrent operations to at most n at any time — when n operations are running, additional operations wait until one completes — preventing the thundering herd problem where N parallel agents simultaneously send N API requests and exhaust the provider's rate limit. The pattern: `semaphore = asyncio.Semaphore(10); async def rate_limited_call(item): async with semaphore: return await llm_call(item)` — at most 10 LLM calls run concurrently; the semaphore limit formula is `target_RPS x average_latency_seconds` (Little's Law). LLM provider rate limits as of 2025: OpenAI Tier 5 at 10,000 RPM (167 req/s); Anthropic Tier 4 at 4,000 RPM (67 req/s); Google Gemini 1.5 Pro at 1,000 RPM (17 req/s) — set the semaphore at ~80% of the calculated maximum to leave headroom.
+Yes. Gemini's function-calling guide shows the model calling multiple functions at once when they are independent, and calling them in sequence when one depends on another. With the Gemini 3 series, return the model's steps exactly as received; the SDKs handle thought signatures for you.
 
-### What is LangGraph's Send() API and how does it enable parallel agent execution?
+### How many AI agents can I run in parallel?
 
-LangGraph v0.1 (May 2024) introduced the `Send()` API for parallel node execution in `StateGraph`: a node function returns a list of `Send('node_name', state_copy)` objects to dispatch N copies of the current state to N parallel invocations of the named node; LangGraph schedules all N invocations concurrently and collects their outputs via a state reducer before invoking downstream nodes. LangGraph's checkpointing (SqliteSaver for development, PostgresSaver for production) serializes state writes from parallel branches into distinct namespaces (`graph_id + thread_id + branch_id`), preventing write conflicts and enabling resume-from-checkpoint on partial failure. The `Send()` API implements map-reduce: the sending node maps N items to N worker nodes in parallel; a collector node reduces all N results and is invoked only after all parallel branches complete.
+As many as your rate limits and budget allow, which is usually fewer than you expect. Count requests and tokens per minute for your tier, cap concurrency below that, and ramp up gradually: Anthropic's ramp limits can return 429 errors after a sudden jump even when you are under your limits.
 
-### What are race conditions in parallel AI agents and how do I prevent them?
+### Are parallel agents the same as a multi-agent system?
 
-A race condition in parallel agent state occurs when two or more concurrent agents read the same state, make independent decisions, and write back to the same key — the second write overwrites the first, silently losing the first agent's result; this is non-deterministic (only occurs when writes interleave in a specific order) and will not be caught by sequential tests. The primary prevention is disjoint state keys: each parallel agent writes to a distinct key (`result_agent_A`, `result_agent_B`) with no shared write targets; a collector node merges distinct keys after fan-in, eliminating write conflicts because no two agents ever write to the same key. For unavoidable shared state, use atomic database operations (SQL `UPSERT`/`INSERT ... ON CONFLICT`, Redis atomic operations) rather than read-modify-write patterns, or use LangGraph's checkpointer which serializes writes via database transactions at node boundaries.
+Not quite. Parallel agents are one pattern inside multi-agent systems: independent branches run at once and merge. Multi-agent systems also include hand-offs, supervisors and agents that talk to each other in sequence. See [multi-agent systems](/learn/multi-agent-systems) for the other patterns.
 
-### How should I handle partial failures in parallel agent workflows?
+## Related Pages
 
-The two design decisions are: fail-fast (`asyncio.gather` without `return_exceptions=True`) — any agent failure aborts the entire workflow, appropriate when all N results are required; or best-effort (`return_exceptions=True`) — agent failures are captured as `Exception` instances and the workflow continues with successful results, appropriate when partial results are sufficient. Retry individual failing agents with per-agent exponential backoff (`await asyncio.sleep(2**attempt)`) rather than retrying all N agents because one failed — this wastes the N-1 successful results. For parallel writes that partially succeed before a fatal failure, implement compensation (roll back successful writes) or design all writes as idempotent upserts so retries of failed agents cannot duplicate the successful agents' side effects.
-
-## Ship Parallel Agent Workflows That Stay Safe
-
-Fan-out/fan-in delivers real latency gains — 5 independent 10-second subtasks become 12 seconds, not 50. OpenAI, Anthropic, and LangGraph all ship native parallel execution primitives. The implementation is `asyncio.gather()` with `return_exceptions=True` and `asyncio.Semaphore()` for backpressure.
-
-The failure modes to design against before scaling: disjoint state keys (not shared write targets), idempotency keys on all parallel tool calls, and per-agent credential injection (not shared env vars).
-
-[Embed agents in your product](/platform) — disjoint task keys per parallel agent, vault credential injection per-request outside the model, `asyncio.Semaphore()` backpressure enforced by the platform, and `max_parallelism` bounded by operator configuration.
+- [AI agent orchestration: routing, hand-offs and supervisors](/learn/ai-agent-orchestration)
+- [Multi-agent systems: architectures and coordination patterns](/learn/multi-agent-systems)
+- [AI agent tool use: function calling, MCP and approvals](/learn/ai-agent-tool-use)
+- [AI agent rate limiting](/learn/ai-agent-rate-limiting)
+- [LLM cost optimization](/learn/llm-cost-optimization)
+- [AI agent debugging: agent tracing and replay](/learn/ai-agent-debugging)
 
 <!-- https://www.openlegion.ai/en/learn/ai-agent-planning | last_updated: 2026-06-23 -->
 
@@ -17852,208 +17217,144 @@ The SDK uses LLM-driven handoffs — flexible but unpredictable. OpenLegion uses
 | Documentation | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |
 
-<!-- https://www.openlegion.ai/en/comparison/openclaw | last_updated: 2026-03 -->
+<!-- https://www.openlegion.ai/en/comparison/openclaw | last_updated: 2026-12 -->
 
-> This article preserves an earlier description of OpenLegion. On the [hosted Platform](https://www.openlegion.ai/en/platform), each customer has a workspace with spending limits. Code runs in a sandbox. Web search and page fetches run on OpenLegion servers outside it. See the [current security controls](https://www.openlegion.ai/en/security) and [App and Platform access and pricing](https://www.openlegion.ai/en/pricing).
+# OpenLegion vs OpenClaw: an OpenClaw Alternative With Nothing to Host
 
-# OpenLegion vs OpenClaw: Security-First Framework vs the 248K-Star Giant
-
-OpenClaw is the fastest-growing open-source project in history. Launched in November 2025, it rocketed from 9,000 to 248,000+ GitHub stars in three months — pioneering the concept of a personal AI assistant that connects to 20+ messaging platforms and takes real actions on your machine. The project spawned an entire ecosystem of alternatives (ZeroClaw, NanoClaw, nanobot, PicoClaw, OpenFang) after its original creator departed the project in early 2026.
-
-OpenLegion is a security-first [AI agent framework](/learn/ai-agent-platform) with a sandboxed run for every task, vault-held credentials, per-agent budget enforcement, and goal-and-task coordination (goals → tasks → agents).
-
-OpenClaw and OpenLegion share a vision — AI agents that act autonomously — but their architectures reflect fundamentally different threat models. OpenClaw treats the agent as a trusted collaborator. OpenLegion treats the agent as an untrusted workload.
+OpenClaw is a free, open-source AI assistant that you run on your own computer or server and talk to from WhatsApp, Telegram, Slack or iMessage. OpenLegion App is an OpenClaw alternative with nothing to install, host or patch: a team of AI agents in your web browser that asks before it acts in your name. It is paid and invite-only today, and OpenClaw is ahead on price, openness, reach and community.
 
 <!-- SCHEMA: DefinitionBlock -->
 
-> **What is the difference between OpenLegion and OpenClaw?**
-> OpenClaw is a 248,000+ star personal AI agent OS with 20+ messaging channel support, a massive community, and the ClawHub skill marketplace. It runs agents with Docker socket access and stores secrets in a registry accessible to the agent process. OpenLegion is a security-first agent framework with a sandboxed run for every task, vault-held credentials where agents never see API keys, per-agent budget enforcement, and goal-and-task coordination (goals → tasks → agents). OpenClaw optimizes for capability and community; OpenLegion optimizes for security and auditability.
+> **What is the difference between OpenLegion App and OpenClaw?**
+> OpenClaw is open-source software (MIT) that you install and run yourself, with any model you like, including local ones. You reach it through more than 30 channels, including WhatsApp and Telegram, plus its desktop and phone apps. OpenLegion App is a hosted service: your agents run on OpenLegion's servers, you use them in a web browser, and access is by invitation on a paid plan.
 
 ## TL;DR
 
-| Dimension | OpenLegion | OpenClaw |
+- **Cost:** OpenClaw is free. You pay for the computer it runs on and for the AI model you connect. OpenLegion App has paid plans only, with model use included in the plan's credits, and no free plan or trial.
+- **Who runs it:** you run OpenClaw, or pay a third-party host. OpenLegion runs the App, so there is no server to expose, update or lock down.
+- **What asks first:** out of the box, OpenClaw's exec approvals let shell commands run on the machine it lives on without a prompt, and its sandbox is off. Both can be changed. OpenLegion App has no shell for agents, and it asks before it sends as you, pays, deletes, makes most changes in your connected apps, or opens a website for the first time.
+- **Where OpenClaw is ahead:** free and open source, any model including local ones, your data on your own hardware, 30+ chat channels plus desktop and phone apps, and a community of about 396,000 GitHub stars.
+- **Where OpenLegion App is ahead:** nothing to install or secure, approvals on by default, a hosted browser that works only on sites you allow, and a monthly credit allowance with a daily limit you set.
+
+## Side-by-Side Comparison
+
+Checked December 4, 2026. Both products change often; tell us if a row is out of date.
+
+| | OpenClaw | OpenLegion App |
 |---|---|---|
-| **Primary focus** | Production security infrastructure | Personal AI agent OS |
-| **GitHub stars** | Not published | ~248,000+ |
-| **Contributors** | Small team | 467+ |
-| **Funding** | Bootstrapped | $18.8M Series A |
-| **Agent isolation** | Sandboxed run per task, no network by default | Docker container with Docker socket mounted |
-| **Docker socket** | None — nothing runs on your host | Mounted by default (`-v /var/run/docker.sock`) |
-| **Credential security** | Vault-held — agents never see keys | Secret Registry with `SecretStr` masking; accessible to agent |
-| **Budget controls** | Per-agent credit budget, hard cutoff | None built-in |
-| **Orchestration** | Goal-and-task coordination (goals → tasks → agents) | SDK-based event-sourced state management |
-| **LLM support** | Smartest, Smart and Normal presets | 100+ via LiteLLM |
-| **Messaging channels** | Web chat, Telegram, Slack, email | 20+ |
-| **Multi-agent** | Teams with per-agent permissions | Single-agent primary; SDK V1 multi-agent patterns |
-| **Prompt injection defense** | Untrusted content needs an owner approval | Invariant Labs guardrails (optional) |
-| **Known CVEs** | None disclosed | Critical RCE vulnerability (CVSS 8.8) + multiple others |
-| **Malicious skills** | N/A | 400+ malicious ClawHub skills discovered |
-| **Creator status** | Active | Original creator departed (early 2026) |
-| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | MIT (core) |
+| **Made by** | Open-source community, stewarded by the OpenClaw Foundation, a US non-profit | OpenLegion |
+| **Licence** | MIT, open source | Hosted service; not open source |
+| **Price** | Free software; you pay for hosting and for the model | Paid plans only; model use included in credits (prices in the FAQ below) |
+| **How to get it** | Install it; open to everyone | By invitation; request access |
+| **Who runs the server** | You, or a third-party host | OpenLegion |
+| **Updates and security fixes** | You install them, or your host does | Applied by OpenLegion; nothing for you to update |
+| **Where you talk to it** | 30+ chat channels (WhatsApp, Telegram, Slack, Discord, Signal, iMessage, Teams and more), web chat, desktop apps, iOS and Android apps | Web app in any browser; can be added to a phone's home screen; email notices, no push notifications |
+| **Models** | Dozens of providers, or local models (Ollama, LM Studio, vLLM) | Fast or Thorough per agent; your own Anthropic or OpenAI key on Pro |
+| **Shell commands** | Yes; on the host they run without a prompt by default | None; agents have no shell or terminal |
+| **Sandbox** | Off by default; you can turn it on | Agents and their browser run on OpenLegion's servers, not your computer |
+| **Asks before** | Whatever you configure; shell prompts are opt-in | Sending as you, paying, deleting or replacing, most changes in connected apps, a new website, typing text into a site that you didn't give it |
+| **Browser** | Browser tool, on the machine where OpenClaw runs | Hosted browser on sites you allow (since December 2026) |
+| **Schedules** | Yes (automations) | Yes, at most once an hour |
+| **Apps and extensions** | ClawHub skills and plugins | 83 apps plus your own MCP server |
+| **Spending limit** | Depends on your model provider's billing settings | Monthly credits plus a daily limit (1,000 by default, 250 to 5,000); work stops at the limit |
+| **Keeps working when you close it** | Yes, if the machine it runs on stays on | Yes; schedules run while the App is closed |
+| **Community** | About 396,000 GitHub stars and 83,000 forks | New product, small team |
 
-## Choose OpenClaw if...
+Sources for the OpenClaw column: [openclaw.ai](https://openclaw.ai/), the [GitHub repository](https://github.com/openclaw/openclaw), and the docs on [channels](https://docs.openclaw.ai/channels), [model providers](https://docs.openclaw.ai/providers), [tools](https://docs.openclaw.ai/tools), [exec approvals](https://docs.openclaw.ai/tools/exec-approvals) and [sandboxing](https://docs.openclaw.ai/gateway/sandboxing), all read December 4, 2026.
 
-**You need the largest agent ecosystem on earth.** 248,000+ stars, 467+ contributors, $18.8M in Series A funding. ClawHub has thousands of community skills. No other agent project has this level of community investment, documentation, or third-party tooling.
+## Where OpenClaw Is the Better Choice
 
-**You want 20+ messaging channels.** Telegram, Discord, Slack, WhatsApp, Signal, iMessage, Matrix, IRC, LINE, WeChat, and more. OpenClaw has the broadest channel coverage of any framework.
+**You want it free and open.** OpenClaw is MIT-licensed, and its site says "There is no enterprise edition and no paid version." You can read every line, change it and run it anywhere. OpenLegion App is a paid, closed service.
 
-**You need a specialized AI coding agent.** OpenClaw's core strength is autonomous software development — writing code, running tests, debugging, deploying. It achieves strong scores on development benchmarks. OpenLegion is a general-purpose agent platform, not a specialized coding agent.
+**You want your own hardware and your own model.** OpenClaw runs on your laptop, a Raspberry Pi or a server you rent, and works with dozens of model providers or with local models through Ollama, LM Studio or vLLM. By default, its memory and settings stay on the computer that runs it. OpenLegion App runs on OpenLegion's servers, with its own models or, on Pro, your Anthropic or OpenAI key.
 
-**Community support matters.** Active Discord, hundreds of GitHub discussions, DataCamp tutorials, conference talks, and a media ecosystem of analysis and commentary that no other project matches.
+**You live in your chat apps.** OpenClaw answers in WhatsApp, Telegram, Slack, Discord, Signal, iMessage and more than 20 other channels, and it has desktop apps and iOS and Android apps. OpenLegion App is a web app with email notices.
 
-**You want self-hosted control with maximum flexibility.** MIT license (core), full source access, composable SDK V1, and the ability to customize every aspect of the agent runtime.
+**You want a full computer.** OpenClaw can run shell commands, manage files and drive a browser on the machine it lives on. OpenLegion's agents have no shell.
 
-## Choose OpenLegion if...
+**You want the biggest community.** About 396,000 GitHub stars, 83,000 forks, a release every few days and an ecosystem of skills, guides and hosts. OpenLegion is a new product from a small team, with no public reviews yet.
 
-**The Docker socket risk is unacceptable.** OpenClaw's default local deployment mounts the Docker socket: `-v /var/run/docker.sock:/var/run/docker.sock`. Security researchers note this is functionally equivalent to root access on the host machine — the agent can create, control, and destroy containers on the host. OpenLegion never mounts the Docker socket, because nothing of yours runs at all. It is a hosted web app, and code the agent writes runs in a sandbox with no network access by default.
+**You want to start today.** Anyone can install OpenClaw now. OpenLegion App is by invitation.
 
-**You need credential isolation, not just masking.** OpenClaw's Secret Registry uses Pydantic's `SecretStr` to mask secrets in log outputs. This prevents accidental logging but does not prevent a compromised agent from accessing secrets — the objects are in the agent's process memory. OpenLegion's credential vault is architecturally different: credentials are injected outside the model, which only ever holds a handle. Keys never exist in the agent's run.
+## Where OpenLegion App Is the Better Choice
 
-**You cannot risk supply chain attacks.** Security researchers discovered 400+ malicious skills on ClawHub — community-contributed agent capabilities that contained hidden payloads. OpenClaw's ecosystem breadth is also its attack surface. OpenLegion's per-agent tool grants explicitly define which tools each agent can access, and there is no third-party skill marketplace to audit.
+**You want OpenClaw's idea without running a server.** There is nothing to install, expose to the internet, update or recover after a bad update. You sign in at app.openlegion.ai and the same agents and files are there on any computer.
 
-**You need per-agent budget enforcement.** OpenClaw has no built-in cost controls. Agents with broad LLM access can iterate in loops burning API budgets. OpenLegion gives every agent its own credit budget with automatic hard cutoff.
+**You want risky actions to ask first without configuring anything.** By default the App asks before your agent sends something as you, pays, deletes or replaces something, or changes something in a connected app. Creating a Google Calendar event without guests or a new Drive file are the exceptions it does alone. Every tool on an MCP server you add yourself asks first, even tools that only read.
 
-**Remote code execution vulnerabilities concern you.** OpenClaw has disclosed critical vulnerabilities including a CVSS 8.8 one-click remote code execution flaw via malicious links. Combined with Docker socket mounting, a compromised OpenClaw instance gives an attacker effective root access. OpenLegion's defense-in-depth model — where every action is an intent checked by one policy engine, behind a credential vault and per-agent permissions — mitigates this class of attack by design.
+**You want the browser kept on a short leash.** The App's browser runs on OpenLegion's servers, not your computer. It works only on sites you allow, asks before it uses a new one, and asks before it types text into a site that didn't come from you. Signing in is yours to do: the agent stops and lets you take over.
 
-## Security Model Comparison
+**You want a known ceiling.** Each plan has a monthly credit allowance, and you set a daily limit in Settings. When a limit is used up, work stops until it resets. There are no top-ups to buy, so the plan is the ceiling.
 
-### Where secrets live
+## Is OpenClaw Safe? Its Security Record in Context
 
-**OpenClaw** stores secrets in a Secret Registry (introduced in SDK V1) with automatic masking in outputs using `SecretStr`. This prevents accidental logging of API keys. However, the secrets are accessible to the agent process — they exist as Python objects in the agent's memory space. A compromised agent (via prompt injection, malicious skill, or RCE) can access these objects.
+OpenClaw gives an AI model shell access and your accounts, so its security depends on how it is set up. The record so far, from primary and security-research sources:
 
-**OpenLegion** stores credentials in a vault that agents cannot access. Credentials are injected outside the model, which only ever holds a handle. The agent asks for the call; the platform injects the credential, makes the call, and returns the result. No credential files, environment variables, or secret objects exist in the agent's run.
+- **CVE-2026-25253 (CVSS 8.8).** Versions before 2026.1.29 took a gateway address from a link and connected to it automatically, sending the login token, so one click on a crafted link could hand over control ([GitHub advisory](https://github.com/openclaw/openclaw/security/advisories/GHSA-g8p2-7wf7-98mq), January 31, 2026; [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-25253)). It was fixed in 2026.1.29.
+- **Exposed instances.** In February 2026, SecurityScorecard's STRIKE team found more than 40,000 OpenClaw instances reachable from the internet, and flagged 35.4% of observed deployments as vulnerable ([SecurityScorecard, February 11, 2026](https://securityscorecard.com/blog/how-exposed-openclaw-deployments-turn-agentic-ai-into-an-attack-surface/)).
+- **Malicious skills.** Koi Security found 341 malicious skills on ClawHub, its community catalogue, in early 2026. After screening was added, Palo Alto Networks' Unit 42 still found five that got through between February and May 2026 ([Unit 42, June 23, 2026](https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/)).
 
-### Isolation model
+The project has responded. A regular install now listens only on the machine itself, though container images still default to an exposed address. It ships an `openclaw security audit` command, has a "cautious" preset that asks before commands not on an allowlist, and offers a sandbox ([security docs](https://docs.openclaw.ai/gateway/security), read December 4, 2026). But the defaults still favour power: shell commands on the host run without a prompt, and the sandbox is off until you turn it on.
 
-**OpenClaw** runs agents in Docker containers but mounts the Docker socket by default for local deployment. This gives the agent container the ability to create and manage other containers on the host — which is functionally equivalent to root access. A GitHub issue (#9154) reported that the SecurityAnalyzer was not being called on tool calls by default.
+So OpenClaw can be run safely by someone who keeps it updated, keeps it off the public internet, turns on approvals and the sandbox, and installs only skills they have read. That is real work, and it is the work OpenLegion App takes off your hands. It does not make an agent risk-free: OpenLegion's agents read web pages and files without asking, and on a site you have allowed, the browser clicks submit or confirm without asking. Connect only the accounts a task needs, and allow only sites you trust it to use.
 
-**OpenLegion** puts one policy engine in front of every action: each tool call, delegation, approval and cost is an intent checked before it happens and recorded as a receipt the owner can read. Tools and template policies determine which actions need approval. Agents are *explicitly untrusted*.
+## Hosted OpenClaw: Who Runs It for You
 
-### The CVE record
+There is no official hosted OpenClaw. Its install guide lists places to run it yourself, such as DigitalOcean, Hetzner, Hostinger, Fly.io and Railway, and names no paid host ([docs.openclaw.ai/install](https://docs.openclaw.ai/install), read December 4, 2026). Third parties sell managed OpenClaw:
 
-**OpenClaw** has a significant CVE history:
+- **Hostinger** offers a one-click managed plan from $4.99 a month on a 24-month prepaid term ($119.76 up front), renewing at $9.99 a month ([hostinger.com/openclaw](https://www.hostinger.com/openclaw), read December 4, 2026).
+- **Agent 37** runs OpenClaw among other agents on usage-based billing: a $5 starting credit, then about $4.76 a month for a small sandbox that runs all month ([agent37.com](https://www.agent37.com/), read December 4, 2026).
 
-- **Critical RCE (CVSS 8.8):** One-click remote code execution via malicious link. Disclosed early 2026.
-- **400+ malicious ClawHub skills** discovered by security researchers.
-- Additional vulnerabilities in SDK, guardrails bypass, and session management.
+On most hosts the model is billed on top, by the host or by your own provider key. A hosted OpenClaw is still OpenClaw: what the host updates and secures for you, and which defaults it changes, depends on the host, so read its terms. If you want cheap, hosted OpenClaw costs less than OpenLegion App. If you want an agent you don't have to configure at all, that is the case for the App.
 
-**OpenLegion** is a hosted platform, so there is no agent runtime of yours to patch. Its architecture makes several of OpenClaw's vulnerability classes structurally impossible.
+## Our Take
 
-### Budget controls
-
-**OpenClaw** has no built-in spending limits.
-
-**OpenLegion** gives every agent its own credit budget with automatic hard cutoff.
-
-## OpenClaw's Ecosystem: What It Does Best
-
-### The community flywheel
-
-OpenClaw's 248,000+ stars represent a real community flywheel: more users → more skills → more contributors → more integrations → more users. This produces extensive tutorials, conference presentations, media coverage, and a talent pool of familiar developers. For a startup adopting an agent framework, this community reduces hiring friction and provides support channels no smaller project can match.
-
-### ClawHub and the skill marketplace
-
-ClawHub hosts thousands of community-contributed agent skills covering coding, automation, research, and communication. This breadth would take years for any single team to build. The trade-off: 400+ malicious skills have been discovered, demonstrating that open skill marketplaces carry supply chain risk proportional to their size.
-
-### Guardrails integration
-
-The Invariant Labs partnership provides runtime guardrails: user task validation, browser fill checks, prompt injection detection, and PII leak prevention. Testing showed full guardrails blocked 100 of 100 harmful tasks. This is meaningful — though it depends on consistent activation, which has been questioned (issue #9154).
-
-### The post-founder transition
-
-The original creator's departure created uncertainty. The project is community-maintained with strong momentum, but the ecosystem fragmentation into ZeroClaw, NanoClaw, PicoClaw, nanobot, and OpenFang means OpenClaw's total community attention is now divided across six projects.
-
-### Common production pitfalls
-
-**Docker socket mounting** gives agents effective root access on the host. This is OpenClaw's single biggest production risk. Many users remove the mount, limiting capabilities.
-
-**ClawHub supply chain risk.** 400+ malicious skills means every community skill requires manual audit before deployment — negating much of the marketplace's convenience.
-
-**No budget enforcement.** Community reports of unexpected API bills from agent loops are common.
-
-**Guardrails activation.** Issue #9154: SecurityAnalyzer not called on tool calls by default. Security that is optionally active is not reliably active.
-
-### What OpenLegion covers differently
-
-OpenLegion's single policy engine directly addresses OpenClaw's core risks: nothing runs on your host, so there is no socket to escape; vault-held credentials eliminate credential exposure; explicit per-agent tool grants eliminate supply chain attacks; per-agent budgets eliminate cost overruns; and a sandboxed run for every task eliminates the "security is optional" pattern.
-
-## Hosting vs Self-Host Tradeoffs
-
-**OpenClaw** is designed for self-hosting with an optional cloud tier. Local deployment requires Docker with Docker socket mounting. Extensive community documentation and the $18.8M funding ensure long-term infrastructure.
-
-**OpenLegion** has no self-hosted edition and nothing to install on your machine. Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners. There is no Docker socket to mount and no host of yours to reach.
-
-## Who It's For
-
-**OpenClaw** is for individual developers and small teams who want a powerful personal AI assistant with maximum capability and community. The ideal user runs OpenClaw as a coding assistant, automation tool, and messaging hub in a trusted environment where Docker socket access is an acceptable trade-off.
-
-**OpenLegion** is for engineering teams deploying agents where security incidents have business consequences. The ideal user manages agent teams handling production credentials, needs demonstrable cost controls, and must explain security architecture to compliance reviewers.
-
-## The Honest Trade-off
-
-OpenClaw has 248,000+ stars, 467+ contributors, $18.8M, 20+ channels, and the largest agent skill marketplace. For personal use and development productivity, it is the category leader.
-
-OpenLegion is a young product from a small team. What it has that OpenClaw does not: architectural guarantees that a compromised agent cannot access credentials, escape its sandbox, accumulate unbounded costs, or act without a recorded receipt.
-
-If you want the most capable personal AI agent, choose OpenClaw and configure guardrails carefully. If you need production agents where credentials, costs, and auditability are non-negotiable, choose OpenLegion.
-
-For the full landscape, see our [AI agent frameworks comparison](/learn/ai-agent-frameworks).
-
-## CTA
-
-**Production-grade security for your agent team.**
-[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [V1 engine documentation (archived)](https://docs.openlegion.ai/previous-system) | [See All Comparisons](/comparison)
-
----
-
-<!-- SCHEMA: FAQPage -->
+OpenClaw made "a personal AI that does things for you" real, and its community is the reason the idea spread. If you enjoy running your own server, want local models or full control of your data, or want your agent inside WhatsApp, use OpenClaw and turn on its approvals and sandbox. OpenLegion App is for people who want the same kind of help without being the system administrator: nothing to host, risky actions that ask first by default, and a spending ceiling you set. It costs money, it is invite-only, and it reaches you in fewer places, so it is not the better choice for everyone. If you want a wider list of options, including self-hosted ones, see our [OpenClaw alternatives guide](/openclaw-alternative).
 
 ## Frequently Asked Questions
 
+<!-- SCHEMA: FAQPage -->
+
+### Is OpenClaw safe?
+
+It can be, if you set it up carefully. A one-click remote code execution flaw (CVE-2026-25253, CVSS 8.8) was fixed in version 2026.1.29 in January 2026. In February 2026, SecurityScorecard found more than 40,000 instances exposed to the internet, and researchers have found malicious skills on ClawHub. Out of the box, shell commands on the host run without asking and the sandbox is off. Keep it updated, keep it off the public internet, run `openclaw security audit`, turn on the "cautious" exec preset and the sandbox, and read any skill before installing it.
+
+### Is OpenClaw free? How much does it cost to run?
+
+The software is free under the MIT licence, and openclaw.ai says there is "no paid version". You pay for two things: a computer to run it on, and the AI model. Model use is billed by your provider and depends on how much the agent works, so heavy daily use can cost far more than the hosting. Running it on a computer you already own, with a local model, can cost almost nothing beyond electricity.
+
+### Is there a hosted OpenClaw?
+
+Not an official one. The OpenClaw project runs no hosting service. Third parties do: Hostinger sells managed OpenClaw from $4.99 a month on a 24-month prepaid term (renewing at $9.99), and Agent 37 bills by usage, about $4.76 a month for a small always-on sandbox (both checked December 4, 2026). The model usually costs extra. OpenLegion App is not OpenClaw, but it is a hosted agent with nothing to configure.
+
+### How much does OpenLegion App cost?
+
+There are two plans and no free plan or trial. Plus is $20 a month with 10,000 credits. Pro is $50 a month with 30,000 credits and the option to use your own Anthropic or OpenAI key. Both include the Fast and Thorough models. You can also set a daily limit, from 250 to 5,000 credits. When a limit is used up, work stops until it resets, and there are no top-ups. Access is by invitation.
+
 ### What is OpenClaw?
 
-OpenClaw is a personal AI agent OS launched in November 2025. It is the fastest-growing open-source project in history with 248,000+ GitHub stars, supporting 20+ messaging channels and thousands of community skills. The original creator departed in early 2026; the project is now community-maintained.
-
-### OpenLegion vs OpenClaw: what's the difference?
-
-OpenClaw is a 248,000+ star personal AI agent OS optimized for capability and community. It mounts the Docker socket by default and stores secrets accessible to the agent process. OpenLegion is a hosted security-first platform with nothing running on your machine, vault-held credentials (agents never see keys), per-agent budget enforcement, and goal-and-task coordination (goals → tasks → agents).
+OpenClaw is an open-source personal AI assistant by Peter Steinberger, first published in November 2025 as Warelay and later called Clawdbot and Moltbot. It took the OpenClaw name in January 2026. Steinberger joined OpenAI in February 2026, and the project is now stewarded by the OpenClaw Foundation, which says OpenClaw "is not an OpenAI product". It runs on your own computer or server, and you talk to it through chat apps, its desktop apps or its phone apps.
 
 ### Is OpenLegion an OpenClaw alternative?
 
-Yes. OpenLegion serves as an OpenClaw alternative for teams whose primary requirement is production security. It provides a sandboxed run for every task, vault-held credentials, per-agent budget enforcement, and goal-and-task coordination (goals → tasks → agents). It does not replicate OpenClaw's 20+ channels, ClawHub marketplace, or 248K-star community.
-
-### How does credential handling compare between OpenLegion and OpenClaw?
-
-OpenClaw's Secret Registry uses `SecretStr` masking to prevent logging, but secrets are accessible to the agent process. OpenLegion's credential vault injects credentials outside the model, which only ever holds a handle — agents never hold keys in any form.
-
-### Which is better for production AI agents?
-
-For personal use, OpenClaw offers unmatched capability and community. For production deployments where security incidents have consequences, OpenLegion provides stronger guarantees: nothing running on your host, vault-held credentials, per-agent budgets, and auditable goal-and-task coordination.
-
-### What are OpenClaw's known security vulnerabilities?
-
-OpenClaw has disclosed a critical CVSS 8.8 vulnerability enabling one-click remote code execution via malicious links. Combined with Docker socket mounting, exploitation gives attackers effective root access on the host. Additional vulnerabilities include 400+ malicious ClawHub skills and issues in SDK, guardrails bypass, and session management.
-
-### What happened to OpenClaw's creator?
-
-OpenClaw's original creator departed the project in early 2026. OpenClaw is now community-maintained. The departure triggered ecosystem fragmentation into ZeroClaw, NanoClaw, nanobot, PicoClaw, and OpenFang.
+Yes, for one kind of user: someone who wants an AI agent that researches, uses a browser, works with their apps and runs on a schedule, but doesn't want to host or secure it. OpenLegion App does not copy OpenClaw's chat-app channels, local models, shell access or open-source code, and it costs money.
 
 ### Can I self-host OpenLegion like OpenClaw?
 
-No. OpenClaw self-hosts on Docker; OpenLegion is a hosted web app with no self-hosted edition. Access to OpenLegion App is by invitation. OpenLegion shares Platform pricing with prospective partners.
+No. OpenLegion App is hosted only, and there is no self-hosted edition. If self-hosting is the point, OpenClaw or another open-source agent is the better fit.
 
----
+### What are the best OpenClaw alternatives?
 
-## Related Comparisons
+It depends on why you are leaving. If you want another open-source agent you run yourself, Hermes Agent from Nous Research is MIT-licensed, and there are several smaller OpenClaw-style projects. If you want OpenClaw without running the server, a managed OpenClaw host keeps the same software. If you want a hosted agent with approvals on by default, that is OpenLegion App. Our [OpenClaw alternatives guide](/openclaw-alternative) covers the wider list.
 
-| Anchor Text | Destination |
-|---|---|
-| OpenLegion vs ZeroClaw | /comparison/zeroclaw |
-| OpenLegion vs NanoClaw | /comparison/nanoclaw |
-| OpenLegion vs nanobot | /comparison/nanobot |
-| OpenLegion vs OpenFang | /comparison/openfang |
-| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
-| AI agent frameworks comparison 2026 | /learn/ai-agent-frameworks |
+### Can I move from OpenClaw to OpenLegion App?
+
+There is no import. Describe each job to your Assistant in a sentence, such as "Every Monday at 9 am, check my calendar and write a meeting brief", and it sets up the schedule. Connect the apps the job needs when the Assistant asks. Anything that relied on shell commands, local files or a chat channel such as WhatsApp has no equivalent in the App today.
+
+## CTA
+
+**Want an AI team with nothing to host?**
+[See the App walkthrough](/app) | [Request an invitation](https://app.openlegion.ai/sign-in) | [OpenClaw alternatives](/openclaw-alternative)
 
 <!-- https://www.openlegion.ai/en/comparison/openfang | last_updated: 2026-03 -->
 

@@ -196,7 +196,7 @@ ZeroClaw bietet drei Stufen: ReadOnly, Supervised (Standard) und Full — alle a
 
 ---
 
-## Verwandte Vergleiche
+## Related Comparisons
 
 | Anchor-Text | Ziel |
 |---|---|

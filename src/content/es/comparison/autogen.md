@@ -206,7 +206,7 @@ Las clases de agente de AutoGen se mapean a agentes de OpenLegion. Los ajustes d
 
 ---
 
-## Comparativas Relacionadas
+## Related Comparisons
 
 | Texto de Anclaje | Destino |
 |---|---|

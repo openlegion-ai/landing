@@ -208,7 +208,7 @@ PicoClaw hat dokumentierte Lücken, darunter: Slack-Allowlist-Bypass (jeder Work
 
 ---
 
-## Verwandte Vergleiche
+## Related Comparisons
 
 | Anchor-Text | Ziel |
 |---|---|

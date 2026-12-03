@@ -146,7 +146,7 @@ OpenLegion और LangGraph विभिन्न आवश्यकताओं
 
 ---
 
-## आंतरिक लिंक
+## Internal Links
 
 | Anchor Text | Destination |
 |---|---|

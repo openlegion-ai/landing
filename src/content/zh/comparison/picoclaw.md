@@ -206,7 +206,7 @@ PicoClaw 有记录的缺口，包括：Slack 允许列表绕过（任何工作�
 
 ---
 
-## 相关对比
+## Related Comparisons
 
 | 锚文本 | 目标 |
 |---|---|

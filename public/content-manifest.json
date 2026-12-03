@@ -734,26 +734,30 @@
     },
     {
       "slug": "/comparison/openclaw",
-      "title": "OpenLegion vs OpenClaw — Detailed Comparison (2026)",
-      "description": "OpenLegion vs OpenClaw: security architecture, credential isolation, Docker socket risks, budget controls, and production deployment compared side by side.",
-      "primaryKeyword": "openlegion vs openclaw",
+      "title": "OpenClaw Alternative With Nothing to Host | OpenLegion",
+      "description": "OpenClaw is free and open source, but you run, update and secure it yourself. OpenLegion App is a hosted AI team in your browser, by invitation. An honest comparison, checked December 2026.",
+      "primaryKeyword": "openclaw alternative",
       "secondaryKeywords": [
-        "openclaw alternative",
+        "openclaw alternatives",
+        "openlegion vs openclaw",
+        "openclaw vs openlegion",
+        "is openclaw safe",
+        "openclaw hosted",
+        "openclaw pricing",
+        "openclaw cost",
         "openclaw security",
-        "openclaw cve",
-        "ai agent framework comparison",
-        "openclaw vs openlegion"
+        "openclaw cve"
       ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-03",
+      "lastUpdated": "2026-12",
       "pageType": "comparison",
       "related": [
-        "/comparison/zeroclaw",
-        "/comparison/nanoclaw",
-        "/comparison/openfang",
-        "/comparison/langgraph-vs-openlegion"
+        "/openclaw-alternative",
+        "/comparison/manus-ai",
+        "/learn/human-in-the-loop-ai-agents",
+        "/learn/managed-agents"
       ],
       "availableLocales": [
         "en",
@@ -1494,22 +1498,29 @@
     },
     {
       "slug": "/learn/ai-agent-debugging",
-      "title": "AI Agent Debugging: Loops, Hallucinated Calls, and Post-Mortem Traces",
-      "description": "AI agent debugging: diagnosing infinite loops, hallucinated tool names, context overflow, and credential 401s using OTel GenAI spans, LangSmith trace replay, and structured post-mortem templates.",
-      "primaryKeyword": "ai agent debugging",
-      "secondaryKeywords": [],
+      "title": "AI Agent Debugging: Agent Tracing, Replay and Fixes",
+      "description": "Debug AI agents with agent tracing: a symptom, cause and fix table for loops, tool errors, context overflow and wrong tools, and how to replay failed runs.",
+      "primaryKeyword": "agent tracing",
+      "secondaryKeywords": [
+        "ai agent debugging",
+        "debug ai agents",
+        "ai agent tracing",
+        "agent trace",
+        "ai agent stuck in a loop",
+        "reproduce agent failures"
+      ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-07-14",
+      "lastUpdated": "2026-12",
       "pageType": "learn",
       "related": [
         "/learn/ai-agent-observability",
         "/learn/ai-agent-testing",
-        "/learn/agentic-workflows",
-        "/learn/ai-agent-reliability",
-        "/learn/llm-observability",
-        "/learn/ai-agent-context-window"
+        "/learn/ai-agent-error-handling",
+        "/learn/ai-agent-tool-use",
+        "/learn/ai-agent-context-window",
+        "/learn/ai-agent-parallelization"
       ],
       "availableLocales": [
         "en"
@@ -1770,9 +1781,7 @@
       "primaryKeyword": "ai agent observability",
       "secondaryKeywords": [
         "ai agent monitoring",
-        "ai agent tracing",
         "llm observability",
-        "ai agent debugging",
         "agent telemetry",
         "llm tracing",
         "ai agent logs",
@@ -1849,22 +1858,29 @@
     },
     {
       "slug": "/learn/ai-agent-parallelization",
-      "title": "AI Agent Parallelization: Fan-Out, asyncio, and Race Condition Safety",
-      "description": "AI agent parallelization: fan-out/fan-in, asyncio.gather(), Semaphore backpressure, OpenAI parallel_tool_calls (Nov 2023), Anthropic tool_use (Mar 2024), LangGraph Send(), race conditions.",
-      "primaryKeyword": "ai agent parallelization",
-      "secondaryKeywords": [],
+      "title": "Parallel AI Agents: Tool Calls, Fan-Out and Rate Limits",
+      "description": "How to run AI agents in parallel: parallel tool calls in OpenAI, Claude and Gemini, fan-out and fan-in, rate limits, cost, and when to stay sequential.",
+      "primaryKeyword": "parallel agents",
+      "secondaryKeywords": [
+        "parallel ai agents",
+        "parallel tool calling",
+        "parallel function calling",
+        "run multiple ai agents in parallel",
+        "fan out fan in",
+        "disable parallel tool calls"
+      ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-07-15",
+      "lastUpdated": "2026-12",
       "pageType": "learn",
       "related": [
         "/learn/ai-agent-orchestration",
         "/learn/multi-agent-systems",
-        "/learn/agentic-workflows",
         "/learn/ai-agent-tool-use",
-        "/learn/ai-agent-reliability",
-        "/learn/llm-cost-optimization"
+        "/learn/ai-agent-rate-limiting",
+        "/learn/llm-cost-optimization",
+        "/learn/ai-agent-debugging"
       ],
       "availableLocales": [
         "en"

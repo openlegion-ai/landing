@@ -146,7 +146,7 @@ OpenLegion และ LangGraph ตอบสนองความต้องก�
 
 ---
 
-## ลิงก์ภายใน
+## Internal Links
 
 | ข้อความ Anchor | ปลายทาง |
 |---|---|

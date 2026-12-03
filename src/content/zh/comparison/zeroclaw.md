@@ -195,7 +195,7 @@ ZeroClaw 提供三级：ReadOnly、Supervised（默认）、Full——全部在 
 
 ---
 
-## 相关对比
+## Related Comparisons
 
 | 锚文本 | 目标 |
 |---|---|

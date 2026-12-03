@@ -145,7 +145,7 @@ OpenLegion과 LangGraph는 서로 다른 요구를 충족합니다. LangGraph는
 
 ---
 
-## 내부 링크
+## Internal Links
 
 | 앵커 텍스트 | 대상 |
 |---|---|

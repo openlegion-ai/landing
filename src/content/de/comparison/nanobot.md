@@ -215,7 +215,7 @@ nanobots JSON-Config und Agenten-Setup würden als Ziele, Aufgaben und Agenten m
 
 ---
 
-## Verwandte Vergleiche
+## Related Comparisons
 
 | Anchor-Text | Ziel |
 |---|---|
