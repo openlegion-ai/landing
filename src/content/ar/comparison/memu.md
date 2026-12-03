@@ -151,7 +151,7 @@ OpenLegion هو [إطار وكلاء ذكاء اصطناعي](/learn/ai-agent-pl
 
 للمشهد الكامل، راجع [مقارنة أطر وكلاء الذكاء الاصطناعي](/learn/ai-agent-frameworks).
 
-## دعوة لاتخاذ إجراء
+## CTA
 
 **بنية تحتية كاملة للوكلاء مع أمان وذاكرة متكاملة.**
 [دليل البدء السريع لمنصة OpenLegion](https://platform.openlegion.ai/docs/quickstart) | [وثائق المحرّك V1 المؤرشفة](https://docs.openlegion.ai) | [راجع كل المقارنات](/comparison)
@@ -192,7 +192,7 @@ MemU هو طبقة ذاكرة متخصصة — يوفّر ذاكرة دائمة 
 
 ---
 
-## المقارنات ذات الصلة
+## Related Comparisons
 
 | نص الرابط | الوجهة |
 |---|---|

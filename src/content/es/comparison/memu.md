@@ -193,7 +193,7 @@ Potencialmente. La REST API de MemU podría servir como backend de memoria exter
 
 ---
 
-## Comparativas Relacionadas
+## Related Comparisons
 
 | Texto de Anclaje | Destino |
 |---|---|

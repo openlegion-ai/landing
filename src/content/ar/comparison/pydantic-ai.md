@@ -203,7 +203,7 @@ Pydantic AI مكتبة متقنة الصنع. المخرجات محددة الأ
 
 اكتملت إعادة الكتابة التي أشرنا إليها في مايو. دُمج التغيير الذي نقل توثيق الرسوم البيانية إلى builder API (PR #5465) في 2026-05-15، وأصبح Pydantic AI V2 مستقراً في 2026-06-23. على الفرق التي تستخدم V1 اتباع دليل الترقية في سجل التغييرات (changelog). ويمكن للمشاريع الجديدة البناء على V2 مباشرة.
 
-## الصفحات ذات الصلة
+## Related Pages
 
 - [OpenLegion مقابل LangGraph: مقارنة سير العمل القائم على الرسوم البيانية](/comparison/langgraph-vs-openlegion)
 - [OpenLegion مقابل OpenAI Agents SDK](/comparison/openai-agents-sdk)

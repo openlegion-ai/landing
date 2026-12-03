@@ -197,7 +197,7 @@ ZeroClaw offre trois niveaux : ReadOnly, Supervised (par défaut) et Full — to
 
 ---
 
-## Comparaisons connexes
+## Related Comparisons
 
 | Texte d'ancre | Destination |
 |---|---|

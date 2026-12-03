@@ -140,7 +140,7 @@ SDK LLM-driven handoffs का उपयोग करता है — flexible 
 
 ---
 
-## आंतरिक Links
+## Internal Links
 
 | Anchor Text | Destination |
 |---|---|

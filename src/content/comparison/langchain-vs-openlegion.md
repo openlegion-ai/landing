@@ -1,155 +1,169 @@
 ---
-title: "LangChain vs OpenLegion — Ecosystem Library vs Integrated Platform"
-description: "LangChain vs OpenLegion: modular LLM library ecosystem vs integrated agent platform, production deployment, security architecture, and enterprise requirements compared."
+title: "LangChain Alternatives (2026): Frameworks and Platforms"
+description: "LangChain alternatives for developers: LangGraph, LlamaIndex, Haystack, Pydantic AI, OpenAI Agents SDK, CrewAI, Mastra and more, checked December 2026."
 slug: /comparison/langchain-vs-openlegion
-primary_keyword: "langchain vs openlegion"
+primary_keyword: langchain alternatives
 secondary_keywords:
-  - "langchain alternative"
-  - "openlegion vs langchain"
-  - "llm framework comparison"
-  - "agent platform comparison"
+  - langchain alternative
+  - alternatives to langchain
+  - langchain vs openlegion
+  - langchain v1 migration
+  - langchain competitors
+date_published: "2026-05"
+last_updated: "2026-12"
 schema_types:
   - FAQPage
 related:
   - /comparison/langgraph-vs-openlegion
+  - /comparison/pydantic-ai
+  - /comparison/openai-agents-sdk
+  - /comparison/mastra
   - /comparison/crewai
-  - /comparison/autogen
   - /learn/ai-agent-frameworks
-  - /learn/ai-agent-platform
-last_updated: "2026-06-14"
 ---
 
-# LangChain vs OpenLegion — Ecosystem Library vs Integrated Platform
+# LangChain Alternatives: Frameworks, SDKs and Hosted Platforms
 
-LangChain is a modular Python (and JavaScript) library ecosystem for building LLM-powered applications, spanning 700+ integrations across vector stores, retrievers, callbacks, and agent tools. OpenLegion is an integrated agent platform with built-in orchestration, a credential vault, sandboxed task runs, and goal-and-task coordination. The two solve overlapping problems with fundamentally different philosophies: LangChain gives you composable primitives; OpenLegion gives you a production-ready system.
+LangChain is a widely used open-source framework for building LLM applications, and since version 1.0 it is a smaller agent library running on LangGraph. Developers look for LangChain alternatives when they want fewer abstractions, a different language, a framework from their model vendor, or a hosted service instead of a library. This page lists the main options, what each is best at, and where OpenLegion Platform fits.
 
 <!-- SCHEMA: DefinitionBlock -->
-**LangChain** is an open-source Python and JavaScript library ecosystem (MIT/Apache 2.0 licensed, 139,271 GitHub stars as of June 2026) that provides modular abstractions for chaining LLM calls, managing memory, and integrating external tools, requiring developers to compose and operate the surrounding infrastructure themselves.
 
-## TL;DR Comparison
+> **What is LangChain?**
+> LangChain is an open-source framework (MIT license) for building LLM applications and agents in Python and JavaScript/TypeScript, from LangChain Inc. Version 1.0 shipped on 2025-10-17. Its core is `create_agent`, an agent harness with middleware, built on the LangGraph runtime, plus more than 1,000 integrations with model providers, vector stores, document loaders and tools. The Python repository had 150,355 GitHub stars on 2026-12-04.
 
-| **Dimension** | **LangChain** | **OpenLegion** |
-|---|---|---|
-| **Development approach** | Compose 12+ packages into a stack | Hosted web app, nothing to install |
-| **Integration breadth** | 700+ community integrations | Curated integrations with security controls |
-| **Production readiness** | Requires external infra setup | Deployment-ready, vault + orchestration built in |
-| **Security model** | Ecosystem CVEs; credentials in env vars | Credential vault; sandboxed runs; one policy engine |
-| **Credential handling** | Developer-managed (env vars, secrets managers) | Credential vault — agents never hold API keys |
-| **Agent orchestration** | LangGraph (separate package) | Native goals → tasks → agents, schedules |
-| **Operational overhead** | High — manage versions, callbacks, langsmith | Low — platform handles telemetry and retries |
-| **Learning curve** | Moderate — flexible but large API surface | Low — opinionated defaults, clear contracts |
-| **Enterprise features** | LangSmith add-on (paid observability) | Audit logs, budget caps, permission scopes built in |
-| **License** | MIT / Apache 2.0 | Commercial SaaS |
+## LangChain Today: What Changed in 1.0
 
-## Development Model: Composition vs Integration
+Many comparisons still describe LangChain as it was in 2023: chains, `LLMChain`, and a large package tree. That is no longer accurate, and it matters for deciding whether to leave.
 
-LangChain's strength is its ecosystem breadth. When your team needs a specific vector store, retriever, or callback handler, LangChain almost certainly has a community integration for it. That breadth comes at a cost: a production LangChain stack typically pulls in `langchain-core`, `langchain-community`, `langchain-openai`, `langchain-anthropic`, LangGraph, LangSmith, plus your chosen vector database client and at least one memory backend. Keeping 12+ packages in sync across Python environments is non-trivial, and version conflicts between community integrations and core are a recurring operational headache.
+- **One agent API.** `create_agent` replaced `langgraph.prebuilt.create_react_agent` as "the new standard for building agents in LangChain", and middleware is its main extension point ([LangChain v1 release notes](https://docs.langchain.com/oss/python/releases/langchain-v1), checked December 2026).
+- **Built on LangGraph.** Agents get LangGraph's durable execution, human-in-the-loop and persistence without your writing a graph ([LangChain overview](https://docs.langchain.com/oss/python/langchain/overview)).
+- **Legacy code moved out.** Chains, legacy retrievers, the indexing API and the hub module moved to a separate `langchain-classic` package ([v1 migration guide](https://docs.langchain.com/oss/python/migrate/langchain-v1)).
+- **Newer Python.** `langchain` 1.5 and `langchain-core` 1.8 require Python 3.11 or later.
+- **Support windows.** LangChain 1.0 is a long-term support release. LangChain 0.3 and LangGraph 0.4 are in maintenance mode until December 2026 ([release policy](https://docs.langchain.com/oss/python/release-policy)).
 
-OpenLegion takes the opposite stance. Rather than exposing every possible integration, it provides a curated set with opinionated security defaults: outbound API calls draw their credentials from a vault outside the model so agents never hold them directly, and code the agent writes runs in a sandbox with no network access by default. You trade configuration flexibility for operational safety.
+That last point is why this question is urgent for many teams right now. If you are still on 0.3, you are migrating either way: to LangChain 1.x, or to something else. Current releases on 2026-12-04: `langchain` 1.5.2 (PyPI, 2026-11-18) and `langchain` 1.6.10 on npm (2026-12-03).
 
-For teams prototyping quickly or building research pipelines, LangChain's 15.2 million monthly PyPI downloads signal a large community and mature documentation. For teams shipping production agent systems with compliance requirements — SOC 2, access controls, audit trails — assembling those properties from LangChain primitives requires significant additional engineering.
+## Why Developers Look for a LangChain Alternative
 
-See the [AI agent frameworks landscape overview](/learn/ai-agent-frameworks) for a broader comparison across Python orchestration libraries.
+- **Abstraction cost.** Some teams want to call the model provider's SDK directly and own the loop. LangChain 1.x is leaner than 0.x, but it is still a framework between you and the model.
+- **Migration churn.** Moving from 0.x to 1.x changes imports, return types and where chains live. A team facing a rewrite often reconsiders the stack.
+- **Language.** The JavaScript version exists, but TypeScript-first teams often prefer a framework designed for their stack.
+- **A narrower job.** For a pure document Q&A system, a retrieval-first framework can be simpler. For typed extraction, a typed framework can be simpler.
+- **The service around the agent.** Customers, budgets, approvals and hosting are not in any library. Some teams want them as a service.
 
-## Production Deployment Complexity
+If your reason is "LangChain is bloated" and you last looked before October 2025, look again at 1.x before you switch.
 
-Deploying a LangChain application to production involves decisions that the library deliberately leaves open: Where do secrets live? How do you retry failed LLM calls? How do you budget and rate-limit individual agent runs? How do you observe what chains executed and why?
+## LangChain Alternatives at a Glance
 
-LangSmith addresses the observability question, but it is a separate paid product. Credential management falls entirely on the developer — most teams end up storing API keys in `.env` files, Kubernetes secrets, or AWS Secrets Manager with bespoke injection logic. Budget enforcement requires custom middleware.
+Each line below was checked against the project's repository, package registry or docs on 2026-12-04. Star counts are from GitHub on that date.
 
-OpenLegion bundles all of these under one billing account:
+- **[LangGraph](/comparison/langgraph-vs-openlegion).** LangChain's own low-level orchestration runtime: explicit graphs, durable execution, streaming and human-in-the-loop. Python and TypeScript, MIT, 45,782 stars, v1.2.25. Choose it if you like the ecosystem but want to control the flow yourself.
+- **LlamaIndex.** A Python framework (MIT, 53,127 stars, v0.14.26) built around indexing and retrieval over your documents. Its README says the company's primary focus has shifted to LlamaParse, its commercial document parsing and extraction platform; the open-source framework remains available. Strong for document-heavy RAG.
+- **Haystack.** deepset's Python framework (Apache 2.0, 27,164 stars, v3.5.0) for production RAG and agent pipelines, built from explicit components. A good fit if you want readable, testable pipelines rather than an agent loop.
+- **[Pydantic AI](/comparison/pydantic-ai).** A Python agent framework (MIT, 21,528 stars, v2.78.0) from the Pydantic team, with typed outputs, dependency injection, tool approval and durable execution. Choose it for type safety and a small API.
+- **[OpenAI Agents SDK](/comparison/openai-agents-sdk).** OpenAI's lightweight framework for agents, handoffs, guardrails and tracing, in Python (31,018 stars, v0.26.2) and TypeScript, MIT, still before 1.0. Choose it if you build mainly on OpenAI models and tooling.
+- **[CrewAI](/comparison/crewai).** A Python framework (MIT, 61,480 stars, v1.15.48) for teams of role-playing agents with tasks. Choose it for multi-agent pipelines you can describe as roles.
+- **[Mastra](/comparison/mastra).** A TypeScript framework (29,997 stars, `@mastra/core` 1.87.0) with agents, workflows and memory. Apache 2.0 except its `ee/` directories, which have a separate enterprise license. The usual pick for TypeScript teams leaving LangChain.js.
+- **Vercel AI SDK.** A provider-agnostic TypeScript toolkit (Apache 2.0, 28,360 stars, `ai` 7.1.0) for model calls, streaming UI, tool calling and agents. Choose it when you want thin primitives in a Next.js or Node app rather than a framework.
 
-- **Credential vault** — no agent process holds a raw API key. The policy engine resolves credential handles outside the model at call time.
-- **Budget caps** — each agent's own credit budget is enforced before each LLM call.
-- **Schedules** — recurring autonomous wakes without external task queues.
-- **Native audit log** — every tool call, delegation, and credential use is recorded as a receipt.
+Also worth a look: [Google ADK](/comparison/google-adk) (Apache 2.0, Python and other languages, optimised for Gemini but model-agnostic), Microsoft Agent Framework (MIT, Python and .NET, the successor to AutoGen and Semantic Kernel, 1.0 since April 2026), and DSPy (MIT, 39,358 stars), which replaces hand-written prompts with programs it optimises.
 
-The tradeoff is vendor lock-in: the OpenLegion platform is not open source, so teams requiring self-hosted infrastructure need to evaluate that constraint explicitly.
+## Libraries vs Hosted Platforms
 
-For teams already on LangGraph, the [LangGraph vs OpenLegion orchestration comparison](/comparison/langgraph-vs-openlegion) covers state machine tradeoffs in detail.
+Every option above is a library: it runs in your process, and you host it. There are two hosted layers to consider as well.
 
-## Security Architecture Comparison
+**Observability and deployment for your framework.** LangSmith is LangChain Inc.'s hosted product for tracing, evaluation and deployment, and it works with other frameworks and with OpenTelemetry. Its Developer plan is free for one seat with up to 5,000 base traces a month; Plus is $39 per seat per month with up to 10,000 base traces, and usage beyond that is pay-as-you-go. The Plus plan includes one small LangSmith Agent Server on serverless hosting; further servers are billed in usage units ([LangChain pricing](https://www.langchain.com/pricing), checked December 2026). Alternatives here include Langfuse and the tools on our [AgentOps alternatives](/comparison/agentops) page.
 
-LangChain's ecosystem scale creates a measurable attack surface. The project accumulated multiple critical CVEs in an 18-month window, including CVSS 9.8 arbitrary code execution issues via the PALChain Python exec method and via langchain_experimental's insufficient attribute filtering. Community integrations — contributed by hundreds of external developers — are reviewed less rigorously than core packages.
-
-Specific security issues in LangChain's history:
-- **CVE-2023-36188** — arbitrary code execution via PALChain parameter in Python exec method (CVSS 9.8)
-- **CVE-2023-46229** — server-side request forgery (SSRF) via recursive URL loader, allowing pivot from external to internal server (CVSS 8.8)
-- **CVE-2024-27444** — code execution bypassing the CVE-2023-44467 fix via Python attribute access in langchain_experimental (CVSS 9.8)
-
-These aren't indictments of LangChain's quality; they reflect the inherent risk of a 700+ integration ecosystem where supply chain exposure is proportional to integration count.
-
-OpenLegion's security surface is smaller by design. Each task runs on demand in a sandbox with no network access by default, then stops. Credential access uses a handle pattern — the agent sends a handle, the policy engine injects the credential outside the model, and only the API response comes back. The raw key never enters the agent process.
-
-See the [agent framework security comparison guide](/learn/ai-agent-frameworks) for CVE timelines across major frameworks.
+**A hosted runtime for agents inside your product.** OpenLegion Platform is in this group. It is not a framework: the agent loop runs on OpenLegion's servers, and your app supplies the tools and the user's identity. It fits a specific case: a SaaS product that gives each of its customers an agent.
 
 ## OpenLegion's Take
 
-LangChain is the right choice when you need maximum integration flexibility or are building on top of existing LangGraph pipelines. Its 139,271 GitHub stars and 15.2 million downloads represent a community that has solved almost every LLM integration problem at least once, and Stack Overflow coverage is deep.
+LangChain 1.x is a better library than the one most "LangChain alternatives" articles criticise. If your team works in Python, wants the broadest set of integrations, and is happy to run its own service, upgrading to 1.x is often less work than switching. If you want explicit control flow, LangGraph is the natural next step inside the same ecosystem.
 
-Three concrete situations where OpenLegion is the better fit:
+Switch when the reason is specific. Choose Pydantic AI for typed Python, Mastra or the Vercel AI SDK for TypeScript, LlamaIndex or Haystack for retrieval-heavy work, and your model vendor's SDK for a thin layer. Consider a hosted platform when the hard part is no longer the agent but the product around it: separate data and limits for each customer, approvals your users decide, and a record of what the agent did for whom. That last case is the one OpenLegion is built for.
 
-1. **Credential security matters.** If your agents touch customer data or third-party APIs that your organization is contractually responsible for, the vault-held credential model eliminates a whole class of credential-leak risk. Composing equivalent security with LangChain requires custom secrets management, runtime injection, and audit logging — typically 2-4 weeks of platform engineering before the first feature ships.
+## LangChain vs OpenLegion
 
-2. **You're running more than 5 concurrent agent workflows.** LangChain's default callback and tracing model was designed for single-chain inspection, not team coordination. OpenLegion's goal, task, and delegation primitives are purpose-built for multi-agent coordination where agents need to read each other's state and hand off work reliably.
+This section compares LangChain with OpenLegion Platform for one job: adding an agent to a SaaS product. For graph-based orchestration, security boundaries and deployment in detail, see [LangGraph vs OpenLegion](/comparison/langgraph-vs-openlegion).
 
-3. **You want compliance artifacts without building them.** OpenLegion's audit log captures every LLM call, credential access, and tool use with timestamps and agent identity. Generating equivalent SIEM-ready records from a LangChain application requires custom callback handlers and a log aggregation pipeline.
+| | LangChain 1.x | OpenLegion Platform |
+|---|---|---|
+| **What it is** | Open-source library (MIT) | Hosted agent runtime with a TypeScript SDK, CLI and Next.js kit |
+| **Languages** | Python, JavaScript/TypeScript | TypeScript SDK; your tools are HTTP endpoints your app serves |
+| **Where the agent runs** | Your process, or LangSmith Agent Server | OpenLegion's servers |
+| **Models** | Any provider with an integration | A preset (fast, reasoning, frontier or auto); OpenLegion picks the model and each run reports which one ran |
+| **Integrations** | More than 1,000 | Your own functions as tools, a catalog of apps your customers connect, and built-in web, file, memory and schedule tools |
+| **Your customers** | Your application's job | One workspace per customer, keyed by your customer ID |
+| **Approvals** | `HumanInTheLoopMiddleware` pauses the agent; you configure a checkpointer and build the review step | `requiresApproval` on a tool; the action is saved, and the customer's admins or the requesting member decide it in the chat |
+| **Spending limits** | Yours to build | A budget per run, plus daily and period caps per workspace |
+| **Tracing** | LangSmith or a third-party tracer | Runs, actions with receipts, events and usage with cost, in the console and API |
+| **Price** | Free library; LangSmith priced separately | Partner pricing shared directly; test mode has a free monthly allowance |
 
-If you're a solo developer building a one-off RAG pipeline and will never put customer data in it, LangChain's ecosystem breadth and community support are strong arguments for staying there.
+### Where LangChain is the better choice
 
-## Choose LangChain When / Choose OpenLegion When
+- You work in Python, or you need an integration only LangChain has.
+- Your agent serves your own organisation, not many customers.
+- You want to run the loop in your own infrastructure, or offline.
+- You want to swap any component, including the model provider, without asking a vendor.
+- You already use LangSmith for tracing and evaluation.
 
-**Choose LangChain when:**
-- You need a specific community integration that doesn't exist elsewhere (niche vector stores, specialized document loaders, legacy callback systems)
-- Your team already has LangGraph expertise and significant existing pipeline investment
-- You're building a research or internal prototype where operational overhead is acceptable
-- You need maximum flexibility to swap components without platform constraints
+### Where OpenLegion Platform fits
 
-**Choose OpenLegion when:**
-- You're shipping a production agent system with API keys, customer data, or compliance requirements
-- You need multi-agent coordination (goals, tasks, delegation) without building the infrastructure
-- You want spending controls enforced at the platform layer, not written into every agent's code
-- Your team is small and operational overhead is the primary constraint
+- You are adding an agent to a SaaS product, and each customer needs separate conversations, memory, connected accounts and limits. Your server creates a workspace per customer with your own ID as `external_ref` ([How it works](https://docs.openlegion.ai/platform/how-it-works)).
+- Your tools must always know which customer and person a call is for. OpenLegion calls them signed, with `ctx.external_ref` and `ctx.subject` ([Your functions as tools](https://platform.openlegion.ai/docs/guides/tools)).
+- Some actions need a person's approval that survives the tab closing. A held action is saved, the run ends, and a later run executes the approved input ([Identity and tools](https://docs.openlegion.ai/platform/identity-and-tools)).
+- You want spending enforced before work starts. A run reserves its budget up front, and a refused run says which limit it hit ([Usage and launch](https://docs.openlegion.ai/platform/usage-and-launch)).
 
-## Migration and Hybrid Patterns
+What you give up: a Python SDK, LangChain's integration breadth, running the agent in your own process, and a library you can fork. Organisations start in test mode, and live access is reviewed.
 
-LangChain components and OpenLegion are not mutually exclusive. OpenLegion agents can call LangChain tools and chains exposed as external services with standard REST APIs, with each outbound request checked by the policy engine first. This lets teams migrate incrementally: run LangChain retrieval pipelines as microservices while shifting coordination, scheduling, and credential management to OpenLegion.
+### Using both
 
-For teams on CrewAI evaluating alternatives, the [OpenLegion vs CrewAI platform comparison](/comparison/crewai) covers role-based agent coordination models side by side.
+The two can sit side by side. A retrieval pipeline you built with LangChain can stay a service in your backend, and an OpenLegion agent can call it as one of your tools, scoped to the customer in the signed call.
 
-For AutoGen teams, [OpenLegion vs AutoGen](/comparison/autogen) compares conversational multi-agent patterns against OpenLegion's goal-and-task coordination.
+## CTA
 
-<!-- SCHEMA: FAQPage -->
-## Frequently Asked Questions
-
-### What is the main difference between LangChain and OpenLegion?
-
-LangChain is a modular library ecosystem for composing LLM applications from 700+ community integrations. OpenLegion is an integrated agent platform with built-in orchestration, credential vault, sandboxed task runs, and multi-agent coordination. LangChain gives you building blocks; OpenLegion gives you a pre-assembled production system with opinionated security defaults.
-
-### Is LangChain harder to deploy to production than OpenLegion?
-
-LangChain requires composing 12+ packages and building your own credential management, observability, and budget enforcement. OpenLegion bundles vault-held credentials, audit logging, budget caps, and schedules into a single platform. Teams consistently report 2-4 weeks of platform engineering to reach production parity with LangChain versus same-week deployment with OpenLegion.
-
-### How does LangChain handle security compared to OpenLegion?
-
-LangChain stores credentials in developer-managed environment variables and relies on community integrations that have accumulated multiple critical CVEs in 18 months. OpenLegion holds credentials in a vault so agent processes never hold raw API keys, and code an agent writes runs in a sandbox with no network access by default. The security model difference is architectural, not configuration-level.
-
-### Can I use LangChain integrations with OpenLegion?
-
-Yes. OpenLegion agents can call LangChain pipelines deployed as external services via standard HTTP. Teams can run LangChain retrieval or tool chains as microservices while using OpenLegion for agent coordination, scheduling, and credential management. This lets you preserve existing LangChain investment while shifting operational concerns to the platform layer.
-
-### Which is better for multi-agent systems?
-
-OpenLegion is purpose-built for multi-agent coordination: agents share one record of goals and tasks, receive work by delegation, and are woken by events. LangChain's multi-agent support goes through LangGraph, which requires explicit state machine definitions and separate deployment infrastructure. For teams of 5+ concurrent agents, OpenLegion's coordination primitives reduce coordination code significantly.
-
-### Does LangChain have enterprise features like OpenLegion?
-
-LangChain's enterprise observability comes through LangSmith, a separate paid product. Budget enforcement, access controls, and audit logging require custom implementation. OpenLegion includes audit logs, per-agent budget caps, per-agent permission scopes, and agent identity tracking as platform features at no additional integration cost.
+**See a signed, per-customer tool call reach your app in a test workspace.**
+[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) | [How the Platform runs an agent](https://docs.openlegion.ai/platform/how-it-works) | [See All Comparisons](/comparison)
 
 ---
 
-## Start Building with OpenLegion
+<!-- SCHEMA: FAQPage -->
 
-If you're evaluating whether OpenLegion fits your stack, the [AI agent platform architecture guide](/learn/ai-agent-platform) covers the design decisions behind the credential vault, sandboxed runs, and multi-agent coordination — with concrete deployment patterns for teams coming from library-first frameworks like LangChain.
+## Frequently Asked Questions
 
-Ready to move from library composition to integrated deployment? [See OpenLegion pricing and plans](/pricing).
+### What is the best LangChain alternative in 2026?
+
+It depends on why you are leaving. For explicit control flow inside the same ecosystem, LangGraph. For typed Python agents, Pydantic AI. For TypeScript, Mastra or the Vercel AI SDK. For document retrieval, LlamaIndex or Haystack. For OpenAI-first agents, the OpenAI Agents SDK. For a SaaS product that gives each customer an agent, a hosted runtime such as OpenLegion Platform. If none of these reasons applies, LangChain 1.x is probably still fine.
+
+### Is LangChain still worth using?
+
+For many teams, yes. Version 1.0 (October 2025) replaced the old chain abstractions with one agent API on the LangGraph runtime, moved legacy code into `langchain-classic`, and became a long-term support release. It has more than 1,000 integrations, and releases ship every few weeks. The common complaints about LangChain mostly describe the 0.x releases.
+
+### What happens to LangChain 0.3?
+
+LangChain's release policy lists LangChain 0.3 and LangGraph 0.4 in maintenance mode until December 2026. After that, projects on those versions should move to 1.x or to another framework. The migration guide covers the main changes: `create_agent` instead of `create_react_agent`, `langchain-classic` for legacy chains, and Python 3.11 or later for `langchain` 1.5.
+
+### Is LangGraph an alternative to LangChain?
+
+It is the layer underneath it. LangGraph is LangChain Inc.'s low-level runtime for stateful, long-running agents, and LangChain 1.x agents run on it. Teams move from LangChain to LangGraph when they want to define the graph themselves. Our [LangGraph vs OpenLegion](/comparison/langgraph-vs-openlegion) page compares it with a hosted runtime in detail.
+
+### Do I need LangChain to use LangSmith?
+
+No. LangChain's docs say LangSmith works with many frameworks and providers, including OpenAI, Anthropic, CrewAI, the Vercel AI SDK and Pydantic AI, and it accepts OpenTelemetry traces. The Developer plan is free for one seat with up to 5,000 base traces a month, and Plus costs $39 per seat per month (checked December 2026).
+
+### Is OpenLegion a LangChain alternative?
+
+Only for one use case. OpenLegion Platform is not a framework you import; it is a hosted runtime for adding an agent to a SaaS product, with a workspace, budget and approval inbox for each of your customers. If you need a Python library, an integration-rich toolkit, or an agent for your own team, one of the frameworks above is the better choice.
+
+### Can I keep my LangChain code and use OpenLegion?
+
+Yes, as a service. Keep a LangChain retrieval or processing pipeline behind an HTTP endpoint in your backend and give the OpenLegion agent a tool that calls it. OpenLegion signs each tool call with the customer's ID, so your pipeline can scope its data to that customer.
+
+## Related Pages
+
+- [LangGraph vs OpenLegion: security and deployment decision guide](/comparison/langgraph-vs-openlegion)
+- [Pydantic AI alternatives: frameworks vs a hosted platform](/comparison/pydantic-ai)
+- [OpenLegion vs OpenAI Agents SDK](/comparison/openai-agents-sdk)
+- [Mastra alternative: TypeScript agent frameworks compared](/comparison/mastra)
+- [CrewAI alternative](/comparison/crewai)
+- [AI agent frameworks comparison](/learn/ai-agent-frameworks)

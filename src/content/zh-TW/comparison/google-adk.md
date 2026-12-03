@@ -141,7 +141,7 @@ OpenLegion 不原生實作 A2A,但可透過 Webhook 與通道連接器連上其�
 
 ---
 
-## 內部連結
+## Internal Links
 
 | 錨點文字 | 目的地 |
 |---|---|

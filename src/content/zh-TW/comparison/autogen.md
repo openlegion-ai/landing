@@ -205,7 +205,7 @@ AutoGen 代理類別可映射到 OpenLegion 代理。LLM 供應商設定可從�
 
 ---
 
-## 相關比較
+## Related Comparisons
 
 | 錨點文字 | 目的地 |
 |---|---|

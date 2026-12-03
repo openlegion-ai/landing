@@ -150,7 +150,7 @@ related:
 
 يتطلب الوصول إلى [OpenLegion App](/app) دعوة. تشارك OpenLegion أسعار [Platform](/pricing) مباشرةً مع الشركاء المهتمين.
 
-## دعوة لاتخاذ إجراء
+## CTA
 
 **جاهز لنشر وكلاء آمنين؟**
 [دليل البدء السريع لمنصة OpenLegion](https://platform.openlegion.ai/docs/quickstart) | [وثائق المحرّك V1 المؤرشفة](https://docs.openlegion.ai)

@@ -189,7 +189,7 @@ O código-fonte reescrito por IA e a configuração chat-driven do NanoClaw prec
 
 ---
 
-## Comparações Relacionadas
+## Related Comparisons
 
 | Texto Âncora | Destino |
 |---|---|

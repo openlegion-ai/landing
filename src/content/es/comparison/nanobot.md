@@ -216,7 +216,7 @@ La config JSON y la configuración de agente de nanobot se reestructurarían com
 
 ---
 
-## Comparativas Relacionadas
+## Related Comparisons
 
 | Texto de Anclaje | Destino |
 |---|---|

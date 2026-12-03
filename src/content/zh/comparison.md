@@ -137,7 +137,7 @@ OpenLegion 和 LangGraph 满足不同需求。 LangGraph 提供基于图的有�
 
 ---
 
-## 内部链接
+## Internal Links
 
 | 锚文本 | 目标 |
 |---|---|

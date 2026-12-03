@@ -222,7 +222,7 @@ Ein großes Kontextfenster ermöglicht Agenten-Workflows, die ganze Codebasen, v
 
 ---
 
-## Verwandte Seiten
+## Related Pages
 
 | Anchor-Text | Ziel |
 |---|---|

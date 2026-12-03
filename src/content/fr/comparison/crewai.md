@@ -208,7 +208,7 @@ OpenLegion choisit les modèles par préréglage : il n'y a donc aucune configur
 
 ---
 
-## Comparaisons connexes
+## Related Comparisons
 
 | Texte d'ancre | Destination |
 |---|---|

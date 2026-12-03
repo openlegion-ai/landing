@@ -203,7 +203,7 @@ Pydantic Evals आपके एजेंट को आपके परिभा�
 
 मई में हमने जिस रीराइट का ज़िक्र किया था, वह पूरा हो चुका है। ग्राफ़ डॉक्स को builder API पर ले जाने वाला बदलाव (PR #5465) 2026-05-15 को मर्ज हुआ, और Pydantic AI V2 2026-06-23 को स्टेबल हुआ। V1 पर चल रही टीमों को changelog में दी गई अपग्रेड गाइड का पालन करना चाहिए। नए प्रोजेक्ट सीधे V2 पर बन सकते हैं।
 
-## संबंधित पृष्ठ
+## Related Pages
 
 - [OpenLegion बनाम LangGraph: ग्राफ़-आधारित वर्कफ़्लो की तुलना](/comparison/langgraph-vs-openlegion)
 - [OpenLegion बनाम OpenAI Agents SDK](/comparison/openai-agents-sdk)

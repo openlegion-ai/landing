@@ -138,7 +138,7 @@ SDK 使用 LLM 驱动的 handoffs——灵活但不可预测。OpenLegion 使用
 
 ---
 
-## 内部链接
+## Internal Links
 
 | 锚文本 | 目标 |
 |---|---|

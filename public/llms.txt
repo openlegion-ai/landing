@@ -50,15 +50,15 @@ Some articles describe OpenLegion V1, an archived Python runtime with one Docker
 - Agent2Agent Protocol — A2A Security, Architecture, and MCP Comparison (historical product examples): https://www.openlegion.ai/en/learn/agent2agent-protocol
 - Agentic AI Design Patterns: ReAct, Plan-and-Execute, Reflexion, and More (historical product examples): https://www.openlegion.ai/en/learn/agentic-ai-design-patterns
 - Agentic Loop: How AI Agents Perceive, Think, and Act (historical product examples): https://www.openlegion.ai/en/learn/agentic-loop
-- Agentic RAG: Sub-Question Decomposition, HyDE, and Corpus Security (historical product examples): https://www.openlegion.ai/en/learn/agentic-rag
+- Agentic RAG: What It Is, vs RAG, and When to Use It: https://www.openlegion.ai/en/learn/agentic-rag
 - Agentic Workflow - Patterns, Security, and Production Design (historical product examples): https://www.openlegion.ai/en/learn/agentic-workflows
 - AI Agent Architecture — Layers, Topologies, and Security-First Design (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-architecture
 - AI Agent Audit Log: Immutable Trails, Compliance, and Forensics: https://www.openlegion.ai/en/learn/ai-agent-audit-log
 - AI Agent Benchmarks in 2026: SWE-bench, GAIA, OSWorld and τ-bench: https://www.openlegion.ai/en/learn/ai-agent-benchmarks
 - AI Agent Context Window — Management, Limits, and Security (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-context-window
 - AI Agent Cost: Budget Caps, Token Attribution, and Runaway Loop Control (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-cost
-- AI Agent Debugging: Loops, Hallucinated Calls, and Post-Mortem Traces (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-debugging
-- AI Agent Deployment: Container TTLs, Budget Caps, and Circuit Breakers (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-deployment
+- AI Agent Debugging: Agent Tracing, Replay and Fixes: https://www.openlegion.ai/en/learn/ai-agent-debugging
+- How to Deploy AI Agents to Production: A 9-Step Guide: https://www.openlegion.ai/en/learn/ai-agent-deployment
 - AI Agent Error Handling: Retries, Circuit Breakers, and Fallback Chains (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-error-handling
 - AI Agent Evaluation: Benchmarks, Metrics, and Testing: https://www.openlegion.ai/en/learn/ai-agent-evaluation
 - Best AI Agent Frameworks (2026 Comparison): https://www.openlegion.ai/en/learn/ai-agent-frameworks
@@ -68,7 +68,7 @@ Some articles describe OpenLegion V1, an archived Python runtime with one Docker
 - AI Agent Multi-Tenancy: Credential Isolation and SOC 2 Controls (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-multi-tenancy
 - AI Agent Observability — Tracing, Costs & Failure Modes (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-observability
 - AI Agent Orchestration — Coordinate Agents (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-orchestration
-- AI Agent Parallelization: Fan-Out, asyncio, and Race Condition Safety (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-parallelization
+- Parallel AI Agents: Tool Calls, Fan-Out and Rate Limits: https://www.openlegion.ai/en/learn/ai-agent-parallelization
 - AI Agent Planning: ReAct, Tree of Thoughts, and Plan-and-Execute (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-planning
 - AI Agent Platform — Deploy Secure Agents: https://www.openlegion.ai/en/learn/ai-agent-platform
 - AI Agent Prompt Injection: Attack Types, Defences, and Red-Teaming (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-prompt-injection
@@ -79,7 +79,7 @@ Some articles describe OpenLegion V1, an archived Python runtime with one Docker
 - AI Agent State Management — Checkpointing, Shared State, and Crash Recovery (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-state-management
 - AI Agent Testing: Unit, Integration, and CI Validator Patterns (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-testing
 - AI Agent Tool Use: Function Calling, MCP and Safe Execution: https://www.openlegion.ai/en/learn/ai-agent-tool-use
-- AI Agent Versioning: Model Pinning, Prompt SemVer, and Behavior Drift (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-versioning
+- Prompt Versioning for AI Agents: Pin, Promote, Roll Back: https://www.openlegion.ai/en/learn/ai-agent-versioning
 - AI Coding Agents - Deploy Secure Dev Agent Teams (historical product examples): https://www.openlegion.ai/en/learn/ai-coding-agents
 - Autonomous AI Agents: Autonomy Spectrum, Safety Gates, Production Risks (historical product examples): https://www.openlegion.ai/en/learn/autonomous-ai-agents
 - Browser Use Agents — How AI Agents Control the Web (historical product examples): https://www.openlegion.ai/en/learn/browser-use-agents
@@ -89,7 +89,7 @@ Some articles describe OpenLegion V1, an archived Python runtime with one Docker
 - Grok 4: xAI's Frontier Model with Native Tool Use (historical product examples): https://www.openlegion.ai/en/learn/grok-4
 - Human in the Loop AI Agents: Approval Gates, Interrupts, and Escalation (historical product examples): https://www.openlegion.ai/en/learn/human-in-the-loop-ai-agents
 - LLM Cost Optimization — Six Levers for Production Agent Fleets (historical product examples): https://www.openlegion.ai/en/learn/llm-cost-optimization
-- LLM Fine Tuning: LoRA, QLoRA, Security Risks, and When to Fine-Tune (historical product examples): https://www.openlegion.ai/en/learn/llm-fine-tuning
+- Fine-Tuning vs RAG for AI Agents: What to Use in 2026: https://www.openlegion.ai/en/learn/llm-fine-tuning
 - LLM Gateway: Routing, Auth, and Cost Control for AI Agents (historical product examples): https://www.openlegion.ai/en/learn/llm-gateway
 - LLM Observability: Token Traces, TTFT SLOs, and Prompt Logging Security (historical product examples): https://www.openlegion.ai/en/learn/llm-observability
 - Prompt Caching — Anthropic, OpenAI, and Gemini Cache Architecture Guide (historical product examples): https://www.openlegion.ai/en/learn/llm-prompt-caching
@@ -100,7 +100,7 @@ Some articles describe OpenLegion V1, an archived Python runtime with one Docker
 - What Is an AI Agent? Definition and How They Work: https://www.openlegion.ai/en/learn/what-is-an-ai-agent
 
 ### Comparisons
-- AgentOps Alternative — Execution Platform vs Monitoring Dashboard (historical product examples): https://www.openlegion.ai/en/comparison/agentops
+- AgentOps: Features, Pricing and Alternatives (2026): https://www.openlegion.ai/en/comparison/agentops
 - Agno Alternative - Security-First Multi-Agent Platform (historical product examples): https://www.openlegion.ai/en/comparison/agno
 - OpenLegion vs AutoGen — Security, Migration & 2026 Verdict (historical product examples): https://www.openlegion.ai/en/comparison/autogen
 - OpenLegion vs AWS Strands - Detailed Comparison (historical product examples): https://www.openlegion.ai/en/comparison/aws-strands
@@ -108,7 +108,7 @@ Some articles describe OpenLegion V1, an archived Python runtime with one Docker
 - Dify Alternative: Security-First Platform vs Visual LLMOps (historical product examples): https://www.openlegion.ai/en/comparison/dify
 - Flowise Alternative — Security-First Platform vs Visual Builder (historical product examples): https://www.openlegion.ai/en/comparison/flowise
 - OpenLegion vs Google ADK - Detailed Comparison: https://www.openlegion.ai/en/comparison/google-adk
-- LangChain vs OpenLegion — Ecosystem Library vs Integrated Platform (historical product examples): https://www.openlegion.ai/en/comparison/langchain-vs-openlegion
+- LangChain Alternatives (2026): Frameworks and Platforms: https://www.openlegion.ai/en/comparison/langchain-vs-openlegion
 - LangGraph vs OpenLegion — Security and Deployment Decision Guide (historical product examples): https://www.openlegion.ai/en/comparison/langgraph-vs-openlegion
 - LiteLLM Alternative — Vault Isolation vs Credential Store (historical product examples): https://www.openlegion.ai/en/comparison/litellm
 - OpenLegion vs Manus AI — Detailed Comparison (historical product examples): https://www.openlegion.ai/en/comparison/manus-ai
@@ -118,7 +118,7 @@ Some articles describe OpenLegion V1, an archived Python runtime with one Docker
 - OpenLegion vs nanobot — Detailed Comparison (2026) (historical product examples): https://www.openlegion.ai/en/comparison/nanobot
 - OpenLegion vs NanoClaw — Detailed Comparison (2026) (historical product examples): https://www.openlegion.ai/en/comparison/nanoclaw
 - OpenLegion vs OpenAI Agents SDK — Detailed Comparison (historical product examples): https://www.openlegion.ai/en/comparison/openai-agents-sdk
-- OpenLegion vs OpenClaw — Detailed Comparison (2026) (historical product examples): https://www.openlegion.ai/en/comparison/openclaw
+- OpenClaw Alternative With Nothing to Host | OpenLegion: https://www.openlegion.ai/en/comparison/openclaw
 - OpenLegion vs OpenFang — Detailed Comparison (2026) (historical product examples): https://www.openlegion.ai/en/comparison/openfang
 - OpenLegion vs PicoClaw — Detailed Comparison (2026) (historical product examples): https://www.openlegion.ai/en/comparison/picoclaw
 - Pydantic AI Alternatives (2026): Frameworks vs a Hosted Platform: https://www.openlegion.ai/en/comparison/pydantic-ai

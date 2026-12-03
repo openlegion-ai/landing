@@ -141,7 +141,7 @@ OpenLegion não implementa A2A nativamente, mas alcança outros sistemas por web
 
 ---
 
-## Links Internos
+## Internal Links
 
 | Texto Âncora | Destino |
 |---|---|

@@ -84,27 +84,29 @@
     },
     {
       "slug": "/comparison/agentops",
-      "title": "AgentOps Alternative — Execution Platform vs Monitoring Dashboard",
-      "description": "OpenLegion vs AgentOps: secure agent execution platform vs monitoring-only dashboard, credential isolation vs API key exposure, and active orchestration vs passive observation compared.",
-      "primaryKeyword": "agentops alternative",
+      "title": "AgentOps: Features, Pricing and Alternatives (2026)",
+      "description": "What AgentOps does, its SDK, pricing and release activity, how it fits AI agent observability, and the main AgentOps alternatives. Checked December 2026.",
+      "primaryKeyword": "agentops",
       "secondaryKeywords": [
-        "openlegion vs agentops",
-        "agent monitoring platform",
+        "agentops alternatives",
+        "agentops alternative",
+        "agentops pricing",
         "ai agent observability",
+        "agentops vs langfuse",
         "agentops competitors"
       ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-05-26",
+      "lastUpdated": "2026-12",
       "pageType": "comparison",
       "related": [
-        "/comparison/langgraph-vs-openlegion",
-        "/comparison/crewai",
-        "/comparison/autogen",
         "/learn/ai-agent-observability",
-        "/learn/ai-agent-security",
-        "/learn/ai-agent-platform"
+        "/learn/llm-observability",
+        "/learn/ai-agent-monitoring",
+        "/learn/ai-agent-debugging",
+        "/comparison/langchain-vs-openlegion",
+        "/learn/ai-agent-audit-log"
       ],
       "availableLocales": [
         "en",
@@ -381,26 +383,28 @@
     },
     {
       "slug": "/comparison/langchain-vs-openlegion",
-      "title": "LangChain vs OpenLegion — Ecosystem Library vs Integrated Platform",
-      "description": "LangChain vs OpenLegion: modular LLM library ecosystem vs integrated agent platform, production deployment, security architecture, and enterprise requirements compared.",
-      "primaryKeyword": "langchain vs openlegion",
+      "title": "LangChain Alternatives (2026): Frameworks and Platforms",
+      "description": "LangChain alternatives for developers: LangGraph, LlamaIndex, Haystack, Pydantic AI, OpenAI Agents SDK, CrewAI, Mastra and more, checked December 2026.",
+      "primaryKeyword": "langchain alternatives",
       "secondaryKeywords": [
         "langchain alternative",
-        "openlegion vs langchain",
-        "llm framework comparison",
-        "agent platform comparison"
+        "alternatives to langchain",
+        "langchain vs openlegion",
+        "langchain v1 migration",
+        "langchain competitors"
       ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-06-14",
+      "lastUpdated": "2026-12",
       "pageType": "comparison",
       "related": [
         "/comparison/langgraph-vs-openlegion",
+        "/comparison/pydantic-ai",
+        "/comparison/openai-agents-sdk",
+        "/comparison/mastra",
         "/comparison/crewai",
-        "/comparison/autogen",
-        "/learn/ai-agent-frameworks",
-        "/learn/ai-agent-platform"
+        "/learn/ai-agent-frameworks"
       ],
       "availableLocales": [
         "en"
@@ -734,26 +738,30 @@
     },
     {
       "slug": "/comparison/openclaw",
-      "title": "OpenLegion vs OpenClaw — Detailed Comparison (2026)",
-      "description": "OpenLegion vs OpenClaw: security architecture, credential isolation, Docker socket risks, budget controls, and production deployment compared side by side.",
-      "primaryKeyword": "openlegion vs openclaw",
+      "title": "OpenClaw Alternative With Nothing to Host | OpenLegion",
+      "description": "OpenClaw is free and open source, but you run, update and secure it yourself. OpenLegion App is a hosted AI team in your browser, by invitation. An honest comparison, checked December 2026.",
+      "primaryKeyword": "openclaw alternative",
       "secondaryKeywords": [
-        "openclaw alternative",
+        "openclaw alternatives",
+        "openlegion vs openclaw",
+        "openclaw vs openlegion",
+        "is openclaw safe",
+        "openclaw hosted",
+        "openclaw pricing",
+        "openclaw cost",
         "openclaw security",
-        "openclaw cve",
-        "ai agent framework comparison",
-        "openclaw vs openlegion"
+        "openclaw cve"
       ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-03",
+      "lastUpdated": "2026-12",
       "pageType": "comparison",
       "related": [
-        "/comparison/zeroclaw",
-        "/comparison/nanoclaw",
-        "/comparison/openfang",
-        "/comparison/langgraph-vs-openlegion"
+        "/openclaw-alternative",
+        "/comparison/manus-ai",
+        "/learn/human-in-the-loop-ai-agents",
+        "/learn/managed-agents"
       ],
       "availableLocales": [
         "en",
@@ -1302,21 +1310,27 @@
     },
     {
       "slug": "/learn/agentic-rag",
-      "title": "Agentic RAG: Sub-Question Decomposition, HyDE, and Corpus Security",
-      "description": "How agentic RAG works: iterative retrieval loops, sub-question decomposition, HyDE, FLARE, and re-ranking. Covers multi-agent pipelines, corpus injection attacks, and embedding model selection.",
+      "title": "Agentic RAG: What It Is, vs RAG, and When to Use It",
+      "description": "What agentic RAG is, how it differs from classic RAG, the main patterns, when the extra cost is worth it, and how to evaluate it, with dated sources.",
       "primaryKeyword": "agentic rag",
-      "secondaryKeywords": [],
+      "secondaryKeywords": [
+        "what is agentic rag",
+        "agentic rag vs rag",
+        "agentic retrieval",
+        "agentic rag architecture",
+        "agentic rag evaluation"
+      ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-06-14",
+      "lastUpdated": "2026-12",
       "pageType": "learn",
       "related": [
-        "/learn/agentic-workflows",
         "/learn/ai-agent-tool-use",
         "/learn/ai-agent-memory",
-        "/learn/ai-agent-orchestration",
-        "/learn/ai-agent-security"
+        "/learn/ai-agent-evaluation",
+        "/learn/ai-agent-prompt-injection",
+        "/learn/agentic-workflows"
       ],
       "availableLocales": [
         "en"
@@ -1497,22 +1511,29 @@
     },
     {
       "slug": "/learn/ai-agent-debugging",
-      "title": "AI Agent Debugging: Loops, Hallucinated Calls, and Post-Mortem Traces",
-      "description": "AI agent debugging: diagnosing infinite loops, hallucinated tool names, context overflow, and credential 401s using OTel GenAI spans, LangSmith trace replay, and structured post-mortem templates.",
-      "primaryKeyword": "ai agent debugging",
-      "secondaryKeywords": [],
+      "title": "AI Agent Debugging: Agent Tracing, Replay and Fixes",
+      "description": "Debug AI agents with agent tracing: a symptom, cause and fix table for loops, tool errors, context overflow and wrong tools, and how to replay failed runs.",
+      "primaryKeyword": "agent tracing",
+      "secondaryKeywords": [
+        "ai agent debugging",
+        "debug ai agents",
+        "ai agent tracing",
+        "agent trace",
+        "ai agent stuck in a loop",
+        "reproduce agent failures"
+      ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-07-14",
+      "lastUpdated": "2026-12",
       "pageType": "learn",
       "related": [
         "/learn/ai-agent-observability",
         "/learn/ai-agent-testing",
-        "/learn/agentic-workflows",
-        "/learn/ai-agent-reliability",
-        "/learn/llm-observability",
-        "/learn/ai-agent-context-window"
+        "/learn/ai-agent-error-handling",
+        "/learn/ai-agent-tool-use",
+        "/learn/ai-agent-context-window",
+        "/learn/ai-agent-parallelization"
       ],
       "availableLocales": [
         "en"
@@ -1521,22 +1542,29 @@
     },
     {
       "slug": "/learn/ai-agent-deployment",
-      "title": "AI Agent Deployment: Container TTLs, Budget Caps, and Circuit Breakers",
-      "description": "Deploy AI agents to production: container TTLs, per-agent budget caps, LLM circuit breakers, credential vault proxy, graceful shutdown, and Kubernetes HPA for agent fleets.",
-      "primaryKeyword": "ai agent deployment",
-      "secondaryKeywords": [],
+      "title": "How to Deploy AI Agents to Production: A 9-Step Guide",
+      "description": "How to deploy AI agents: environments, secrets, per-customer isolation, approvals, budgets, versioned rollouts, monitoring and a kill switch, in order.",
+      "primaryKeyword": "how to deploy ai agents",
+      "secondaryKeywords": [
+        "ai agent deployment",
+        "deploy ai agents",
+        "deploying ai agents in production",
+        "ai agent deployment checklist",
+        "agent rollout and rollback",
+        "agent kill switch"
+      ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-06-17",
+      "lastUpdated": "2026-12",
       "pageType": "learn",
       "related": [
-        "/learn/ai-agent-platform",
-        "/learn/ai-agent-security",
+        "/learn/add-ai-agents-to-your-app",
+        "/learn/ai-agent-versioning",
+        "/learn/ai-agent-multi-tenancy",
+        "/learn/human-in-the-loop-ai-agents",
         "/learn/ai-agent-observability",
-        "/learn/ai-agent-sandboxing",
-        "/learn/ai-agent-architecture",
-        "/learn/human-in-the-loop-ai-agents"
+        "/learn/credential-management-ai-agents"
       ],
       "availableLocales": [
         "en"
@@ -1773,9 +1801,7 @@
       "primaryKeyword": "ai agent observability",
       "secondaryKeywords": [
         "ai agent monitoring",
-        "ai agent tracing",
         "llm observability",
-        "ai agent debugging",
         "agent telemetry",
         "llm tracing",
         "ai agent logs",
@@ -1852,22 +1878,29 @@
     },
     {
       "slug": "/learn/ai-agent-parallelization",
-      "title": "AI Agent Parallelization: Fan-Out, asyncio, and Race Condition Safety",
-      "description": "AI agent parallelization: fan-out/fan-in, asyncio.gather(), Semaphore backpressure, OpenAI parallel_tool_calls (Nov 2023), Anthropic tool_use (Mar 2024), LangGraph Send(), race conditions.",
-      "primaryKeyword": "ai agent parallelization",
-      "secondaryKeywords": [],
+      "title": "Parallel AI Agents: Tool Calls, Fan-Out and Rate Limits",
+      "description": "How to run AI agents in parallel: parallel tool calls in OpenAI, Claude and Gemini, fan-out and fan-in, rate limits, cost, and when to stay sequential.",
+      "primaryKeyword": "parallel agents",
+      "secondaryKeywords": [
+        "parallel ai agents",
+        "parallel tool calling",
+        "parallel function calling",
+        "run multiple ai agents in parallel",
+        "fan out fan in",
+        "disable parallel tool calls"
+      ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-07-15",
+      "lastUpdated": "2026-12",
       "pageType": "learn",
       "related": [
         "/learn/ai-agent-orchestration",
         "/learn/multi-agent-systems",
-        "/learn/agentic-workflows",
         "/learn/ai-agent-tool-use",
-        "/learn/ai-agent-reliability",
-        "/learn/llm-cost-optimization"
+        "/learn/ai-agent-rate-limiting",
+        "/learn/llm-cost-optimization",
+        "/learn/ai-agent-debugging"
       ],
       "availableLocales": [
         "en"
@@ -2182,22 +2215,30 @@
     },
     {
       "slug": "/learn/ai-agent-versioning",
-      "title": "AI Agent Versioning: Model Pinning, Prompt SemVer, and Behavior Drift",
-      "description": "AI agent versioning: model snapshot pinning, SemVer 2.0.0 prompt contracts, behavior drift detection, rollback, EU AI Act Article 12 August 2, 2026, and NIST AI RMF GOVERN 1.7 documentation.",
-      "primaryKeyword": "ai agent versioning",
-      "secondaryKeywords": [],
+      "title": "Prompt Versioning for AI Agents: Pin, Promote, Roll Back",
+      "description": "Prompt versioning for AI agents: version prompts, tools, models and templates together, pin model snapshots, gate promotion on evals, roll back.",
+      "primaryKeyword": "prompt versioning",
+      "secondaryKeywords": [
+        "ai agent versioning",
+        "agent versioning",
+        "prompt version control",
+        "prompt management",
+        "prompt registry",
+        "model pinning",
+        "llm versioning"
+      ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-07-18",
+      "lastUpdated": "2026-12",
       "pageType": "learn",
       "related": [
-        "/learn/ai-agent-audit-log",
-        "/learn/ai-agent-testing",
-        "/learn/ai-agent-observability",
         "/learn/ai-agent-deployment",
-        "/learn/agentic-workflows",
-        "/learn/ai-agent-debugging"
+        "/learn/ai-agent-evaluation",
+        "/learn/ai-agent-testing",
+        "/learn/llm-fine-tuning",
+        "/learn/ai-agent-tool-use",
+        "/learn/ai-agent-observability"
       ],
       "availableLocales": [
         "en"
@@ -2527,22 +2568,30 @@
     },
     {
       "slug": "/learn/llm-fine-tuning",
-      "title": "LLM Fine Tuning: LoRA, QLoRA, Security Risks, and When to Fine-Tune",
-      "description": "When and how to fine-tune LLMs: LoRA vs QLoRA vs full fine-tuning, OpenAI API pricing, GDPR Art. 17 PII-in-weights risk, catastrophic forgetting, fine-tuning vs RAG decision framework.",
-      "primaryKeyword": "llm fine tuning",
-      "secondaryKeywords": [],
+      "title": "Fine-Tuning vs RAG for AI Agents: What to Use in 2026",
+      "description": "Fine-tuning vs RAG for AI agents: when to prompt, retrieve or fine-tune, and which OpenAI, Gemini, Claude and open-weight fine-tuning is left in 2026.",
+      "primaryKeyword": "fine-tuning vs rag",
+      "secondaryKeywords": [
+        "rag vs fine tuning",
+        "llm fine tuning",
+        "fine tuning vs rag vs prompt engineering",
+        "openai fine tuning",
+        "gemini fine tuning",
+        "can you fine tune claude",
+        "lora fine-tuning"
+      ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-07-08",
+      "lastUpdated": "2026-12",
       "pageType": "learn",
       "related": [
-        "/learn/llm-cost-optimization",
-        "/learn/ai-agent-security",
-        "/learn/llm-gateway",
-        "/learn/llm-routing",
-        "/learn/ai-agent-observability",
-        "/learn/credential-management-ai-agents"
+        "/learn/agentic-rag",
+        "/learn/ai-agent-memory",
+        "/learn/llm-prompt-caching",
+        "/learn/ai-agent-evaluation",
+        "/learn/ai-agent-versioning",
+        "/learn/llm-cost-optimization"
       ],
       "availableLocales": [
         "en"

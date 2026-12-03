@@ -102,7 +102,7 @@ OpenAI Agents SDK لديه البساطة، وتجربة المطوّر، وتك
 
 للمشهد الكامل، راجع [مقارنة أطر وكلاء الذكاء الاصطناعي](/learn/ai-agent-frameworks).
 
-## دعوة لاتخاذ إجراء
+## CTA
 
 **تحتاج إلى أمان بمستوى إنتاج لفريق وكلائك؟**
 [دليل البدء السريع لمنصة OpenLegion](https://platform.openlegion.ai/docs/quickstart) | [وثائق المحرّك V1 المؤرشفة](https://docs.openlegion.ai)
@@ -139,7 +139,7 @@ SDK مجاني (MIT). تتبع تكاليف API تسعير OpenAI القياسي
 
 ---
 
-## روابط داخلية
+## Internal Links
 
 | نص الرابط | الوجهة |
 |---|---|
