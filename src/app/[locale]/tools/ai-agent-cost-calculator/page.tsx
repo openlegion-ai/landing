@@ -92,6 +92,15 @@ export default async function CostCalculatorPage({ params }: { params: Promise<{
   const exInput = totalInput(exShape);
   const exOutput = exShape.output * exShape.steps;
   const exCached = taskCost(example, { ...exShape, caching: true, cacheHit: 70 });
+  // Loop growth on the same model and shape: 5 steps vs 60 steps.
+  const short = taskCost(example, { ...exShape, steps: 5 }).total;
+  const long = taskCost(example, { ...exShape, steps: 60 }).total;
+  // Caching savings across every model with a published cache-read price.
+  const savings = PRICES.models
+    .filter((m) => m.cache_read != null)
+    .map((m) => 1 - taskCost(m, { ...exShape, caching: true, cacheHit: 70 }).total / taskCost(m, exShape).total);
+  const saveLo = Math.round(Math.min(...savings) * 100);
+  const saveHi = Math.round(Math.max(...savings) * 100);
 
   const jsonLd = [
     {
@@ -203,7 +212,11 @@ export default async function CostCalculatorPage({ params }: { params: Promise<{
                 A chat reply is one call. An agent task is ten, thirty, sometimes a hundred, and each one carries everything before it. That is
                 why cost grows faster than the number of steps (the curve in the calculator), and why the same model can look cheap in a
                 chat window and expensive in production. Three things drive it: the number of steps, how much each tool result adds to the
-                context, and retries after failed tool calls. Our guide to{" "}
+                context, and retries after failed tool calls. On {example.name} with the research shape above, 5 steps cost{" "}
+                <strong>{usd(short)}</strong> and 60 steps cost <strong>{usd(long)}</strong>: twelve times the steps, about{" "}
+                {Math.round(long / short)} times the cost. Caching helps most where the loop is longest: across the {savings.length} models
+                in the table with a published cache price, serving 70% of the repeated input from cache cut this task&apos;s cost by{" "}
+                {saveLo}% to {saveHi}%. Our guide to{" "}
                 <Link href="/learn/ai-agent-cost">what AI agents cost</Link> goes deeper.
               </p>
 
