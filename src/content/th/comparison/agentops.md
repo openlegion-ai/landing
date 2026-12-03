@@ -1,125 +1,173 @@
 ---
-title: "ทางเลือก AgentOps — แพลตฟอร์มการรันเทียบกับแดชบอร์ดมอนิเตอร์"
-description: "OpenLegion เทียบกับ AgentOps: แพลตฟอร์มการรันที่ปลอดภัยเทียบกับแดชบอร์ดมอนิเตอร์อย่างเดียว การแยก Credential เทียบกับการเปิดเผย API Key การ Orchestrate เชิงรุกเทียบกับการสังเกตเชิงรับ"
+title: "AgentOps: ฟีเจอร์ ราคา และทางเลือกอื่น (2026)"
+description: "AgentOps ทำอะไรได้บ้าง ทั้ง SDK ราคา และความถี่ในการออกรีลีส บทบาทใน AI agent observability และทางเลือกหลักแทน AgentOps ตรวจสอบเมื่อธันวาคม 2026"
 slug: /comparison/agentops
-primary_keyword: agentops alternative
+primary_keyword: agentops
 secondary_keywords:
-  - openlegion vs agentops
-  - แพลตฟอร์มมอนิเตอร์ Agent
-  - ความสังเกตได้ของ AI Agent
+  - ทางเลือกแทน agentops
+  - ตัวเลือกแทน agentops
+  - ราคา agentops
+  - observability สำหรับ AI agent
+  - agentops vs langfuse
   - คู่แข่ง agentops
 date_published: "2026-05"
-last_updated: "2026-05-26"
+last_updated: "2026-12"
 schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph-vs-openlegion
-  - /comparison/crewai
-  - /comparison/autogen
   - /learn/ai-agent-observability
-  - /learn/ai-agent-security
-  - /learn/ai-agent-platform
+  - /learn/llm-observability
+  - /learn/ai-agent-monitoring
+  - /learn/ai-agent-debugging
+  - /comparison/langchain-vs-openlegion
+  - /learn/ai-agent-audit-log
 ---
 
-# ทางเลือก AgentOps: แพลตฟอร์มการรัน OpenLegion เทียบกับแดชบอร์ดมอนิเตอร์
+# AgentOps: ฟีเจอร์ ราคา และทางเลือกแทน AgentOps
 
-AgentOps คือ Python SDK สำหรับสังเกต AI Agent พร้อม Session Replay การติดตาม Token และการบันทึก LLM Call เป็นเครื่องมือมอนิเตอร์ล้วนๆ: Agent ยังคงรันอยู่ในโปรเซสของคุณ เก็บ API Key ไว้ในหน่วยความจำ และใช้ทรัพยากรโดยไม่มีขีดจำกัด OpenLegion คือแพลตฟอร์มการรันที่มีการแยก Credential ผ่าน Vault การรันงานในแซนด์บ็อกซ์ทุกงาน และการบังคับใช้งบประมาณอย่างเข้มงวด โดยมีความสังเกตได้ฝังอยู่เป็นผลลัพธ์ตามธรรมชาติของสถาปัตยกรรม
+AgentOps เป็นเครื่องมือ observability สำหรับ AI agent ประกอบด้วย Python SDK ที่บันทึกสิ่งที่เอเจนต์ของคุณทำ และแดชบอร์ดที่เล่นซ้ำแต่ละรันพร้อมการเรียก LLM การเรียกเครื่องมือ (tool call) และค่าใช้จ่าย หน้านี้อธิบายว่ามันทำงานอย่างไร ราคาเท่าไร ยังได้รับการดูแลอย่างต่อเนื่องแค่ไหน และมีทางเลือกใดแทน AgentOps ที่ควรพิจารณาสำหรับ AI agent observability ข้อเท็จจริงทุกข้อเกี่ยวกับ AgentOps และเครื่องมืออื่นตรวจสอบจากเว็บไซต์ของแต่ละเจ้าเมื่อ 2026-12-04
 
 <!-- SCHEMA: DefinitionBlock -->
 
 > **AgentOps คืออะไร?**
-> AgentOps คือ Python SDK แบบโอเพนซอร์สสำหรับความสังเกตได้ของ AI Agent ให้บริการ Session Replay การติดตาม Token และต้นทุน และการบันทึก LLM Call ผ่านอินเทอร์เฟซแดชบอร์ดที่โฮสต์ไว้ ภายใต้ใบอนุญาต MIT
+> AgentOps คือแพลตฟอร์ม observability และดีบักสำหรับ AI agent จาก AgentOps-AI โดย SDK แบบโอเพนซอร์ส (MIT, Python) จะทำ instrumentation ให้เฟรมเวิร์กเอเจนต์และ LLM client แล้วส่ง trace ไปยังแดชบอร์ดของ AgentOps ซึ่งแสดงการเล่นซ้ำเซสชัน กราฟการทำงาน จำนวนโทเค็น และค่าใช้จ่าย README ของโปรเจกต์อธิบายว่ามันช่วยให้นักพัฒนา "build, evaluate, and monitor AI agents" (สร้าง ประเมิน และมอนิเตอร์ AI agent) ตัว SDK สร้างบน OpenTelemetry
 
-## เหตุใดนักพัฒนาจึงมองหาทางเลือก AgentOps
+## AgentOps โดยสรุป
 
-AgentOps แก้ปัญหาความสังเกตได้ได้ดี: วัดค่า LLM Call บันทึก Session ของ Agent และแสดงการใช้ Token และต้นทุนในแดชบอร์ด สำหรับทีมที่ต้องการรู้ว่า Agent ของตนทำอะไรในโปรดักชัน นี่คือเครื่องมือที่มีประโยชน์
+| | AgentOps (ตรวจสอบเมื่อ 2026-12-04) |
+|---|---|
+| **คืออะไร** | SDK สำหรับ observability พร้อมแดชบอร์ดแบบโฮสต์สำหรับรันของเอเจนต์ |
+| **ฟีเจอร์หลัก** | เล่นซ้ำเซสชันและ trace ("time travel debugging") กราฟการทำงาน ติดตามโทเค็นและค่าใช้จ่าย fine-tuning จาก completion ที่บันทึกไว้ |
+| **SDK** | แพ็กเกจ Python `agentops`; TypeScript SDK (`agentops` บน npm, v0.1.0) |
+| **Instrumentation** | อิง OpenTelemetry; มี decorator เช่น `@agent`, `@tool`, `@trace` |
+| **อินทิเกรชัน** | OpenAI, Anthropic, OpenAI Agents SDK, CrewAI, AutoGen/AG2, LangChain, LangGraph, LlamaIndex, Google ADK, Agno, Haystack, LiteLLM, Smolagents และอื่นๆ |
+| **ไลเซนส์** | SDK: MIT ส่วนไฟล์ `app/LICENSE` ของแอปที่ self-host ได้เป็น Elastic License 2.0 (README ระบุว่าเป็น MIT) |
+| **Python รีลีสล่าสุด** | 0.4.21, 2025-08-29 |
+| **GitHub** | 5,985 stars, 665 forks |
+| **ราคา** | Basic ฟรีสูงสุด 5,000 events; Pro เริ่มต้น $40 ต่อเดือน; Enterprise กำหนดราคาเฉพาะ |
 
-ปัญหาอยู่ที่สิ่งที่ AgentOps ไม่ทำ มันไม่รัน Agent ไม่แยกพวกมัน และไม่บังคับใช้ขอบเขตความปลอดภัย Agent ยังคงทำงานด้วย API Key ในหน่วยความจำโปรเซส แชร์ Python interpreter เดียวกัน และสะสมต้นทุนโดยไม่มีขีดจำกัด AgentOps สังเกตสิ่งที่เกิดขึ้น แต่ไม่ป้องกันเหตุการณ์เลวร้าย
+แหล่งที่มา: [AgentOps GitHub](https://github.com/AgentOps-AI/agentops), [PyPI](https://pypi.org/project/agentops/), [เอกสาร AgentOps](https://docs.agentops.ai/), [agentops.ai](https://www.agentops.ai/)
 
-ทีมที่มองหาทางเลือก AgentOps มักเจอข้อจำกัดหนึ่งในสาม: ต้องการการแยก Credential จริงๆ ไม่ใช่แค่การบันทึก Log; ต้องการการบังคับใช้งบประมาณอย่างเข้มงวดแทนรายงานย้อนหลัง; หรือต้องรับประกันว่า Agent ที่ถูกบุกรุกไม่สามารถเข้าถึงหน่วยความจำของ Agent อื่นได้
+## AgentOps ทำงานอย่างไร
 
-## สรุป
+คุณติดตั้ง SDK แล้วเรียก `agentops.init()` พร้อม API key ซึ่งจะส่งเข้าไปตรงๆ หรือให้อ่านจาก environment variable `AGENTOPS_API_KEY` ก็ได้ ([quickstart](https://docs.agentops.ai/v2/quickstart)) จากนั้น LLM client และเฟรมเวิร์กที่รองรับจะถูก instrument โดยอัตโนมัติ และการเรียกของมันจะปรากฏเป็น span ใน trace
 
-| **มิติ** | **OpenLegion** | **AgentOps** |
-|---|---|---|
-| **หมวดหมู่** | แพลตฟอร์มการรัน | SDK มอนิเตอร์ |
-| **โมเดล Credential** | Vault ข้อมูลรับรอง, Agent ไม่เห็น Key เลย | API Key อยู่ในหน่วยความจำโปรเซส |
-| **การแยก Agent** | แซนด์บ็อกซ์ต่องาน ไม่มีเครือข่ายเป็นค่าเริ่มต้น | ไม่มี Container, โปรเซสร่วม |
-| **การบังคับใช้งบประมาณ** | งบประมาณเครดิตต่อ Agent ตัดเข้มงวด | ไม่มีการบังคับใช้, มีแค่รายงาน |
-| **ความสังเกตได้** | Audit Trail, ใบเสร็จ และ Event สถานะในตัว | กรณีการใช้งานหลัก, แดชบอร์ดโฮสต์ |
-| **Session Replay** | Audit Log ผ่านบันทึกเป้าหมายและงาน | Replay สมบูรณ์พร้อม LLM Call |
-| **ใบอนุญาต** | เอนจิน V1 ที่เก็บเข้าคลังแล้ว (PolyForm Perimeter 1.0.1) | MIT |
-| **GitHub Stars** | ระยะเริ่มต้น | ~3,000 |
+สำหรับโค้ดของคุณเอง SDK มี decorator ให้ใช้ `@agent`, `@task`, `@workflow`, `@tool` และ `@trace` ใช้มาร์กฟังก์ชันเพื่อให้ปรากฏใน trace tree พร้อม input, output และเวลาที่ใช้ decorator `@session` แบบเดิมถูก deprecate แล้วและให้ใช้ `@trace` แทน ถ้าคุณปิดเซสชันอัตโนมัติ (`auto_start_session=False`) จะไม่มีอะไรถูกบันทึกจนกว่าคุณจะเริ่ม trace เอง
+
+เนื่องจาก SDK สร้างบน OpenTelemetry ([core concepts](https://docs.agentops.ai/v2/concepts/core-concepts)) สิ่งที่มันบันทึกจึงเป็น span มาตรฐาน แดชบอร์ดจะแปลง span เหล่านั้นเป็นมุมมองเซสชัน ได้แก่ ไทม์ไลน์ของการเรียก LLM และการเรียกเครื่องมือแต่ละครั้ง prompt และ completion จำนวนโทเค็น latency ค่าใช้จ่ายโดยประมาณ และกราฟที่แสดงความสัมพันธ์ระหว่างขั้นตอนต่างๆ
+
+AgentOps ทำหน้าที่สังเกตการณ์ ไม่ได้รันเอเจนต์ของคุณ เฟรมเวิร์กของคุณยังเป็นตัวรันลูป เก็บ credential และตัดสินว่าเครื่องมือแต่ละตัวทำอะไรได้บ้าง ทำให้เพิ่มเข้าไปในระบบที่มีอยู่แล้วได้ง่าย และครอบคลุมเฟรมเวิร์กที่คุณใช้อยู่แล้ว
+
+## ราคา AgentOps
+
+จากส่วนราคาบน [agentops.ai](https://www.agentops.ai/) ตรวจสอบเมื่อธันวาคม 2026 (URL `/pricing` เดิมตอนนี้คืนค่า 404):
+
+- **Basic, $0 ต่อเดือน:** สูงสุด 5,000 events, SDK, การติดตามค่าใช้จ่าย และ analytics สำหรับการเล่นซ้ำ
+- **Pro, เริ่มต้น $40 ต่อเดือน:** จ่ายตามการใช้งาน events และการเก็บ log ไม่จำกัด export เซสชันและ event สิทธิ์ตามบทบาท (role-based permissions) ซัพพอร์ตทาง Slack และอีเมล
+- **Enterprise, กำหนดราคาเฉพาะ:** SLA, SSO, การติดตั้งแบบ on-premise และ self-host บน AWS, GCP หรือ Azure ระยะเวลาเก็บข้อมูลแบบกำหนดเอง และโปรแกรม compliance ที่หน้านั้นระบุไว้ (SOC 2, HIPAA, NIST AI RMF)
+
+หน้าราคาไม่ได้ระบุระยะเวลาเก็บข้อมูลของแพลน Basic การ self-host นอกแพลน Enterprise ทำได้จากโฟลเดอร์ `app/` ใน repository (API, แดชบอร์ด, ClickHouse, Supabase และ OpenTelemetry collector) ภายใต้ Elastic License 2.0 ซึ่งอนุญาตให้ self-host ได้ แต่ไม่อนุญาตให้นำซอฟต์แวร์ไปให้บริการแบบโฮสต์แก่ผู้อื่น
+
+## AgentOps ยังได้รับการดูแลอยู่หรือไม่?
+
+ควรตรวจสอบเรื่องนี้ก่อนนำไปใช้ ณ วันที่ 2026-12-04:
+
+- Python SDK รีลีสล่าสุดคือ 0.4.21 เผยแพร่เมื่อ 2025-08-29
+- commit สามรายการล่าสุดของ repository ลงวันที่ 2025-10-23, 2026-03-19 และ 2026-06-25
+- TypeScript SDK อยู่ที่ v0.1.0 (มิถุนายน 2025)
+
+บริการแบบโฮสต์ยังทำงานอยู่ และ SDK ยังใช้งานได้กับอินทิเกรชันที่ระบุไว้ แต่เฟรมเวิร์กเอเจนต์เปลี่ยนทุกเดือน และไลบรารี instrumentation ที่ไม่ได้ออกรีลีสมานานกว่าหนึ่งปีอาจตามเวอร์ชันใหม่ของเฟรมเวิร์กไม่ทัน ถ้าคุณเลือก AgentOps ให้ pin เวอร์ชันและทดสอบอินทิเกรชันที่คุณพึ่งพา ถ้าคุณเริ่มต้นใหม่ เครื่องมือที่ยังออกรีลีสอย่างสม่ำเสมอ หรือ OpenTelemetry ล้วนๆ จะช่วยลดความเสี่ยงนี้
+
+## AI Agent Observability: สิ่งที่ควรดู
+
+AI agent observability หมายถึงการบันทึกข้อมูลของแต่ละรันมากพอที่จะตอบคำถามสามข้อในภายหลัง: เอเจนต์ทำอะไร ทำไม และเสียค่าใช้จ่ายเท่าไร สำหรับเอเจนต์ หน่วยที่ใช้คือ trajectory ไม่ใช่ request: รันหนึ่งครั้งอาจเรียกโมเดลหลายครั้ง เรียกเครื่องมือที่มี side effect และวนลูปได้ คู่มือ [AI agent observability](/learn/ai-agent-observability) ของเราอธิบายสัญญาณเหล่านี้อย่างละเอียด เมื่อเปรียบเทียบเครื่องมือ ให้ตรวจสอบสิ่งเหล่านี้:
+
+- **รูปแบบของ trace** มี span ซ้อนกันสำหรับเอเจนต์ การเรียกโมเดลแต่ละครั้ง และการเรียกเครื่องมือแต่ละครั้ง พร้อม input และ output เพื่อให้เล่นซ้ำรันได้
+- **ค่าใช้จ่ายและโทเค็น** ต่อการเรียก ต่อรัน และต่อผู้ใช้หรือลูกค้า
+- **การประเมินผล (evaluation)** คุณให้คะแนนรัน สร้าง dataset จาก trace ใน production และเปรียบเทียบเวอร์ชันได้หรือไม่? AgentOps เน้นการเล่นซ้ำและค่าใช้จ่าย ส่วนทางเลือกหลายตัวสร้างขึ้นโดยมี evals เป็นแกนหลัก
+- **OpenTelemetry** OpenTelemetry GenAI semantic conventions กำหนด span สำหรับเอเจนต์ เช่น `invoke_agent` และ `execute_tool` ซึ่งย้ายไปอยู่ใน repository ของตัวเองแล้ว โดยรีลีสแบบแยกครั้งแรก v0.1.0 ออกเมื่อ 2026-11-21 และยังอยู่ในสถานะ "Development" ([semantic-conventions-genai](https://github.com/open-telemetry/semantic-conventions-genai)) ให้คาดไว้ว่าชื่อ attribute จะเปลี่ยน
+- **การจัดการข้อมูล** trace มี prompt เอกสารที่ดึงมา และ output ของเครื่องมือ ซึ่งมักมีข้อมูลส่วนบุคคล ให้ตรวจสอบระยะเวลาเก็บข้อมูล การปกปิดข้อมูล (redaction) และตำแหน่งที่เก็บข้อมูล หรือ self-host เอง
+- **การโฮสต์และไลเซนส์** โอเพนซอร์สที่ self-host ได้, source-available หรือ SaaS อย่างเดียว
+
+## ทางเลือกแทน AgentOps
+
+แต่ละรายการตรวจสอบจากเว็บไซต์หรือ repository ของผู้ให้บริการเมื่อ 2026-12-04 ราคาที่ระบุเป็นราคาเริ่มต้น ไม่ใช่รายการราคาทั้งหมด
+
+- **Langfuse** observability แบบโอเพนซอร์สสำหรับ LLM และเอเจนต์ มี tracing, prompt management และ evals ใช้ MIT ยกเว้นโฟลเดอร์ `ee/` self-host ได้ด้วย Docker มี 38,183 GitHub stars แพลน Cloud Hobby ฟรีพร้อม 50,000 units ต่อเดือน; Core ราคา $29 ต่อเดือน ([ราคา](https://langfuse.com/pricing)) รับ trace จาก OpenTelemetry ได้ เป็นตัวแทน AgentOps แบบโอเพนซอร์สที่ใกล้เคียงที่สุด
+- **LangSmith** แพลตฟอร์มแบบโฮสต์ของ LangChain Inc. สำหรับ tracing, evaluation และ deployment ใช้ได้โดยไม่ต้องใช้ LangChain และใช้กับ OpenTelemetry ได้ แพลน Developer ฟรีสำหรับหนึ่ง seat พร้อม 5,000 base traces ต่อเดือน; Plus ราคา $39 ต่อ seat ต่อเดือน ([ราคา](https://www.langchain.com/pricing)) การ self-host เป็นตัวเลือกของ Enterprise
+- **Arize Phoenix** tracing และ evaluation แบบโอเพนซอร์สที่สร้างบน OpenTelemetry และ OpenInference self-host ได้ฟรีโดยไม่จำกัดฟีเจอร์ ภายใต้ Elastic License 2.0 (12,533 stars) ส่วน Arize AX ซึ่งเป็นผลิตภัณฑ์แบบโฮสต์ มีแพลนฟรีพร้อม 25,000 spans ต่อเดือน และ Pro ราคา $50 ต่อเดือน ([ราคา](https://arize.com/pricing/))
+- **Opik (Comet)** tracing และ evaluation แบบโอเพนซอร์สภายใต้ Apache 2.0 self-host ได้ฟรีเต็มรูปแบบ (23,563 stars) แพลน Cloud Free มี 25,000 spans ต่อเดือน; Pro ราคา $19 ต่อเดือน ([ราคา](https://www.comet.com/site/pricing/))
+- **Braintrust** แพลตฟอร์ม evaluation และ observability แบบโฮสต์ที่เน้น evals, dataset และการทดลอง prompt แพลน Starter ฟรีพร้อมข้อมูลที่ประมวลผล 1 GB; Pro ราคา $249 ต่อเดือน ([ราคา](https://www.braintrust.dev/pricing)) รับ OpenTelemetry ได้ เลือกตัวนี้เมื่องานหลักคือ evaluation
+- **Pydantic Logfire** แพลตฟอร์ม observability ที่สร้างเป็น wrapper ครอบ OpenTelemetry มี SDK แบบ MIT และเซิร์ฟเวอร์แบบปิดซอร์ส (การ self-host ต้องใช้ไลเซนส์ enterprise) แพลน Personal ฟรีพร้อม 10 ล้าน records ต่อเดือน; Team ราคา $49 ต่อเดือน ([ราคา](https://pydantic.dev/pricing)) เหมาะถ้าคุณต้องการดู trace ของเอเจนต์คู่กับ trace ของแอปพลิเคชัน
+- **Laminar** observability แบบโอเพนซอร์สสำหรับ AI agent ภายใต้ Apache 2.0 self-host ได้ (3,546 stars) มีแพลนคลาวด์ฟรีพร้อมข้อมูล 1 GB; Pro ราคา $30 ต่อเดือน ([ราคา](https://www.lmnr.ai/pricing))
+- **Datadog LLM Observability** สำหรับทีมที่ใช้ Datadog อยู่แล้ว มีแพลนฟรีสูงสุด 40,000 LLM spans ต่อเดือน; Pro ราคา $160 ต่อเดือนพร้อม 100,000 LLM spans เรียกเก็บรายปี และคิดเงินเฉพาะ LLM spans ([ราคา](https://www.datadoghq.com/pricing/?product=llm-observability)) รับ trace แบบ OpenTelemetry GenAI ได้
+
+เครื่องมือยอดนิยมเดิมสองตัวเปลี่ยนเจ้าของแล้ว: เว็บไซต์ของ Helicone ระบุว่า "is now part of Experiential Labs" (ตอนนี้เป็นส่วนหนึ่งของ Experiential Labs) และ Traceloop ผู้สร้าง OpenLLMetry ระบุว่ากำลังเข้าร่วมกับ ServiceNow ทั้งสองโปรเจกต์ยังคงเป็นโอเพนซอร์ส
 
 ## มุมมองของ OpenLegion
 
-AgentOps ตรงไปตรงมาในสิ่งที่มันเป็น: เครื่องมือความสังเกตได้ Session Replay และการติดตาม Token เป็นฟีเจอร์จริงที่ทีมต้องการ เอกสารที่ชัดเจนทำให้การวัดค่าง่าย สำหรับทีมที่ต้องการเพียงการมองเห็นพฤติกรรม Agent โดยไม่เปลี่ยนโครงสร้างการรัน มันตอบสนองความต้องการนั้น
+สำหรับทีมส่วนใหญ่ที่จะเปลี่ยนจาก AgentOps การตัดสินใจไม่ซับซ้อน ถ้าคุณต้องการโอเพนซอร์สที่ self-host ได้ ให้เริ่มจาก Langfuse, Phoenix หรือ Opik ถ้างานหลักคือ evaluation ให้ดู Braintrust หรือ LangSmith ถ้าคุณจ่ายค่า Datadog อยู่แล้วหรือใช้ Logfire ก็เก็บ trace ของเอเจนต์ไว้ที่นั่น ไม่ว่ากรณีใด ให้ instrument ด้วย OpenTelemetry เท่าที่ทำได้ เพื่อที่การเปลี่ยนผู้ให้บริการในอนาคตจะหมายถึงการเปลี่ยน exporter ไม่ใช่เปลี่ยนโค้ดของคุณ
 
-ขีดจำกัดเป็นเชิงโครงสร้าง เมื่อ Agent เก็บ API Key เป็นตัวแปร Environment หรือ Attribute ของ RunContext AgentOps สังเกตการรันนั้น แต่ไม่ทำให้ปลอดภัยขึ้น เมื่อ Agent ใน Loop เรียก Tool ที่แพง AgentOps บันทึกการสะสม แต่ไม่หยุด เมื่อ Agent B อ่านหน่วยความจำของ Agent A AgentOps เห็น LLM Call แต่ไม่บล็อกการเข้าถึง
+หน้านี้เวอร์ชันก่อนหน้าเคยแย้งว่า AgentOps ไม่ปลอดภัยเพราะ API key อยู่ใน environment ของเอเจนต์ ซึ่งไม่เป็นธรรม key ของ observability คือ write key สำหรับ telemetry และเครื่องมือประเภทนี้ทุกตัวก็ต้องใช้ การตัดสินใจจริงๆ อยู่ที่ว่าเครื่องมือไหนบันทึกสิ่งที่คุณต้องการ ใครเป็นคนเก็บ trace ของคุณ และเครื่องมือนั้นได้รับการดูแลอย่างต่อเนื่องแค่ไหน
 
-OpenLegion เข้าหาความสังเกตได้จากอีกด้าน: การแยกและการบังคับใช้ฝังอยู่ในเลเยอร์การรัน และ Audit Log เป็นผลลัพธ์ตามธรรมชาติของมัน ไม่ใช่ในทางกลับกัน การมอบหมายทุกครั้งระหว่าง Agent ถูกบันทึกเพราะมันผ่านบันทึกเป้าหมายและงานร่วมกัน API Call ทุกครั้งถูกบันทึกเพราะมันผ่าน Policy Engine เดียว
+## OpenLegion อยู่ตรงไหน
 
-การแลกเปลี่ยนที่ตรงไปตรงมา: AgentOps มี LLM Call Visualization และ Session Replay ที่สมบูรณ์กว่า Audit Log ที่ฝังของ OpenLegion ทีมที่ต้องการ Replay เชิงลึกเพื่อดีบักจะพบว่า AgentOps มีประโยชน์มากกว่าในมิตินั้น
+OpenLegion ไม่ใช่เครื่องมือ observability และไม่สามารถ trace เอเจนต์ที่คุณรันที่อื่นได้ OpenLegion Platform เป็น runtime แบบโฮสต์สำหรับใส่เอเจนต์เข้าไปในผลิตภัณฑ์ของคุณเอง โดยมีหนึ่ง workspace ต่อลูกค้าหนึ่งราย เนื่องจาก Platform เป็นผู้รันเอเจนต์ มันจึงบันทึกว่าแต่ละรันทำอะไรไปบ้างโดยไม่ต้อง instrument เพิ่ม:
 
-## ความแตกต่างหลัก: การรันเทียบกับการสังเกต
+- **รัน** อะไรเป็นตัวเริ่มรันแต่ละครั้ง (ข้อความ กำหนดเวลา การเรียก API หรือการอนุมัติ) สถานะ และค่าใช้จ่าย คอนโซลของ Platform แสดงแต่ละรันทีละขั้นตอน พร้อมการเรียกโมเดลและ action
+- **Action และใบรับ (receipt)** side effect ทุกอย่างที่เอเจนต์ขอจะถูกบันทึกก่อนรัน พร้อมเครื่องมือ input การตัดสินของ policy และเมื่อเสร็จแล้วจะมี receipt ([How it works](https://platform.openlegion.ai/docs/how-it-works))
+- **Event** `run.completed`, `run.failed`, `action.requires_approval` และอื่นๆ อ่านได้ด้วย `GET /events` และส่งไปยัง webhook ของคุณพร้อมลายเซ็น ([Events and recovery](https://docs.openlegion.ai/platform/events-and-recovery))
+- **ค่าใช้จ่ายต่อลูกค้า** รัน, receipt และแถวข้อมูลการใช้งานรายงาน `cost_micro` และแต่ละ workspace มีเพดานรายวันและเพดานรายรอบของตัวเอง
 
-### AgentOps วัดค่า Agent อย่างไร
+สิ่งที่ไม่มีให้: การ export ไปยัง OpenTelemetry ตัวดู trace ทั่วไปสำหรับบริการอื่นของคุณ หรือชุดเครื่องมือ evaluation ถ้าคุณสร้างบน Platform และต้องการ evals หรือ trace ข้ามบริการ คุณยังต้องใช้เครื่องมือตัวใดตัวหนึ่งข้างต้นสำหรับส่วนอื่นของ stack
 
-AgentOps ห่อหุ้ม LLM API Call ผ่านการรวม SDK คุณ Import AgentOps เริ่มต้น Session และ SDK ดักจับ Call ไปยัง OpenAI, Anthropic และ Provider อื่นๆ ข้อมูลนั้นถูกส่งไปยังแดชบอร์ด AgentOps ที่โฮสต์ไว้ ตัว Agent เองรันโดยไม่มีการเปลี่ยนแปลง: โปรเซสเดิม หน่วยความจำเดิม API Key เดิมใน Environment
+**เลือก AgentOps หรือทางเลือกข้างต้น** เมื่อคุณรันเอเจนต์ของตัวเองบนเฟรมเวิร์กและต้องการเห็นสิ่งที่เกิดขึ้นข้างใน **พิจารณา OpenLegion Platform** เมื่อคุณกำลังเพิ่มเอเจนต์เข้าไปในผลิตภัณฑ์ SaaS และไม่อยากสร้าง workspace ต่อลูกค้า งบประมาณ และการอนุมัติเอง โดยได้บันทึกการรันมาด้วย
 
-### OpenLegion รัน Agent อย่างไร
+## CTA
 
-OpenLegion รันแต่ละงานในแซนด์บ็อกซ์ของตนเอง ตามต้องการแล้วหยุด โดยไม่มีการเข้าถึงเครือข่ายเป็นค่าเริ่มต้น API Key ไม่เคยเข้าสู่การรันของ Agent; Agent ส่งเพียง handle แล้ว Policy Engine แก้ไขมันนอกโมเดล เรียก Call และคืน Response การมอบหมายทุกครั้งระหว่าง Agent ถูกบันทึกเป็นใบเสร็จ ให้ความสามารถตรวจสอบสมบูรณ์โดยไม่ต้องมี SDK แยก
-
-## OpenLegion เป็นทางเลือก AgentOps
-
-หากความต้องการหลักของคุณคือความสังเกตได้ OpenLegion มี Audit Log ที่ฝังผ่านบันทึกเป้าหมายและงาน และบันทึกการมอบหมาย มันน้อยกว่าในแง่ภาพเมื่อเทียบกับ Session Replay ของ AgentOps แต่มีอยู่พร้อมกับการแยกและการบังคับใช้ ไม่ใช่เป็นเลเยอร์แยก
-
-หากความต้องการหลักของคุณคือการรันที่ปลอดภัย OpenLegion แก้ปัญหาที่ AgentOps ไม่สามารถแก้ได้: Code ของ Agent ไม่เคยมี API Key; ขอบแซนด์บ็อกซ์ของแต่ละงานป้องกัน Agent ที่ถูกบุกรุกไม่ให้อ่าน Agent อื่น; การบังคับใช้งบประมาณหยุดต้นทุนที่ควบคุมไม่ได้ก่อนสะสม
-
-สำรวจ [การเปรียบเทียบความสังเกตได้ของ AI Agent](/learn/ai-agent-observability) สำหรับการวิเคราะห์ตัวเลือกมอนิเตอร์โดยละเอียด สำหรับสถาปัตยกรรมความปลอดภัย ดู [ความปลอดภัยของ AI Agent: การแยก Credential และการเสริมความแข็งแกร่งต่อ Injection](/learn/ai-agent-security)
-
-## เรียกร้องให้ดำเนินการ
-
-**ความปลอดภัยและความสังเกตได้ตั้งแต่การออกแบบ ไม่ใช่เพิ่มภายหลัง**
-[อ่านคู่มือเริ่มต้นใช้งาน Platform](https://platform.openlegion.ai/docs/quickstart) | [เอกสารของเอนจิน V1 ที่เก็บเข้าคลังแล้ว](https://docs.openlegion.ai) | [ดูการเปรียบเทียบทั้งหมด](/comparison)
+**ดูรัน, action และ receipt ของมันใน workspace ทดสอบ**
+[อ่าน quickstart ของ Platform](https://platform.openlegion.ai/docs/quickstart) | [คู่มือ AI agent observability](/learn/ai-agent-observability) | [ดูการเปรียบเทียบทั้งหมด](/comparison)
 
 ---
-
-## หน้าที่เกี่ยวข้อง
-
-- [OpenLegion เทียบกับ LangGraph — Workflow แบบกราฟและการแยก Credential](/comparison/langgraph-vs-openlegion)
-- [OpenLegion เทียบกับ CrewAI — Multi-Agent Orchestration แบบบทบาทและความปลอดภัย](/comparison/crewai)
-- [OpenLegion เทียบกับ AutoGen — เฟรมเวิร์กสนทนา Multi-Agent และโมเดลการแยก](/comparison/autogen)
-- [ความสังเกตได้ของ AI Agent: การเปรียบเทียบมอนิเตอร์ การติดตาม และ Audit Log](/learn/ai-agent-observability)
-- [ความปลอดภัยของ AI Agent: การแยก Credential การแยกโปรเซส และการเสริมความแข็งแกร่งต่อ Injection](/learn/ai-agent-security)
-- [สิ่งที่แพลตฟอร์ม AI Agent ให้ที่ Library ไม่สามารถทำได้](/learn/ai-agent-platform)
 
 <!-- SCHEMA: FAQPage -->
 
 ## คำถามที่พบบ่อย
 
-### ความแตกต่างระหว่าง AgentOps และแพลตฟอร์มการรัน AI Agent คืออะไร?
+### AgentOps ใช้ทำอะไร?
 
-AgentOps คือ SDK ความสังเกตได้: วัดค่า LLM Call บันทึก Session และแสดงการใช้ Token มันไม่เปลี่ยนวิธีการรัน Agent แพลตฟอร์มการรันเช่น OpenLegion ควบคุมว่า Agent รันที่ไหน (แซนด์บ็อกซ์ที่แยกต่องาน) วิธีจัดการ Credential (Vault ข้อมูลรับรอง) และบังคับใช้ขีดจำกัดการใช้จ่าย ความแตกต่างคือการสังเกตเทียบกับการควบคุม
+AgentOps ใช้สำหรับมอนิเตอร์และดีบัก AI agent โดย Python SDK จะบันทึกการเรียก LLM การเรียกเครื่องมือ และค่าใช้จ่ายจากเฟรมเวิร์กอย่าง CrewAI, OpenAI Agents SDK, LangChain และ AutoGen และแดชบอร์ดจะเล่นซ้ำแต่ละเซสชันทีละขั้นตอน นักพัฒนาใช้มันเพื่อหาว่าทำไมรันถึงล้มเหลว ขั้นตอนไหนช้า และรันหนึ่งครั้งเสียค่าใช้จ่ายเท่าไร
 
-### ฉันสามารถใช้ OpenLegion และ AgentOps ร่วมกันได้ไหม?
+### AgentOps ใช้ฟรีไหม?
 
-ในทางเทคนิคได้: AgentOps สามารถวัดค่า LLM Call ภายใน Agent ของ OpenLegion ในทางปฏิบัติ Audit Log ที่ฝังของ OpenLegion ผ่านบันทึกเป้าหมายและงานลดคุณค่าที่เพิ่มของ AgentOps ทีมที่ต้องการ Session Replay ที่สมบูรณ์เพื่อดีบักอาจพบว่าทั้งสองมีประโยชน์; ทีมที่ต้องการความปลอดภัยและการบังคับใช้เป็นหลักจะพบว่า OpenLegion อย่างเดียวก็เพียงพอ
+มีแพลนฟรี โดย Basic ราคา $0 ต่อเดือนสำหรับสูงสุด 5,000 events Pro เริ่มต้น $40 ต่อเดือน จ่ายตามการใช้งาน พร้อม events และการเก็บข้อมูลไม่จำกัด Enterprise กำหนดราคาเฉพาะ และเพิ่ม SSO, self-hosting และการติดตั้งแบบ on-premise ตัว SDK ใช้ไลเซนส์ MIT และแอปสามารถ self-host ได้ภายใต้ Elastic License 2.0 (ตรวจสอบเมื่อธันวาคม 2026)
 
-### AgentOps มีการบังคับใช้งบประมาณไหม?
+### AgentOps เป็นโอเพนซอร์สไหม?
 
-ไม่มี AgentOps ติดตามการใช้ Token และต้นทุนและแสดงในแดชบอร์ด ไม่มีกลไกที่จะหยุด Agent ที่เกินขีดจำกัดต้นทุนโดยอัตโนมัติ นั่นคือการรายงานย้อนหลัง OpenLegion ให้ Agent ทุกตัวมีงบประมาณเครดิตของตัวเอง พร้อม Cutoff อัตโนมัติในระดับแพลตฟอร์ม
+เป็นโอเพนซอร์สบางส่วน Python SDK ใช้ไลเซนส์ MIT repository ยังมีแดชบอร์ดและ API backend อยู่ในโฟลเดอร์ `app/` ซึ่งไฟล์ไลเซนส์เป็น Elastic License 2.0 เป็นไลเซนส์แบบ source-available ที่อนุญาตให้ self-host ได้ แต่ไม่อนุญาตให้นำไปขายต่อเป็นบริการแบบโฮสต์ README อธิบายว่าแอปเป็น MIT ดังนั้นให้ตรวจสอบไฟล์ไลเซนส์ของเวอร์ชันที่คุณจะ deploy
 
-### AgentOps จัดการ Credential อย่างไร?
+### AgentOps ใช้ OpenTelemetry ไหม?
 
-AgentOps ไม่เปลี่ยนการจัดการ Credential: Agent ยังคงมี API Key เหมือนเดิม (ตัวแปร Environment, Dependency Injection, การกำหนดค่าโดยตรง) AgentOps บันทึกว่า LLM Provider ใดถูกเรียก แต่ไม่เคยแยก Key ออกจากโปรเซสของ Agent Vault ของ OpenLegion Inject Credential นอกโมเดล ซึ่งโมเดลถือเพียง handle ดังนั้น Code ของ Agent ไม่เคยมีค่า Key ดิบ
+ใช้ เอกสารของ AgentOps ระบุว่า SDK สร้างบน OpenTelemetry และมี dependency เป็น OpenTelemetry SDK และ OTLP exporter trace ของมันเป็น span มาตรฐาน OpenTelemetry GenAI semantic conventions สำหรับ span ของเอเจนต์ เช่น `invoke_agent` และ `execute_tool` ยังอยู่ในสถานะ Development ดังนั้นชื่อ attribute ในแต่ละเครื่องมืออาจเปลี่ยนได้
 
-### จุดแข็งที่แท้จริงของ AgentOps คืออะไร?
+### ทางเลือกแทน AgentOps ที่ดีที่สุดมีอะไรบ้าง?
 
-Session Replay ความสามารถในการดูว่า LLM Call ใดถูกทำใน Session ของ Agent ในลำดับใดและด้วย Prompt ใด มีคุณค่าสำหรับการดีบักและการวิเคราะห์พฤติกรรม Audit Log ของ OpenLegion จับการมอบหมายและการเปลี่ยนสถานะของงาน แต่ไม่ใช่ระบบ Replay LLM Call ที่สมบูรณ์ สำหรับทีมที่ต้องการข้อมูลเชิงลึกเกี่ยวกับการโต้ตอบ LLM AgentOps แข็งแกร่งกว่าในมิตินั้น
+สำหรับโอเพนซอร์สและ self-hosting: Langfuse, Arize Phoenix, Opik และ Laminar สำหรับงานที่เน้น evaluation: Braintrust และ LangSmith สำหรับทีมที่ใช้แพลตฟอร์มใดอยู่แล้ว: Datadog LLM Observability หรือ Pydantic Logfire ให้เลือกตามว่าคุณต้อง self-host หรือไม่ evaluation สำคัญแค่ไหน และคุณใช้เฟรมเวิร์กอะไร
 
-### OpenLegion เป็นตัวเลือกที่ดีกว่า AgentOps ในกรณีใด?
+### AI agent observability คืออะไร?
 
-ทีมที่ต้องการการบังคับใช้งบประมาณอย่างเข้มงวด; ทีมที่ Agent จัดการ Credential ที่ละเอียดอ่อนซึ่งต้องไม่ปรากฏในหน่วยความจำโปรเซสเลย; ทีมที่ต้องการการแยกระหว่าง Agent เพื่อให้ Agent ที่ถูกบุกรุกไม่สามารถอ่าน Agent อื่นได้; และทีมที่ต้องการแพลตฟอร์มการรันที่สมบูรณ์แทนเลเยอร์มอนิเตอร์
+AI agent observability คือการบันทึกแต่ละรันของเอเจนต์อย่างละเอียดพอที่จะเล่นซ้ำได้ ทั้งการเรียกโมเดล การเรียกเครื่องมือ input, output การตัดสินใจ จำนวนโทเค็น และค่าใช้จ่ายทุกครั้ง โดยเชื่อมโยงกันเป็น trajectory เดียว ซึ่งต่างจาก LLM monitoring เพราะเส้นทางของเอเจนต์ถูกเลือกตอนรันไทม์ และอาจมีหลายขั้นตอนและ side effect จำนวนมาก [คู่มือ AI agent observability](/learn/ai-agent-observability) ของเราอธิบายว่าควรติดตามอะไรบ้าง
+
+### ใช้ AgentOps กับ OpenLegion ได้ไหม?
+
+ไม่ได้สำหรับเอเจนต์ที่รันบน OpenLegion Platform เพราะ AgentOps ทำ instrumentation ให้โค้ด Python ใน process ของคุณ แต่เอเจนต์ของ Platform รันอยู่บนเซิร์ฟเวอร์ของ OpenLegion ตัว Platform บันทึกรัน, action, receipt, event และค่าใช้จ่ายเอง คุณยังใช้ AgentOps หรือทางเลือกอื่นได้สำหรับเอเจนต์และการเรียก LLM ที่คุณรันในบริการของคุณเอง
+
+## Related Pages
+
+- [AI agent observability: ควรติดตามอะไรใน production](/learn/ai-agent-observability)
+- [LLM observability](/learn/llm-observability)
+- [การมอนิเตอร์ AI agent](/learn/ai-agent-monitoring)
+- [การดีบัก AI agent](/learn/ai-agent-debugging)
+- [ทางเลือกแทน LangChain: เฟรมเวิร์กและแพลตฟอร์ม](/comparison/langchain-vs-openlegion)
+- [Audit log สำหรับ AI agent](/learn/ai-agent-audit-log)

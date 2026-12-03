@@ -84,27 +84,29 @@
     },
     {
       "slug": "/comparison/agentops",
-      "title": "AgentOps Alternative — Execution Platform vs Monitoring Dashboard",
-      "description": "OpenLegion vs AgentOps: secure agent execution platform vs monitoring-only dashboard, credential isolation vs API key exposure, and active orchestration vs passive observation compared.",
-      "primaryKeyword": "agentops alternative",
+      "title": "AgentOps: Features, Pricing and Alternatives (2026)",
+      "description": "What AgentOps does, its SDK, pricing and release activity, how it fits AI agent observability, and the main AgentOps alternatives. Checked December 2026.",
+      "primaryKeyword": "agentops",
       "secondaryKeywords": [
-        "openlegion vs agentops",
-        "agent monitoring platform",
+        "agentops alternatives",
+        "agentops alternative",
+        "agentops pricing",
         "ai agent observability",
+        "agentops vs langfuse",
         "agentops competitors"
       ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-05-26",
+      "lastUpdated": "2026-12",
       "pageType": "comparison",
       "related": [
-        "/comparison/langgraph-vs-openlegion",
-        "/comparison/crewai",
-        "/comparison/autogen",
         "/learn/ai-agent-observability",
-        "/learn/ai-agent-security",
-        "/learn/ai-agent-platform"
+        "/learn/llm-observability",
+        "/learn/ai-agent-monitoring",
+        "/learn/ai-agent-debugging",
+        "/comparison/langchain-vs-openlegion",
+        "/learn/ai-agent-audit-log"
       ],
       "availableLocales": [
         "en",
@@ -381,26 +383,28 @@
     },
     {
       "slug": "/comparison/langchain-vs-openlegion",
-      "title": "LangChain vs OpenLegion — Ecosystem Library vs Integrated Platform",
-      "description": "LangChain vs OpenLegion: modular LLM library ecosystem vs integrated agent platform, production deployment, security architecture, and enterprise requirements compared.",
-      "primaryKeyword": "langchain vs openlegion",
+      "title": "LangChain Alternatives (2026): Frameworks and Platforms",
+      "description": "LangChain alternatives for developers: LangGraph, LlamaIndex, Haystack, Pydantic AI, OpenAI Agents SDK, CrewAI, Mastra and more, checked December 2026.",
+      "primaryKeyword": "langchain alternatives",
       "secondaryKeywords": [
         "langchain alternative",
-        "openlegion vs langchain",
-        "llm framework comparison",
-        "agent platform comparison"
+        "alternatives to langchain",
+        "langchain vs openlegion",
+        "langchain v1 migration",
+        "langchain competitors"
       ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-06-14",
+      "lastUpdated": "2026-12",
       "pageType": "comparison",
       "related": [
         "/comparison/langgraph-vs-openlegion",
+        "/comparison/pydantic-ai",
+        "/comparison/openai-agents-sdk",
+        "/comparison/mastra",
         "/comparison/crewai",
-        "/comparison/autogen",
-        "/learn/ai-agent-frameworks",
-        "/learn/ai-agent-platform"
+        "/learn/ai-agent-frameworks"
       ],
       "availableLocales": [
         "en"
@@ -1293,21 +1297,27 @@
     },
     {
       "slug": "/learn/agentic-rag",
-      "title": "Agentic RAG: Sub-Question Decomposition, HyDE, and Corpus Security",
-      "description": "How agentic RAG works: iterative retrieval loops, sub-question decomposition, HyDE, FLARE, and re-ranking. Covers multi-agent pipelines, corpus injection attacks, and embedding model selection.",
+      "title": "Agentic RAG: What It Is, vs RAG, and When to Use It",
+      "description": "What agentic RAG is, how it differs from classic RAG, the main patterns, when the extra cost is worth it, and how to evaluate it, with dated sources.",
       "primaryKeyword": "agentic rag",
-      "secondaryKeywords": [],
+      "secondaryKeywords": [
+        "what is agentic rag",
+        "agentic rag vs rag",
+        "agentic retrieval",
+        "agentic rag architecture",
+        "agentic rag evaluation"
+      ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-06-14",
+      "lastUpdated": "2026-12",
       "pageType": "learn",
       "related": [
-        "/learn/agentic-workflows",
         "/learn/ai-agent-tool-use",
         "/learn/ai-agent-memory",
-        "/learn/ai-agent-orchestration",
-        "/learn/ai-agent-security"
+        "/learn/ai-agent-evaluation",
+        "/learn/ai-agent-prompt-injection",
+        "/learn/agentic-workflows"
       ],
       "availableLocales": [
         "en"
