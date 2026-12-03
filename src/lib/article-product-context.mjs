@@ -22,7 +22,6 @@ const productSnapshots = new Set([
   "/comparison/openclaw",
   "/comparison/openfang",
   "/comparison/picoclaw",
-  "/comparison/pydantic-ai",
   "/comparison/semantic-kernel",
   "/comparison/zapier",
   "/comparison/zeroclaw",
@@ -82,7 +81,6 @@ const modelSnapshots = new Set([
 const originalFullTranslationSet = new Set(["ar", "de", "es", "fr", "hi", "ja", "ko", "pt", "ru", "th", "zh", "zh-TW"]);
 const olderTranslations = new Map([
   ["/learn/ai-agent-audit-log", new Set(["hi", "ru", "th"])],
-  ["/learn/ai-agent-tool-use", originalFullTranslationSet],
   ["/learn/multi-agent-systems", originalFullTranslationSet],
 ]);
 

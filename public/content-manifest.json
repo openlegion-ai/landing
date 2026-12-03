@@ -849,28 +849,29 @@
     },
     {
       "slug": "/comparison/pydantic-ai",
-      "title": "Pydantic AI Alternative — Security-First Execution Platform",
-      "description": "Compare PydanticAI’s typed Python outputs and per-run usage limits with OpenLegion’s hosted customer workspaces, brokered credentials and spending caps.",
+      "title": "Pydantic AI Alternatives (2026): Frameworks vs a Hosted Platform",
+      "description": "Pydantic AI alternatives compared: OpenAI Agents SDK, LangGraph, Mastra, CrewAI, Google ADK and OpenLegion, with Pydantic AI v2 facts checked December 2026.",
       "primaryKeyword": "pydantic ai alternative",
       "secondaryKeywords": [
+        "pydantic ai alternatives",
+        "pydantic alternatives",
         "pydantic ai vs openlegion",
         "pydantic ai production",
         "pydantic ai security",
-        "pydanticai alternative python",
-        "ai agent framework type safe"
+        "pydanticai alternative python"
       ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-05-28",
+      "lastUpdated": "2026-12",
       "pageType": "comparison",
       "related": [
         "/comparison/langgraph-vs-openlegion",
-        "/comparison/crewai",
-        "/comparison/autogen",
-        "/learn/ai-agent-security",
+        "/comparison/openai-agents-sdk",
+        "/comparison/mastra",
+        "/learn/ai-agent-tool-use",
         "/learn/ai-agent-frameworks",
-        "/learn/ai-agent-platform"
+        "/learn/ai-agent-multi-tenancy"
       ],
       "availableLocales": [
         "en",
@@ -1403,22 +1404,30 @@
     },
     {
       "slug": "/learn/ai-agent-benchmarks",
-      "title": "AI Agent Benchmarks: SWE-bench, GAIA, WebArena, and Private Evals",
-      "description": "AI agent benchmarks: SWE-bench Verified scores, GAIA levels, AgentBench environments, tau-bench policy compliance, and WebArena results, plus how to run private evals on your own task distribution.",
+      "title": "AI Agent Benchmarks in 2026: SWE-bench, GAIA, OSWorld and τ-bench",
+      "description": "AI agent benchmarks checked December 2026: SWE-bench Pro, GAIA, WebArena, OSWorld, τ-bench, Terminal-Bench and AgentHLE, and how to run your own private eval.",
       "primaryKeyword": "ai agent benchmarks",
-      "secondaryKeywords": [],
+      "secondaryKeywords": [
+        "swe-bench verified",
+        "swe-bench pro",
+        "gaia benchmark",
+        "webarena benchmark",
+        "osworld verified",
+        "tau-bench",
+        "agenthle"
+      ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-06-19",
+      "lastUpdated": "2026-12",
       "pageType": "learn",
       "related": [
         "/learn/ai-agent-evaluation",
         "/learn/ai-agent-observability",
-        "/learn/llm-cost-optimization",
-        "/learn/ai-agent-architecture",
-        "/learn/agentic-workflows",
-        "/learn/ai-coding-agents"
+        "/learn/ai-agent-testing",
+        "/learn/browser-use-agents",
+        "/learn/ai-coding-agents",
+        "/learn/ai-agent-tool-use"
       ],
       "availableLocales": [
         "en"
@@ -2119,19 +2128,25 @@
     },
     {
       "slug": "/learn/ai-agent-tool-use",
-      "title": "AI Agent Tool Use — Function Calling, Schemas, and Safe Execution",
-      "description": "How AI agents use tools: defining tool schemas, function calling across providers, parallel and chained calls, output parsing, error recovery, and permission scoping for safe production execution.",
+      "title": "AI Agent Tool Use: Function Calling, MCP and Safe Execution",
+      "description": "How AI agents use tools: function calling across providers, MCP vs function calling for your product's tools, remote MCP auth, failure modes, and approvals before risky actions.",
       "primaryKeyword": "ai agent tool use",
-      "secondaryKeywords": [],
+      "secondaryKeywords": [
+        "mcp vs function calling",
+        "model context protocol",
+        "function calling",
+        "remote mcp server authentication"
+      ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-11-03",
+      "lastUpdated": "2026-12",
       "pageType": "learn",
       "related": [
+        "/learn/ai-agent-mcp-security",
         "/learn/agentic-workflows",
         "/learn/ai-agent-security",
-        "/learn/ai-agent-orchestration",
+        "/learn/human-in-the-loop-ai-agents",
         "/learn/ai-agent-evaluation",
         "/learn/ai-agent-frameworks"
       ],
