@@ -69,7 +69,7 @@ Choose the OpenLegion Platform when you are adding an agent to a SaaS product an
 
 OpenLegion is not a framework you install and host. The previous system was a self-hosted Python framework; its repository stays public as an archive. The current Platform is a hosted service with a TypeScript SDK (`@openlegion/platform`), a CLI (`openlegion`) and a REST API. It is also younger and has a far smaller community than the projects below. If you want to own the whole runtime, work in Python, or rely on a large ecosystem of community integrations, a framework such as LangGraph or CrewAI is the better fit.
 
-Agent behavior comes from a versioned template: instructions, tools, policies and limits. A workspace that tracks the template picks up each promoted version, and promoting an earlier version rolls it back. If you are not building a product and want agents that work for you, the [OpenLegion App](/app) is the hosted assistant for one person; access is by invitation.
+Agent behavior comes from a versioned template: instructions, tools, policies and limits. A workspace that tracks the template picks up each promoted version, and promoting an earlier version rolls it back. If you are not building a product and want agents that work for you, the [OpenLegion App](/app) is the hosted assistant for one person; it is invite-only, and you can request access.
 
 ### When to choose OpenClaw
 

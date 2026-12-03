@@ -3,7 +3,7 @@ title: "KI-Agenten-Evaluierung: Benchmarks, Metriken und Tests"
 description: "KI-Agenten-Evaluierung misst, ob Agenten Aufgaben zuverlässig abschließen, Tools sicher nutzen und Kostenbudgets einhalten — mit Benchmarks, LLM-as-Judge und Trace-Analyse."
 slug: /learn/ai-agent-evaluation
 primary_keyword: "ai agent evaluation"
-last_updated: "2026-06-04"
+last_updated: "2026-12"
 date_published: "2026-06"
 page_type: learn
 schema_types:
@@ -48,7 +48,7 @@ Agenten-Evaluierung, die bei der Aufgaben-Abschlussrate aufhört, übersieht die
 
 **OWASP LLM08:2025 (Übermäßige Handlungsfreiheit)** identifiziert unzureichende Tests des Agentenverhaltens als Ursache für unbeabsichtigte Nebeneffekte in agentischen Systemen — Agenten, die irreversible Aktionen durchführen, Berechtigungen eskalieren oder Daten außerhalb ihres Scope exfiltrieren.
 
-**openai/evals (18.604 GitHub-Sterne, MIT-nah)** ist das größte Open-Source-LLM-Eval-Register. Es deckt modell-level Evaluierung ab, nicht agenten-level Trajektorien-Scoring. Teams, die nur gegen openai/evals benchmarken, messen das zugrunde liegende Modell, nicht das darauf aufgebaute Agentensystem.
+**openai/evals (19.828 GitHub-Sterne, MIT-nah)** ist das größte Open-Source-LLM-Eval-Register. Es deckt modell-level Evaluierung ab, nicht agenten-level Trajektorien-Scoring. Teams, die nur gegen openai/evals benchmarken, messen das zugrunde liegende Modell, nicht das darauf aufgebaute Agentensystem.
 
 **LLM-as-Judge** (popularisiert durch MT-Bench 2023) führt eine Positivitätsverzerrung von bis zu 20 % ein, wenn Richter- und Subjektmodell dieselben Basisgewichte teilen. Verwende für glaubwürdige Evaluierungsergebnisse eine andere Modellfamilie als Richter.
 
@@ -66,21 +66,21 @@ Sicherheitsevaluierung verdient eine eigene Test-Suite. Enthält Testfälle, die
 
 ## Benchmark-Suites für KI-Agenten
 
-### openai/evals: Modell-Level-Baseline (18.604 Sterne)
+### openai/evals: Modell-Level-Baseline (19.828 Sterne)
 
-openai/evals (18.604 GitHub-Sterne, MIT-nah) ist das größte Open-Benchmark-Register für LLM-Evaluierung. Es bietet ein standardisiertes Format zum Definieren von Eval-Aufgaben, Ausführen von Modellen dagegen und Vergleichen von Ergebnissen. Für Agenten-Teams ist openai/evals als Modellqualitäts-Baseline nützlich — es sagt, wie leistungsfähig das zugrunde liegende LLM ist. Es testet nicht mehrstufige Tool-Nutzung oder agentische Aufgabenerfüllung.
+openai/evals (19.828 GitHub-Sterne, MIT-nah) ist das größte Open-Benchmark-Register für LLM-Evaluierung. Es bietet ein standardisiertes Format zum Definieren von Eval-Aufgaben, Ausführen von Modellen dagegen und Vergleichen von Ergebnissen. Für Agenten-Teams ist openai/evals als Modellqualitäts-Baseline nützlich — es sagt, wie leistungsfähig das zugrunde liegende LLM ist. Es testet nicht mehrstufige Tool-Nutzung oder agentische Aufgabenerfüllung.
 
-### trycua/cua: Computer-Use-Agent-Benchmarks (17.633 Sterne)
+### trycua/cua: Computer-Use-Agent-Benchmarks (33.998 Sterne)
 
-trycua/cua (17.633 GitHub-Sterne, MIT) bietet Sandbox-Umgebungen zur Evaluierung von Computer-Use-Agenten, die macOS-, Linux- und Windows-Desktops steuern. CUA-Benchmarks gehören zu den anspruchsvollsten im Open-Source-Eval-Bereich, weil sie Agenten in Live-Ausführungsumgebungen testen.
+trycua/cua (33.998 GitHub-Sterne, MIT) bietet Sandbox-Umgebungen zur Evaluierung von Computer-Use-Agenten, die macOS-, Linux- und Windows-Desktops steuern. CUA-Benchmarks gehören zu den anspruchsvollsten im Open-Source-Eval-Bereich, weil sie Agenten in Live-Ausführungsumgebungen testen.
 
-### microsoft/promptflow: LLM-App-Qualitäts-Eval-Nodes (11.142 Sterne)
+### microsoft/promptflow: LLM-App-Qualitäts-Eval-Nodes (11.280 Sterne)
 
-microsoft/promptflow (11.142 GitHub-Sterne, MIT) enthält eingebaute Eval-Nodes zum Bewerten von LLM-Anwendungsausgaben: Bodenständigkeit, Relevanz und Flüssigkeit. Diese Nodes integrieren sich in PromptFlow-Pipelines und können als CI-Checks auf jedem Commit laufen.
+microsoft/promptflow (11.280 GitHub-Sterne, MIT) enthält eingebaute Eval-Nodes zum Bewerten von LLM-Anwendungsausgaben: Bodenständigkeit, Relevanz und Flüssigkeit. Diese Nodes integrieren sich in PromptFlow-Pipelines und können als CI-Checks auf jedem Commit laufen.
 
-### IBM/AssetOpsBench: 460+ Industrie-Szenarien-MCP-Evals (1.704 Sterne)
+### IBM/AssetOpsBench: 460+ Industrie-Szenarien-MCP-Evals (2.558 Sterne)
 
-IBM/AssetOpsBench (1.704 GitHub-Sterne, Apache-2.0) bietet über 460 Industrie-Szenario-Evaluierungsfälle für Agenten, die über das Model Context Protocol operieren. Der Benchmark deckt vier Spezialistenagenten-Rollen über realistische IT-Betriebs-, Asset-Management- und Service-Desk-Szenarien ab.
+IBM/AssetOpsBench (2.558 GitHub-Sterne, Apache-2.0) bietet über 460 Industrie-Szenario-Evaluierungsfälle für Agenten, die über das Model Context Protocol operieren. Der Benchmark deckt fünf Spezialistenagenten über realistische IT-Betriebs-, Asset-Management- und Service-Desk-Szenarien ab.
 
 ## Evaluierungsmethoden
 
@@ -122,11 +122,11 @@ Integriere Agenten-Eval in die CI-Pipeline, um Deployments bei Qualitätsregress
 |---|---|---|---|---|
 | **Eval-Umfang** | Einzelner-Turn-LLM | Computer-Use-Desktop | LLM-App-Qualität | Multi-Rollen-MCP-Agenten |
 | **Bewertungsmethode** | Exact Match, LLM-Richter | Umgebungsausführung | LLM-Richter-Nodes | Programmatisch + LLM-Richter |
-| **Agenten-Trajektorien-Unterstützung** | Nein | Ja (vollständige Desktop-Sessions) | Teilweise (Flow-Level) | Ja (4-Rollen-Workflows) |
+| **Agenten-Trajektorien-Unterstützung** | Nein | Ja (vollständige Desktop-Sessions) | Teilweise (Flow-Level) | Ja (5-Agenten-Workflows) |
 | **Sicherheits-/Safety-Tests** | Nein | Nein | Nein | Teilweise |
 | **CI-Integration** | Via CLI | Via SDK | Nativ in PromptFlow | Manuell |
 | **Lizenz** | MIT-nah | MIT | MIT | Apache-2.0 |
-| **GitHub-Sterne** | 18.604 | 17.633 | 11.142 | 1.704 |
+| **GitHub-Sterne** | 19.828 | 33.998 | 11.280 | 2.558 |
 
 <!-- SCHEMA: FAQPage -->
 ## Häufig gestellte Fragen
@@ -137,7 +137,7 @@ KI-Agenten-Evaluierung misst, ob Agenten mehrstufige Aufgaben korrekt abschließ
 
 ### Welche Benchmarks werden zur Evaluierung von KI-Agenten verwendet?
 
-Gängige Frameworks sind openai/evals (18.604 GitHub-Sterne, Modell-Level), trycua/cua (17.633 GitHub-Sterne, MIT, Computer-Use-Desktop-Aufgaben), microsoft/promptflow eval nodes (11.142 GitHub-Sterne, MIT, LLM-App-Qualität) und IBM/AssetOpsBench (1.704 GitHub-Sterne, Apache-2.0, 460+ Industrie-MCP-Szenarien).
+Gängige Frameworks sind openai/evals (19.828 GitHub-Sterne, Modell-Level), trycua/cua (33.998 GitHub-Sterne, MIT, Computer-Use-Desktop-Aufgaben), microsoft/promptflow eval nodes (11.280 GitHub-Sterne, MIT, LLM-App-Qualität) und IBM/AssetOpsBench (2.558 GitHub-Sterne, Apache-2.0, 460+ Industrie-MCP-Szenarien).
 
 ### Was ist LLM-as-Judge-Evaluierung und welche Risiken hat sie?
 
@@ -157,10 +157,10 @@ Zeichne einen goldenen Eval-Datensatz mit Aufgaben-Eingaben, erwarteten Tool-Cal
 
 ### Wie unterstützt OpenLegion die Agenten-Evaluierung?
 
-OpenLegion hält jeden Tool-Aufruf als Beleg fest, und diese strukturierten Traces können gegen einen Eval-Harness wiederholt werden. Der Credential-Vault stellt sicher, dass Eval-Läufe isolierte Credentials verwenden — ein fehlgeschlagener Sicherheitstest kann keine echten API-Tokens exfiltrieren. Geplante Eval-Agenten können Regressions-Suites nach Zeitplan ausführen.
+Die OpenLegion Platform liefert einem Eval-Harness das Rohmaterial, nicht den Bewerter. Jede Aktion hält das angefragte Tool, seine Eingabe, die Richtlinienentscheidung und das Ergebnis fest, und signierte Webhooks wie `run.completed` melden deinem Server, wann ein Lauf endet. Der Testmodus ist vom Live-Betrieb getrennt, sodass Eval-Läufe einen Test-Workspace und einen Testschlüssel statt der eines Kunden verwenden können. Ein Credit-Budget pro Lauf stoppt einen Lauf, der zu viel ausgibt, mit `run_budget_exhausted` — so wird ein Kostenlimit pro Aufgabe zu einem Test, der fehlschlagen kann.
 
 ## Evaluiere deine Agenten auf einer sicheren Plattform
 
 Zuverlässige Agenten erfordern Eval-Infrastruktur, die die vollständige Ausführungs-Trajektorie testet. Das kumulative Fehlerproblem ist real: Eine Schritt-Zuverlässigkeitsrate von 90 % bedeutet, dass ein fünfstufiger Agent 41 % der Läufe fehlschlägt. Das Erkennen dieser Degradation vor der Produktion erfordert trajektorien-level Eval, adversarielle Eingabetests und CI-gesteuerte Regressionsprüfungen.
 
-[Beginne mit der Erstellung evaluierter Agenten auf OpenLegion](https://openlegion.ai)
+[Lies die Kurzanleitung der OpenLegion Platform →](https://platform.openlegion.ai/docs/quickstart)

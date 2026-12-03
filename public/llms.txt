@@ -61,8 +61,8 @@ Some articles describe OpenLegion V1, an archived Python runtime with one Docker
 - AI Agent Debugging: Loops, Hallucinated Calls, and Post-Mortem Traces (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-debugging
 - AI Agent Deployment: Container TTLs, Budget Caps, and Circuit Breakers (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-deployment
 - AI Agent Error Handling: Retries, Circuit Breakers, and Fallback Chains (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-error-handling
-- AI Agent Evaluation: Benchmarks, Metrics, and Testing (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-evaluation
-- Best AI Agent Frameworks (2026 Comparison) (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-frameworks
+- AI Agent Evaluation: Benchmarks, Metrics, and Testing: https://www.openlegion.ai/en/learn/ai-agent-evaluation
+- Best AI Agent Frameworks (2026 Comparison): https://www.openlegion.ai/en/learn/ai-agent-frameworks
 - AI Agent Governance: RBAC, Audit Trails, and Regulatory Compliance (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-governance
 - AI Guardrails: Input/Output Controls, Platform Enforcement, and LLM Safety (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-guardrails
 - AI Agent Long Running Tasks: Queues, Checkpoints, and Credential Refresh (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-long-running-tasks
