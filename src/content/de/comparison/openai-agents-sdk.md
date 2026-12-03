@@ -139,7 +139,7 @@ Das SDK nutzt LLM-getriebene Handoffs — flexibel, aber unvorhersehbar. OpenLeg
 
 ---
 
-## Interne Links
+## Internal Links
 
 | Anchor-Text | Ziel |
 |---|---|

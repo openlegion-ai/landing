@@ -106,7 +106,7 @@ AWS Strands لديه تكامل AWS، ومرونة مدفوعة بالنموذج
 
 للمشهد الكامل، راجع [مقارنة أطر وكلاء الذكاء الاصطناعي](/learn/ai-agent-frameworks).
 
-## دعوة لاتخاذ إجراء
+## CTA
 
 **تحتاج إلى أمان بمستوى إنتاج لفريق وكلائك؟**
 [دليل البدء السريع لمنصة OpenLegion](https://platform.openlegion.ai/docs/quickstart) | [وثائق المحرّك V1 المؤرشفة](https://docs.openlegion.ai)
@@ -143,7 +143,7 @@ Strands مجاني (Apache 2.0). تنطبق تكاليف خدمات AWS: تسع�
 
 ---
 
-## روابط داخلية
+## Internal Links
 
 | نص الرابط | الوجهة |
 |---|---|

@@ -141,7 +141,7 @@ OpenLegion implementiert A2A nicht nativ, erreicht andere Systeme aber über Web
 
 ---
 
-## Interne Links
+## Internal Links
 
 | Anchor-Text | Ziel |
 |---|---|

@@ -189,7 +189,7 @@ NanoClaws KI-umgeschriebener Quellcode und chat-getriebene Konfiguration müsste
 
 ---
 
-## Verwandte Vergleiche
+## Related Comparisons
 
 | Anchor-Text | Ziel |
 |---|---|

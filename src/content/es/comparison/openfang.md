@@ -199,7 +199,7 @@ Los flujos y Hands de OpenFang necesitarían ser reestructurados como objetivos 
 
 ---
 
-## Comparativas Relacionadas
+## Related Comparisons
 
 | Texto de Anclaje | Destino |
 |---|---|

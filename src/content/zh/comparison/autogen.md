@@ -204,7 +204,7 @@ AutoGen 的智能体类可映射到 OpenLegion 的智能体。LLM 提供商设�
 
 ---
 
-## 相关对比
+## Related Comparisons
 
 | 锚文本 | 目标 |
 |---|---|

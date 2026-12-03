@@ -207,7 +207,7 @@ PicoClaw는 다음을 포함한 문서화된 격차가 있습니다: Slack 허�
 
 ---
 
-## 관련 비교
+## Related Comparisons
 
 | 앵커 텍스트 | 대상 |
 |---|---|

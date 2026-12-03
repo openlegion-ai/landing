@@ -206,7 +206,7 @@ Classes de agente do AutoGen mapeiam para agentes do OpenLegion. Configurações
 
 ---
 
-## Comparações Relacionadas
+## Related Comparisons
 
 | Texto Âncora | Destino |
 |---|---|

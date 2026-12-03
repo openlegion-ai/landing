@@ -170,7 +170,7 @@ OpenLegion هو [إطار وكلاء ذكاء اصطناعي](/learn/ai-agent-pl
 
 للمشهد الكامل، راجع [مقارنة أطر وكلاء الذكاء الاصطناعي](/learn/ai-agent-frameworks).
 
-## دعوة لاتخاذ إجراء
+## CTA
 
 **انشر وكلاء بأمان معماري، وليس طموحي.**
 [دليل البدء السريع لمنصة OpenLegion](https://platform.openlegion.ai/docs/quickstart) | [وثائق المحرّك V1 المؤرشفة](https://docs.openlegion.ai) | [راجع كل المقارنات](/comparison)
@@ -215,7 +215,7 @@ OpenLegion أكثر ملاءمة بشكل كبير للإنتاج. صُمّم na
 
 ---
 
-## المقارنات ذات الصلة
+## Related Comparisons
 
 | نص الرابط | الوجهة |
 |---|---|

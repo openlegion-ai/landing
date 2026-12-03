@@ -203,7 +203,7 @@ Pydantic Evals รัน agent ของคุณกับชุดข้อม�
 
 การเขียนใหม่ที่เราพูดถึงเมื่อเดือนพฤษภาคมเสร็จแล้ว การเปลี่ยนแปลงที่ย้ายเอกสารกราฟไปใช้ builder API (PR #5465) merge เมื่อ 2026-05-15 และ Pydantic AI V2 เข้าสู่สถานะ stable เมื่อ 2026-06-23 ทีมที่ยังอยู่บน V1 ควรทำตามคู่มืออัปเกรดใน changelog โปรเจกต์ใหม่สร้างบน V2 ได้เลย
 
-## หน้าที่เกี่ยวข้อง
+## Related Pages
 
 - [OpenLegion เทียบกับ LangGraph: เปรียบเทียบเวิร์กโฟลว์แบบกราฟ](/comparison/langgraph-vs-openlegion)
 - [OpenLegion เทียบกับ OpenAI Agents SDK](/comparison/openai-agents-sdk)

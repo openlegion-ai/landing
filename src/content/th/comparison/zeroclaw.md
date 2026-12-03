@@ -197,7 +197,7 @@ ZeroClaw เสนอ 3 ระดับ: ReadOnly, Supervised (ค่าเร�
 
 ---
 
-## การเปรียบเทียบที่เกี่ยวข้อง
+## Related Comparisons
 
 | ข้อความ Anchor | ปลายทาง |
 |---|---|

@@ -208,7 +208,7 @@ PicoClaw tiene brechas documentadas incluyendo: bypass de allowlist de Slack (cu
 
 ---
 
-## Comparativas Relacionadas
+## Related Comparisons
 
 | Texto de Anclaje | Destino |
 |---|---|

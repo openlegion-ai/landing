@@ -139,7 +139,7 @@ Manus-Tasks sind nicht als wiederverwendbare Workflows exportierbar. Der Wechsel
 
 ---
 
-## Interne Links
+## Internal Links
 
 | Anchor-Text | Ziel |
 |---|---|

@@ -140,7 +140,7 @@ Les tâches Manus ne sont pas exportables comme workflows réutilisables. Passer
 
 ---
 
-## Liens internes
+## Internal Links
 
 | Texte d'ancre | Destination |
 |---|---|

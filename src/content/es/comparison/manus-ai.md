@@ -140,7 +140,7 @@ Las tareas de Manus no son exportables como flujos reutilizables. Moverse a Open
 
 ---
 
-## Enlaces Internos
+## Internal Links
 
 | Texto de Anclaje | Destino |
 |---|---|

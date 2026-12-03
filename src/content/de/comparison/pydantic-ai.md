@@ -202,7 +202,7 @@ Pro Lauf, ja. `UsageLimits` kann Requests, Tool-Aufrufe, Tokens und Kosten in US
 
 Die Umschreibung, auf die wir im Mai hingewiesen haben, ist abgeschlossen. Die Änderung, mit der die Graph-Dokumentation auf die Builder-API umgestellt wurde (PR #5465), wurde am 2026-05-15 gemergt, und Pydantic AI V2 ist seit 2026-06-23 stabil. Teams auf V1 sollten dem Upgrade-Leitfaden im Changelog folgen. Neue Projekte können direkt auf V2 aufbauen.
 
-## Verwandte Seiten
+## Related Pages
 
 - [OpenLegion vs. LangGraph: graphbasierte Workflows im Vergleich](/comparison/langgraph-vs-openlegion)
 - [OpenLegion vs. OpenAI Agents SDK](/comparison/openai-agents-sdk)

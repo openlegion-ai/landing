@@ -197,7 +197,7 @@ OpenFang 的工作流和 Hands 需要重构为带显式智能体定义、工具�
 
 ---
 
-## 相关对比
+## Related Comparisons
 
 | 锚文本 | 目标 |
 |---|---|

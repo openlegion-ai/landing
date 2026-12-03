@@ -139,7 +139,7 @@ SDK 使用 LLM 驅動的 handoff — 有彈性但不可預測。OpenLegion 使�
 
 ---
 
-## 內部連結
+## Internal Links
 
 | 錨點文字 | 目的地 |
 |---|---|

@@ -140,7 +140,7 @@ OpenLegion 不原生实现 A2A，但可通过 webhook 及其渠道连接器触�
 
 ---
 
-## 内部链接
+## Internal Links
 
 | 锚文本 | 目标 |
 |---|---|

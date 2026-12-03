@@ -189,7 +189,7 @@ Le code source réécrit par l'IA et la configuration pilotée par chat de NanoC
 
 ---
 
-## Comparaisons connexes
+## Related Comparisons
 
 | Texte d'ancre | Destination |
 |---|---|

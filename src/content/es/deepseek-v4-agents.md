@@ -222,7 +222,7 @@ Una ventana de contexto grande habilita flujos de agente que procesan bases de c
 
 ---
 
-## Páginas Relacionadas
+## Related Pages
 
 | Texto de Anclaje | Destino |
 |---|---|
