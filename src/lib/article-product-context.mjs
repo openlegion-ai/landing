@@ -28,7 +28,6 @@ const productSnapshots = new Set([
   "/comparison/zapier",
   "/comparison/zeroclaw",
   // Earlier App onboarding, browser availability, model presets and limits.
-  "/ai-social-media-management",
   "/learn/ai-coding-agents",
   "/learn/browser-use-agents",
   "/learn/managed-ai-agent-hosting",
