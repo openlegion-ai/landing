@@ -203,7 +203,7 @@ Por ejecución, sí. `UsageLimits` puede limitar peticiones, llamadas a herramie
 
 La reescritura que señalamos en mayo está terminada. El cambio que pasó la documentación de grafos a la API builder (PR #5465) se fusionó el 2026-05-15, y Pydantic AI V2 pasó a estable el 2026-06-23. Los equipos en V1 deberían seguir la guía de actualización del changelog. Los proyectos nuevos pueden construir directamente sobre V2.
 
-## Páginas relacionadas
+## Related Pages
 
 - [OpenLegion vs LangGraph: workflows basados en grafos comparados](/comparison/langgraph-vs-openlegion)
 - [OpenLegion vs OpenAI Agents SDK](/comparison/openai-agents-sdk)

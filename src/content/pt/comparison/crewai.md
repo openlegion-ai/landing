@@ -208,7 +208,7 @@ O OpenLegion escolhe modelos por preset, então não há configuração de prove
 
 ---
 
-## Comparações Relacionadas
+## Related Comparisons
 
 | Texto Âncora | Destino |
 |---|---|

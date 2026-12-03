@@ -152,7 +152,7 @@ OpenLegion يقايض بصمة ZeroClaw الدنيا ببنية تحتية لأ�
 
 للمشهد الكامل، راجع [مقارنة أطر وكلاء الذكاء الاصطناعي](/learn/ai-agent-frameworks).
 
-## دعوة لاتخاذ إجراء
+## CTA
 
 **تحتاج إلى أمان بمستوى إنتاج لفريق وكلائك؟**
 [دليل البدء السريع لمنصة OpenLegion](https://platform.openlegion.ai/docs/quickstart) | [وثائق المحرّك V1 المؤرشفة](https://docs.openlegion.ai) | [راجع كل المقارنات](/comparison)
@@ -197,7 +197,7 @@ ZeroClaw هو بيئة تشغيل وكلاء بثنائي واحد فائقة خ
 
 ---
 
-## المقارنات ذات الصلة
+## Related Comparisons
 
 | نص الرابط | الوجهة |
 |---|---|

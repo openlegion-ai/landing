@@ -203,7 +203,7 @@ Pydantic Evals прогоняет вашего агента по наборам 
 
 Переписывание, о котором мы писали в мае, завершено. Изменение, перенёсшее документацию по графам на builder API (PR #5465), смёрджено 2026-05-15, а Pydantic AI V2 стала стабильной 2026-06-23. Командам на V1 стоит следовать руководству по обновлению в changelog. Новые проекты могут сразу строиться на V2.
 
-## Связанные страницы
+## Related Pages
 
 - [OpenLegion vs LangGraph: сравнение графовых workflow](/comparison/langgraph-vs-openlegion)
 - [OpenLegion vs OpenAI Agents SDK](/comparison/openai-agents-sdk)

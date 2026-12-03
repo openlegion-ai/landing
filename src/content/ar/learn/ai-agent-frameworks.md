@@ -132,7 +132,7 @@ OpenLegion ليس إطاراً تثبّته وتستضيفه بنفسك. كان 
 
 **Pydantic AI** يجلب أنماط تطوير آمنة الأنواع بنمط FastAPI لبناء الوكلاء، جذاب للفرق التي تعطي الأولوية لجودة الشيفرة والتحقق.
 
-## دعوة لاتخاذ إجراء
+## CTA
 
 **تضيف وكلاء إلى منتج SaaS؟**
 [دليل البدء السريع لمنصة OpenLegion](https://platform.openlegion.ai/docs/quickstart) | [كيف تشغّل Platform الوكيل](https://docs.openlegion.ai/platform/how-it-works)

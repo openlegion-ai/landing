@@ -199,7 +199,7 @@ Les workflows et Hands OpenFang devraient être restructurés en objectifs et t�
 
 ---
 
-## Comparaisons connexes
+## Related Comparisons
 
 | Texte d'ancre | Destination |
 |---|---|

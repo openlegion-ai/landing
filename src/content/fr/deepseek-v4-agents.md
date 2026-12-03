@@ -222,7 +222,7 @@ Une grande fenêtre de contexte permet des workflows d'agents qui traitent des b
 
 ---
 
-## Pages connexes
+## Related Pages
 
 | Texte d'ancre | Destination |
 |---|---|

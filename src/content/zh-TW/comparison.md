@@ -146,7 +146,7 @@ OpenLegion 與 LangGraph 服務不同需求。 LangGraph 提供具持久化執�
 
 ---
 
-## 內部連結
+## Internal Links
 
 | 錨點文字 | 目的地 |
 |---|---|

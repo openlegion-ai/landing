@@ -143,7 +143,7 @@ Strands free (Apache 2.0) है। AWS service costs apply होते है�
 
 ---
 
-## आंतरिक Links
+## Internal Links
 
 | Anchor Text | Destination |
 |---|---|

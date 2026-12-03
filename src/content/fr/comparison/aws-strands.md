@@ -144,7 +144,7 @@ Strands est gratuit (Apache 2.0). Les coûts des services AWS s'appliquent : tar
 
 ---
 
-## Liens internes
+## Internal Links
 
 | Texte d'ancre | Destination |
 |---|---|

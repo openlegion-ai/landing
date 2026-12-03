@@ -143,7 +143,7 @@ Strands ist kostenlos (Apache 2.0). AWS-Servicekosten fallen an: Bedrock-Per-Tok
 
 ---
 
-## Interne Links
+## Internal Links
 
 | Anchor-Text | Ziel |
 |---|---|
