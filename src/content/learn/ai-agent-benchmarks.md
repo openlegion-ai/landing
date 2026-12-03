@@ -42,7 +42,7 @@ Three things widen the gap:
 
 **Contamination.** Benchmarks built from public data leak into training data. In February 2026 OpenAI stopped reporting SWE-bench Verified after finding that frontier models could reproduce the original human-written fixes ([OpenAI](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/), 2026-02-23).
 
-**Flawed tasks.** The same audit found that at least 59.4% of 138 hard Verified problems it examined had tests that reject correct solutions. Other maintainers have repaired their suites in place: τ-bench fixed its airline and retail tasks in February 2026, and Terminal-Bench 2.1 fixed 28 tasks in May 2026.
+**Flawed tasks.** The same audit found that at least 59.4% of 138 hard Verified problems it examined had material flaws in their tests or problem descriptions, including tests that reject correct solutions. Other maintainers have repaired their suites in place: τ-bench fixed its airline and retail tasks in February 2026, and Terminal-Bench 2.1 fixed 28 tasks in May 2026.
 
 ### Benchmark Gaming and Leaderboard Saturation
 
@@ -73,7 +73,7 @@ Top scores on each benchmark's official leaderboard, checked on 2026-12-04. "Sel
 | τ²-bench (3 domains, Pass^1) | 87.9% | Qwen3.5-397B-A17B ([taubench.com](https://taubench.com)) | Not stated |
 | τ³-Banking (Pass^1) | 55.2% | Qwen 3.8 Max ([taubench.com](https://taubench.com)) | Not stated |
 
-The newest SWE-bench Verified entry is dated 2026-02-26. The board has effectively stopped moving since the major labs moved to SWE-Bench Pro.
+The newest SWE-bench Verified entry is dated 2026-02-26. The board has effectively stopped moving since OpenAI stopped reporting it.
 
 ## SWE-bench: Software Engineering Agent Benchmarks
 
@@ -85,7 +85,7 @@ SWE-bench Verified is 500 instances that OpenAI had human developers screen in A
 
 ### SWE-Bench Pro: The Successor
 
-Scale AI's SWE-Bench Pro (September 2025) has 1,865 tasks from 41 repositories, split into a public set of 731 tasks from copyleft repositories, a private set of 276 from 18 proprietary codebases, and 858 held-out tasks ([leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro)). Tasks need larger, multi-file changes, and the copyleft and proprietary sources make training exposure less likely. The top public-set score on 2026-12-04 is 61.5%, so it still separates models, and OpenAI now recommends it in place of Verified.
+Scale AI's SWE-Bench Pro (September 2025) has 1,865 tasks from 41 repositories, split into a public set of 731 tasks from copyleft repositories, a private set of 276 from 18 proprietary codebases, and 858 held-out tasks ([leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro)). Tasks need larger, multi-file changes, and the copyleft and proprietary sources make training exposure less likely. The top public-set score on 2026-12-04 is 61.5%, so it still separates models. It has flaws of its own: in July 2026 OpenAI estimated that about 30% of its tasks are broken (27.4% of the public set flagged by an automated check, 34.1% by human annotators) and retracted its earlier recommendation to adopt it ([OpenAI, July 8, 2026](https://openai.com/index/separating-signal-from-noise-coding-evaluations/)). Read a Pro score as a ranking between models run the same way, not as a share of real tasks solved.
 
 ### When to Use SWE-bench for Agent Selection
 
@@ -231,7 +231,7 @@ The difference between a public score and your pass rate on your own work. It co
 
 ### What does a SWE-bench Verified score mean?
 
-The share of 500 human-screened Python GitHub issues for which the agent's patch makes the issue's tests pass without breaking others. The official board's top entry is 79.2% (December 2025). OpenAI stopped reporting it in February 2026, citing flawed tests and contamination, and recommends SWE-Bench Pro.
+The share of 500 human-screened Python GitHub issues for which the agent's patch makes the issue's tests pass without breaking others. The official board's top entry is 79.2% (December 2025). OpenAI stopped reporting it in February 2026, citing flawed tests and contamination. It first pointed to SWE-Bench Pro instead, then in July 2026 estimated that about 30% of Pro's tasks are broken too.
 
 ### What are GAIA's three difficulty levels?
 
