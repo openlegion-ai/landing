@@ -57,7 +57,7 @@ Some articles describe OpenLegion V1, an archived Python runtime with one Docker
 - AI Agent Benchmarks in 2026: SWE-bench, GAIA, OSWorld and τ-bench: https://www.openlegion.ai/en/learn/ai-agent-benchmarks
 - AI Agent Context Window — Management, Limits, and Security (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-context-window
 - AI Agent Cost: Budget Caps, Token Attribution, and Runaway Loop Control (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-cost
-- AI Agent Debugging: Loops, Hallucinated Calls, and Post-Mortem Traces (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-debugging
+- AI Agent Debugging: Agent Tracing, Replay and Fixes: https://www.openlegion.ai/en/learn/ai-agent-debugging
 - AI Agent Deployment: Container TTLs, Budget Caps, and Circuit Breakers (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-deployment
 - AI Agent Error Handling: Retries, Circuit Breakers, and Fallback Chains (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-error-handling
 - AI Agent Evaluation: Benchmarks, Metrics, and Testing: https://www.openlegion.ai/en/learn/ai-agent-evaluation
@@ -68,7 +68,7 @@ Some articles describe OpenLegion V1, an archived Python runtime with one Docker
 - AI Agent Multi-Tenancy: Credential Isolation and SOC 2 Controls (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-multi-tenancy
 - AI Agent Observability — Tracing, Costs & Failure Modes (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-observability
 - AI Agent Orchestration — Coordinate Agents (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-orchestration
-- AI Agent Parallelization: Fan-Out, asyncio, and Race Condition Safety (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-parallelization
+- Parallel AI Agents: Tool Calls, Fan-Out and Rate Limits: https://www.openlegion.ai/en/learn/ai-agent-parallelization
 - AI Agent Planning: ReAct, Tree of Thoughts, and Plan-and-Execute (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-planning
 - AI Agent Platform — Deploy Secure Agents: https://www.openlegion.ai/en/learn/ai-agent-platform
 - AI Agent Prompt Injection: Attack Types, Defences, and Red-Teaming (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-prompt-injection
