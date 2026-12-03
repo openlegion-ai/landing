@@ -18,7 +18,7 @@ related:
   - /learn/ai-agent-security
   - /learn/ai-agent-frameworks
   - /learn/ai-agent-platform
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
 ---
 

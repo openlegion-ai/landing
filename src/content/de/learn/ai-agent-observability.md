@@ -24,8 +24,8 @@ related:
   - /learn/ai-agent-platform
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-security
-  - /learn/model-context-protocol
-  - /comparison/langgraph
+  - /learn/ai-agent-tool-use
+  - /comparison/langgraph-vs-openlegion
 ---
 
 # KI-Agenten-Observability: Was in der Produktion zu erfassen ist
@@ -92,7 +92,7 @@ Wenn Sie ein anderes Agenten-Framework betreiben, sind die führenden Bolt-On-To
 
 OpenLegions Policy-Engine sitzt designbedingt im Aufrufpfad jeder Agentenoperation — Credential-Vault, Berechtigungsprüfung, Kostenzähler und Beleg gehören alle zu demselben Schritt. Es gibt keinen Instrumentierungsschritt. Der Kompromiss: Sie adoptieren die OpenLegion-Plattform, nicht nur eine Observability-Schicht.
 
-Siehe unseren [KI-Agenten-Frameworks-Vergleich](/learn/ai-agent-frameworks) für die gesamte Landschaft oder die [Vs.-LangGraph-Seite](/comparison/langgraph) für einen Head-to-Head speziell zu Observability.
+Siehe unseren [KI-Agenten-Frameworks-Vergleich](/learn/ai-agent-frameworks) für die gesamte Landschaft oder die [Vs.-LangGraph-Seite](/comparison/langgraph-vs-openlegion) für einen Head-to-Head speziell zu Observability.
 
 ## OpenLegions Standpunkt
 

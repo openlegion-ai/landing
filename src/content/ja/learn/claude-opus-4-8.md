@@ -18,7 +18,7 @@ related:
   - /learn/ai-agent-frameworks
   - /learn/ai-agent-platform
   - /learn/ai-agent-orchestration
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/autogen
 ---
 
@@ -125,7 +125,7 @@ model_preset: smartest
 
 すべてのOpenLegionセキュリティコントロールがOpus 4.8コールに自動的に適用されます：モデルの外側で注入されるボルト保管のクレデンシャル（APIキーがエージェントに到達しない）、エージェントごとのクレジット予算（暴走したOpus 4.8ループは予算とともに停止）、サンドボックス化されたタスク実行、完全な監査ログ。
 
-詳細な比較については、[グラフベースvsフラットフリートアーキテクチャでのOpus 4.8展開のOpenLegion vs LangGraph](/comparison/langgraph)と[共有プロセスvs分離コンテナマルチエージェントシステムでのOpus 4.8のOpenLegion vs AutoGen](/comparison/autogen)を参照してください。
+詳細な比較については、[グラフベースvsフラットフリートアーキテクチャでのOpus 4.8展開のOpenLegion vs LangGraph](/comparison/langgraph-vs-openlegion)と[共有プロセスvs分離コンテナマルチエージェントシステムでのOpus 4.8のOpenLegion vs AutoGen](/comparison/autogen)を参照してください。
 
 ## OpenLegionでClaude Opus 4.8を始める
 

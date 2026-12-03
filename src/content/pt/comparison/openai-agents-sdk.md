@@ -11,7 +11,7 @@ last_updated: 2026-03
 schema_types:
  - FAQPage
 related:
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/crewai
  - /comparison/google-adk
  - /comparison/autogen
@@ -148,7 +148,7 @@ O SDK usa handoffs LLM-driven — flexível, mas imprevisível. OpenLegion usa c
 | Orquestração de agentes de IA | /learn/ai-agent-orchestration |
 | Comparação de frameworks de agentes de IA | /learn/ai-agent-frameworks |
 | Segurança de agentes de IA | /learn/ai-agent-security |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | Documentação | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

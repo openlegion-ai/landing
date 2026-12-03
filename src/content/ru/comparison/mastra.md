@@ -13,7 +13,7 @@ schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-security
@@ -91,7 +91,7 @@ Vault учётных данных OpenLegion находится вне моде�
 
 OpenLegion Platform предоставляет TypeScript SDK `@openlegion/platform` и HTTP API для других серверных приложений. Функции инструментов выполняются в вашем сервисе. Сообщество меньше, чем 24 329 звёзд Mastra.
 
-[Что платформа ДИ-агентов даёт сверх фреймворка](/learn/ai-agent-platform). [OpenLegion vs LangGraph](/comparison/langgraph), [OpenLegion vs CrewAI](/comparison/crewai), [OpenLegion vs AutoGen](/comparison/autogen). [Сравнение фреймворков 2026](/learn/ai-agent-frameworks).
+[Что платформа ДИ-агентов даёт сверх фреймворка](/learn/ai-agent-platform). [OpenLegion vs LangGraph](/comparison/langgraph-vs-openlegion), [OpenLegion vs CrewAI](/comparison/crewai), [OpenLegion vs AutoGen](/comparison/autogen). [Сравнение фреймворков 2026](/learn/ai-agent-frameworks).
 
 <!-- SCHEMA: FAQPage -->
 
@@ -117,4 +117,4 @@ OpenLegion выбирает модели пресетом — Smartest, Smart и
 
 ---
 
-Изучите [платформу агентов OpenLegion](/learn/ai-agent-platform) или сравните [OpenLegion с LangGraph](/comparison/langgraph), [OpenLegion с CrewAI](/comparison/crewai), [OpenLegion с AutoGen](/comparison/autogen). Подробнее о [фреймворках агентов в 2026 году](/learn/ai-agent-frameworks).
+Изучите [платформу агентов OpenLegion](/learn/ai-agent-platform) или сравните [OpenLegion с LangGraph](/comparison/langgraph-vs-openlegion), [OpenLegion с CrewAI](/comparison/crewai), [OpenLegion с AutoGen](/comparison/autogen). Подробнее о [фреймворках агентов в 2026 году](/learn/ai-agent-frameworks).

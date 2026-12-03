@@ -17,7 +17,7 @@ schema_types:
 related:
  - /comparison/zeroclaw
  - /comparison/openclaw
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/crewai
 ---
 
@@ -204,7 +204,7 @@ OpenFang هو نظام تشغيل وكلاء أصلي بـ Rust. يجمّع 137,
 |---|---|
 | OpenLegion مقابل ZeroClaw | /comparison/zeroclaw |
 | OpenLegion مقابل OpenClaw | /comparison/openclaw |
-| OpenLegion مقابل LangGraph | /comparison/langgraph |
+| OpenLegion مقابل LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion مقابل CrewAI | /comparison/crewai |
 | مقارنة أطر وكلاء الذكاء الاصطناعي 2026 | /learn/ai-agent-frameworks |
 | تحليل أمان وكلاء الذكاء الاصطناعي | /learn/ai-agent-security |

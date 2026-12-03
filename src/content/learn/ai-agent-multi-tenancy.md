@@ -8,9 +8,8 @@ schema_types: ["FAQPage"]
 related:
   - /learn/ai-agent-security
   - /learn/credential-management-ai-agents
-  - /learn/ai-agent-governance
-  - /learn/ai-agent-sandboxing
   - /learn/ai-agent-audit-log
+  - /learn/ai-agent-sandboxing
   - /learn/ai-agent-platform
 ---
 
@@ -152,7 +151,7 @@ CC6.1 compliance for multi-tenant agent platforms requires three specific contro
 
 **Per-tenant audit log partition**: TenantA's audit records must be stored in a partition that TenantB's agents and operators cannot read. A shared log with application-layer filtering is insufficient for CC6.1 because the filter's correctness cannot be independently verified by the auditor without reading the code.
 
-SOC 2 auditors flag shared API keys used across tenants as CC6.1 deficiencies: a shared key provides no logical access boundary between tenants. CC6.1 and CC6.6 sit within the broader SOC 2 trust service criteria framework. See [AI agent governance and SOC 2 compliance frameworks](/learn/ai-agent-governance) for the full control mapping.
+SOC 2 auditors flag shared API keys used across tenants as CC6.1 deficiencies: a shared key provides no logical access boundary between tenants. CC6.1 and CC6.6 sit within the broader SOC 2 trust service criteria framework. See [AI agent governance and SOC 2 compliance frameworks](/learn/ai-agent-audit-log) for the full control mapping.
 
 ### CC6.6: Privileged Access Restriction for Elevated-Permission Agents
 

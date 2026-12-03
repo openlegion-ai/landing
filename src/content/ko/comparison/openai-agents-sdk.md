@@ -10,7 +10,7 @@ last_updated: 2026-03
 schema_types:
   - FAQPage
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/google-adk
   - /comparison/autogen
@@ -147,7 +147,7 @@ SDK는 LLM 주도 핸드오프를 사용합니다 — 유연하지만 예측 불
 | AI 에이전트 오케스트레이션 | /learn/ai-agent-orchestration |
 | AI 에이전트 프레임워크 비교 | /learn/ai-agent-frameworks |
 | AI 에이전트 보안 | /learn/ai-agent-security |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | 문서 | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

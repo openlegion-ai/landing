@@ -23,8 +23,8 @@ related:
   - /learn/ai-agent-platform
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-security
-  - /learn/model-context-protocol
-  - /comparison/langgraph
+  - /learn/ai-agent-tool-use
+  - /comparison/langgraph-vs-openlegion
 ---
 
 # AI 代理可觀測性:在生產環境該追蹤什麼
@@ -91,7 +91,7 @@ token 計數、各供應商的美元換算,以及依代理、專案、團隊匯�
 
 OpenLegion 的政策引擎在設計上位於每個代理操作的呼叫路徑中 — 憑證金庫、權限檢查、成本計量與收據都屬於同一個步驟。沒有檢測步驟。取捨:你採用 OpenLegion 平台,而非僅可觀測性層。
 
-完整版圖請參閱我們的 [AI 代理框架比較](/learn/ai-agent-frameworks),或專門針對可觀測性的 [vs LangGraph 頁面](/comparison/langgraph)。
+完整版圖請參閱我們的 [AI 代理框架比較](/learn/ai-agent-frameworks),或專門針對可觀測性的 [vs LangGraph 頁面](/comparison/langgraph-vs-openlegion)。
 
 ## OpenLegion 的觀點
 

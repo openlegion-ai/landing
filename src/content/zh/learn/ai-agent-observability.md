@@ -22,8 +22,8 @@ related:
   - /learn/ai-agent-platform
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-security
-  - /learn/model-context-protocol
-  - /comparison/langgraph
+  - /learn/ai-agent-tool-use
+  - /comparison/langgraph-vs-openlegion
 ---
 
 # AI 智能体可观测性：生产环境中要追踪什么
@@ -90,7 +90,7 @@ Datadog、Honeycomb、New Relic——每一款传统 APM 工具都建立在两�
 
 OpenLegion 的策略引擎在设计上位于每次智能体操作的调用路径上——凭证密钥库、权限校验、成本计量和回执都属于同一个步骤。无需埋点步骤。代价：你采用的是 OpenLegion 平台，而不仅仅是一个可观测层。
 
-如需完整全景，请参见我们的 [AI 智能体框架对比](/learn/ai-agent-frameworks)；如需可观测性方面的一对一，请参见 [vs LangGraph 页面](/comparison/langgraph)。
+如需完整全景，请参见我们的 [AI 智能体框架对比](/learn/ai-agent-frameworks)；如需可观测性方面的一对一，请参见 [vs LangGraph 页面](/comparison/langgraph-vs-openlegion)。
 
 ## OpenLegion 的看法
 

@@ -37,7 +37,7 @@ OpenLegion выполняет код во временной песочнице.
 | [**Google ADK**](/comparison/google-adk) | 17,600 | Apache 2.0 | Vertex AI sandbox / Docker | Рекомендован Secret Manager | По использованию Vertex AI | 0 прямых | Активный |
 | [**AWS Strands**](/comparison/aws-strands) | 5,100 | Apache 2.0 | Зависит от инфраструктуры | boto3 credential chain | Не встроено | 0 | Активный |
 | [**Manus AI**](/comparison/manus-ai) | N/A (закрытый) | Проприетарный | Firecracker microVM | Зашифрованный session replay | Кредитная, непредсказуемая | SilentBridge (prompt injection) | Активный (принадлежит Meta) |
-| [**LangGraph**](/comparison/langgraph) | 25,200 | MIT | Pyodide sandbox (2025) | Нет встроенного vault | LangSmith $39/место/мес | 4 CVE (CVSS до 9.3) | Активный |
+| [**LangGraph**](/comparison/langgraph-vs-openlegion) | 25,200 | MIT | Pyodide sandbox (2025) | Нет встроенного vault | LangSmith $39/место/мес | 4 CVE (CVSS до 9.3) | Активный |
 | [**CrewAI**](/comparison/crewai) | 44,600 | MIT | Docker (только CodeInterpreter) | Не встроено; вопросы по телеметрии | Pro $25/мес | Uncrew (CVSS 9.2) | Активный |
 | [**AutoGen**](/comparison/autogen) | 54,700 | MIT | Docker по умолчанию | Не встроено | Бесплатно (open source) | 97% успеха атак в исследовании | Режим поддержки |
 | [**Semantic Kernel**](/comparison/semantic-kernel) | 27,300 | MIT | Не встроена | DefaultAzureCredential | Бесплатно (open source) | Critical RCE (CVSS 9.9) | Снижена частота обновлений |
@@ -59,7 +59,7 @@ OpenLegion выполняет код во временной песочнице.
 
 ### Developer-first фреймворки
 
-Они требуют кода и дают тонкий контроль: [Google ADK](/comparison/google-adk), [AWS Strands](/comparison/aws-strands), [LangGraph](/comparison/langgraph), [CrewAI](/comparison/crewai), [AutoGen](/comparison/autogen), [Semantic Kernel](/comparison/semantic-kernel), [OpenAI Agents SDK](/comparison/openai-agents-sdk) и OpenLegion.
+Они требуют кода и дают тонкий контроль: [Google ADK](/comparison/google-adk), [AWS Strands](/comparison/aws-strands), [LangGraph](/comparison/langgraph-vs-openlegion), [CrewAI](/comparison/crewai), [AutoGen](/comparison/autogen), [Semantic Kernel](/comparison/semantic-kernel), [OpenAI Agents SDK](/comparison/openai-agents-sdk) и OpenLegion.
 
 ### Визуальные / low-code платформы
 
@@ -81,7 +81,7 @@ OpenLegion выполняет код во временной песочнице.
 
 ## Намерение переключиться: почему команды уходят
 
-**С LangGraph**: крутая кривая обучения, production-фичи за платными уровнями, публичная история CVE в экосистеме LangChain. Командам нужна более простая координация без графовой сложности. [Полное сравнение](/comparison/langgraph).
+**С LangGraph**: крутая кривая обучения, production-фичи за платными уровнями, публичная история CVE в экосистеме LangChain. Командам нужна более простая координация без графовой сложности. [Полное сравнение](/comparison/langgraph-vs-openlegion).
 
 **С CrewAI**: отчёты о бесконечных циклах, сжигающих API-бюджеты, телеметрия по умолчанию и жалобы на production-нестабильность. Командам нужна ограниченная выполнимость с жёстким контролем расходов. [Полное сравнение](/comparison/crewai).
 
@@ -126,7 +126,7 @@ Platform учитывает использование в кредитах и п
 
 ### Какой лучший AI-агентный фреймворк в 2026?
 
-Зависит от ваших требований. Для быстрого прототипирования CrewAI и OpenAI Agents SDK предлагают самый низкий порог входа. Для экосистем Google или AWS ADK и Strands интегрируются нативно. Для визуального построения лидирует Dify. Храните учётные данные вне модели, запрашивайте подтверждение для выбранных инструментов и задавайте лимит расходов для каждого клиента. [страницы сравнений](/comparison)
+Зависит от ваших требований. Для быстрого прототипирования CrewAI и OpenAI Agents SDK предлагают самый низкий порог входа. Для экосистем Google или AWS ADK и Strands интегрируются нативно. Для визуального построения лидирует Dify. Храните учётные данные вне модели, запрашивайте подтверждение для выбранных инструментов и задавайте лимит расходов для каждого клиента. страницы сравнений
 
 ### Какие AI-агентные фреймворки имеют уязвимости безопасности?
 
@@ -134,7 +134,7 @@ Platform учитывает использование в кредитах и п
 
 ### Лучше ли OpenLegion, чем LangGraph?
 
-OpenLegion и LangGraph служат разным нуждам. LangGraph предлагает stateful workflow на базе графов с durable-исполнением, checkpoint/replay и глубокой интеграцией экосистемы LangChain. Храните учётные данные вне модели, запрашивайте подтверждение для выбранных инструментов и задавайте лимит расходов для каждого клиента. [Полное сравнение](/comparison/langgraph)
+OpenLegion и LangGraph служат разным нуждам. LangGraph предлагает stateful workflow на базе графов с durable-исполнением, checkpoint/replay и глубокой интеграцией экосистемы LangChain. Храните учётные данные вне модели, запрашивайте подтверждение для выбранных инструментов и задавайте лимит расходов для каждого клиента. [Полное сравнение](/comparison/langgraph-vs-openlegion)
 
 ### Какой самый безопасный AI-агентный фреймворк?
 

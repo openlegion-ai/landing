@@ -24,8 +24,8 @@ related:
   - /learn/ai-agent-platform
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-security
-  - /learn/model-context-protocol
-  - /comparison/langgraph
+  - /learn/ai-agent-tool-use
+  - /comparison/langgraph-vs-openlegion
 ---
 
 # AI एजेंट Observability: Production में क्या Track करें
@@ -92,7 +92,7 @@ Dashboard प्लेटफ़ॉर्म का हिस्सा है —
 
 OpenLegion का policy engine design के अनुसार हर एजेंट operation के call path में बैठता है — credential vault, permission check, cost meter, और receipt सभी एक ही step का हिस्सा हैं। कोई instrumentation step नहीं है। Trade-off: आप केवल observability layer नहीं, बल्कि OpenLegion प्लेटफ़ॉर्म को adopt करते हैं।
 
-पूर्ण landscape के लिए हमारा [AI एजेंट frameworks comparison](/learn/ai-agent-frameworks) देखें, या specifically observability पर head-to-head के लिए [vs LangGraph page](/comparison/langgraph)।
+पूर्ण landscape के लिए हमारा [AI एजेंट frameworks comparison](/learn/ai-agent-frameworks) देखें, या specifically observability पर head-to-head के लिए [vs LangGraph page](/comparison/langgraph-vs-openlegion)।
 
 ## OpenLegion का दृष्टिकोण
 

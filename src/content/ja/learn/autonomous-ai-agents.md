@@ -7,11 +7,11 @@ last_updated: "2026-06-23"
 schema_types: ["FAQPage"]
 related:
   - /learn/what-is-an-ai-agent
-  - /learn/ai-agent-governance
+  - /learn/ai-agent-audit-log
   - /learn/ai-agent-security
   - /learn/human-in-the-loop-ai-agents
   - /learn/agentic-workflows
-  - /learn/managed-ai-agent-hosting
+  - /learn/managed-agents
 ---
 
 # 自律型AIエージェント：自律スペクトラム、安全ゲート、本番リスク
@@ -141,7 +141,7 @@ L0-L4スペクトラムはマーケティングカテゴリではなく計画ツ
 
 L3は達成可能ですが追加作業が必要です。
 
-組織全体の自律エージェントポリシーをカバーするガバナンスフレームワークについては、[AIエージェントガバナンス](/learn/ai-agent-governance)を参照してください。L2とL3の承認ゲートを実装するHITLパターンについては、[ヒューマンインザループAIエージェント](/learn/human-in-the-loop-ai-agents)を参照してください。
+組織全体の自律エージェントポリシーをカバーするガバナンスフレームワークについては、[AIエージェントガバナンス](/learn/ai-agent-audit-log)を参照してください。L2とL3の承認ゲートを実装するHITLパターンについては、[ヒューマンインザループAIエージェント](/learn/human-in-the-loop-ai-agents)を参照してください。
 
 ## 始める
 

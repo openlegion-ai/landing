@@ -13,7 +13,7 @@ schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-security
@@ -91,7 +91,7 @@ OpenLegion 的凭据金库位于模型之外、智能体与其呼叫的服务之
 
 OpenLegion Platform 提供 TypeScript SDK `@openlegion/platform` 和供其他後端使用的 HTTP API。工具函式在您自己的服務中執行。社群規模小於 Mastra 的 24,329 顆星。
 
-[了解 AI 智能体平台超越框架的价值](/learn/ai-agent-platform)。另请参阅 [OpenLegion vs LangGraph](/comparison/langgraph)、[OpenLegion vs CrewAI](/comparison/crewai)、[OpenLegion vs AutoGen](/comparison/autogen)。[2026 年 AI 智能体框架对比](/learn/ai-agent-frameworks)提供全景视图。
+[了解 AI 智能体平台超越框架的价值](/learn/ai-agent-platform)。另请参阅 [OpenLegion vs LangGraph](/comparison/langgraph-vs-openlegion)、[OpenLegion vs CrewAI](/comparison/crewai)、[OpenLegion vs AutoGen](/comparison/autogen)。[2026 年 AI 智能体框架对比](/learn/ai-agent-frameworks)提供全景视图。
 <!-- SCHEMA: FAQPage -->
 
 ## 常见问题
@@ -122,4 +122,4 @@ Mastra 拥有24,329 个 GitHub star 和自 2024 年 8 月以来活跃的開發�
 
 ## 開始使用
 
-[OpenLegion App](/app) | [閱讀 Platform 快速入門指南](https://platform.openlegion.ai/docs/quickstart) | [OpenLegion vs LangGraph — 安全架构与 CVE 历史对比](/comparison/langgraph)
+[OpenLegion App](/app) | [閱讀 Platform 快速入門指南](https://platform.openlegion.ai/docs/quickstart) | [OpenLegion vs LangGraph — 安全架构与 CVE 历史对比](/comparison/langgraph-vs-openlegion)

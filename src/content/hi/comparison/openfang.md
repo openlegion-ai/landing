@@ -17,7 +17,7 @@ schema_types:
 related:
  - /comparison/zeroclaw
  - /comparison/openclaw
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/crewai
 ---
 
@@ -204,7 +204,7 @@ OpenFang workflows और Hands को explicit एजेंट definitions, too
 |---|---|
 | OpenLegion बनाम ZeroClaw | /comparison/zeroclaw |
 | OpenLegion बनाम OpenClaw | /comparison/openclaw |
-| OpenLegion बनाम LangGraph | /comparison/langgraph |
+| OpenLegion बनाम LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion बनाम CrewAI | /comparison/crewai |
 | AI एजेंट frameworks comparison 2026 | /learn/ai-agent-frameworks |
 | AI एजेंट security analysis | /learn/ai-agent-security |

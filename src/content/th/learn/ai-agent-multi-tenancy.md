@@ -8,9 +8,8 @@ schema_types: ["FAQPage"]
 related:
   - /learn/ai-agent-security
   - /learn/credential-management-ai-agents
-  - /learn/ai-agent-governance
-  - /learn/ai-agent-sandboxing
   - /learn/ai-agent-audit-log
+  - /learn/ai-agent-sandboxing
   - /learn/ai-agent-platform
 ---
 
@@ -104,7 +103,7 @@ OWASP LLM Top 10 v1.1 จัดประเภทการรั่วไหล�
 
 SOC 2 Compliance CC6.1 ต้องการการควบคุมสามประการ: Scope ของ Credential Vault ต่อผู้เช่า Namespace หน่วยความจำต่อผู้เช่า และพาร์ทิชัน Audit Log ต่อผู้เช่า
 
-ผู้ตรวจสอบ SOC 2 ตั้งค่าสถานะ API Key ที่ใช้ร่วมกันระหว่างผู้เช่าว่าเป็นข้อบกพร่อง CC6.1 สำหรับการแมปการควบคุมที่สมบูรณ์ดู [การกำกับดูแล AI Agent และ Framework SOC 2 Compliance](/learn/ai-agent-governance)
+ผู้ตรวจสอบ SOC 2 ตั้งค่าสถานะ API Key ที่ใช้ร่วมกันระหว่างผู้เช่าว่าเป็นข้อบกพร่อง CC6.1 สำหรับการแมปการควบคุมที่สมบูรณ์ดู [การกำกับดูแล AI Agent และ Framework SOC 2 Compliance](/learn/ai-agent-audit-log)
 
 ### CC6.6: การจำกัดการเข้าถึงที่มีสิทธิ์สำหรับ Agent ที่มีสิทธิ์สูง
 

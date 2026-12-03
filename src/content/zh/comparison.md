@@ -28,7 +28,7 @@ OpenLegion 在临时沙箱中运行代码。将凭据保存在模型之外，为
 | [**Google ADK**](/comparison/google-adk) | 17,600 | Apache 2.0 | Vertex AI 沙箱 / Docker | 推荐 Secret Manager | Vertex AI 按用量计费 | 0（直接） | 活跃 |
 | [**AWS Strands**](/comparison/aws-strands) | 5,100 | Apache 2.0 | 取决于基础设施 | boto3 凭证链 | 无内置 | 0 | 活跃 |
 | [**Manus AI**](/comparison/manus-ai) | N/A（闭源） | 专有 | Firecracker 微虚拟机 | 加密会话回放 | 基于积分，不可预测 | SilentBridge（提示注入） | 活跃（Meta 旗下） |
-| [**LangGraph**](/comparison/langgraph) | 25,200 | MIT | Pyodide 沙箱（2025） | 无内置密钥库 | LangSmith $39/席位/月 | 4 个 CVE（CVSS 最高 9.3） | 活跃 |
+| [**LangGraph**](/comparison/langgraph-vs-openlegion) | 25,200 | MIT | Pyodide 沙箱（2025） | 无内置密钥库 | LangSmith $39/席位/月 | 4 个 CVE（CVSS 最高 9.3） | 活跃 |
 | [**CrewAI**](/comparison/crewai) | 44,600 | MIT | Docker（仅 CodeInterpreter） | 无内置；遥测问题 | Pro $25/月 | Uncrew (CVSS 9.2) | 活跃 |
 | [**AutoGen**](/comparison/autogen) | 54,700 | MIT | Docker 默认 | 无内置 | 免费（开源） | 研究中 97% 攻击成功率 | 维护模式 |
 | [**Semantic Kernel**](/comparison/semantic-kernel) | 27,300 | MIT | 无内置 | DefaultAzureCredential | 免费（开源） | 关键 RCE (CVSS 9.9) | 更新频率降低 |
@@ -50,7 +50,7 @@ OpenLegion 在临时沙箱中运行代码。将凭据保存在模型之外，为
 
 ### 开发者优先的框架
 
-这些需要编写代码并给你细粒度控制：[Google ADK](/comparison/google-adk)、[AWS Strands](/comparison/aws-strands)、[LangGraph](/comparison/langgraph)、[CrewAI](/comparison/crewai)、[AutoGen](/comparison/autogen)、[Semantic Kernel](/comparison/semantic-kernel)、[OpenAI Agents SDK](/comparison/openai-agents-sdk) 和 OpenLegion。
+这些需要编写代码并给你细粒度控制：[Google ADK](/comparison/google-adk)、[AWS Strands](/comparison/aws-strands)、[LangGraph](/comparison/langgraph-vs-openlegion)、[CrewAI](/comparison/crewai)、[AutoGen](/comparison/autogen)、[Semantic Kernel](/comparison/semantic-kernel)、[OpenAI Agents SDK](/comparison/openai-agents-sdk) 和 OpenLegion。
 
 ### 可视化/低代码平台
 
@@ -72,7 +72,7 @@ OpenLegion 在临时沙箱中运行代码。将凭据保存在模型之外，为
 
 ## 转换动机：团队为什么迁移
 
-**从 LangGraph 迁出**：陡峭的学习曲线，生产功能锁定在付费 LangSmith 层级，LangChain 生态四个 CVE 包括基于序列化的 RCE。团队希望更简单的工作流，不需要图的复杂性。[完整对比](/comparison/langgraph)。
+**从 LangGraph 迁出**：陡峭的学习曲线，生产功能锁定在付费 LangSmith 层级，LangChain 生态四个 CVE 包括基于序列化的 RCE。团队希望更简单的工作流，不需要图的复杂性。[完整对比](/comparison/langgraph-vs-openlegion)。
 
 **从 CrewAI 迁出**："死循环"无限循环烧毁 API 预算，默认遥测收集内部 API 端点，生产不稳定。团队希望有成本控制的确定性执行。[完整对比](/comparison/crewai)。
 
@@ -117,7 +117,7 @@ OpenLegion 在临时沙箱中运行代码。将凭据保存在模型之外，为
 
 ### 2026 年最佳的 AI 智能体框架是什么？
 
-取决于你的需求。快速原型方面，CrewAI 和 OpenAI Agents SDK 入门门槛最低。 Google 或 AWS 生态方面，ADK 和 Strands 原生集成。可视化构建方面，Dify 领先。将凭据保存在模型之外，为指定工具启用审批，并为每位客户设置支出上限。 [对比页面](/comparison)
+取决于你的需求。快速原型方面，CrewAI 和 OpenAI Agents SDK 入门门槛最低。 Google 或 AWS 生态方面，ADK 和 Strands 原生集成。可视化构建方面，Dify 领先。将凭据保存在模型之外，为指定工具启用审批，并为每位客户设置支出上限。 对比页面
 
 ### 哪些 AI 智能体框架存在安全漏洞？
 
@@ -125,7 +125,7 @@ OpenLegion 在临时沙箱中运行代码。将凭据保存在模型之外，为
 
 ### OpenLegion 比 LangGraph 好吗？
 
-OpenLegion 和 LangGraph 满足不同需求。 LangGraph 提供基于图的有状态工作流，具备持久执行、检查点/回放和深度 LangChain 生态集成。将凭据保存在模型之外，为指定工具启用审批，并为每位客户设置支出上限。 [完整对比](/comparison/langgraph)
+OpenLegion 和 LangGraph 满足不同需求。 LangGraph 提供基于图的有状态工作流，具备持久执行、检查点/回放和深度 LangChain 生态集成。将凭据保存在模型之外，为指定工具启用审批，并为每位客户设置支出上限。 [完整对比](/comparison/langgraph-vs-openlegion)
 
 ### 什么是最安全的 AI 智能体框架？
 

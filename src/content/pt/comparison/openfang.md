@@ -18,7 +18,7 @@ schema_types:
 related:
  - /comparison/zeroclaw
  - /comparison/openclaw
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/crewai
 ---
 
@@ -205,7 +205,7 @@ Workflows e Hands do OpenFang precisariam ser reestruturados como metas e tarefa
 |---|---|
 | OpenLegion vs ZeroClaw | /comparison/zeroclaw |
 | OpenLegion vs OpenClaw | /comparison/openclaw |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | Comparação de frameworks de agentes de IA 2026 | /learn/ai-agent-frameworks |
 | Análise de segurança de agentes de IA | /learn/ai-agent-security |

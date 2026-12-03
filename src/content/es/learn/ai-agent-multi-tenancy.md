@@ -8,9 +8,8 @@ schema_types: ["FAQPage"]
 related:
   - /learn/ai-agent-security
   - /learn/credential-management-ai-agents
-  - /learn/ai-agent-governance
-  - /learn/ai-agent-sandboxing
   - /learn/ai-agent-audit-log
+  - /learn/ai-agent-sandboxing
   - /learn/ai-agent-platform
 ---
 
@@ -104,7 +103,7 @@ Para controles de sandboxing a nivel de proceso ver [sandboxing de agentes IA y 
 
 El cumplimiento de CC6.1 requiere tres controles específicos: scope de vault de credenciales por inquilino, espacio de nombres de memoria por inquilino y partición de registro de auditoría por inquilino.
 
-Los auditores de SOC 2 marcan las claves API compartidas usadas entre inquilinos como deficiencias de CC6.1. Para el mapeo completo de controles ver [gobernanza de agentes IA y marcos de cumplimiento SOC 2](/learn/ai-agent-governance).
+Los auditores de SOC 2 marcan las claves API compartidas usadas entre inquilinos como deficiencias de CC6.1. Para el mapeo completo de controles ver [gobernanza de agentes IA y marcos de cumplimiento SOC 2](/learn/ai-agent-audit-log).
 
 ### CC6.6: Restricción de Acceso Privilegiado para Agentes con Permisos Elevados
 

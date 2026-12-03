@@ -7,7 +7,7 @@ last_updated: "2026-06-16"
 schema_types:
   - FAQPage
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-frameworks

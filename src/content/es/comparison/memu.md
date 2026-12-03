@@ -19,7 +19,7 @@ related:
  - /comparison/nanobot
  - /comparison/openclaw
  - /comparison/crewai
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
 ---
 
 # OpenLegion vs MemU: Framework Completo de Agentes vs Capa de Memoria Especializada
@@ -200,6 +200,6 @@ Potencialmente. La REST API de MemU podría servir como backend de memoria exter
 | OpenLegion vs nanobot | /comparison/nanobot |
 | OpenLegion vs OpenClaw | /comparison/openclaw |
 | OpenLegion vs CrewAI | /comparison/crewai |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | Comparativa de frameworks de agentes de IA 2026 | /learn/ai-agent-frameworks |
 | Análisis de seguridad de agentes de IA | /learn/ai-agent-security |

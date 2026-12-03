@@ -18,7 +18,7 @@ related:
   - /learn/ai-agent-frameworks
   - /learn/ai-agent-platform
   - /learn/ai-agent-orchestration
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/autogen
 ---
 
@@ -103,7 +103,7 @@ OpenLegion รันโมเดลระดับ Opus ภายใต้พร
 model_preset: smartest
 ```
 
-การควบคุมความปลอดภัยทั้งหมดของ OpenLegion ใช้กับการเรียก Opus 4.8 โดยอัตโนมัติ: ข้อมูลรับรองที่เก็บใน vault และฉีดนอกโมเดล งบประมาณเครดิตรายเอเจนต์ การรันงานในแซนด์บ็อกซ์ และ audit log เต็มรูปแบบ สำหรับการเปรียบเทียบหลายเอเจนต์ ดู [OpenLegion vs LangGraph เมื่อปรับใช้ Opus 4.8 ในสถาปัตยกรรมฝูงบินแบบกราฟเทียบกับแบบแบน](/comparison/langgraph) และ [OpenLegion vs AutoGen กับ Opus 4.8 ในระบบหลายเอเจนต์แบบกระบวนการร่วมเทียบกับคอนเทนเนอร์แยก](/comparison/autogen)
+การควบคุมความปลอดภัยทั้งหมดของ OpenLegion ใช้กับการเรียก Opus 4.8 โดยอัตโนมัติ: ข้อมูลรับรองที่เก็บใน vault และฉีดนอกโมเดล งบประมาณเครดิตรายเอเจนต์ การรันงานในแซนด์บ็อกซ์ และ audit log เต็มรูปแบบ สำหรับการเปรียบเทียบหลายเอเจนต์ ดู [OpenLegion vs LangGraph เมื่อปรับใช้ Opus 4.8 ในสถาปัตยกรรมฝูงบินแบบกราฟเทียบกับแบบแบน](/comparison/langgraph-vs-openlegion) และ [OpenLegion vs AutoGen กับ Opus 4.8 ในระบบหลายเอเจนต์แบบกระบวนการร่วมเทียบกับคอนเทนเนอร์แยก](/comparison/autogen)
 
 ## เริ่มต้นกับ Claude Opus 4.8 บน OpenLegion
 

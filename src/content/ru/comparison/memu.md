@@ -19,7 +19,7 @@ related:
  - /comparison/nanobot
  - /comparison/openclaw
  - /comparison/crewai
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
 ---
 
 # OpenLegion vs MemU: полноценный агентный фреймворк vs специализированный слой памяти
@@ -200,6 +200,6 @@ OpenLegion использует память на агента с векторн
 | OpenLegion vs nanobot | /comparison/nanobot |
 | OpenLegion vs OpenClaw | /comparison/openclaw |
 | OpenLegion vs CrewAI | /comparison/crewai |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | Сравнение AI-агентных фреймворков 2026 | /learn/ai-agent-frameworks |
 | Анализ AI-безопасности агентов | /learn/ai-agent-security |

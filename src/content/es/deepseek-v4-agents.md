@@ -171,7 +171,7 @@ OpenLegion es alojado, así que la inferencia corre en la plataforma, con las mi
 
 **Equipos que necesitan mantener las credenciales lejos del modelo.** OpenLegion guarda cada credencial en una bóveda y la inyecta fuera del modelo, que solo llega a retener un identificador y nunca ve una clave.
 
-**Equipos que sopesan calidad de modelo frente a coste.** La arquitectura agnóstica al modelo de OpenLegion significa que puede ejecutar el mismo equipo de agentes sobre presets distintos — comparando calidad, coste y latencia por tarea, con el coste exacto de cada tarea visible. Consulte [OpenLegion vs OpenClaw](/comparison/openclaw) y [OpenLegion vs LangGraph](/comparison/langgraph) para comparativas a nivel de framework.
+**Equipos que sopesan calidad de modelo frente a coste.** La arquitectura agnóstica al modelo de OpenLegion significa que puede ejecutar el mismo equipo de agentes sobre presets distintos — comparando calidad, coste y latencia por tarea, con el coste exacto de cada tarea visible. Consulte [OpenLegion vs OpenClaw](/comparison/openclaw) y [OpenLegion vs LangGraph](/comparison/langgraph-vs-openlegion) para comparativas a nivel de framework.
 
 ## CTA
 
@@ -227,7 +227,7 @@ Una ventana de contexto grande habilita flujos de agente que procesan bases de c
 | Texto de Anclaje | Destino |
 |---|---|
 | OpenLegion vs OpenClaw | /comparison/openclaw |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | Comparativa de frameworks de agentes de IA 2026 | /learn/ai-agent-frameworks |
 | Análisis de seguridad de agentes de IA | /learn/ai-agent-security |

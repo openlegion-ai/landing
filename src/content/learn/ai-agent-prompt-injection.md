@@ -10,7 +10,6 @@ related:
   - /learn/ai-agent-security
   - /learn/ai-agent-tool-use
   - /learn/agentic-workflows
-  - /learn/model-context-protocol
   - /learn/ai-agent-evaluation
   - /learn/ai-agent-memory
 ---
@@ -50,7 +49,7 @@ The attacker controls the user message directly and embeds malicious instruction
 
 Greshake et al. (2023) -- "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection" (greshake/llm-security, 2,102 stars, MIT) -- established indirect injection as the dominant real-world attack class. The attacker places injected instructions in content the agent retrieves: a web page it browses, a document in the RAG corpus, an email it reads, a database record it queries. The agent processes the content as data but follows the embedded instructions as commands. The user never types the injection.
 
-OWASP LLM01 v1.1 (2025) covers both direct and indirect injection. MCP tool servers are a common indirect injection surface -- see [Model Context Protocol security](/learn/model-context-protocol) for production MCP hardening.
+OWASP LLM01 v1.1 (2025) covers both direct and indirect injection. MCP tool servers are a common indirect injection surface -- see [Model Context Protocol security](/learn/ai-agent-tool-use) for production MCP hardening.
 
 ### Type 3: Stored Injection (Persistent Context Poisoning)
 

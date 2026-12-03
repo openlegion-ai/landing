@@ -16,7 +16,7 @@ schema_types:
 page_type: comparison
 related:
   - /comparison/litellm
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/dify
   - /learn/ai-agent-frameworks
   - /learn/ai-agent-security

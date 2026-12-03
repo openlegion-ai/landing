@@ -14,7 +14,7 @@ schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-observability
@@ -89,7 +89,7 @@ OpenLegion 让每个任务按需在自己的沙箱中运行，然后停止；智
 
 ## 相关页面
 
-- [OpenLegion vs LangGraph — 基于图的工作流和凭证隔离比较](/comparison/langgraph)
+- [OpenLegion vs LangGraph — 基于图的工作流和凭证隔离比较](/comparison/langgraph-vs-openlegion)
 - [OpenLegion vs CrewAI — 基于角色的多智能体编排和安全性](/comparison/crewai)
 - [OpenLegion vs AutoGen — 多智能体对话框架和隔离模型](/comparison/autogen)
 - [AI 智能体可观测性：监控、追踪和审计日志比较](/learn/ai-agent-observability)

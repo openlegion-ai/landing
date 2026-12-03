@@ -23,8 +23,8 @@ related:
   - /learn/ai-agent-platform
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-security
-  - /learn/model-context-protocol
-  - /comparison/langgraph
+  - /learn/ai-agent-tool-use
+  - /comparison/langgraph-vs-openlegion
 ---
 
 # AI 에이전트 관측 가능성: 프로덕션에서 추적해야 할 것
@@ -91,7 +91,7 @@ Datadog, Honeycomb, New Relic — 모든 기존 APM 도구는 두 가지 가정 
 
 OpenLegion의 정책 엔진은 설계상 모든 에이전트 동작의 호출 경로에 위치합니다 — 자격 증명 볼트, 권한 검사, 비용 계량, 영수증이 모두 같은 단계의 일부입니다. 계측 단계가 없습니다. 트레이드오프: 단순한 관측 가능성 레이어가 아니라 OpenLegion 플랫폼을 채택해야 합니다.
 
-전체 환경은 [AI 에이전트 프레임워크 비교](/learn/ai-agent-frameworks)를 참조하거나, 관측 가능성에 한정된 1대1 비교는 [vs LangGraph 페이지](/comparison/langgraph)를 참조하십시오.
+전체 환경은 [AI 에이전트 프레임워크 비교](/learn/ai-agent-frameworks)를 참조하거나, 관측 가능성에 한정된 1대1 비교는 [vs LangGraph 페이지](/comparison/langgraph-vs-openlegion)를 참조하십시오.
 
 ## OpenLegion의 견해
 

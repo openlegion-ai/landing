@@ -20,7 +20,7 @@ related:
  - /comparison/zeroclaw
  - /comparison/nanoclaw
  - /comparison/openfang
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
 ---
 
 # OpenLegion vs OpenClaw: security-first фреймворк vs гигант на 248K звёзд
@@ -219,5 +219,5 @@ OpenClaw раскрыл критическую CVSS 8.8 уязвимость, п
 | OpenLegion vs NanoClaw | /comparison/nanoclaw |
 | OpenLegion vs nanobot | /comparison/nanobot |
 | OpenLegion vs OpenFang | /comparison/openfang |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | Сравнение AI-агентных фреймворков 2026 | /learn/ai-agent-frameworks |

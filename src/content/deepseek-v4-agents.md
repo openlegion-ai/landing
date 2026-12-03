@@ -171,7 +171,7 @@ OpenLegion is hosted, so inference runs on the platform, with the same [AI agent
 
 **Teams that need credentials kept away from the model.** OpenLegion holds every credential in a vault and injects it outside the model, which only ever holds a handle and never sees a key.
 
-**Teams weighing model quality against cost.** OpenLegion's model-agnostic architecture means you can run the same team of agents on different presets — comparing quality, cost, and latency per task, with the exact cost of each task visible. See [OpenLegion vs OpenClaw](/comparison/openclaw) and [OpenLegion vs LangGraph](/comparison/langgraph) for framework-level comparisons.
+**Teams weighing model quality against cost.** OpenLegion's model-agnostic architecture means you can run the same team of agents on different presets — comparing quality, cost, and latency per task, with the exact cost of each task visible. See [OpenLegion vs OpenClaw](/comparison/openclaw) and [OpenLegion vs LangGraph](/comparison/langgraph-vs-openlegion) for framework-level comparisons.
 
 ## CTA
 
@@ -227,7 +227,7 @@ A large context window enables agent workflows that process entire codebases, co
 | Anchor Text | Destination |
 |---|---|
 | OpenLegion vs OpenClaw | /comparison/openclaw |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | AI agent frameworks comparison 2026 | /learn/ai-agent-frameworks |
 | AI agent security analysis | /learn/ai-agent-security |

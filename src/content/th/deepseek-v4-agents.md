@@ -171,7 +171,7 @@ OpenLegion เป็นแบบโฮสต์ให้ inference จึงร�
 
 **ทีมที่ต้องการให้ข้อมูลรับรองอยู่ห่างจากโมเดล** OpenLegion เก็บข้อมูลรับรองทุกตัวไว้ใน vault และฉีดเข้าไปนอกโมเดล ซึ่งถือเพียง handle เท่านั้นและไม่เคยเห็นคีย์
 
-**ทีมที่ชั่งน้ำหนักคุณภาพโมเดลกับต้นทุน** สถาปัตยกรรมแบบไม่ผูกกับโมเดลของ OpenLegion หมายความว่าคุณสามารถรันทีมเอเจนต์เดียวกันบนพรีเซ็ตต่างกัน — เปรียบเทียบคุณภาพ, ต้นทุน และ latency ต่องาน โดยเห็นต้นทุนที่แน่นอนของแต่ละงาน ดู [OpenLegion vs OpenClaw](/comparison/openclaw) และ [OpenLegion vs LangGraph](/comparison/langgraph) สำหรับการเปรียบเทียบระดับ framework
+**ทีมที่ชั่งน้ำหนักคุณภาพโมเดลกับต้นทุน** สถาปัตยกรรมแบบไม่ผูกกับโมเดลของ OpenLegion หมายความว่าคุณสามารถรันทีมเอเจนต์เดียวกันบนพรีเซ็ตต่างกัน — เปรียบเทียบคุณภาพ, ต้นทุน และ latency ต่องาน โดยเห็นต้นทุนที่แน่นอนของแต่ละงาน ดู [OpenLegion vs OpenClaw](/comparison/openclaw) และ [OpenLegion vs LangGraph](/comparison/langgraph-vs-openlegion) สำหรับการเปรียบเทียบระดับ framework
 
 ## CTA
 
@@ -227,7 +227,7 @@ Context window ขนาดใหญ่เปิดทางเวิร์ก�
 | ข้อความ Anchor | ปลายทาง |
 |---|---|
 | OpenLegion vs OpenClaw | /comparison/openclaw |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | AI agent frameworks comparison 2026 | /learn/ai-agent-frameworks |
 | AI agent security analysis | /learn/ai-agent-security |

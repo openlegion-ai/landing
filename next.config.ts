@@ -45,7 +45,7 @@ const URL_MIGRATIONS: Array<{ from: string; to: string }> = [
   { from: "/comparison-crewai",             to: "/comparison/crewai" },
   { from: "/comparison-dify",               to: "/comparison/dify" },
   { from: "/comparison-google-adk",         to: "/comparison/google-adk" },
-  { from: "/comparison-langgraph",          to: "/comparison/langgraph" },
+  { from: "/comparison-langgraph",          to: "/comparison/langgraph-vs-openlegion" },
   { from: "/comparison-manus-ai",           to: "/comparison/manus-ai" },
   { from: "/comparison-memu",               to: "/comparison/memu" },
   { from: "/comparison-nanobot",            to: "/comparison/nanobot" },
@@ -63,6 +63,19 @@ const URL_MIGRATIONS: Array<{ from: string; to: string }> = [
   // The money-back guarantee was withdrawn (2026-11-30); its page is gone and
   // the Terms (section 6) say how fees and refunds work.
   { from: "/money-back-guarantee", to: "/terms" },
+  // Consolidation (2026-12): eleven pages with no clicks in 16 months whose
+  // search intent a stronger page already covers. Each points at that page.
+  { from: "/learn/build-ai-agent",             to: "/learn/add-ai-agents-to-your-app" },
+  { from: "/learn/managed-ai-agent-hosting",   to: "/learn/managed-agents" },
+  { from: "/learn/ai-agent-guardrails",        to: "/learn/ai-agent-security" },
+  { from: "/learn/ai-agent-access-control",    to: "/learn/ai-agent-security" },
+  { from: "/learn/ai-agent-governance",        to: "/learn/ai-agent-audit-log" },
+  { from: "/learn/model-context-protocol",     to: "/learn/ai-agent-tool-use" },
+  { from: "/learn/mcp-tools",                  to: "/learn/ai-agent-mcp-security" },
+  { from: "/comparison/langgraph",             to: "/comparison/langgraph-vs-openlegion" },
+  { from: "/learn/ai-agent-long-running-tasks", to: "/learn/ai-agent-state-management" },
+  { from: "/learn/context-engineering",        to: "/learn/ai-agent-context-window" },
+  { from: "/learn/ai-agent-workflow",          to: "/learn/agentic-workflows" },
 ];
 
 function buildMigrationRedirects() {

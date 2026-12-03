@@ -10,7 +10,7 @@ related:
   - /learn/ai-agent-security
   - /learn/ai-agent-tool-use
   - /learn/ai-agent-orchestration
-  - /learn/managed-ai-agent-hosting
+  - /learn/managed-agents
   - /learn/ai-agent-platform
   - /learn/browser-use-agents
 ---

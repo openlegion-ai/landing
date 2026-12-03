@@ -13,7 +13,7 @@ schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-security
@@ -134,7 +134,7 @@ OpenLegion Platform bietet das TypeScript-SDK `@openlegion/platform` und eine HT
 
 Für Teams, die aktuell Mastra nutzen und migrieren müssen: Jedes `@mastra/tool` wird zu einem Tool-Grant an einem OpenLegion-Agenten, Provider-Konfiguration weicht den Presets Smartest, Smart und Normal, und Agenten-Topologie wechselt von Mastra-Workflow-Definitionen zu Zielen und Aufgaben.
 
-Siehe auch: [OpenLegion vs. LangGraph — zustandsbehaftete Orchestrierung und CVE-Historie im Vergleich](/comparison/langgraph), [OpenLegion vs. CrewAI — rollenbasierte Agenten-Koordination](/comparison/crewai) und [OpenLegion vs. AutoGen — Multi-Agenten-Muster](/comparison/autogen). Für einen vollständigen Überblick siehe [KI-Agenten-Frameworks Vergleich 2026](/learn/ai-agent-frameworks).
+Siehe auch: [OpenLegion vs. LangGraph — zustandsbehaftete Orchestrierung und CVE-Historie im Vergleich](/comparison/langgraph-vs-openlegion), [OpenLegion vs. CrewAI — rollenbasierte Agenten-Koordination](/comparison/crewai) und [OpenLegion vs. AutoGen — Multi-Agenten-Muster](/comparison/autogen). Für einen vollständigen Überblick siehe [KI-Agenten-Frameworks Vergleich 2026](/learn/ai-agent-frameworks).
 
 <!-- SCHEMA: FAQPage -->
 
@@ -166,4 +166,4 @@ Mastra hat 24.329 GitHub-Stars und aktive Entwicklung seit August 2024 mit 433 o
 
 ## Loslegen
 
-[OpenLegion App](/app) | [Zur Kurzanleitung für die Platform](https://platform.openlegion.ai/docs/quickstart) | [OpenLegion vs. LangGraph — Sicherheitsarchitektur und CVE-Historie im Vergleich](/comparison/langgraph)
+[OpenLegion App](/app) | [Zur Kurzanleitung für die Platform](https://platform.openlegion.ai/docs/quickstart) | [OpenLegion vs. LangGraph — Sicherheitsarchitektur und CVE-Historie im Vergleich](/comparison/langgraph-vs-openlegion)

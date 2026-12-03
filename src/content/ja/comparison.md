@@ -35,7 +35,7 @@ OpenLegion は一時的なサンドボックス内でコードを実行します
 | [**Google ADK**](/comparison/google-adk) | 17,600 | Apache 2.0 | Vertex AIサンドボックス / Docker | Secret Manager推奨 | Vertex AI従量課金 | 直接的には0件 | アクティブ |
 | [**AWS Strands**](/comparison/aws-strands) | 5,100 | Apache 2.0 | インフラ依存 | boto3クレデンシャルチェーン | 内蔵なし | 0 | アクティブ |
 | [**Manus AI**](/comparison/manus-ai) | N/A（クローズドソース） | プロプライエタリ | Firecracker microVM | 暗号化セッションリプレイ | クレジットベース、予測困難 | SilentBridge（プロンプトインジェクション） | アクティブ（Meta傘下） |
-| [**LangGraph**](/comparison/langgraph) | 25,200 | MIT | Pyodideサンドボックス（2025年） | ボルト内蔵なし | LangSmith $39/シート/月 | 4 CVE（最大CVSS 9.3） | アクティブ |
+| [**LangGraph**](/comparison/langgraph-vs-openlegion) | 25,200 | MIT | Pyodideサンドボックス（2025年） | ボルト内蔵なし | LangSmith $39/シート/月 | 4 CVE（最大CVSS 9.3） | アクティブ |
 | [**CrewAI**](/comparison/crewai) | 44,600 | MIT | Docker（CodeInterpreterのみ） | 内蔵なし。テレメトリ懸念 | Pro $25/月 | Uncrew（CVSS 9.2） | アクティブ |
 | [**AutoGen**](/comparison/autogen) | 54,700 | MIT | Dockerデフォルト | 内蔵なし | 無料（オープンソース） | 研究で97%の攻撃成功率 | メンテナンスモード |
 | [**Semantic Kernel**](/comparison/semantic-kernel) | 27,300 | MIT | 内蔵なし | DefaultAzureCredential | 無料（オープンソース） | 重大RCE（CVSS 9.9） | 更新頻度低下 |
@@ -57,7 +57,7 @@ OpenLegion は一時的なサンドボックス内でコードを実行します
 
 ### 開発者ファーストのフレームワーク
 
-これらはコード記述を必要とし、きめ細かい制御を提供します：[Google ADK](/comparison/google-adk)、[AWS Strands](/comparison/aws-strands)、[LangGraph](/comparison/langgraph)、[CrewAI](/comparison/crewai)、[AutoGen](/comparison/autogen)、[Semantic Kernel](/comparison/semantic-kernel)、[OpenAI Agents SDK](/comparison/openai-agents-sdk)、そしてOpenLegion。
+これらはコード記述を必要とし、きめ細かい制御を提供します：[Google ADK](/comparison/google-adk)、[AWS Strands](/comparison/aws-strands)、[LangGraph](/comparison/langgraph-vs-openlegion)、[CrewAI](/comparison/crewai)、[AutoGen](/comparison/autogen)、[Semantic Kernel](/comparison/semantic-kernel)、[OpenAI Agents SDK](/comparison/openai-agents-sdk)、そしてOpenLegion。
 
 ### ビジュアル/ローコードプラットフォーム
 
@@ -79,7 +79,7 @@ OpenClawの元のクリエイターが2026年初頭にプロジェクトを離�
 
 ## 移行の動機：チームが乗り換える理由
 
-**LangGraphから**：学習曲線の急峻さ、有償ティアに閉じ込められた本番機能、LangChainエコシステムの公開CVE履歴。チームはグラフの複雑性なしにシンプルな調整を求めています。[完全比較](/comparison/langgraph)。
+**LangGraphから**：学習曲線の急峻さ、有償ティアに閉じ込められた本番機能、LangChainエコシステムの公開CVE履歴。チームはグラフの複雑性なしにシンプルな調整を求めています。[完全比較](/comparison/langgraph-vs-openlegion)。
 
 **CrewAIから**：API予算を焼き尽くす無限ループ報告、デフォルトテレメトリ、本番不安定性の苦情。チームはハードコスト制御による有界実行を求めています。[完全比較](/comparison/crewai)。
 
@@ -124,7 +124,7 @@ OpenLegion App の招待を受けてワークスペースを開くと、最初�
 
 ### 2026年のベストAIエージェントフレームワークは何ですか？
 
-要件によります。迅速なプロトタイピングには、CrewAIとOpenAI Agents SDKが最も低い参入障壁を提供します。 GoogleやAWSのエコシステムでは、ADKとStrandsがネイティブに統合されます。ビジュアル構築ではDifyが先行しています。認証情報をモデルの外で管理し、指定したツールの利用には承認を必須にできます。顧客ごとの支出上限も設定できます。 [比較ページ](/comparison)
+要件によります。迅速なプロトタイピングには、CrewAIとOpenAI Agents SDKが最も低い参入障壁を提供します。 GoogleやAWSのエコシステムでは、ADKとStrandsがネイティブに統合されます。ビジュアル構築ではDifyが先行しています。認証情報をモデルの外で管理し、指定したツールの利用には承認を必須にできます。顧客ごとの支出上限も設定できます。 比較ページ
 
 ### どのAIエージェントフレームワークにセキュリティ脆弱性がありますか？
 
@@ -132,7 +132,7 @@ OpenLegion App の招待を受けてワークスペースを開くと、最初�
 
 ### OpenLegionはLangGraphより優れていますか？
 
-OpenLegionとLangGraphは異なるニーズに応えます。 LangGraphは耐久実行、チェックポイント/リプレイ、深いLangChainエコシステム統合を備えたグラフベースのステートフルワークフローを提供します。認証情報をモデルの外で管理し、指定したツールの利用には承認を必須にできます。顧客ごとの支出上限も設定できます。 [完全比較](/comparison/langgraph)
+OpenLegionとLangGraphは異なるニーズに応えます。 LangGraphは耐久実行、チェックポイント/リプレイ、深いLangChainエコシステム統合を備えたグラフベースのステートフルワークフローを提供します。認証情報をモデルの外で管理し、指定したツールの利用には承認を必須にできます。顧客ごとの支出上限も設定できます。 [完全比較](/comparison/langgraph-vs-openlegion)
 
 ### 最も安全なAIエージェントフレームワークは何ですか？
 

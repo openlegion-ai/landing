@@ -11,7 +11,7 @@ schema_types:
   - FAQPage
 related:
   - /comparison/autogen
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/aws-strands
   - /comparison/openai-agents-sdk
 ---
@@ -154,6 +154,6 @@ SK 플러그인은 OpenLegion의 도구 권한 매트릭스와 함께 작동하�
 | AI 에이전트 프레임워크 비교 | /learn/ai-agent-frameworks |
 | AI 에이전트 보안 | /learn/ai-agent-security |
 | OpenLegion vs AutoGen | /comparison/autogen |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | 문서 | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

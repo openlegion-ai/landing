@@ -14,7 +14,7 @@ last_updated: "2026-05-28"
 schema_types:
   - FAQPage
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-security
@@ -120,7 +120,7 @@ OpenLegion ให้ execution layer ที่ PydanticAI builders ประก�
 
 ## หน้าที่เกี่ยวข้อง
 
-- [OpenLegion กับ LangGraph — เปรียบเทียบ graph-based workflows และ credential isolation](/comparison/langgraph)
+- [OpenLegion กับ LangGraph — เปรียบเทียบ graph-based workflows และ credential isolation](/comparison/langgraph-vs-openlegion)
 - [OpenLegion กับ CrewAI — role-based multi-agent orchestration และความปลอดภัย](/comparison/crewai)
 - [OpenLegion กับ AutoGen — multi-agent conversation frameworks และ isolation models](/comparison/autogen)
 - [AI agent security: credential isolation, process separation และ injection hardening](/learn/ai-agent-security)

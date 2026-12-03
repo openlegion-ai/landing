@@ -18,7 +18,7 @@ related:
  - /comparison/zeroclaw
  - /comparison/nanoclaw
  - /comparison/openfang
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
 ---
 
 # OpenLegion vs OpenClaw：安全优先框架对阵 24.8 万星巨头
@@ -217,5 +217,5 @@ OpenClaw 的原作者于 2026 年初离开项目。OpenClaw 现由社区维护�
 | OpenLegion vs NanoClaw | /comparison/nanoclaw |
 | OpenLegion vs nanobot | /comparison/nanobot |
 | OpenLegion vs OpenFang | /comparison/openfang |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | AI 智能体框架对比 2026 | /learn/ai-agent-frameworks |

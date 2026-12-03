@@ -24,8 +24,8 @@ related:
   - /learn/ai-agent-platform
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-security
-  - /learn/model-context-protocol
-  - /comparison/langgraph
+  - /learn/ai-agent-tool-use
+  - /comparison/langgraph-vs-openlegion
 ---
 
 # AI Agent Observability: What to Track in Production
@@ -92,7 +92,7 @@ If you are running a different agent framework, the leading bolt-on tools are La
 
 OpenLegion's policy engine sits in the call path of every agent operation by design — the credential vault, the permission check, the cost meter and the receipt are all part of the same step. There is no instrumentation step. The trade-off: you adopt the OpenLegion platform, not just an observability layer.
 
-See our [AI agent frameworks comparison](/learn/ai-agent-frameworks) for the full landscape, or the [vs LangGraph page](/comparison/langgraph) for a head-to-head on observability specifically.
+See our [AI agent frameworks comparison](/learn/ai-agent-frameworks) for the full landscape, or the [vs LangGraph page](/comparison/langgraph-vs-openlegion) for a head-to-head on observability specifically.
 
 ## OpenLegion's Take
 

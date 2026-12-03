@@ -14,7 +14,7 @@ schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-observability
@@ -89,7 +89,7 @@ OpenLegion प्रत्येक task को अपने sandbox में �
 
 ## संबंधित पेज
 
-- [OpenLegion बनाम LangGraph — ग्राफ-आधारित वर्कफ्लो और क्रेडेंशियल आइसोलेशन की तुलना](/comparison/langgraph)
+- [OpenLegion बनाम LangGraph — ग्राफ-आधारित वर्कफ्लो और क्रेडेंशियल आइसोलेशन की तुलना](/comparison/langgraph-vs-openlegion)
 - [OpenLegion बनाम CrewAI — रोल-आधारित मल्टी-एजेंट ऑर्केस्ट्रेशन और सुरक्षा](/comparison/crewai)
 - [OpenLegion बनाम AutoGen — मल्टी-एजेंट कन्वर्सेशन फ्रेमवर्क और आइसोलेशन मॉडल](/comparison/autogen)
 - [AI एजेंट ऑब्जर्वेबिलिटी: मॉनिटरिंग, ट्रेसिंग और ऑडिट लॉगिंग की तुलना](/learn/ai-agent-observability)

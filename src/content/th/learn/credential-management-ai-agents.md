@@ -8,7 +8,7 @@ schema_types:
   - FAQPage
 related:
   - /learn/ai-agent-security
-  - /learn/model-context-protocol
+  - /learn/ai-agent-tool-use
   - /learn/ai-agent-orchestration
   - /learn/multi-agent-systems
   - /learn/ai-agent-platform
@@ -127,7 +127,7 @@ OWASP LLM06 ระบุอย่างชัดเจนว่า Agent Credent
 
 ### การกำหนดขอบเขต Credential ของ MCP Tool Server
 
-OpenLegion ไม่เชื่อมต่อ MCP Server ตอนเปิดตัว Credential ของเครื่องมือทุกตัวที่มันถือจะถูกเก็บไว้ใน Vault และฉีดนอกโมเดล เครื่องมือได้รับ Request ที่ผ่านการยืนยันตัวตนจาก Policy Engine ไม่ใช่ Credential ดิบจาก Agent สิ่งนี้ป้องกันไม่ให้ MCP Server ที่เป็นอันตรายถูกใช้เป็น Vector สำหรับการรวบรวม Credential สำหรับโมเดลการเสริมความแข็งแกร่งของ [Model Context Protocol Security](/learn/model-context-protocol) ทั้งหมด โปรดดูคู่มือเฉพาะ
+OpenLegion ไม่เชื่อมต่อ MCP Server ตอนเปิดตัว Credential ของเครื่องมือทุกตัวที่มันถือจะถูกเก็บไว้ใน Vault และฉีดนอกโมเดล เครื่องมือได้รับ Request ที่ผ่านการยืนยันตัวตนจาก Policy Engine ไม่ใช่ Credential ดิบจาก Agent สิ่งนี้ป้องกันไม่ให้ MCP Server ที่เป็นอันตรายถูกใช้เป็น Vector สำหรับการรวบรวม Credential สำหรับโมเดลการเสริมความแข็งแกร่งของ [Model Context Protocol Security](/learn/ai-agent-tool-use) ทั้งหมด โปรดดูคู่มือเฉพาะ
 
 ### การเพิกถอน Credential เมื่อ Agent หยุดทำงาน
 

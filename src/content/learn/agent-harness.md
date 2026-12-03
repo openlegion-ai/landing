@@ -61,7 +61,7 @@ Validate arguments, run the call with a timeout, and return the result or error 
 
 ### 3. Context management
 
-The harness picks what enters the window each turn and compacts or offloads the rest. An OpenAI team that built a product entirely with Codex kept its AGENTS.md to roughly 100 lines, "the table of contents" rather than "the encyclopedia," with the detail in a structured docs directory. The wider discipline is [context engineering](/learn/context-engineering).
+The harness picks what enters the window each turn and compacts or offloads the rest. An OpenAI team that built a product entirely with Codex kept its AGENTS.md to roughly 100 lines, "the table of contents" rather than "the encyclopedia," with the detail in a structured docs directory. The wider discipline is [context engineering](/learn/ai-agent-context-window).
 
 ### 4. Permissions and approvals
 

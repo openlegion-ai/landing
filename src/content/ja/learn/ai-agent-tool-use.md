@@ -8,7 +8,6 @@ schema_types:
   - FAQPage
 related:
   - /learn/agentic-workflows
-  - /learn/model-context-protocol
   - /learn/ai-agent-security
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-evaluation
@@ -175,7 +174,7 @@ OpenLegionのツールレジストリはこの抽象化を実装している。`
 | **組み込みツール** | ファイル、HTTP、サンドボックス化されたコード、カレンダー、Drive | LangChainコミュニティツール経由 | web_search、file_search、computer_use | 組み込みなし | 組み込みなし |
 | **MCP統合** | ローンチ時は未接続 | LangChain MCPアダプター経由 | 実験的 | ネイティブでない | ネイティブでない |
 
-MCPの仕様、サーバーアーキテクチャ、サーバーごとの権限要件については、[Model Context Protocolガイド](/learn/model-context-protocol)を参照。
+MCPの仕様、サーバーアーキテクチャ、サーバーごとの権限要件については、Model Context Protocolガイドを参照。
 
 ## 組み込みツール vs MCPツール vs カスタムツール
 

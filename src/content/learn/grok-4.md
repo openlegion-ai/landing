@@ -12,7 +12,7 @@ related:
   - /learn/ai-agent-security
   - /learn/multi-agent-systems
   - /learn/ai-agent-orchestration
-  - /learn/model-context-protocol
+  - /learn/ai-agent-tool-use
 ---
 
 # Grok 4: xAI's Frontier Model with Native Tool Use

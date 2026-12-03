@@ -6,7 +6,7 @@ primary_keyword: ai agent versioning
 last_updated: "2026-07-18"
 schema_types: ["FAQPage"]
 related:
-  - /learn/ai-agent-governance
+  - /learn/ai-agent-audit-log
   - /learn/ai-agent-testing
   - /learn/ai-agent-observability
   - /learn/ai-agent-deployment
@@ -504,7 +504,7 @@ For LLM-based agents, this includes tracking provider model version policies as 
 
 A snapshot nearing its deprecation date is a known risk that should appear in the MANAGE 2.2 inventory with a remediation plan.
 
-For the organizational governance layer above versioning — accountability chains, human oversight mechanisms, and regulatory alignment for AI agent systems — see [AI agent governance and accountability frameworks for production deployments](/learn/ai-agent-governance).
+For the organizational governance layer above versioning — accountability chains, human oversight mechanisms, and regulatory alignment for AI agent systems — see [AI agent governance and accountability frameworks for production deployments](/learn/ai-agent-audit-log).
 
 ## OpenLegion's Take: Versioning Is an Architectural Property, Not a Documentation Task
 

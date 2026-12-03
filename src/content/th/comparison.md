@@ -37,7 +37,7 @@ OpenLegion เรียกใช้โค้ดในแซนด์บ็อก
 | [**Google ADK**](/comparison/google-adk) | 17,600 | Apache 2.0 | Vertex AI sandbox / Docker | แนะนำ Secret Manager | ตามการใช้งาน Vertex AI | ไม่มีโดยตรง | แอ็กทีฟ |
 | [**AWS Strands**](/comparison/aws-strands) | 5,100 | Apache 2.0 | ขึ้นกับโครงสร้างพื้นฐาน | สายข้อมูลรับรองของ boto3 | ไม่มีในตัว | 0 | แอ็กทีฟ |
 | [**Manus AI**](/comparison/manus-ai) | N/A (ปิด) | กรรมสิทธิ์ | Firecracker microVM | เซสชันถูกบันทึกแบบเข้ารหัส | ตามเครดิต คาดเดาได้ยาก | SilentBridge (prompt injection) | แอ็กทีฟ (Meta ถือครอง) |
-| [**LangGraph**](/comparison/langgraph) | 25,200 | MIT | Pyodide sandbox (2025) | ไม่มี vault ในตัว | LangSmith $39/ที่นั่ง/เดือน | 4 CVE (CVSS สูงสุด 9.3) | แอ็กทีฟ |
+| [**LangGraph**](/comparison/langgraph-vs-openlegion) | 25,200 | MIT | Pyodide sandbox (2025) | ไม่มี vault ในตัว | LangSmith $39/ที่นั่ง/เดือน | 4 CVE (CVSS สูงสุด 9.3) | แอ็กทีฟ |
 | [**CrewAI**](/comparison/crewai) | 44,600 | MIT | Docker (เฉพาะ CodeInterpreter) | ไม่มีในตัว มีประเด็นด้านเทเลเมตรี | Pro $25/เดือน | Uncrew (CVSS 9.2) | แอ็กทีฟ |
 | [**AutoGen**](/comparison/autogen) | 54,700 | MIT | Docker ค่าเริ่มต้น | ไม่มีในตัว | ฟรี (โอเพนซอร์ส) | งานวิจัยพบ 97% สำเร็จในการโจมตี | โหมดบำรุงรักษา |
 | [**Semantic Kernel**](/comparison/semantic-kernel) | 27,300 | MIT | ไม่มีในตัว | DefaultAzureCredential | ฟรี (โอเพนซอร์ส) | RCE วิกฤต (CVSS 9.9) | ลดความถี่อัปเดต |
@@ -59,7 +59,7 @@ OpenLegion เรียกใช้โค้ดในแซนด์บ็อก
 
 ### Framework สำหรับนักพัฒนา
 
-ต้องเขียนโค้ดและให้การควบคุมแบบละเอียด: [Google ADK](/comparison/google-adk), [AWS Strands](/comparison/aws-strands), [LangGraph](/comparison/langgraph), [CrewAI](/comparison/crewai), [AutoGen](/comparison/autogen), [Semantic Kernel](/comparison/semantic-kernel), [OpenAI Agents SDK](/comparison/openai-agents-sdk) และ OpenLegion
+ต้องเขียนโค้ดและให้การควบคุมแบบละเอียด: [Google ADK](/comparison/google-adk), [AWS Strands](/comparison/aws-strands), [LangGraph](/comparison/langgraph-vs-openlegion), [CrewAI](/comparison/crewai), [AutoGen](/comparison/autogen), [Semantic Kernel](/comparison/semantic-kernel), [OpenAI Agents SDK](/comparison/openai-agents-sdk) และ OpenLegion
 
 ### แพลตฟอร์ม Visual / low-code
 
@@ -81,7 +81,7 @@ OpenLegion เรียกใช้โค้ดในแซนด์บ็อก
 
 ## ความตั้งใจในการสลับ: ทำไมทีมจึงย้าย
 
-**จาก LangGraph**: เส้นโค้งการเรียนรู้ที่ชัน ฟีเจอร์ระดับโปรดักชันถูกล็อกไว้กับแพลนแบบจ่ายเงิน ประวัติ CVE สาธารณะในระบบนิเวศ LangChain ทีมต้องการการประสานงานที่ง่ายกว่าโดยไม่มีความซับซ้อนของกราฟ [การเปรียบเทียบเต็ม](/comparison/langgraph)
+**จาก LangGraph**: เส้นโค้งการเรียนรู้ที่ชัน ฟีเจอร์ระดับโปรดักชันถูกล็อกไว้กับแพลนแบบจ่ายเงิน ประวัติ CVE สาธารณะในระบบนิเวศ LangChain ทีมต้องการการประสานงานที่ง่ายกว่าโดยไม่มีความซับซ้อนของกราฟ [การเปรียบเทียบเต็ม](/comparison/langgraph-vs-openlegion)
 
 **จาก CrewAI**: รายงานลูปไม่สิ้นสุดที่กินงบ API, เทเลเมตรีค่าเริ่มต้น และเสียงร้องเรียนเรื่องความไม่เสถียรในโปรดักชัน ทีมต้องการการเรียกใช้งานที่มีขอบเขตและการควบคุมต้นทุนที่เข้มงวด [การเปรียบเทียบเต็ม](/comparison/crewai)
 
@@ -126,7 +126,7 @@ Platform วัดการใช้งานเป็นเครดิตแ�
 
 ### AI agent framework ที่ดีที่สุดในปี 2026 คืออะไร
 
-ขึ้นอยู่กับความต้องการ สำหรับการสร้างต้นแบบรวดเร็ว CrewAI และ OpenAI Agents SDK มีอุปสรรคต่ำสุดในการเริ่มต้น สำหรับระบบนิเวศ Google หรือ AWS, ADK และ Strands ผสานกันแบบเนทีฟ สำหรับการสร้างแบบ visual, Dify นำหน้า เก็บข้อมูลรับรองไว้นอกโมเดล กำหนดให้ต้องขออนุมัติก่อนใช้เครื่องมือที่เลือก และตั้งเพดานค่าใช้จ่ายให้ลูกค้าแต่ละราย [หน้าการเปรียบเทียบ](/comparison)
+ขึ้นอยู่กับความต้องการ สำหรับการสร้างต้นแบบรวดเร็ว CrewAI และ OpenAI Agents SDK มีอุปสรรคต่ำสุดในการเริ่มต้น สำหรับระบบนิเวศ Google หรือ AWS, ADK และ Strands ผสานกันแบบเนทีฟ สำหรับการสร้างแบบ visual, Dify นำหน้า เก็บข้อมูลรับรองไว้นอกโมเดล กำหนดให้ต้องขออนุมัติก่อนใช้เครื่องมือที่เลือก และตั้งเพดานค่าใช้จ่ายให้ลูกค้าแต่ละราย หน้าการเปรียบเทียบ
 
 ### AI agent framework ใดบ้างที่มีช่องโหว่ด้านความปลอดภัย
 
@@ -134,7 +134,7 @@ advisory สาธารณะและบันทึก CVE ระบุช่
 
 ### OpenLegion ดีกว่า LangGraph หรือไม่
 
-OpenLegion และ LangGraph ตอบสนองความต้องการต่างกัน LangGraph เสนอ workflow แบบ stateful บนกราฟพร้อมการเรียกใช้งานแบบทนทาน, checkpoint/replay และการผสานเชิงลึกกับระบบนิเวศ LangChain เก็บข้อมูลรับรองไว้นอกโมเดล กำหนดให้ต้องขออนุมัติก่อนใช้เครื่องมือที่เลือก และตั้งเพดานค่าใช้จ่ายให้ลูกค้าแต่ละราย [การเปรียบเทียบเต็ม](/comparison/langgraph)
+OpenLegion และ LangGraph ตอบสนองความต้องการต่างกัน LangGraph เสนอ workflow แบบ stateful บนกราฟพร้อมการเรียกใช้งานแบบทนทาน, checkpoint/replay และการผสานเชิงลึกกับระบบนิเวศ LangChain เก็บข้อมูลรับรองไว้นอกโมเดล กำหนดให้ต้องขออนุมัติก่อนใช้เครื่องมือที่เลือก และตั้งเพดานค่าใช้จ่ายให้ลูกค้าแต่ละราย [การเปรียบเทียบเต็ม](/comparison/langgraph-vs-openlegion)
 
 ### AI agent framework ที่ปลอดภัยที่สุดคืออะไร
 

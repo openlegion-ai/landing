@@ -171,7 +171,7 @@ O OpenLegion é hospedado, então a inferência roda na plataforma, com as mesma
 
 **Times que precisam manter credenciais longe do modelo.** O OpenLegion guarda cada credencial num cofre e a injeta fora do modelo, que só guarda um handle e nunca vê uma chave.
 
-**Times pesando qualidade de modelo contra custo.** A arquitetura agnóstica a modelo do OpenLegion significa que você pode rodar o mesmo time de agentes em presets diferentes — comparando qualidade, custo e latência por tarefa, com o custo exato de cada tarefa visível. Veja [OpenLegion vs OpenClaw](/comparison/openclaw) e [OpenLegion vs LangGraph](/comparison/langgraph) para comparações em nível de framework.
+**Times pesando qualidade de modelo contra custo.** A arquitetura agnóstica a modelo do OpenLegion significa que você pode rodar o mesmo time de agentes em presets diferentes — comparando qualidade, custo e latência por tarefa, com o custo exato de cada tarefa visível. Veja [OpenLegion vs OpenClaw](/comparison/openclaw) e [OpenLegion vs LangGraph](/comparison/langgraph-vs-openlegion) para comparações em nível de framework.
 
 ## CTA
 
@@ -227,7 +227,7 @@ Uma janela de contexto grande viabiliza workflows de agente que processam bases 
 | Texto Âncora | Destino |
 |---|---|
 | OpenLegion vs OpenClaw | /comparison/openclaw |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | Comparação de frameworks de agentes de IA 2026 | /learn/ai-agent-frameworks |
 | Análise de segurança de agentes de IA | /learn/ai-agent-security |

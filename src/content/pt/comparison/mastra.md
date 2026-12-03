@@ -13,7 +13,7 @@ schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-security
@@ -101,7 +101,7 @@ Para equipas que avaliam [o que uma plataforma de agentes IA fornece para além 
 
 A OpenLegion Platform oferece o SDK TypeScript `@openlegion/platform` e uma API HTTP para outros backends. As funções das ferramentas são executadas no seu próprio serviço. Comunidade menor que as 24.329 estrelas do Mastra. Sem visualização de workflow integrada.
 
-Ver também: [OpenLegion vs LangGraph](/comparison/langgraph), [OpenLegion vs CrewAI](/comparison/crewai) e [OpenLegion vs AutoGen](/comparison/autogen). Para um panorama completo, ver [Comparação de frameworks de agentes IA 2026](/learn/ai-agent-frameworks).
+Ver também: [OpenLegion vs LangGraph](/comparison/langgraph-vs-openlegion), [OpenLegion vs CrewAI](/comparison/crewai) e [OpenLegion vs AutoGen](/comparison/autogen). Para um panorama completo, ver [Comparação de frameworks de agentes IA 2026](/learn/ai-agent-frameworks).
 
 <!-- SCHEMA: FAQPage -->
 

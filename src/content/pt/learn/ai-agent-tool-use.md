@@ -8,7 +8,6 @@ schema_types:
   - FAQPage
 related:
   - /learn/agentic-workflows
-  - /learn/model-context-protocol
   - /learn/ai-agent-security
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-evaluation
@@ -175,7 +174,7 @@ O registro de ferramentas da OpenLegion implementa essa abstração. Definir `se
 | **Ferramentas integradas** | Arquivo, HTTP, código em sandbox, Calendar, Drive | Via ferramentas da comunidade LangChain | web_search, file_search, computer_use | Não integrado | Não integrado |
 | **Integração MCP** | Não conectada no lançamento | Via adaptadores LangChain MCP | Experimental | Não nativa | Não nativa |
 
-Para a especificação MCP, arquitetura de servidores e requisitos de permissões por servidor, ver o [guia do protocolo Model Context](/learn/model-context-protocol).
+Para a especificação MCP, arquitetura de servidores e requisitos de permissões por servidor, ver o guia do protocolo Model Context.
 
 ## Ferramentas integradas vs ferramentas MCP vs ferramentas personalizadas
 

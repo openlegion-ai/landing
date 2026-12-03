@@ -11,7 +11,7 @@ schema_types:
   - FAQPage
 related:
   - /comparison/autogen
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/openai-agents-sdk
   - /comparison/crewai
   - /comparison/google-adk

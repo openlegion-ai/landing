@@ -12,7 +12,7 @@ schema_types:
  - FAQPage
 related:
  - /comparison/google-adk
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/semantic-kernel
  - /comparison/openai-agents-sdk
 ---
@@ -153,6 +153,6 @@ Strands es gratis (Apache 2.0). Se aplican costes de servicios AWS: precios por 
 | Comparativa de frameworks de agentes de IA | /learn/ai-agent-frameworks |
 | Seguridad de agentes de IA | /learn/ai-agent-security |
 | OpenLegion vs Google ADK | /comparison/google-adk |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | Documentación | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

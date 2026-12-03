@@ -8,7 +8,6 @@ schema_types:
   - FAQPage
 related:
   - /learn/agentic-workflows
-  - /learn/model-context-protocol
   - /learn/ai-agent-security
   - /learn/ai-agent-orchestration
   - /learn/ai-agent-evaluation
@@ -106,7 +105,7 @@ Ordinary work the agent has been granted (searches, reads, workspace writes) run
 
 ## Built-in, MCP and Custom Tools
 
-**Built-in tools** ship with the runtime, already inside its permission and budget checks; in OpenLegion they include web search and fetch, workspace files, sandboxed code, memory, scheduling and team hand-offs. **MCP tools** come from [Model Context Protocol](/learn/model-context-protocol) servers and are discovered at runtime; their results are one more source of untrusted content. **Custom tools** are functions you write; you own their validation and idempotency, but the permission check belongs in the runtime, not inside each tool.
+**Built-in tools** ship with the runtime, already inside its permission and budget checks; in OpenLegion they include web search and fetch, workspace files, sandboxed code, memory, scheduling and team hand-offs. **MCP tools** come from Model Context Protocol servers and are discovered at runtime; their results are one more source of untrusted content. **Custom tools** are functions you write; you own their validation and idempotency, but the permission check belongs in the runtime, not inside each tool.
 
 For framework support, see the [AI agent frameworks comparison](/learn/ai-agent-frameworks); for reliability testing, [AI agent evaluation](/learn/ai-agent-evaluation); for agents passing work to each other, [AI agent orchestration](/learn/ai-agent-orchestration).
 

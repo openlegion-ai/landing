@@ -8,9 +8,8 @@ schema_types: ["FAQPage"]
 related:
   - /learn/ai-agent-security
   - /learn/credential-management-ai-agents
-  - /learn/ai-agent-governance
-  - /learn/ai-agent-sandboxing
   - /learn/ai-agent-audit-log
+  - /learn/ai-agent-sandboxing
   - /learn/ai-agent-platform
 ---
 
@@ -104,7 +103,7 @@ Pour les contrôles de sandboxing au niveau des processus, voir [sandboxing des 
 
 La conformité CC6.1 pour les plateformes d'agents multi-locataires nécessite trois contrôles spécifiques : scope de vault de credentials par locataire, espace de noms de mémoire par locataire et partition de journal d'audit par locataire.
 
-Les auditeurs SOC 2 signalent les clés API partagées utilisées entre locataires comme des déficiences CC6.1. Pour la cartographie complète des contrôles, voir [gouvernance des agents IA et cadres de conformité SOC 2](/learn/ai-agent-governance).
+Les auditeurs SOC 2 signalent les clés API partagées utilisées entre locataires comme des déficiences CC6.1. Pour la cartographie complète des contrôles, voir [gouvernance des agents IA et cadres de conformité SOC 2](/learn/ai-agent-audit-log).
 
 ### CC6.6 : Restriction d'Accès Privilégié pour les Agents à Permissions Élevées
 

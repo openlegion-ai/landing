@@ -18,7 +18,7 @@ related:
  - /comparison/zeroclaw
  - /comparison/nanoclaw
  - /comparison/openfang
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
 ---
 
 # OpenLegion vs OpenClaw：セキュリティ最優先のフレームワーク vs 24.8万スターの巨人
@@ -217,5 +217,5 @@ OpenClawのオリジナルクリエイターは2026年初頭にプロジェク�
 | OpenLegion vs NanoClaw | /comparison/nanoclaw |
 | OpenLegion vs nanobot | /comparison/nanobot |
 | OpenLegion vs OpenFang | /comparison/openfang |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | AIエージェントフレームワーク比較 2026 | /learn/ai-agent-frameworks |

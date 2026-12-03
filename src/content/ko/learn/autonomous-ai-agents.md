@@ -7,11 +7,11 @@ last_updated: "2026-06-23"
 schema_types: ["FAQPage"]
 related:
   - /learn/what-is-an-ai-agent
-  - /learn/ai-agent-governance
+  - /learn/ai-agent-audit-log
   - /learn/ai-agent-security
   - /learn/human-in-the-loop-ai-agents
   - /learn/agentic-workflows
-  - /learn/managed-ai-agent-hosting
+  - /learn/managed-agents
 ---
 
 # 자율 AI 에이전트: 자율성 스펙트럼, 안전 게이트, 프로덕션 위험
@@ -141,7 +141,7 @@ L0-L4 스펙트럼은 마케팅 범주가 아닌 계획 도구입니다. 대부�
 
 L3는 달성 가능하지만 추가 작업이 필요합니다.
 
-조직 전체의 자율 에이전트 정책을 다루는 거버넌스 프레임워크는 [AI 에이전트 거버넌스](/learn/ai-agent-governance)를 참조하세요. L2 및 L3 승인 게이트를 구현하는 HITL 패턴은 [휴먼인더루프 AI 에이전트](/learn/human-in-the-loop-ai-agents)를 참조하세요.
+조직 전체의 자율 에이전트 정책을 다루는 거버넌스 프레임워크는 [AI 에이전트 거버넌스](/learn/ai-agent-audit-log)를 참조하세요. L2 및 L3 승인 게이트를 구현하는 HITL 패턴은 [휴먼인더루프 AI 에이전트](/learn/human-in-the-loop-ai-agents)를 참조하세요.
 
 ## 시작하기
 

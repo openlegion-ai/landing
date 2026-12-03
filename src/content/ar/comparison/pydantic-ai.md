@@ -14,7 +14,7 @@ last_updated: "2026-05-28"
 schema_types:
   - FAQPage
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-security
@@ -124,7 +124,7 @@ PydanticAI هو إطار عمل وكلاء Python يتمحور حول التحق
 
 ## الصفحات ذات الصلة
 
-- [OpenLegion مقابل LangGraph — سير العمل القائم على الرسوم البيانية وعزل بيانات الاعتماد مقارنةً](/comparison/langgraph)
+- [OpenLegion مقابل LangGraph — سير العمل القائم على الرسوم البيانية وعزل بيانات الاعتماد مقارنةً](/comparison/langgraph-vs-openlegion)
 - [OpenLegion مقابل CrewAI — تنسيق متعدد الوكلاء القائم على الأدوار والأمان](/comparison/crewai)
 - [OpenLegion مقابل AutoGen — أطر محادثة متعددة الوكلاء ونماذج العزل](/comparison/autogen)
 - [أمان وكلاء AI: عزل بيانات الاعتماد وفصل العمليات وتقوية الحقن](/learn/ai-agent-security)

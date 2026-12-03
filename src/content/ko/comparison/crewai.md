@@ -16,7 +16,7 @@ last_updated: 2026-03
 schema_types:
   - FAQPage
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/autogen
   - /comparison/openclaw
   - /comparison/openfang
@@ -211,7 +211,7 @@ OpenLegion은 모델을 프리셋으로 선택하므로 옮길 제공자 구성�
 
 | 앵커 텍스트 | 대상 |
 |---|---|
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs AutoGen | /comparison/autogen |
 | OpenLegion vs OpenClaw | /comparison/openclaw |
 | OpenLegion vs OpenFang | /comparison/openfang |

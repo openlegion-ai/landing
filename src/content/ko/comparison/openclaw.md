@@ -19,7 +19,7 @@ related:
   - /comparison/zeroclaw
   - /comparison/nanoclaw
   - /comparison/openfang
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
 ---
 
 # OpenLegion vs OpenClaw: 보안 우선 프레임워크 vs 248K 스타 거인
@@ -218,5 +218,5 @@ OpenClaw의 원 창작자는 2026년 초 프로젝트를 떠났습니다. OpenCl
 | OpenLegion vs NanoClaw | /comparison/nanoclaw |
 | OpenLegion vs nanobot | /comparison/nanobot |
 | OpenLegion vs OpenFang | /comparison/openfang |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | AI 에이전트 프레임워크 비교 2026 | /learn/ai-agent-frameworks |

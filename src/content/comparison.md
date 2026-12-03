@@ -37,7 +37,7 @@ OpenLegion is a hosted [AI agent framework](/learn/ai-agent-platform) with a sep
 | [**Google ADK**](/comparison/google-adk) | 17,600 | Apache 2.0 | Vertex AI sandbox / Docker | Secret Manager recommended | Vertex AI usage-based | 0 direct | Active |
 | [**AWS Strands**](/comparison/aws-strands) | 5,100 | Apache 2.0 | Infrastructure-dependent | boto3 credential chain | No built-in | 0 | Active |
 | [**Manus AI**](/comparison/manus-ai) | N/A (closed) | Proprietary | Firecracker microVM | Encrypted session replay | Credit-based, unpredictable | SilentBridge (prompt injection) | Active (Meta-owned) |
-| [**LangGraph**](/comparison/langgraph) | 25,200 | MIT | Pyodide sandbox (2025) | No built-in vault | LangSmith $39/seat/mo | 4 CVEs (CVSS up to 9.3) | Active |
+| [**LangGraph**](/comparison/langgraph-vs-openlegion) | 25,200 | MIT | Pyodide sandbox (2025) | No built-in vault | LangSmith $39/seat/mo | 4 CVEs (CVSS up to 9.3) | Active |
 | [**CrewAI**](/comparison/crewai) | 44,600 | MIT | Docker (CodeInterpreter only) | No built-in; telemetry concerns | Pro $25/mo | Uncrew (CVSS 9.2) | Active |
 | [**AutoGen**](/comparison/autogen) | 54,700 | MIT | Docker default | No built-in | Free (open source) | 97% attack success in research | Maintenance mode |
 | [**Semantic Kernel**](/comparison/semantic-kernel) | 27,300 | MIT | None built-in | DefaultAzureCredential | Free (open source) | Critical RCE (CVSS 9.9) | Reduced update frequency |
@@ -59,7 +59,7 @@ For a deep dive, see our [AI agent security](/learn/ai-agent-security) analysis.
 
 ### Developer-first frameworks
 
-These require code and give you fine-grained control: [Google ADK](/comparison/google-adk), [AWS Strands](/comparison/aws-strands), [LangGraph](/comparison/langgraph), [CrewAI](/comparison/crewai), [AutoGen](/comparison/autogen), [Semantic Kernel](/comparison/semantic-kernel), [OpenAI Agents SDK](/comparison/openai-agents-sdk), and OpenLegion.
+These require code and give you fine-grained control: [Google ADK](/comparison/google-adk), [AWS Strands](/comparison/aws-strands), [LangGraph](/comparison/langgraph-vs-openlegion), [CrewAI](/comparison/crewai), [AutoGen](/comparison/autogen), [Semantic Kernel](/comparison/semantic-kernel), [OpenAI Agents SDK](/comparison/openai-agents-sdk), and OpenLegion.
 
 ### Visual / low-code platforms
 
@@ -81,7 +81,7 @@ Your customers stay in your app. Your agent calls your functions. OpenLegion run
 
 ## Switching Intent: Why Teams Move
 
-**From LangGraph**: Steep learning curve, production features behind paid tiers, public CVE history in the LangChain ecosystem. Teams want simpler coordination without graph complexity. [Full comparison](/comparison/langgraph).
+**From LangGraph**: Steep learning curve, production features behind paid tiers, public CVE history in the LangChain ecosystem. Teams want simpler coordination without graph complexity. [Full comparison](/comparison/langgraph-vs-openlegion).
 
 **From CrewAI**: Infinite-loop reports burning API budgets, default telemetry, and production instability complaints. Teams want bounded execution with hard cost controls. [Full comparison](/comparison/crewai).
 
@@ -126,7 +126,7 @@ For technical details, see the [AI agent orchestration](/learn/ai-agent-orchestr
 
 ### What is the best AI agent framework in 2026?
 
-It depends on what you need. For rapid prototyping, CrewAI and OpenAI Agents SDK offer a low barrier to entry. ADK and Strands integrate with Google and AWS respectively. Dify offers a visual builder. OpenLegion provides managed workspaces, credential handling and spending caps. See the [individual comparisons](/comparison).
+It depends on what you need. For rapid prototyping, CrewAI and OpenAI Agents SDK offer a low barrier to entry. ADK and Strands integrate with Google and AWS respectively. Dify offers a visual builder. OpenLegion provides managed workspaces, credential handling and spending caps. See the individual comparisons.
 
 ### Which AI agent frameworks have security vulnerabilities?
 
@@ -134,7 +134,7 @@ Public advisories and CVE records document vulnerabilities across the LangChain 
 
 ### Is OpenLegion better than LangGraph?
 
-LangGraph offers graph-based workflows, checkpointing and replay. OpenLegion hosts the agent, checks proposed actions against a template policy and enforces spending caps per customer workspace. [Full comparison](/comparison/langgraph).
+LangGraph offers graph-based workflows, checkpointing and replay. OpenLegion hosts the agent, checks proposed actions against a template policy and enforces spending caps per customer workspace. [Full comparison](/comparison/langgraph-vs-openlegion).
 
 ### What is the most secure AI agent framework?
 

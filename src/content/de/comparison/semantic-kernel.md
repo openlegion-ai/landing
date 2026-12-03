@@ -11,7 +11,7 @@ schema_types:
  - FAQPage
 related:
  - /comparison/autogen
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/aws-strands
  - /comparison/openai-agents-sdk
 ---
@@ -154,6 +154,6 @@ SK-Plugins können angepasst werden, um mit OpenLegions Tool-Berechtigungsmatrix
 | KI-Agenten-Frameworks-Vergleich | /learn/ai-agent-frameworks |
 | KI-Agenten-Sicherheit | /learn/ai-agent-security |
 | OpenLegion vs. AutoGen | /comparison/autogen |
-| OpenLegion vs. LangGraph | /comparison/langgraph |
+| OpenLegion vs. LangGraph | /comparison/langgraph-vs-openlegion |
 | Dokumentation | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |

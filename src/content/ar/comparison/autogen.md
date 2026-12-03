@@ -17,7 +17,7 @@ last_updated: 2026-03
 schema_types:
  - FAQPage
 related:
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/crewai
  - /comparison/semantic-kernel
  - /comparison/openai-agents-sdk
@@ -210,7 +210,7 @@ AutoGen يدخل وضع الصيانة — فقط إصلاحات الأخطاء 
 
 | نص الرابط | الوجهة |
 |---|---|
-| OpenLegion مقابل LangGraph | /comparison/langgraph |
+| OpenLegion مقابل LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion مقابل CrewAI | /comparison/crewai |
 | OpenLegion مقابل Semantic Kernel | /comparison/semantic-kernel |
 | OpenLegion مقابل OpenClaw | /comparison/openclaw |

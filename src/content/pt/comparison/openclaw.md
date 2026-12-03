@@ -20,7 +20,7 @@ related:
  - /comparison/zeroclaw
  - /comparison/nanoclaw
  - /comparison/openfang
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
 ---
 
 # OpenLegion vs OpenClaw: Framework Security-First vs o Gigante de 248K Estrelas
@@ -219,5 +219,5 @@ Não. OpenClaw se auto-hospeda no Docker; OpenLegion é uma aplicação web hosp
 | OpenLegion vs NanoClaw | /comparison/nanoclaw |
 | OpenLegion vs nanobot | /comparison/nanobot |
 | OpenLegion vs OpenFang | /comparison/openfang |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | Comparação de frameworks de agentes de IA 2026 | /learn/ai-agent-frameworks |

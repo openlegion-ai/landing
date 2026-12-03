@@ -8,7 +8,7 @@ schema_types:
   - FAQPage
 related:
   - /learn/ai-agent-security
-  - /learn/model-context-protocol
+  - /learn/ai-agent-tool-use
   - /learn/ai-agent-orchestration
   - /learn/multi-agent-systems
   - /learn/ai-agent-platform
@@ -137,7 +137,7 @@ OWASP LLM06 (Sensitive Information Disclosure) weist ausdrücklich darauf hin, d
 
 Model-Context-Protocol-Tool-Server erfordern oft eigene Credentials -- API-Schlüssel für die Dienste, die sie proxyen. Mit 700+ MCP-Servern im Ökosystem (Juni 2026) ist das Credential-Management-Problem auf der MCP-Schicht nicht mehr theoretisch: Jeder Server ist ein potenzieller `.env`-Wildwuchs-Vektor. OpenLegion bindet zum Start keine MCP-Server an, und jedes Tool-Credential, das es hält, liegt im Vault und wird über dasselbe Muster injiziert. Das Tool empfängt eine authentifizierte Anfrage von der Policy-Engine statt ein rohes Credential vom Agenten.
 
-Dies verhindert, dass ein bösartiger MCP-Server als Credential-Ernte-Vektor verwendet wird. Ein kompromittierter MCP-Server findet nur Handle-Referenzen in eingehenden Anfragen, keine rohen Schlüssel. Für das vollständige [Model-Context-Protocol-Sicherheits](/learn/model-context-protocol)-Härtungsmodell, siehe den dedizierten Leitfaden.
+Dies verhindert, dass ein bösartiger MCP-Server als Credential-Ernte-Vektor verwendet wird. Ein kompromittierter MCP-Server findet nur Handle-Referenzen in eingehenden Anfragen, keine rohen Schlüssel. Für das vollständige [Model-Context-Protocol-Sicherheits](/learn/ai-agent-tool-use)-Härtungsmodell, siehe den dedizierten Leitfaden.
 
 ### Credentials bei Agenten-Ruhestand widerrufen
 

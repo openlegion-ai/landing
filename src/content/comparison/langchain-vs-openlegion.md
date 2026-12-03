@@ -11,7 +11,7 @@ secondary_keywords:
 schema_types:
   - FAQPage
 related:
-  - /comparison/langgraph
+  - /comparison/langgraph-vs-openlegion
   - /comparison/crewai
   - /comparison/autogen
   - /learn/ai-agent-frameworks
@@ -66,7 +66,7 @@ OpenLegion bundles all of these under one billing account:
 
 The tradeoff is vendor lock-in: the OpenLegion platform is not open source, so teams requiring self-hosted infrastructure need to evaluate that constraint explicitly.
 
-For teams already on LangGraph, the [LangGraph vs OpenLegion orchestration comparison](/comparison/langgraph) covers state machine tradeoffs in detail.
+For teams already on LangGraph, the [LangGraph vs OpenLegion orchestration comparison](/comparison/langgraph-vs-openlegion) covers state machine tradeoffs in detail.
 
 ## Security Architecture Comparison
 

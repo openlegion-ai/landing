@@ -16,7 +16,7 @@ schema_types:
 related:
  - /comparison/zeroclaw
  - /comparison/openclaw
- - /comparison/langgraph
+ - /comparison/langgraph-vs-openlegion
  - /comparison/crewai
 ---
 
@@ -203,7 +203,7 @@ OpenFang 的工作流和 Hands 需要重构为带显式智能体定义、工具�
 |---|---|
 | OpenLegion vs ZeroClaw | /comparison/zeroclaw |
 | OpenLegion vs OpenClaw | /comparison/openclaw |
-| OpenLegion vs LangGraph | /comparison/langgraph |
+| OpenLegion vs LangGraph | /comparison/langgraph-vs-openlegion |
 | OpenLegion vs CrewAI | /comparison/crewai |
 | AI 智能体框架对比 2026 | /learn/ai-agent-frameworks |
 | AI 智能体安全分析 | /learn/ai-agent-security |

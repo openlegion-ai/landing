@@ -7,11 +7,11 @@ last_updated: "2026-06-23"
 schema_types: ["FAQPage"]
 related:
   - /learn/what-is-an-ai-agent
-  - /learn/ai-agent-governance
+  - /learn/ai-agent-audit-log
   - /learn/ai-agent-security
   - /learn/human-in-the-loop-ai-agents
   - /learn/agentic-workflows
-  - /learn/managed-ai-agent-hosting
+  - /learn/managed-agents
 ---
 
 # Autonome KI-Agenten: Das Autonomiespektrum, Sicherheitsgates und Produktionsrisiken
@@ -145,7 +145,7 @@ L3 ist erreichbar, erfordert aber zusatzliche Arbeit.
 
 Die Autonomieobergrenze ist genauso wichtig wie die Autonomiestufe. L3-Autonomie ohne explizite Fahigkeitsgrenze in den Anweisungen des Agenten ist der primarste Konfigurationsfehler, der SAFE-Fehlermodi erzeugt.
 
-Zum Governance-Rahmen fur autonome Agenten in einer Organisation siehe [KI-Agenten-Governance](/learn/ai-agent-governance). Zu HITL-Mustern, die die L2- und L3-Genehmigungsgates implementieren, siehe [Human-in-the-Loop KI-Agenten](/learn/human-in-the-loop-ai-agents).
+Zum Governance-Rahmen fur autonome Agenten in einer Organisation siehe [KI-Agenten-Governance](/learn/ai-agent-audit-log). Zu HITL-Mustern, die die L2- und L3-Genehmigungsgates implementieren, siehe [Human-in-the-Loop KI-Agenten](/learn/human-in-the-loop-ai-agents).
 
 ## Jetzt starten
 
