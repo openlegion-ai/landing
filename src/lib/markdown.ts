@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { resolveV1ManualLinks } from "./article-product-context.mjs";
+import { withAttribution } from "./attribution";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
@@ -177,7 +178,7 @@ export async function getContentPage(slug: string, locale?: string): Promise<Con
 
   const faqs = extractFAQs(content);
   const howTo = extractHowTo(content);
-  const html = await renderMarkdown(content, locale ?? "en");
+  const html = await renderMarkdown(content, locale ?? "en", entry.slug);
 
   return { frontmatter, html, faqs, howTo };
 }
@@ -257,12 +258,15 @@ interface HastNode {
   children?: HastNode[];
 }
 
-/** rehype plugin: run every `<a href>` through `localizeHref`. */
-function rehypeLocalizeLinks(locale: string) {
+/**
+ * rehype plugin: run every `<a href>` through `localizeHref`, and tag links
+ * that leave for the App or Platform with the article they came from.
+ */
+function rehypeLocalizeLinks({ locale, slug }: { locale: string; slug: string }) {
   return (tree: HastNode) => {
     const walk = (node: HastNode) => {
       if (node.type === "element" && node.tagName === "a" && typeof node.properties?.href === "string") {
-        node.properties.href = localizeHref(node.properties.href, locale);
+        node.properties.href = withAttribution(localizeHref(node.properties.href, locale), slug, "article_body");
       }
       node.children?.forEach(walk);
     };
@@ -412,7 +416,7 @@ function extractHowTo(content: string): HowToData | null {
 
 // ── Markdown rendering ──────────────────────────────────────────────────────
 
-async function renderMarkdown(content: string, locale: string): Promise<string> {
+async function renderMarkdown(content: string, locale: string, slug: string): Promise<string> {
   let processed = content;
 
   // 1. Convert definition blocks to semantic HTML
@@ -443,7 +447,7 @@ async function renderMarkdown(content: string, locale: string): Promise<string> 
     .use(remarkGfm)
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
-    .use(rehypeLocalizeLinks, locale)
+    .use(rehypeLocalizeLinks, { locale, slug })
     .use(rehypeStringify)
     .process(processed);
 

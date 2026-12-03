@@ -154,7 +154,7 @@ Dentro do OpenLegion, você descreve o time que quer e a plataforma o monta. Um 
 Cada um carrega seu próprio orçamento, suas credenciais em cofre e memória persistente do que funcionou, e cada tarefa roda em sandbox. O trabalho é organizado em metas → tarefas → agentes, então o Editor sabe o que o Analyst aprendeu e o Poster sabe qual thread o Editor aprovou.
 
 ```text
-1. Entre com uma conta Google convidada em openlegion-app.vercel.app/sign-in — não há nada para instalar.
+1. Entre com uma conta Google convidada em app.openlegion.ai/sign-in — não há nada para instalar.
 2. Diga ao assistente o que você precisa.
 3. Revise o arquivo entregue no chat.
 ```
