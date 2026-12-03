@@ -36,6 +36,11 @@ const STATIC_TITLE_KEYS: Record<string, string> = {
   security: "platformMeta.securityTitle",
 };
 
+// Tool pages are English-only and carry their title in the page, not in messages.
+const LITERAL_TITLES: Record<string, string> = {
+  "tools-ai-agent-cost-calculator": "AI agent cost calculator",
+};
+
 function staticTitleKey(slug: string): string | null {
   return STATIC_TITLE_KEYS[slug] ?? null;
 }
@@ -85,7 +90,9 @@ export async function GET(
 
   let title: string;
   const staticKey = staticTitleKey(slug);
-  if (staticKey) {
+  if (LITERAL_TITLES[slug]) {
+    title = LITERAL_TITLES[slug];
+  } else if (staticKey) {
     title = t(staticKey);
   } else {
     const contentSlug = ogKeyToContentSlug(slug, KNOWN_CONTENT_SLUGS);
