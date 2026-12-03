@@ -24,7 +24,7 @@ related:
   - /openclaw-alternative
   - /comparison/manus-ai
   - /learn/human-in-the-loop-ai-agents
-  - /learn/managed-ai-agent-hosting
+  - /learn/managed-agents
 ---
 
 # OpenLegion مقابل OpenClaw: بديل لـ OpenClaw لا يحتاج منك إلى أي استضافة

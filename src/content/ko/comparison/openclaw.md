@@ -23,7 +23,7 @@ related:
   - /openclaw-alternative
   - /comparison/manus-ai
   - /learn/human-in-the-loop-ai-agents
-  - /learn/managed-ai-agent-hosting
+  - /learn/managed-agents
 ---
 
 # OpenLegion vs OpenClaw: 호스팅할 것이 전혀 없는 OpenClaw 대안

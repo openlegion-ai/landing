@@ -22,7 +22,7 @@ related:
   - /openclaw-alternative
   - /comparison/manus-ai
   - /learn/human-in-the-loop-ai-agents
-  - /learn/managed-ai-agent-hosting
+  - /learn/managed-agents
 ---
 
 # OpenLegion vs OpenClaw:免自架主機的 OpenClaw 替代方案

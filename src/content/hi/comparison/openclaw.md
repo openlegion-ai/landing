@@ -22,7 +22,7 @@ related:
   - /openclaw-alternative
   - /comparison/manus-ai
   - /learn/human-in-the-loop-ai-agents
-  - /learn/managed-ai-agent-hosting
+  - /learn/managed-agents
 ---
 
 # OpenLegion बनाम OpenClaw: एक OpenClaw विकल्प, जिसमें होस्ट करने को कुछ नहीं
