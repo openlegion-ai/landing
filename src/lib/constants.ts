@@ -38,14 +38,14 @@ export const LOCALE_LABELS: Record<string, string> = {
   th: "ไทย",
 };
 
-export const APP_SIGNIN_URL = "https://openlegion-app.vercel.app/sign-in";
+export const APP_SIGNIN_URL = "https://app.openlegion.ai/sign-in";
 export const PLATFORM_SIGNIN_URL = "https://platform.openlegion.ai/sign-in?for=developers";
 export const QUICKSTART_URL = "https://platform.openlegion.ai/docs/quickstart";
 export const API_REFERENCE_URL = "https://platform.openlegion.ai/docs/api";
-// Sign-up is waitlist-only until the v2 platform opens. The legacy app's
-// sign-in page is the waitlist: signing in with Google joins it (nothing is
-// charged) and existing customers can still manage their account.
-export const WAITLIST_URL = "https://app.openlegion.ai/signin";
+// Platform access requests are taken by the early-access card on the App's
+// sign-in page (signing in with Google stores the request; nothing is charged).
+// `for=platform` tells that page which product the visitor came for.
+export const WAITLIST_URL = "https://app.openlegion.ai/sign-in?for=platform";
 export const GITHUB_URL = "https://github.com/openlegion-ai/openlegion";
 export const V1_LICENSE_URL = "https://raw.githubusercontent.com/openlegion-ai/openlegion/main/LICENSE";
 export const V1_DOCS_URL = "https://docs.openlegion.ai/previous-system";

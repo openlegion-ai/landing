@@ -3,6 +3,7 @@ import { getAllContentEntries, getContentLastUpdated } from "@/lib/markdown";
 import { normalizeDate } from "@/lib/content-page-helpers";
 import { POLICY_UPDATED, PRODUCT_COPY_UPDATED } from "@/lib/seo";
 import { SUPPORTED_LOCALES } from "@/lib/constants";
+import priceData from "@/data/model-prices.json";
 
 const BASE = "https://www.openlegion.ai";
 
@@ -134,5 +135,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return [...navEntries, ...contentEntries, ...aiResources];
+  // Free tools: English only, so one URL each with no hreflang set.
+  const toolEntries: MetadataRoute.Sitemap = [
+    {
+      url: `${BASE}/en/tools/ai-agent-cost-calculator`,
+      lastModified: new Date(priceData.checked),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    },
+  ];
+
+  return [...navEntries, ...contentEntries, ...toolEntries, ...aiResources];
 }

@@ -154,7 +154,7 @@ Dentro de OpenLegion, usted describe el equipo que quiere y la plataforma lo lev
 Cada uno lleva su propio presupuesto, sus propias credenciales en bóveda y memoria persistente de lo que funcionó, y cada tarea corre en sandbox. El trabajo se organiza objetivos → tareas → agentes, para que el Editor sepa lo que aprendió el Analista y el Publicador sepa qué hilo aprobó el Editor.
 
 ```text
-1. Inicia sesión con una cuenta de Google invitada en openlegion-app.vercel.app/sign-in — no hay nada que instalar.
+1. Inicia sesión con una cuenta de Google invitada en app.openlegion.ai/sign-in — no hay nada que instalar.
 2. Dígale al asistente qué necesita.
 3. Revise el archivo que le entrega en el chat.
 ```

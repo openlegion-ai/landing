@@ -154,7 +154,7 @@ OpenLegion के अंदर, आप अपनी इच्छित team desc
 प्रत्येक के पास अपना बजट, अपने vault में रखे credentials, और जो काम किया उसकी persistent memory है, और हर task sandboxed चलता है। काम goals → tasks → एजेंट्स के रूप में organise होता है, ताकि Editor जाने कि Analyst ने क्या सीखा और Poster जाने कि Editor ने कौन सा thread approve किया।
 
 ```text
-1. openlegion-app.vercel.app/sign-in पर आमंत्रित Google खाते से sign in करें — install करने को कुछ नहीं है।
+1. app.openlegion.ai/sign-in पर आमंत्रित Google खाते से sign in करें — install करने को कुछ नहीं है।
 2. असिस्टेंट को बताएँ कि आपको क्या चाहिए।
 3. चैट में दी गई फ़ाइल की समीक्षा करें।
 ```
