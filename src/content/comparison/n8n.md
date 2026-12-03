@@ -1,177 +1,185 @@
 ---
-title: "n8n Alternative — OpenLegion Agent Platform vs Workflow Automation"
-description: "OpenLegion vs n8n: hosted multi-agent platform vs workflow automation tool, source-available engine vs fair-code license, credential vault vs database storage compared for AI agent operations."
+# Rewritten 2026-12-04 for "n8n alternatives" (US 880/mo, KD 1, DataForSEO 2026-12-04).
+# Competitor facts checked 2026-12-04 at the URLs cited inline. Re-check prices and stars on publish day.
+# App facts: docs.openlegion.ai/app (quickstart, connections-and-approvals, plans-and-limits,
+#   agents-and-schedules, browser), updated 2026-12-04 against the App code.
+title: "n8n Alternatives (2026): 7 Options Compared"
+description: "n8n alternatives for self-hosting, the cloud and AI agents: Activepieces, Windmill, Node-RED, Make, Zapier, Dify and OpenLegion App. Checked December 2026."
 slug: /comparison/n8n
-primary_keyword: "n8n alternative"
+primary_keyword: n8n alternatives
 secondary_keywords:
-  - openlegion vs n8n
+  - n8n alternative
+  - n8n alternatives open source
+  - n8n alternative self hosted
   - n8n competitors
-  - workflow automation alternative
-  - n8n licensing issues
+  - n8n vs zapier
+  - n8n pricing
+  - n8n license
+  - openlegion vs n8n
 date_published: "2026-05"
-last_updated: "2026-06-14"
+last_updated: "2026-12"
 schema_types:
   - FAQPage
 page_type: comparison
 related:
-  - /comparison/langgraph-vs-openlegion
-  - /comparison/crewai
-  - /comparison/autogen
-  - /learn/ai-agent-frameworks
-  - /learn/ai-agent-security
-  - /learn/ai-agent-orchestration
+  - /comparison/zapier
+  - /comparison/dify
+  - /comparison/openclaw
+  - /learn/agentic-workflows
+  - /learn/human-in-the-loop-ai-agents
+  - /learn/managed-agents
 ---
 
-# n8n Alternative: OpenLegion Agent Platform vs Workflow Automation
+# n8n Alternatives: Workflow Builders, Agent Builders and a Hosted AI Team
 
-n8n is a visual workflow automation platform with 192,443 GitHub stars, a fair-code Sustainable Use License that prohibits commercial hosting by third parties, and credential storage in a database any workflow with DB access can read. OpenLegion is a security-first multi-agent platform with vault-held credentials, a sandboxed run for every task, and native coordination that runs goals → tasks → agents. The two products diverge on licensing freedom, credential security architecture, and whether multi-agent coordination is a built-in primitive or a workaround.
+n8n is a fair-code workflow automation tool that you can self-host for free or rent as n8n Cloud from €20 a month. People look for n8n alternatives for four reasons: the licence, the price per execution, the work of running a server, or wanting an AI agent rather than a workflow. This list covers seven, checked December 4, 2026, with one honest line each and the cases where n8n is still the better pick.
 
 <!-- SCHEMA: DefinitionBlock -->
-**n8n** is a fair-code-licensed visual workflow automation platform that connects APIs, services, and AI models through a drag-and-drop node editor; it stores workflow credentials in a central database and uses a single-workflow execution model that requires custom workarounds to coordinate multiple independent agents.
 
-## TL;DR
+> **What is n8n?**
+> n8n is a workflow automation platform. You build workflows from nodes on a canvas, add JavaScript or Python where you need it, and run them on your own server or on n8n Cloud. Its code is public under the Sustainable Use License, which n8n calls "fair-code": free for internal business, personal and non-commercial use, but not an open-source licence. It includes an AI Agent node and has about 213,000 GitHub stars.
 
-| **Dimension** | **OpenLegion** | **n8n** |
+## Why People Look for an n8n Alternative
+
+**The licence.** The Sustainable Use License says: "You may use or modify the software only for your own internal business purposes or for non-commercial or personal use. You may distribute the software or provide it to others only if you do so free of charge for non-commercial purposes." Files marked `.ee` need a separate n8n Enterprise License ([LICENSE.md](https://github.com/n8n-io/n8n/blob/master/LICENSE.md), read December 4, 2026). n8n's [License FAQ](https://docs.n8n.io/n8n-community-license/community-license/license-faq) is more generous than that sentence sounds: you may run your business on it, build automations for clients as long as they can't create or edit them, and charge for setup and consulting. You may not host n8n as a service, let your own users build or configure workflows through your product, fork it into an automation product, or white-label it. If your product needs any of those, you need an Enterprise licence or another tool.
+
+**The price on n8n Cloud.** Cloud plans are priced by workflow executions. Starter is €20 a month billed annually for 2,500 executions, Pro is €50 for 10,000, and Business is €667 for 40,000 (self-hosted only for now). n8n counts "a single run of your entire workflow" as one execution, however many steps it has ([n8n.io/pricing](https://n8n.io/pricing/), read December 4, 2026). That is generous for long workflows, but a workflow that fires every few minutes uses an allowance quickly.
+
+**Running the server.** The self-hosted Community Edition is free, and you own its updates, backups, uptime and security.
+
+**Building versus delegating.** n8n's own AI page describes its AI Agent node as "one step inside of a workflow that runs to completion" ([n8n.io/ai-agents](https://n8n.io/ai-agents/), read December 4, 2026). You still design the workflow. Some people would rather describe a job in a sentence and have an agent do it.
+
+## n8n Alternatives at a Glance
+
+Prices and licences checked December 4, 2026. Star counts are from GitHub on the same day.
+
+| Tool | What it is | Self-host | Licence | Starting price | Best for |
+|---|---|---|---|---|---|
+| **Activepieces** | Visual workflow builder with agents | Yes | MIT core; enterprise folders under a separate licence | Free cloud plan (1,000 credits a month); Plus $20 a month for 10,000 credits | The closest open-source swap |
+| **Windmill** | Code-first workflows, scripts and internal apps | Yes | AGPLv3, plus proprietary enterprise code | Community Edition free to self-host | Developers who write scripts |
+| **Node-RED** | Low-code flows for events and devices | Yes | Apache 2.0 | Free | Devices, home automation, local event flows |
+| **Make** | Visual cloud automation | No | Proprietary | Free plan with 1,000 credits a month | Visual building without a server |
+| **Zapier** | Cloud automation with the most app integrations | No | Proprietary | Free (100 tasks); Pro from $19.99 a month billed annually | Non-technical teams, widest app coverage |
+| **Dify** | Builder for AI chat apps, agents and RAG | Yes | Modified Apache 2.0 (multi-tenant use needs a licence) | Community Edition free; Cloud Sandbox free | Building AI apps rather than automations |
+| **OpenLegion App** | Hosted AI team you give tasks to in chat | No | Proprietary | Plus $20 a month for 10,000 credits; by invitation | Delegating work in plain language |
+
+## Seven n8n Alternatives, One by One
+
+### Activepieces: the closest open-source swap
+
+A visual builder much like n8n, with flows, agents and tables. Code outside its enterprise folders is MIT-licensed, so you can self-host it with fewer licence questions ([LICENSE](https://github.com/activepieces/activepieces/blob/main/LICENSE)). On its cloud, a run costs 1 credit whatever the step count, each agent tool call costs 1 credit, and AI steps add the model's cost. Free includes 1,000 credits a month, Plus is $20 a month for 10,000, and Team is $200 for 50,000 ([activepieces.com/pricing](https://www.activepieces.com/pricing)). About 25,900 GitHub stars, and fewer ready-made integrations than n8n.
+
+### Windmill: for developers who would rather write code
+
+Windmill turns scripts in Python, TypeScript and other languages into workflows, schedules and internal apps. The self-hosted Community Edition is free with unlimited executions, up to 50 users and 3 workspaces. Enterprise starts at $120 a month ([windmill.dev/pricing](https://www.windmill.dev/pricing)). The licence is AGPLv3 with proprietary enterprise features. About 19,000 stars. It suits engineers more than people who want to drag boxes.
+
+### Node-RED: free, mature and good with devices
+
+Node-RED is "low-code programming for event-driven applications", under Apache 2.0 with about 23,900 stars ([GitHub](https://github.com/node-red/node-red)). It is widely used for home automation, industrial data and anything wired to hardware. You run it yourself, and it is not built around AI agents.
+
+### Make: visual automation without a server
+
+Make is a cloud-only visual builder that bills in credits. Its free plan has 1,000 credits a month, and paid plans are Core, Pro and Teams ([make.com/en/pricing](https://www.make.com/en/pricing)). Its AI Agents page says it connects "3,500+ apps" and that agents are "available on all plans" ([make.com/en/ai-agents](https://www.make.com/en/ai-agents)). Choose it if you like n8n's canvas but don't want to host anything.
+
+### Zapier: the most apps and the gentlest start
+
+Zapier connects "10,000+ apps" and needs no technical setup. It bills by task: most actions use 1 task, and triggers and built-in tools such as Filter and Paths don't count. Free has 100 tasks a month with two-step Zaps, and Pro starts at $19.99 a month billed annually for 750 tasks ([zapier.com/pricing](https://zapier.com/pricing)). Long workflows that run often cost more than on n8n. Our [Zapier alternatives guide](/comparison/zapier) covers it in detail.
+
+### Dify: if you are building an AI app, not an automation
+
+Dify is for chat assistants, agents and retrieval (RAG) apps, with a visual workflow editor. The Community Edition is free to self-host, but its licence adds conditions to Apache 2.0, including a commercial licence to run it as a multi-tenant service ([LICENSE](https://github.com/langgenius/dify/blob/main/LICENSE)). Dify Cloud has a free Sandbox with 200 message credits, and Professional costs $590 a year per workspace ([dify.ai/pricing](https://dify.ai/pricing)). About 162,000 stars. See our [Dify comparison](/comparison/dify).
+
+### OpenLegion App: a hosted AI team instead of a workflow
+
+You don't build a flow. You tell an agent what you want in chat, and it researches the web, works in the apps you connect, uses a browser on sites you allow, delivers files and runs on a schedule. It asks before it sends something as you, pays, deletes or replaces something, or makes most changes in a connected app. It is paid only and by invitation. Details below.
+
+## n8n vs OpenLegion App
+
+These two solve different problems. n8n runs a process you design, the same way every time. OpenLegion App takes a goal in plain language and decides the steps.
+
+| | n8n | OpenLegion App |
 |---|---|---|
-| **Primary purpose** | Multi-agent platform with security-first architecture | Visual workflow automation for API integration |
-| **GitHub stars** | ~59 | 192,443 |
-| **License** | Archived V1 engine (PolyForm Perimeter 1.0.1) | Fair-code Sustainable Use License (non-OSI) |
-| **Commercial hosting** | Hosted by OpenLegion; the engine licence excludes competing use | Prohibited for third parties under fair-code terms |
-| **Credential model** | Credential vault — the model only ever holds a handle | Database-stored credentials, accessible to any workflow with DB access |
-| **Agent isolation** | Sandboxed run per task, no network access by default | Not enforced — workflows share process environment |
-| **Multi-agent coordination** | Native: goals → tasks → agents with delegation | Single-workflow model — multi-agent requires workarounds |
-| **Budget controls** | Per-agent credit budget, enforced before each action | None built-in |
-| **Open issues** | N/A | 196 security advisories (127 affecting v1.x) as of June 2026 |
-| **Deployment** | Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners. | Self-hosted or n8n Cloud (from €20/month on annual billing) |
+| **How you set up work** | Build a workflow from nodes, with code where needed | Describe the task in chat; the agent plans the steps |
+| **What starts work** | Webhooks, app events, schedules, chat, manual runs | A chat message or a schedule (at most once an hour) |
+| **Where it runs** | Your server, or n8n Cloud | OpenLegion's servers only |
+| **Licence** | Sustainable Use License (fair-code) | Hosted service; not open source |
+| **Price** | Self-hosted Community Edition free; Cloud from €20 a month billed annually | Plus $20 a month (10,000 credits), Pro $50 (30,000 credits and your own Anthropic or OpenAI key); no free plan |
+| **Apps** | Hundreds of built-in integrations ("600+" native, per n8n), HTTP requests, community nodes | 83 apps plus your own MCP server |
+| **Models** | Any provider you configure, including local models | Fast or Thorough; your own key on Pro |
+| **Human approval** | Optional: you choose which agent tools wait for a person, in Chat, Slack, Teams, Gmail and others | On by default for sending as you, paying, deleting and most changes in connected apps |
+| **Browser** | Through nodes or services you add | Hosted browser on sites you allow |
+| **Spending limit** | Execution allowance on Cloud; your model provider's billing | Monthly credits plus a daily limit from 250 to 5,000 credits |
 
-## OpenLegion's Take
+n8n facts from [n8n.io/pricing](https://n8n.io/pricing/), [n8n.io/ai-agents](https://n8n.io/ai-agents/) and the docs on [human review for AI tool calls](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/), read December 4, 2026. App facts from the [App docs](https://docs.openlegion.ai/app/quickstart).
 
-n8n has raised substantial Series C funding and is backed by major institutional investors. That scale of capital confirms n8n solves a real problem: connecting APIs through visual flows without writing boilerplate code. For teams wiring together Slack, Postgres, Stripe, and a handful of LLM calls, n8n delivers fast.
+### Where n8n is the better choice
 
-Three things matter when you move past that use case:
+**Fixed, high-volume processes.** Moving data between systems thousands of times a day, the same way each time, is what workflows are for. An agent that reasons at every step is slower and costs more for that work.
 
-**Licensing.** n8n's fair-code Sustainable Use License is not OSI-approved open source. Section 3 explicitly prohibits "Licensor Competing Use" — providing n8n as a hosted automation service to third parties. If your product *is* an automation platform, or you run agents-as-a-service for clients, the fair-code restriction lands directly on your business model. OpenLegion's engine is published source-available under the PolyForm Perimeter License 1.0.1; the hosted platform is proprietary. There is no licence to clear before you build on it — you sign in with an invited Google account and start.
+**Event triggers.** n8n reacts to webhooks and app events as they happen. OpenLegion App starts work when you ask in chat or on a schedule, and a schedule can repeat at most once an hour.
 
-**Credential security.** n8n stores workflow credentials in its internal database. Any n8n workflow that has database access — including every workflow on a self-hosted instance — can potentially read other workflows' stored credentials through misconfiguration or privilege escalation. n8n has 196 security advisories on its GitHub repository as of June 2026, with 127 affecting the v1.x branch including CVE-2025-68613 (Arbitrary Code Execution in the Code node, CISA KEV, fixed in 1.89.2) and CVE-2025-27406 (RCE via math expression nodes, Critical, fixed in 1.82.2). OpenLegion's vault injects credentials outside the model on every authenticated API call; an agent's run never holds an API key, a database URL, or a cloud credential in any form. Each task runs on demand and then stops, so a compromised run gains nothing useful.
+**Self-hosting and model choice.** n8n runs on your hardware with any model, including local ones. OpenLegion App is hosted only.
 
-**Multi-agent coordination.** n8n's single-workflow execution model was designed for linear integrations, not fleet-scale agent systems. Building a pipeline where Agent A publishes a research result that Agent B picks up and routes to Agent C for validation requires either chaining HTTP calls between workflows, using n8n's sub-workflow feature with manual correlation, or external state management that you build and operate yourself. OpenLegion ships a shared record of goals and tasks, event wakes, and delegation as core primitives. You describe coordination intent, not coordination infrastructure.
+**Price at scale.** The Community Edition costs nothing beyond your server, and the AI models you connect.
 
-For pure workflow automation — scheduled API integrations, webhook pipelines, simple LLM chains — n8n wins on ecosystem breadth (400+ integrations) and visual tooling. For production multi-agent systems where credentials, isolation, and fleet coordination are requirements, not afterthoughts, the architectural gap matters.
+### Where OpenLegion App is the better choice
 
-## Workflow Automation vs Native Agent Coordination
+**Tasks that need judgement.** "Research these five suppliers and write me a comparison" or "Every Monday, check my calendar and write a meeting brief" are a sentence in the App. In n8n they are a workflow you design, test and maintain.
 
-n8n's node-based visual editor excels at single-path workflows: trigger → transform → act. A webhook fires, n8n fetches data from an API, processes it, and pushes to a destination. Each step is a node on a canvas. Non-technical users can build these pipelines in hours.
+**Approvals you don't have to wire.** In n8n you choose which tools need human review and where requests go. The App asks before risky actions by default, and every tool on an MCP server you add yourself asks first.
 
-Multi-agent systems have a different shape: concurrent agents with individual memory, coordination protocols, durable task queues, and retry-safe handoffs. n8n can approximate this with sub-workflows and webhook triggers between workflows — but every coordination point becomes a custom HTTP call that the builder must route, authenticate, and monitor manually.
+**Nothing to run.** No server, no updates, no credential store to back up. Work continues after you close the tab.
 
-### n8n's Workflow Architecture
+**A known ceiling.** Each plan has a monthly credit allowance and you set a daily limit. When a limit is used up, work stops until it resets, and there are no top-ups. An everyday request on Fast uses about 3 credits, and a researched report on Thorough about 100 to 150 ([Plans and limits](https://docs.openlegion.ai/app/plans-and-limits)).
 
-Each n8n workflow runs as a single execution graph. Parallelism within a workflow is possible via split/merge nodes. Cross-workflow coordination requires:
+## Our Take
 
-- Webhook HTTP calls between workflow executions
-- Polling loops to check shared database state
-- Manual correlation IDs that you track externally
-- Sub-workflows that block parent execution until completion
+n8n is a strong tool with a fair price model. Counting a whole workflow run as one execution is kinder than per-step billing, and few products match its mix of a visual canvas, code and self-hosting. If the licence is your only problem, Activepieces or Windmill will feel familiar. If you don't want a server, Make or Zapier. If you are building an AI chat app, Dify. OpenLegion App is not a drop-in n8n replacement: it has no canvas, no webhooks and no self-hosted edition. It fits people whose real wish is to hand work to an assistant that asks before it acts, and who would rather not build the workflow at all.
 
-None of these are designed for resilient, retry-safe multi-agent pipelines. n8n works around the limitation rather than solving it architecturally. For production [multi-agent orchestration patterns](/learn/ai-agent-orchestration), coordination primitives need to be first-class, not assembled from webhook chains.
+## CTA
 
-### OpenLegion's Goal-and-Task Coordination
+**Want to hand over the task instead of building the workflow?**
+[See the App walkthrough](/app) | [Request an invitation](https://app.openlegion.ai/sign-in) | [Zapier alternatives](/comparison/zapier)
 
-OpenLegion ships three coordination primitives as first-class features:
-
-- **Goals and tasks**: a durable record shared across all agents on the goal — write once, read by any peer
-- **Event wakes**: an event wakes the agent that owns the next task, without polling
-- **Delegation**: structured task handover, with the teammate woken on delivery
-
-An agent records a research result against the goal. The teammate that owns the next task wakes immediately. No HTTP wiring, no correlation IDs, no manual retry logic.
-
-## License Freedom vs Fair-Code Restrictions
-
-n8n uses the Sustainable Use License — a fair-code license written by n8n GmbH. Key restriction from the license text: you may not use n8n to provide a commercial product or service whose primary value is automation or workflow features that compete with n8n's own commercial offering.
-
-For most internal-use teams, this restriction never triggers. For teams building:
-
-- Automation-as-a-service platforms
-- White-label agent products for multiple clients
-- SaaS tools where workflow automation is a core feature
-
-...the fair-code restriction requires legal review and potentially a commercial license from n8n GmbH.
-
-OpenLegion answers this differently: the platform is a hosted web app, so there is no deployment licence to read before you ship. The separately published engine is source-available under the PolyForm Perimeter License 1.0.1; the hosted platform itself is proprietary. You sign in with an invited Google account and start, and the licence question never reaches your product.
-
-## Credential Security: Vault vs Database Storage
-
-### How n8n Stores Credentials
-
-n8n encrypts credentials at rest in its SQLite or Postgres database using an encryption key (`N8N_ENCRYPTION_KEY`). The encryption key is typically stored in the same environment or `.env` file as the application. Any process with access to n8n's environment — or any user with database admin access — can extract the encryption key and decrypt stored credentials.
-
-n8n Cloud manages credential storage on the vendor side; self-hosted instances manage their own encryption key rotation, backup encryption, and access control.
-
-### How OpenLegion Stores Credentials
-
-OpenLegion's credential vault operates as a separate trusted service. Every call is an intent checked by one policy engine — it injects the credential outside the model, forwards the call, and returns the response. The agent's run never sees the API key, database password, or cloud credential.
-
-For teams managing production LLM API keys, database passwords, and cloud credentials across an agent fleet, the architectural difference between "encrypted in the same DB the app uses" and "never inside the agent process" is meaningful. See [agent framework security comparison](/learn/ai-agent-security) for the full threat model covering credential extraction, prompt injection, and container escape vectors.
-
-## Choose n8n If...
-
-- You need 400+ integrations with a visual node editor
-- Your workflows are primarily linear: trigger → transform → act
-- Non-technical users need to build and modify automations
-- You're self-hosting for internal use under the fair-code terms
-- Webhook-driven integration pipelines are your primary pattern
-
-## Choose OpenLegion If...
-
-- You're building multi-agent systems where agents coordinate, not just sequence
-- Credential isolation is a security requirement (regulated industry, multi-tenant)
-- You need license clarity for a SaaS or automation-as-a-service product
-- Per-agent budget enforcement and sandboxed task runs are required
-- Your pipeline has concurrent agents with durable state and retry-safe handoffs
-
-See [AI agent frameworks landscape](/learn/ai-agent-frameworks) for a broader comparison of visual builders vs code-based coordination. For how OpenLegion's agent coordination compares to other agent frameworks, see [OpenLegion vs CrewAI team coordination](/comparison/crewai) and [OpenLegion vs AutoGen multi-agent team architecture](/comparison/autogen).
-
-## Deployment and Hosting
-
-**n8n**: self-hosted (Docker, npm, or Kubernetes) or n8n Cloud starting at €20/month (Starter) and €50/month (Pro) on annual billing, with 5-workflow or 15-workflow limits respectively. Enterprise pricing requires negotiation. n8n Cloud is managed by n8n GmbH under the fair-code terms.
-
-Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners.
-
-For teams evaluating hosting models and security posture, n8n Cloud gives the vendor access to your credential store; OpenLegion's vault keeps credentials outside the model, which only ever holds a handle.
+---
 
 <!-- SCHEMA: FAQPage -->
+
 ## Frequently Asked Questions
 
-### What is n8n and how does it compare to OpenLegion?
+### What is the best n8n alternative?
 
-n8n is a visual workflow automation platform with 192,443 GitHub stars that connects APIs, databases, and AI models through a drag-and-drop node editor. OpenLegion is a multi-agent platform with a security-first architecture: a credential vault, a sandboxed run for every task, and native coordination that runs goals → tasks → agents. n8n targets API integration pipelines; OpenLegion targets production multi-agent systems where security and team coordination are first-class requirements.
+It depends on why you are leaving. For an open-source licence and a similar canvas, Activepieces. For code-first workflows, Windmill. For devices and local event flows, Node-RED. To avoid running a server, Make or Zapier. For building AI chat apps, Dify. To delegate tasks to a hosted agent in plain language, OpenLegion App. If none of these reasons applies, staying on n8n is usually the right call.
 
-### What are n8n's licensing restrictions?
+### Is there an open-source alternative to n8n?
 
-n8n uses the fair-code Sustainable Use License, which is not OSI-approved open source. The license prohibits using n8n to provide commercial automation products or services that compete with n8n's own offerings. For internal automation and non-commercial use, the restriction rarely applies. For SaaS products, automation-as-a-service platforms, or multi-client deployments, the fair-code terms require legal review or a commercial license from n8n GmbH.
+Yes. n8n's own code is public but under the Sustainable Use License, which is not an open-source licence. Activepieces is MIT outside its enterprise folders, Node-RED is Apache 2.0, and Windmill is AGPLv3 with proprietary enterprise features. Dify uses a modified Apache 2.0 licence with extra conditions. All were checked on GitHub on December 4, 2026.
 
-### How does n8n handle credential security compared to OpenLegion?
+### Is n8n free?
 
-n8n encrypts credentials in its internal database using an environment-level encryption key stored alongside the application. Any process with DB or environment access can extract and decrypt stored credentials. OpenLegion's vault injects credentials outside the model — an agent's run never holds API keys, database passwords, or cloud credentials. A compromised OpenLegion agent cannot extract credentials because they are never present inside its run.
+The self-hosted Community Edition is free under the Sustainable Use License for internal business, personal and non-commercial use. You pay for the server and any AI models you connect. n8n Cloud starts at €20 a month billed annually for 2,500 executions, and its trial needs no credit card (checked December 4, 2026).
 
-### Is n8n good for multi-agent AI systems?
+### Can I use n8n commercially?
 
-n8n's single-workflow execution model works well for linear API integration pipelines. Multi-agent coordination — where concurrent agents need durable shared state, event-driven wakeups, and structured task handoffs — requires custom HTTP wiring between workflows, polling loops, and manual correlation ID management that n8n does not provide natively. OpenLegion ships a shared record of goals and tasks, event wakes, and delegation as native coordination primitives. The difference becomes significant across a large team.
+Mostly, yes. n8n's License FAQ says you can run your business on the self-hosted Community Edition, build automations for clients on your instance as long as they can't create or edit them, and charge for setup, maintenance and consulting. You can't host n8n as a service, let your product's users build their own workflows on it, or white-label it without an Enterprise licence. For an unclear case, n8n asks you to contact its licensing team.
 
-### What are n8n's known security vulnerabilities?
+### Is n8n cheaper than Zapier?
 
-n8n has 196 security advisories on its GitHub repository as of June 2026, with 127 affecting the v1.x branch. Notable critical issues include CVE-2025-68613 (Arbitrary Code Execution in the Code node, added to CISA KEV on 2025-06-09, fixed in 1.89.2) and CVE-2025-27406 (RCE via math expression nodes, fixed in 1.82.2). The credential database model means encryption key management, database access controls, and environment secret handling all become operator security responsibilities. n8n Cloud shifts this responsibility to the vendor. OpenLegion's credential vault means agent-level credential exposure is architecturally prevented, not operationally managed.
+Often, for long workflows. n8n Cloud counts one execution per workflow run, however many steps it has. Zapier counts one task for most action steps, so a trigger with four actions that runs 1,000 times uses about 4,000 tasks. Zapier's Pro plan starts at $19.99 a month billed annually for 750 tasks, and n8n's Starter at €20 a month billed annually for 2,500 executions (both checked December 4, 2026).
 
-### Can I migrate from n8n to OpenLegion?
+### Does n8n have AI agents?
 
-Yes. n8n workflows map onto OpenLegion agent patterns: trigger nodes become scheduled or event-woken agents, transformation steps become agent tool calls, and destination actions become agent outputs. Multi-step n8n workflows using sub-workflows or webhook chaining simplify in OpenLegion's coordination model. The main migration effort is rewriting node-canvas logic as plain-language agent instructions and replacing n8n's credential store with vault handles.
+Yes. The AI Agent node connects a model, memory and tools inside a workflow, and you can make an agent wait for a person's approval before it runs a chosen tool, with the request sent to n8n Chat, Slack, Microsoft Teams, Gmail or another channel. You design the workflow around the agent.
 
-### How does n8n pricing compare to OpenLegion?
+### Can OpenLegion App replace n8n?
 
-n8n Cloud starts at €20/month (Starter, 5-workflow limit) and €50/month (Pro, 15-workflow limit) on annual billing. Enterprise pricing requires a sales conversation. Self-hosted n8n is free under the fair-code terms for internal use. Access to [OpenLegion App](/app) is by invitation. OpenLegion shares [Platform](/pricing) pricing with prospective partners.
+For some jobs. Research, briefs, reports and scheduled tasks that need judgement move over well: describe each one to the Assistant in a sentence. High-volume data syncs, webhooks and anything that must react within seconds do not, and there is no import for n8n workflows. OpenLegion App costs $20 or $50 a month and access is by invitation.
 
-## Get Started with OpenLegion
+## Related Pages
 
-Workflow automation tools are the right choice for linear API integration pipelines. When your system needs concurrent agents, credential isolation, and coordination protocols built into the platform — not bolted on — OpenLegion is where production multi-agent systems ship.
-
-[Read the Platform quickstart](https://platform.openlegion.ai/docs/quickstart) — or [V1 engine documentation (archived)](https://docs.openlegion.ai) to see how vault-held credentials and goal-and-task coordination work in practice.
+- [Zapier alternatives: seven options compared](/comparison/zapier)
+- [OpenLegion vs Dify](/comparison/dify)
+- [OpenClaw alternative with nothing to host](/comparison/openclaw)
+- [Agentic workflows vs trigger-action automation](/learn/agentic-workflows)
+- [Human-in-the-loop AI agents](/learn/human-in-the-loop-ai-agents)
+- [Managed AI agents](/learn/managed-agents)

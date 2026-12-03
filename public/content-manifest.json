@@ -592,27 +592,31 @@
     },
     {
       "slug": "/comparison/n8n",
-      "title": "n8n Alternative — OpenLegion Agent Platform vs Workflow Automation",
-      "description": "OpenLegion vs n8n: hosted multi-agent platform vs workflow automation tool, source-available engine vs fair-code license, credential vault vs database storage compared for AI agent operations.",
-      "primaryKeyword": "n8n alternative",
+      "title": "n8n Alternatives (2026): 7 Options Compared",
+      "description": "n8n alternatives for self-hosting, the cloud and AI agents: Activepieces, Windmill, Node-RED, Make, Zapier, Dify and OpenLegion App. Checked December 2026.",
+      "primaryKeyword": "n8n alternatives",
       "secondaryKeywords": [
-        "openlegion vs n8n",
+        "n8n alternative",
+        "n8n alternatives open source",
+        "n8n alternative self hosted",
         "n8n competitors",
-        "workflow automation alternative",
-        "n8n licensing issues"
+        "n8n vs zapier",
+        "n8n pricing",
+        "n8n license",
+        "openlegion vs n8n"
       ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-06-14",
+      "lastUpdated": "2026-12",
       "pageType": "comparison",
       "related": [
-        "/comparison/langgraph-vs-openlegion",
-        "/comparison/crewai",
-        "/comparison/autogen",
-        "/learn/ai-agent-frameworks",
-        "/learn/ai-agent-security",
-        "/learn/ai-agent-orchestration"
+        "/comparison/zapier",
+        "/comparison/dify",
+        "/comparison/openclaw",
+        "/learn/agentic-workflows",
+        "/learn/human-in-the-loop-ai-agents",
+        "/learn/managed-agents"
       ],
       "availableLocales": [
         "en"
@@ -936,22 +940,31 @@
     },
     {
       "slug": "/comparison/zapier",
-      "title": "OpenLegion vs Zapier: The AI Agent Alternative to Workflow Automation",
-      "description": "OpenLegion vs Zapier: why teams replacing Zapier with an AI agent platform get autonomous execution, vault-isolated credentials, and multi-agent orchestration instead of trigger-action zaps.",
-      "primaryKeyword": "zapier alternative",
-      "secondaryKeywords": [],
+      "title": "Zapier Alternatives (2026): 7 Options Compared",
+      "description": "Zapier alternatives compared: Make, n8n, Activepieces, Power Automate, Pipedream, Lindy and OpenLegion App. Zapier task pricing checked December 2026.",
+      "primaryKeyword": "zapier alternatives",
+      "secondaryKeywords": [
+        "zapier alternative",
+        "cheaper zapier alternatives",
+        "open source zapier alternatives",
+        "zapier competitors",
+        "zapier pricing",
+        "zapier agents",
+        "zapier vs make",
+        "openlegion vs zapier"
+      ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-06-30",
+      "lastUpdated": "2026-12",
       "pageType": "comparison",
       "related": [
         "/comparison/n8n",
-        "/comparison/mastra",
+        "/comparison/openclaw",
         "/learn/agentic-workflows",
-        "/learn/ai-agent-security",
-        "/learn/credential-management-ai-agents",
-        "/learn/llm-gateway"
+        "/learn/human-in-the-loop-ai-agents",
+        "/learn/browser-use-agents",
+        "/learn/managed-agents"
       ],
       "availableLocales": [
         "en"
@@ -2839,26 +2852,31 @@
     },
     {
       "slug": "/openclaw-alternative",
-      "title": "OpenClaw Alternative — OpenLegion",
-      "description": "Looking for an OpenClaw alternative? OpenLegion offers sandboxed task runs, vault-held credentials, per-agent budget controls, and goal-and-task coordination (goals → tasks → agents).",
-      "primaryKeyword": "openclaw alternative",
+      "title": "OpenClaw Alternatives (2026): Self-Hosted and Hosted",
+      "description": "OpenClaw alternatives in three groups: open-source agents you run (Hermes Agent, nanobot, NanoClaw, ZeroClaw, PicoClaw), managed hosts, and hosted agents.",
+      "primaryKeyword": "openclaw alternatives",
       "secondaryKeywords": [
-        "openclaw replacement",
-        "openclaw security issues",
-        "openclaw vs openlegion",
-        "best openclaw alternative 2026",
-        "secure openclaw alternative"
+        "openclaw alternative",
+        "open source openclaw alternatives",
+        "self hosted openclaw alternative",
+        "hosted openclaw",
+        "openclaw vs hermes agent",
+        "openclaw vs nanobot",
+        "openclaw vs nanoclaw",
+        "managed openclaw hosting"
       ],
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-03",
+      "lastUpdated": "2026-12",
       "pageType": "alternative",
       "related": [
         "/comparison/openclaw",
-        "/comparison/langgraph-vs-openlegion",
-        "/learn/ai-agent-frameworks",
-        "/learn/ai-agent-security"
+        "/comparison/nanobot",
+        "/comparison/nanoclaw",
+        "/comparison/zeroclaw",
+        "/comparison/picoclaw",
+        "/comparison/manus-ai"
       ],
       "availableLocales": [
         "en",

@@ -66,6 +66,24 @@ export const PAGE_MENTIONS: Record<string, EntityMention[]> = {
   "/comparison/openclaw": [
     { "@type": "SoftwareApplication", name: "OpenClaw" },
   ],
+  "/comparison/n8n": [
+    { "@type": "SoftwareApplication", name: "n8n",          sameAs: "https://github.com/n8n-io/n8n" },
+    { "@type": "SoftwareApplication", name: "Activepieces", sameAs: "https://github.com/activepieces/activepieces" },
+    { "@type": "SoftwareApplication", name: "Windmill",     sameAs: "https://github.com/windmill-labs/windmill" },
+    { "@type": "SoftwareApplication", name: "Node-RED",     sameAs: "https://github.com/node-red/node-red" },
+    { "@type": "SoftwareApplication", name: "Make",         sameAs: "https://www.make.com" },
+    { "@type": "SoftwareApplication", name: "Zapier",       sameAs: "https://zapier.com" },
+    { "@type": "SoftwareApplication", name: "Dify",         sameAs: "https://github.com/langgenius/dify" },
+  ],
+  "/comparison/zapier": [
+    { "@type": "SoftwareApplication", name: "Zapier",                    sameAs: "https://zapier.com" },
+    { "@type": "SoftwareApplication", name: "Make",                      sameAs: "https://www.make.com" },
+    { "@type": "SoftwareApplication", name: "n8n",                       sameAs: "https://github.com/n8n-io/n8n" },
+    { "@type": "SoftwareApplication", name: "Activepieces",              sameAs: "https://github.com/activepieces/activepieces" },
+    { "@type": "SoftwareApplication", name: "Microsoft Power Automate",  sameAs: "https://www.microsoft.com/en-us/power-platform/products/power-automate" },
+    { "@type": "SoftwareApplication", name: "Pipedream",                 sameAs: "https://pipedream.com" },
+    { "@type": "SoftwareApplication", name: "Lindy",                     sameAs: "https://www.lindy.ai" },
+  ],
   "/comparison/zeroclaw": [
     { "@type": "SoftwareApplication", name: "ZeroClaw" },
     { "@type": "SoftwareApplication", name: "OpenClaw" },
@@ -130,7 +148,12 @@ export const PAGE_MENTIONS: Record<string, EntityMention[]> = {
     { "@type": "Thing",        name: "Mixture of experts", sameAs: "https://en.wikipedia.org/wiki/Mixture_of_experts" },
   ],
   "/openclaw-alternative": [
-    { "@type": "SoftwareApplication", name: "OpenClaw" },
+    { "@type": "SoftwareApplication", name: "OpenClaw",     sameAs: "https://github.com/openclaw/openclaw" },
+    { "@type": "SoftwareApplication", name: "Hermes Agent", sameAs: "https://github.com/NousResearch/hermes-agent" },
+    { "@type": "SoftwareApplication", name: "nanobot",      sameAs: "https://github.com/HKUDS/nanobot" },
+    { "@type": "SoftwareApplication", name: "NanoClaw",     sameAs: "https://github.com/nanocoai/nanoclaw" },
+    { "@type": "SoftwareApplication", name: "ZeroClaw",     sameAs: "https://github.com/zeroclaw-labs/zeroclaw" },
+    { "@type": "SoftwareApplication", name: "PicoClaw",     sameAs: "https://github.com/sipeed/picoclaw" },
   ],
   "/ai-social-media-management": [
     { "@type": "SoftwareApplication", name: "X (Twitter)", sameAs: "https://www.wikidata.org/wiki/Q918" },

@@ -1,88 +1,123 @@
 ---
-title: OpenClaw 替代方案 — OpenLegion
+title: "OpenClaw 替代方案（2026）：自架與託管"
 description: >-
-  在尋找 OpenClaw 的替代方案?OpenLegion 提供沙箱任務執行、金庫保管的憑證、
-  每代理預算控制與目標與任務協調(目標 → 任務 → 代理)。
+  OpenClaw 替代方案分為三類：自己執行的開源代理（Hermes Agent、nanobot、NanoClaw、ZeroClaw、PicoClaw）、託管業者和託管型代理。
 slug: /openclaw-alternative
 primary_keyword: openclaw 替代方案
 secondary_keywords:
-  - openclaw replacement
-  - openclaw security issues
-  - openclaw vs openlegion
-  - best openclaw alternative 2026
-  - secure openclaw alternative
+  - openclaw 替代品
+  - 開源 openclaw 替代方案
+  - 自架 openclaw 替代方案
+  - 託管版 openclaw
+  - openclaw vs hermes agent
+  - openclaw vs nanobot
+  - openclaw vs nanoclaw
+  - openclaw 代管服務
 date_published: 2026-03
-last_updated: 2026-03
+last_updated: 2026-12
 schema_types:
   - FAQPage
 related:
   - /comparison/openclaw
-  - /comparison/langgraph-vs-openlegion
-  - /learn/ai-agent-frameworks
-  - /learn/ai-agent-security
+  - /comparison/nanobot
+  - /comparison/nanoclaw
+  - /comparison/zeroclaw
+  - /comparison/picoclaw
+  - /comparison/manus-ai
 ---
 
-# OpenClaw 替代方案:用 OpenLegion 安全執行 AI 代理
+# OpenClaw 替代方案：開源代理、託管業者與託管型代理
 
-若你正在尋找 **OpenClaw 替代方案**,很可能已碰上下列幾種摩擦點之一:Docker socket 需求對你的安全姿態給予太多主機存取權、你需要超越程序內機密遮罩的憑證隔離、你想要每代理成本控制避免支出失控,或你需要多代理艦隊編排而非單一程式設計代理。
-
-OpenLegion 是一個代管的 [AI 代理框架](/learn/ai-agent-platform),為需要生產級安全與治理的團隊打造。以 獲邀的 Google 帳戶 登入 — 沒有任何東西需要安裝。模型以預設組合挑選:Smartest / Smart / Normal。
+OpenClaw 替代方案分為三類：你自己執行的開源代理，例如 Hermes Agent 和 nanobot；替你託管原版 OpenClaw 的公司；以及只要登入就能使用的託管型代理。本頁列出八個選項，每一個都在 2026 年 12 月 4 日查核過，並用一句老實話說明它適合誰。若要看與 OpenLegion App 的逐列比較，請參閱我們的[比較頁面](/comparison/openclaw)。
 
 <!-- SCHEMA: DefinitionBlock -->
 
-> **為何尋找 OpenClaw 替代方案?**
-> 團隊在需要更嚴格的安全預設值(每項任務一次沙箱執行,你的主機上什麼都不放)、代理永不見原始 API 金鑰的憑證管理、每代理預算強制執行,或可稽核多代理運作的結構化目標與任務協調模型時,會尋找 OpenClaw 的替代方案。
+> **什麼算是 OpenClaw 替代方案？**
+> OpenClaw 是一款免費、採 MIT 授權的個人 AI 助理，你在自己的電腦或伺服器上執行它，再透過 WhatsApp、Telegram 等聊天 App 與它對話。它在 GitHub 上約有 396,000 顆星。凡是能做同樣工作的都算替代方案：一個記得你、會使用工具、按排程執行並代你行動的代理。有些是規模較小的開源專案，有些是託管服務，還有一些是登入就能用的產品。
 
-## 重點摘要
+## 為什麼有人另尋他法
 
-- **沙箱任務執行** — 每項任務按需在自己的沙箱中執行,工作以 目標 → 任務 → 代理 的方式組織。預設沒有網路存取,結束後也不會留下任何東西繼續跑。
-- **金庫保管的憑證** — 憑證存放於金庫,模型只持有代號。代理永不見原始金鑰;憑證在模型之外注入。
-- **每代理預算控制** — 每個代理都有自己的點數預算(工作以點數計量),具硬性截止。沒有意外帳單。
-- **目標與任務協調** — 目標 → 任務 → 代理,由助理建立所需的隊友並委派給它們。每個動作都是意圖,在發生前由單一政策引擎檢查。
-- **App 網頁聊天** — 受邀使用者可以將工作交給助理，並在對話中審閱檔案。
-- **沒有東西要跑** — 一個代管網頁應用。無 Redis、無 Kubernetes、也沒有屬於你的伺服器。
+**要信任的軟體太龐大。** OpenClaw 會執行 shell 指令，也握有你的各種帳號。NanoClaw 作者另起一個較小專案的理由，是 OpenClaw「有將近 50 萬行程式碼、53 個設定檔和 70 多個相依套件」（[NanoClaw README](https://github.com/nanocoai/nanoclaw)）。
 
-## 快速比較
+**它的安全紀錄。** 一個一鍵遠端程式碼執行漏洞已在 2026.1.29 版修正（[安全公告 GHSA-g8p2-7wf7-98mq](https://github.com/openclaw/openclaw/security/advisories/GHSA-g8p2-7wf7-98mq)，2026 年 1 月 31 日），研究人員也回報過暴露在網路上的執行個體和惡意技能。我們的 [OpenClaw 比較頁面](/comparison/openclaw)整理了這些紀錄及其來源。
 
-| 能力 | OpenClaw | OpenLegion |
-|---|---|---|
-| **代理隔離** | 程序層級 | 每項任務一次沙箱執行、預設無網路、你的主機上什麼都不放 |
-| **憑證處理** | Secret Registry — 機密可被代理程序存取 | 憑證金庫 — 代理永不見原始金鑰 |
-| **成本控制** | 無 | 每代理點數預算,具硬性截止 |
-| **協調** | 事件源、基於 SDK | 目標 → 任務 → 代理,由助理建立隊友並委派 |
-| **多代理** | 以單代理為主,SDK 支援多代理 | 原生團隊:目標 → 任務 → 代理,具事件喚醒與結構化委派 |
-| **部署通路** | 網頁 GUI、CLI | 網頁聊天、Telegram、webhook、Slack、接收電子郵件 |
-| **相依性** | Python、Docker(+ 生態圈) | 無 — 一個代管網頁應用,沒有任何東西需要安裝 |
-| **LLM 支援** | LiteLLM 相容 | Smartest / Smart / Normal 預設 |
-| **社群** | 200K+ GitHub 星 | 新專案、小團隊 |
-| **最適合** | AI 驅動的軟體開發 | 安全的多代理團隊運作 |
+**硬體。** 有些人想要一個能裝進小型開發板或舊筆電的代理。
 
-如需深入了解架構差異,請參閱我們完整的 [OpenLegion vs OpenClaw 比較](/comparison/openclaw)。
+**根本不想執行伺服器。** 對任何自架代理來說，更新、維持運作、備份，以及不讓它暴露在公開網路上，都是你自己的工作。
 
-## 為何團隊會轉換
+## 八個選項一覽
 
-**安全團隊** 警示 Docker socket 需求。將 `/var/run/docker.sock` 掛入代理容器等同於對主機的 root 級存取權。OpenLegion 在代管平台內執行,永遠不會碰到你的機器 — 沒有 socket 要掛載,也沒有屬於你的主機可被觸及。
+GitHub 星數與授權於 2026 年 12 月 4 日讀取。
 
-**處理生產憑證的團隊** 需要的不只是機密遮罩。OpenClaw 的 Secret Registry 會在輸出中遮罩機密,但機密仍存在於代理的程序記憶體中。OpenLegion 的憑證金庫讓機密完全留在模型之外 — 代理以代號發出請求、平台注入憑證、代理收到結果,而每次使用都會留下收據。即便代理完全被入侵,也無法萃取憑證。
+| 選項 | 類別 | 授權 | 執行環境 | 費用 |
+|---|---|---|---|---|
+| **Hermes Agent** | 開源，自架（或使用 Nous 的雲端） | MIT | 你的電腦、VPS 或無伺服器平台；Nous Portal 上的 Hermes Cloud | 免費；Nous Portal Plus 每月 US$20，含一個雲端代理 |
+| **nanobot** | 開源，自架 | MIT | 你的筆電或小型 VPS | 免費，另付模型費用 |
+| **NanoClaw** | 開源，自架 | MIT | 你的機器，每個代理一個容器 | 免費，另付模型費用 |
+| **ZeroClaw** | 開源，自架 | Apache 2.0 | 單一 Rust 執行檔，任何作業系統 | 免費，另付模型費用 |
+| **PicoClaw** | 開源，自架 | MIT | 小型開發板與舊硬體 | 免費，另付模型費用 |
+| **託管版 OpenClaw** | 由託管業者執行的 OpenClaw | MIT（OpenClaw） | 託管業者的伺服器 | Hostinger 以 24 個月方案計每月 US$4.99 起；Agent 37 按分鐘計費 |
+| **Manus** | 託管型代理 | 專有 | Manus 的伺服器 | 免費方案含有限點數；另有付費的 Pro 和 Team 方案 |
+| **OpenLegion App** | 託管型 AI 團隊 | 專有 | OpenLegion 的伺服器 | Plus 每月 US$20，Pro US$50；採邀請制 |
 
-**因代理迴圈而燒掉預算的團隊** 需要硬性上限。沒有內建成本控制時,遞迴迴圈或設定錯誤的代理可能在人類介入前消耗數百美元。OpenLegion 的每代理預算控制在 [編排層](/learn/ai-agent-orchestration) 強制執行上限並自動截止。
+## 自架：Hermes Agent、nanobot、NanoClaw、ZeroClaw 和 PicoClaw
 
-受邀使用者可以將工作交給助理，並在對話中審閱檔案。
+### Hermes Agent：OpenClaw 之外規模最大的同類專案
 
-## 開始使用
+出自 Nous Research，採 MIT 授權，約 268,000 顆星。它會從自己過去的工作中寫出可重複使用的技能（「技能會在使用中自我改進」），可在 Linux、macOS、Windows 或一台 US$5 的 VPS 上執行，透過 Telegram、Discord、Slack、WhatsApp、Signal 或電子郵件溝通，並可搭配「任何你想用的模型」（[GitHub](https://github.com/NousResearch/hermes-agent)）。如果你不想要伺服器，Nous Portal 每月 US$20 的 Plus 方案包含每日、每週和每月限額內的 Hermes 用量，以及「一個最多 4 GB 記憶體和 25 GB 磁碟的雲端代理」（[portal.nousresearch.com](https://portal.nousresearch.com/)）。如果你想要 OpenClaw 那樣廣的觸及範圍，又想要一個會學習的代理，就選它。
 
-```text
-1. 開啟應用程式並以 獲邀的 Google 帳戶 登入。
-2. 告訴助理您需要什麼。
-3. 在對話中審閱助理交付的檔案。
-```
+### nanobot：附網頁介面的小型 Python 代理
 
-受邀使用者可以將工作交給助理，並在對話中審閱檔案。
+出自 HKUDS，採 MIT 授權，約 50,500 顆星。它是一個「以 Python 撰寫的輕量、開源、自架個人 AI 代理」，附有瀏覽器工作台和終端機介面，支援 15 個以上的聊天 App、MCP、排程任務，以及雲端模型或透過 Ollama、vLLM、LM Studio 執行的本機模型（[GitHub](https://github.com/HKUDS/nanobot)）。如果你想要一個能從頭讀到尾的專案，就選它。請參閱 [nanobot vs OpenLegion](/comparison/nanobot)。
+
+### NanoClaw：每個代理都在自己的容器裡
+
+採 MIT 授權，約 31,200 顆星。只有一個主機程序，每個代理都在自己的 Linux 容器中執行，「具備檔案系統隔離，而不只是擋在權限檢查後面」。它在你挑選的程式設計代理框架上執行（預設為 Claude Code，也可選 Codex、Cursor 或 OpenCode），並透過 Slack、WhatsApp、Telegram 和 Discord 溝通（[GitHub](https://github.com/nanocoai/nanoclaw)）。如果你最重視在自己機器上的隔離，就選它。請參閱 [NanoClaw vs OpenLegion](/comparison/nanoclaw)。
+
+### ZeroClaw：單一 Rust 執行檔
+
+採 Apache 2.0 授權，約 33,700 顆星。「一個由你設定並執行的單一 Rust 執行檔」，支援約 20 家模型供應商（包括 Ollama）、30 多個管道，以及用於 shell、瀏覽器和 HTTP 的工具（[GitHub](https://github.com/zeroclaw-labs/zeroclaw)）。如果你想在任何作業系統上做小巧、快速的安裝，就選它。請參閱 [ZeroClaw vs OpenLegion](/comparison/zeroclaw)。
+
+### PicoClaw：為 US$10 硬體而生
+
+出自 Sipeed，採 MIT 授權，約 30,200 顆星。它以 Go 撰寫，目標是記憶體極少的「US$10 硬體」。它的 README 警告它「正處於早期快速開發階段」，並表示在 v1.0 之前不要部署到正式環境（[GitHub](https://github.com/sipeed/picoclaw)）。適合拿來玩業餘開發板，暫時還不適合接上你的工作帳號。請參閱 [PicoClaw vs OpenLegion](/comparison/picoclaw)。
+
+NEAR AI 的 IronClaw（Apache 2.0，約 12,700 顆星）是另一個自架選項，以隱私和安全為核心打造（[GitHub](https://github.com/nearai/ironclaw)）。
+
+## 代管服務：Hostinger 和 Agent 37
+
+OpenClaw 沒有官方託管版，而是由第三方販售：
+
+- **Hostinger** 提供一鍵式代管 OpenClaw 方案，以 24 個月方案計每月 US$4.99 起，須預先付清（US$119.76），續約為每月 US$9.99（[hostinger.com/openclaw](https://www.hostinger.com/openclaw)）。
+- **Agent 37** 在按分鐘計費的沙盒中執行 OpenClaw、Hermes 和其他代理。新帳號可獲得 US$5 的點數，一個 2 vCPU、4 GB 的沙盒執行一整個月的費用是 US$4.76（[agent37.com](https://www.agent37.com/)）。
+
+你仍然要自己挑選模型，通常也要自己付模型費用，而且仍要設定 OpenClaw 的核准和沙盒。託管業者會替你修補哪些東西，因業者而異。這是不必擁有伺服器、又能繼續使用 OpenClaw 本身最便宜的方式。
+
+## 託管型代理：Manus 和 OpenLegion App
+
+### Manus：在瀏覽器中使用的通用代理
+
+Manus 在自己的伺服器上執行任務。它有含「有限每月點數」的免費方案，以及付費的 Pro 和 Team 方案（[Manus 方案](https://manus.im/docs/introduction/plans)）。如果你想要一個有免費方案可以先試用的通用託管代理，就選它。請參閱 [Manus vs OpenLegion](/comparison/manus-ai)。
+
+### OpenLegion App：行動前先詢問的託管型 AI 團隊
+
+你在 app.openlegion.ai 登入，把任務交給助理，以及你另外加入的專業代理。它們會在網路上做研究、閱讀附件、交付檔案、在 83 個可連接的應用程式或你自己的 MCP 伺服器中工作、在你允許的網站上使用託管瀏覽器，並在 App 關閉時依排程執行。預設情況下，代理在以你的名義傳送內容、付款、刪除或取代某樣東西、在已連接的應用程式中進行大多數變更，或使用新網站之前，都會先詢問你（[連接與核准](https://docs.openlegion.ai/app/connections-and-approvals)）。沒有 shell。Plus 每月 US$20，含 10,000 點；Pro 每月 US$50，含 30,000 點，並可使用你自己的 Anthropic 或 OpenAI 金鑰；你也可以設定每日上限（[方案與限制](https://docs.openlegion.ai/app/plans-and-limits)）。沒有免費方案、沒有自架版本，也沒有 WhatsApp 這類聊天 App 管道，而且採邀請制。
+
+## 如何選擇
+
+- **你想要免費、開放，而且跑在自己的硬體上：** 重視功能選 Hermes Agent；想要看得懂的程式碼選 nanobot 或 NanoClaw；小型機器選 ZeroClaw 或 PicoClaw。
+- **你想用 OpenClaw 本身，但不想執行伺服器：** 選擇 Hostinger 或 Agent 37 這類代管業者。
+- **你想在聊天 App 裡使用代理：** 維持自架；大多數託管型代理（包括 OpenLegion App）不會在 WhatsApp 或 Telegram 中回覆。
+- **你想要完全不必設定、核准預設開啟：** 選擇託管型代理。OpenLegion App 正是為此打造，但要付出相應的費用。
+
+## 我們的看法
+
+大多數搜尋 OpenClaw 替代方案的人想要的是兩者之一：同樣的概念，但要信任的程式碼更少；或是同樣的概念，但不必執行伺服器。上面的開源專案很好地回應了第一種需求，而且 Hermes Agent 和 nanobot 背後都有真正的社群。代管業者以低廉的價格回應了第二種需求，但你執行的仍是 OpenClaw 的預設設定。OpenLegion App 則以不同方式回應第二種需求：它是一項託管服務，高風險動作會先詢問，花費到你設定的上限就會停止。它比 US$5 的託管業者貴，採邀請制，能觸及你的管道也比較少，所以只有在「不必當管理員」正是你的目的時，它才是正確的選擇。
 
 ## CTA
 
-**準備好換到安全的 OpenClaw 替代方案?**
-[瞭解 App 的使用流程](/app) | [V1 引擎文件（已封存）](https://docs.openlegion.ai)
+**想要一支沒有任何東西需要託管的 AI 團隊嗎？**
+[查看 App 導覽](/app) | [申請邀請](https://app.openlegion.ai/sign-in) | [OpenLegion vs OpenClaw](/comparison/openclaw)
 
 ---
 
@@ -90,41 +125,35 @@ OpenLegion 是一個代管的 [AI 代理框架](/learn/ai-agent-platform),為需
 
 ## 常見問題
 
-### 最佳的 OpenClaw 替代方案是什麼?
+### 最好的 OpenClaw 替代方案是什麼？
 
-對主要關注安全與治理的團隊而言,OpenLegion 是最直接的 OpenClaw 替代方案。它提供 OpenClaw 所缺乏的能力:每項任務一次沙箱執行且你的主機上什麼都不放、金庫保管的憑證、每代理點數預算,以及目標與任務協調模型(目標 → 任務 → 代理)。對於重視狀態工作流程彈性的團隊,LangGraph 是另一個強而有力的替代方案。請參閱我們完整的 [AI 代理框架比較](/learn/ai-agent-frameworks)。
+這取決於你離開的原因。Hermes Agent 是最接近的開源選擇，社群規模僅次於 OpenClaw。nanobot 和 NanoClaw 的程式碼庫較小，NanoClaw 還會把每個代理放進各自的容器。ZeroClaw 和 PicoClaw 適合小型機器。代管業者讓你不必有伺服器也能繼續用 OpenClaw。Manus 或 OpenLegion App 這類託管型代理則完全省去設定。
 
-### 為何選擇代管的 OpenClaw 替代方案?
+### 有免費的 OpenClaw 替代方案嗎？
 
-代管的 OpenClaw 替代方案會處理自我託管 OpenClaw 部署需自行打造的營運安全層:執行隔離、憑證金庫、成本追蹤與多通路部署。OpenLegion 將這些作為內建平台功能提供。這降低了從原型走向生產所需的 DevOps 投資,同時提升代理團隊的安全姿態。
+有。Hermes Agent、nanobot、NanoClaw、ZeroClaw 和 PicoClaw 都是免費開源，採 MIT 或 Apache 2.0 授權。你要付的是電腦和 AI 模型的費用，除非你執行本機模型。Nous Portal 也有一個僅限免費模型的免費方案。
 
-### OpenClaw vs OpenLegion:該用哪個?
+### OpenClaw 和 Hermes Agent 有什麼不同？
 
-若你需要專業的 AI 程式設計代理、想要最大的開源社群,或重視最高的自我託管彈性,請選 OpenClaw。若你需要憑證隔離(代理永不見金鑰)、每代理預算控制、結構化的目標與任務協調模型(目標 → 任務 → 代理),或要跨面向客戶通路部署代理團隊,請選 OpenLegion。詳細比較請見 [OpenLegion vs OpenClaw](/comparison/openclaw)。
+兩者都是由你自己執行、透過聊天 App 使用的開源個人代理。Nous Research 的 Hermes Agent 會從自己的工作中建立並改進可重複使用的技能，Nous 也在每月 US$20 的 Plus 方案中提供託管的雲端代理。OpenClaw 的社群較大（2026 年 12 月 4 日約 396,000 顆星，Hermes Agent 為 268,000 顆），技能和託管業者的生態系也較大。
 
-### OpenLegion 需要我的 LLM API 金鑰嗎?
+### 能找人替我託管 OpenClaw 嗎？
 
-不需要。模型隨平台提供,並以預設組合挑選 — Smartest / Smart / Normal — 可按代理或按工作區設定,因此沒有供應商金鑰要帶。工作以點數計量,且每項任務的精確成本都看得見。你所連接的憑證存放於金庫中,並在模型之外注入,模型只持有代號。代理永不見原始金鑰。
+OpenClaw 專案本身不提供。Hostinger 販售代管 OpenClaw，以 24 個月方案計每月 US$4.99 起，續約為 US$9.99；Agent 37 按分鐘為沙盒計費，一個執行一整個月的沙盒每月約 US$4.76（2026 年 12 月 4 日查核）。模型通常要另外付費，OpenClaw 的設定也仍要由你自己設對。
 
-### 我可以自我託管而不使用代管版 OpenLegion 嗎?
+### OpenLegion App 算是 OpenClaw 替代方案嗎？
 
-已封存的 V1 引擎原始碼採用 PolyForm Perimeter License 1.0.1 授權。目前的 App 和 Platform 均由 OpenLegion 託管。OpenLegion App 採邀請制。
+對想要個人 AI 代理、但不想自己託管或做安全防護的人來說，算是。它是一個託管型網頁 App，核准預設開啟，支援 83 個應用程式、在你允許的網站上使用瀏覽器，以及排程。它不是開源的，沒有 shell 或聊天 App 管道，每月 US$20 或 US$50，而且採邀請制。我們的 [OpenClaw 比較頁面](/comparison/openclaw)逐列說明了其中的取捨。
 
-### 從 OpenClaw 遷移到 OpenLegion 有多困難?
+### 哪個 OpenClaw 替代方案最安全？
 
-沒有任何東西需要安裝,因此遷移是設定而非部署。LLM 路由不會轉移:OpenLegion 以預設組合挑選模型 — Smartest / Smart / Normal。工具整合需調整以符合 OpenLegion 的權限矩陣,而你會在應用程式中把代理團隊描述給助理。憑證遷移為一次性金庫設定。主要取捨:你獲得沙箱執行、金庫保管的憑證與預算控制;失去 OpenClaw 的專業程式設計能力與龐大社群生態。
+沒有任何一個在所有設定下都預設安全，答案取決於你信任什麼。NanoClaw 在你的機器上把每個代理隔離在容器中，IronClaw 則以隱私和安全為核心打造。OpenLegion App 這類託管型代理省去了你原本得修補並對外開放的伺服器，但它仍會讀取網頁和檔案，所以只連接任務需要的帳號就好。
 
----
+## Related Pages
 
-## 應包含的內部連結
-
-| 錨點文字 | 目的地 |
-|---|---|
-| AI 代理平台 | /learn/ai-agent-platform |
-| AI 代理編排 | /learn/ai-agent-orchestration |
-| AI 代理框架比較 | /learn/ai-agent-frameworks |
-| AI 代理安全 | /learn/ai-agent-security |
-| OpenClaw 替代方案 | /openclaw-alternative |
-| OpenLegion vs OpenClaw | /comparison/openclaw |
-| 文件 | /docs |
-| GitHub | https://github.com/openlegion-ai/openlegion |
+- [OpenLegion vs OpenClaw：免自架主機的 OpenClaw 替代方案](/comparison/openclaw)
+- [nanobot vs OpenLegion](/comparison/nanobot)
+- [NanoClaw vs OpenLegion](/comparison/nanoclaw)
+- [ZeroClaw vs OpenLegion](/comparison/zeroclaw)
+- [PicoClaw vs OpenLegion](/comparison/picoclaw)
+- [Manus vs OpenLegion](/comparison/manus-ai)
