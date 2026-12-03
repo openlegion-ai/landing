@@ -31,7 +31,6 @@ const productSnapshots = new Set([
   "/learn/agentic-workflows",
   "/learn/ai-agent-architecture",
   "/learn/ai-agent-cost",
-  "/learn/ai-agent-deployment",
   "/learn/ai-agent-mcp-security",
   "/learn/ai-agent-multi-tenancy",
   "/learn/ai-agent-observability",
@@ -57,8 +56,6 @@ const productSnapshots = new Set([
   "/learn/ai-agent-reliability",
   "/learn/ai-agent-state-management",
   "/learn/ai-agent-testing",
-  "/learn/ai-agent-versioning",
-  "/learn/llm-fine-tuning",
   "/learn/llm-prompt-caching",
 ]);
 

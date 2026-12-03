@@ -58,7 +58,7 @@ Some articles describe OpenLegion V1, an archived Python runtime with one Docker
 - AI Agent Context Window — Management, Limits, and Security (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-context-window
 - AI Agent Cost: Budget Caps, Token Attribution, and Runaway Loop Control (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-cost
 - AI Agent Debugging: Agent Tracing, Replay and Fixes: https://www.openlegion.ai/en/learn/ai-agent-debugging
-- AI Agent Deployment: Container TTLs, Budget Caps, and Circuit Breakers (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-deployment
+- How to Deploy AI Agents to Production: A 9-Step Guide: https://www.openlegion.ai/en/learn/ai-agent-deployment
 - AI Agent Error Handling: Retries, Circuit Breakers, and Fallback Chains (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-error-handling
 - AI Agent Evaluation: Benchmarks, Metrics, and Testing: https://www.openlegion.ai/en/learn/ai-agent-evaluation
 - Best AI Agent Frameworks (2026 Comparison): https://www.openlegion.ai/en/learn/ai-agent-frameworks
@@ -79,7 +79,7 @@ Some articles describe OpenLegion V1, an archived Python runtime with one Docker
 - AI Agent State Management — Checkpointing, Shared State, and Crash Recovery (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-state-management
 - AI Agent Testing: Unit, Integration, and CI Validator Patterns (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-testing
 - AI Agent Tool Use: Function Calling, MCP and Safe Execution: https://www.openlegion.ai/en/learn/ai-agent-tool-use
-- AI Agent Versioning: Model Pinning, Prompt SemVer, and Behavior Drift (historical product examples): https://www.openlegion.ai/en/learn/ai-agent-versioning
+- Prompt Versioning for AI Agents: Pin, Promote, Roll Back: https://www.openlegion.ai/en/learn/ai-agent-versioning
 - AI Coding Agents - Deploy Secure Dev Agent Teams (historical product examples): https://www.openlegion.ai/en/learn/ai-coding-agents
 - Autonomous AI Agents: Autonomy Spectrum, Safety Gates, Production Risks (historical product examples): https://www.openlegion.ai/en/learn/autonomous-ai-agents
 - Browser Use Agents — How AI Agents Control the Web (historical product examples): https://www.openlegion.ai/en/learn/browser-use-agents
@@ -89,7 +89,7 @@ Some articles describe OpenLegion V1, an archived Python runtime with one Docker
 - Grok 4: xAI's Frontier Model with Native Tool Use (historical product examples): https://www.openlegion.ai/en/learn/grok-4
 - Human in the Loop AI Agents: Approval Gates, Interrupts, and Escalation (historical product examples): https://www.openlegion.ai/en/learn/human-in-the-loop-ai-agents
 - LLM Cost Optimization — Six Levers for Production Agent Fleets (historical product examples): https://www.openlegion.ai/en/learn/llm-cost-optimization
-- LLM Fine Tuning: LoRA, QLoRA, Security Risks, and When to Fine-Tune (historical product examples): https://www.openlegion.ai/en/learn/llm-fine-tuning
+- Fine-Tuning vs RAG for AI Agents: What to Use in 2026: https://www.openlegion.ai/en/learn/llm-fine-tuning
 - LLM Gateway: Routing, Auth, and Cost Control for AI Agents (historical product examples): https://www.openlegion.ai/en/learn/llm-gateway
 - LLM Observability: Token Traces, TTFT SLOs, and Prompt Logging Security (historical product examples): https://www.openlegion.ai/en/learn/llm-observability
 - Prompt Caching — Anthropic, OpenAI, and Gemini Cache Architecture Guide (historical product examples): https://www.openlegion.ai/en/learn/llm-prompt-caching
