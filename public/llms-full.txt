@@ -6913,7 +6913,7 @@ If nobody is waiting for the answer, a batch API is often the better trade: Open
 
 On OpenLegion Platform, the documented unit of work is a run, and runs on one agent take turns: a message sent while the agent is busy is saved and answered when the current run ends ([how it works](https://platform.openlegion.ai/docs/how-it-works)). Parallel work therefore happens across agents, not inside one agent's queue.
 
-- **`team.delegate`** starts a temporary helper agent for one self-contained objective, with narrowed tools and budget, and it reports back once ([platform tools](https://platform.openlegion.ai/docs/platform-tools)). In the engine's code, a helper is its own agent rather than a second run of its parent, so it does not wait for the parent's turn. Its tools are limited to a subset of the parent's, its budget is a slice of the parent's, it gets no credentials, channels or schedules, and delegation is capped at two levels below the starting agent.
+- **`team.delegate`** starts a temporary helper agent for one self-contained objective, with narrowed tools and budget, and it reports back once ([platform tools](https://platform.openlegion.ai/docs/platform-tools)).
 - **`team.hand_off` and `team.ask`** pass a task or a question to another agent on the template's team, with a deadline.
 - **Budgets bound the fan-out.** Each run reserves its whole budget before it starts. If runs in flight hold the credits a new one needs, it waits (`workspace_busy`), and each workspace has daily and period caps ([usage and launch](https://docs.openlegion.ai/platform/usage-and-launch)).
 

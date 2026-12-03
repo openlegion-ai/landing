@@ -1767,9 +1767,7 @@
       "primaryKeyword": "ai agent observability",
       "secondaryKeywords": [
         "ai agent monitoring",
-        "ai agent tracing",
         "llm observability",
-        "ai agent debugging",
         "agent telemetry",
         "llm tracing",
         "ai agent logs",
