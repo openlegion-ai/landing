@@ -18,7 +18,7 @@ secondary_keywords:
   - best ai social media management tool
   - ai social media management for agencies
 date_published: 2026-05
-last_updated: 2026-05
+last_updated: 2026-12
 schema_types:
   - FAQPage
 related:
@@ -31,158 +31,62 @@ related:
 
 # AI सोशल मीडिया मैनेजमेंट सॉफ्टवेयर स्वायत्त एजेंट्स के साथ
 
-**AI सोशल मीडिया मैनेजमेंट सॉफ्टवेयर** schedule-a-tweet टूल्स से आगे बढ़ चुका है। असली autonomy का अर्थ है ऐसे एजेंट्स जो खातों में लॉगिन करें, incoming replies पढ़ें, आपकी brand voice में posts draft करें, और cadence पर भेजें — पॉलिसी कहने पर ही humans को escalate करें। OpenLegion एक AI सोशल मीडिया मैनेजमेंट प्लेटफ़ॉर्म है: durable एजेंट्स जो X, LinkedIn, Instagram, और TikTok के लिए plan और draft करते हैं, और किसी third party तक कुछ भी पहुँचने से पहले आपकी approval के लिए रुक जाते हैं। आमंत्रित Google खाते से sign in करें — install करने को कुछ नहीं है।
+अगर आप किसी छोटे बिज़नेस का सोशल मीडिया संभालते हैं, तो मुश्किल हिस्सा लिखना नहीं है। मुश्किल है हर हफ़्ते ऐसी आवाज़ में लिखना जो उस बिज़नेस जैसी लगे, कैलेंडर को भरा रखना, और यह पक्का करना कि ऐसा कुछ भी बाहर न जाए जो आपने देखा न हो। OpenLegion App, जो निमंत्रण से मिलता है, आपको एक एजेंट देता है जो तय शेड्यूल पर योजना बनाता है और ड्राफ़्ट लिखता है। आप ड्राफ़्ट चैट में रिव्यू करते हैं, और जब तक आप मंज़ूरी न दें, कुछ भी पोस्ट नहीं होता।
 
 <!-- SCHEMA: DefinitionBlock -->
 
 > **AI सोशल मीडिया मैनेजमेंट क्या है?**
-> AI सोशल मीडिया मैनेजमेंट स्वायत्त AI एजेंट्स का उपयोग है सोशल प्लेटफ़ॉर्म्स पर audiences के साथ plan, draft, post, schedule और engage करने के लिए — एक human सोशल मीडिया मैनेजर के manual cycle को ऐसे सॉफ्टवेयर से बदलना या augment करना जो खातों को संचालित करता है, mentions monitor करता है, और परिभाषित brand guardrails के तहत real time में प्रतिक्रिया देता है।
+> AI सोशल मीडिया मैनेजमेंट का मतलब है AI एजेंट्स से तय शेड्यूल पर सोशल पोस्ट की योजना, रिसर्च और ड्राफ़्ट करवाना, जबकि क्या पब्लिश होगा इसकी मंज़ूरी एक व्यक्ति देता है। एजेंट रोज़मर्रा का काम करता है: कैलेंडर, पहले ड्राफ़्ट, हर प्लेटफ़ॉर्म के लिए दोबारा लिखना। ब्रैंड के नाम से क्या बाहर जाएगा, इसका आख़िरी फ़ैसला व्यक्ति के पास रहता है।
 
-## TL;DR
+## एक छोटे बिज़नेस को इससे असल में क्या चाहिए
 
-- **अधिकांश AI सोशल मीडिया tools Generate बटन के साथ schedulers हैं।** OpenLegion durable एजेंट्स की एक team है जो topics research करती है, posts draft करती है, replies triage करती है, और आपके तय schedule पर DMs तैयार करती है — फिर आपकी approval के लिए रुक जाती है।
-- **एक एजेंट प्रति account।** प्रत्येक सोशल profile अपने स्वयं के एजेंट record द्वारा चलाया जाता है, अलग memory, अलग credit बजट, और अलग vault में रखे credentials के साथ। एक compromised एजेंट किसी अन्य account के लिए cookie या OAuth token leak नहीं कर सकता।
-- **हर बड़ा प्लेटफ़ॉर्म covered।** एक बार brief करें और एजेंट्स X (पूर्व में Twitter), LinkedIn, Instagram, TikTok, Threads, Bluesky, Mastodon, Facebook, YouTube, Pinterest, और Reddit के लिए, हर surface के native format में लिखते हैं।
-- **Logins कभी एजेंट को touch नहीं करते।** Session cookies, OAuth refresh tokens, और platform API keys एक vault में रहते हैं और model के बाहर inject होते हैं, जिसके पास सिर्फ़ एक handle रहता है।
-- **Hard credit budgets** reply-spiral cost blowouts को रोकते हैं। हर एजेंट का अपना बजट होता है, काम क्रेडिट में metered है, और प्लेटफ़ॉर्म एजेंट को credit पर रोक देता है।
-- **Deterministic posting cadence।** एक schedule परिभाषित करता है कि हर एजेंट कब जागता है, किस पर काम करता है, और किस account के लिए। कोई अपारदर्शी "LLM ने 3am पर post करने का निर्णय लिया" failure modes नहीं।
-- **Brand voice sessions में persist करता है।** प्रत्येक एजेंट approved phrasing, banned topics, prior post performance, और reply patterns की अपनी memory रखता है।
-- **Hosted, source-available engine के साथ।** Engine PolyForm Perimeter License 1.0.1 के तहत प्रकाशित है; प्लेटफ़ॉर्म खुद hosted है, इसलिए install करने को कुछ नहीं और operate करने को कुछ नहीं।
-- **Models preset से।** प्रति एजेंट या प्रति workspace Smartest, Smart या Normal चुनें। काम क्रेडिट में metered है और हर task की exact cost दिखती है।
+दुकान, क्लिनिक, स्टूडियो या कुछ क्लाइंट्स का सोशल मीडिया संभालने वाले ज़्यादातर लोग एक जैसी पाँच चीज़ें चाहते हैं। यहाँ बताया गया है कि आज OpenLegion App में इनमें से हर एक कैसे काम करती है।
 
-## Schedulers से परे: AI सोशल मीडिया मैनेजमेंट का असली अर्थ
+**1. ड्राफ़्ट जो आपके जैसे लगें।** आप जो भी एजेंट जोड़ते हैं, उसके अपने निर्देश होते हैं। अपनी आवाज़ के नियम वहीं लिखें: वे शब्द जो आप कभी इस्तेमाल नहीं करते, वे विषय जिनसे आप बचते हैं, और कुछ पोस्ट जो आपको पसंद हैं। बाद में आप इन्हें एजेंट के नाम के पास **… → Edit** से बदल सकते हैं। एजेंट एक मेमोरी भी रखता है। उसे क्या याद है, यह आप **Settings → Memory** में देख सकते हैं और कोई भी एंट्री **Forget** से हटा सकते हैं। आपके ब्रैंड के बारे में वह जो कुछ "जानता" है, उसमें से कुछ भी आपसे छिपा नहीं है।
 
-अधिकांश products जो AI सोशल मीडिया managers के रूप में marketed किए जाते हैं — Buffer का AI Assistant, Hootsuite का OwlyWriter, Predis, FeedHive, Postwise, ContentStudio — एक scheduler पर welded content generators हैं। वे एक human को तीन posts लिखने में मदद करते हैं, उन्हें queue में push करते हैं, और चले जाते हैं। Human को अभी भी log in करना है, DMs पढ़ने हैं, reply करने का निर्णय लेना है, sentiment monitor करना है, और तय करना है कि कौन सा thread amplify करना है।
+**2. कंटेंट कैलेंडर जो अपने-आप भरता है।** कोई काम एक बार के लिए माँगें या दोहराए जाने वाले शेड्यूल पर, जैसे "हर सोमवार सुबह 9 बजे, इस हफ़्ते के पोस्ट ड्राफ़्ट करो।" सेव किया गया शेड्यूल App बंद होने पर भी एजेंट को चालू करता है, और ड्राफ़्ट एजेंट की चैट में आ जाते हैं। कैलेंडर को Google Drive की एक फ़ाइल में रखें और Google कनेक्ट करें, तो एजेंट हर रन पर उसे पढ़ सकता है। रिसर्च के लिए वह वेब पर सर्च भी कर सकता है और सार्वजनिक पेज पढ़ सकता है।
 
-यह management नहीं है। यह autocomplete के साथ drafting है।
+**3. कुछ भी बाहर जाने से पहले मंज़ूरी।** आप जो ऐप्स कनेक्ट करते हैं, उनमें एजेंट आपके नाम से कुछ भी भेजने, पैसे खर्च करने, या कुछ मिटाने या ओवरराइट करने से पहले पूछता है। पढ़ने से पहले वह नहीं पूछता। अगर आप Buffer इस्तेमाल करते हैं, तो उसे App के **Apps** पेज से कनेक्ट कर सकते हैं, और फिर एजेंट आपकी Buffer कतार (queue) में पोस्ट डाल सकता है। ऐसी हर कॉल चैट में एक मंज़ूरी कार्ड पर आपकी हाँ का इंतज़ार करती है।
 
-असली स्वायत्त सोशल मीडिया management का मतलब है कि सॉफ्टवेयर:
+**4. खर्च की सीमा।** आपका प्लान हर महीने के क्रेडिट तय करता है, और उसके ऊपर रोज़ की एक सीमा भी लागू होती है: डिफ़ॉल्ट रूप से रोज़ 1,000 क्रेडिट, जिसे आप **Settings → Spending limit** में 250 से 5,000 के बीच बदल सकते हैं। हर काम शुरू होने से पहले अपने लिए ज़रूरी क्रेडिट रिज़र्व कर लेता है। सीमा पूरी होने पर, सीमा रीसेट होने तक काम रुक जाता है। कोई टॉप-अप नहीं होता, इसलिए व्यस्त हफ़्ता अचानक आए बिल में नहीं बदल सकता।
 
-- अपने आप account में log in करता है (stored session या API key के माध्यम से) — credential एक vault में रखा जाता है और model के बाहर inject होता है, agent memory में कभी नहीं।
-- Inbox पढ़ता है: replies, DMs, mentions, quote-tweets।
-- निर्णय लेता है कि किसे response चाहिए, किसे escalation चाहिए, और किसे ignore करना है।
-- Voice में response draft करता है, post करता है, और अगली बार के लिए याद रखता है।
-- एक posting cadence चलाता है — daily threads, weekly deep dives, evergreen reposts — आपके प्रत्येक को queue किए बिना।
-- जब कुछ गलत दिखता है तो रुक जाता है: out-of-policy reply, sentiment swing, बजट ceiling, rate-limit anomaly।
+**5. एक रिकॉर्ड जिसे आप जाँच सकें।** जवाब में एजेंट का काम चलते-चलते दिखता है, और हर मंज़ूरी कार्ड आपके अनुमति देने से पहले ठीक-ठीक दिखाता है कि क्या बाहर जाएगा। एजेंट जो फ़ाइलें देता है, वे **Files** में रहती हैं, और **Open chat** आपको उस अनुरोध पर वापस ले जाता है जिससे हर फ़ाइल बनी।
 
-OpenLegion उस loop के लिए runtime बनाया गया है। नीचे का [AI एजेंट प्लेटफ़ॉर्म](/learn/ai-agent-platform) sandboxed task runs, vault में रखे credentials, बजट enforcement, और receipts को संभालता है — ताकि आप सादी भाषा में एजेंट का job describe कर सकें और उसे चलने दें।
+## सोशल मीडिया एजेंट के साथ एक हफ़्ता
 
-## एक एजेंट प्रति सोशल Account: Isolation क्यों मायने रखता है
+ऊपर बताया गया सेटअप कदम-दर-कदम ऐसे चलता है।
 
-AI सोशल मीडिया automation के लिए एक सामान्य failure mode है "one bot, many accounts" pattern। एक single process हर brand के Twitter, LinkedIn, Instagram, और TikTok के लिए tokens रखता है। Process crash होता है, compromise हो जाता है, या hallucinate करना शुरू कर देता है — और अब हर account जोखिम में है।
+1. **एक बार ब्रीफ़ करें।** **New agent** चुनें, फिर **Make your own**। उसका नाम ब्रैंड के नाम पर रखें और उसका काम बताएँ: बिज़नेस क्या है, आप किन प्लेटफ़ॉर्म पर पोस्ट करते हैं, कितनी बार, और आवाज़ कैसी हो। अपनी पसंद के कुछ पोस्ट अटैच करें (टेक्स्ट फ़ाइलें, PDF या स्क्रीनशॉट)।
+2. **शेड्यूल सेट करें।** हर हफ़्ते का रन माँगें, फिर **… → Edit → Schedules** खोलें और टाइम ज़ोन समेत **Next** जाँचें।
+3. **सोमवार: ड्राफ़्ट आ जाते हैं।** शेड्यूल के मुताबिक़ एजेंट हफ़्ते के पोस्ट टेक्स्ट के रूप में ड्राफ़्ट करता है, हर प्लेटफ़ॉर्म के लिए एक वर्ज़न: X के लिए छोटा पोस्ट, LinkedIn के लिए लंबा पोस्ट, Instagram या TikTok के लिए कैप्शन और हुक। अगर आप हफ़्ते के ड्राफ़्ट एक साथ रखना चाहते हैं, तो एक फ़ाइल माँग लें।
+4. **आप रिव्यू करते हैं।** कोई लाइन दोबारा लिखें, किसी ड्राफ़्ट को ब्रैंड से मेल न खाने वाला बताएँ, या उसी चैट में दूसरा वर्ज़न माँगें।
+5. **आप पब्लिश करते हैं।** Buffer कनेक्ट हो, तो एजेंट आपकी कतार के लिए जो भी पोस्ट प्रस्तावित करे, उसे एक-एक करके मंज़ूर करें। Buffer न हो, तो मंज़ूर किया गया टेक्स्ट उस शेड्यूलर या नेटिव ऐप में पेस्ट करें जो आप पहले से इस्तेमाल करते हैं।
+6. **अगले सोमवार नतीजा थोड़ा और करीब होता है।** जब एक ही सुधार बार-बार करना पड़े, तो निर्देशों को और सटीक बनाएँ, और **Settings → Memory** में देखें कि एजेंट ने क्या याद रखा है।
 
-OpenLegion का [orchestration मॉडल](/learn/ai-agent-orchestration) इसे उलट देता है। प्रत्येक सोशल account अपने स्वयं के एजेंट द्वारा operated है — एक durable record जिसकी अपनी memory, अपना credit बजट, अपना credential scope, और हर task के लिए एक sandboxed run है। Policy engine हर action के आगे बैठता है, लेकिन कोई एजेंट किसी अन्य एजेंट के tokens, posts, या memory में visibility नहीं रखता।
+यही तरीका उन दोहराए जाने वाले कामों पर भी लागू होता है जिनमें आख़िर तक किसी व्यक्ति की ज़रूरत नहीं होती: आपने जो पोस्ट किया उसका मासिक सार, आपके पेस्ट किए गए कमेंट्स के लिए ड्राफ़्ट किए गए जवाब, पोस्ट करने लायक स्थानीय इवेंट्स की सूची।
 
-व्यावहारिक परिणाम:
+## OpenLegion अभी क्या नहीं करता
 
-- एक brand के account पर buggy reply policy दूसरे में bleed नहीं हो सकती।
-- एक compromised एजेंट — जैसे incoming DM में prompt injection के माध्यम से — केवल उस एक account के vault में रखे credentials को expose करता है, और उन्हें भी वह सिर्फ़ एक handle के रूप में रखता है।
-- आप एक ही handle पर प्रति persona अलग एजेंट्स चला सकते हैं (founder voice बनाम company voice), प्रत्येक की अपनी memory और tone के साथ।
-- Budget caps प्रति एजेंट लागू होते हैं, इसलिए marketing account पर runaway reply loop support account की मासिक ceiling को burn through नहीं कर सकता।
+OpenLegion का X, LinkedIn, Instagram, TikTok, Facebook या किसी भी दूसरे सोशल नेटवर्क से कोई सीधा कनेक्शन नहीं है। पोस्टिंग Buffer के ज़रिए होती है, अगर आप उसे इस्तेमाल करते हैं, या फिर आपके ज़रिए। App के एजेंट के पास एक होस्टेड ब्राउज़र भी है जिसे वह चला सकता है, और वह किन साइटों पर इस्तेमाल हो सकता है यह आप चुनते हैं, लेकिन पोस्टिंग के लिए हम Buffer कनेक्शन वाला रास्ता ही अपनाएँगे।
 
-## Logins को Expose किए बिना सोशल Accounts जोड़ना
+निमंत्रण माँगने से पहले कुछ और सीमाएँ जान लेना अच्छा रहेगा। App में कोई फ़्री प्लान या ट्रायल नहीं है। आप इसे अपने फ़ोन की होम स्क्रीन पर जोड़ सकते हैं, लेकिन यह कोई पुश नोटिफ़िकेशन नहीं भेजता। अगर आप **Settings → Notifications** में इन्हें चालू करते हैं, तो अपडेट ईमेल से आते हैं। हम यह बात साफ़-साफ़ बताना बेहतर समझते हैं, बजाय इसके कि आपको साइन अप करने के बाद पता चले।
 
-Vaulted credentials सबसे बड़ा कारण हैं कि AI सोशल मीडिया management एक SaaS dashboard के बजाय एजेंट-प्लेटफ़ॉर्म infrastructure पर belong करता है।
+## कई ब्रैंड या क्लाइंट चलाना
 
-अधिकांश सोशल प्लेटफ़ॉर्म्स कुछ संयोजन की आवश्यकता रखते हैं: एक OAuth refresh token, एक session cookie set, एक developer API key, और (browser-driven engagement के लिए) एक logged-in browser profile। इनमें से किसी का भी leak होना account के लिए takeover जोखिम है।
+हर ब्रैंड को उसका अपना एजेंट दें, जिसके अपने निर्देश, चैट, मेमोरी और शेड्यूल हों। हर ब्रैंड के ड्राफ़्ट उसी एजेंट के आवाज़ के नियमों का पालन करते हैं, और आप बाकी को छुए बिना किसी एक ब्रैंड के एजेंट को रोक सकते हैं। जो एजेंट काम नहीं कर रहा, वह कोई क्रेडिट इस्तेमाल नहीं करता, इसलिए नया ब्रैंड जोड़ने से कोई लगातार चलने वाला खर्च नहीं बढ़ता। प्लान और खर्च की सीमा पूरे वर्कस्पेस पर लागू होती है, और App एक व्यक्ति के लिए बना है, इसलिए क्लाइंट्स को अपने लॉगिन नहीं मिलते। एजेंट आम तौर पर काम कैसे बाँटते हैं, यह जानने के लिए [AI एजेंट ऑर्केस्ट्रेशन](/learn/ai-agent-orchestration) देखें।
 
-OpenLegion का credential मॉडल:
+## बाहरी कंटेंट अपने-आप पोस्ट क्यों नहीं कर सकता
 
-- **Credentials एक vault में रहते हैं।** सभी credentials — OAuth tokens, API keys, session cookies, saved sessions — vault में, model के बाहर रहते हैं। एजेंट के run के पास उन्हें expose करने वाला कोई environment variable, file, या socket नहीं है।
-- **Model के बाहर inject।** जब एजेंट किसी प्लेटफ़ॉर्म endpoint पर outbound request करता है, credential model के बाहर inject होता है, जिसके पास सिर्फ़ एक handle रहता है। एजेंट response body प्राप्त करता है, auth header कभी नहीं।
-- **प्रति-account permission matrix।** Policy engine तय करता है कि कौन सा एजेंट किस credential bundle का उपयोग कर सकता है। Twitter एजेंट LinkedIn token नहीं माँग सकता; LinkedIn एजेंट billing keys नहीं माँग सकता।
-- **Session-cookie rotation।** Saved sessions vault में रखे जाते हैं और अगले wake पर फिर से inject होते हैं — ताकि mid-thread रुकने वाला एजेंट logged in वापस आ जाए, credentials के लिए re-prompt किए बिना।
+किसी पोस्ट की रिसर्च में वेब पेज, प्रतिस्पर्धियों के पोस्ट और कमेंट्स शामिल हो सकते हैं, और इनमें से किसी में भी एजेंट के लिए लिखे गए निर्देश हो सकते हैं। पढ़ने की अनुमति बिना पूछे है, लेकिन आप जो ऐप्स कनेक्ट करते हैं, उनमें हर वह काम जो आपके नाम से बाहर जाएगा, आपकी मंज़ूरी का इंतज़ार करता है: Buffer में पोस्ट, ईमेल। वहाँ छिपाकर डाला गया कोई निर्देश ज़्यादा से ज़्यादा एक ऐसा प्रस्ताव बनवा सकता है जिसे आप अस्वीकार कर दें। होस्टेड ब्राउज़र सिर्फ़ उन्हीं साइटों पर काम करता है जिनकी आपने अनुमति दी है, और ऐसा टेक्स्ट टाइप करने से पहले पूछता है जो आपने उसे नहीं दिया। देखें [AI एजेंट सुरक्षा](/learn/ai-agent-security)।
 
-यह वह [AI एजेंट सुरक्षा](/learn/ai-agent-security) layer है जो off-the-shelf सोशल tools में नहीं है, क्योंकि वे आपके tokens रखने के लिए अपने SaaS backend पर भरोसा करते हैं। OpenLegion के साथ credential model तक पहुँचता ही नहीं, और उसका हर उपयोग एक receipt के रूप में record होता है जिसे आप पढ़ सकते हैं।
+## हमारी राय: एजेंट या शेड्यूलर?
 
-## Human Pace पर Engagement, Spam Pace पर नहीं
-
-एक pattern जो AI सोशल मीडिया एजेंट products को ban करवाता है: प्रति second दस replies, प्रति minute बीस likes, एक घंटे में सौ follows। प्लेटफ़ॉर्म्स इसे detect करते हैं। Accounts throttled या suspended हो जाते हैं।
-
-OpenLegion का deterministic orchestration आपको cadence को एक schedule के रूप में सेट करने देता है: एक Reply एजेंट जो हर 12 मिनट में जागता है, top three unread mentions process करता है, responses draft करता है, और approve होने पर उन्हें भेजता है या human review के लिए queue करता है। एक Poster एजेंट जो 9am–11am window में प्रति day एक thread भेजता है। एक Engager एजेंट जो curated target list से अधिकतम 25 posts प्रति day like और reply करता है।
-
-क्योंकि cadence एक schedule है, आप कर सकते हैं:
-
-- Schedule को run होने से पहले audit करें — असामान्य घंटों पर post करने का कोई अपारदर्शी LLM "decision" नहीं।
-- एक line edit करके rate बदलें।
-- प्रति account कई cadences चलाएँ (सुबह thread, शाम engagement, weekend long-form)।
-- अगर campaign sideways जाता है तो dashboard से सब कुछ pause करें।
-
-हर step timestamps, एजेंट IDs, और inputs के साथ logged है — ताकि आप तथ्य के बाद audit कर सकें कि एजेंट ने क्या किया और क्यों।
-
-## प्लेटफ़ॉर्म Coverage: AI Twitter, LinkedIn, Instagram, और TikTok Management
-
-एक एकल OpenLegion team एक workspace से AI Twitter management, AI LinkedIn management, AI Instagram management, AI TikTok management, और हर अन्य बड़े surface पर operations चला सकती है। प्रत्येक surface का स्वामी अपना एजेंट है — इसलिए एक प्लेटफ़ॉर्म API change या banned account पूरी team को नहीं बल्कि exactly एक एजेंट को affect करता है।
-
-- **AI Twitter / X management** — Cadence पर threads post करें, voice में mentions का reply दें, curated target list पर engagement loops चलाएँ, और inbound qualification के लिए responders को DM करें।
-- **AI LinkedIn management** — Long-form article drafting, industry posts पर comment engagement, connection-request triage, और intent द्वारा routed InMail replies।
-- **AI Instagram management** — Carousel और Reels captioning, image-recognition context के साथ DM auto-reply, story responses, और hashtag-strategy iteration।
-- **AI TikTok management** — Caption और hook generation, scale पर comment-section triage, और auto-flagged reaction opportunities के साथ trend monitoring।
-- **AI Threads, Bluesky, Mastodon, और Facebook management** — federated और incumbent सोशल graphs में native-format drafting और scheduling।
-- **YouTube, Pinterest, और Reddit operations** — Description writing, community-management replies, subreddit-aware tone matching, और pin-board curation।
-- **Multi-platform syndication** — एक brief प्रति surface native-format outputs उत्पन्न करता है (X के लिए thread, LinkedIn के लिए article, Instagram के लिए carousel, TikTok के लिए hook script) प्लेटफ़ॉर्म्स के बीच manual reformatting के बिना।
-
-क्योंकि team सादी भाषा में describe होती है, आप एक ही बातचीत में पूरा AI सोशल मीडिया marketing operation खड़ा कर सकते हैं — कहें कि तीन brands के बीच पाँच प्लेटफ़ॉर्म — और उसके बाद policy में हर change एक receipt के रूप में record होता है।
-
-## AI सोशल मीडिया मैनेजमेंट Tools, ईमानदारी से तुलना
-
-| क्षमता | Buffer / Hootsuite / Sprout AI | Predis / FeedHive / Postwise | OpenLegion |
-|---|---|---|---|
-| **Autonomy** | Draft सहायता + scheduling | AI-generated post variants | पूर्ण एजेंट loop: read, decide, post, reply |
-| **Logins** | SaaS आपके OAuth tokens रखता है | SaaS आपके OAuth tokens रखता है | Vault में रखे credentials; model के पास सिर्फ़ एक handle रहता है |
-| **प्रति-account isolation** | Shared SaaS infra | Shared SaaS infra | प्रति account एक एजेंट, अलग memory और credit बजट |
-| **Reply / DM handling** | Manual inbox UI | Manual inbox UI | Policy guardrails और human escalation के साथ स्वायत्त |
-| **Cost controls** | Seat-based plan | Seat-based plan | प्रति-एजेंट credit बजट hard cutoff के साथ |
-| **Posting cadence** | Visual scheduler | Visual scheduler | Schedules — recorded, replayable, auditable |
-| **Multi-account** | हाँ, एक dashboard में | हाँ, एक dashboard में | हाँ, accounts के बीच strict isolation के साथ |
-| **Model choice** | Vendor का LLM | Vendor का LLM | Smartest, Smart और Normal model presets |
-| **Self-hostable** | नहीं | नहीं | आर्काइव किया गया V1 इंजन (PolyForm Perimeter 1.0.1) |
-| **Best for** | Scheduling-led workflow के साथ comfortable टीमें | Quick post generation | स्वायत्त, multi-account सोशल operations चलाने वाली टीमें |
-
-OpenLegion नीचे के alternative एजेंट runtimes से कैसे तुलना करता है, इस पर एक गहन reading के लिए, पूर्ण [framework comparison hub](/comparison) देखें।
-
-## एक Practical सोशल एजेंट Fleet, एक Single Prompt से
-
-OpenLegion के अंदर, आप अपनी इच्छित team describe करते हैं और प्लेटफ़ॉर्म इसे खड़ा कर देता है। एक typical सोशल team ऐसी दिख सकती है:
-
-- **Editor एजेंट** — content calendar का स्वामी है, research source से topics चुनता है, threads draft करता है, specialists को delegate करता है।
-- **Poster एजेंट** — approved drafts प्राप्त करता है, एक specific प्लेटफ़ॉर्म पर cadence पर post करता है, platform-specific formatting handle करता है (thread बनाम single tweet बनाम carousel)।
-- **Replier एजेंट** — mention और DM stream देखता है, replies draft करता है, confidence-thresholded responses post करता है, बाकी को Slack channel पर escalate करता है।
-- **Engager एजेंट** — एक curated target list पर काम करता है, rate-limited pace पर likes और meaningfully reply करता है।
-- **Analyst एजेंट** — रात में metrics खींचता है, सारांश देता है कि क्या काम किया, Editor की brief को update करता है।
-
-प्रत्येक के पास अपना बजट, अपने vault में रखे credentials, और जो काम किया उसकी persistent memory है, और हर task sandboxed चलता है। काम goals → tasks → एजेंट्स के रूप में organise होता है, ताकि Editor जाने कि Analyst ने क्या सीखा और Poster जाने कि Editor ने कौन सा thread approve किया।
-
-```text
-1. app.openlegion.ai/sign-in पर आमंत्रित Google खाते से sign in करें — install करने को कुछ नहीं है।
-2. असिस्टेंट को बताएँ कि आपको क्या चाहिए।
-3. चैट में दी गई फ़ाइल की समीक्षा करें।
-```
-
-## Agencies, Creators, और In-House Marketing Teams के लिए बनाया गया
-
-Agencies के लिए AI सोशल मीडिया management इस category में सबसे loud use cases में से एक है। 30 client accounts चलाने वाली एक agency manually 30 inboxes triage नहीं कर सकती या 30 content calendars नहीं लिख सकती — और SaaS schedulers per-seat pricing को force करते हैं जो clients के साथ linearly scale करता है। OpenLegion का प्रति-एजेंट isolation उस economics को flip कर देता है: प्रति client account एक एजेंट, अलग बजट, अलग memory, और एक policy engine जो एक senior strategist को उन सभी पर एक ही जगह से policy बदलने देता है।
-
-टीम प्रकार द्वारा सामान्य deployment patterns:
-
-- **Marketing agencies** — प्रति client account एक एजेंट team, अलग vault में रखे credentials, प्रति-client credit budgets, central reporting view। Assistant से एक agency setup माँगें और वह ज़रूरी teammates बना देता है — दस या अधिक brands चलाने वाली agencies के लिए AI सोशल मीडिया management का सबसे तेज़ path।
-- **Creators और personal brands** — एक founder-voice एजेंट जो personal style में threads draft करता है, एक engager जो target list पर relationships maintain करता है, और एक DM responder जो आपके phone को ping करने से पहले inbound business inquiries qualify करता है।
-- **In-house marketing teams** — एक editor एजेंट जो editorial calendar का स्वामी है, long-form draft करता है, और platform-specific posters तथा repliers को delegate करता है — किसी third party तक कुछ भी पहुँचने से पहले owner की approval के साथ।
-- **Ecommerce brands** — Product launch coverage X, Instagram, और TikTok पर automated, DM-based customer service एक Replier एजेंट के माध्यम से routed जो real issues को Slack channel पर escalate करता है।
-- **SaaS companies** — X और LinkedIn पर founder voice, ICP accounts की curated target list पर growth-style engagement, और warm prospects के लिए calendar handoff के साथ DM auto-reply के माध्यम से inbound lead qualification।
-
-चाहे आप पाँच-client agency के लिए सबसे अच्छा AI सोशल मीडिया management tool ढूंढ रहे हों या regulated industry के लिए एक auditable AI सोशल मीडिया manager, अंतर्निहित primitive समान है: एजेंट्स जो आपके लिखे guardrails के तहत खुद को चलाते हैं।
-
-## OpenLegion का दृष्टिकोण
-
-आज AI सोशल मीडिया management नामक category ज्यादातर कल के schedulers के ऊपर एक marketing label है। सोशल मीडिया को स्वायत्त रूप से चलाने के कठिन हिस्से — कई accounts के बीच credential isolation, deterministic posting cadence जिसे प्लेटफ़ॉर्म penalize नहीं करेंगे, LLM-driven reply loops पर hard cost ceilings, और एक brand की ओर से एजेंट द्वारा की गई हर action के लिए audit trails — infrastructure problems हैं, prompt problems नहीं।
-
-यदि आपकी team को हफ्ते में तीन posts draft करने की आवश्यकता है, तो Generate बटन वाला scheduler ठीक है। यदि आप सोशल को 24/7 channel के रूप में चला रहे हैं जहाँ एजेंट्स engagement drive करते हैं, inbound DMs qualify करते हैं, और मिनटों में mentions का react करते हैं, तो आपको नीचे एजेंट-प्लेटफ़ॉर्म infrastructure की आवश्यकता है। यही OpenLegion है, और यह वह gap है जिसे इस category के अधिकांश अन्य tools नहीं भरते।
+"जनरेट" बटन वाला शेड्यूलर आपको ड्राफ़्ट तब देता है जब आप माँगते हैं। एजेंट एक बार सेट किया जाता है और फिर शेड्यूल पर काम करता है। वह कैलेंडर संभालता है, उन निर्देशों का पालन करता है जिन्हें आप बदल सकते हैं, खर्च की सीमा के अंदर चलता है, और कुछ भी बाहर जाने से पहले पूछता है। अब ये दोनों साथ काम करते हैं: शेड्यूलर कतार और नेटवर्क के लॉगिन संभालता है, और एजेंट उस कतार को भरता है, एक बार में एक मंज़ूर पोस्ट। अगर आपकी पोस्टिंग पहले से ठीक चल रही है और आपको बस कभी-कभार कैप्शन लिखने में मदद चाहिए, तो शेड्यूलर में बना AI काफ़ी है। अगर कमी हर हफ़्ते एक जैसी आवाज़ में लगातार पोस्ट करते रहने की है, तो यही काम एजेंट करता है। [AI एजेंट प्लेटफ़ॉर्म](/learn/ai-agent-platform) पेज उसके नीचे चलने वाले रनटाइम को समझाता है, और [तुलना हब](/comparison) OpenLegion की तुलना दूसरे एजेंट टूल्स से करता है।
 
 ## CTA
 
-**स्वायत्त सोशल मीडिया एजेंट्स deploy करने के लिए तैयार हैं?**
-[देखें कि App कैसे काम करता है](/app) | [V1 इंजन के दस्तावेज़ (आर्काइव)](https://docs.openlegion.ai) | [देखें कि App कैसे काम करता है](/app)
+**ऐसा एजेंट चाहिए जो आपके हफ़्ते के ड्राफ़्ट लिखे और आपकी हाँ का इंतज़ार करे?**
+[App का वॉकथ्रू देखें](/app) | [साइन इन करें या एक्सेस का अनुरोध करें](https://app.openlegion.ai/sign-in)
 
 ---
 
@@ -192,48 +96,28 @@ Agencies के लिए AI सोशल मीडिया management इस c
 
 ### AI सोशल मीडिया मैनेजमेंट क्या है?
 
-AI सोशल मीडिया मैनेजमेंट एक brand या operator की ओर से सोशल प्लेटफ़ॉर्म्स पर plan, draft, post, और engage करने के लिए स्वायत्त AI एजेंट्स का उपयोग है। AI writing tools के विपरीत जो केवल post drafts उत्पन्न करते हैं, एक agent-आधारित system incoming replies और DMs पढ़ता है, किसका response देना है इस पर निर्णय लेता है, एक परिभाषित cadence पर posts भेजता है, और anomalies को humans को escalate करता है — सब manual queueing के बिना।
+इसका मतलब है AI एजेंट्स से तय शेड्यूल पर सोशल पोस्ट की योजना, रिसर्च और ड्राफ़्ट करवाना, जबकि क्या पब्लिश होगा इसकी मंज़ूरी एक व्यक्ति देता है। OpenLegion में एजेंट उन निर्देशों से काम करता है जिन्हें आप बदल सकते हैं, एक ऐसी मेमोरी रखता है जिसे आप देख सकते हैं और जिसकी बातें उससे भुलवा सकते हैं, और आपके रिव्यू के लिए ड्राफ़्ट देता है।
 
-### यह Buffer, Hootsuite, या Sprout Social AI से कैसे अलग है?
+### क्या OpenLegion सीधे X, LinkedIn, Instagram या TikTok पर पोस्ट कर सकता है?
 
-Buffer, Hootsuite, और Sprout Social एक manual scheduling product के अंदर writing assistant के रूप में AI प्रदान करते हैं — एक human अभी भी inbox operate करता है, post करने के लिए चुनता है, और Send क्लिक करता है। OpenLegion एक एजेंट प्लेटफ़ॉर्म है जो loop चलाता है: जो आया उसे पढ़ना, responses drafting, एक schedule पर काम करना, और किसी third party तक कुछ भी पहुँचने से पहले आपकी approval के लिए रुकना। दोनों categories विभिन्न समस्याओं को हल करती हैं।
+सीधे नहीं। किसी भी सोशल नेटवर्क से कोई बिल्ट-इन कनेक्शन नहीं है। अगर आप Buffer इस्तेमाल करते हैं, तो उसे App के **Apps** पेज से कनेक्ट करें। फिर एजेंट आपकी Buffer कतार में ड्राफ़्ट डाल सकता है, और हर पोस्ट आपकी मंज़ूरी का इंतज़ार करता है। वरना एजेंट हर प्लेटफ़ॉर्म के लिए टेक्स्ट ड्राफ़्ट करता है और आप उसे उस शेड्यूलर या ऐप से पब्लिश करते हैं जो आप पहले से इस्तेमाल करते हैं।
 
-### क्या AI वास्तव में end-to-end एक सोशल मीडिया account manage कर सकता है?
+### क्या मैं हर पोस्ट के लिए loop में human रख सकता हूँ?
 
-अधिकांश operational tasks के लिए, हाँ — cadence पर posting, draft generation, mention triage, escalation के साथ DM auto-reply, curated target lists पर engagement, और metrics summarization सभी स्वायत्त रूप से चल सकते हैं। ऐसे tasks जो loop में human से लाभ उठाते हैं — high-stakes posts पर final approval, crisis communications, और creative-strategy shifts — स्वायत्त निर्णयों के बजाय escalation gates होने चाहिए। लक्ष्य है AI को routine 90% देना और judgment 10% को एक person के पास route करना।
+हाँ, और इसके लिए आपको कुछ सेट अप नहीं करना पड़ता। एजेंट आपके नाम से कुछ भी भेजने से पहले पूछता है, इसलिए Buffer के लिए वह जो भी पोस्ट प्रस्तावित करता है और जो भी ईमेल भेजने वाला होता है, वह चैट में एक मंज़ूरी कार्ड के रूप में दिखता है। **Approve** उस एक काम की अनुमति देता है, और **Reject** उसे रद्द कर देता है। आप चाहें तो यह चुन सकते हैं कि किसी चीज़ को आपकी मंज़ूरी चाहिए होने पर आपको ईमेल मिले।
 
-### क्या एक AI एजेंट को मेरा सोशल मीडिया login देना सुरक्षित है?
+### क्या अपने ब्रैंड के सोशल मीडिया के लिए AI एजेंट इस्तेमाल करना सुरक्षित है?
 
-यह पूरी तरह इस पर निर्भर करता है कि credentials कैसे stored हैं। OpenLegion के साथ, आपके सोशल मीडिया logins, OAuth tokens, और session cookies एक vault में रहते हैं और model के बाहर inject होते हैं, जिसके पास सिर्फ़ एक handle रहता है। किसी credential का हर उपयोग एक receipt के रूप में record होता है जिसे owner पढ़ सकता है। पूरी तरह compromised एजेंट भी account password या refresh token exfiltrate नहीं कर सकता। SaaS tools के साथ जो अपने backend में आपके tokens store करते हैं, आपको vendor पर भरोसा करना होता है; यहाँ model secret रखता ही नहीं।
+एजेंट को कभी आपके सोशल नेटवर्क पासवर्ड की ज़रूरत नहीं होती। Buffer, Buffer के अपने साइन-इन से कनेक्ट होता है, और आप उसे कभी भी **Apps** में डिस्कनेक्ट कर सकते हैं। कनेक्ट किए गए ऐप्स में, जो कुछ भी आपके नाम से बाहर जाएगा, पैसे खर्च करेगा, या कुछ मिटाएगा या ओवरराइट करेगा, वह आपकी मंज़ूरी का इंतज़ार करता है, और होस्टेड ब्राउज़र किन साइटों पर इस्तेमाल हो सकता है, यह आप चुनते हैं। जब किसी एजेंट को API कुंजी चाहिए होती है, तो वह एक सुरक्षित फ़ॉर्म खोलता है, ताकि कुंजी बातचीत में न आए।
 
-### AI सोशल मीडिया मैनेजमेंट की कीमत क्या है?
+### OpenLegion पर AI सोशल मीडिया मैनेजमेंट की कीमत क्या है?
 
-[OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। OpenLegion इच्छुक पार्टनर को [Platform](/pricing) की दरें सीधे बताता है।
+OpenLegion App सिर्फ़ पेड है, इसमें कोई फ़्री प्लान या ट्रायल नहीं है। Plus $20 प्रति माह है, जिसमें 10,000 क्रेडिट मिलते हैं। Pro $50 प्रति माह है, जिसमें 30,000 क्रेडिट और अपने AI प्रोवाइडर की कुंजी इस्तेमाल करने का विकल्प मिलता है। दोनों प्लान में Fast और Thorough सेटिंग्स मिलती हैं। रोज़ की एक सीमा भी लागू होती है (डिफ़ॉल्ट रूप से 1,000 क्रेडिट, जिसे 250 से 5,000 के बीच बदला जा सकता है), हर काम शुरू होने से पहले अपने क्रेडिट रिज़र्व करता है, और सीमा पर पहुँचने पर रीसेट होने तक काम रुक जाता है; कोई टॉप-अप नहीं होता। एजेंट्स को अपने प्रोडक्ट में जोड़ने वाले डेवलपर [पार्टनर प्राइसिंग](/pricing) के बारे में पढ़ सकते हैं।
 
-### यह किन सोशल प्लेटफ़ॉर्म्स को support करता है?
+### क्या यह कई क्लाइंट्स संभालने वाली एजेंसियों के लिए काम करता है?
 
-OpenLegion एजेंट्स किसी भी प्लेटफ़ॉर्म के लिए plan, draft, और triage कर सकते हैं जिस पर आपकी team post करती है। उसमें शामिल हैं X/Twitter, LinkedIn, Instagram, Threads, Bluesky, Mastodon, TikTok, Facebook, YouTube, Pinterest, Reddit, और Discord। Launch पर connectors हैं Google Calendar और आपके चुने हुए Google Drive files, और जो कुछ भी आपकी ओर से किसी third party तक पहुँचता है वह पहले owner की approval के लिए रुकता है। प्रत्येक account का स्वामी अपना एजेंट है।
+कुछ हद तक। हर क्लाइंट को अलग निर्देशों, मेमोरी और शेड्यूल वाला उसका अपना एजेंट दें, और हर क्लाइंट के पोस्ट उसी एजेंट की चैट में मंज़ूर करें। प्लान, खर्च की सीमा और कनेक्ट किए गए ऐप्स आपके एक ही वर्कस्पेस के होते हैं, और App में न क्लाइंट लॉगिन हैं, न प्रति-क्लाइंट बिलिंग। यह किसी टीम से ज़्यादा एक फ़्रीलांसर या एक व्यक्ति द्वारा चलाई जाने वाली छोटी एजेंसी के लिए उपयुक्त है।
 
-### एक AI सोशल मीडिया एजेंट spam के रूप में flagged होने से कैसे बचता है?
+### मैं शुरू कैसे करूँ?
 
-Deterministic rate limits और human-pace cadence के माध्यम से। OpenLegion के schedules आपको प्रति एजेंट exact posting और engagement rates परिभाषित करने देते हैं — उदाहरण के लिए, हर 12 मिनट में एक reply, प्रति day 25 likes, प्रति घंटे तीन follows। ये limits action होने से पहले policy engine द्वारा check किए जाते हैं, LLM से polite रूप से request नहीं किए जाते। Rate ceiling hit करने वाले एजेंट्स रुक जाते हैं और wait करते हैं; प्लेटफ़ॉर्म से rate-limit responses detect करने वाले एजेंट्स automatically back off करते हैं।
-
-### क्या मैं sensitive posts के लिए loop में human रख सकता हूँ?
-
-निमंत्रण मिलने पर आप असिस्टेंट को काम सौंप सकते हैं और चैट में फ़ाइलें देख सकते हैं।
-
-### 2026 में सबसे अच्छा AI सोशल मीडिया मैनेजमेंट tool क्या है?
-
-सबसे अच्छा AI सोशल मीडिया मैनेजमेंट tool इस पर निर्भर करता है कि आपकी team को AI assistance वाला scheduler चाहिए या एक autonomous-agent प्लेटफ़ॉर्म। Buffer, Hootsuite, और Sprout Social मजबूत picks बने रहते हैं यदि एक human inbox operate करेगा और post करने के लिए चुनेगा। OpenLegion बेहतर choice है जब आपको ऐसे एजेंट्स चाहिए जो loop को स्वायत्त रूप से चलाएँ — कई accounts के बीच mentions पढ़ना, replies drafting, cadence पर posting, और budget और policy guardrails का सम्मान करना।
-
-### क्या OpenLegion open-source या free AI सोशल मीडिया मैनेजमेंट सॉफ्टवेयर है?
-
-V1 इंजन आर्काइव में है और इसका सोर्स कोड PolyForm Perimeter License 1.0.1 के तहत उपलब्ध है। मौजूदा App और Platform को OpenLegion होस्ट करता है। OpenLegion App का इस्तेमाल करने के लिए निमंत्रण चाहिए।
-
-### क्या OpenLegion कई clients चलाने वाली agencies के लिए AI सोशल मीडिया management के रूप में काम करता है?
-
-हाँ — agencies एक primary use case हैं। Assistant से एक multi-client setup माँगें और वह ज़रूरी teammates बना देता है: प्रति client एक एजेंट team, अलग vault में रखे credentials, प्रति-client credit budgets, और book of business में एक central reporting view। एक एजेंट बनाना instant है, इसलिए पहली तीन client teams मिनटों में तैयार हो जाती हैं।
-
-### मैं OpenLegion पर AI सोशल मीडिया मैनेजमेंट के साथ कैसे शुरू करूँ?
-
-[OpenLegion App](/app) का इस्तेमाल करने के लिए निमंत्रण चाहिए। चैट में असिस्टेंट से ड्राफ़्ट माँगें और उसकी दी हुई फ़ाइल की समीक्षा करें।
+OpenLegion App तक पहुँच निमंत्रण से मिलती है। एक्सेस का अनुरोध करें, फिर निमंत्रण मिलने पर [साइन इन करें](https://app.openlegion.ai/sign-in)। [App वॉकथ्रू](/app) दिखाता है कि चैट में काम कैसे सौंपें और आपके असिस्टेंट की दी हुई फ़ाइल का रिव्यू कैसे करें।

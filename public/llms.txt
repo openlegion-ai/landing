@@ -138,6 +138,6 @@ Some articles describe OpenLegion V1, an archived Python runtime with one Docker
 - OpenLegion vs ZeroClaw — Detailed Comparison (2026) (historical product examples): https://www.openlegion.ai/en/comparison/zeroclaw
 
 ### More
-- AI Social Media Management Software — Autonomous Agent Platform (historical product examples): https://www.openlegion.ai/en/ai-social-media-management
+- AI Social Media Management Software — Autonomous Agent Platform: https://www.openlegion.ai/en/ai-social-media-management
 - Run DeepSeek-Based Agents Securely with OpenLegion (2026) (historical product examples): https://www.openlegion.ai/en/deepseek-v4-agents
 - OpenClaw Alternative — OpenLegion (historical product examples): https://www.openlegion.ai/en/openclaw-alternative

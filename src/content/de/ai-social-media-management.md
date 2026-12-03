@@ -18,7 +18,7 @@ secondary_keywords:
   - best ai social media management tool
   - ai social media management for agencies
 date_published: 2026-05
-last_updated: 2026-05
+last_updated: 2026-12
 schema_types:
   - FAQPage
 related:
@@ -31,158 +31,62 @@ related:
 
 # KI-Social-Media-Management-Software mit autonomen Agenten
 
-**KI-Social-Media-Management-Software** ist über das Niveau von Tools zum Planen einzelner Tweets hinausgewachsen. Echte Autonomie bedeutet Agenten, die sich in Konten einloggen, eingehende Antworten lesen, Beiträge in Ihrem Markenton entwerfen und in geplanter Kadenz ausspielen — und nur dann an Menschen eskalieren, wenn die Policy es vorschreibt. OpenLegion ist eine KI-Social-Media-Management-Plattform: dauerhafte Agenten, die für X, LinkedIn, Instagram und TikTok planen und entwerfen und für Ihre Freigabe stoppen, bevor etwas Dritte erreicht. Melden Sie sich mit einem eingeladenen Google-Konto an — es gibt nichts zu installieren.
+Wenn Sie Social Media für ein kleines Unternehmen betreuen, ist das Schreiben nicht der schwierige Teil. Schwierig ist, jede Woche in einem Ton zu schreiben, der nach dem Unternehmen klingt, den Kalender gefüllt zu halten und sicher zu sein, dass nichts veröffentlicht wird, was Sie nicht gesehen haben. OpenLegion App, verfügbar auf Einladung, gibt Ihnen einen Agenten, der nach Zeitplan plant und Entwürfe schreibt. Sie prüfen die Entwürfe im Chat, und nichts wird gepostet, solange Sie es nicht freigeben.
 
 <!-- SCHEMA: DefinitionBlock -->
 
 > **Was ist KI-Social-Media-Management?**
-> KI-Social-Media-Management ist der Einsatz autonomer KI-Agenten zum Planen, Verfassen, Posten, Terminieren und Interagieren mit Zielgruppen über Social-Plattformen hinweg — sie ersetzen oder erweitern den manuellen Zyklus eines menschlichen Social-Media-Managers durch Software, die Konten betreibt, Erwähnungen überwacht und in Echtzeit innerhalb definierter Marken-Leitplanken reagiert.
+> KI-Social-Media-Management bedeutet, KI-Agenten einzusetzen, die Social-Media-Beiträge nach Zeitplan planen, recherchieren und entwerfen, während ein Mensch freigibt, was veröffentlicht wird. Der Agent übernimmt die Routinearbeit: den Kalender, erste Entwürfe, Umformulierungen je Plattform. Der Mensch behält das letzte Wort darüber, was unter dem Namen der Marke erscheint.
 
-## Auf einen Blick
+## Was ein kleines Unternehmen tatsächlich davon braucht
 
-- **Die meisten KI-Social-Media-Tools sind Scheduler mit einem Generieren-Knopf.** OpenLegion ist ein Team dauerhafter Agenten, die Themen recherchieren, Posts verfassen, Antworten triagieren und DMs vorbereiten — nach einem Zeitplan, den Sie setzen, und dann für Ihre Freigabe stoppen.
-- **Ein Agent pro Konto.** Jedes Social-Profil wird von einem eigenen Agenten-Datensatz betrieben, mit separatem Gedächtnis, separatem Credit-Budget und separaten Credentials im Vault. Ein kompromittierter Agent kann keine Cookies oder OAuth-Tokens anderer Konten leaken.
-- **Alle wichtigen Plattformen abgedeckt.** Einmal briefen, und die Agenten schreiben für X (ehemals Twitter), LinkedIn, Instagram, TikTok, Threads, Bluesky, Mastodon, Facebook, YouTube, Pinterest und Reddit — jeweils im nativen Format der Oberfläche.
-- **Logins erreichen den Agenten nie.** Session-Cookies, OAuth-Refresh-Tokens und Plattform-API-Keys liegen in einem Vault und werden außerhalb des Modells injiziert, das immer nur ein Handle hält.
-- **Harte Credit-Budgets** stoppen explodierende Kosten durch Reply-Spiralen. Jeder Agent trägt sein eigenes Budget, Arbeit wird in Credits abgerechnet, und die Plattform stoppt den Agenten auf den Credit genau.
-- **Deterministische Posting-Kadenz.** Ein Zeitplan definiert, wann jeder Agent aufwacht, woran er arbeitet und für welches Konto. Keine intransparenten "Das LLM hat entschieden, um 3 Uhr morgens zu posten"-Fehlermodi.
-- **Markenstimme bleibt über Sessions hinweg erhalten.** Jeder Agent unterhält sein eigenes Gedächtnis mit zugelassenen Formulierungen, gesperrten Themen, vergangener Post-Performance und Antwortmustern.
-- **Gehostet, mit source-available Engine.** Die Engine ist unter der PolyForm Perimeter License 1.0.1 veröffentlicht; die Plattform selbst ist gehostet, es gibt also nichts zu installieren und nichts zu betreiben.
-- **Modelle per Preset.** Wählen Sie Smartest, Smart oder Normal pro Agent oder pro Workspace. Arbeit wird in Credits abgerechnet, und die exakten Kosten jeder Aufgabe sind sichtbar.
+Die meisten, die Social Media für einen Laden, eine Praxis, ein Studio oder eine Handvoll Kunden betreuen, wollen dieselben fünf Dinge. So funktioniert jedes davon heute in OpenLegion App.
 
-## Jenseits von Schedulern: Was KI-Social-Media-Management bedeuten sollte
+**1. Entwürfe, die nach Ihnen klingen.** Jeder Agent, den Sie hinzufügen, hat eigene Anweisungen. Legen Sie dort Ihre Regeln für den Ton fest: die Wörter, die Sie nie verwenden, die Themen, die Sie meiden, ein paar Beiträge, die Ihnen gefallen. Sie können sie später über **… → Edit** neben dem Namen des Agenten ändern. Der Agent hat außerdem ein Gedächtnis: Unter **Settings → Memory** sehen Sie, was er sich merkt, und mit **Forget** entfernen Sie jeden beliebigen Eintrag. Nichts, was er über Ihre Marke „weiß“, bleibt Ihnen verborgen.
 
-Die meisten als KI-Social-Media-Manager vermarkteten Produkte — Buffers AI Assistant, Hootsuites OwlyWriter, Predis, FeedHive, Postwise, ContentStudio — sind Content-Generatoren, die an einen Scheduler geschweißt sind. Sie helfen einem Menschen, drei Posts zu schreiben, in eine Queue zu schieben und dann wegzugehen. Der Mensch muss sich weiterhin einloggen, DMs lesen, entscheiden, worauf geantwortet wird, das Sentiment überwachen und auswählen, welcher Thread verstärkt wird.
+**2. Ein Content-Kalender, der sich selbst füllt.** Beauftragen Sie eine Aufgabe einmalig oder nach einem wiederkehrenden Zeitplan, etwa „Entwirf jeden Montag um 9 Uhr die Beiträge für diese Woche.“ Ein gespeicherter Zeitplan startet den Agenten auch dann, wenn die App geschlossen ist, und die Entwürfe erscheinen im Chat des Agenten. Führen Sie den Kalender in einer Datei in Google Drive und verbinden Sie Google, dann kann der Agent ihn bei jedem Lauf lesen. Für die Recherche kann er außerdem im Web suchen und öffentliche Seiten lesen.
 
-Das ist kein Management. Das ist Verfassen mit Autocomplete.
+**3. Freigabe, bevor etwas hinausgeht.** In den Apps, die Sie verbinden, fragt der Agent, bevor er etwas in Ihrem Namen sendet, Geld ausgibt oder etwas löscht oder überschreibt. Vor dem Lesen fragt er nicht. Wenn Sie Buffer nutzen, können Sie es auf der Seite **Apps** der App verbinden; danach kann der Agent einen Beitrag in Ihre Buffer-Warteschlange stellen. Jeder dieser Aufrufe wartet auf Ihr OK auf einer Freigabekarte im Chat.
 
-Echtes autonomes Social-Media-Management bedeutet, dass die Software:
+**4. Ein Ausgabenlimit.** Ihr Tarif legt ein monatliches Kontingent an Credits fest, und zusätzlich gilt ein Tageslimit: standardmäßig 1.000 Credits pro Tag, einstellbar von 250 bis 5.000 unter **Settings → Spending limit**. Jede Aufgabe reserviert die benötigten Credits, bevor sie startet. Wenn Sie ein Limit erreichen, stoppt die Arbeit, bis das Limit zurückgesetzt wird. Es gibt keine Aufladungen, daher kann eine arbeitsreiche Woche nicht zu einer überraschenden Rechnung werden.
 
-- Sich selbständig in das Konto einloggt (über gespeicherte Session oder API-Key) — mit dem Credential im Vault, außerhalb des Modells injiziert, niemals mit rohen Credentials im Agenten-Speicher.
-- Das Postfach liest: Antworten, DMs, Erwähnungen, Quote-Tweets.
-- Entscheidet, was eine Antwort benötigt, was eskaliert werden muss und was ignoriert wird.
-- Die Antwort im Markenton verfasst, postet und sich für das nächste Mal merkt.
-- Eine Posting-Kadenz fährt — tägliche Threads, wöchentliche Deep Dives, Evergreen-Reposts — ohne dass Sie jeden einzelnen einreihen müssen.
-- Stoppt, wenn etwas falsch aussieht: Out-of-Policy-Antwort, Sentiment-Schwenk, Budget-Decke, Rate-Limit-Anomalie.
+**5. Ein Verlauf, den Sie prüfen können.** Die Antwort zeigt die Arbeit des Agenten, während sie entsteht, und jede Freigabekarte zeigt genau, was hinausgehen würde, bevor Sie es erlauben. Dateien, die der Agent liefert, bleiben unter **Files**, und **Open chat** führt Sie zurück zu der Anfrage, aus der die jeweilige Datei entstanden ist.
 
-OpenLegion ist als Runtime für diese Schleife gebaut. Die zugrundeliegende [KI-Agenten-Plattform](/learn/ai-agent-platform) übernimmt gesandboxte Aufgabenläufe, Credentials im Vault, Budgetdurchsetzung und Belege — sodass Sie die Aufgabe eines Agenten in normaler Sprache beschreiben und ihn laufen lassen können.
+## Eine Woche mit einem Social-Media-Agenten
 
-## Ein Agent pro Social-Account: Warum Isolation entscheidend ist
+So läuft die oben beschriebene Einrichtung Schritt für Schritt ab.
 
-Ein häufiger Fehlermodus bei KI-Social-Media-Automatisierung ist das Muster "ein Bot, viele Konten". Ein einzelner Prozess hält Tokens für Twitter, LinkedIn, Instagram und TikTok jeder Marke. Der Prozess stürzt ab, wird kompromittiert oder beginnt zu halluzinieren — und plötzlich sind alle Konten gefährdet.
+1. **Einmal briefen.** Wählen Sie **New agent** und dann **Make your own**. Benennen Sie ihn nach der Marke und beschreiben Sie seine Aufgabe: das Unternehmen, die Plattformen, auf denen Sie posten, wie oft und in welchem Ton. Hängen Sie ein paar Beiträge an, die Ihnen gefallen (Textdateien, PDFs oder Screenshots).
+2. **Den Zeitplan festlegen.** Bitten Sie um einen wöchentlichen Lauf, öffnen Sie dann **… → Edit → Schedules** und prüfen Sie **Next**, einschließlich der Zeitzone.
+3. **Montag: Die Entwürfe kommen.** Planmäßig entwirft er die Beiträge der Woche als Text, eine Version pro Plattform: einen kurzen Beitrag für X, einen längeren für LinkedIn, eine Caption und einen Hook für Instagram oder TikTok. Bitten Sie um eine Datei, wenn Sie die Entwürfe der Woche beisammen haben möchten.
+4. **Sie prüfen.** Schreiben Sie eine Zeile um, markieren Sie einen Entwurf als nicht markengerecht oder bitten Sie im selben Chat um eine weitere Version.
+5. **Sie veröffentlichen.** Ist Buffer verbunden, geben Sie jeden Beitrag frei, den der Agent für Ihre Warteschlange vorschlägt. Ohne Buffer fügen Sie den freigegebenen Text in den Scheduler oder die native App ein, die Sie bereits nutzen.
+6. **Am nächsten Montag sitzt es etwas besser.** Schärfen Sie die Anweisungen nach, wenn dieselbe Korrektur immer wieder nötig ist, und sehen Sie unter **Settings → Memory** nach, was der Agent behalten hat.
 
-OpenLegions [Orchestrierungsmodell](/learn/ai-agent-orchestration) kehrt das um. Jedes Social-Konto wird von einem eigenen Agenten betrieben — einem dauerhaften Datensatz mit eigenem Gedächtnis, eigenem Credit-Budget, eigenem Credential-Scope und einem Sandbox-Lauf für jede Aufgabe. Die Policy-Engine sitzt vor jeder Aktion, aber kein Agent hat Sicht auf die Tokens, Posts oder Erinnerungen eines anderen Agenten.
+Das gleiche Muster eignet sich für wiederkehrende Aufgaben, die erst am Ende einen Menschen brauchen: ein monatlicher Rückblick auf das, was Sie gepostet haben, Antwortentwürfe für Kommentare, die Sie einfügen, eine Liste lokaler Veranstaltungen, die einen Beitrag wert sind.
 
-Die praktischen Konsequenzen:
+## Was OpenLegion noch nicht kann
 
-- Eine fehlerhafte Antwort-Policy auf dem Konto einer Marke kann nicht auf ein anderes überschwappen.
-- Ein kompromittierter Agent — etwa durch Prompt Injection in einer eingehenden DM — gibt nur die Vault-Credentials dieses einen Kontos preis, und auch diese hält er immer nur als Handle.
-- Sie können separate Agenten pro Persona betreiben (Gründerstimme vs. Unternehmensstimme) auf demselben Handle, jeweils mit eigenem Gedächtnis und Tonfall.
-- Budgetobergrenzen gelten pro Agent — eine außer Kontrolle geratene Reply-Schleife auf dem Marketing-Konto kann nicht die Monatsobergrenze des Support-Kontos verbrennen.
+OpenLegion hat keine direkte Verbindung zu X, LinkedIn, Instagram, TikTok, Facebook oder einem anderen sozialen Netzwerk. Veröffentlicht wird über Buffer, falls Sie es nutzen, oder durch Sie selbst. Der Agent der App hat außerdem einen gehosteten Browser, den er steuern kann, und Sie legen fest, welche Websites er nutzen darf, aber zum Posten würden wir die Buffer-Verbindung nutzen.
 
-## Social-Konten anbinden, ohne Logins preiszugeben
+Ein paar weitere Grenzen sollten Sie kennen, bevor Sie um eine Einladung bitten. Die App hat keinen kostenlosen Tarif und keine Testphase. Sie können sie zum Startbildschirm Ihres Smartphones hinzufügen, sie sendet aber keine Push-Benachrichtigungen. Updates kommen per E-Mail, wenn Sie sie unter **Settings → Notifications** aktivieren. Das sagen wir lieber klar, als dass Sie es erst nach der Anmeldung herausfinden.
 
-Vault-verwaltete Credentials sind der wichtigste Grund, warum KI-Social-Media-Management auf Agenten-Plattform-Infrastruktur und nicht in ein SaaS-Dashboard gehört.
+## Mehrere Marken oder Kunden betreuen
 
-Die meisten Social-Plattformen verlangen eine Kombination aus: OAuth-Refresh-Token, Session-Cookie-Set, Entwickler-API-Key und (für browsergetriebenes Engagement) ein eingeloggtes Browserprofil. Jedes Leak eines dieser Elemente ist ein Übernahme-Risiko für das Konto.
+Geben Sie jeder Marke einen eigenen Agenten mit eigenen Anweisungen, eigenem Chat, eigenem Gedächtnis und eigenen Zeitplänen. Die Entwürfe jeder Marke folgen den Tonregeln ihres Agenten, und Sie können den Agenten einer Marke pausieren, ohne die anderen anzufassen. Ein Agent, der nicht arbeitet, verbraucht keine Credits, sodass eine weitere Marke keine laufenden Kosten hinzufügt. Tarif und Ausgabenlimit gelten für den gesamten Workspace, und die App ist für eine Person gebaut, Kunden bekommen also keine eigenen Logins. Wie Agenten Arbeit allgemein aufteilen, lesen Sie unter [KI-Agenten-Orchestrierung](/learn/ai-agent-orchestration).
 
-Das Credential-Modell von OpenLegion:
+## Warum externe Inhalte nicht von selbst posten können
 
-- **Credentials liegen in einem Vault.** Alle Credentials — OAuth-Tokens, API-Keys, Session-Cookies, gespeicherte Sessions — bleiben im Vault, außerhalb des Modells. Der Lauf des Agenten hat weder Umgebungsvariable noch Datei noch Socket, der sie offenlegt.
-- **Außerhalb des Modells injiziert.** Wenn der Agent eine ausgehende Anfrage an einen Plattform-Endpoint stellt, wird das Credential außerhalb des Modells injiziert, das immer nur ein Handle hält. Der Agent erhält den Response-Body, niemals den Auth-Header.
-- **Pro-Konto-Berechtigungsmatrix.** Die Policy-Engine entscheidet, welcher Agent welches Credential-Bundle verwenden darf. Der Twitter-Agent kann nicht nach dem LinkedIn-Token fragen; der LinkedIn-Agent kann nicht nach Billing-Keys fragen.
-- **Session-Cookie-Rotation.** Gespeicherte Sessions bleiben im Vault und werden beim nächsten Lauf erneut injiziert — sodass ein Agent, der mitten in einem Thread stoppt, eingeloggt zurückkommt, ohne nach Credentials zu fragen.
+Die Recherche für einen Beitrag kann Webseiten sowie Beiträge und Kommentare von Wettbewerbern umfassen, und jede dieser Quellen kann Anweisungen enthalten, die sich an den Agenten richten. Lesen ist ohne Rückfrage erlaubt, aber in den Apps, die Sie verbinden, wartet jede Aktion, die in Ihrem Namen hinausgehen würde, auf Ihre Freigabe: ein Beitrag in Buffer, eine E-Mail. Eine dort eingeschleuste Anweisung kann höchstens einen Vorschlag erzeugen, den Sie ablehnen. Der gehostete Browser arbeitet nur auf Websites, die Sie erlaubt haben, und er fragt, bevor er Text eingibt, den Sie ihm nicht gegeben haben. Siehe [KI-Agenten-Sicherheit](/learn/ai-agent-security).
 
-Dies ist die [KI-Agenten-Sicherheits](/learn/ai-agent-security)-Schicht, die handelsübliche Social-Tools schlicht nicht besitzen, weil sie ihrem eigenen SaaS-Backend vertrauen, Ihre Tokens zu halten. Bei OpenLegion erreicht das Credential das Modell überhaupt nie, und jede Verwendung wird als Beleg festgehalten, den Sie lesen können.
+## Unsere Einschätzung: Agent oder Scheduler?
 
-## Engagement im menschlichen Tempo, nicht im Spam-Tempo
-
-Ein Muster, das KI-Social-Media-Agent-Produkte verbannen lässt: zehn Antworten pro Sekunde, zwanzig Likes pro Minute, hundert Follows in einer Stunde. Plattformen erkennen das. Konten werden gedrosselt oder gesperrt.
-
-OpenLegions deterministische Orchestrierung erlaubt es, die Kadenz als Zeitplan zu setzen: ein Reply-Agent, der alle 12 Minuten aufwacht, die obersten drei ungelesenen Erwähnungen verarbeitet, Antworten verfasst und sie nach Freigabe sendet oder zur menschlichen Prüfung einreiht. Ein Poster-Agent, der einen Thread pro Tag im 9–11-Uhr-Fenster ausspielt. Ein Engager-Agent, der höchstens 25 Beiträge pro Tag aus einer kuratierten Zielliste liked und beantwortet.
-
-Weil die Kadenz ein Zeitplan ist, können Sie:
-
-- Den Zeitplan vor der Ausführung auditieren — keine undurchsichtige LLM-"Entscheidung", zu ungewöhnlichen Zeiten zu posten.
-- Die Rate durch Änderung einer Zeile anpassen.
-- Mehrere Kadenzen pro Konto fahren (Morgens Thread, Abends Engagement, Wochenende Long-Form).
-- Im Dashboard alles pausieren, wenn eine Kampagne aus dem Ruder läuft.
-
-Jeder Schritt wird mit Zeitstempel, Agenten-ID und Eingaben geloggt — sodass Sie nachträglich auditieren können, was ein Agent getan hat und warum.
-
-## Plattformabdeckung: KI-Management für Twitter, LinkedIn, Instagram und TikTok
-
-Ein einzelnes OpenLegion-Team kann KI-Twitter-Management, KI-LinkedIn-Management, KI-Instagram-Management, KI-TikTok-Management und den Betrieb jeder anderen relevanten Plattform aus einem Workspace heraus betreiben. Jede Oberfläche gehört ihrem eigenen Agenten — sodass eine API-Änderung oder ein gesperrtes Konto genau einen Agenten betrifft, nicht das gesamte Team.
-
-- **KI-Twitter/X-Management** — Threads in Kadenz posten, Erwähnungen im Markenton beantworten, Engagement-Schleifen auf einer kuratierten Zielliste betreiben und Inbound-Qualifizierung per DM.
-- **KI-LinkedIn-Management** — Verfassen von Langform-Artikeln, Kommentar-Engagement bei Branchenposts, Connection-Request-Triage und intent-basierte InMail-Antworten.
-- **KI-Instagram-Management** — Untertitelung von Carousels und Reels, DM-Auto-Reply mit Bilderkennungskontext, Story-Antworten und iterative Hashtag-Strategie.
-- **KI-TikTok-Management** — Untertitel- und Hook-Generierung, Kommentarspalten-Triage in großem Umfang und Trend-Monitoring mit automatisch markierten Reaktionsmöglichkeiten.
-- **KI-Management für Threads, Bluesky, Mastodon und Facebook** — Verfassen und Planen im nativen Format für föderierte und etablierte Social-Graphs.
-- **YouTube-, Pinterest- und Reddit-Operationen** — Beschreibungstexte verfassen, Community-Management-Antworten, subreddit-bewusster Tonfall und Pinnwand-Kuratierung.
-- **Multi-Plattform-Syndication** — Ein Briefing erzeugt plattformnative Ausgaben (Thread für X, Artikel für LinkedIn, Carousel für Instagram, Hook-Skript für TikTok) ohne manuelle Umformatierung.
-
-Weil das Team in normaler Sprache beschrieben wird, können Sie einen ganzen KI-Social-Media-Marketing-Betrieb — etwa fünf Plattformen für drei Marken — in einem Gespräch aufsetzen, und jede spätere Policy-Änderung wird als Beleg festgehalten.
-
-## KI-Social-Media-Management-Tools, ehrlich verglichen
-
-| Funktion | Buffer / Hootsuite / Sprout AI | Predis / FeedHive / Postwise | OpenLegion |
-|---|---|---|---|
-| **Autonomie** | Entwurfshilfe + Scheduling | KI-generierte Post-Varianten | Vollständige Agenten-Schleife: Lesen, Entscheiden, Posten, Antworten |
-| **Logins** | SaaS hält Ihre OAuth-Tokens | SaaS hält Ihre OAuth-Tokens | Credentials im Vault; das Modell hält immer nur ein Handle |
-| **Pro-Konto-Isolation** | Geteilte SaaS-Infrastruktur | Geteilte SaaS-Infrastruktur | Ein Agent pro Konto, separates Gedächtnis und Credit-Budget |
-| **Reply-/DM-Bearbeitung** | Manuelles Postfach-UI | Manuelles Postfach-UI | Autonom mit Policy-Leitplanken und menschlicher Eskalation |
-| **Kostenkontrollen** | Sitzbasierter Plan | Sitzbasierter Plan | Pro-Agent-Credit-Budget mit Hartabschaltung |
-| **Posting-Kadenz** | Visueller Scheduler | Visueller Scheduler | Zeitpläne — festgehalten, nachvollziehbar, auditierbar |
-| **Multi-Account** | Ja, in einem Dashboard | Ja, in einem Dashboard | Ja, mit strikter Isolation zwischen Konten |
-| **Modellwahl** | LLM des Anbieters | LLM des Anbieters | Modell-Presets Smartest, Smart und Normal |
-| **Selbst hostbar** | Nein | Nein | Archivierte V1-Engine (PolyForm Perimeter 1.0.1) |
-| **Geeignet für** | Teams mit scheduler-zentriertem Workflow | Schnelle Post-Generierung | Teams, die autonomen Multi-Account-Social-Betrieb fahren |
-
-Für einen tieferen Blick darauf, wie OpenLegion mit alternativen Agenten-Runtimes darunter abschneidet, siehe den vollständigen [Framework-Vergleichshub](/comparison).
-
-## Eine praxistaugliche Social-Agent-Flotte aus einem einzigen Prompt
-
-In OpenLegion beschreiben Sie das gewünschte Team, und die Plattform stellt es bereit. Ein typisches Social-Team könnte so aussehen:
-
-- **Editor-Agent** — verantwortet den Content-Kalender, wählt Themen aus einer Recherche-Quelle, verfasst Threads, delegiert an Spezialisten.
-- **Poster-Agent** — empfängt genehmigte Entwürfe, postet in Kadenz auf eine bestimmte Plattform, übernimmt plattformspezifische Formatierung (Thread vs. einzelner Tweet vs. Carousel).
-- **Replier-Agent** — beobachtet Erwähnungen und DM-Stream, verfasst Antworten, postet konfidenzbasiert oder eskaliert den Rest in einen Slack-Kanal.
-- **Engager-Agent** — bearbeitet eine kuratierte Zielliste, liked und antwortet sinnvoll in ratengrenzten Tempo.
-- **Analyst-Agent** — zieht nächtlich Metriken, fasst zusammen, was funktioniert hat, und aktualisiert das Briefing des Editors.
-
-Jeder trägt sein eigenes Budget, eigene Credentials im Vault und persistentes Gedächtnis dessen, was funktioniert hat, und jede Aufgabe läuft gesandboxt. Arbeit wird als Ziele → Aufgaben → Agenten organisiert, sodass der Editor weiß, was der Analyst gelernt hat, und der Poster weiß, welchen Thread der Editor freigegeben hat.
-
-```text
-1. Mit einem eingeladenen Google-Konto bei app.openlegion.ai/sign-in anmelden — es gibt nichts zu installieren.
-2. Beschreiben Sie dem Assistenten die Aufgabe.
-3. Prüfen Sie die gelieferte Datei im Chat.
-```
-
-## Gebaut für Agenturen, Creator und Inhouse-Marketing-Teams
-
-KI-Social-Media-Management für Agenturen ist einer der lautesten Anwendungsfälle in dieser Kategorie. Eine Agentur mit 30 Kundenkonten kann nicht manuell 30 Postfächer triagieren oder 30 Content-Kalender schreiben — und die SaaS-Scheduler zwingen pro-Platz-Pricing auf, das linear mit Kunden skaliert. OpenLegions Pro-Agent-Isolation kehrt diese Ökonomie um: ein Agent pro Kundenkonto, separates Budget, separates Gedächtnis und eine Policy-Engine, in der ein leitender Stratege die Policy aller an einer Stelle ändern kann.
-
-Gängige Deployment-Muster nach Teamtyp:
-
-- **Marketing-Agenturen** — Ein Agenten-Team pro Kundenkonto, separate Credentials im Vault, kundenspezifische Credit-Budgets, zentrale Reporting-Ansicht. Bitten Sie den Assistenten um ein Agentur-Setup, und er erstellt die nötigen Teammitglieder — der schnellste Weg zu KI-Social-Media-Management für Agenturen mit zehn oder mehr Marken.
-- **Creator und Personal Brands** — Ein Gründerstimmen-Agent, der Threads im persönlichen Stil verfasst, ein Engager, der Beziehungen auf einer Zielliste pflegt, und ein DM-Responder, der eingehende Geschäftsanfragen qualifiziert, bevor er Ihr Handy klingeln lässt.
-- **Inhouse-Marketing-Teams** — Ein Editor-Agent, der den Redaktionskalender verantwortet, Langform-Inhalte verfasst und an plattformspezifische Poster und Replier delegiert — mit Freigabe des Eigentümers, bevor etwas Dritte erreicht.
-- **E-Commerce-Marken** — Produkt-Launch-Berichterstattung automatisiert über X, Instagram und TikTok, mit DM-basiertem Kundenservice, der echte Probleme über einen Replier-Agenten in einen Slack-Kanal eskaliert.
-- **SaaS-Unternehmen** — Gründerstimme auf X und LinkedIn, wachstumsorientiertes Engagement auf einer kuratierten Zielliste von ICP-Accounts und Inbound-Lead-Qualifizierung per DM-Auto-Reply mit Kalender-Übergabe für warme Interessenten.
-
-Ob Sie das beste KI-Social-Media-Management-Tool für eine Fünf-Kunden-Agentur suchen oder einen auditierbaren KI-Social-Media-Manager für eine regulierte Branche — das zugrundeliegende Primitiv ist dasselbe: Agenten, die sich unter selbst geschriebenen Leitplanken selbst betreiben.
-
-## OpenLegions Standpunkt
-
-Die Kategorie KI-Social-Media-Management ist heute größtenteils ein Marketing-Label auf den Schedulern von gestern. Die schwierigen Teile autonomer Social-Operations — Credential-Isolation über viele Konten hinweg, deterministische Posting-Kadenz, die Plattformen nicht bestrafen, harte Kostendecken auf LLM-getriebenen Reply-Schleifen und Audit-Trails für jede Aktion eines Agenten im Namen einer Marke — sind Infrastruktur-Probleme, keine Prompt-Probleme.
-
-Wenn Ihr Team drei Posts pro Woche verfassen muss, reicht ein Scheduler mit Generieren-Knopf. Wenn Sie Social als 24/7-Kanal betreiben, in dem Agenten Engagement vorantreiben, eingehende DMs qualifizieren und in Minuten auf Erwähnungen reagieren, brauchen Sie Agenten-Plattform-Infrastruktur darunter. Das ist OpenLegion — und das ist die Lücke, die die meisten anderen Tools in dieser Kategorie nicht schließen.
+Ein Scheduler mit einem „Generieren“-Knopf liefert Ihnen einen Entwurf, wenn Sie danach fragen. Ein Agent wird einmal eingerichtet und arbeitet dann nach Zeitplan. Er führt einen Kalender, folgt Anweisungen, die Sie bearbeiten können, arbeitet innerhalb eines Ausgabenlimits und fragt, bevor etwas hinausgeht. Beides passt inzwischen zusammen: Der Scheduler hält die Warteschlange und die Logins für die Netzwerke, und der Agent füllt sie, einen freigegebenen Beitrag nach dem anderen. Wenn Ihr Posting bereits reibungslos läuft und Sie nur ab und zu Hilfe bei einer Caption möchten, reicht die eingebaute KI eines Schedulers. Wenn die Lücke darin besteht, jede Woche in einem einheitlichen Ton dranzubleiben, ist das die Aufgabe eines Agenten. Die Seite [KI-Agenten-Plattform](/learn/ai-agent-platform) erklärt die Laufzeitumgebung darunter, und der [Vergleichs-Hub](/comparison) stellt OpenLegion anderen Agenten-Tools gegenüber.
 
 ## CTA
 
-**Bereit, autonome Social-Media-Agenten bereitzustellen?**
-[Rundgang durch die App](/app) | [Dokumentation der V1-Engine (archiviert)](https://docs.openlegion.ai) | [Rundgang durch die App](/app)
+**Sie möchten einen Agenten, der Ihre Woche entwirft und auf Ihr OK wartet?**
+[App-Rundgang ansehen](/app) | [Anmelden oder Zugang anfragen](https://app.openlegion.ai/sign-in)
 
 ---
 
@@ -192,48 +96,28 @@ Wenn Ihr Team drei Posts pro Woche verfassen muss, reicht ein Scheduler mit Gene
 
 ### Was ist KI-Social-Media-Management?
 
-KI-Social-Media-Management ist der Einsatz autonomer KI-Agenten zur Planung, Erstellung, Veröffentlichung und Interaktion auf Social-Plattformen im Namen einer Marke oder eines Betreibers. Im Gegensatz zu KI-Schreibtools, die nur Post-Entwürfe erzeugen, liest ein agentenbasiertes System eingehende Antworten und DMs, entscheidet über Antworten, postet in definierter Kadenz und eskaliert Anomalien an Menschen — alles ohne manuelles Einreihen.
+Es bedeutet, KI-Agenten einzusetzen, die Social-Media-Beiträge nach Zeitplan planen, recherchieren und entwerfen, während ein Mensch freigibt, was veröffentlicht wird. In OpenLegion arbeitet der Agent nach Anweisungen, die Sie bearbeiten können, führt ein Gedächtnis, das Sie einsehen und aus dem Sie ihn Dinge vergessen lassen können, und liefert Entwürfe, die Sie prüfen.
 
-### Wie unterscheidet sich das von Buffer, Hootsuite oder Sprout Social AI?
+### Kann OpenLegion direkt auf X, LinkedIn, Instagram oder TikTok posten?
 
-Buffer, Hootsuite und Sprout Social bieten KI als Schreibassistent innerhalb eines manuellen Scheduling-Produkts — ein Mensch betreibt weiterhin das Postfach, wählt aus, was gepostet wird, und klickt auf Senden. OpenLegion ist eine Agenten-Plattform, die die Schleife betreibt: lesen, was hereinkam, Antworten verfassen, einen Zeitplan abarbeiten und für Ihre Freigabe stoppen, bevor etwas Dritte erreicht. Die beiden Kategorien lösen unterschiedliche Probleme.
+Nicht direkt. Es gibt keine eingebaute Verbindung zu irgendeinem sozialen Netzwerk. Wenn Sie Buffer nutzen, verbinden Sie es auf der Seite **Apps** der App; dann kann der Agent Entwürfe in Ihre Buffer-Warteschlange stellen, wobei jeder Beitrag auf Ihre Freigabe wartet. Andernfalls entwirft der Agent den Text für jede Plattform, und Sie veröffentlichen ihn mit dem Scheduler oder der App, die Sie bereits nutzen.
 
-### Kann KI ein Social-Media-Konto wirklich vollständig managen?
+### Kann ich bei jedem Beitrag einen Menschen im Loop behalten?
 
-Für die meisten operativen Aufgaben ja — Posten in Kadenz, Entwurfserstellung, Erwähnungs-Triage, DM-Auto-Reply mit Eskalation, Engagement auf kuratierten Ziellisten und Metriken-Zusammenfassungen können autonom laufen. Aufgaben, die von einem Menschen im Loop profitieren — finale Freigabe hochrelevanter Posts, Krisenkommunikation und Wechsel in der Kreativstrategie — sollten Eskalations-Gates statt autonome Entscheidungen sein. Ziel ist, der KI die routinemäßigen 90 % zu geben und die Urteils-10 % an eine Person zu routen.
+Ja, und Sie müssen dafür nichts einrichten. Der Agent fragt, bevor er etwas in Ihrem Namen sendet, daher erscheint jeder Beitrag, den er für Buffer vorschlägt, und jede E-Mail, die er senden würde, als Freigabekarte im Chat. **Approve** erlaubt genau diese eine Aktion, **Reject** verwirft sie. Sie können wählen, eine E-Mail zu erhalten, wenn etwas Ihr OK braucht.
 
-### Ist es sicher, einem KI-Agenten meinen Social-Media-Login zu geben?
+### Ist es sicher, einen KI-Agenten für die Social-Media-Kanäle meiner Marke einzusetzen?
 
-Das hängt vollständig davon ab, wie die Credentials gespeichert werden. Bei OpenLegion liegen Ihre Social-Media-Logins, OAuth-Tokens und Session-Cookies in einem Vault und werden außerhalb des Modells injiziert, das immer nur ein Handle hält. Jede Verwendung eines Credentials wird als Beleg festgehalten, den der Eigentümer lesen kann. Selbst ein vollständig kompromittierter Agent kann das Kontopasswort oder Refresh-Token nicht exfiltrieren. Bei SaaS-Tools, die Ihre Tokens im Backend speichern, müssen Sie dem Anbieter vertrauen; hier hält das Modell das Geheimnis überhaupt nie.
+Der Agent braucht nie Ihre Passwörter für soziale Netzwerke. Buffer wird über die eigene Anmeldung von Buffer verbunden, und Sie können die Verbindung jederzeit unter **Apps** trennen. In verbundenen Apps wartet alles, was in Ihrem Namen hinausgehen, Geld ausgeben oder etwas löschen oder überschreiben würde, auf Ihre Freigabe, und Sie legen fest, welche Websites der gehostete Browser nutzen darf. Wenn ein Agent einen API-Schlüssel braucht, öffnet er ein sicheres Formular, damit der Schlüssel nicht im Gespräch landet.
 
-### Was kostet KI-Social-Media-Management?
+### Was kostet KI-Social-Media-Management bei OpenLegion?
 
-[OpenLegion App](/app) ist auf Einladung zugänglich. OpenLegion teilt die Preise für die [Platform](/pricing) interessierten Partnern direkt mit.
+OpenLegion App ist ausschließlich kostenpflichtig, ohne kostenlosen Tarif und ohne Testphase. Plus kostet 20 $ im Monat mit 10.000 Credits. Pro kostet 50 $ im Monat mit 30.000 Credits und der Möglichkeit, Ihren eigenen Schlüssel eines KI-Anbieters zu nutzen. Beide Tarife bieten die Einstellungen Fast und Thorough. Zusätzlich gilt ein Tageslimit (standardmäßig 1.000 Credits, einstellbar von 250 bis 5.000), jede Aufgabe reserviert ihre Credits, bevor sie startet, und am Limit stoppt die Arbeit, bis es zurückgesetzt wird, ohne Aufladungen. Entwickler, die Agenten einbetten, finden Informationen zu den [Partnerpreisen](/pricing).
 
-### Welche Social-Plattformen werden unterstützt?
+### Funktioniert es für Agenturen, die mehrere Kunden betreuen?
 
-OpenLegion-Agenten können für jede Plattform planen, entwerfen und triagieren, auf der Ihr Team postet. Dazu zählen X/Twitter, LinkedIn, Instagram, Threads, Bluesky, Mastodon, TikTok, Facebook, YouTube, Pinterest, Reddit und Discord. Connectors zum Start sind Google Calendar und die von Ihnen ausgewählten Google-Drive-Dateien, und alles, was in Ihrem Namen Dritte erreicht, stoppt zuvor für eine Freigabe des Eigentümers. Jedes Konto gehört seinem eigenen Agenten.
+Teilweise. Geben Sie jedem Kunden einen eigenen Agenten mit getrennten Anweisungen, getrenntem Gedächtnis und getrennten Zeitplänen, und geben Sie die Beiträge jedes Kunden im Chat des jeweiligen Agenten frei. Tarif, Ausgabenlimit und verbundene Apps gehören zu Ihrem einen Workspace, und die App hat keine Kunden-Logins und keine Abrechnung pro Kunde. Das passt besser zu Freelancern oder einer kleinen Agentur, die von einer Person geführt wird, als zu einem Team.
 
-### Wie vermeidet ein KI-Social-Media-Agent, als Spam markiert zu werden?
+### Wie starte ich?
 
-Durch deterministische Rate-Limits und Kadenz im menschlichen Tempo. OpenLegions Zeitpläne erlauben es, exakte Post- und Engagement-Raten pro Agent zu definieren — zum Beispiel eine Antwort alle 12 Minuten, 25 Likes pro Tag, drei Follows pro Stunde. Diese Limits prüft die Policy-Engine, bevor die Aktion geschieht, statt sie höflich vom LLM zu erbitten. Agenten, die eine Rate-Obergrenze erreichen, stoppen und warten; Agenten, die Rate-Limit-Antworten der Plattform erkennen, drosseln automatisch.
-
-### Kann ich einen Menschen für sensible Posts im Loop halten?
-
-Eingeladene Nutzer können dem Assistenten Aufgaben zuweisen und Dateien im Chat prüfen.
-
-### Was ist das beste KI-Social-Media-Management-Tool 2026?
-
-Das beste KI-Social-Media-Management-Tool hängt davon ab, ob Ihr Team einen Scheduler mit KI-Unterstützung oder eine autonome Agenten-Plattform braucht. Buffer, Hootsuite und Sprout Social bleiben starke Optionen, wenn ein Mensch das Postfach bedient und auswählt, was gepostet wird. OpenLegion ist die bessere Wahl, wenn Sie Agenten brauchen, die die Schleife autonom betreiben — Erwähnungen lesen, Antworten verfassen, in Kadenz posten und Budget- sowie Policy-Leitplanken über viele Konten hinweg respektieren.
-
-### Ist OpenLegion Open-Source oder kostenlose KI-Social-Media-Management-Software?
-
-Die archivierte V1-Engine steht unter der PolyForm Perimeter License 1.0.1. OpenLegion betreibt die aktuelle App und die Platform als gehostete Dienste. OpenLegion App ist auf Einladung zugänglich.
-
-### Funktioniert OpenLegion als KI-Social-Media-Management für Agenturen mit vielen Kunden?
-
-Ja — Agenturen sind ein primärer Anwendungsfall. Bitten Sie den Assistenten um ein Multi-Client-Setup, und er erstellt die nötigen Teammitglieder: ein Agenten-Team pro Kunde, separate Credentials im Vault, kundenspezifische Credit-Budgets und eine zentrale Reporting-Ansicht über das gesamte Buch hinweg. Einen Agenten anzulegen geht sofort, die ersten drei Kunden-Teams dauern also Minuten.
-
-### Wie starte ich mit KI-Social-Media-Management auf OpenLegion?
-
-[OpenLegion App](/app) ist auf Einladung zugänglich. Bitten Sie den Assistenten im Chat um einen Entwurf und prüfen Sie die gelieferte Datei.
+Der Zugang zu OpenLegion App erfolgt auf Einladung. Fragen Sie Zugang an, und [melden Sie sich an](https://app.openlegion.ai/sign-in), sobald Sie eingeladen sind. Der [App-Rundgang](/app) zeigt, wie Sie im Chat Arbeit zuweisen und die Datei prüfen, die Ihr Assistent liefert.

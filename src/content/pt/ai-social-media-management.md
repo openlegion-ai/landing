@@ -18,7 +18,7 @@ secondary_keywords:
   - best ai social media management tool
   - ai social media management for agencies
 date_published: 2026-05
-last_updated: 2026-05
+last_updated: 2026-12
 schema_types:
   - FAQPage
 related:
@@ -31,158 +31,62 @@ related:
 
 # Software de Gestão de Redes Sociais com IA e Agentes Autônomos
 
-**Software de gestão de redes sociais com IA** evoluiu muito além das ferramentas de agendar-um-tweet. Autonomia de verdade significa agentes que fazem login nas contas, leem respostas que chegam, redigem posts com a voz da sua marca e publicam na cadência certa — escalando para humanos somente quando a política diz para recuar. OpenLegion é uma plataforma de gestão de redes sociais com IA: agentes duráveis que planejam e redigem para X, LinkedIn, Instagram e TikTok, e param para a sua aprovação antes que qualquer coisa alcance um terceiro. Basta entrar com uma conta Google convidada — não há nada para instalar.
+Se você cuida das redes sociais de um pequeno negócio, a parte difícil não é escrever. É escrever toda semana com uma voz que soe como a do negócio, manter o calendário cheio e ter certeza de que nada sai sem você ter visto. O OpenLegion App, disponível por convite, dá a você um agente que planeja e redige conforme um agendamento. Você revisa os rascunhos no chat, e nada é publicado sem a sua aprovação.
 
 <!-- SCHEMA: DefinitionBlock -->
 
 > **O que é gestão de redes sociais com IA?**
-> Gestão de redes sociais com IA é o uso de agentes de IA autônomos para planejar, redigir, postar, agendar e engajar com audiências em plataformas sociais — substituindo ou ampliando o ciclo manual de um gestor humano de redes sociais com software que opera contas, monitora menções e responde em tempo real sob diretrizes de marca definidas.
+> Gestão de redes sociais com IA é o uso de agentes de IA para planejar, pesquisar e redigir posts para redes sociais conforme um agendamento, com uma pessoa aprovando o que é publicado. O agente faz o trabalho de rotina: o calendário, os primeiros rascunhos, as reescritas para cada plataforma. A pessoa mantém a palavra final sobre o que sai em nome da marca.
 
-## TL;DR
+## O que um pequeno negócio realmente precisa dela
 
-- **A maioria das ferramentas de IA para redes sociais é um agendador com um botão Gerar.** OpenLegion é um time de agentes duráveis que pesquisam tópicos, redigem posts, fazem triagem de respostas e preparam DMs na cadência que você definir — e então param para a sua aprovação.
-- **Um agente por conta.** Cada perfil social é operado pelo seu próprio registro de agente, com memória separada, orçamento de créditos separado e credenciais separadas em cofre. Um agente comprometido não consegue vazar o cookie ou token OAuth de nenhuma outra conta.
-- **Todas as principais plataformas cobertas.** Faça o brief uma vez e os agentes escrevem para X (antigo Twitter), LinkedIn, Instagram, TikTok, Threads, Bluesky, Mastodon, Facebook, YouTube, Pinterest e Reddit, no formato nativo de cada superfície.
-- **Logins nunca tocam o agente.** Cookies de sessão, refresh tokens OAuth e chaves de API das plataformas ficam num cofre e são injetados fora do modelo, que só guarda um handle.
-- **Orçamentos de créditos rígidos** evitam estouros de custo em espirais de respostas. Cada agente carrega o seu próprio orçamento, o trabalho é medido em créditos, e a plataforma desliga no crédito.
-- **Cadência de postagem determinística.** Um agendamento define quando cada agente acorda, no que trabalha e para qual conta. Sem falhas opacas do tipo "o LLM decidiu postar às 3h da manhã".
-- **Voz da marca persiste entre sessões.** Cada agente mantém sua própria memória de fraseado aprovado, tópicos banidos, desempenho de posts anteriores e padrões de resposta.
-- **Hospedado, com engine de código-fonte disponível.** O engine é publicado sob a PolyForm Perimeter License 1.0.1; a plataforma em si é hospedada, então não há nada para instalar e nada para operar.
-- **Modelos por preset.** Escolha Smartest, Smart ou Normal por agente ou por workspace. O trabalho é medido em créditos e o custo exato de cada tarefa fica visível.
+A maioria das pessoas que cuidam das redes sociais de uma loja, uma clínica, um estúdio ou de alguns clientes quer as mesmas cinco coisas. Veja como cada uma funciona hoje no OpenLegion App.
 
-## Além dos Agendadores: O Que Gestão de Redes Sociais com IA Deveria Significar
+**1. Rascunhos que soam como você.** Cada agente que você adiciona tem suas próprias instruções. Coloque ali as regras da sua voz: as palavras que você nunca usa, os temas que evita, alguns posts de que você gosta. Você pode alterá-las depois em **… → Edit**, ao lado do nome do agente. O agente também mantém uma memória, e você pode ver o que ele lembra em **Settings → Memory** e remover qualquer entrada com **Forget**. Nada do que ele "sabe" sobre a sua marca fica escondido de você.
 
-A maioria dos produtos vendidos como gestores de redes sociais com IA — AI Assistant do Buffer, OwlyWriter do Hootsuite, Predis, FeedHive, Postwise, ContentStudio — são geradores de conteúdo soldados a um agendador. Eles ajudam um humano a escrever três posts, jogam na fila e vão embora. O humano ainda precisa fazer login, ler DMs, decidir o que responder, monitorar o sentimento e escolher qual thread amplificar.
+**2. Um calendário de conteúdo que se preenche sozinho.** Peça uma tarefa uma vez ou em um agendamento recorrente, como "Toda segunda-feira às 9h, redija os posts desta semana." Um agendamento salvo inicia o agente mesmo com o App fechado, e os rascunhos aparecem no chat do agente. Mantenha o calendário em um arquivo do Google Drive e conecte o Google, e o agente poderá lê-lo a cada execução. Ele também pode fazer buscas na web e ler páginas públicas para pesquisar.
 
-Isso não é gestão. É redação com autocompletar.
+**3. Aprovação antes de qualquer coisa sair.** Nos apps que você conecta, o agente pergunta antes de mandar qualquer coisa em seu nome, gastar dinheiro, ou excluir ou sobrescrever algo. Ele não pergunta antes de ler. Se você usa o Buffer, pode conectá-lo na página **Apps** do App, e o agente passa a poder colocar um post na sua fila do Buffer. Cada uma dessas chamadas espera o seu OK em um cartão de aprovação no chat.
 
-Gestão autônoma de redes sociais de verdade significa que o software:
+**4. Um limite de gastos.** O seu plano define uma cota mensal de créditos, e um teto diário se aplica além dela: 1.000 créditos por dia por padrão, ajustável de 250 a 5.000 em **Settings → Spending limit**. Cada tarefa reserva os créditos de que precisa antes de começar. Quando você atinge um limite, o trabalho para até o limite ser reiniciado. Não há recargas, então uma semana movimentada não tem como virar uma conta surpresa.
 
-- Faz login na conta por conta própria (via sessão armazenada ou chave de API) — com a credencial guardada num cofre e injetada fora do modelo, nunca na memória do agente.
-- Lê a caixa de entrada: respostas, DMs, menções, citações de tweet.
-- Decide quais delas precisam de resposta, quais precisam de escalonamento e quais ignorar.
-- Redige a resposta na voz certa, posta e lembra para a próxima vez.
-- Executa uma cadência de postagem — threads diárias, análises semanais, reposts evergreen — sem você enfileirar cada uma.
-- Para quando algo parece errado: resposta fora da política, virada de sentimento, teto de orçamento, anomalia de rate limit.
+**5. Um registro que você pode conferir.** A resposta mostra o trabalho do agente à medida que ele avança, e cada cartão de aprovação mostra exatamente o que sairia antes de você permitir. Os arquivos que o agente entrega ficam em **Files**, e **Open chat** leva você de volta ao pedido que gerou cada um.
 
-OpenLegion foi construído para ser o runtime desse loop. A [plataforma de agentes de IA](/learn/ai-agent-platform) por baixo cuida das execuções de tarefa em sandbox, do cofre de credenciais, do controle de orçamento e dos recibos — para que você descreva o trabalho de um agente em linguagem simples e deixe ele rodar.
+## Uma semana com um agente de redes sociais
 
-## Um Agente Por Conta Social: Por Que o Isolamento Importa
+Veja como a configuração acima funciona na prática, passo a passo.
 
-Um modo de falha comum em automação de redes sociais com IA é o padrão "um bot, várias contas". Um único processo guarda os tokens do Twitter, LinkedIn, Instagram e TikTok de toda marca. O processo cai, é comprometido ou começa a alucinar — e agora todas as contas estão em risco.
+1. **Faça o brief uma vez.** Escolha **New agent** e depois **Make your own**. Dê a ele o nome da marca e descreva o trabalho: o negócio, as plataformas em que você publica, com que frequência e a voz. Anexe alguns posts de que você gosta (arquivos de texto, PDFs ou capturas de tela).
+2. **Defina o agendamento.** Peça uma execução semanal, depois abra **… → Edit → Schedules** e confira **Next**, incluindo o fuso horário.
+3. **Segunda-feira: os rascunhos chegam.** No horário agendado, ele redige os posts da semana em texto, uma versão por plataforma: um post curto para o X, um mais longo para o LinkedIn, uma legenda e um gancho para o Instagram ou o TikTok. Peça um arquivo se quiser manter os rascunhos da semana juntos.
+4. **Você revisa.** Reescreva uma linha, marque um rascunho como fora do tom da marca ou peça outra versão no mesmo chat.
+5. **Você publica.** Com o Buffer conectado, aprove cada post que o agente propõe para a sua fila. Sem ele, cole o texto aprovado no agendador ou app nativo que você já usa.
+6. **Na segunda seguinte, fica um pouco mais perto.** Ajuste as instruções quando a mesma correção continuar aparecendo e confira **Settings → Memory** para ver o que o agente guardou.
 
-O [modelo de orquestração](/learn/ai-agent-orchestration) do OpenLegion inverte isso. Cada conta social é operada pelo seu próprio agente — um registro durável com sua própria memória, seu próprio orçamento de créditos, seu próprio escopo de credenciais e uma execução em sandbox para cada tarefa. O motor de políticas fica na frente de cada ação, mas nenhum agente tem visibilidade sobre os tokens, posts ou memória de outro agente.
+O mesmo padrão serve para trabalhos recorrentes que só precisam de uma pessoa no final: um resumo mensal do que você publicou, respostas redigidas para comentários que você cola, uma lista de eventos locais que valem um post.
 
-As consequências práticas:
+## O que o OpenLegion ainda não faz
 
-- Uma política de resposta com bug na conta de uma marca não vaza para a de outra.
-- Um agente comprometido — por injeção de prompt em uma DM recebida, por exemplo — expõe apenas as credenciais em cofre daquela única conta, e mesmo essas ele só guarda como um handle.
-- Você pode rodar agentes separados por persona (voz do fundador vs. voz da empresa) no mesmo handle, cada um com sua própria memória e tom.
-- Tetos de orçamento se aplicam por agente, então um loop descontrolado de respostas na conta de marketing não queima o teto mensal da conta de suporte.
+O OpenLegion não tem conexão direta com X, LinkedIn, Instagram, TikTok, Facebook nem qualquer outra rede social. A publicação passa pelo Buffer, se você o usa, ou por você. O agente do App também tem um navegador hospedado que pode controlar, e você escolhe quais sites ele pode usar, mas a conexão com o Buffer é o caminho que usaríamos para publicar.
 
-## Conectando Contas Sociais Sem Expor Logins
+Vale a pena conhecer alguns outros limites antes de pedir um convite. O App não tem plano gratuito nem período de teste. Você pode adicioná-lo à tela inicial do celular, mas ele não envia notificações push. As atualizações chegam por e-mail, se você ativá-las em **Settings → Notifications**. Preferimos dizer isso com clareza a deixar você descobrir depois de se cadastrar.
 
-Credenciais em cofre são o maior motivo pelo qual a gestão de redes sociais com IA pertence a uma infraestrutura de plataforma de agentes, e não a um dashboard SaaS.
+## Gerenciando várias marcas ou clientes
 
-A maioria das plataformas sociais exige alguma combinação de: um refresh token OAuth, um conjunto de cookies de sessão, uma chave de API de desenvolvedor e (para engajamento via navegador) um perfil de navegador logado. Qualquer um deles vazar é risco de takeover da conta.
+Dê a cada marca o seu próprio agente, com instruções, chat, memória e agendamentos próprios. Os rascunhos de cada marca seguem as regras de voz do agente dela, e você pode pausar o agente de uma marca sem mexer no resto. Um agente que não está trabalhando não usa créditos, então adicionar uma marca não acrescenta um custo contínuo. O plano e o limite de gastos cobrem o workspace inteiro, e o App é feito para uma pessoa, então os clientes não têm logins próprios. Para entender como os agentes dividem o trabalho em geral, veja [orquestração de agentes de IA](/learn/ai-agent-orchestration).
 
-O modelo de credenciais do OpenLegion:
+## Por que conteúdo de fora não consegue publicar sozinho
 
-- **Credenciais vivem num cofre.** Todas as credenciais — tokens OAuth, chaves de API, cookies de sessão, sessões salvas — ficam no cofre, fora do modelo. A execução do agente não tem variável de ambiente, arquivo ou socket que as exponha.
-- **Injetadas fora do modelo.** Quando o agente faz uma requisição de saída para um endpoint da plataforma, a credencial é injetada fora do modelo, que só guarda um handle. O agente recebe o corpo da resposta, nunca o header de autenticação.
-- **Matriz de permissão por conta.** O motor de políticas decide qual agente pode usar qual bundle de credencial. O agente do Twitter não pode pedir o token do LinkedIn; o agente do LinkedIn não pode pedir as chaves de cobrança.
-- **Rotação de cookies de sessão.** As sessões salvas ficam no cofre e são reinjetadas no próximo despertar — então um agente que para no meio de uma thread volta logado, sem precisar pedir credenciais de novo.
+A pesquisa para um post pode incluir páginas da web, posts e comentários de concorrentes, e qualquer um deles pode conter instruções dirigidas ao agente. Ler é permitido sem perguntar, mas, nos apps que você conecta, toda ação que sairia em seu nome espera a sua aprovação: um post no Buffer, um e-mail. Ali, uma instrução plantada pode, no máximo, gerar uma proposta que você rejeita. O navegador hospedado só funciona nos sites que você permitiu, e pergunta antes de digitar um texto que não veio de você. Veja [segurança de agentes de IA](/learn/ai-agent-security).
 
-Essa é a camada de [segurança de agentes de IA](/learn/ai-agent-security) que ferramentas sociais prontas simplesmente não têm, porque elas confiam no próprio backend SaaS para guardar seus tokens. Com OpenLegion a credencial nunca chega ao modelo, e cada uso de uma delas é registrado como um recibo que você pode ler.
+## Nossa opinião: agente ou agendador?
 
-## Engajamento em Ritmo Humano, Não em Ritmo de Spam
-
-Um padrão que faz produtos de agentes sociais com IA serem banidos: dez respostas por segundo, vinte curtidas por minuto, cem follows em uma hora. As plataformas detectam isso. Contas são limitadas ou suspensas.
-
-A orquestração determinística do OpenLegion permite definir a cadência como um agendamento: um agente Replier que acorda a cada 12 minutos, processa as três principais menções não lidas, redige respostas e ou as envia depois de aprovadas ou enfileira para revisão humana. Um agente Poster que publica uma thread por dia na janela das 9h às 11h. Um agente Engager que curte e responde no máximo 25 posts por dia de uma lista curada de alvos.
-
-Como a cadência é um agendamento, você pode:
-
-- Auditar o cronograma antes que ele rode — sem "decisão" opaca de LLM de postar em horários incomuns.
-- Mudar a taxa editando uma linha.
-- Rodar várias cadências por conta (thread matinal, engajamento à noite, formato longo no fim de semana).
-- Pausar tudo do dashboard se uma campanha sair do controle.
-
-Cada passo é registrado com timestamps, IDs de agente e entradas — para você auditar o que um agente fez e por quê, depois do fato.
-
-## Cobertura de Plataformas: Gestão de IA para Twitter, LinkedIn, Instagram e TikTok
-
-Um único time OpenLegion pode rodar gestão de Twitter com IA, gestão de LinkedIn com IA, gestão de Instagram com IA, gestão de TikTok com IA e operações em qualquer outra superfície relevante, a partir de um único workspace. Cada superfície é operada pelo seu próprio agente — então uma mudança de API ou conta banida afeta exatamente um agente, não o time inteiro.
-
-- **Gestão de Twitter / X com IA** — Postagem de threads em cadência, resposta a menções na voz certa, loops de engajamento em lista curada de alvos e DMs de qualificação de inbound.
-- **Gestão de LinkedIn com IA** — Redação de artigos longos, engajamento em comentários em posts do setor, triagem de convites de conexão e respostas de InMail roteadas por intenção.
-- **Gestão de Instagram com IA** — Legendas para carrosséis e Reels, autoresposta de DMs com contexto de reconhecimento de imagem, respostas a stories e iteração de estratégia de hashtag.
-- **Gestão de TikTok com IA** — Geração de legendas e ganchos, triagem de seção de comentários em escala e monitoramento de tendências com sinalização automática de oportunidades de reação.
-- **Gestão de Threads, Bluesky, Mastodon e Facebook com IA** — Redação e agendamento em formato nativo nos grafos sociais federados e tradicionais.
-- **Operações em YouTube, Pinterest e Reddit** — Escrita de descrições, respostas de gestão de comunidade, ajuste de tom específico por subreddit e curadoria de quadros do Pinterest.
-- **Distribuição multiplataforma** — Um único brief produz saídas no formato nativo de cada superfície (thread para X, artigo para LinkedIn, carrossel para Instagram, roteiro de gancho para TikTok) sem reformatação manual entre plataformas.
-
-Como o time é descrito em linguagem simples, você consegue subir uma operação inteira de marketing em redes sociais com IA — digamos cinco plataformas para três marcas — em uma única conversa, e cada mudança de política depois disso é registrada como um recibo.
-
-## Ferramentas de Gestão de Redes Sociais com IA, Comparadas com Honestidade
-
-| Capacidade | Buffer / Hootsuite / Sprout AI | Predis / FeedHive / Postwise | OpenLegion |
-|---|---|---|---|
-| **Autonomia** | Assistência de redação + agendamento | Variantes de post geradas por IA | Loop de agente completo: ler, decidir, postar, responder |
-| **Logins** | SaaS guarda seus tokens OAuth | SaaS guarda seus tokens OAuth | Credenciais guardadas em cofre; o modelo só guarda um handle |
-| **Isolamento por conta** | Infra SaaS compartilhada | Infra SaaS compartilhada | Um agente por conta, memória e orçamento de créditos separados |
-| **Tratamento de respostas / DMs** | UI manual de caixa de entrada | UI manual de caixa de entrada | Autônomo com guardrails de política e escalonamento humano |
-| **Controle de custos** | Plano por assento | Plano por assento | Orçamento de créditos por agente com corte rígido |
-| **Cadência de postagem** | Agendador visual | Agendador visual | Agendamentos — registrados, reproduzíveis, auditáveis |
-| **Multiconta** | Sim, em um dashboard | Sim, em um dashboard | Sim, com isolamento rígido entre contas |
-| **Escolha de modelo** | LLM do fornecedor | LLM do fornecedor | Presets de modelo Smartest, Smart e Normal |
-| **Auto-hospedável** | Não | Não | Motor V1 arquivado (PolyForm Perimeter 1.0.1) |
-| **Melhor para** | Equipes confortáveis com fluxo orientado a agendamento | Geração rápida de posts | Equipes que rodam operações sociais autônomas e multiconta |
-
-Para uma leitura mais profunda de como o OpenLegion se compara a runtimes de agente alternativos por baixo, veja a [central de comparações de frameworks](/comparison).
-
-## Uma Frota Prática de Agentes Sociais, A Partir de um Único Prompt
-
-Dentro do OpenLegion, você descreve o time que quer e a plataforma o monta. Um time social típico pode parecer com:
-
-- **Agente Editor** — dono do calendário editorial, escolhe tópicos de uma fonte de pesquisa, redige threads, repassa para especialistas.
-- **Agente Poster** — recebe drafts aprovados, posta na cadência para uma plataforma específica, cuida da formatação específica da plataforma (thread vs. tweet único vs. carrossel).
-- **Agente Replier** — observa a stream de menções e DMs, redige respostas, posta respostas acima do limiar de confiança, escala o resto para um canal do Slack.
-- **Agente Engager** — trabalha uma lista curada de alvos, curte e responde com sentido em ritmo limitado.
-- **Agente Analyst** — puxa métricas todas as noites, resume o que funcionou, atualiza o brief do Editor.
-
-Cada um carrega seu próprio orçamento, suas credenciais em cofre e memória persistente do que funcionou, e cada tarefa roda em sandbox. O trabalho é organizado em metas → tarefas → agentes, então o Editor sabe o que o Analyst aprendeu e o Poster sabe qual thread o Editor aprovou.
-
-```text
-1. Entre com uma conta Google convidada em app.openlegion.ai/sign-in — não há nada para instalar.
-2. Diga ao assistente o que você precisa.
-3. Revise o arquivo entregue no chat.
-```
-
-## Construído para Agências, Criadores e Times de Marketing In-House
-
-Gestão de redes sociais com IA para agências é um dos casos de uso mais barulhentos nessa categoria. Uma agência rodando 30 contas de cliente não consegue fazer triagem manual de 30 caixas de entrada nem escrever 30 calendários editoriais — e os agendadores SaaS impõem preço por assento que escala linear com o número de clientes. O isolamento por agente do OpenLegion vira essa conta de cabeça pra baixo: um agente por conta de cliente, orçamento separado, memória separada e um único motor de políticas que permite a um estrategista sênior mudar a política de todos eles em um só lugar.
-
-Padrões comuns de deploy por tipo de equipe:
-
-- **Agências de marketing** — Um time de agentes por conta de cliente, credenciais em cofre separadas, orçamentos de créditos por cliente, visão central de reporte. Peça ao assistente uma configuração de agência e ele cria os colegas de equipe necessários — o caminho mais rápido para gestão de redes sociais com IA em agências com dez ou mais marcas.
-- **Criadores e marcas pessoais** — Um agente voz-do-fundador que redige threads no estilo pessoal, um Engager que mantém relacionamentos numa lista de alvos e um respondedor de DMs que qualifica consultas comerciais antes de bipar seu celular.
-- **Times de marketing in-house** — Um agente editor que é dono do calendário editorial, redige formato longo e delega a posters e repliers específicos de plataforma — com aprovação do dono antes que qualquer coisa alcance um terceiro.
-- **Marcas de e-commerce** — Cobertura de lançamento de produto automatizada no X, Instagram e TikTok, com atendimento por DM roteado por um agente Replier que escala problemas reais para um canal do Slack.
-- **Empresas SaaS** — Voz do fundador no X e LinkedIn, engajamento estilo growth em lista curada de contas ICP e qualificação de leads inbound via autoresposta de DM com handoff para calendário em prospects aquecidos.
-
-Se você está procurando a melhor ferramenta de gestão de redes sociais com IA para uma agência de cinco clientes ou um gerente de redes sociais com IA auditável para um setor regulado, a primitiva subjacente é a mesma: agentes que rodam sozinhos sob os guardrails que você escreveu.
-
-## A Visão da OpenLegion
-
-A categoria chamada de gestão de redes sociais com IA hoje é, em grande parte, um rótulo de marketing colado em cima dos agendadores de ontem. As partes difíceis de rodar redes sociais de forma autônoma — isolamento de credenciais entre muitas contas, cadência de postagem determinística que as plataformas não vão penalizar, tetos rígidos de custo em loops de resposta movidos a LLM e trilhas de auditoria para cada ação que um agente tomou em nome de uma marca — são problemas de infraestrutura, não problemas de prompt.
-
-Se seu time precisa redigir três posts por semana, um agendador com um botão Gerar serve. Se você está rodando redes sociais como um canal 24/7 onde agentes dirigem engajamento, qualificam DMs inbound e reagem a menções em minutos, você precisa de infraestrutura de plataforma de agentes por baixo. Isso é o que o OpenLegion é, e é a lacuna que a maioria das outras ferramentas dessa categoria não preenche.
+Um agendador com um botão "gerar" dá um rascunho quando você pede. Um agente é configurado uma vez e depois trabalha conforme um agendamento. Ele mantém um calendário, segue instruções que você pode editar, funciona dentro de um limite de gastos e pergunta antes que qualquer coisa saia. Agora os dois se complementam: o agendador guarda a fila e os logins das redes, e o agente a preenche, um post aprovado de cada vez. Se a sua publicação já corre bem e você só quer ajuda para escrever uma legenda de vez em quando, a IA embutida de um agendador basta. Se a dificuldade é dar conta toda semana com uma voz consistente, esse é o trabalho de um agente. A página [plataforma de agentes de IA](/learn/ai-agent-platform) explica o runtime por baixo, e o [hub de comparação](/comparison) compara o OpenLegion com outras ferramentas de agentes.
 
 ## CTA
 
-**Pronto para implantar agentes autônomos de redes sociais?**
-[Veja como funciona o App](/app) | [Documentação do motor V1 (arquivada)](https://docs.openlegion.ai) | [Veja como funciona o App](/app)
+**Quer um agente que redige a sua semana e espera o seu OK?**
+[Veja o passo a passo do App](/app) | [Entre ou peça acesso](https://app.openlegion.ai/sign-in)
 
 ---
 
@@ -192,48 +96,28 @@ Se seu time precisa redigir três posts por semana, um agendador com um botão G
 
 ### O que é gestão de redes sociais com IA?
 
-Gestão de redes sociais com IA é o uso de agentes de IA autônomos para planejar, redigir, postar e engajar em plataformas sociais em nome de uma marca ou operador. Diferente de ferramentas de escrita com IA que apenas geram drafts de posts, um sistema baseado em agentes lê respostas e DMs que chegam, decide a quais responder, publica posts em uma cadência definida e escala anomalias para humanos — tudo sem enfileiramento manual.
+É o uso de agentes de IA para planejar, pesquisar e redigir posts para redes sociais conforme um agendamento, enquanto uma pessoa aprova o que é publicado. No OpenLegion, o agente trabalha a partir de instruções que você pode editar, mantém uma memória que você pode revisar e mandar esquecer, e entrega rascunhos para você revisar.
 
-### Como isso é diferente de Buffer, Hootsuite ou Sprout Social AI?
+### O OpenLegion consegue publicar diretamente no X, LinkedIn, Instagram ou TikTok?
 
-Buffer, Hootsuite e Sprout Social oferecem IA como assistente de escrita dentro de um produto manual de agendamento — um humano ainda opera a caixa de entrada, escolhe o que postar e clica Enviar. OpenLegion é uma plataforma de agentes que roda o loop: lendo o que chegou, redigindo respostas, cumprindo um agendamento e parando para a sua aprovação antes que qualquer coisa alcance um terceiro. As duas categorias resolvem problemas diferentes.
+Não diretamente. Não há conexão embutida com nenhuma rede social. Se você usa o Buffer, conecte-o na página **Apps** do App e o agente poderá colocar rascunhos na sua fila do Buffer, com cada post esperando a sua aprovação. Caso contrário, o agente redige o texto para cada plataforma e você publica com o agendador ou app que já usa.
 
-### A IA consegue mesmo gerenciar uma conta de rede social de ponta a ponta?
+### Posso manter um humano no loop em todos os posts?
 
-Para a maior parte das tarefas operacionais, sim — postagem em cadência, geração de drafts, triagem de menções, autoresposta de DM com escalonamento, engajamento em listas curadas de alvos e resumo de métricas tudo pode rodar de forma autônoma. Tarefas que se beneficiam de um humano no loop — aprovação final em posts de alto risco, comunicação de crise e mudanças de estratégia criativa — devem ser gates de escalonamento, não decisões autônomas. O objetivo é dar à IA os 90% de rotina e rotear os 10% de julgamento para uma pessoa.
+Sim, e você não precisa configurar nada. O agente pergunta antes de mandar qualquer coisa em seu nome, então todo post que ele propõe para o Buffer e todo e-mail que ele enviaria aparece como um cartão de aprovação no chat. **Approve** permite aquela única ação, e **Reject** a descarta. Você pode escolher receber um e-mail quando algo precisar do seu OK.
 
-### É seguro dar a um agente de IA meu login de rede social?
+### É seguro usar um agente de IA nas redes sociais da minha marca?
 
-Depende inteiramente de como as credenciais são armazenadas. Com OpenLegion, seus logins de redes sociais, tokens OAuth e cookies de sessão ficam num cofre e são injetados fora do modelo, que só guarda um handle. Cada uso de uma credencial é registrado como um recibo que o dono pode ler. Mesmo um agente totalmente comprometido não consegue exfiltrar a senha da conta nem o refresh token. Com ferramentas SaaS que armazenam seus tokens no backend delas, você tem que confiar no fornecedor; aqui o modelo nunca guarda o segredo.
+O agente nunca precisa das senhas das suas redes sociais. O Buffer é conectado pelo login do próprio Buffer, e você pode desconectá-lo a qualquer momento em **Apps**. Nos apps conectados, tudo o que sairia em seu nome, gastaria dinheiro, ou excluiria ou sobrescreveria algo espera a sua aprovação, e você escolhe quais sites o navegador hospedado pode usar. Quando um agente precisa de uma chave de API, ele abre um formulário seguro para que a chave fique fora da conversa.
 
-### Quanto custa a gestão de redes sociais com IA?
+### Quanto custa a gestão de redes sociais com IA no OpenLegion?
 
-O acesso ao [OpenLegion App](/app) é por convite. A OpenLegion informa os preços da [Platform](/pricing) diretamente aos parceiros interessados.
+O OpenLegion App é somente pago, sem plano gratuito nem período de teste. O Plus custa US$ 20 por mês, com 10.000 créditos. O Pro custa US$ 50 por mês, com 30.000 créditos e a opção de usar a sua própria chave de um provedor de IA. Os dois planos oferecem as configurações Fast e Thorough. Também se aplica um teto diário (1.000 créditos por padrão, ajustável de 250 a 5.000), cada tarefa reserva os seus créditos antes de começar e, no limite, o trabalho para até ele ser reiniciado, sem recargas. Desenvolvedores que incorporam agentes podem ler sobre os [preços para parceiros](/pricing).
 
-### Quais plataformas sociais ele suporta?
+### Funciona para agências que gerenciam vários clientes?
 
-Os agentes do OpenLegion podem planejar, redigir e fazer triagem para qualquer plataforma em que o seu time publique. Isso inclui X/Twitter, LinkedIn, Instagram, Threads, Bluesky, Mastodon, TikTok, Facebook, YouTube, Pinterest, Reddit e Discord. Os conectores no lançamento são o Google Calendar e os arquivos do Google Drive que você escolher, e qualquer coisa que alcance um terceiro em seu nome para antes para a aprovação do dono. Cada conta é operada pelo seu próprio agente.
+Em parte. Dê a cada cliente o seu próprio agente, com instruções, memória e agendamentos separados, e aprove os posts de cada cliente no chat desse agente. O plano, o limite de gastos e os apps conectados pertencem ao seu único workspace, e o App não tem logins para clientes nem cobrança por cliente. Isso atende melhor um freelancer ou uma pequena agência tocada por uma só pessoa do que um time.
 
-### Como um agente de redes sociais com IA evita ser marcado como spam?
+### Como começo?
 
-Com limites de taxa determinísticos e cadência em ritmo humano. Os agendamentos do OpenLegion permitem definir taxas exatas de postagem e engajamento por agente — por exemplo, uma resposta a cada 12 minutos, 25 curtidas por dia, três follows por hora. Esses limites são verificados pelo motor de políticas antes de a ação acontecer, não pedidos educadamente ao LLM. Agentes que atingem um teto de taxa param e esperam; agentes que detectam respostas de rate-limit da plataforma recuam automaticamente.
-
-### Posso manter um humano no loop para posts sensíveis?
-
-Sim. Qualquer agente do time pode escalar para um canal designado — chat web, Telegram, Slack ou um webhook — para aprovação humana antes de postar. Padrões comuns incluem escalar de forma rígida qualquer resposta que mencione um concorrente, qualquer DM de uma conta acima de um limiar de seguidores ou qualquer post contendo palavras-chave pré-sinalizadas. O agente espera pela aprovação e depois segue com a versão editada por humano, persistindo o padrão de edição na memória para que casos parecidos no futuro se aproximem do estilo aprovado.
-
-### Qual é a melhor ferramenta de gestão de redes sociais com IA em 2026?
-
-A melhor ferramenta de gestão de redes sociais com IA depende se seu time precisa de um agendador com assistência de IA ou de uma plataforma de agentes autônomos. Buffer, Hootsuite e Sprout Social continuam fortes se um humano vai operar a caixa de entrada e escolher o que postar. OpenLegion é a melhor escolha quando você precisa de agentes que rodam o loop de forma autônoma — lendo menções, redigindo respostas, postando em cadência e respeitando guardrails de orçamento e política em muitas contas.
-
-### O OpenLegion é software de gestão de redes sociais com IA de código aberto ou gratuito?
-
-O motor V1 está arquivado e seu código está disponível sob a licença PolyForm Perimeter License 1.0.1. A OpenLegion hospeda o App e a Platform atuais. O acesso ao OpenLegion App é por convite.
-
-### O OpenLegion funciona como gestão de redes sociais com IA para agências rodando muitos clientes?
-
-Sim — agências são um caso de uso primário. Peça ao assistente uma configuração multicliente e ele cria os colegas de equipe necessários: um time de agentes por cliente, credenciais em cofre separadas, orçamentos de créditos por cliente e uma visão central de reporte de toda a carteira. Criar um agente é instantâneo, então os três primeiros times de cliente levam minutos.
-
-### Como começo a usar gestão de redes sociais com IA no OpenLegion?
-
-O acesso ao [OpenLegion App](/app) é por convite. Peça um rascunho ao assistente no chat e revise o arquivo que ele entregar.
+O acesso ao OpenLegion App é por convite. Peça acesso e, depois de receber o convite, [entre](https://app.openlegion.ai/sign-in). O [passo a passo do App](/app) mostra como atribuir trabalho no chat e revisar o arquivo que o seu assistente entrega.

@@ -22,7 +22,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-05",
+      "lastUpdated": "2026-12",
       "pageType": "root",
       "related": [
         "/learn/ai-agent-platform",
@@ -1193,14 +1193,18 @@
         "claude agent sdk",
         "multi-tenant agent harness",
         "hosted agent harness",
-        "agent loop"
+        "agent loop",
+        "what is an agent harness",
+        "agent harness vs runtime",
+        "agentcore harness",
+        "best agent harness"
       ],
       "schemaTypes": [
         "Article",
         "FAQPage",
         "DefinedTerm"
       ],
-      "lastUpdated": "2026-11-04",
+      "lastUpdated": "2026-12",
       "pageType": "learn",
       "related": [
         "/learn/add-ai-agents-to-your-app",
