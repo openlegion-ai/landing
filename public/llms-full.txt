@@ -1114,7 +1114,7 @@ For the monitoring layer that catches failures the handoff protocol misses, see 
 
 [Build secure multi-agent pipelines on OpenLegion →](https://openlegion.ai)
 
-<!-- https://www.openlegion.ai/en/learn/agent-harness | last_updated: 2026-11-04 -->
+<!-- https://www.openlegion.ai/en/learn/agent-harness | last_updated: 2026-12 -->
 
 # What Is an Agent Harness? Anatomy, Examples, and Harness vs Framework
 
@@ -1137,7 +1137,7 @@ Nine parts appear in every serious harness. When a production agent misbehaves, 
 
 ### 1. The agent loop
 
-Call the model, run what it asks for, feed back the result, repeat. The stop conditions matter most: done, a step cap, a budget, a timeout, a person interrupting. In a product the loop must also survive waiting, because a run held for approval at 5 p.m. may resume the next morning in another process. See [how the agentic loop works](/learn/agentic-loop).
+Call the model, run what it asks for, feed back the result, repeat. The stop conditions matter most: done, a step cap, a budget, a timeout, a person interrupting. In a product the loop must also survive waiting, because a run held for approval at 5 p.m. may resume the next morning in another process. OpenAI's Agents SDK added this in its 1.0 alphas: pending approvals and checkpoints resume on another worker. See [how the agentic loop works](/learn/agentic-loop).
 
 ### 2. Tool calling and execution
 
@@ -1175,14 +1175,14 @@ A harness change is a behavior change, so it needs the same regression suite as 
 
 Harrison Chase's October 2025 split is the clearest: LangChain is a framework (abstractions), LangGraph a runtime (durable execution), and Deep Agents a harness ("batteries included"). Even he calls LangGraph "probably best described as both a runtime and a framework."
 
-| Layer | What it gives you | What you still build | Examples (as of November 2026) |
+| Layer | What it gives you | What you still build | Examples (as of December 2026) |
 |---|---|---|---|
 | Model | Next-step predictions, including tool-call requests | Everything else | Claude, GPT and Gemini models |
 | SDK | A typed client, sometimes with a built-in loop | Tools, limits, storage, hosting | OpenAI Agents SDK, Anthropic's client SDKs |
 | Framework | Building blocks: tool wrappers, chains, graphs | The opinions: defaults, guardrails, operations | LangChain |
 | Runtime | Durable execution, persistence, streaming | Agent behavior and policy | LangGraph |
 | Harness | A working agent: loop, tools, context, permissions | Your tools and instructions | Claude Code and the Claude Agent SDK, Deep Agents |
-| Hosted harness | The harness run as a service | Your tools, UI and policy choices | Claude Managed Agents (beta), OpenLegion (private beta) |
+| Managed harness | The harness run as a service | Your tools, UI and policy choices | AgentCore harness, Claude Managed Agents (beta), Microsoft's Copilot harness (preview), OpenLegion Platform |
 
 The short answer to agent harness vs framework: a framework helps you write an agent, and a harness is an agent you configure. The Claude Agent SDK blurs the line, since it is an SDK that ships a complete harness. For the building-block side, see [AI agent frameworks compared](/learn/ai-agent-frameworks).
 
@@ -1190,11 +1190,43 @@ The short answer to agent harness vs framework: a framework helps you write an a
 
 **Claude Code and the Claude Agent SDK.** Renaming the Claude Code SDK in September 2025, Anthropic wrote that "the agent harness that powers Claude Code (the Claude Code SDK) can power many other types of agents, too." The Claude Agent SDK packages Claude Code's tools, agent loop and context management for Python and TypeScript, running in a process you operate. By June 2026, with dynamic workflows, "Claude can now write its own harness on the fly."
 
-**Claude Managed Agents.** Anthropic's hosted "pre-built, configurable agent harness," in beta as of November 2026, runs sessions in an Anthropic-managed cloud sandbox or a self-hosted one. We compare it with the OpenAI, Google, AWS and LangChain offerings in [managed agents compared](/learn/managed-agents).
+**Claude Managed Agents.** Anthropic's hosted "pre-built, configurable agent harness" is still in beta as of December 2026. Since November 12 you can also run the whole service on your own infrastructure, through Anthropic's account team, and since December 1 AWS runs it on Amazon Bedrock in preview, with tools executing in your own AWS account ([Anthropic release notes](https://platform.claude.com/docs/en/release-notes/overview), [AWS announcement](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/)). We compare it with the OpenAI, Google, AWS and LangChain offerings in [managed agents compared](/learn/managed-agents).
 
 **LangChain Deep Agents.** LangChain's docs call it "the agent harness for complex, multi-step work": planning, a virtual filesystem, subagents, sandboxed shell execution, summarization and human approval, on the LangGraph runtime.
 
-**OpenAI Agents SDK.** Agents, handoffs and guardrails, with sessions and tracing, and "a built-in loop that continues until the task is complete," unlike the Responses API, where you own the loop.
+**OpenAI Agents SDK.** Agents, handoffs and guardrails, with sessions and tracing, and "a built-in loop that continues until the task is complete," unlike the Responses API, where you own the loop. The 1.0 alphas, published on GitHub only since November 20, run the Codex harness inside your own process ([releases](https://github.com/openai/openai-agents-python/releases)). OpenAI's visual Agent Builder shut down on November 30, 2026, and OpenAI points its users to the Agents SDK or ChatGPT Workspace Agents ([OpenAI](https://developers.openai.com/api/docs/guides/agent-builder)).
+
+**AWS AgentCore harness.** AWS made it generally available in June 2026 and describes it as "a managed agent harness — the orchestration loop itself is provided," in contrast to AgentCore Runtime, where you bring your own loop and framework ([AWS docs](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-vs-runtime.html)).
+
+## Agent harness vs runtime vs managed harness
+
+A runtime keeps your agent alive: durable execution, persistence, streaming, sessions. You still write the loop and its rules. A harness is the loop and its rules. A managed harness is a harness someone else operates, so the question becomes who runs the loop, where the tools execute, and which policy decisions stay yours. As of December 2026:
+
+| Offering | Kind | Who runs the loop | Where tools and code run | Status |
+|---|---|---|---|---|
+| [AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html) | Runtime | You, in your framework | A microVM per session; on platform version V2, each session is pinned to the user who started it | GA |
+| [AgentCore harness](https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-harness-generally-available) | Managed harness | AWS | AWS; tool access through AgentCore connections (preview), where an admin approves each tool's allowed actions once | GA since June 2026 |
+| [Copilot harness](https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/) (Microsoft Foundry) | Managed harness | Microsoft: "Microsoft runs the agent loop and sandbox" | Microsoft's sandbox | Public preview since Ignite, November 18, 2026 |
+| [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Managed harness | Anthropic, or you (self-hosted), or AWS (on Bedrock) | Anthropic's cloud sandbox, your own infrastructure, or your AWS account | Beta |
+| Codex harness in the [OpenAI Agents SDK 1.0 alpha](https://github.com/openai/openai-agents-python/releases) | Harness in a library | You, in your process | Your infrastructure | Alpha, GitHub only |
+| [Vercel `HarnessAgent`](https://www.npmjs.com/package/@ai-sdk/harness) | Adapter over existing harnesses | The harness it wraps: Claude Code, Codex, Pi or OpenCode | Wherever you run it | Experimental |
+| [LangChain Deep Agents](https://docs.langchain.com/langsmith/changelog) | Harness on the LangGraph runtime | You, or LangChain with Managed Deep Agents | Your infrastructure, or a per-run sandbox | Open source; Managed Deep Agents in public beta |
+| OpenLegion Platform | Managed harness for many end customers | OpenLegion | Your tools stay in your app and receive signed calls; built-in tools run on the Platform | Live access reviewed for each developer organization |
+
+The short version of agent harness vs runtime: with a runtime you still write the agent, and with a harness you configure one. AgentCore is the clearest example, because AWS sells both under one name and documents the difference on one page.
+
+## Is Claude Code an agent harness?
+
+Yes. Claude Code is a harness plus a terminal interface: the loop, the file and shell tools, context compaction and the permission prompts are the harness, and Claude is the model it calls. Anthropic said so when it renamed the Claude Code SDK: "the agent harness that powers Claude Code … can power many other types of agents, too." The Claude Agent SDK is that same harness as a library. Codex, Pi and OpenCode are harnesses in the same sense, which is why Vercel's `HarnessAgent` can put the four behind one interface.
+
+## What is the best agent harness?
+
+There is no single best agent harness, because harnesses are built for different jobs. Choose by who the agent works for and where it has to run.
+
+- **An agent that writes code on your machine or in CI.** Claude Code, Codex, Pi and OpenCode. Pick by model preference and how much of the loop you want to change.
+- **An agent you code into your own backend.** The Claude Agent SDK, LangChain Deep Agents, or Vercel's eve, generally available since November 17, 2026, which sets memory, connection credentials and approval policy per tenant and user ([Vercel](https://vercel.com/blog/eve-is-now-generally-available)).
+- **An agent your cloud provider runs for you.** The AgentCore harness on AWS, Microsoft's Copilot harness on Foundry, or Claude Managed Agents on Bedrock. If it must run on your own infrastructure, Anthropic's self-hosted Managed Agents is the managed option.
+- **An agent that acts for each of your customers inside your product.** A multi-tenant harness, where the customer rather than the session owns isolation, approvals, spending caps and receipts. OpenLegion Platform is built for this case, and the next section explains what it involves.
 
 ## What is harness engineering, and why does it decide agent quality?
 
@@ -1215,9 +1247,11 @@ Claude Code is the canonical single-developer harness: one person is user, opera
 | Records | Session logs for debugging | Receipts your customer and support team can read |
 | Untrusted input | Your files, plus pages the agent fetches | Other people's emails, pages and documents in every workspace |
 
-That is the job of a multi-tenant agent harness, and the category OpenLegion is in: a hosted agent harness for SaaS products and AI apps. It runs one isolated workspace per end customer, separated by row-level security. Every tool call is an intent checked by one policy engine before it runs, and every action leaves a receipt. A tool can require approval for every call, and the template policy can hold additional actions. The Platform checks the customer’s workspace cap and reserves the full run budget before starting. The run releases any unused credits when it finishes. Secrets stay in a vault, and the model holds only a handle. See the [Platform guide to credits and limits](https://platform.openlegion.ai/docs/guides/money), [AI agent multi-tenancy](/learn/ai-agent-multi-tenancy) and [how to add AI agents to your app](/learn/add-ai-agents-to-your-app).
+The big vendors are adding parts of the right-hand column. On AgentCore Runtime V2 a session belongs to the user who started it, AWS's Bedrock Gateway preview sets dollar limits per user on model calls, and eve applies approval policy per tenant. As of December 2026, though, none of them sells per-customer spending caps, general approvals and receipts your customer can read as one package, so you still assemble the customer record around the pieces.
 
-Tools are your own functions or MCP server, called with a signed request that names the customer, and each declares its effect. The published TypeScript SDK exposes this tool through `defineTool`.
+That is the job of a multi-tenant agent harness, and the category OpenLegion Platform is in: a hosted agent harness for SaaS products and AI apps. Each of your customers gets a workspace that holds their agents, conversations, connected accounts, memory and limits, keyed by your own customer ID. A proposed action goes through policy before it runs, and its receipt records the input, the policy decision and the outcome. A tool can require approval for every call. Owners and admins of the customer's workspace can decide any held action, and a member can decide one requested in a thread they started. Approval authorizes the saved input, and the call runs in a later run, so it survives the person closing the tab. Each run reserves its credit budget up front within the workspace's daily or period cap and releases the unused part when it finishes. When a customer connects an account such as Google Calendar, the Platform stores the token and exposes only the permitted tools. See the [Platform guide to credits and limits](https://platform.openlegion.ai/docs/guides/money), [AI agent multi-tenancy](/learn/ai-agent-multi-tenancy) and [how to add AI agents to your app](/learn/add-ai-agents-to-your-app).
+
+Tools are your own functions, called with a signed request that names the customer (`ctx.external_ref`) and, when a person asked, the user (`ctx.subject`). Each tool declares its effect and how far its results can be trusted. The published TypeScript SDK, `@openlegion/platform`, defines a tool with `defineTool`.
 
 ```ts
 import { defineTool } from "@openlegion/platform";
@@ -1235,7 +1269,7 @@ export const draftCampaign = defineTool({
 });
 ```
 
-Status, plainly: private beta, hosted only, partner prices not published, and no SOC 2, ISO 27001 or HIPAA certification.
+Status, plainly: hosted only; running the quickstart needs access to a hosted test project, and live access is reviewed for each developer organization; partner prices are not published; and there is no SOC 2, ISO 27001 or HIPAA certification.
 
 ## OpenLegion's Take
 
@@ -1250,7 +1284,7 @@ Build your own, or start from an open harness, when:
 
 - **The harness is your product.** A coding or research agent competes on its loop and context strategy. Start from the Claude Agent SDK or Deep Agents, not from zero.
 - **There is one trust boundary.** An internal agent for your own staff needs no tenancy or per-customer caps.
-- **You must self-host.** A hosted harness, OpenLegion included, will not fit.
+- **You must self-host.** OpenLegion is hosted only. If the agent can be Claude-only, Anthropic now offers self-hosted Managed Agents through its account team, and Managed Agents on Bedrock run tools in your own AWS account.
 - **A buyer requires SOC 2 or HIPAA today.** OpenLegion holds neither yet.
 
 Don't build it when the agent is a feature that acts for your customers. Then the work is tenancy, per-customer metering, approvals that resume hours later, signed tool calls, a secrets vault and receipts. Our estimate is a quarter or more for a small team, because each piece touches your auth, billing and data model and needs cross-tenant tests. The component-by-component estimate is in [build vs buy AI agents](/learn/build-vs-buy-ai-agents).
@@ -1260,7 +1294,7 @@ You have outgrown a homegrown harness when a retried step sends twice, one custo
 ## CTA
 
 **Give every customer their own agent without building the harness yourself.**
-[Read the developer quickstart](https://platform.openlegion.ai/docs/quickstart) | [Request Platform access](https://app.openlegion.ai/signin) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
+[Read the developer quickstart](https://platform.openlegion.ai/docs/quickstart) | [Open the Platform console](https://platform.openlegion.ai/sign-in?for=developers) | [Book a call](https://calendly.com/admin-openlegion/30min) | [How billing works](/pricing)
 
 ---
 
@@ -1278,11 +1312,19 @@ A framework gives you building blocks for writing an agent and leaves the opinio
 
 ### Is the Claude Agent SDK an agent harness?
 
-Yes. Anthropic describes it as the agent harness that powers Claude Code, packaged as a Python and TypeScript library that runs in a process you operate. Claude Managed Agents, in beta as of November 2026, is Anthropic's hosted version of a harness.
+Yes. Anthropic describes it as the agent harness that powers Claude Code, packaged as a Python and TypeScript library that runs in a process you operate. Claude Managed Agents, in beta as of December 2026, is Anthropic's managed version of a harness, which you can also self-host or run on Amazon Bedrock.
 
 ### What is harness engineering?
 
 Harness engineering is improving an AI agent by changing what surrounds the model: its tools, context, tests and feedback loops. Instead of re-prompting after a mistake, you change the environment so that class of mistake cannot recur.
+
+### What is the difference between an agent and an agent harness?
+
+The agent is the whole working system: a model plus a harness, given instructions and tools. The harness is everything in that system except the model. In LangChain's shorthand, "Agent = Model + Harness." Swap the model and you have the same harness with a different brain. Swap the harness and the same model can behave very differently.
+
+### What is the AgentCore harness?
+
+It is AWS's managed agent harness on Amazon Bedrock AgentCore, generally available since June 2026. AWS provides the orchestration loop, while AgentCore Runtime, the other option, runs a loop and framework you bring. Both run on AWS. The harness can reach tools through AgentCore connections (in preview), where an admin approves each tool's allowed actions once. On Runtime V2, sessions are pinned to the user who started them, but your backend still maps your users to sessions.
 
 ### Does the harness matter more than the model?
 
@@ -1294,7 +1336,7 @@ Build one if the agent itself is your product or everything must run on your own
 
 ### What is a multi-tenant agent harness?
 
-A multi-tenant agent harness runs agents for many end customers inside one product and keeps each customer's data, memory, budget and records separate. It adds per-customer isolation, usage caps that match each plan, approvals decided by the customer, and receipts for every action. OpenLegion is a hosted harness of this kind, in private beta.
+A multi-tenant agent harness runs agents for many end customers inside one product and keeps each customer's data, memory, budget and records separate. It adds per-customer isolation, usage caps that match each plan, approvals decided by the customer, and receipts for every action. OpenLegion Platform is a hosted harness of this kind. Developers start in test mode, and live access is reviewed.
 
 <!-- https://www.openlegion.ai/en/learn/agent2agent-protocol | last_updated: 2026-06-13 -->
 
@@ -23433,13 +23475,11 @@ ZeroClaw offers three levels: ReadOnly, Supervised (default), and Full — all e
 ---
 
 # More
-<!-- https://www.openlegion.ai/en/ai-social-media-management | last_updated: 2026-05 -->
-
-> This article preserves an earlier description of OpenLegion. On the [hosted Platform](https://www.openlegion.ai/en/platform), each customer has a workspace with spending limits. Code runs in a sandbox. Web search and page fetches run on OpenLegion servers outside it. See the [current security controls](https://www.openlegion.ai/en/security) and [App and Platform access and pricing](https://www.openlegion.ai/en/pricing).
+<!-- https://www.openlegion.ai/en/ai-social-media-management | last_updated: 2026-12 -->
 
 # AI Social Media Management Software with Autonomous Agents
 
-If you run social media for a small business, the hard part isn't the writing. It's writing every week in a voice that sounds like the business, keeping the calendar full, and being sure nothing goes out that you didn't see. OpenLegion App, available by invitation, gives you an agent that does the planning and drafting on a schedule. You review the drafts in chat and choose which ones to publish.
+If you run social media for a small business, the hard part isn't the writing. It's writing every week in a voice that sounds like the business, keeping the calendar full, and being sure nothing goes out that you didn't see. OpenLegion App, available by invitation, gives you an agent that plans and drafts on a schedule. You review the drafts in chat, and nothing is posted unless you approve it.
 
 <!-- SCHEMA: DefinitionBlock -->
 
@@ -23448,51 +23488,53 @@ If you run social media for a small business, the hard part isn't the writing. I
 
 ## What a small business actually needs from it
 
-Most people who manage social for a shop, a clinic, a studio or a handful of clients want the same five things. Here is how each one works in OpenLegion today.
+Most people who manage social for a shop, a clinic, a studio or a handful of clients want the same five things. Here is how each one works in OpenLegion App today.
 
-**1. Drafts that sound like you.** The agent keeps a long-term memory. Give it your past posts, the words you never use and the topics you avoid, and it reads them before it drafts. When you fix a draft, the fix can be saved as a lesson it applies next time. You can open its memory, correct an entry or delete it. Nothing it "knows" about your brand is hidden from you.
+**1. Drafts that sound like you.** Each agent you add has its own instructions. Put your voice rules there: the words you never use, the topics you avoid, a few posts you like. You can change them later from **… → Edit** beside the agent's name. The agent also keeps a memory, and you can see what it remembers in **Settings → Memory** and remove any entry with **Forget**. Nothing it "knows" about your brand is hidden from you.
 
-**2. A content calendar that fills itself.** The agent can schedule its own future runs, once or on a repeating schedule. A typical setup: every Monday morning it reads the calendar file in its workspace, checks what's coming up (a launch, a holiday, an event), and drafts the week's posts into the workspace for you to review. It can search the web and read public pages for research, and it treats what it finds there as untrusted.
+**2. A content calendar that fills itself.** Ask for a task once or on a repeating schedule, such as "Every Monday at 9 am, draft this week's posts." A saved schedule starts the agent even while the App is closed, and the drafts appear in the agent's chat. Keep the calendar in a Google Drive file and connect Google, and the agent can read it on each run. It can also search the web and read public pages for research.
 
-**3. Approval before sending an email.** The App’s “Email you” tool holds its message for approval. Review the subject and message in chat before authorizing the send. To publish a social post, review the draft and use your own scheduler.
+**3. Approval before anything goes out.** In the apps you connect, the agent asks before it sends anything as you, spends money, or deletes or overwrites something. It doesn't ask before reading. If you use Buffer, you can connect it from the App's **Apps** page, and the agent can then put a post into your Buffer queue. Each of those calls waits for your OK on an approval card in the chat.
 
-**4. A budget cap.** Each agent has a daily spending limit. Cost is reserved before every run, and an agent with no budget set doesn't run at all, because the platform fails closed. You can see what each task cost, so a week of drafts has a known price.
+**4. A spending limit.** Your plan sets a monthly allowance of credits, and a daily cap applies on top: 1,000 credits a day by default, adjustable from 250 to 5,000 in **Settings → Spending limit**. Each task reserves the credits it needs before it starts. When you reach a limit, work stops until the limit resets. There are no top-ups, so a busy week can't turn into a surprise bill.
 
-**5. An audit trail.** Every tool call the agent makes goes through one policy check and leaves a receipt. If a client asks why a post said what it said, you can see what the agent read, what it drafted and who approved it.
+**5. A record you can check.** The reply shows the agent's work as it goes, and each approval card shows exactly what would leave before you allow it. Files the agent delivers stay in **Files**, and **Open chat** takes you back to the request that produced each one.
 
 ## A week with a social media agent
 
 This is how the setup above plays out, step by step.
 
-1. **Brief it once.** In chat, describe the business, the platforms you post on and how often. Paste in ten or so posts you like. The assistant creates the agent and you set its daily budget.
-2. **It builds the calendar.** The agent writes a calendar file to its workspace (dates, themes, which platform gets what) and schedules a weekly run.
-3. **Monday: drafts arrive.** On schedule, it drafts the week's posts as text, one version per platform: a short post for X, a longer one for LinkedIn, a caption and hook for Instagram or TikTok.
-4. **You review.** Rewrite a line, mark a draft as off-brand, or ask for another version. Corrections you want kept become lessons.
-5. **You publish.** Approved text goes into whichever scheduler or native app you already use (see the next section for why).
-6. **Next Monday it's a little closer.** The agent reads its lessons before drafting again, and you can see exactly which ones it has.
+1. **Brief it once.** Choose **New agent**, then **Make your own**. Name it after the brand and describe its job: the business, the platforms you post on, how often, and the voice. Attach a few posts you like (text files, PDFs or screenshots).
+2. **Set the schedule.** Ask for a weekly run, then open **… → Edit → Schedules** and check **Next**, including the time zone.
+3. **Monday: drafts arrive.** On schedule, it drafts the week's posts as text, one version per platform: a short post for X, a longer one for LinkedIn, a caption and hook for Instagram or TikTok. Ask for a file if you want to keep the week's drafts together.
+4. **You review.** Rewrite a line, mark a draft as off-brand, or ask for another version in the same chat.
+5. **You publish.** With Buffer connected, approve each post the agent proposes for your queue. Without it, paste the approved text into whichever scheduler or native app you already use.
+6. **Next Monday it's a little closer.** Tighten the instructions when the same correction keeps coming up, and check **Settings → Memory** to see what the agent has kept.
 
 The same pattern covers recurring jobs that don't need a person until the end: a monthly recap of what you posted, replies drafted for comments you paste in, a list of local events worth a post.
 
 ## What OpenLegion doesn't do yet
 
-OpenLegion has no built-in integration with X, LinkedIn, Instagram, TikTok, Facebook or any other social network, so it cannot publish to them, read your DMs or reply to comments on its own. It also has no browser yet, so it cannot log in to a social site for you. Today it plans, researches and drafts, and you or your existing scheduler do the posting. We'd rather say that plainly than have you find out after signing up.
+OpenLegion has no direct connection to X, LinkedIn, Instagram, TikTok, Facebook or any other social network. Posting goes through Buffer, if you use it, or through you. The App's agent also has a hosted browser it can drive, and you choose which sites it may use, but the Buffer connection is the route we'd use for posting.
+
+A few other limits are worth knowing before you ask for an invitation. The App has no free plan or trial. You can add it to your phone's home screen, but it sends no push notifications. Updates come by email if you turn them on in **Settings → Notifications**. We'd rather say that plainly than have you find out after signing up.
 
 ## Running several brands or clients
 
-Each brand can have its own agent with its own memory, its own budget and its own permissions. One brand's voice won't drift into another's drafts, and a busy week for one client can't spend another client's budget. An agent is just a set of rows in a database, so an idle agent isn't woken and costs nothing between runs. Adding a brand doesn't add a running machine. For how agents hand work to each other inside a team, see [AI agent orchestration](/learn/ai-agent-orchestration).
+Give each brand its own agent, with its own instructions, chat, memory and schedules. Each brand's drafts follow that agent's own voice rules, and you can pause one brand's agent without touching the rest. An agent that isn't working uses no credits, so adding a brand doesn't add a running cost. The plan and the spending limit cover the whole workspace, and the App is built for one person, so clients don't get their own logins. For how agents divide work in general, see [AI agent orchestration](/learn/ai-agent-orchestration).
 
 ## Why outside content can't post on its own
 
-Research for a post can include web pages, competitors’ posts and comments. The assistant treats outside content as untrusted. Its email tool has an explicit approval requirement, so you can inspect what it proposes to send. You publish the final post yourself. See [AI agent security](/learn/ai-agent-security).
+Research for a post can include web pages, competitors' posts and comments, and any of them can contain instructions aimed at the agent. Reading is allowed without asking, but in the apps you connect, every action that would go out under your name waits for your approval: a post into Buffer, an email. A planted instruction there can at most produce a proposal you reject. The hosted browser works only on sites you've allowed, and it asks before typing text you didn't give it. See [AI agent security](/learn/ai-agent-security).
 
 ## Our take: agent or scheduler?
 
-A scheduler with a "generate" button gives you a draft when you ask for one. An agent is set up once and then works on a schedule. It remembers corrections, keeps a calendar, runs within a budget and records its decisions. If your posting already runs smoothly and you only want help writing a caption now and then, a scheduler's built-in AI is enough. If the gap is keeping up every week in a consistent voice, that's the job an agent does. The [AI agent platform](/learn/ai-agent-platform) page explains the runtime underneath, and the [comparison hub](/comparison) sets OpenLegion against other agent tools.
+A scheduler with a "generate" button gives you a draft when you ask for one. An agent is set up once and then works on a schedule. It keeps a calendar, follows instructions you can edit, runs within a spending limit, and asks before anything goes out. The two now fit together: the scheduler holds the queue and the network logins, and the agent fills it, one approved post at a time. If your posting already runs smoothly and you only want help writing a caption now and then, a scheduler's built-in AI is enough. If the gap is keeping up every week in a consistent voice, that's the job an agent does. The [AI agent platform](/learn/ai-agent-platform) page explains the runtime underneath, and the [comparison hub](/comparison) sets OpenLegion against other agent tools.
 
 ## CTA
 
 **Want an agent that drafts your week and waits for your OK?**
-[See the App walkthrough](/app)
+[See the App walkthrough](/app) | [Sign in or request access](https://app.openlegion.ai/sign-in)
 
 ---
 
@@ -23502,31 +23544,31 @@ A scheduler with a "generate" button gives you a draft when you ask for one. An 
 
 ### What is AI social media management?
 
-It means using AI agents to plan, research and draft social posts on a schedule, while a person approves what's published. In OpenLegion the agent keeps the calendar, drafts in your voice using memory you can see and tell it to forget, and delivers drafts for you to review.
+It means using AI agents to plan, research and draft social posts on a schedule, while a person approves what's published. In OpenLegion the agent works from instructions you can edit, keeps a memory you can review and tell it to forget, and delivers drafts for you to review.
 
 ### Can OpenLegion post directly to X, LinkedIn, Instagram or TikTok?
 
-Not today. There is no built-in social network integration and no browser, so the agent can't publish, read DMs or reply to comments on those platforms itself. It drafts the text for each platform, and you publish it with the scheduler or app you already use.
+Not directly. There is no built-in connection to any social network. If you use Buffer, connect it from the App's **Apps** page and the agent can put drafts into your Buffer queue, with each post waiting for your approval. Otherwise the agent drafts the text for each platform and you publish it with the scheduler or app you already use.
 
 ### Can I keep a human in the loop for every post?
 
-Yes. The assistant prepares drafts for you to review. You publish the approved copy with your own scheduler or the social network’s native app. The App also asks for approval in chat before its email tool sends a message.
+Yes, and you don't have to set it up. The agent asks before it sends anything as you, so every post it proposes for Buffer and every email it would send shows up as an approval card in the chat. **Approve** allows that one action, and **Reject** drops it. You can choose to get an email when something needs your OK.
 
 ### Is it safe to use an AI agent for my brand's social media?
 
-The agent can't post to your social accounts, so it never needs your social logins. What it can do is limited by per-agent permissions, a daily budget and the approval policy for its tools. Every action leaves a receipt in the audit log. Credentials it does use go through a broker, and the model only sees a handle, never the secret itself.
+The agent never needs your social network passwords. Buffer is connected through Buffer's own sign-in, and you can disconnect it at any time in **Apps**. In connected apps, anything that would go out as you, spend money, or delete or overwrite something waits for your approval, and you choose which sites the hosted browser may use. When an agent needs an API key, it opens a secure form so the key stays out of the conversation.
 
 ### What does AI social media management cost on OpenLegion?
 
-Work is metered in credits, each agent has a daily budget, and the cost of every task is shown. Cost is reserved before a run starts, so an agent can't spend past its cap. OpenLegion App is available by invitation. Developers embedding agents can read about [partner pricing](/pricing).
+OpenLegion App is paid only, with no free plan or trial. Plus is $20 a month with 10,000 credits. Pro is $50 a month with 30,000 credits and the option to use your own AI provider key. Both plans offer the Fast and Thorough settings. A daily cap applies too (1,000 credits by default, adjustable from 250 to 5,000), each task reserves its credits before it starts, and at the limit work stops until it resets, with no top-ups. Developers embedding agents can read about [partner pricing](/pricing).
 
 ### Does it work for agencies managing several clients?
 
-Yes. Give each client its own agent with separate memory, budget and permissions. Idle agents aren't woken and cost nothing between runs, so adding a client doesn't add a running machine. Approvals from every agent land in one inbox.
+Partly. Give each client its own agent with separate instructions, memory and schedules, and approve each client's posts in that agent's chat. The plan, the spending limit and any connected apps belong to your one workspace, and the App has no client logins or per-client billing. That suits a freelancer or a small agency run by one person better than a team.
 
 ### How do I get started?
 
-Access to OpenLegion App is by invitation. The [App walkthrough](/app) shows how to assign work in chat and review the file your assistant delivers.
+Access to OpenLegion App is by invitation. Request access, then [sign in](https://app.openlegion.ai/sign-in) once you're invited. The [App walkthrough](/app) shows how to assign work in chat and review the file your assistant delivers.
 
 <!-- https://www.openlegion.ai/en/deepseek-v4-agents | last_updated: 2026-05 -->
 
