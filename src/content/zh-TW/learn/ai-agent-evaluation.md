@@ -3,7 +3,7 @@ title: "AI智能代理評估：基準測試、指標與測試"
 description: "AI智能代理評估衡量代理是否可靠地完成任務、安全使用工具並維持在成本預算內，涵蓋基準測試、LLM-as-judge和追蹤分析。"
 slug: /learn/ai-agent-evaluation
 primary_keyword: "ai agent evaluation"
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 date_published: "2026-06"
 page_type: learn
 schema_types:

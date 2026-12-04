@@ -3,7 +3,7 @@ title: "Avaliação de agentes IA: benchmarks, métricas e testes"
 description: "A avaliação de agentes IA mede se os agentes concluem tarefas de forma confiável, usam ferramentas com segurança e respeitam orçamentos de custo — via benchmarks, LLM-as-judge e análise de traces."
 slug: /learn/ai-agent-evaluation
 primary_keyword: "ai agent evaluation"
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 date_published: "2026-06"
 page_type: learn
 schema_types:

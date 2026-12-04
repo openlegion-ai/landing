@@ -11,7 +11,7 @@ secondary_keywords:
   - "function calling"
   - "remote mcp server authentication"
   - "रिमोट MCP सर्वर ऑथेंटिकेशन"
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 schema_types:
   - FAQPage
 related:

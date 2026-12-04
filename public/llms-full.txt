@@ -1133,7 +1133,7 @@ For the monitoring layer that catches failures the handoff protocol misses, see 
 
 [Build secure multi-agent pipelines on OpenLegion →](https://openlegion.ai)
 
-<!-- https://www.openlegion.ai/en/learn/agent-harness | last_updated: 2026-12 -->
+<!-- https://www.openlegion.ai/en/learn/agent-harness | last_updated: 2026-12-04 -->
 
 # What Is an Agent Harness? Anatomy, Examples, and Harness vs Framework
 
@@ -2188,7 +2188,7 @@ OpenLegion enforces budget caps and iteration limits in its policy engine — ou
 
 For the patterns that compose multiple agent loops into production systems, see [how agentic workflows compose multiple loops into production pipelines](/learn/agentic-workflows).
 
-<!-- https://www.openlegion.ai/en/learn/agentic-rag | last_updated: 2026-12 -->
+<!-- https://www.openlegion.ai/en/learn/agentic-rag | last_updated: 2026-12-04 -->
 
 # Agentic RAG: What It Is and How It Differs From RAG
 
@@ -3098,7 +3098,7 @@ Keep personal data in fields excluded from the hash and erase by redacting them,
 
 The hosted Platform exposes events and action receipts that your integration can collect for an audit trail. OpenLegion App offers a workspace data download under Settings → Your data when account data controls are enabled. To keep an independent log, record the events and receipts your integration needs in your own store.
 
-<!-- https://www.openlegion.ai/en/learn/ai-agent-benchmarks | last_updated: 2026-12 -->
+<!-- https://www.openlegion.ai/en/learn/ai-agent-benchmarks | last_updated: 2026-12-04 -->
 
 # AI Agent Benchmarks: SWE-bench, GAIA, WebArena, and Private Evals
 
@@ -3797,7 +3797,7 @@ Per-task cost tracking requires tagging every LLM API call with metadata — at 
 
 A runaway loop's cost compounds with each iteration because the context window grows: at GPT-4o rates ($2.50/M input), a loop with a 3,000-token system prompt and 1,200 tokens added per iteration costs ≈$0.011 at iteration 1, ≈$0.038 at iteration 10, and ≈$0.068 at iteration 20 — a 20-iteration storm costs ≈$0.60 per agent in input tokens before output and tool call costs. With 5 tool calls per iteration returning 1,000-token responses, add ≈$0.013/iteration in tool response cost, pushing a 20-iteration storm to ≈$0.86–$1.30 per agent. At 100 concurrent agents: $86–$130 in minutes. Stopping a runaway loop at iteration 5 instead of iteration 20 saves approximately 85% of total storm cost — the per-iteration cost is lowest in the early iterations, which is why infrastructure-level caps alerting at 80% utilization are more cost-effective than caps that only halt the loop after the budget is exhausted.
 
-<!-- https://www.openlegion.ai/en/learn/ai-agent-debugging | last_updated: 2026-12 -->
+<!-- https://www.openlegion.ai/en/learn/ai-agent-debugging | last_updated: 2026-12-04 -->
 
 # AI Agent Debugging: Agent Tracing, Replay and Fixes for the Common Failures
 
@@ -3972,7 +3972,7 @@ Not through the API as of December 2026. You can read each run's status, model, 
 - [AI agent context window management](/learn/ai-agent-context-window)
 - [Parallel AI agents: tool calls, fan-out and rate limits](/learn/ai-agent-parallelization)
 
-<!-- https://www.openlegion.ai/en/learn/ai-agent-deployment | last_updated: 2026-12 -->
+<!-- https://www.openlegion.ai/en/learn/ai-agent-deployment | last_updated: 2026-12-04 -->
 
 # How to Deploy AI Agents to Production, Step by Step
 
@@ -4883,7 +4883,7 @@ Exception handling in multi-agent systems is not defensive programming. It is th
 
 [Embed agents in your product](/platform) -- per-agent budgets enforced by the policy engine, circuit breaker state that survives between runs, exception recovery stores with OTel trace correlation, sanitized exception boundaries at the delegation layer, and tasks that run on demand and then stop, so one agent's crash loop cannot exhaust another's.
 
-<!-- https://www.openlegion.ai/en/learn/ai-agent-evaluation | last_updated: 2026-12 -->
+<!-- https://www.openlegion.ai/en/learn/ai-agent-evaluation | last_updated: 2026-12-04 -->
 
 # AI Agent Evaluation: Benchmarks, Metrics, and Testing
 
@@ -5108,7 +5108,7 @@ Review [agent observability with OpenTelemetry traces and span dashboards](/lear
 
 [Read the OpenLegion Platform quickstart →](https://platform.openlegion.ai/docs/quickstart)
 
-<!-- https://www.openlegion.ai/en/learn/ai-agent-frameworks | last_updated: 2026-12 -->
+<!-- https://www.openlegion.ai/en/learn/ai-agent-frameworks | last_updated: 2026-12-04 -->
 
 # Best AI Agent Frameworks: 2026 Comparison
 
@@ -6558,7 +6558,7 @@ LangGraph uses a programmatic StateGraph where nodes are Python functions and ed
 | Documentation | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |
 
-<!-- https://www.openlegion.ai/en/learn/ai-agent-parallelization | last_updated: 2026-12 -->
+<!-- https://www.openlegion.ai/en/learn/ai-agent-parallelization | last_updated: 2026-12-04 -->
 
 # Parallel AI Agents: Parallel Tool Calls, Fan-Out and When Not to Parallelize
 
@@ -8932,7 +8932,7 @@ pytest-asyncio v0.21+ is the current standard (v0.23.0 released December 2023) �
 
 WebArena (arXiv:2307.13854, Zhou et al., July 2023) contains 812 realistic web tasks across 5 site categories drawn from real user behavior patterns, making it the benchmark of choice for browser-use agents. AgentBench (arXiv:2308.03688) covers 8 diverse environments including OS shell, database queries, and household tasks — broader in environment type but with fewer tasks per category. Teams use WebArena for browser-use agent evaluation and AgentBench for general agent framework comparison across diverse task types.
 
-<!-- https://www.openlegion.ai/en/learn/ai-agent-tool-use | last_updated: 2026-12 -->
+<!-- https://www.openlegion.ai/en/learn/ai-agent-tool-use | last_updated: 2026-12-04 -->
 
 # AI Agent Tool Use: Function Calling, Schemas, and Safe Execution
 
@@ -9119,7 +9119,7 @@ Good schemas reduce wrong arguments and step limits stop loops. The controls tha
 
 [See how OpenLegion Platform runs agents inside your product →](/platform)
 
-<!-- https://www.openlegion.ai/en/learn/ai-agent-versioning | last_updated: 2026-12 -->
+<!-- https://www.openlegion.ai/en/learn/ai-agent-versioning | last_updated: 2026-12-04 -->
 
 # Prompt Versioning for AI Agents: Prompts, Tools and Models Together
 
@@ -11271,7 +11271,7 @@ For the platform that enforces budget caps at the infrastructure layer, see the 
 
 [Run production agents with budget caps enforced at the infrastructure layer →](https://openlegion.ai)
 
-<!-- https://www.openlegion.ai/en/learn/llm-fine-tuning | last_updated: 2026-12 -->
+<!-- https://www.openlegion.ai/en/learn/llm-fine-tuning | last_updated: 2026-12-04 -->
 
 # Fine-Tuning vs RAG for AI Agents: When to Prompt, Retrieve or Fine-Tune
 
@@ -13591,7 +13591,7 @@ They can be, but only with the right controls. An autonomous agent that browses 
 ---
 
 # Comparisons
-<!-- https://www.openlegion.ai/en/comparison/agentops | last_updated: 2026-12 -->
+<!-- https://www.openlegion.ai/en/comparison/agentops | last_updated: 2026-12-04 -->
 
 # AgentOps: Features, Pricing and AgentOps Alternatives
 
@@ -14904,7 +14904,7 @@ OpenLegion does not implement A2A natively but reaches other systems through web
 | Documentation | /docs |
 | GitHub | https://github.com/openlegion-ai/openlegion |
 
-<!-- https://www.openlegion.ai/en/comparison/langchain-vs-openlegion | last_updated: 2026-12 -->
+<!-- https://www.openlegion.ai/en/comparison/langchain-vs-openlegion | last_updated: 2026-12-04 -->
 
 # LangChain Alternatives: Frameworks, SDKs and Hosted Platforms
 
@@ -15854,7 +15854,7 @@ Potentially. MemU's REST API could serve as an external memory backend for OpenL
 | AI agent frameworks comparison 2026 | /learn/ai-agent-frameworks |
 | AI agent security analysis | /learn/ai-agent-security |
 
-<!-- https://www.openlegion.ai/en/comparison/n8n | last_updated: 2026-12 -->
+<!-- https://www.openlegion.ai/en/comparison/n8n | last_updated: 2026-12-04 -->
 
 # n8n Alternatives: Workflow Builders, Agent Builders and a Hosted AI Team
 
@@ -17072,7 +17072,7 @@ PicoClaw has documented gaps including: Slack allowlist bypass (any workspace us
 | AI agent frameworks comparison 2026 | /learn/ai-agent-frameworks |
 | AI agent security analysis | /learn/ai-agent-security |
 
-<!-- https://www.openlegion.ai/en/comparison/pydantic-ai | last_updated: 2026-12 -->
+<!-- https://www.openlegion.ai/en/comparison/pydantic-ai | last_updated: 2026-12-04 -->
 
 # Pydantic AI Alternative: From Type-Safe Library to Production Platform
 
@@ -17368,7 +17368,7 @@ Yes. OpenLegion picks models by preset — Smartest, Smart or Normal — so ther
 
 Semantic Kernel's Handlebars prompt template format was deprecated in the v1.x series. Liquid templates are the recommended replacement. Teams that invested in Handlebars-based prompt engineering face a template migration in addition to the SK to Agent Framework API migration. OpenLegion has no prompt template format to migrate: models are chosen by preset.
 
-<!-- https://www.openlegion.ai/en/comparison/zapier | last_updated: 2026-12 -->
+<!-- https://www.openlegion.ai/en/comparison/zapier | last_updated: 2026-12-04 -->
 
 # Zapier Alternatives: Cheaper, Open-Source and AI-Agent Options
 

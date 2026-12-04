@@ -3,7 +3,7 @@ title: "AIエージェント評価：ベンチマーク、メトリクス、テ�
 description: "AIエージェント評価は、エージェントがタスクを確実に完了し、ツールを安全に使用し、コスト制限内に収まるかを測定します。ベンチマーク、LLM-as-judge、トレース分析を活用します。"
 slug: /learn/ai-agent-evaluation
 primary_keyword: "ai agent evaluation"
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 date_published: "2026-06"
 page_type: learn
 schema_types:

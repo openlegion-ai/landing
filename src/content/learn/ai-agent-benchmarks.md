@@ -11,7 +11,7 @@ secondary_keywords:
   - osworld verified
   - tau-bench
   - agenthle
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 schema_types: ["FAQPage"]
 related:
   - /learn/ai-agent-evaluation

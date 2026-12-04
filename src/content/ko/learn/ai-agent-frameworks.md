@@ -12,7 +12,7 @@ secondary_keywords:
   - production ai agent framework
   - ai agent framework security
 date_published: 2026-03
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 schema_types:
   - FAQPage
 related:

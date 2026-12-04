@@ -3,7 +3,7 @@ title: "AI Agent Evaluation: Benchmarks, Metrics, and Testing"
 description: "AI agent evaluation is the discipline of measuring whether agents reliably complete tasks, use tools safely, and stay within cost bounds — covering benchmarks, LLM-as-judge, and trace analysis."
 slug: /learn/ai-agent-evaluation
 primary_keyword: "ai agent evaluation"
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 date_published: "2026-06"
 page_type: learn
 schema_types:

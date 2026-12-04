@@ -10,7 +10,7 @@ secondary_keywords:
   - ai agent deployment checklist
   - agent rollout and rollback
   - agent kill switch
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 schema_types: ["FAQPage"]
 related:
   - /learn/add-ai-agents-to-your-app

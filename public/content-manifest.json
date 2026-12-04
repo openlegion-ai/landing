@@ -98,7 +98,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-12",
+      "lastUpdated": "2026-12-04",
       "pageType": "comparison",
       "related": [
         "/learn/ai-agent-observability",
@@ -396,7 +396,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-12",
+      "lastUpdated": "2026-12-04",
       "pageType": "comparison",
       "related": [
         "/comparison/langgraph-vs-openlegion",
@@ -608,7 +608,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-12",
+      "lastUpdated": "2026-12-04",
       "pageType": "comparison",
       "related": [
         "/comparison/zapier",
@@ -875,7 +875,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-12",
+      "lastUpdated": "2026-12-04",
       "pageType": "comparison",
       "related": [
         "/comparison/langgraph-vs-openlegion",
@@ -956,7 +956,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-12",
+      "lastUpdated": "2026-12-04",
       "pageType": "comparison",
       "related": [
         "/comparison/n8n",
@@ -1185,7 +1185,7 @@
         "FAQPage",
         "DefinedTerm"
       ],
-      "lastUpdated": "2026-12",
+      "lastUpdated": "2026-12-04",
       "pageType": "learn",
       "related": [
         "/learn/add-ai-agents-to-your-app",
@@ -1323,7 +1323,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-12",
+      "lastUpdated": "2026-12-04",
       "pageType": "learn",
       "related": [
         "/learn/ai-agent-tool-use",
@@ -1446,7 +1446,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-12",
+      "lastUpdated": "2026-12-04",
       "pageType": "learn",
       "related": [
         "/learn/ai-agent-evaluation",
@@ -1525,7 +1525,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-12",
+      "lastUpdated": "2026-12-04",
       "pageType": "learn",
       "related": [
         "/learn/ai-agent-observability",
@@ -1556,7 +1556,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-12",
+      "lastUpdated": "2026-12-04",
       "pageType": "learn",
       "related": [
         "/learn/add-ai-agents-to-your-app",
@@ -1604,7 +1604,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-12",
+      "lastUpdated": "2026-12-04",
       "pageType": "learn",
       "related": [
         "/learn/ai-agent-observability",
@@ -1646,7 +1646,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-12",
+      "lastUpdated": "2026-12-04",
       "pageType": "learn",
       "related": [
         "/learn/ai-agent-platform",
@@ -1892,7 +1892,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-12",
+      "lastUpdated": "2026-12-04",
       "pageType": "learn",
       "related": [
         "/learn/ai-agent-orchestration",
@@ -2186,7 +2186,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-12",
+      "lastUpdated": "2026-12-04",
       "pageType": "learn",
       "related": [
         "/learn/ai-agent-mcp-security",
@@ -2230,7 +2230,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-12",
+      "lastUpdated": "2026-12-04",
       "pageType": "learn",
       "related": [
         "/learn/ai-agent-deployment",
@@ -2583,7 +2583,7 @@
       "schemaTypes": [
         "FAQPage"
       ],
-      "lastUpdated": "2026-12",
+      "lastUpdated": "2026-12-04",
       "pageType": "learn",
       "related": [
         "/learn/agentic-rag",

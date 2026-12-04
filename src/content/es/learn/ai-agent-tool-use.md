@@ -9,7 +9,7 @@ secondary_keywords:
   - "model context protocol"
   - "llamadas de funciones (function calling)"
   - "autenticación de servidores mcp remotos"
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 schema_types:
   - FAQPage
 related:
