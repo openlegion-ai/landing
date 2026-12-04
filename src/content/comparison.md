@@ -69,6 +69,10 @@ These prioritize accessibility over granular control: [Dify](/comparison/dify) a
 
 After OpenClaw's original creator departed the project in early 2026, the community spawned multiple independent alternatives: [ZeroClaw](/comparison/zeroclaw) (Rust, 21,600 stars), [NanoClaw](/comparison/nanoclaw) (TypeScript, 7,200 stars), [nanobot](/comparison/nanobot) (Python, 20,000+ stars), [PicoClaw](/comparison/picoclaw) (Go, 20,000+ stars), and [OpenFang](/comparison/openfang) (Rust, 9,300 stars).
 
+### Personal AI agent apps
+
+These give one person a team of AI agents with no code: [Grok Bot](/comparison/grok-bot), which runs in desktop and phone apps on a cloud computer from $30 a month, and OpenLegion App, which runs in a web browser from $20 a month.
+
 ### Specialized agent components
 
 [MemU](/comparison/memu) is a specialized persistent memory system for AI agents (not a full framework). It can be integrated with any agent framework.

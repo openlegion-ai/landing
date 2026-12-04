@@ -1,6 +1,6 @@
 {
   "baseUrl": "https://www.openlegion.ai",
-  "pageCount": 84,
+  "pageCount": 85,
   "pages": [
     {
       "slug": "/ai-social-media-management",
@@ -380,6 +380,35 @@
         "zh-TW"
       ],
       "url": "https://www.openlegion.ai/en/comparison/google-adk"
+    },
+    {
+      "slug": "/comparison/grok-bot",
+      "title": "Grok Bot Alternative in Your Browser, From $20 | OpenLegion",
+      "description": "Grok Bot comes with X Premium from $30 a month and has no web app. OpenLegion App runs a team of AI agents in your browser from $20, by invitation. What each does better, checked December 2026.",
+      "primaryKeyword": "grok bot alternative",
+      "secondaryKeywords": [
+        "grok bot alternatives",
+        "grok bot web",
+        "is grok bot free",
+        "grok bot pricing",
+        "grok bot free trial",
+        "openlegion vs grok bot"
+      ],
+      "schemaTypes": [
+        "FAQPage"
+      ],
+      "lastUpdated": "2026-12-04",
+      "pageType": "comparison",
+      "related": [
+        "/comparison/openclaw",
+        "/openclaw-alternative",
+        "/learn/human-in-the-loop-ai-agents",
+        "/learn/browser-use-agents"
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "url": "https://www.openlegion.ai/en/comparison/grok-bot"
     },
     {
       "slug": "/comparison/langchain-vs-openlegion",

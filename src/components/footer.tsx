@@ -44,7 +44,7 @@ export function Footer() {
     ]),
     translatedColumn(2, [
       "/comparison", "/openclaw-alternative", "/comparison/openclaw", "/comparison/langgraph-vs-openlegion",
-      "/comparison/crewai", "/comparison/autogen",
+      "/comparison/crewai", "/comparison/grok-bot",
     ]),
     {
       title: s("developers"),
