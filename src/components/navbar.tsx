@@ -23,7 +23,7 @@ export function Navbar() {
     { label: entry("navApp"), href: "/app" },
     { label: entry("navPlatform"), href: "/platform" },
     { label: s("security"), href: "/security" },
-    { label: entry("partnerPricing"), href: "/pricing" },
+    { label: entry("pricing"), href: "/pricing" },
     { label: s("learn"), href: "/learn" },
   ];
 

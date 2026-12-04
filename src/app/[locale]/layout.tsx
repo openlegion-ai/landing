@@ -93,7 +93,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 /** Send only the messages needed by interactive navigation and consent controls. */
-const CLIENT_MESSAGE_PATHS = ["common", "consent", "nav", "site", "entry.navApp", "entry.navPlatform", "entry.partnerPricing"];
+const CLIENT_MESSAGE_PATHS = ["common", "consent", "nav", "site", "entry.navApp", "entry.navPlatform", "entry.partnerPricing", "entry.pricing"];
 
 export default async function LocaleLayout({
   children,

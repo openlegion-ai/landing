@@ -104,9 +104,9 @@ export default async function TeamAppPage({ params }: PageProps) {
                     {t("bookDemo")}
                   </CtaLink>
                 </div>
-                <a href="#access" className={styles.invitation}>
+                <Link href="/pricing#app-plans" className={styles.invitation}>
                   <IconLock /> {t("invite")}
-                </a>
+                </Link>
               </div>
               <CtaLink
                 href="#research" product="app" destination="walkthrough" location="app_file_preview"
