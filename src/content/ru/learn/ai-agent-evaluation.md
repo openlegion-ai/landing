@@ -3,7 +3,7 @@ title: "Оценка ИИ-агентов: бенчмарки, метрики и 
 description: "Оценка ИИ-агентов измеряет, выполняют ли агенты задачи надёжно, безопасно используют инструменты и остаются в рамках бюджета — с помощью бенчмарков, LLM-as-judge и анализа трейсов."
 slug: /learn/ai-agent-evaluation
 primary_keyword: "ai agent evaluation"
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 date_published: "2026-06"
 page_type: learn
 schema_types:

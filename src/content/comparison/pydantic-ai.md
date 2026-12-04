@@ -11,7 +11,7 @@ secondary_keywords:
   - pydantic ai security
   - pydanticai alternative python
 date_published: 2026-05
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 schema_types:
   - FAQPage
 related:

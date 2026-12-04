@@ -3,7 +3,7 @@ title: "การประเมิน AI Agent: เกณฑ์มาตรฐ�
 description: "การประเมิน AI Agent วัดว่า agent ทำงานเสร็จสิ้นได้อย่างน่าเชื่อถือ ใช้เครื่องมืออย่างปลอดภัย และอยู่ภายในงบประมาณค่าใช้จ่ายหรือไม่ ด้วยเกณฑ์มาตรฐาน LLM-as-judge และการวิเคราะห์ trace"
 slug: /learn/ai-agent-evaluation
 primary_keyword: "ai agent evaluation"
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 date_published: "2026-06"
 page_type: learn
 schema_types:

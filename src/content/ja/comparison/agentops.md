@@ -11,7 +11,7 @@ secondary_keywords:
   - agentops vs langfuse
   - agentops 競合
 date_published: "2026-05"
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 schema_types:
   - FAQPage
 page_type: comparison

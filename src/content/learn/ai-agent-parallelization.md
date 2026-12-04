@@ -10,7 +10,7 @@ secondary_keywords:
   - run multiple ai agents in parallel
   - fan out fan in
   - disable parallel tool calls
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 schema_types: ["FAQPage"]
 related:
   - /learn/ai-agent-orchestration

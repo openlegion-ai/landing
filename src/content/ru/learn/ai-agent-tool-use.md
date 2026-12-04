@@ -12,7 +12,7 @@ secondary_keywords:
   - "function calling"
   - "remote mcp server authentication"
   - "аутентификация удалённого mcp-сервера"
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 schema_types:
   - FAQPage
 related:

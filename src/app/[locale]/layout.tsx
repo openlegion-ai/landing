@@ -5,7 +5,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import { GITHUB_URL, V1_LICENSE_URL, DISCORD_URL, TWITTER_URL, RTL_LOCALES, SUPPORTED_LOCALES } from "@/lib/constants";
+import { DISCORD_URL, TWITTER_URL, RTL_LOCALES, SUPPORTED_LOCALES } from "@/lib/constants";
 import { ogImagePath } from "@/lib/content-page-helpers";
 import { OG_LOCALE_MAP, SITE_URL, navPageAlternates } from "@/lib/seo";
 import { Navbar } from "@/components/navbar";
@@ -120,14 +120,16 @@ export default async function LocaleLayout({
 
   // Stable @id refs let AI assistants and search engines resolve every entity
   // on this site to the same canonical record — Organization, WebSite,
-  // SoftwareApplication, SoftwareSourceCode, and the managed-hosting Service.
+  // the App and Platform SoftwareApplications, and the managed-hosting Service.
+  // The retired v1 engine is deliberately absent: describing it site-wide kept
+  // search engines and AI answers calling OpenLegion a self-hosted Python/Docker
+  // framework.
   // These entities share a single @graph so the relationships (publisher,
   // author, provider) collapse to ID references rather than
   // duplicated nested objects.
   const ORG_ID = "https://www.openlegion.ai/#organization";
   const WEBSITE_ID = "https://www.openlegion.ai/#website";
   const SOFTWARE_ID = "https://www.openlegion.ai/#software";
-  const SOURCE_CODE_ID = "https://www.openlegion.ai/#sourcecode";
   const SERVICE_ID = "https://www.openlegion.ai/#managed-hosting";
 
   const siteGraphJsonLd = {
@@ -177,6 +179,26 @@ export default async function LocaleLayout({
         description: app("metaDescription"),
         publisher: { "@id": ORG_ID },
         screenshot: "https://www.openlegion.ai/team-app/research-preview.webp",
+        // Published prices (J1, 2026-12-04). Keep in sync with /pricing and the
+        // App's Stripe plans. Access is by invitation; there is no free plan.
+        offers: [
+          { name: "Plus", credits: 10000, price: "20.00" },
+          { name: "Pro", credits: 30000, price: "50.00" },
+        ].map((plan) => ({
+          "@type": "Offer",
+          name: `OpenLegion App ${plan.name}`,
+          price: plan.price,
+          priceCurrency: "USD",
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: plan.price,
+            priceCurrency: "USD",
+            unitCode: "MON",
+            referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
+          },
+          description: `${plan.credits.toLocaleString("en-US")} credits a month`,
+          url: `https://www.openlegion.ai/${locale}/pricing`,
+        })),
       },
       {
         "@type": "SoftwareApplication",
@@ -191,22 +213,11 @@ export default async function LocaleLayout({
         publisher: { "@id": ORG_ID },
         author: { "@id": ORG_ID },
         // No license / codeRepository: the hosted product is not the public
-        // GitHub repo (that is the v1 engine, described by SoftwareSourceCode).
+        // GitHub repo (that is the retired v1 engine).
         softwareRequirements: "An HTTPS endpoint for your tools and webhooks",
         // No `offers`: hosted plans are waitlist-only right now, and structured
         // data must match what a visitor can actually buy on the page.
         featureList: tSchema.raw("softwareFeatureList") as string[],
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "@id": SOURCE_CODE_ID,
-        name: tSchema("sourceCodeName"),
-        codeRepository: GITHUB_URL,
-        programmingLanguage: "Python",
-        runtimePlatform: "Docker",
-        license: V1_LICENSE_URL,
-        codeSampleType: "full",
-        author: { "@id": ORG_ID },
       },
       {
         "@type": "Service",

@@ -3,7 +3,7 @@ title: "تقييم وكلاء الذكاء الاصطناعي: المعايير 
 description: "تقييم وكلاء الذكاء الاصطناعي يقيس ما إذا كان الوكلاء يكملون المهام بشكل موثوق ويستخدمون الأدوات بأمان ويبقون ضمن ميزانيات التكلفة عبر المعايير وتحليل التتبع."
 slug: /learn/ai-agent-evaluation
 primary_keyword: "ai agent evaluation"
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 date_published: "2026-06"
 page_type: learn
 schema_types:

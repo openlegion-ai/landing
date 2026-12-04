@@ -10,7 +10,7 @@ secondary_keywords:
   - agent trace
   - ai agent stuck in a loop
   - reproduce agent failures
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 schema_types: ["FAQPage"]
 related:
   - /learn/ai-agent-observability
