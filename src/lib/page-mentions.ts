@@ -66,6 +66,10 @@ export const PAGE_MENTIONS: Record<string, EntityMention[]> = {
   "/comparison/openclaw": [
     { "@type": "SoftwareApplication", name: "OpenClaw" },
   ],
+  "/comparison/grok-bot": [
+    { "@type": "SoftwareApplication", name: "Grok Bot", sameAs: "https://docs.grok.com/grok-bot/how-grok-bot-works" },
+    { "@type": "Organization",        name: "SpaceXSI", sameAs: "https://en.wikipedia.org/wiki/SpaceXAI" },
+  ],
   "/comparison/n8n": [
     { "@type": "SoftwareApplication", name: "n8n",          sameAs: "https://github.com/n8n-io/n8n" },
     { "@type": "SoftwareApplication", name: "Activepieces", sameAs: "https://github.com/activepieces/activepieces" },
