@@ -5,7 +5,7 @@
 >
 > Last generated: 2026-12-04
 
-Tracks per-page translation coverage for the 84 canonical English pages
+Tracks per-page translation coverage for the 85 canonical English pages
 under `src/content/`. A page is "fully translated" when a file exists at
 `src/content/<locale>/<same-path>` for all 12
 translation locales.
@@ -16,27 +16,27 @@ locales; they are not tracked here.
 
 ## Summary
 
-- **Canonical pages:** 84
+- **Canonical pages:** 85
 - **Fully translated (all 12 locales):** 49
 - **Partially translated:** 1
-- **English-only (0 translations):** 34
+- **English-only (0 translations):** 35
 
 ### Coverage by locale
 
 | Locale | Translated | Coverage |
 |---|---|---|
-| zh | 49 / 84 | 58% |
-| zh-TW | 49 / 84 | 58% |
-| ja | 49 / 84 | 58% |
-| ko | 49 / 84 | 58% |
-| es | 49 / 84 | 58% |
-| fr | 49 / 84 | 58% |
-| de | 49 / 84 | 58% |
-| pt | 49 / 84 | 58% |
-| ar | 49 / 84 | 58% |
-| hi | 50 / 84 | 60% |
-| ru | 50 / 84 | 60% |
-| th | 50 / 84 | 60% |
+| zh | 49 / 85 | 58% |
+| zh-TW | 49 / 85 | 58% |
+| ja | 49 / 85 | 58% |
+| ko | 49 / 85 | 58% |
+| es | 49 / 85 | 58% |
+| fr | 49 / 85 | 58% |
+| de | 49 / 85 | 58% |
+| pt | 49 / 85 | 58% |
+| ar | 49 / 85 | 58% |
+| hi | 50 / 85 | 59% |
+| ru | 50 / 85 | 59% |
+| th | 50 / 85 | 59% |
 
 ## Coverage matrix
 
@@ -52,6 +52,7 @@ locales; they are not tracked here.
 | `/comparison/dify` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 12/12 |
 | `/comparison/flowise` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 12/12 |
 | `/comparison/google-adk` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 12/12 |
+| `/comparison/grok-bot` | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 0/12 |
 | `/comparison/langchain-vs-openlegion` | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 0/12 |
 | `/comparison/langgraph-vs-openlegion` | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 0/12 |
 | `/comparison/litellm` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 12/12 |
@@ -130,6 +131,7 @@ locales; they are not tracked here.
 ## Pages needing translation
 
 - `/comparison/agno` — missing: zh, zh-TW, ja, ko, es, fr, de, pt, ar, hi, ru, th
+- `/comparison/grok-bot` — missing: zh, zh-TW, ja, ko, es, fr, de, pt, ar, hi, ru, th
 - `/comparison/langchain-vs-openlegion` — missing: zh, zh-TW, ja, ko, es, fr, de, pt, ar, hi, ru, th
 - `/comparison/langgraph-vs-openlegion` — missing: zh, zh-TW, ja, ko, es, fr, de, pt, ar, hi, ru, th
 - `/comparison/n8n` — missing: zh, zh-TW, ja, ko, es, fr, de, pt, ar, hi, ru, th
