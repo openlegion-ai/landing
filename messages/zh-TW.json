@@ -33,7 +33,7 @@
     "updatedPrefix": "更新於 "
   },
   "footer": {
-    "brandDescription": "替您處理重複性商務工作的 AI 隊友 — 在網頁應用程式裡，也在您團隊已經在用的頻道裡。核可、預算與收據都內建其中。",
+    "brandDescription": "在 OpenLegion App 中替你完成研究與例行工作的 AI 代理，以及可透過 OpenLegion Platform 嵌入你的 SaaS 的 AI 代理。",
     "columns": {
       "1": {
         "links": {
@@ -41,7 +41,8 @@
           "1": "AI 智慧代理編排",
           "2": "AI 智慧代理框架",
           "3": "AI 智慧代理安全性",
-          "4": "DeepSeek V4 智慧代理"
+          "4": "DeepSeek V4 智慧代理",
+          "5": "AI 代理成本計算器"
         },
         "title": "學習"
       },
@@ -583,12 +584,12 @@
     }
   },
   "platformMeta": {
-    "homeTitle": "正式環境的安全 AI 智慧代理，專為 SaaS 打造 | OpenLegion",
+    "homeTitle": "個人 AI 代理，以及為你的 SaaS 打造的 AI 代理 | OpenLegion",
     "homeDescription": "在 OpenLegion App 中將例行工作交給 AI 智慧代理，或在自己的 SaaS 中執行安全的 AI 智慧代理，串接自有工具並為每位客戶設定獨立工作區。",
     "homeOgTitle": "OpenLegion | 為你的團隊或產品提供安全的 AI 智慧代理",
     "homeOgDescription": "在 OpenLegion App 中將例行工作交給 AI 智慧代理，或在自己的 SaaS 中執行安全的 AI 智慧代理，串接自有工具並為每位客戶設定獨立工作區。",
-    "pricingTitle": "定價：SaaS 合作夥伴的計費方式",
-    "pricingDescription": "Platform 合作夥伴可預購點數，並為每個客戶工作區設定支出上限。請與我們聯絡，了解適用於專案的費率。",
+    "pricingTitle": "定價：OpenLegion App 方案與 Platform 計費",
+    "pricingDescription": "OpenLegion App 每月 20 美元（Plus）或 50 美元（Pro），採邀請制。Platform 合作夥伴預付點數，並為每個客戶的工作區設定支出上限。",
     "securityTitle": "安全性：我們強制執行什麼，不宣稱什麼",
     "securityDescription": "了解 OpenLegion Platform 如何隔離客戶工作區、透過憑證保管庫保護金鑰，並依核准規則檢查 SaaS 中的工具呼叫。",
     "faqTitle": "常見問題",
@@ -615,7 +616,7 @@
   },
   "billingPage": {
     "title": "定價與計費方式",
-    "lede": "Platform 合作夥伴可預購點數，並為每個客戶工作區設定支出上限。請與我們聯絡，了解適用於專案的費率。",
+    "lede": "OpenLegion App 有兩個方案，每月 20 美元與 50 美元，採邀請制。Platform 合作夥伴預付點數，並為每個客戶的工作區設定支出上限。",
     "items": [
       {
         "title": "測試與正式模式的獨立額度池",
@@ -696,7 +697,38 @@
         "q": "如果我們的點數池用完會怎麼樣？",
         "a": "工作區會先使用已分配的點數。若需補充點數而機構餘額不足，新的執行可能會遭拒。"
       }
-    ]
+    ],
+    "ctaApp": "申請 App 邀請",
+    "perMonth": "每月",
+    "appHeading": "OpenLegion App 方案",
+    "appBody": "為一個人配置的一支 AI 代理團隊，按月固定價格。任務會使用點數，你可以設定每日點數上限，忙碌的一天也不會產生高額帳單。",
+    "appNote": "沒有免費方案、試用或加值：上限用完後，工作會暫停，直到重設為止。採邀請制。",
+    "plans": [
+      {
+        "name": "Plus",
+        "price": "$20",
+        "features": [
+          "每月 10,000 點",
+          "Fast 與 Thorough 模型",
+          "每日點數上限自訂，250 到 5,000"
+        ]
+      },
+      {
+        "name": "Pro",
+        "price": "$50",
+        "features": [
+          "每月 30,000 點",
+          "Fast 與 Thorough 模型",
+          "包含 Plus 的所有內容，並可使用你自己的 Anthropic 或 OpenAI 金鑰"
+        ]
+      }
+    ],
+    "platformHeading": "給 SaaS 合作夥伴的 Platform 計費",
+    "platformBody": "合作夥伴預付點數，為每個客戶的工作區設定上限，並在 API 中查看每一筆扣款。如需了解你的專案適用的價格，請與我們聯絡。",
+    "appFaq": {
+      "q": "OpenLegion App 多少錢？",
+      "a": "Plus 每月 20 美元，含 10,000 點。Pro 每月 50 美元，含 30,000 點，並可使用你自己的 Anthropic 或 OpenAI 金鑰。兩個方案都包含 Fast 與 Thorough 模型，以及由你設定的每日點數上限。沒有免費方案或試用，採邀請制。"
+    }
   },
   "trustPage": {
     "title": "我們能承諾什麼，不能承諾什麼",
@@ -830,16 +862,17 @@
     "teamExample": "AI 團隊協作",
     "embedExample": "應用程式內的 AI 代理",
     "salesPrepQuestion": "和潛在客戶通電話前，AI 員工能幫我做準備嗎？",
-    "salesPrepAnswer": "在 App 裡附上您整理的潛在客戶筆記，請 AI 代理寫一份客戶摘要，列出通話時要問的問題。業務範例中，代理留意到 Orchid Works 在里斯本新設了辦公室，便建議您問問當地團隊打算怎麼安排新人到職。"
+    "salesPrepAnswer": "在 App 裡附上您整理的潛在客戶筆記，請 AI 代理寫一份客戶摘要，列出通話時要問的問題。業務範例中，代理留意到 Orchid Works 在里斯本新設了辦公室，便建議您問問當地團隊打算怎麼安排新人到職。",
+    "pricing": "定價"
   },
   "teamApp": {
-    "metaTitle": "把研究與例行工作交給 AI 員工｜OpenLegion App",
-    "metaDescription": "建立 AI 員工團隊，把研究、業務拜訪前的準備和例行工作交給 AI 員工。受邀進入應用程式後，您可以從一位助理開始，在方案有效期間交辦任務，並依需要自行新增專責的 AI 代理。",
+    "metaTitle": "處理研究與例行工作的個人 AI 代理 | OpenLegion App",
+    "metaDescription": "為一個人配置的 AI 代理團隊：研究、業務準備與例行工作。以你的名義寄出、花錢或刪除之前，會先徵求你的同意。採邀請制，每月 20 美元起。",
     "name": "OpenLegion App",
     "title": "從一位助理開始，組成您的 AI 員工團隊",
     "lede": "接受邀請進入應用程式後，您會看到與一位助理的對話。在方案有效期間，您可以把研究或業務拜訪前的準備工作交給助理，在對話中開啟它傳來的檔案，也可以自行新增專責的 AI 代理。",
     "walk": "查看研究任務範例",
-    "invite": "採邀請制。",
+    "invite": "採邀請制，每月 20 美元起。",
     "signin": "登入應用程式",
     "researchTitle": "開啟助理傳來的檢查清單",
     "researchBody": "在這個示範中，助理依照要求比較適合小型團隊的筆記軟體，並在對話中傳來 notes.md。檔案列出挑選時要考量的項目，包括協作編輯、離線存取和價格。",

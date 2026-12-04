@@ -33,7 +33,7 @@
     "updatedPrefix": "更新于 "
   },
   "footer": {
-    "brandDescription": "承担日常重复业务工作的 AI 队友 — 在网页应用里，也在你的团队本来就在用的渠道里。审批、预算和回执一应俱全。",
+    "brandDescription": "在 OpenLegion App 中替你完成调研和日常重复工作的 AI 智能体，以及可通过 OpenLegion Platform 嵌入你的 SaaS 的 AI 智能体。",
     "columns": {
       "1": {
         "links": {
@@ -41,7 +41,8 @@
           "1": "AI 智能体编排",
           "2": "AI 智能体框架",
           "3": "AI 智能体安全",
-          "4": "DeepSeek V4 智能体"
+          "4": "DeepSeek V4 智能体",
+          "5": "AI 智能体成本计算器"
         },
         "title": "深入了解"
       },
@@ -583,12 +584,12 @@
     }
   },
   "platformMeta": {
-    "homeTitle": "面向 SaaS 的生产级安全 AI 智能体 | OpenLegion",
+    "homeTitle": "个人 AI 智能体，以及为你的 SaaS 打造的 AI 智能体 | OpenLegion",
     "homeDescription": "在 OpenLegion App 中将重复性工作交给 AI 智能体，或在自己的 SaaS 中运行安全的 AI 智能体，接入自己的工具，并为每位客户设置独立工作区。",
     "homeOgTitle": "OpenLegion | 为你的团队或产品提供安全的 AI 智能体",
     "homeOgDescription": "在 OpenLegion App 中将重复性工作交给 AI 智能体，或在自己的 SaaS 中运行安全的 AI 智能体，接入自己的工具，并为每位客户设置独立工作区。",
-    "pricingTitle": "定价：面向 SaaS 合作伙伴的计费方式",
-    "pricingDescription": "Platform 合作伙伴可预付购买点数，并为每个客户工作区设置支出上限。请联系我们了解适用于项目的费率。",
+    "pricingTitle": "价格：OpenLegion App 套餐与 Platform 计费",
+    "pricingDescription": "OpenLegion App 每月 20 美元（Plus）或 50 美元（Pro），采用邀请制。Platform 合作伙伴预付额度，并为每个客户的工作区设置支出上限。",
     "securityTitle": "安全：我们强制执行什么，不声称什么",
     "securityDescription": "了解 OpenLegion Platform 如何隔离客户工作区、在凭据保管库中保护密钥，并对 SaaS 中的工具调用应用审批规则。",
     "faqTitle": "常见问题",
@@ -615,7 +616,7 @@
   },
   "billingPage": {
     "title": "定价，以及计费如何运作",
-    "lede": "Platform 合作伙伴可预付购买点数，并为每个客户工作区设置支出上限。请联系我们了解适用于项目的费率。",
+    "lede": "OpenLegion App 有两个套餐，每月 20 美元和 50 美元，采用邀请制。Platform 合作伙伴预付额度，并为每个客户的工作区设置支出上限。",
     "items": [
       {
         "title": "测试和生产模式的独立额度池",
@@ -696,7 +697,38 @@
         "q": "如果我们的积分池用完会怎样？",
         "a": "工作区会先使用已获分配的点数。如果需要补充点数但组织余额不足，新的运行可能会被拒绝。"
       }
-    ]
+    ],
+    "ctaApp": "申请 App 邀请",
+    "perMonth": "每月",
+    "appHeading": "OpenLegion App 套餐",
+    "appBody": "为一个人配备的一支 AI 智能体团队，按月固定价格。任务消耗额度，你可以设置每日额度上限，忙碌的一天也不会产生高额账单。",
+    "appNote": "没有免费套餐、试用或充值：额度用完后，工作会暂停，直到额度重置。采用邀请制。",
+    "plans": [
+      {
+        "name": "Plus",
+        "price": "$20",
+        "features": [
+          "每月 10,000 额度",
+          "Fast 和 Thorough 模型",
+          "每日额度上限自选，250 到 5,000"
+        ]
+      },
+      {
+        "name": "Pro",
+        "price": "$50",
+        "features": [
+          "每月 30,000 额度",
+          "Fast 和 Thorough 模型",
+          "包含 Plus 的全部内容，并可使用你自己的 Anthropic 或 OpenAI 密钥"
+        ]
+      }
+    ],
+    "platformHeading": "面向 SaaS 合作伙伴的 Platform 计费",
+    "platformBody": "合作伙伴预付额度，为每个客户的工作区设置上限，并在 API 中查看每一笔扣费。如需了解你的项目适用的价格，请联系我们。",
+    "appFaq": {
+      "q": "OpenLegion App 多少钱？",
+      "a": "Plus 每月 20 美元，含 10,000 额度。Pro 每月 50 美元，含 30,000 额度，并可使用你自己的 Anthropic 或 OpenAI 密钥。两个套餐都包含 Fast 和 Thorough 模型，以及由你设置的每日额度上限。没有免费套餐或试用，采用邀请制。"
+    }
   },
   "trustPage": {
     "title": "我们能承诺什么，不能承诺什么",
@@ -830,16 +862,17 @@
     "teamExample": "AI 团队协作",
     "embedExample": "应用内的智能体",
     "salesPrepQuestion": "和潜在客户通话前，AI 员工能帮我做准备吗？",
-    "salesPrepAnswer": "在 App 里附上你整理的潜在客户笔记，让智能体写一份客户简报，列出通话时要问的问题。销售示例中，智能体注意到 Orchid Works 在里斯本开了新办公室，建议你问问当地团队打算怎么安排新人入职。"
+    "salesPrepAnswer": "在 App 里附上你整理的潜在客户笔记，让智能体写一份客户简报，列出通话时要问的问题。销售示例中，智能体注意到 Orchid Works 在里斯本开了新办公室，建议你问问当地团队打算怎么安排新人入职。",
+    "pricing": "价格"
   },
   "teamApp": {
-    "metaTitle": "把调研和定期工作交给 AI 员工｜OpenLegion App",
-    "metaDescription": "组建 AI 员工团队，把调研、销售拜访准备和例行工作交给 AI 员工。凭邀请进入应用后，你可以从一位助手开始，在套餐有效期内给它分派任务，并按需自行添加专业智能体。",
+    "metaTitle": "用于调研和日常重复工作的个人 AI 智能体 | OpenLegion App",
+    "metaDescription": "为一个人配备的 AI 智能体团队：调研、销售准备和日常重复工作。在以你的名义发送、花钱或删除之前会先征求你的同意。邀请制，每月 20 美元起。",
     "name": "OpenLegion App",
     "title": "从一位助手开始，组建你的 AI 员工团队",
     "lede": "凭邀请进入应用后，你会看到与一位助手的聊天窗口。在套餐有效期内，你可以把调研或销售拜访的准备工作交给助手，在聊天中打开它发来的文件，也可以自行添加专业智能体。",
     "walk": "查看调研任务示例",
-    "invite": "凭邀请使用。",
+    "invite": "邀请制，每月 20 美元起。",
     "signin": "登录应用",
     "researchTitle": "打开助手发来的检查清单",
     "researchBody": "在这个示例中，助手按要求比较了适合小团队的笔记应用，并在聊天中发来 notes.md。文件列出了挑选时要考察的项目，包括协同编辑、离线访问和价格。",

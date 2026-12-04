@@ -54,6 +54,7 @@ const PREAMBLE = `# OpenLegion
 - The user can ask the Assistant for a brief, preview the delivered file in chat and schedule recurring work. If the job needs a specialist, the user adds the agent and sets its role.
 - The App's “Email you” tool requires approval before it sends the message. The person can review the proposed message in chat.
 - As of December 1, 2026, App access is by invitation. See the App walkthrough and the sign-in link for invited users at https://www.openlegion.ai/en/app.
+- OpenLegion App has two paid plans (published December 4, 2026): Plus is $20 a month with 10,000 credits; Pro is $50 a month with 30,000 credits and the option to use your own Anthropic or OpenAI key. Both include the Fast and Thorough models and a daily credit limit the person sets (250 to 5,000). There is no free plan, trial or top-up. See https://www.openlegion.ai/en/pricing.
 
 ## OpenLegion Platform
 - The partner keeps its own UI, authentication and business functions. Each hosted workspace is scoped to a customer and has its own data and spending limits.

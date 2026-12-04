@@ -33,7 +33,7 @@
     "updatedPrefix": "Updated "
   },
   "footer": {
-    "brandDescription": "AI teammates that do recurring business work — in the web app, and in the channels your team already uses. Approvals, budgets, and receipts included.",
+    "brandDescription": "AI agents that do research and recurring work for you in OpenLegion App, and AI agents you can build into your SaaS with OpenLegion Platform.",
     "columns": {
       "1": {
         "links": {
@@ -41,7 +41,8 @@
           "1": "AI Agent Orchestration",
           "2": "AI Agent Frameworks",
           "3": "AI Agent Security",
-          "4": "DeepSeek V4 Agents"
+          "4": "DeepSeek V4 Agents",
+          "5": "AI Agent Cost Calculator"
         },
         "title": "Learn"
       },
@@ -583,12 +584,12 @@
     }
   },
   "platformMeta": {
-    "homeTitle": "Secure AI Agents in Production for SaaS | OpenLegion",
+    "homeTitle": "Personal AI Agents and AI Agents for Your SaaS | OpenLegion",
     "homeDescription": "Assign recurring work to AI agents in OpenLegion App, or run secure AI agents in your SaaS with your own tools and a workspace for each customer.",
     "homeOgTitle": "OpenLegion | Secure AI agents for your team or your product",
     "homeOgDescription": "Assign recurring work to AI agents in OpenLegion App, or run secure AI agents in your SaaS with your own tools and a workspace for each customer.",
-    "pricingTitle": "Pricing: How Billing Works for SaaS Partners",
-    "pricingDescription": "Platform partners prepay for credits and set spending limits for each customer's workspace. Contact us for the rates that apply to your project.",
+    "pricingTitle": "Pricing: OpenLegion App Plans and Platform Billing",
+    "pricingDescription": "OpenLegion App costs $20 a month (Plus) or $50 a month (Pro), by invitation. Platform partners prepay for credits and set a spending limit for each customer's workspace.",
     "securityTitle": "Security: What We Enforce and What We Don't Claim",
     "securityDescription": "See how OpenLegion Platform isolates each customer’s workspace, protects credentials in a vault and applies approval rules to tool calls in your SaaS.",
     "faqTitle": "Frequently Asked Questions",
@@ -615,7 +616,7 @@
   },
   "billingPage": {
     "title": "Pricing, and how billing works",
-    "lede": "Platform partners prepay for credits and set spending limits for each customer's workspace. Contact us for the rates that apply to your project.",
+    "lede": "OpenLegion App has two plans, $20 and $50 a month, by invitation. Platform partners prepay for credits and set a spending limit for each customer's workspace.",
     "items": [
       {
         "title": "Credit pools for test and live mode",
@@ -696,7 +697,38 @@
         "q": "What happens if our pool runs out?",
         "a": "A workspace spends the credits it already holds. If it needs a refill and your pool cannot cover it, a new run can be refused."
       }
-    ]
+    ],
+    "ctaApp": "Request an App invitation",
+    "perMonth": "a month",
+    "appHeading": "OpenLegion App plans",
+    "appBody": "A team of AI agents for one person, at a flat monthly price. Tasks use credits, and you set a daily credit limit, so a busy day can't run up a bill.",
+    "appNote": "There is no free plan or trial, and no top-ups: when a limit is used up, work stops until it resets. Access is by invitation.",
+    "plans": [
+      {
+        "name": "Plus",
+        "price": "$20",
+        "features": [
+          "10,000 credits a month",
+          "Fast and Thorough models",
+          "A daily credit limit you choose, from 250 to 5,000"
+        ]
+      },
+      {
+        "name": "Pro",
+        "price": "$50",
+        "features": [
+          "30,000 credits a month",
+          "Fast and Thorough models",
+          "Everything in Plus, and your own Anthropic or OpenAI key"
+        ]
+      }
+    ],
+    "platformHeading": "Platform billing for SaaS partners",
+    "platformBody": "Partners prepay for credits, give each customer's workspace a cap and see every charge in the API. Contact us for the rates that apply to your project.",
+    "appFaq": {
+      "q": "How much does OpenLegion App cost?",
+      "a": "Plus is $20 a month with 10,000 credits. Pro is $50 a month with 30,000 credits and the option to use your own Anthropic or OpenAI key. Both include the Fast and Thorough models and a daily credit limit you set. There is no free plan or trial, and access is by invitation."
+    }
   },
   "trustPage": {
     "title": "What we can promise, and what we can't",
@@ -830,16 +862,17 @@
     "teamExample": "AI team at work",
     "embedExample": "Agent in your app",
     "salesPrepQuestion": "Can an AI employee help me prepare for a sales call?",
-    "salesPrepAnswer": "Attach your account notes in the App and ask for a brief with questions for the call. In the sales example, the agent picks out Orchid Works’ new Lisbon office and suggests asking how the team will handle onboarding there."
+    "salesPrepAnswer": "Attach your account notes in the App and ask for a brief with questions for the call. In the sales example, the agent picks out Orchid Works’ new Lisbon office and suggests asking how the team will handle onboarding there.",
+    "pricing": "Pricing"
   },
   "teamApp": {
-    "metaTitle": "AI Employees for Research and Recurring Work | OpenLegion App",
-    "metaDescription": "Build an AI workforce for research, sales prep and recurring work. Invited users start with one Assistant, send tasks on an active plan and add their own specialists.",
+    "metaTitle": "Personal AI Agents for Research and Recurring Work | OpenLegion App",
+    "metaDescription": "A team of AI agents for one person: research, sales prep and recurring work. It asks before it sends as you, spends or deletes. By invitation, from $20 a month.",
     "name": "OpenLegion App",
     "title": "Start your AI workforce with one assistant.",
     "lede": "Your invitation opens a chat with one Assistant. With an active plan, you can send it research or sales prep tasks, open the files it delivers and add specialist agents yourself.",
     "walk": "See a research task",
-    "invite": "Access is by invitation.",
+    "invite": "By invitation, from $20 a month.",
     "signin": "Sign in to the App",
     "researchTitle": "Open a checklist from your Assistant.",
     "researchBody": "Asked to compare note-taking apps for a small team, the Assistant delivers notes.md in chat. The file lists what to check, including shared editing, offline access and pricing.",

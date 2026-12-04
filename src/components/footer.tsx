@@ -33,14 +33,14 @@ export function Footer() {
       links: [
         { href: "/app", label: entry("navApp") },
         { href: "/platform", label: entry("navPlatform") },
-        { href: "/pricing", label: entry("partnerPricing") },
+        { href: "/pricing", label: entry("pricing") },
         { href: "/security", label: s("productLinks.security") },
         { href: "/faq", label: s("productLinks.faq") },
       ],
     },
     translatedColumn(1, [
       "/learn/ai-agent-platform", "/learn/ai-agent-orchestration", "/learn/ai-agent-frameworks",
-      "/learn/ai-agent-security", "/deepseek-v4-agents",
+      "/learn/ai-agent-security", "/deepseek-v4-agents", "/tools/ai-agent-cost-calculator",
     ]),
     translatedColumn(2, [
       "/comparison", "/openclaw-alternative", "/comparison/openclaw", "/comparison/langgraph-vs-openlegion",

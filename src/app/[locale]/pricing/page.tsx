@@ -6,7 +6,7 @@ import { PageHead, SpecList, FaqList, CtaBand } from "@/components/site/page-par
 import { CtaLink } from "@/components/site/cta-link";
 import { PricingViewed } from "@/components/site/pricing-viewed";
 import { IconArrow } from "@/components/site/icons";
-import { DEMO_URL, WAITLIST_URL } from "@/lib/constants";
+import { APP_SIGNIN_URL, DEMO_URL, WAITLIST_URL } from "@/lib/constants";
 import { navPageAlternates, OG_LOCALE_MAP, SITE_URL } from "@/lib/seo";
 import { ogImagePath } from "@/lib/content-page-helpers";
 
@@ -43,6 +43,9 @@ export async function generateMetadata({
 const ITEMS = 7;
 const LEDGER = 4;
 const FAQ = 4;
+/** OpenLegion App plans, in display order. Keep in sync with the App Offer schema in layout.tsx. */
+const PLANS = 2;
+const PLAN_FEATURES = 3;
 /** Where each stage shows up in the API (identifiers, not prose). */
 const STAGE_IDS = ["GET /balance", "ws_", "run_", "act_"];
 
@@ -57,7 +60,15 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
     body: t(`items.${i}.body`),
     proof: t(`items.${i}.proof`),
   }));
-  const faq = Array.from({ length: FAQ }, (_, i) => ({ q: t(`faq.${i}.q`), a: t(`faq.${i}.a`) }));
+  const faq = [
+    { q: t("appFaq.q"), a: t("appFaq.a") },
+    ...Array.from({ length: FAQ }, (_, i) => ({ q: t(`faq.${i}.q`), a: t(`faq.${i}.a`) })),
+  ];
+  const plans = Array.from({ length: PLANS }, (_, i) => ({
+    name: t(`plans.${i}.name`),
+    price: t(`plans.${i}.price`),
+    features: Array.from({ length: PLAN_FEATURES }, (_, j) => t(`plans.${i}.features.${j}`)),
+  }));
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -80,11 +91,11 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
           lede={t("lede")}
           actions={
             <>
-              <CtaLink href={DEMO_URL} product="platform" destination="call" location="pricing_call" className="btn">
-                {t("ctaPrimary")} <IconArrow />
+              <CtaLink href={APP_SIGNIN_URL} product="app" destination="access" location="pricing_app_access" className="btn">
+                {t("ctaApp")} <IconArrow />
               </CtaLink>
-              <CtaLink href={WAITLIST_URL} product="platform" destination="access" location="pricing_access" className="btn btn-secondary">
-                {t("ctaSecondary")}
+              <CtaLink href={DEMO_URL} product="platform" destination="call" location="pricing_call" className="btn btn-secondary">
+                {t("ctaPrimary")}
               </CtaLink>
             </>
           }
@@ -116,9 +127,48 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
           }
         />
 
-        <section className="section hairline !pt-16" aria-label={t("title")}>
+        <section id="app-plans" className="section hairline !pt-16" aria-labelledby="app-plans-title">
           <div className="wrap">
-            <SpecList items={items} columns={2} level={2} />
+            <h2 id="app-plans-title" className="t-h2">{t("appHeading")}</h2>
+            <p className="t-lede mt-4 max-w-[44rem]">{t("appBody")}</p>
+            <div className="mt-10 grid gap-4 md:grid-cols-2">
+              {plans.map((plan) => (
+                <section key={plan.name} className="panel p-6 sm:p-8" aria-labelledby={`plan-${plan.name}`}>
+                  <h3 id={`plan-${plan.name}`} className="t-h3">{plan.name}</h3>
+                  <p className="mt-4 flex items-baseline gap-2">
+                    <span className="t-num text-[2.5rem] font-semibold leading-none tracking-tight text-[var(--fg)]" dir="ltr">{plan.price}</span>
+                    <span className="text-[0.9375rem] text-[var(--fg-2)]">{t("perMonth")}</span>
+                  </p>
+                  <ul className="mt-6 grid gap-2.5 border-t border-[var(--line-2)] pt-6">
+                    {plan.features.map((f) => (
+                      <li key={f} className="t-body flex gap-3">
+                        <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-[var(--blue-ink)]" aria-hidden="true" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+            <p className="t-body mt-6 max-w-[44rem] text-[var(--fg-2)]">{t("appNote")}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <CtaLink href={APP_SIGNIN_URL} product="app" destination="access" location="pricing_plans_access" className="btn">
+                {t("ctaApp")} <IconArrow />
+              </CtaLink>
+              <CtaLink href={`/${locale}/app`} product="app" destination="walkthrough" location="pricing_plans_app" className="btn btn-secondary">
+                {t("directLink")}
+              </CtaLink>
+            </div>
+          </div>
+        </section>
+
+        <section className="section hairline !pt-16" aria-labelledby="platform-billing-title">
+          <div className="wrap">
+            <h2 id="platform-billing-title" className="t-h2">{t("platformHeading")}</h2>
+            <p className="t-lede mt-4 max-w-[44rem]">{t("platformBody")}</p>
+            <div className="mt-10">
+              <SpecList items={items} columns={2} level={3} />
+            </div>
           </div>
         </section>
 

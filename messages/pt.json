@@ -33,7 +33,7 @@
     "updatedPrefix": "Atualizado em "
   },
   "footer": {
-    "brandDescription": "Colegas de equipe de IA que fazem o trabalho recorrente do negócio — no aplicativo web e nos canais que sua equipe já usa. Aprovações, orçamentos e recibos inclusos.",
+    "brandDescription": "Agentes de IA que fazem sua pesquisa e seu trabalho recorrente no OpenLegion App, e agentes de IA que você integra ao seu SaaS com o OpenLegion Platform.",
     "columns": {
       "1": {
         "links": {
@@ -41,7 +41,8 @@
           "1": "Orquestração de agentes de IA",
           "2": "Frameworks de agentes de IA",
           "3": "Segurança de agentes de IA",
-          "4": "Agentes DeepSeek V4"
+          "4": "Agentes DeepSeek V4",
+          "5": "Calculadora de custo de agentes de IA"
         },
         "title": "Aprender"
       },
@@ -583,12 +584,12 @@
     }
   },
   "platformMeta": {
-    "homeTitle": "Agentes de IA seguros em produção para SaaS | OpenLegion",
+    "homeTitle": "Agentes de IA pessoais e agentes de IA para o seu SaaS | OpenLegion",
     "homeDescription": "Delegue tarefas recorrentes a agentes de IA no OpenLegion App ou execute agentes de IA seguros no seu SaaS com suas ferramentas e um espaço por cliente.",
     "homeOgTitle": "OpenLegion | Agentes de IA seguros para sua equipe ou seu produto",
     "homeOgDescription": "Delegue tarefas recorrentes a agentes de IA no OpenLegion App ou execute agentes de IA seguros no seu SaaS com suas ferramentas e um espaço por cliente.",
-    "pricingTitle": "Preços: como funciona a cobrança para parceiros de SaaS",
-    "pricingDescription": "Os parceiros da Platform compram créditos antecipadamente e definem limites de gastos para cada espaço de cliente. Fale conosco para saber as tarifas aplicáveis ao seu projeto.",
+    "pricingTitle": "Preços: planos do OpenLegion App e cobrança do Platform",
+    "pricingDescription": "O OpenLegion App custa US$ 20 por mês (Plus) ou US$ 50 por mês (Pro), por convite. Parceiros do Platform pagam créditos antecipadamente e definem um limite de gastos para o espaço de cada cliente.",
     "securityTitle": "Segurança: o que aplicamos e o que não afirmamos",
     "securityDescription": "Veja como o OpenLegion Platform isola os espaços de cada cliente, protege credenciais em um cofre e aplica regras de aprovação às chamadas de ferramentas no seu SaaS.",
     "faqTitle": "Perguntas frequentes",
@@ -615,7 +616,7 @@
   },
   "billingPage": {
     "title": "Preços e como funciona a cobrança",
-    "lede": "Os parceiros da Platform compram créditos antecipadamente e definem limites de gastos para cada espaço de cliente. Fale conosco para saber as tarifas aplicáveis ao seu projeto.",
+    "lede": "O OpenLegion App tem dois planos, de US$ 20 e US$ 50 por mês, por convite. Parceiros do Platform pagam créditos antecipadamente e definem um limite de gastos para o espaço de cada cliente.",
     "items": [
       {
         "title": "Saldos de créditos para teste e produção",
@@ -696,7 +697,38 @@
         "q": "O que acontece se o nosso pool acabar?",
         "a": "O espaço usa os créditos que já recebeu. Se precisar de uma recarga e o saldo comum não for suficiente, uma nova execução poderá ser recusada."
       }
-    ]
+    ],
+    "ctaApp": "Pedir convite para o App",
+    "perMonth": "por mês",
+    "appHeading": "Planos do OpenLegion App",
+    "appBody": "Uma equipe de agentes de IA para uma pessoa, com preço mensal fixo. As tarefas usam créditos e você define um limite diário, para que um dia cheio não aumente a conta.",
+    "appNote": "Não há plano gratuito, teste nem recarga: quando um limite acaba, o trabalho para até ele ser renovado. O acesso é por convite.",
+    "plans": [
+      {
+        "name": "Plus",
+        "price": "$20",
+        "features": [
+          "10.000 créditos por mês",
+          "Modelos Fast e Thorough",
+          "Um limite diário à sua escolha, de 250 a 5.000 créditos"
+        ]
+      },
+      {
+        "name": "Pro",
+        "price": "$50",
+        "features": [
+          "30.000 créditos por mês",
+          "Modelos Fast e Thorough",
+          "Tudo do Plus, e sua própria chave da Anthropic ou da OpenAI"
+        ]
+      }
+    ],
+    "platformHeading": "Cobrança do Platform para parceiros SaaS",
+    "platformBody": "Os parceiros pagam créditos antecipadamente, limitam o espaço de cada cliente e veem cada cobrança na API. Fale conosco para saber os valores do seu projeto.",
+    "appFaq": {
+      "q": "Quanto custa o OpenLegion App?",
+      "a": "O Plus custa US$ 20 por mês com 10.000 créditos. O Pro custa US$ 50 por mês com 30.000 créditos e a opção de usar sua própria chave da Anthropic ou da OpenAI. Os dois incluem os modelos Fast e Thorough e um limite diário definido por você. Não há plano gratuito nem teste, e o acesso é por convite."
+    }
   },
   "trustPage": {
     "title": "O que podemos prometer e o que não podemos",
@@ -830,16 +862,17 @@
     "teamExample": "Equipe de IA em ação",
     "embedExample": "Agente no seu app",
     "salesPrepQuestion": "Um colaborador de IA pode me ajudar a preparar uma conversa de vendas?",
-    "salesPrepAnswer": "No app, anexe suas anotações sobre o cliente em potencial e peça um resumo da empresa com perguntas para a conversa. No exemplo de vendas, o agente destaca o novo escritório da Orchid Works em Lisboa e sugere perguntar como a equipe vai integrar os novos funcionários lá."
+    "salesPrepAnswer": "No app, anexe suas anotações sobre o cliente em potencial e peça um resumo da empresa com perguntas para a conversa. No exemplo de vendas, o agente destaca o novo escritório da Orchid Works em Lisboa e sugere perguntar como a equipe vai integrar os novos funcionários lá.",
+    "pricing": "Preços"
   },
   "teamApp": {
-    "metaTitle": "Colaboradores de IA para pesquisas e tarefas recorrentes | OpenLegion App",
-    "metaDescription": "Monte sua equipe de IA para fazer pesquisas, preparar reuniões de vendas e cuidar de tarefas recorrentes. Com o convite, você começa com um assistente. Com um plano ativo, pode enviar tarefas a ele. Você escolhe quais colaboradores de IA adicionar como especialistas.",
+    "metaTitle": "Agentes de IA pessoais para pesquisa e trabalho recorrente | OpenLegion App",
+    "metaDescription": "Uma equipe de agentes de IA para uma pessoa: pesquisa, preparação de vendas e trabalho recorrente. Ela pergunta antes de enviar em seu nome, gastar ou excluir. Por convite, a partir de US$ 20 por mês.",
     "name": "OpenLegion App",
     "title": "Comece a montar sua equipe de IA com um só assistente.",
     "lede": "Com o convite, você entra em um chat com um só assistente. Com um plano ativo, você pode pedir que ele faça pesquisas ou prepare reuniões de vendas, abrir os arquivos que ele entrega e adicionar os agentes especializados que escolher.",
     "walk": "Ver um exemplo de pesquisa",
-    "invite": "Acesso por convite.",
+    "invite": "Por convite, a partir de US$ 20 por mês.",
     "signin": "Entrar no app",
     "researchTitle": "Abra a lista de verificação que o assistente preparou para você.",
     "researchBody": "Quando você pede uma comparação de apps de anotações para uma equipe pequena, o assistente entrega o arquivo notes.md no chat. O arquivo indica o que avaliar, como a edição colaborativa, o acesso offline e os preços.",

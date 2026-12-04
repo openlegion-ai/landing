@@ -33,7 +33,7 @@
     "updatedPrefix": "Aktualisiert "
   },
   "footer": {
-    "brandDescription": "KI-Teammitglieder, die wiederkehrende Geschäftsarbeit erledigen — in der Web-App und in den Kanälen, die dein Team ohnehin nutzt. Freigaben, Budgets und Belege inklusive.",
+    "brandDescription": "KI-Agenten, die in OpenLegion App Recherche und wiederkehrende Arbeit für dich erledigen, und KI-Agenten, die du mit OpenLegion Platform in dein SaaS einbaust.",
     "columns": {
       "1": {
         "links": {
@@ -41,7 +41,8 @@
           "1": "KI-Agenten-Orchestrierung",
           "2": "KI-Agenten-Frameworks",
           "3": "KI-Agenten-Sicherheit",
-          "4": "DeepSeek V4 Agenten"
+          "4": "DeepSeek V4 Agenten",
+          "5": "KI-Agenten-Kostenrechner"
         },
         "title": "Lernen"
       },
@@ -583,12 +584,12 @@
     }
   },
   "platformMeta": {
-    "homeTitle": "Sichere KI-Agenten im Produktivbetrieb für SaaS | OpenLegion",
+    "homeTitle": "Persönliche KI-Agenten und KI-Agenten für dein SaaS | OpenLegion",
     "homeDescription": "Übergib wiederkehrende Aufgaben an KI-Agenten in der OpenLegion App oder betreibe sichere KI-Agenten in deinem SaaS mit eigenen Tools und einem Workspace für jeden Kunden.",
     "homeOgTitle": "OpenLegion | Sichere KI-Agenten für dein Team oder dein Produkt",
     "homeOgDescription": "Übergib wiederkehrende Aufgaben an KI-Agenten in der OpenLegion App oder betreibe sichere KI-Agenten in deinem SaaS mit eigenen Tools und einem Workspace für jeden Kunden.",
-    "pricingTitle": "Preise: So funktioniert die Abrechnung für SaaS-Partner",
-    "pricingDescription": "Partner der Plattform kaufen Credits im Voraus und legen Ausgabenlimits für jeden Kunden-Workspace fest. Die Konditionen für dein Projekt erhältst du auf Anfrage.",
+    "pricingTitle": "Preise: OpenLegion App-Pläne und Platform-Abrechnung",
+    "pricingDescription": "OpenLegion App kostet 20 $ im Monat (Plus) oder 50 $ im Monat (Pro), auf Einladung. Platform-Partner kaufen Credits im Voraus und legen für jeden Kunden-Workspace ein Ausgabenlimit fest.",
     "securityTitle": "Sicherheit: Was wir durchsetzen und was nicht",
     "securityDescription": "Erfahre, wie OpenLegion Platform Kunden-Workspaces trennt, Zugangsdaten in einem Tresor schützt und Freigaberegeln auf Tool-Aufrufe in deinem SaaS anwendet.",
     "faqTitle": "Häufig gestellte Fragen",
@@ -615,7 +616,7 @@
   },
   "billingPage": {
     "title": "Preise und wie die Abrechnung funktioniert",
-    "lede": "Partner der Plattform kaufen Credits im Voraus und legen Ausgabenlimits für jeden Kunden-Workspace fest. Die Konditionen für dein Projekt erhältst du auf Anfrage.",
+    "lede": "OpenLegion App hat zwei Pläne, 20 $ und 50 $ im Monat, auf Einladung. Platform-Partner kaufen Credits im Voraus und legen für jeden Kunden-Workspace ein Ausgabenlimit fest.",
     "items": [
       {
         "title": "Guthaben für Test- und Livebetrieb",
@@ -696,7 +697,38 @@
         "q": "Was passiert, wenn unser Pool aufgebraucht ist?",
         "a": "Ein Workspace verbraucht zunächst sein zugewiesenes Guthaben. Braucht er mehr Credits, als im gemeinsamen Guthaben verfügbar sind, kann die Plattform einen neuen Lauf ablehnen."
       }
-    ]
+    ],
+    "ctaApp": "Einladung zur App anfragen",
+    "perMonth": "im Monat",
+    "appHeading": "Pläne für OpenLegion App",
+    "appBody": "Ein Team aus KI-Agenten für eine Person, zum festen Monatspreis. Aufgaben verbrauchen Credits, und du legst ein Tageslimit fest, damit ein voller Tag keine hohe Rechnung erzeugt.",
+    "appNote": "Es gibt keinen kostenlosen Plan, keine Testphase und keine Aufladungen: Ist ein Limit aufgebraucht, ruht die Arbeit bis zum Zurücksetzen. Der Zugang erfolgt auf Einladung.",
+    "plans": [
+      {
+        "name": "Plus",
+        "price": "$20",
+        "features": [
+          "10.000 Credits im Monat",
+          "Modelle Fast und Thorough",
+          "Ein Tageslimit nach Wahl, von 250 bis 5.000 Credits"
+        ]
+      },
+      {
+        "name": "Pro",
+        "price": "$50",
+        "features": [
+          "30.000 Credits im Monat",
+          "Modelle Fast und Thorough",
+          "Alles aus Plus, dazu dein eigener Anthropic- oder OpenAI-Schlüssel"
+        ]
+      }
+    ],
+    "platformHeading": "Platform-Abrechnung für SaaS-Partner",
+    "platformBody": "Partner kaufen Credits im Voraus, geben jedem Kunden-Workspace ein Limit und sehen jede Abbuchung in der API. Kontaktiere uns für die Preise deines Projekts.",
+    "appFaq": {
+      "q": "Was kostet OpenLegion App?",
+      "a": "Plus kostet 20 $ im Monat mit 10.000 Credits. Pro kostet 50 $ im Monat mit 30.000 Credits und der Option, deinen eigenen Anthropic- oder OpenAI-Schlüssel zu nutzen. Beide enthalten die Modelle Fast und Thorough und ein Tageslimit, das du festlegst. Es gibt keinen kostenlosen Plan und keine Testphase; der Zugang erfolgt auf Einladung."
+    }
   },
   "trustPage": {
     "title": "Was wir zusagen können, und was nicht",
@@ -830,16 +862,17 @@
     "teamExample": "KI-Team im Einsatz",
     "embedExample": "Agent in deiner App",
     "salesPrepQuestion": "Kann mir ein KI-Mitarbeiter helfen, mich auf ein Verkaufsgespräch vorzubereiten?",
-    "salesPrepAnswer": "Hänge in der App deine Notizen zum potenziellen Kunden an und bitte um ein Firmenprofil mit Fragen fürs Gespräch. Im Vertriebsbeispiel weist der Agent auf das neue Büro von Orchid Works in Lissabon hin. Dazu schlägt er die Frage vor, wie das Team dort das Onboarding neuer Mitarbeitender gestalten will."
+    "salesPrepAnswer": "Hänge in der App deine Notizen zum potenziellen Kunden an und bitte um ein Firmenprofil mit Fragen fürs Gespräch. Im Vertriebsbeispiel weist der Agent auf das neue Büro von Orchid Works in Lissabon hin. Dazu schlägt er die Frage vor, wie das Team dort das Onboarding neuer Mitarbeitender gestalten will.",
+    "pricing": "Preise"
   },
   "teamApp": {
-    "metaTitle": "KI-Mitarbeiter für Recherchen und wiederkehrende Aufgaben | OpenLegion App",
-    "metaDescription": "Baue ein Team aus KI-Mitarbeitern für Recherche, Vertriebsvorbereitung und wiederkehrende Aufgaben auf. Auf Einladung startest du mit einem Assistenten. Mit einem aktiven Tarif kannst du ihm Aufgaben schicken. Spezialisten fügst du selbst hinzu.",
+    "metaTitle": "Persönliche KI-Agenten für Recherche und wiederkehrende Arbeit | OpenLegion App",
+    "metaDescription": "Ein Team aus KI-Agenten für eine Person: Recherche, Vertriebsvorbereitung und wiederkehrende Arbeit. Es fragt, bevor es in deinem Namen sendet, Geld ausgibt oder löscht. Auf Einladung, ab 20 $ im Monat.",
     "name": "OpenLegion App",
     "title": "Dein KI-Team startet mit einem Assistenten.",
     "lede": "Mit deiner Einladung öffnest du in der App einen Chat mit einem Assistenten. Mit einem aktiven Tarif kannst du ihm Aufgaben schicken, etwa für eine Recherche oder zur Vorbereitung eines Vertriebsgesprächs. Die Dateien, die er dir liefert, kannst du im Chat öffnen. Spezialisierte Agenten fügst du selbst hinzu.",
     "walk": "Recherchebeispiel ansehen",
-    "invite": "Zugang auf Einladung.",
+    "invite": "Auf Einladung, ab 20 $ im Monat.",
     "signin": "In der App anmelden",
     "researchTitle": "Öffne die Checkliste deines Assistenten.",
     "researchBody": "Du bittest den Assistenten, Notiz-Apps für ein kleines Team zu vergleichen. Er schickt dir die Datei notes.md im Chat. Darin steht, worauf du achten solltest, etwa auf gemeinsame Bearbeitung, Offlinezugriff und Preise.",
