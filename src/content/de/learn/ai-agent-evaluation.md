@@ -3,7 +3,7 @@ title: "KI-Agenten-Evaluierung: Benchmarks, Metriken und Tests"
 description: "KI-Agenten-Evaluierung misst, ob Agenten Aufgaben zuverlässig abschließen, Tools sicher nutzen und Kostenbudgets einhalten — mit Benchmarks, LLM-as-Judge und Trace-Analyse."
 slug: /learn/ai-agent-evaluation
 primary_keyword: "ai agent evaluation"
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 date_published: "2026-06"
 page_type: learn
 schema_types:

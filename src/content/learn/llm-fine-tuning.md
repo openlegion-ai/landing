@@ -11,7 +11,7 @@ secondary_keywords:
   - gemini fine tuning
   - can you fine tune claude
   - lora fine-tuning
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 schema_types: ["FAQPage"]
 related:
   - /learn/agentic-rag

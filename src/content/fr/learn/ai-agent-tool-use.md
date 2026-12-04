@@ -11,7 +11,7 @@ secondary_keywords:
   - appel de fonction
   - remote mcp server authentication
   - authentification serveur mcp distant
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 schema_types:
   - FAQPage
 related:

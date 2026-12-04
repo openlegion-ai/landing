@@ -12,7 +12,7 @@ secondary_keywords:
   - "أمان pydantic ai"
   - "pydanticai بديل python"
 date_published: 2026-05
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 schema_types:
   - FAQPage
 related:

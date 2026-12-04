@@ -9,7 +9,7 @@ secondary_keywords:
   - model context protocol
   - 함수 호출
   - 원격 MCP 서버 인증
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 schema_types:
   - FAQPage
 related:

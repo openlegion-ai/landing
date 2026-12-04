@@ -3,7 +3,7 @@ title: "AI智能体评估：基准测试、指标与测试"
 description: "AI智能体评估衡量智能体是否可靠地完成任务、安全使用工具并保持在成本预算内，涵盖基准测试、LLM-as-judge和追踪分析。"
 slug: /learn/ai-agent-evaluation
 primary_keyword: "ai agent evaluation"
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 date_published: "2026-06"
 page_type: learn
 schema_types:

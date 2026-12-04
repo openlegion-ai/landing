@@ -3,7 +3,7 @@ title: "AI 에이전트 평가: 벤치마크, 메트릭, 테스트"
 description: "AI 에이전트 평가는 에이전트가 작업을 안정적으로 완료하고, 도구를 안전하게 사용하며, 비용 예산 내에 머무는지 측정합니다. 벤치마크, LLM-as-judge, 추적 분석을 활용합니다."
 slug: /learn/ai-agent-evaluation
 primary_keyword: "ai agent evaluation"
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 date_published: "2026-06"
 page_type: learn
 schema_types:

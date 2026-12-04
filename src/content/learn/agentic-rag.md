@@ -10,7 +10,7 @@ secondary_keywords:
   - agentic rag architecture
   - agentic rag evaluation
 date_published: "2026-06"
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 schema_types:
   - FAQPage
 related:

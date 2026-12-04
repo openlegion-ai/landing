@@ -9,7 +9,7 @@ secondary_keywords:
   - model context protocol
   - 関数呼び出し
   - リモートMCPサーバー 認証
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 schema_types:
   - FAQPage
 related:

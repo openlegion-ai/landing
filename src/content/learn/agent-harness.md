@@ -17,7 +17,7 @@ secondary_keywords:
   - "agentcore harness"
   - "best agent harness"
 date_published: "2026-11-04"
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 schema_types:
   - Article
   - FAQPage

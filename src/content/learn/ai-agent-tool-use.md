@@ -8,7 +8,7 @@ secondary_keywords:
   - model context protocol
   - function calling
   - remote mcp server authentication
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 schema_types:
   - FAQPage
 related:

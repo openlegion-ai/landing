@@ -3,7 +3,7 @@ title: "AI एजेंट मूल्यांकन: बेंचमार्
 description: "AI एजेंट मूल्यांकन यह मापता है कि एजेंट कार्य विश्वसनीय रूप से पूरा करते हैं, उपकरणों का सुरक्षित उपयोग करते हैं और लागत बजट के भीतर रहते हैं। बेंचमार्क, LLM-as-judge और ट्रेस विश्लेषण का उपयोग करता है।"
 slug: /learn/ai-agent-evaluation
 primary_keyword: "ai agent evaluation"
-last_updated: "2026-12"
+last_updated: "2026-12-04"
 date_published: "2026-06"
 page_type: learn
 schema_types:
