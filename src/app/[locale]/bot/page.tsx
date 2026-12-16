@@ -88,8 +88,8 @@ export default async function BotPage({
             <p>
               Agents use the browser today, for the people they work for. It opens only https pages,
               and only on sites the person or their business has granted to that agent. It reads pages, and it can
-              click, type and send forms. When an action could submit, pay or delete something, it waits until a person
-              approves it.
+              click and type. Before it sends a form, pays, or presses a button that says it buys, sends or deletes,
+              it asks its person first. It can sign in with a login its person saved for that site.
             </p>
             <p className="mt-2">
               Each session starts with a fresh browser profile that is deleted when the session ends, and it stops by
