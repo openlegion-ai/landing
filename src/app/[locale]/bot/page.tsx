@@ -86,9 +86,9 @@ export default async function BotPage({
           <section>
             <h2 className="mb-3 text-lg font-semibold text-foreground">What it does today</h2>
             <p>
-              Agents use the browser today, for the people they work for. It opens only https pages,
-              and only on sites the person or their business has granted to that agent. It reads pages, and it can
-              click and type. Before it sends a form, pays, or presses a button that says it buys, sends or deletes,
+              Agents use the browser today, for the people they work for. It opens only https pages. Depending on
+              how the agent is set up, it opens any public website, or only the sites its person has approved. It
+              reads pages, and it can click and type. Before it sends a form, pays, or presses a button that says it buys, sends or deletes,
               it asks its person first. It can sign in with a login its person saved for that site.
             </p>
             <p className="mt-2">
@@ -96,8 +96,7 @@ export default async function BotPage({
               itself at a set deadline.
             </p>
             <p className="mt-2">
-              It does not read robots.txt. It opens the pages a person&apos;s agent asks for, on the sites granted to
-              that agent.
+              It does not read robots.txt. It opens the pages a person&apos;s agent asks for.
             </p>
           </section>
 
